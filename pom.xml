@@ -25,7 +25,7 @@
 
     <properties>
         <baseUrl>/</baseUrl>
-        <cdk.version>2.278.0</cdk.version>
+        <cdk.version>2.279.0</cdk.version>
         <immutables.version>2.12.3</immutables.version>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
@@ -37,7 +37,7 @@
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
-                <version>2.23.0</version>
+                <version>2.23.1</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -59,14 +59,14 @@
             <dependency>
                 <groupId>software.amazon.awssdk</groupId>
                 <artifactId>bom</artifactId>
-                <version>2.59.16</version>
+                <version>2.61.7</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>org.apache.httpcomponents.core5</groupId>
                 <artifactId>httpcore5</artifactId>
-                <version>5.5</version>
+                <version>5.5.1</version>
             </dependency>
             <dependency>
                 <groupId>org.immutables</groupId>
@@ -86,12 +86,12 @@
             <dependency>
                 <groupId>software.amazon.awssdk</groupId>
                 <artifactId>lambda</artifactId>
-                <version>2.59.16</version>
+                <version>2.61.7</version>
             </dependency>
             <dependency>
                 <groupId>software.amazon.awssdk</groupId>
                 <artifactId>s3</artifactId>
-                <version>2.59.16</version>
+                <version>2.61.7</version>
             </dependency>
             <dependency>
                 <groupId>software.constructs</groupId>
@@ -291,7 +291,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.7.0</version>
+                <version>3.8.0</version>
                 <executions>
                     <execution>
                         <id>enforce-maven</id>
@@ -393,7 +393,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
                 <configuration>
                     <!-- Enable forking to allow console logging -->
                     <forkCount>1</forkCount>
@@ -410,7 +410,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-wrapper-plugin</artifactId>
-                <version>3.3.4</version>
+                <version>3.4.0</version>
                 <configuration>
                     <mavenVersion>3.9.16</mavenVersion>
                 </configuration>
@@ -439,7 +439,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>versions-maven-plugin</artifactId>
-                <version>2.25.3</version>
+                <version>2.26.0</version>
             </plugin>
             <!-- Not bound to a lifecycle phase, so a plain build is unaffected: the sbom workflow
                  invokes it explicitly with ./mvnw org.cyclonedx:cyclonedx-maven-plugin:makeBom -->
