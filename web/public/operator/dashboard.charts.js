@@ -676,11 +676,14 @@ const cohortShareFormat = new Intl.NumberFormat("en-GB", { maximumFractionDigits
 // cohort has not reached yet is empty.
 function renderCohortTable(cohort) {
   const wrapper = document.createElement("div");
-  wrapper.className = "chart-cohort";
+  wrapper.className = "chart-cohort table-scroll";
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
   const table = document.createElement("table");
   table.className = "observations data-table chart-cohort-table";
   const caption = document.createElement("caption");
   caption.textContent = "Accounts that submitted, by signup month and month since signup";
+  wrapper.setAttribute("aria-label", caption.textContent);
   table.appendChild(caption);
   const head = document.createElement("thead");
   const headRow = document.createElement("tr");

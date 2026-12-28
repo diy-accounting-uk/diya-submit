@@ -44,7 +44,35 @@ description = "Accounting spreadsheet for limited companies."
 // addresses they declare. Each one records its own path in window.loadedSpreadsheetsScripts as it runs.
 const SPREADSHEETS_SCRIPTS = {
   "/lib/company-register.js": "",
-  "/lib/company-lookup.js": "function initCompanyLookup() {}",
+  "/lib/company-lookup.js": `
+function companyList(boxId, buttons) {
+  var list = document.createElement("ul");
+  list.className = "company-list";
+  buttons.forEach(function (parts) {
+    var item = document.createElement("li");
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "company-choice";
+    parts.forEach(function (text) {
+      var words = document.createElement("span");
+      words.textContent = text;
+      button.append(words);
+    });
+    item.append(button);
+    list.append(item);
+  });
+  document.getElementById(boxId).replaceChildren(list);
+}
+function initCompanyLookup(periods, selectPackage, periodChosen) {
+  document.getElementById("company-search-btn").addEventListener("click", function () {
+    companyList("company-periods", [
+      ["1 April 2025 to 31 March 2026", "Overdue", "Populate with Companies House data"],
+      ["1 April 2026 to 31 March 2027", "Computed as the twelve months after the period before", "Populate with Companies House data, no ready-made package"],
+    ]);
+    document.querySelector("#company-periods button").addEventListener("click", function () { periodChosen({}, "2026-03-31"); });
+  });
+}
+`,
   "/lib/linked-package-note.js": `
 var LINKED_PACKAGE_ARTICLE = "articles/linked-workbooks-show-blank-or-wrong-figures.html";
 var LINKED_PACKAGE_IMAGE = "images/workbook-links-panel.png";
@@ -53,7 +81,20 @@ function linkedPackageNote() { return document.createElement("p"); }
   "/lib/generate-package.js": `
 var GENERATE_ENGINE_URL = "/generate/engine/diya-gl-engine.js";
 function generatePackageFromRegister() { return Promise.resolve({ kind: "no-package", message: "" }); }
-function initGeneratePackage() { return { choose: function () {} }; }
+function initGeneratePackage() {
+  return {
+    choose: function () {
+      document.getElementById("company-generate").classList.remove("hidden");
+      var name = document.createElement("p");
+      name.textContent = "GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip";
+      var again = document.createElement("button");
+      again.type = "button";
+      again.className = "btn-download btn-primary";
+      again.textContent = "Download again";
+      document.getElementById("company-generate-result").replaceChildren(name, again);
+    },
+  };
+}
 `,
 };
 
@@ -205,6 +246,53 @@ test.describe("Download spreadsheets", () => {
     expect(loaded.image).toBe(`${SPREADSHEETS_ORIGIN}/images/workbook-links-panel.png`);
     expect(loaded.note).toBe("function");
     await expect(page.locator("#company-search-btn")).toBeEnabled();
+  });
+
+  test("the year-end buttons and Download again look like the page's other buttons, with their words apart", async ({ page }) => {
+    await serveSite(page, { downloads: [] });
+    await page.goto(`${BASE}/spreadsheets/download.html`, { waitUntil: "networkidle" });
+    await page.locator("#product-select").selectOption("Company");
+    await page.locator("#company-search-btn").click();
+    const yearEnds = page.locator("#company-periods button");
+    await expect(yearEnds).toHaveCount(2);
+    await yearEnds.first().click();
+    const again = page.getByRole("button", { name: "Download again" });
+    await expect(again).toBeVisible();
+
+    const lookOf = (button) =>
+      button.evaluate((node) => {
+        const { backgroundColor, borderColor, borderRadius, color, fontWeight } = getComputedStyle(node);
+        return { backgroundColor, borderColor, borderRadius, color, fontWeight };
+      });
+    await page.mouse.move(0, 0);
+    const look = await lookOf(page.locator("#company-generate-btn"));
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const button of [yearEnds.nth(0), yearEnds.nth(1), again]) await expect.poll(() => lookOf(button), `at ${width}`).toEqual(look);
+      const [first, second] = await yearEnds.evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()));
+      expect(second.top - first.bottom, `between the year ends at ${width}`).toBeGreaterThan(7);
+      const words = await yearEnds.first().evaluate((button) => [...button.children].map((part) => part.getBoundingClientRect()));
+      for (const [index, part] of words.slice(1).entries()) {
+        const before = words[index];
+        expect(Math.max(part.left - before.right, part.top - before.bottom), `between the words at ${width}`).toBeGreaterThan(3);
+      }
+      const broken = await yearEnds.evaluateAll((buttons) =>
+        buttons
+          .flatMap((button) => [...button.children])
+          .filter((part) => {
+            const range = document.createRange();
+            const text = part.firstChild;
+            return [...text.data.matchAll(/\S+/g)].some(({ index, 0: word }) => {
+              range.setStart(text, index);
+              range.setEnd(text, index + word.length);
+              return range.getClientRects().length > 1;
+            });
+          })
+          .map((part) => part.textContent),
+      );
+      expect(broken, `words cut at ${width}`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `at ${width}`).toBe(0);
+    }
   });
 
   test("Find company stays disabled when the company lookup cannot be loaded", async ({ page }) => {

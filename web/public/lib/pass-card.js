@@ -93,6 +93,14 @@
     return parts.join(", ");
   }
 
+  function limitsLine(maxUses, each, siteText) {
+    if (maxUses === null || maxUses === undefined) {
+      return siteText("bundles.pass-limits-open", "No limit on redemptions, {each}", { each });
+    }
+    if (maxUses === 1) return siteText("bundles.pass-limits-one", "Up to 1 redemption, {each}", { each });
+    return siteText("bundles.pass-limits", "Up to {max} redemptions, {each}", { max: maxUses, each });
+  }
+
   /**
    * The terms of a pass, one line each: the window in which it can be redeemed, its redemption
    * limits, and each bundle it grants.
@@ -113,11 +121,11 @@
       perAccount === 1
         ? siteText("bundles.pass-one-per-account", "1 per account")
         : siteText("bundles.pass-per-account", "{count} per account", { count: perAccount });
-    const limitsLine =
-      pass.maxUses === null || pass.maxUses === undefined
-        ? siteText("bundles.pass-limits-open", "No limit on redemptions, {each}", { each: perAccountText })
-        : siteText("bundles.pass-limits", "Up to {max} redemptions, {each}", { max: pass.maxUses, each: perAccountText });
-    return [windowLine, limitsLine, ...grantedBundles(pass, catalogue).map((bundle) => bundleLine(bundle, helpers))];
+    return [
+      windowLine,
+      limitsLine(pass.maxUses, perAccountText, siteText),
+      ...grantedBundles(pass, catalogue).map((bundle) => bundleLine(bundle, helpers)),
+    ];
   }
 
   function termsEl(pass, catalogue, helpers) {

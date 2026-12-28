@@ -41514,3 +41514,7 @@ cy = '''Atebwch ar gyfer y cyfnod a wnaeth y golled, hyd yn oed os yw’r fasnac
 [strings."ch.ct600.loss-brought-forward-outside-uk-needed"]
 hash = "68daef58097b"
 cy = '''Dywedwch a oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled ym mlwch 285'''
+
+[strings."bundles.pass-limits-one"]
+hash = "97d83fccc4bc"
+cy = '''Hyd at 1 defnydd, {each}'''

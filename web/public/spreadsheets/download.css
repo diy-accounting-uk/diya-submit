@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* The parts that the spreadsheets site's scripts add to the company lookup. Those scripts name them by classes of
+   their own site. */
+#company-lookup .company-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A year end with its marks: the marks that do not fit beside it go under it whole. */
+#company-lookup .company-choice {
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  width: 100%;
+}
+
+#company-periods h3,
+#company-generate-result h4 {
+  margin-top: var(--space-4);
+}

@@ -259,6 +259,15 @@ window.siteText =
     window.COMPANY_REGISTER_URL = window.location.origin + "/api/v1/public/company-register";
   }
 
+  // The spreadsheets scripts give their buttons the classes of their own site, so each button that they add takes the
+  // classes of this page's buttons.
+  function styleAddedButtons() {
+    const lookup = document.getElementById("company-lookup");
+    new MutationObserver(() => {
+      for (const button of lookup.querySelectorAll("button:not(.btn)")) button.classList.add("btn", "btn-secondary");
+    }).observe(lookup, { childList: true, subtree: true });
+  }
+
   // Each package Generate builds is recorded on the list by its company number and year end.
   function recordGeneratedPackages() {
     const build = window.generatePackageFromRegister;
@@ -281,6 +290,7 @@ window.siteText =
       return;
     }
     pointScriptsAtThisEnvironment();
+    styleAddedButtons();
     recordGeneratedPackages();
     generatePackage = window.initGeneratePackage();
     window.initCompanyLookup(

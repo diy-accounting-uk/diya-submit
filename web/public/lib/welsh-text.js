@@ -458,6 +458,7 @@ window.WELSH_TEXT = {
   "bundles.pass-grant-unlimited-tokens": "dim terfyn ar gredyd (tokens)",
   "bundles.pass-hide-qr": "Cuddio’r cod QR",
   "bundles.pass-limits": "Hyd at {max} defnydd, {each}",
+  "bundles.pass-limits-one": "Hyd at 1 defnydd, {each}",
   "bundles.pass-limits-open": "Dim terfyn ar ddefnyddiau, {each}",
   "bundles.pass-months": "{count} mis",
   "bundles.pass-not-released": "Ni ryddhawyd y tocyn ({message})",
