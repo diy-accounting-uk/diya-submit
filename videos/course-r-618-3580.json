@@ -114,7 +114,7 @@
         {
           "action": "sheetPoint",
           "cell": "PubP&L!D3",
-          "caption": "The shop grows through five stages. Each stage is dated as the same year, to {{day:L5/Financialaccounts.xlsx!PubP&L!D3}}.",
+          "caption": "The shop grows through five stages. Each stage is dated as the same year.",
           "headline": "One shop at five stages",
           "keyWord": "stages",
           "crop": {
@@ -125,7 +125,7 @@
           "action": "sheetPoint",
           "cell": "PubP&L!F9",
           "caption": "So the sales differ between lessons. Each lesson starts with the stage that it shows.",
-          "headline": "Each stage has its sales",
+          "headline": "Sales change with the stage",
           "keyWord": "stage",
           "crop": {
             "cells": "PubP&L!A1:F18"
@@ -2348,7 +2348,7 @@
         {
           "action": "sheetCell",
           "cell": "Apr!A7",
-          "caption": "This is {{text:L2/Financialaccounts.xlsx!Business Details!C5}} before it is a company. Its year ends on {{day:L2/Financialaccounts.xlsx!Business Details!N32}}.",
+          "caption": "This is {{text:L2/Financialaccounts.xlsx!Business Details!C5}} before it is a company. Its tax year ends on {{day:L2/Financialaccounts.xlsx!Profit & Loss Account!B3}}.",
           "headline": "The shop before the company",
           "keyWord": "before",
           "crop": {
@@ -2737,7 +2737,7 @@
         },
         {
           "action": "sheetCell",
-          "cell": "Profit & Loss Account!B37"
+          "cell": "Profit & Loss Account!F52"
         },
         {
           "action": "sheetCell",
@@ -2746,12 +2746,8 @@
           "headline": "Profit of {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B37}}",
           "keyWord": "Profit",
           "crop": {
-            "cells": "Profit & Loss Account!A2:F45"
+            "cells": "Profit & Loss Account!A18:F45"
           }
-        },
-        {
-          "action": "sheetCell",
-          "cell": "Profit & Loss Account!F45"
         },
         {
           "action": "sheetCell",
@@ -2782,13 +2778,17 @@
           "cell": "SE Short!L107"
         },
         {
+          "action": "sheetCell",
+          "cell": "SE Short!A66"
+        },
+        {
           "action": "sheetPoint",
           "cell": "SE Short!D71",
           "caption": "The tax return adds back the depreciation of {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B34}}. Its profit is {{pounds:L2/Financialaccounts.xlsx!SE Short!D71}}.",
           "headline": "Depreciation is added back",
           "keyWord": "added",
           "crop": {
-            "cells": "SE Short!A66:L107"
+            "cells": "SE Short!A66:L86"
           }
         },
         {
@@ -2798,8 +2798,12 @@
           "headline": "The allowance is taken off",
           "keyWord": "allowance",
           "crop": {
-            "cells": "SE Short!A66:L107"
+            "cells": "SE Short!A66:L86"
           }
+        },
+        {
+          "action": "sheetCell",
+          "cell": "SE Short!L116"
         },
         {
           "action": "sheetPoint",
@@ -2808,7 +2812,7 @@
           "headline": "The taxable profit",
           "keyWord": "taxable",
           "crop": {
-            "cells": "SE Short!A66:L107"
+            "cells": "SE Short!A87:L107"
           }
         },
         {
@@ -3179,11 +3183,11 @@
         },
         {
           "action": "sheetCell",
-          "cell": "PubP&L!F50"
+          "cell": "PubP&L!F9"
         },
         {
           "action": "sheetCell",
-          "cell": "PubP&L!F49"
+          "cell": "PubP&L!F56"
         },
         {
           "action": "sheetCell",
@@ -3249,7 +3253,7 @@
         {
           "action": "sheetCell",
           "cell": "PurchasesApr!A7",
-          "caption": "This is {{text:L1!Business Details!C5}} in its first year, as a sole trader, to {{day:L1!Profit & Loss Acc!O1}}.",
+          "caption": "This is {{text:L1!Business Details!C5}} in its first year. Its tax year ends on {{day:L1!PurchasesStock!B30}}.",
           "headline": "The shop's first year",
           "keyWord": "first",
           "crop": {
@@ -3259,7 +3263,7 @@
         {
           "action": "sheetCell",
           "cell": "PurchasesApr!A7",
-          "caption": "With incomplete records, you rebuild the year from what there is.",
+          "caption": "With incomplete records, the sole trader rebuilds the year from what there is.",
           "headline": "Rebuild the year",
           "keyWord": "Rebuild",
           "crop": {
