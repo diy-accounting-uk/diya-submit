@@ -41,7 +41,9 @@ Code identifiers keep "book" (`books-import.js`, `/api/v1/books`, `open_book`, `
 
 `git worktree remove`, `git branch -d` and `git branch -D` are denied to the session in this environment; that is the environment, not a problem to solve. When a worktree or a local branch is no longer needed (its content is proven on the batch or on `main`), print the removal as one command for the operator, in a fenced block with the `!` prefix, at the moment it stops being needed, and again in every `/board` render's Part 5 until it is gone.
 
-**Keep `../submit-worktrees/books-toolkit`.** It is a detached worktree of `main` that the private repository's diya-books toolkit (`tools/books`, the `diya-ops` snapshot, the month-end and year-end skills) loads Submit's parsers, `lib/auth.js`, `lib/book-tools.js` and the Stripe and PayPal staging scripts from (`submitMcp` in `finance/books/<entity>/toolkit.toml`). It is detached so that those parsers change only when it is moved. It has no branch and its commit is on `main`, so it looks stale; it is never stale. Never put it in a removal block. To move it, run `git -C ../submit-worktrees/books-toolkit checkout --detach origin/main`, then `npm ci` in its `mcp/`.
+A worktree that stands beside the checkouts is in `../worktrees-<folder>/<name>`, where `<folder>` is the checkout's folder: `../worktrees-diya-submit/books-toolkit` (operator, 2026-12-28).
+
+**Keep `../worktrees-diya-submit/books-toolkit`.** It is a detached worktree of `main` that the private repository's diya-books toolkit (`tools/books`, the `diya-ops` snapshot, the month-end and year-end skills) loads Submit's parsers, `lib/auth.js`, `lib/book-tools.js` and the Stripe and PayPal staging scripts from (`submitMcp` in `finance/books/<entity>/toolkit.toml`). It is detached so that those parsers change only when it is moved. It has no branch and its commit is on `main`, so it looks stale; it is never stale. Never put it in a removal block. To move it, run `git -C ../worktrees-diya-submit/books-toolkit checkout --detach origin/main`, then `npm ci` in its `mcp/`.
 
 ## Ready means ready now; destructive commands only when they can run now
 
