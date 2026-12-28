@@ -14100,7 +14100,7 @@
           "step": 6,
           "headline": "Two returns, one token",
           "caption": "You send return 1 first. The two returns cost one token.",
-          "instruction": "Read the note: return 1 is sent first and both returns use one token.",
+          "instruction": "Read the note: no loss is carried back in this example, so return 1 goes first. Both returns use one token.",
           "startSeconds": 97,
           "full": "videos/file-company-tax-return-long-period/period-4.webp",
           "fullWidth": 1000,
