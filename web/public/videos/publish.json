@@ -8544,7 +8544,7 @@
       "group": "itsa",
       "publish": true,
       "pipelineVersion": 13,
-      "sourceRun": 51966984955,
+      "sourceRun": 52403502499,
       "sourceArtifact": "video-itsa-uk-property-year-ci",
       "videoFile": "target/videos/video-itsa-uk-property-year-ci/itsa-uk-property-year.mp4",
       "captionFile": "target/videos/video-itsa-uk-property-year-ci/itsa-uk-property-year.vtt",
@@ -8580,7 +8580,7 @@
       },
       "tags": ["DIY Accounting", "UK property income", "landlord", "MTD Income Tax", "quarterly update", "HMRC"],
       "categoryId": "27",
-      "videoId": "wK0VAbiY6PY",
+      "videoId": "E98bI-qE6Hc",
       "walkthrough": [
         {
           "scene": "file-uk-property-quarter",
@@ -8952,31 +8952,30 @@
           "label": "A sandbox preview"
         },
         {
-          "startSeconds": 20,
+          "startSeconds": 21,
           "label": "File a quarter"
         },
         {
-          "startSeconds": 154,
+          "startSeconds": 164,
           "label": "What's filed so far"
         },
         {
-          "startSeconds": 190,
+          "startSeconds": 207,
           "label": "Open it"
         },
         {
-          "startSeconds": 216,
+          "startSeconds": 237,
           "label": "Correct it"
         },
         {
-          "startSeconds": 319,
+          "startSeconds": 351,
           "label": "Year end: annual submission"
         },
         {
-          "startSeconds": 429,
+          "startSeconds": 476,
           "label": "Year end: adjustable summary"
         }
-      ],
-      "awaitingRecording": true
+      ]
     },
     {
       "id": "itsa-annual-from-book",
