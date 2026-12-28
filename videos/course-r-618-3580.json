@@ -2871,8 +2871,8 @@
         {
           "action": "sheetCell",
           "cell": "Apr!A12",
-          "caption": "This is {{text:L6/Financialaccounts.xlsx!OpenAccounts!E2}} as it registers for VAT. Its year ends on {{day:L6/Financialaccounts.xlsx!TrialBalance!EJ1}}.",
-          "headline": "The company registers for VAT",
+          "caption": "This is {{text:L6/Financialaccounts.xlsx!OpenAccounts!E2}} once it is registered for VAT. Its year ends on {{day:L6/Financialaccounts.xlsx!TrialBalance!EJ1}}.",
+          "headline": "Now registered for VAT",
           "keyWord": "VAT",
           "crop": {
             "cells": "Apr!A2:H16"
