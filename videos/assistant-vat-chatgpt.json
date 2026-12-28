@@ -82,6 +82,11 @@
           "testPass": true
         },
         {
+          "action": "picture",
+          "file": "videos/assets/assistant-vat/chatgpt-1.png",
+          "note": "The recording starts on the chat, not on the Bundles page."
+        },
+        {
           "action": "hold",
           "ms": 500
         }

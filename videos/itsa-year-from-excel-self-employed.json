@@ -180,11 +180,19 @@
           "then": "Enter"
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Mar!B12",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Sales.xlsx in the folder of your package."
+          "instruction": "Save Sales.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Mar!A1:G8"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -371,11 +379,19 @@
           "then": "Enter"
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Mar!B12",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Purchases.xlsx in the folder of your package."
+          "instruction": "Save Purchases.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Mar!A1:G8"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -569,11 +585,19 @@
           }
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Mar!B12",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Bank.xlsx in the folder of your package."
+          "instruction": "Save Bank.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Mar!A1:F8"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -671,11 +695,19 @@
           }
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Schedule!C46",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Fixedassets.xlsx in the folder of your package."
+          "instruction": "Save Fixedassets.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Schedule!A59:Q72"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -986,12 +1018,22 @@
           "instruction": "Tick the box to confirm that the figures match your records."
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#itsaCheckFileBtn",
           "caption": "File it with HMRC.",
           "headline": "File the year's figures",
           "keyWord": "File",
           "instruction": "Choose File quarterly update on the check page."
+        },
+        {
+          "action": "click",
+          "target": "#itsaCheckFileBtn"
+        },
+        {
+          "action": "await",
+          "until": "#selfEmploymentPeriodResults",
+          "label": "Sending the year's figures",
+          "timeoutMs": 60000
         },
         {
           "action": "await",
@@ -1132,12 +1174,22 @@
           "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#itsaCheckFileBtn",
           "caption": "File the annual submission.",
           "headline": "File the annual submission",
           "keyWord": "annual",
           "instruction": "Choose File annual submission."
+        },
+        {
+          "action": "click",
+          "target": "#itsaCheckFileBtn"
+        },
+        {
+          "action": "await",
+          "until": "#annualSubmissionResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000
         },
         {
           "action": "await",
@@ -1342,12 +1394,22 @@
           "ms": 700
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#submitDeclarationBtn",
           "caption": "File the return for the whole year.",
           "headline": "File the whole year",
           "keyWord": "File",
           "instruction": "Choose Submit final declaration."
+        },
+        {
+          "action": "click",
+          "target": "#submitDeclarationBtn"
+        },
+        {
+          "action": "await",
+          "until": "#finalDeclarationResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000
         },
         {
           "action": "await",

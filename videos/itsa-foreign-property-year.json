@@ -222,7 +222,7 @@
         },
         {
           "action": "testScenario",
-          "value": "NOT_FOUND"
+          "value": ""
         },
         {
           "action": "click",
@@ -353,8 +353,8 @@
           "until": "#annualSubmissionResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC accepts the annual submission.",
-          "headline": "HMRC accepts the year",
+          "caption": "HMRC's sandbox accepts the annual submission.",
+          "headline": "The sandbox accepts it",
           "keyWord": "accepts"
         },
         {
@@ -493,9 +493,9 @@
         {
           "action": "click",
           "target": "#itsaCheckFileBtn",
-          "caption": "Send it. HMRC keeps its figures for the year.",
-          "headline": "Send it to HMRC",
-          "keyWord": "HMRC",
+          "caption": "Send it. The sandbox keeps its figures for the year.",
+          "headline": "Send it to the sandbox",
+          "keyWord": "sandbox",
           "instruction": "Choose the button that tells HMRC there is nothing to adjust."
         },
         {

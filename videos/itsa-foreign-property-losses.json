@@ -353,10 +353,10 @@
           "until": "#lossesResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC accepts the claim.",
-          "headline": "HMRC accepts the claim",
-          "keyWord": "claim",
-          "instruction": "Read the result to check that HMRC accepted the claim."
+          "caption": "HMRC's sandbox accepts the claim.",
+          "headline": "The sandbox accepts it",
+          "keyWord": "accepts",
+          "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "action": "point",
@@ -376,7 +376,7 @@
           "action": "point",
           "scrollTo": "#lossesCopy .customer-copy-section:nth-of-type(2)",
           "target": "#lossesCopy .customer-copy-section:nth-of-type(2)",
-          "caption": "The loss HMRC holds for next year is on the record, ready to keep.",
+          "caption": "The loss the sandbox holds for next year is on the record, ready to keep.",
           "headline": "Keep this copy",
           "keyWord": "keep",
           "dwellMs": 600,

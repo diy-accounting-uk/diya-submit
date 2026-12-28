@@ -2,7 +2,7 @@
   "$schema": "./scene-script.schema.json",
   "name": "course-r-618-3580",
   "title": "Preparing Financial Statements: the AAT unit R/618/3580 in nine lessons",
-  "description": "The nine lessons of the AAT Level 3 unit Financial Accounting: Preparing Financial Statements (R/618/3580), on the records of a cheese shop: accounting principles, a director's loan, non-current assets bought and sold, depreciation, period end adjustments, the extended trial balance, the accounts of sole traders and partnerships, profitability ratios and incomplete records. The workbooks are shown in Collabora Online, which runs the real .xlsx files. The course is mapped to AAT's learning outcomes; AAT has not written or approved it.",
+  "description": "The nine lessons of the AAT Level 3 unit Financial Accounting: Preparing Financial Statements (R/618/3580), on the records of five cheese shops: accounting principles, a director's loan, non-current assets bought and sold, depreciation, period end adjustments, the extended trial balance, the accounts of sole traders and partnerships, profitability ratios and incomplete records. The workbooks are shown in Collabora Online, which runs the real .xlsx files. The course is mapped to AAT's learning outcomes; AAT has not written or approved it.",
   "auth": "none",
   "environments": ["simulator"],
   "pages": [
@@ -104,7 +104,7 @@
         {
           "action": "sheetPoint",
           "cell": "PubP&L!C7",
-          "caption": "Each lesson takes one learning outcome, on the records of a cheese shop.",
+          "caption": "Each lesson takes one learning outcome. The records are those of five cheese shops.",
           "headline": "One lesson for each outcome",
           "keyWord": "lesson",
           "crop": {
@@ -178,7 +178,7 @@
           "action": "sheetType",
           "text": "{{date:L5/Sales.xlsx!Apr!A5}}",
           "then": "Tab",
-          "caption": "The shop's first week of the year ends on {{day:L5/Sales.xlsx!Apr!A5}}.",
+          "caption": "This is the first shop, a small company. Its first week of the year ends on {{day:L5/Sales.xlsx!Apr!A5}}.",
           "headline": "The first week's sales",
           "keyWord": "sales",
           "instruction": "Enter the week's sales on the first row of the Apr sheet in Sales.xlsx.",
@@ -415,7 +415,7 @@
           "action": "sheetType",
           "text": "{{date:L7/Currentaccount.xlsx!Apr!S8}}",
           "then": "Tab",
-          "caption": "On {{day:L7/Currentaccount.xlsx!Apr!S8}} the director draws money from the bank.",
+          "caption": "This is the second shop, a larger company. On {{day:L7/Currentaccount.xlsx!Apr!S8}} its director draws money.",
           "headline": "The director draws money",
           "keyWord": "director",
           "instruction": "Enter the payment on the right of the Apr sheet in Currentaccount.xlsx.",
@@ -586,7 +586,7 @@
         {
           "action": "sheetCell",
           "cell": "Oct!A5",
-          "caption": "The company replaces its van. A van is an asset. Its insurance is a cost of the year.",
+          "caption": "The second shop replaces its van. A van is an asset. Its insurance is a cost of the year.",
           "headline": "An asset, or a cost",
           "keyWord": "asset",
           "crop": {
@@ -887,7 +887,7 @@
           "headline": "The fixed assets register",
           "keyWord": "register",
           "crop": {
-            "cells": "Schedule!B43:K57"
+            "cells": "Schedule!B1:K57"
           }
         },
         {
@@ -897,7 +897,7 @@
           "headline": "Written down to nil",
           "keyWord": "nil",
           "crop": {
-            "cells": "Schedule!B43:K57"
+            "cells": "Schedule!B1:K57"
           }
         },
         {
@@ -911,7 +911,7 @@
           "headline": "Profit on disposal",
           "keyWord": "Profit",
           "crop": {
-            "cells": "Schedule!Q43:Z57"
+            "cells": "Schedule!Q1:Z57"
           }
         },
         {
@@ -925,7 +925,7 @@
           "headline": "The new van joins",
           "keyWord": "new",
           "crop": {
-            "cells": "Schedule!B96:K110"
+            "cells": "Schedule!B1:K110"
           }
         }
       ]
@@ -985,7 +985,7 @@
           "action": "sheetType",
           "text": "{{date:L7/Purchases.xlsx!May!A10}}",
           "then": "Tab",
-          "caption": "On {{day:L7/Purchases.xlsx!May!A10}} the shop buys a refrigerated counter and a cold room.",
+          "caption": "On {{day:L7/Purchases.xlsx!May!A10}} the second shop buys a refrigerated counter and a cold room.",
           "headline": "A refrigerated counter",
           "keyWord": "counter",
           "instruction": "Enter the purchase on the May sheet in Purchases.xlsx.",
@@ -1098,7 +1098,7 @@
           "keyWord": "Schedule",
           "instruction": "Open the Schedule sheet of Fixedassets.xlsx.",
           "crop": {
-            "cells": "Schedule!B59:K75"
+            "cells": "Schedule!B1:K75"
           }
         },
         {
@@ -1108,7 +1108,7 @@
           "headline": "The depreciation rate",
           "keyWord": "rate",
           "crop": {
-            "cells": "Schedule!B59:K75"
+            "cells": "Schedule!B1:K75"
           }
         },
         {
@@ -1118,7 +1118,7 @@
           "headline": "A charge of {{pounds:L7/Fixedassets.xlsx!Schedule!I67}}",
           "keyWord": "charge",
           "crop": {
-            "cells": "Schedule!B59:K75"
+            "cells": "Schedule!B1:K75"
           }
         },
         {
@@ -1128,7 +1128,7 @@
           "headline": "The value at the year end",
           "keyWord": "value",
           "crop": {
-            "cells": "Schedule!B59:K75"
+            "cells": "Schedule!B1:K75"
           }
         }
       ]
@@ -1218,7 +1218,7 @@
         {
           "action": "sheetCell",
           "cell": "Journals!A19",
-          "caption": "The year end needs adjustments. Each one is a journal: a debit and an equal credit.",
+          "caption": "The second shop's year end needs journals. Each one is a debit and an equal credit.",
           "headline": "Journals at the year end",
           "keyWord": "Journals",
           "instruction": "Open the Journals sheet of Financialaccounts.xlsx.",
@@ -1596,7 +1596,7 @@
         {
           "action": "sheetCell",
           "cell": "Mar!A6",
-          "caption": "Enter the last month's lines first. Then read the trial balance and the accounts.",
+          "caption": "Enter the second shop's last month first. Then read the trial balance and the accounts.",
           "headline": "The last month's lines",
           "keyWord": "last",
           "crop": {
@@ -2174,7 +2174,7 @@
         {
           "action": "sheetCell",
           "cell": "PubBalSht!E12",
-          "caption": "The balance sheet takes the bank and the cash together: {{pounds:L7/Financialaccounts.xlsx!PubBalSht!E12}}.",
+          "caption": "The balance sheet takes the bank and the cash together, to the nearest pound.",
           "headline": "The balance sheet",
           "keyWord": "sheet",
           "crop": {
@@ -2246,7 +2246,7 @@
           "action": "sheetType",
           "text": "{{date:L2/Bank.xlsx!Apr!A7}}",
           "then": "Tab",
-          "caption": "The month's receipts go in first.",
+          "caption": "The third shop is a sole trader's. Its receipts for the month go in first.",
           "headline": "The month's receipts",
           "keyWord": "receipts",
           "instruction": "Enter the receipts on the left of the Apr sheet in Bank.xlsx.",
@@ -2731,7 +2731,7 @@
           "action": "sheetType",
           "text": "{{date:L6/Sales.xlsx!Apr!A12}}",
           "then": "Tab",
-          "caption": "The week ends on {{day:L6/Sales.xlsx!Apr!A12}}.",
+          "caption": "This is the fourth shop, a company. The week ends on {{day:L6/Sales.xlsx!Apr!A12}}.",
           "headline": "The week's sales",
           "keyWord": "sales",
           "instruction": "Enter the sales on the Apr sheet in Sales.xlsx.",
@@ -3027,8 +3027,8 @@
         {
           "action": "sheetCell",
           "cell": "PubP&L!F49",
-          "caption": "Take off the running costs and the profit before tax is {{pounds:L6/Financialaccounts.xlsx!PubP&L!F49}}.",
-          "headline": "Net profit of {{pounds:L6/Financialaccounts.xlsx!PubP&L!F49}}",
+          "caption": "Take off the running costs. This is the profit before tax, to the nearest pound.",
+          "headline": "The net profit",
           "keyWord": "Net"
         },
         {
@@ -3088,7 +3088,7 @@
         {
           "action": "sheetCell",
           "cell": "PurchasesApr!A7",
-          "caption": "With incomplete records, rebuild the year from what there is: start with the bank statement.",
+          "caption": "The fifth shop is a sole trader's. It kept a paper bank statement and till rolls only.",
           "headline": "Start with the bank statement",
           "keyWord": "bank",
           "crop": {
@@ -3099,7 +3099,7 @@
           "action": "sheetType",
           "text": "{{date:L1!PurchasesApr!A7}}",
           "then": "Tab",
-          "caption": "The statement shows a payment on {{day:L1!PurchasesApr!A7}}.",
+          "caption": "Rebuild the year from the paper statement. It has a payment on {{day:L1!PurchasesApr!A7}}.",
           "headline": "A payment on the statement",
           "keyWord": "payment",
           "instruction": "Enter each payment on the statement as a purchase on the PurchasesApr sheet.",
@@ -3213,7 +3213,7 @@
         {
           "action": "sheetCell",
           "cell": "SalesApr!A5",
-          "caption": "The takings come from the statement and the till.",
+          "caption": "The takings come from the paper statement and the till rolls.",
           "headline": "The takings",
           "keyWord": "takings",
           "instruction": "Enter the takings on the SalesApr sheet.",

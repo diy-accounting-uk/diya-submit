@@ -361,10 +361,10 @@
           "until": "#lossesResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC accepts the claim.",
-          "headline": "HMRC accepts the claim",
-          "keyWord": "claim",
-          "instruction": "Read the result to check that HMRC accepted the claim."
+          "caption": "HMRC's sandbox accepts the claim.",
+          "headline": "The sandbox accepts it",
+          "keyWord": "accepts",
+          "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "action": "point",
