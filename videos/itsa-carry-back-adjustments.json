@@ -159,7 +159,7 @@
         {
           "action": "await",
           "until": ".developer-mode-toggle",
-          "label": "Waiting for the developer mode toggle"
+          "label": "Opening the activities"
         },
         {
           "action": "click",
@@ -279,7 +279,7 @@
         {
           "action": "fill",
           "target": "#previousYearGeneralIncome",
-          "value": "150"
+          "value": "5000"
         },
         {
           "action": "click",
@@ -290,6 +290,11 @@
           "until": "#lossesResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000
+        },
+        {
+          "action": "goto",
+          "url": "/hmrc/itsa/taxLiabilityAdjustments.html",
+          "waitFor": "#itsaAdjustmentsLoadForm"
         }
       ]
     },
@@ -302,12 +307,14 @@
           "action": "goto",
           "url": "/hmrc/itsa/taxLiabilityAdjustments.html",
           "waitFor": "#itsaAdjustmentsLoadForm",
-          "caption": "This is the second half of a carry-back claim.",
+          "caption": "This is the second half of a carry-back claim. The first half recorded a loss of £5,000.",
           "headline": "The second half",
           "keyWord": "second",
           "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard."
         },
-        { "action": "callToAction" },
+        {
+          "action": "callToAction"
+        },
         {
           "action": "type",
           "target": "#nino",
@@ -319,7 +326,7 @@
           "action": "select",
           "target": "#taxYear",
           "value": "2026-27",
-          "caption": "The earlier tax year the claim decreases.",
+          "caption": "Choose the earlier tax year, which the loss goes back to.",
           "headline": "The earlier tax year",
           "keyWord": "earlier",
           "instruction": "Choose the earlier tax year in the Tax year the claim decreases list."
@@ -349,9 +356,9 @@
         {
           "action": "click",
           "target": "#showEarlierYearBtn",
-          "caption": "Retrieve HMRC's own calculation for that year.",
-          "headline": "HMRC's own figure",
-          "keyWord": "figure",
+          "caption": "Retrieve the sandbox's calculation for that year.",
+          "headline": "That year's calculation",
+          "keyWord": "calculation",
           "instruction": "Choose Show that year's calculated liability."
         },
         {
@@ -372,16 +379,20 @@
         {
           "action": "fill",
           "target": "#incomeTax",
-          "value": "150",
-          "caption": "Enter what the carry-back claim saves in Income Tax.",
+          "value": "2250",
+          "caption": "At 45%, the £5,000 loss saves £2,250 of Income Tax.",
           "headline": "What the claim saves",
           "keyWord": "saves",
-          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease."
+          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease. A £5,000 loss saves £2,250 at 45%."
         },
         {
           "action": "fill",
           "target": "#class4",
-          "value": "40"
+          "value": "100",
+          "caption": "At 2%, it saves £100 of Class 4 National Insurance.",
+          "headline": "Class 4 as well",
+          "keyWord": "Class",
+          "instruction": "Enter the Class 4 National Insurance that the claim saves. A £5,000 loss saves £100 at 2%."
         },
         {
           "action": "fill",
@@ -417,9 +428,9 @@
           "action": "point",
           "target": "#checkPage .review-table",
           "dwellMs": 900,
-          "caption": "What the claim takes off the earlier year. Nothing has gone to HMRC yet.",
-          "headline": "What the claim takes off",
-          "keyWord": "claim",
+          "caption": "What the claim saves, worked out from the earlier year. Nothing has gone to HMRC yet.",
+          "headline": "What the claim saves",
+          "keyWord": "saves",
           "instruction": "Check each decrease. HMRC gets nothing until you file from this page.",
           "headlineBeside": true
         },
@@ -445,10 +456,10 @@
           "until": "#adjustmentsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC's sandbox accepts the adjustment and credits this year's liability.",
-          "headline": "Liability now credited",
-          "keyWord": "credited",
-          "instruction": "Read the result to check that the sandbox accepted the adjustment and credited the year."
+          "caption": "HMRC's sandbox accepts the adjustment.",
+          "headline": "Adjustment accepted",
+          "keyWord": "accepted",
+          "instruction": "Read the result to check that the sandbox accepted the adjustment."
         },
         {
           "action": "point",
@@ -486,9 +497,15 @@
           "action": "hold",
           "ms": 1200
         },
-        { "action": "nextVideo" },
-        { "action": "subscribeAsk" },
-        { "action": "endCard" }
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
       ]
     }
   ]
