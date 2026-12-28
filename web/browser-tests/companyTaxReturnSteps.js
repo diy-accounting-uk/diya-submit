@@ -117,6 +117,7 @@ const LONG_COMPUTATION_LINES = {
   depreciation: 6000,
   amortisation: 0,
   entertaining: 0,
+  lossOnAssetsSold: 0,
   donations: 2000,
   adjustedProfitBeforeAccountingPeriodAdjustments: 127000,
   totalCapitalAllowances: 13800,
