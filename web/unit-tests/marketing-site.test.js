@@ -631,7 +631,7 @@ describe("affiliates section", () => {
       long: posts.long,
       pass: publicFile("passes/generate-digital.page.js"),
       application: publicFile("bundles.html"),
-      earnings: publicFile("bundles.page.js"),
+      earnings: publicFile("lib/generated-passes.js"),
     };
     for (const [place, words] of Object.entries(places)) {
       expect(words.replace(/\s+/g, " ").includes(sentence), place).toBe(!referrals.ledger.payCash);

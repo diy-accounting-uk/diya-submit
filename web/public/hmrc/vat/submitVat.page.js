@@ -7,295 +7,7 @@ const siteText = (id, english, values) =>
     ? window.siteText(id, english, values)
     : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
-// Strip commas from numeric input (thousands separators like "1,234.56" → "1234.56")
-function stripCommas(value) {
-  return String(value).replace(/,/g, "");
-}
-
-// Auto-calculation functions for 9-box VAT return
-function calculateTotalVatDue() {
-  const box1 = parseFloat(stripCommas(document.getElementById("vatDueSales").value)) || 0;
-  const box2 = parseFloat(stripCommas(document.getElementById("vatDueAcquisitions").value)) || 0;
-  const total = Math.round((box1 + box2) * 100) / 100;
-  document.getElementById("totalVatDue").value = total.toFixed(2);
-  calculateNetVatDue();
-}
-
-function calculateNetVatDue() {
-  const box3 = parseFloat(stripCommas(document.getElementById("totalVatDue").value)) || 0;
-  const box4 = parseFloat(stripCommas(document.getElementById("vatReclaimedCurrPeriod").value)) || 0;
-  const net = Math.round(Math.abs(box3 - box4) * 100) / 100;
-  document.getElementById("netVatDue").value = net.toFixed(2);
-}
-
-// VAT field validation constants (matching HMRC API spec)
-const VAT_MONETARY_MIN = -9999999999999.99;
-const VAT_MONETARY_MAX = 9999999999999.99;
-const NET_VAT_DUE_MIN = 0;
-const NET_VAT_DUE_MAX = 99999999999.99;
-const VAT_WHOLE_MIN = -9999999999999;
-const VAT_WHOLE_MAX = 9999999999999;
-
-// While true, validation answers without touching the field error messages
-let validationQuiet = false;
-
-// While an array, the box checks add their problems to it instead of writing them beside the fields
-let errorSink = null;
-
-// Show field-level error message
-function showFieldError(fieldId, message) {
-  const field = document.getElementById(fieldId);
-  if (!field || validationQuiet) return;
-  if (errorSink) {
-    errorSink.push({ input: field, message, passes: () => boxPasses(fieldId) });
-    return;
-  }
-
-  // Remove existing error
-  clearFieldError(fieldId);
-
-  // Add error styling to field
-  field.classList.add("input--error");
-  field.setAttribute("aria-invalid", "true");
-
-  // Create and insert error message
-  const errorId = `${fieldId}-error`;
-  const errorEl = document.createElement("p");
-  errorEl.id = errorId;
-  errorEl.className = "error-message";
-  const hiddenLabel = document.createElement("span");
-  hiddenLabel.className = "visually-hidden";
-  hiddenLabel.textContent = siteText("vat-submit.error-prefix", "Error:");
-  errorEl.append(hiddenLabel, ` ${message}`);
-
-  // Update aria-describedby
-  const existingDescribedBy = field.getAttribute("aria-describedby") || "";
-  if (!existingDescribedBy.includes(errorId)) {
-    field.setAttribute("aria-describedby", `${existingDescribedBy} ${errorId}`.trim());
-  }
-
-  // Insert error after the input wrapper or input itself
-  const wrapper = field.closest(".input-prefix") || field;
-  wrapper.insertAdjacentElement("afterend", errorEl);
-}
-
-// Clear field-level error message
-function clearFieldError(fieldId) {
-  const field = document.getElementById(fieldId);
-  if (!field || validationQuiet) return;
-
-  field.classList.remove("input--error");
-  field.removeAttribute("aria-invalid");
-
-  const errorId = `${fieldId}-error`;
-  const errorEl = document.getElementById(errorId);
-  if (errorEl) errorEl.remove();
-
-  // Clean up aria-describedby
-  const describedBy = field.getAttribute("aria-describedby") || "";
-  field.setAttribute("aria-describedby", describedBy.replace(errorId, "").trim());
-}
-
-// The name of each box that a validation message gives.
-const BOX_NAMES = {
-  vatDueSales: siteText("vat-submit.box-name-1", "VAT due on sales"),
-  vatDueAcquisitions: siteText("vat-submit.box-name-2", "VAT due on acquisitions"),
-  vatReclaimedCurrPeriod: siteText("vat-submit.box-name-4", "VAT reclaimed"),
-  totalValueSalesExVAT: siteText("vat-submit.box-name-6", "total value of sales"),
-  totalValuePurchasesExVAT: siteText("vat-submit.box-name-7", "total value of purchases"),
-  totalValueGoodsSuppliedExVAT: siteText("vat-submit.box-name-8", "total value of goods supplied to EU"),
-  totalAcquisitionsExVAT: siteText("vat-submit.box-name-9", "total acquisitions from EU"),
-};
-
-// The message for an empty box, one whole sentence a box, because the Welsh object after "Nodwch"
-// takes a soft mutation ("Nodwch gyfanswm") that the box name keeps after "ar gyfer".
-const ENTER_BOX = {
-  vatDueSales: () => siteText("vat-submit.enter-box-1", "Enter the VAT due on sales"),
-  vatDueAcquisitions: () => siteText("vat-submit.enter-box-2", "Enter the VAT due on acquisitions"),
-  vatReclaimedCurrPeriod: () => siteText("vat-submit.enter-box-4", "Enter the VAT reclaimed"),
-  totalValueSalesExVAT: () => siteText("vat-submit.enter-box-6", "Enter the total value of sales"),
-  totalValuePurchasesExVAT: () => siteText("vat-submit.enter-box-7", "Enter the total value of purchases"),
-  totalValueGoodsSuppliedExVAT: () => siteText("vat-submit.enter-box-8", "Enter the total value of goods supplied to EU"),
-  totalAcquisitionsExVAT: () => siteText("vat-submit.enter-box-9", "Enter the total acquisitions from EU"),
-};
-
-// Validate VAT monetary amount (boxes 1-4)
-function validateVatMonetaryAmount(value, fieldId, fieldLabel) {
-  const strValue = stripCommas(String(value).trim());
-  if (strValue === "") {
-    showFieldError(fieldId, ENTER_BOX[fieldId]());
-    return false;
-  }
-
-  const num = parseFloat(strValue);
-  if (isNaN(num)) {
-    showFieldError(fieldId, siteText("vat-submit.valid-number", "Enter a valid number for {label}", { label: fieldLabel }));
-    return false;
-  }
-
-  if (num < VAT_MONETARY_MIN || num > VAT_MONETARY_MAX) {
-    showFieldError(
-      fieldId,
-      siteText("vat-submit.range-pence", "{label} must be between £-9,999,999,999,999.99 and £9,999,999,999,999.99", { label: fieldLabel }),
-    );
-    return false;
-  }
-
-  const decimalParts = strValue.split(".");
-  if (decimalParts[1] && decimalParts[1].length > 2) {
-    showFieldError(fieldId, siteText("vat-submit.two-decimals", "{label} must have no more than 2 decimal places", { label: fieldLabel }));
-    return false;
-  }
-
-  clearFieldError(fieldId);
-  return true;
-}
-
-// Validate net VAT due (box 5)
-function validateNetVatDue(value, fieldId) {
-  const num = parseFloat(stripCommas(value));
-  if (isNaN(num)) {
-    showFieldError(fieldId, siteText("vat-submit.net-valid", "Net VAT due must be a valid number"));
-    return false;
-  }
-
-  if (num < NET_VAT_DUE_MIN) {
-    showFieldError(
-      fieldId,
-      siteText("vat-submit.net-positive", "Net VAT due must be a positive value (calculated as absolute difference)"),
-    );
-    return false;
-  }
-
-  if (num > NET_VAT_DUE_MAX) {
-    showFieldError(fieldId, siteText("vat-submit.net-max", "Net VAT due must be £99,999,999,999.99 or less"));
-    return false;
-  }
-
-  clearFieldError(fieldId);
-  return true;
-}
-
-// Validate whole pound amount (boxes 6-9)
-function validateVatWholeAmount(value, fieldId, fieldLabel) {
-  const strValue = stripCommas(String(value).trim());
-  if (strValue === "") {
-    showFieldError(fieldId, ENTER_BOX[fieldId]());
-    return false;
-  }
-
-  const num = parseFloat(strValue);
-  if (isNaN(num)) {
-    showFieldError(fieldId, siteText("vat-submit.valid-number", "Enter a valid number for {label}", { label: fieldLabel }));
-    return false;
-  }
-
-  if (!Number.isInteger(num)) {
-    showFieldError(fieldId, siteText("vat-submit.whole-pounds", "{label} must be a whole number without pence", { label: fieldLabel }));
-    return false;
-  }
-
-  if (num < VAT_WHOLE_MIN || num > VAT_WHOLE_MAX) {
-    showFieldError(
-      fieldId,
-      siteText("vat-submit.range-whole", "{label} must be between £-9,999,999,999,999 and £9,999,999,999,999", { label: fieldLabel }),
-    );
-    return false;
-  }
-
-  clearFieldError(fieldId);
-  return true;
-}
-
-// Validate all 9-box fields
-function validateAll9BoxFields() {
-  let isValid = true;
-
-  // Boxes 1-4: monetary amounts with 2 decimal places
-  isValid = validateVatMonetaryAmount(document.getElementById("vatDueSales").value, "vatDueSales", BOX_NAMES.vatDueSales) && isValid;
-
-  isValid =
-    validateVatMonetaryAmount(document.getElementById("vatDueAcquisitions").value, "vatDueAcquisitions", BOX_NAMES.vatDueAcquisitions) &&
-    isValid;
-
-  isValid =
-    validateVatMonetaryAmount(
-      document.getElementById("vatReclaimedCurrPeriod").value,
-      "vatReclaimedCurrPeriod",
-      BOX_NAMES.vatReclaimedCurrPeriod,
-    ) && isValid;
-
-  // Box 5: net VAT due (calculated, but validate anyway)
-  isValid = validateNetVatDue(document.getElementById("netVatDue").value, "netVatDue") && isValid;
-
-  // Boxes 6-9: whole pound amounts
-  isValid =
-    validateVatWholeAmount(document.getElementById("totalValueSalesExVAT").value, "totalValueSalesExVAT", BOX_NAMES.totalValueSalesExVAT) &&
-    isValid;
-
-  isValid =
-    validateVatWholeAmount(
-      document.getElementById("totalValuePurchasesExVAT").value,
-      "totalValuePurchasesExVAT",
-      BOX_NAMES.totalValuePurchasesExVAT,
-    ) && isValid;
-
-  isValid =
-    validateVatWholeAmount(
-      document.getElementById("totalValueGoodsSuppliedExVAT").value,
-      "totalValueGoodsSuppliedExVAT",
-      BOX_NAMES.totalValueGoodsSuppliedExVAT,
-    ) && isValid;
-
-  isValid =
-    validateVatWholeAmount(
-      document.getElementById("totalAcquisitionsExVAT").value,
-      "totalAcquisitionsExVAT",
-      BOX_NAMES.totalAcquisitionsExVAT,
-    ) && isValid;
-
-  return isValid;
-}
-
-// Whether one box now meets its rules, checked without writing beside the field.
-function boxPasses(fieldId) {
-  const value = document.getElementById(fieldId).value;
-  validationQuiet = true;
-  try {
-    if (fieldId === "netVatDue") return validateNetVatDue(value, fieldId);
-    if (["vatDueSales", "vatDueAcquisitions", "vatReclaimedCurrPeriod"].includes(fieldId)) {
-      return validateVatMonetaryAmount(value, fieldId, BOX_NAMES[fieldId]);
-    }
-    return validateVatWholeAmount(value, fieldId, BOX_NAMES[fieldId]);
-  } finally {
-    validationQuiet = false;
-  }
-}
-
-function boxesAreValid() {
-  validationQuiet = true;
-  try {
-    return validateAll9BoxFields();
-  } finally {
-    validationQuiet = false;
-  }
-}
-
-// Collect 9-box VAT data from form
-function collect9BoxData() {
-  return {
-    vatDueSales: parseFloat(stripCommas(document.getElementById("vatDueSales").value)) || 0,
-    vatDueAcquisitions: parseFloat(stripCommas(document.getElementById("vatDueAcquisitions").value)) || 0,
-    totalVatDue: parseFloat(stripCommas(document.getElementById("totalVatDue").value)) || 0,
-    vatReclaimedCurrPeriod: parseFloat(stripCommas(document.getElementById("vatReclaimedCurrPeriod").value)) || 0,
-    netVatDue: parseFloat(stripCommas(document.getElementById("netVatDue").value)) || 0,
-    totalValueSalesExVAT: Math.round(parseFloat(stripCommas(document.getElementById("totalValueSalesExVAT").value)) || 0),
-    totalValuePurchasesExVAT: Math.round(parseFloat(stripCommas(document.getElementById("totalValuePurchasesExVAT").value)) || 0),
-    totalValueGoodsSuppliedExVAT: Math.round(parseFloat(stripCommas(document.getElementById("totalValueGoodsSuppliedExVAT").value)) || 0),
-    totalAcquisitionsExVAT: Math.round(parseFloat(stripCommas(document.getElementById("totalAcquisitionsExVAT").value)) || 0),
-    finalised: true,
-  };
-}
+const { stripCommas, calculateTotalVatDue, boxProblems, boxesAreValid, collect9BoxData, watchBoxes } = window.vatNineBoxes;
 
 // Form submission handler
 async function validateAndSubmitForm(event) {
@@ -377,12 +89,7 @@ async function validateAndSubmitForm(event) {
     errors.push({ input: periodInput, message: offReason, passes: () => submitOffReason() === "" });
   }
 
-  errorSink = errors;
-  try {
-    if (!unfilled) validateAll9BoxFields();
-  } finally {
-    errorSink = null;
-  }
+  if (!unfilled) errors.push(...boxProblems());
 
   const boxInputIds = ["vatDueSales", "vatDueAcquisitions", "vatReclaimedCurrPeriod"];
   if (errors.some((error) => boxInputIds.includes(error.input.id))) {
@@ -654,13 +361,6 @@ async function submitVatWithCalculatedHeaders(vatNumber, vatData, hmrcGrantId) {
   return await submitVat(vatNumber, vatData, hmrcGrantId, govClientHeaders, runFraudPreventionHeaderValidation, allowSyntheticObligations);
 }
 
-function setReceiptReference(elementId, value) {
-  const reference = document.getElementById(elementId);
-  const hasValue = value !== undefined && value !== null && String(value).trim() !== "";
-  reference.textContent = hasValue ? String(value).trim() : "";
-  reference.closest(".receipt-item").style.display = hasValue ? "" : "none";
-}
-
 // The nine boxes as a statement of the person's records (lib/vat-statement.js).
 // One load of the module, so its calls run in the order the page makes them.
 let vatStatementLoad;
@@ -900,181 +600,10 @@ function formatReceiptDate(isoDate) {
   return HmrcDisplayFormat.dateText(parsed, { utc: true });
 }
 
-// Where the figures came from, as the return was sent: the same line the receipts page shows.
-async function showFillSource(fillSource) {
-  (await vatStatement()).showFiledRecords(fillSource);
-  const { vatDaysOutsideText, vatFillSourceText, vatNotRefundsText } = await import("../../lib/vat-return-record.js");
-  const rows = {
-    filedFillSource: vatFillSourceText(fillSource, formatReceiptDate),
-    filedDaysOutside: vatDaysOutsideText(fillSource, formatReceiptDate),
-    filedNotRefunds: vatNotRefundsText(fillSource),
-  };
-  Object.entries(rows).forEach(([id, text]) => {
-    document.getElementById(id).textContent = text;
-    document.getElementById(`${id}Item`).style.display = text ? "" : "none";
-  });
-}
-
-async function showFiledFigures(filed) {
-  const { VAT_BOXES, vatBoxPounds } = await import("../../lib/vat-box-labels.js");
-  const rows = document.getElementById("filedFigures");
-  rows.replaceChildren();
-  for (const { box, field, label } of VAT_BOXES) {
-    const raw = filed[field];
-    if (raw === undefined || raw === null || raw === "") continue;
-    const row = document.createElement("div");
-    row.className = "receipt-item";
-    const name = document.createElement("span");
-    name.textContent = siteText("vat.box-row", "Box {box}: {label}", { box, label });
-    const value = document.createElement("span");
-    value.className = "receipt-figure";
-    value.textContent = vatBoxPounds(box, raw);
-    row.append(name, value);
-    rows.appendChild(row);
-  }
-}
-
-// The period and the figures filed, from what the customer submitted, so the receipt answers
-// "which return did I just file" without opening the form again.
-function showFiledReturn(filed) {
-  const filedSection = document.getElementById("filedReturn");
-  if (!filedSection || !filed) return;
-  const period =
-    filed.periodStart && filed.periodEnd
-      ? siteText("widget.date-range", "{start} to {end}", {
-          start: formatReceiptDate(filed.periodStart),
-          end: formatReceiptDate(filed.periodEnd),
-        })
-      : "";
-  document.getElementById("filedPeriod").textContent = period;
-  document.getElementById("filedPeriodItem").style.display = period ? "" : "none";
-  document.getElementById("filedVrn").textContent = filed.vatNumber || "";
-  showFillSource(filed.fillSource);
-  showFiledFigures(filed);
-  filedSection.style.display = "";
-}
-
-// The link below the receipt opens the stored receipt of this return when the answer names it.
-// HMRC has the return and Submit holds no receipt for it: the page is the only record, or HMRC's own list is.
-function showReceiptMissing(isMissing, { formBundleNumber } = {}) {
-  const note = document.getElementById("receiptMissingNote");
-  note.hidden = !isMissing;
-  if (!isMissing) return;
-  note.textContent = formBundleNumber
-    ? siteText(
-        "vat-submit.receipt-missing",
-        "HMRC has your return, but Submit could not store the receipt. Print this page or write down the form bundle number.",
-      )
-    : siteText(
-        "vat-submit.receipt-missing-no-reference",
-        "HMRC has your return, but its form bundle number did not reach Submit, so there is no receipt. Your VAT obligations show the date HMRC received the return.",
-      );
-}
-
-function showReceiptLink(receiptId) {
-  const link = document.getElementById("receiptLink");
-  if (!link) return;
-  // A later return on the same page that names no stored receipt links all the receipts again.
-  link.dataset.allReceiptsHref ??= link.getAttribute("href");
-  link.dataset.allReceiptsText ??= link.textContent;
-  if (!receiptId) {
-    link.href = link.dataset.allReceiptsHref;
-    link.textContent = link.dataset.allReceiptsText;
-    return;
-  }
-  link.href = `../receipt/receipts.html?${new URLSearchParams({ receipt: receiptId + ".json" })}`;
-  link.textContent = siteText("vat-submit.see-this-receipt", "See this receipt");
-}
-
-// Below the receipt: the ways to pay when the return pays HMRC, with the box 5 amount, or what
-// HMRC owes when it is a repayment. Box 5 is the size of the difference, so the direction comes
-// from box 3 against box 4. The receipt is gone when the page reloads, so a payment's back page is
-// the stored receipts page. When HMRC collects by Direct Debit the panel says so in place of the
-// pay now button.
-async function showPaymentAfterReceipt(receipt, filed) {
-  let holder = document.getElementById("receiptWaysToPay");
-  if (!holder) {
-    holder = document.createElement("div");
-    holder.id = "receiptWaysToPay";
-    receiptDisplay.appendChild(holder);
-  }
-  holder.replaceChildren();
-  if (!filed?.vatNumber) return;
-  const totalVatDue = Number(filed.totalVatDue);
-  const reclaimed = Number(filed.vatReclaimedCurrPeriod);
-  const amountInPence = Math.round(Math.abs(Number(filed.netVatDue)) * 100);
-  if (!Number.isFinite(totalVatDue) || !Number.isFinite(reclaimed) || !Number.isFinite(amountInPence) || amountInPence === 0) return;
-  try {
-    const widget = await import("../../widgets/vat-ways-to-pay.js");
-    if (reclaimed > totalVatDue) {
-      if (!(await widget.isPaymentListed(widget.VAT_PAYMENT_ACTIVITY))) return;
-      const owed = document.createElement("p");
-      owed.className = "vat-repayment-owed";
-      owed.textContent = siteText("vat-submit.hmrc-owes-you", "HMRC owes you {amount}.", {
-        amount: window.formatGbp(amountInPence / 100),
-      });
-      holder.appendChild(owed);
-      return;
-    }
-    await widget.renderWaysToPay(holder, {
-      taxRegime: "Vat",
-      reference: filed.vatNumber,
-      amountInPence,
-      backPath: "hmrc/receipt/receipts.html",
-      directDebit: receipt.paymentIndicator === "DD",
-    });
-  } catch (error) {
-    console.error("The ways to pay could not be shown", error);
-  }
-}
-
+// The result of the sent return in place of the form (lib/vat-return-result.js).
 function displayReceipt(response, filed) {
-  console.log("Page display transition: Displaying receipt and hiding form", response);
-  // Hide the form
-  vatFormContainer.style.display = "none";
-  // A refusal shown before this filing is not about the return the receipt records.
-  document.getElementById("failureDetail")?.remove();
-
-  // Handle both direct receipt object and wrapped response (from module's submitVat)
-  const receipt = response.receipt ?? response;
-
-  // GA4: submit_vat_return when a VAT return is successfully submitted
-  if (typeof gtag === "function") {
-    gtag("event", "submit_vat_return", {
-      transaction_id: receipt.formBundleNumber || "",
-      fill_source: filed?.fillSource?.route || "typed",
-      value: 0,
-      currency: "GBP",
-      items: [
-        {
-          item_id: "vat-return",
-          item_name: "VAT Return",
-          price: 0,
-          currency: "GBP",
-        },
-      ],
-    });
-  }
-
-  // Format and display the processing date and the references HMRC returned. A reference
-  // HMRC did not return (a charge reference on a repayment) hides its row.
-  document.getElementById("processingDate").textContent = HmrcDisplayFormat.formatDateTime(receipt.processingDate);
-  setReceiptReference("formBundleNumber", receipt.formBundleNumber);
-  setReceiptReference("chargeRefNumber", receipt.chargeRefNumber);
-
+  window.vatReturnResult.show(response, filed, { vatStatement, dateText: formatReceiptDate });
   periodFiled = filed ? periodText(filed) : "";
-  showFiledReturn(filed);
-  showReceiptLink(response.receiptId);
-  showReceiptMissing(response.receiptMissing === true, receipt);
-  showPaymentAfterReceipt(receipt, filed);
-
-  // Show the receipt, with the way back to the form below it
-  receiptDisplay.style.display = "block";
-  const toggleButtons = document.querySelector(".form-toggle-buttons");
-  if (toggleButtons) receiptDisplay.after(toggleButtons);
-  document.getElementById("cancelRequestBtn").style.display = "none";
-  // The form that the reader pressed Submit at the foot of is gone, so the screen can stand below the whole receipt.
-  window.handoffArrival.bringIntoView(receiptDisplay.querySelector("h3"), { toStartOf: receiptDisplay });
 }
 
 // Global variables
@@ -1082,8 +611,6 @@ let submissionData = null;
 
 // DOM elements - initialized in DOMContentLoaded
 let form = null;
-let receiptDisplay = null;
-let vatFormContainer = null;
 
 // Offer HMRC's open obligations as a choice of VAT period. Needs the customer's HMRC token, so it runs
 // when the page loads with a token in place and when the VRN is entered; without a token the form
@@ -1609,9 +1136,6 @@ async function updateTokenInfo() {
 window.handleOAuthCallback = handleOAuthCallback;
 window.displayReceipt = displayReceipt;
 window.handleFormSubmission = handleFormSubmission;
-window.calculateTotalVatDue = calculateTotalVatDue;
-window.calculateNetVatDue = calculateNetVatDue;
-window.collect9BoxData = collect9BoxData;
 
 // A period date set by code fires change as a typed date does, so every part of the page that shows the
 // period (the quick entry links, the workbook picture, the obligation choice, HMRC Assist) follows it.
@@ -1670,8 +1194,6 @@ onDOMReady(async function () {
 
   // Initialize DOM element references
   form = document.getElementById("vatSubmissionForm");
-  receiptDisplay = document.getElementById("receiptDisplay");
-  vatFormContainer = document.getElementById("vatForm");
 
   const periodInputs = ["periodStart", "periodEnd"].map((id) => document.getElementById(id));
   const showPeriod = () => {
@@ -1711,53 +1233,7 @@ onDOMReady(async function () {
     document.getElementById("useBookVatNumber").addEventListener("click", useBookVatNumber);
   }
 
-  // Auto-calculation event listeners for 9-box VAT return
-  const vatDueSalesInput = document.getElementById("vatDueSales");
-  const vatDueAcquisitionsInput = document.getElementById("vatDueAcquisitions");
-  const vatReclaimedInput = document.getElementById("vatReclaimedCurrPeriod");
-  const totalValueSalesInput = document.getElementById("totalValueSalesExVAT");
-  const totalValuePurchasesInput = document.getElementById("totalValuePurchasesExVAT");
-  const totalValueGoodsSuppliedInput = document.getElementById("totalValueGoodsSuppliedExVAT");
-  const totalAcquisitionsInput = document.getElementById("totalAcquisitionsExVAT");
-
-  if (vatDueSalesInput) {
-    vatDueSalesInput.addEventListener("input", calculateTotalVatDue);
-    vatDueSalesInput.addEventListener("blur", function () {
-      validateVatMonetaryAmount(this.value, "vatDueSales", BOX_NAMES.vatDueSales);
-    });
-  }
-  if (vatDueAcquisitionsInput) {
-    vatDueAcquisitionsInput.addEventListener("input", calculateTotalVatDue);
-    vatDueAcquisitionsInput.addEventListener("blur", function () {
-      validateVatMonetaryAmount(this.value, "vatDueAcquisitions", BOX_NAMES.vatDueAcquisitions);
-    });
-  }
-  if (vatReclaimedInput) {
-    vatReclaimedInput.addEventListener("input", calculateNetVatDue);
-    vatReclaimedInput.addEventListener("blur", function () {
-      validateVatMonetaryAmount(this.value, "vatReclaimedCurrPeriod", BOX_NAMES.vatReclaimedCurrPeriod);
-    });
-  }
-  if (totalValueSalesInput) {
-    totalValueSalesInput.addEventListener("blur", function () {
-      validateVatWholeAmount(this.value, "totalValueSalesExVAT", BOX_NAMES.totalValueSalesExVAT);
-    });
-  }
-  if (totalValuePurchasesInput) {
-    totalValuePurchasesInput.addEventListener("blur", function () {
-      validateVatWholeAmount(this.value, "totalValuePurchasesExVAT", BOX_NAMES.totalValuePurchasesExVAT);
-    });
-  }
-  if (totalValueGoodsSuppliedInput) {
-    totalValueGoodsSuppliedInput.addEventListener("blur", function () {
-      validateVatWholeAmount(this.value, "totalValueGoodsSuppliedExVAT", BOX_NAMES.totalValueGoodsSuppliedExVAT);
-    });
-  }
-  if (totalAcquisitionsInput) {
-    totalAcquisitionsInput.addEventListener("blur", function () {
-      validateVatWholeAmount(this.value, "totalAcquisitionsExVAT", BOX_NAMES.totalAcquisitionsExVAT);
-    });
-  }
+  watchBoxes();
 
   const hmrcAssistActivity =
     window.hmrcScopeCheck && window.fetchCurrentEnvironmentName && window.isActivityShown

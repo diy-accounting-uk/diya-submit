@@ -97,6 +97,8 @@ test.describe("Client System Test - VAT Flow in Browser", () => {
     await page.addScriptTag({ content: submitJsContent });
     await page.addScriptTag({ content: hmrcDisplayFormatJsContent });
     await page.addScriptTag({ path: "web/public/lib/guard-once.js" });
+    await page.addScriptTag({ path: "web/public/lib/vat-nine-boxes.js" });
+    await page.addScriptTag({ path: "web/public/lib/vat-return-result.js" });
     await page.addScriptTag({ path: "web/public/widgets/handoff-arrival.js" });
     // The fill-from-records card is not loaded here: a card that filled for the form's period stands in for it.
     await page.addScriptTag({

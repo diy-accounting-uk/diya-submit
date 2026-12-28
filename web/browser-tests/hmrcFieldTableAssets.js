@@ -265,6 +265,10 @@ export async function servePageScripts(page) {
   await serveFile(page, "**/lib/stripe-checkout.js", "lib/stripe-checkout.js", "application/javascript");
   await serveFile(page, "**/lib/filing-failure.js", "lib/filing-failure.js", "application/javascript");
   await serveFile(page, "**/lib/bundles-href.js", "lib/bundles-href.js", "application/javascript");
+  await serveFile(page, "**/lib/generated-passes.js", "lib/generated-passes.js", "application/javascript");
+  await serveFile(page, "**/lib/affiliate-programme.js", "lib/affiliate-programme.js", "application/javascript");
+  await serveFile(page, "**/lib/vat-nine-boxes.js", "lib/vat-nine-boxes.js", "application/javascript");
+  await serveFile(page, "**/lib/vat-return-result.js", "lib/vat-return-result.js", "application/javascript");
   await serveFormErrors(page);
   return page.route("**/*.page.js", async (route) => {
     const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
