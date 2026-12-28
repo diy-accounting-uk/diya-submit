@@ -377,7 +377,9 @@ PASS_CODE=$(curl -s -X POST "$BASE_URL/api/v1/pass/admin" \
 | `scripts/generate-pass.js`                            | Pass generation, with QR codes under `--qr`                 |
 | `web/public/passes/generate-digital.html`             | Generate page for the digital pass                          |
 | `web/public/passes/generate-physical.html`            | Generate page for the physical pass                         |
-| `web/public/bundles.page.js`                          | Bundles page: pass entry, my passes, figures, affiliate sections |
+| `web/public/bundles.page.js`                          | Bundles page: the bundles and the pass entry                |
+| `web/public/lib/generated-passes.js`                  | Bundles page: my passes and their figures                   |
+| `web/public/lib/affiliate-programme.js`               | Bundles page: the affiliate sections                        |
 | `web/public/operator/dashboard.page.js`               | Operator dashboard                                          |
 
 ### DynamoDB tables

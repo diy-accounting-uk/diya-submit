@@ -2273,7 +2273,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliatePost.js ingestHandler checks the tier against referrals.toml and the state against applied, approved or ended, for an operator only. It writes the affiliate item of the referrer hash with the tier, the state and the time. An approved state also writes approvedAt. Approving a tier paid through Stripe Connect needs a stored Connect account that has submitted its details, else 409; it reads the account from Stripe first when the stored flag is false. Ending needs neither.
 - **Run:** `POST /api/v1/affiliate`
 - **Entry:** `app/functions/account/affiliatePost.js:ingestHandler`
-- **Files:** app/functions/account/affiliatePost.js, app/unit-tests/functions/affiliatePost.test.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliatePost.js, app/unit-tests/functions/affiliatePost.test.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, approve, tier, referrer, operator, referrals.toml
 - **Related:** BILL-46, BILL-49
 
@@ -2283,7 +2283,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliateGet.js ingestHandler reads the affiliate item of the referrer hash in the query, for an operator only. While the item holds a Connect account and the state is applied, or approved with transfers not yet active, it reads the account from Stripe first and stores the result. It answers the tier, the state, the times and the Connect flags, or 404 when the referrer has no affiliate item.
 - **Run:** `GET /api/v1/affiliate?referrerHash=<hash>`
 - **Entry:** `app/functions/account/affiliateGet.js:ingestHandler`
-- **Files:** app/functions/account/affiliateGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateGet.test.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliateGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateGet.test.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, tier, state, referrer, operator
 - **Related:** BILL-46, BILL-48
 
@@ -2773,7 +2773,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliateApplicationPost.js ingestHandler creates a UK Connect account for the caller on first use and stores its id on the affiliate item with the state applied. It answers a new Stripe-hosted onboarding link for the caller only. It refuses an approved or ended affiliate with 409. A body of `{"action":"withdraw"}` ends an approved affiliate that configuration does not set, and refuses any other caller with 409. A synthetic test user gets a Stripe test-mode account.
 - **Run:** `POST /api/v1/affiliate/application`
 - **Entry:** `app/functions/account/affiliateApplicationPost.js:ingestHandler`
-- **Files:** app/functions/account/affiliateApplicationPost.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationPost.test.js, app/test-support/stripeSimulator.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliateApplicationPost.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationPost.test.js, app/test-support/stripeSimulator.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, apply, application, stripe connect, onboarding, account link, kyc
 - **Related:** BILL-48, BILL-49, BILL-53
 
@@ -2783,7 +2783,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliateApplicationGet.js ingestHandler reads the caller's affiliate item and answers the referral terms of the tier the caller earns, from referrals.toml. While the state is applied, or approved with transfers not yet active, it reads the Connect account from Stripe and stores details_submitted and the transfers capability. It answers the state, the tier and the two flags, or state null when the caller never applied. A Stripe read failure answers the stored values.
 - **Run:** `GET /api/v1/affiliate/application`
 - **Entry:** `app/functions/account/affiliateApplicationGet.js:ingestHandler`
-- **Files:** app/functions/account/affiliateApplicationGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationGet.test.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliateApplicationGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationGet.test.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, application, status, stripe connect, details_submitted, onboarding return
 - **Related:** BILL-48, BILL-49, BILL-52
 
