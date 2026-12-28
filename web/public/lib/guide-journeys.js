@@ -38,11 +38,21 @@ export function vatRecordsNote() {
   };
 }
 
+// Read at render time, so the text follows the reader's language choice.
+export function assistantSetupNote() {
+  return {
+    text: siteText("guide.assistant-setup-note", "First add DIY Accounting Submit to your assistant."),
+    linkText: siteText("guide.assistant-setup-note-link", "Add it in Claude or ChatGPT"),
+    href: "mcp.html",
+  };
+}
+
+// A journey with `embedsVideo: true` shows its video above its steps.
 export const GROUPS = [
   {
     title: "VAT",
     intro: "Check what is due, file the return and look up what HMRC holds.",
-    recordsNote: vatRecordsNote,
+    linkedNote: vatRecordsNote,
     journeys: [
       { video: "hmrc-authorise" },
       { video: "view-obligations", showsPeriods: true },
@@ -168,6 +178,15 @@ export const GROUPS = [
     ],
   },
   {
+    title: "Claude and ChatGPT",
+    intro: "Ask an assistant to work out your VAT return, check it against your records, then file it yourself.",
+    linkedNote: assistantSetupNote,
+    journeys: [
+      { video: "assistant-vat-claude", embedsVideo: true },
+      { video: "assistant-vat-chatgpt", embedsVideo: true },
+    ],
+  },
+  {
     title: "MCP servers",
     intro: "Connect an assistant to your saved DIYA-GL books and your submissions.",
     journeys: [{ video: "mcp-hosted" }, { video: "mcp-harness" }, { video: "mcp-diya-gl" }, { video: "mcp-docker" }, { video: "mcp-cli" }],
@@ -196,4 +215,20 @@ export function splitTitle(raw) {
 export function videoHeading(raw) {
   const { title, note } = splitTitle(raw);
   return note ? `${title} (${note})` : title;
+}
+
+/**
+ * What the block above the steps says and links, for a journey that embeds its video.
+ * @param {{id: string, title: string}} video - the video's entry in videos/publish.json
+ */
+export function journeyVideoText(video) {
+  return {
+    title: videoHeading(video.title),
+    simulatorNote: siteText(
+      "guide.video-simulator-note",
+      "The filing is recorded on a simulator with a sample business, and no return is sent to HMRC.",
+    ),
+    watchHref: `watch/${encodeURIComponent(video.id)}`,
+    watchText: siteText("guide.video-on-youtube", "Watch it on YouTube"),
+  };
 }

@@ -3,10 +3,12 @@
 
 // The guide: one twisty per journey. A journey with a recorded video takes its steps (a frame, a
 // headline and a caption each) from that video's walkthrough in videos/publish.json; a journey
-// without frames lists text steps. A frame opens full size in the lightbox.
+// without frames lists text steps. A frame opens full size in the lightbox. A journey that embeds its
+// video shows the poster above the steps, and the player loads when the reader presses play.
 
 import { fetchActivityListing } from "./lib/services/content-listing.js";
-import { GROUPS, splitTitle, periodsNoteFor } from "./lib/guide-journeys.js";
+import { GROUPS, splitTitle, periodsNoteFor, journeyVideoText } from "./lib/guide-journeys.js";
+import { VIDEO_POSTER_HEIGHT, VIDEO_POSTER_WIDTH, videoPosterSrc, wireVideoFacades } from "./widgets/video-walkthrough.js";
 
 const MANIFEST_URL = "videos/publish.json";
 
@@ -90,7 +92,36 @@ function textStep([headline, caption], stepId) {
   return item;
 }
 
-function journeyElement(id, title, note, steps, leadText = "") {
+// The poster with its play button; wireVideoFacades puts the player in its place when the reader presses it.
+// scripts/build-static-content.mjs writes the same markup into the committed page.
+function videoElement(video) {
+  const { title, simulatorNote, watchHref, watchText } = journeyVideoText(video);
+  const facade = el("button", "video-facade");
+  facade.type = "button";
+  facade.dataset.video = video.id;
+  facade.dataset.videoTitle = title;
+  facade.setAttribute("aria-label", `Play video: ${title}`);
+  const poster = document.createElement("img");
+  poster.loading = "lazy";
+  poster.src = videoPosterSrc(video.id);
+  poster.alt = "";
+  poster.width = VIDEO_POSTER_WIDTH;
+  poster.height = VIDEO_POSTER_HEIGHT;
+  const play = el("span", "video-facade-play");
+  play.setAttribute("aria-hidden", "true");
+  facade.append(poster, play);
+  const frame = el("div", "video-frame");
+  frame.append(facade);
+  const watch = el("a", "", watchText);
+  watch.href = watchHref;
+  const watchLine = el("p");
+  watchLine.append(watch);
+  const block = el("div", "guide-test-note task-video");
+  block.append(el("p", "", simulatorNote), frame, watchLine);
+  return block;
+}
+
+function journeyElement(id, title, note, steps, { leadText = "", videoBlock = null } = {}) {
   const details = el("details", "guide-journey");
   details.id = id;
   const summary = el("summary", "", title);
@@ -99,6 +130,7 @@ function journeyElement(id, title, note, steps, leadText = "") {
   list.append(...steps);
   details.append(summary);
   if (leadText) details.append(el("p", "guide-test-note", leadText));
+  if (videoBlock) details.append(videoBlock);
   details.append(list);
   details.addEventListener("toggle", () => {
     if (details.open) loadPictures(details);
@@ -119,8 +151,8 @@ function render(container, videos, isListed) {
   for (const group of GROUPS) {
     const section = el("section", "guide-group");
     section.append(el("h2", "", group.title), el("p", "guide-group-intro", group.intro));
-    if (group.recordsNote) {
-      const { text, linkText, href } = group.recordsNote();
+    if (group.linkedNote) {
+      const { text, linkText, href } = group.linkedNote();
       const note = el("p", "guide-group-intro", `${text} `);
       const link = el("a", "", linkText);
       link.href = href;
@@ -145,7 +177,7 @@ function render(container, videos, isListed) {
             title,
             note,
             video.walkthrough.map((scene, index) => frameStep(scene, `${video.id}-step-${index + 1}`)),
-            periodsNoteFor(journey, video),
+            { leadText: periodsNoteFor(journey, video), videoBlock: journey.embedsVideo ? videoElement(video) : null },
           ),
         );
         addJump(jumpList, video.id, title);
@@ -246,6 +278,7 @@ function setUpLightbox(container) {
 async function init() {
   const container = document.getElementById("guideJourneys");
   setUpLightbox(container);
+  wireVideoFacades(container);
   try {
     const response = await fetch(MANIFEST_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

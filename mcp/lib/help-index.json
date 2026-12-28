@@ -322,6 +322,22 @@
     },
     {
       "source": "Submit guide",
+      "title": "VAT return in Claude, filed by you",
+      "section": "Claude and ChatGPT",
+      "summary": "Press See your records and file on the card. Check the nine boxes on diya-gl.co.uk. Press See the 3 lines to read the sales or purchases behind a box. Press File with DIY Accounting Submit. From here the filing goes to a simulator.",
+      "url": "https://submit.diyaccounting.co.uk/guide.html#assistant-vat-claude",
+      "text": "Claude and ChatGPT The chat in Claude Check your VAT return The 3 sales in box 1 Go to the VAT form A simulator from here The VAT form Box 1: £2,200.00 Box 4: £220.00 Box 5: £1,980.00 to pay You make the declaration File the return Submitted Press See your records and file on the card. Check the nine boxes on diya-gl.co.uk. Press See the 3 lines to read the sales or purchases behind a box. Press File with DIY Accounting Submit. From here the filing goes to a simulator. No return is sent to HMRC. Press Connect to HMRC, sign in and give permission. You come back to the form. Check box 1, the VAT due on sales. Check box 4, the VAT you reclaim on purchases. Check box 5, the VAT you pay. Tick the declaration that the information is true and complete. Press Submit VAT return. Check the period and note the form bundle number on the receipt."
+    },
+    {
+      "source": "Submit guide",
+      "title": "VAT return in ChatGPT, filed by you",
+      "section": "Claude and ChatGPT",
+      "summary": "Press See your records and file on the card. Check the nine boxes on diya-gl.co.uk. Press See the 3 lines to read the sales or purchases behind a box. Press File with DIY Accounting Submit. From here the filing goes to a simulator.",
+      "url": "https://submit.diyaccounting.co.uk/guide.html#assistant-vat-chatgpt",
+      "text": "Claude and ChatGPT The chat in ChatGPT Check your VAT return The 3 sales in box 1 Go to the VAT form A simulator from here The VAT form Box 1: £2,200.00 Box 4: £220.00 Box 5: £1,980.00 to pay You make the declaration File the return Submitted Press See your records and file on the card. Check the nine boxes on diya-gl.co.uk. Press See the 3 lines to read the sales or purchases behind a box. Press File with DIY Accounting Submit. From here the filing goes to a simulator. No return is sent to HMRC. Press Connect to HMRC, sign in and give permission. You come back to the form. Check box 1, the VAT due on sales. Check box 4, the VAT you reclaim on purchases. Check box 5, the VAT you pay. Tick the declaration that the information is true and complete. Press Submit VAT return. Check the period and note the form bundle number on the receipt."
+    },
+    {
+      "source": "Submit guide",
       "title": "The hosted MCP server, inspected",
       "section": "MCP servers",
       "summary": "Open the MCP Inspector page; it connects to the hosted submission server's web address. Switch on the connection to ask the hosted server for its tools. Read the Allow access prompt: the server asks you to sign in before it opens.",

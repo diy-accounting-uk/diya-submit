@@ -3,7 +3,8 @@
 
 // web/browser-tests/guide.browser.test.js
 // guide.html: every journey is a twisty that opens to its numbered steps, every screenshot loads
-// and carries alt text, and a screenshot opens in the lightbox.
+// and carries alt text, and a screenshot opens in the lightbox. A journey that embeds its video asks
+// nothing of YouTube until the reader presses play.
 
 import { test, expect } from "@playwright/test";
 import fs from "fs";
@@ -11,6 +12,9 @@ import path from "path";
 import { CT600_FILES, CT600_NOT_FILED } from "@app/services/ct600Scope.js";
 
 const PUBLIC_ROOT = path.join(process.cwd(), "web/public");
+const AXE_CORE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
+const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const ASSISTANT_VIDEOS = ["assistant-vat-claude", "assistant-vat-chatgpt"];
 
 const CONTENT_TYPES = {
   ".html": "text/html",
@@ -20,6 +24,7 @@ const CONTENT_TYPES = {
   ".json": "application/json",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
 };
@@ -387,4 +392,88 @@ test.describe("guide.html", () => {
     await expect(page.locator("details#file-small-company-accounts")).toBeAttached();
     await expect(page.locator("details#amend-company-accounts")).toHaveCount(1);
   });
+
+  for (const id of ASSISTANT_VIDEOS) {
+    test(`${id}: the video asks nothing of YouTube until play is pressed, then its player alone opens`, async ({ page }) => {
+      const manifest = JSON.parse(fs.readFileSync(path.join(PUBLIC_ROOT, "videos/publish.json"), "utf8"));
+      const video = manifest.videos.find((candidate) => candidate.id === id);
+      const youtubeRequests = [];
+      page.on("request", (request) => {
+        if (/(^|\.)(youtube-nocookie\.com|youtube\.com|ytimg\.com)$/.test(new URL(request.url()).hostname))
+          youtubeRequests.push(request.url());
+      });
+      await serveRealSite(page);
+      await page.goto(`http://localhost:3000/guide.html#${id}`, { waitUntil: "networkidle" });
+      const journey = page.locator(`#guideJourneys[data-rendered="true"] details#${id}`);
+      await expect(journey).toHaveAttribute("open", "");
+      await expect(journey.locator("li.guide-step")).toHaveCount(12);
+      const facade = journey.locator(".video-facade");
+      await expect(facade).toHaveAccessibleName(`Play video: ${video.title.split(" | ")[0]}`);
+      const poster = facade.locator("img");
+      await poster.scrollIntoViewIfNeeded();
+      await expect.poll(() => poster.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+      expect(youtubeRequests).toEqual([]);
+
+      await facade.click();
+      const player = page.locator("#guideJourneys iframe");
+      await expect(player).toHaveCount(1);
+      await expect(player).toHaveAttribute("src", `https://www.youtube-nocookie.com/embed/${video.videoId}?autoplay=1`);
+      await expect(journey.locator(".video-facade")).toHaveCount(0);
+      await expect(page.locator(".video-facade")).toHaveCount(1);
+    });
+  }
+
+  test("the committed page and the page script give the assistants' group the same words, links and video markup", async ({ page }) => {
+    const readGroup = () =>
+      page.locator("section.guide-group", { has: page.locator("> h2", { hasText: "Claude and ChatGPT" }) }).evaluate((section) => {
+        const folded = (node) => node.textContent.replace(/\s+/g, " ").trim();
+        const markup = (node) => [
+          node.tagName,
+          [...node.attributes].map(({ name, value }) => `${name}=${value}`).sort(),
+          node.children.length ? [...node.children].map(markup) : folded(node),
+        ];
+        return {
+          headings: [...section.querySelectorAll("h2, summary, .guide-step-title")].map(folded),
+          words: [...section.querySelectorAll(".guide-group-intro, .guide-caption")].map(folded),
+          links: [...section.querySelectorAll("a")].map((link) => [link.getAttribute("href"), folded(link)]),
+          stepIds: [...section.querySelectorAll(".guide-step")].map((step) => step.id),
+          videos: [...section.querySelectorAll(".task-video")].map(markup),
+        };
+      });
+    await serveRealSite(page);
+    await page.route("**/guide.page.js", (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
+    await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
+    const committed = await readGroup();
+    await page.unroute("**/guide.page.js");
+    await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
+    await expect(page.locator('#guideJourneys[data-rendered="true"]')).toBeAttached();
+    const rendered = await readGroup();
+    expect(committed.videos).toHaveLength(ASSISTANT_VIDEOS.length);
+    expect(rendered).toEqual(committed);
+  });
+
+  for (const width of [1440, 390, 320]) {
+    test(`at ${width}px the assistants' journeys, open, fit the page and axe finds nothing`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript(() => localStorage.setItem("consent.analytics", "declined"));
+      await serveRealSite(page);
+      await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
+      const group = page.locator('#guideJourneys[data-rendered="true"] section.guide-group', {
+        has: page.locator("#assistant-vat-claude"),
+      });
+      for (const id of ASSISTANT_VIDEOS) await group.locator(`details#${id} > summary`).click();
+      await expect(group.locator(".video-facade")).toHaveCount(ASSISTANT_VIDEOS.length);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      await page.addScriptTag({ path: AXE_CORE_PATH });
+      const violations = await page.evaluate(
+        async (tags) =>
+          (await window.axe.run(document, { runOnly: { type: "tag", values: tags } })).violations.map(({ id, nodes }) => [
+            id,
+            nodes[0].html,
+          ]),
+        WCAG_TAGS,
+      );
+      expect(violations).toEqual([]);
+    });
+  }
 });

@@ -23,7 +23,8 @@ import { isActivityListedInEnvironment } from "../app/services/productCatalog.js
 import { escapeHtml, replaceBetweenMarkers } from "./page-markers.mjs";
 import { renderFaqGroups } from "../web/public/lib/faq-markdown.js";
 import { bundlePriceList, fillBundlePrices } from "../web/public/lib/bundle-listing.js";
-import { GROUPS, splitTitle, periodsNoteFor } from "../web/public/lib/guide-journeys.js";
+import { GROUPS, splitTitle, periodsNoteFor, journeyVideoText } from "../web/public/lib/guide-journeys.js";
+import { VIDEO_POSTER_HEIGHT, VIDEO_POSTER_WIDTH, videoPosterSrc } from "../web/public/widgets/video-walkthrough.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_DIRECTORY = join(ROOT, "web", "public");
@@ -85,16 +86,23 @@ function guideTextStepHtml([headline, caption], stepId) {
   return guideStepHtml({ headline, caption }, stepId);
 }
 
-function recordsNoteHtml(group) {
-  if (!group.recordsNote) return "";
-  const { text, linkText, href } = group.recordsNote();
+function linkedNoteHtml(group) {
+  if (!group.linkedNote) return "";
+  const { text, linkText, href } = group.linkedNote();
   return `<p class="guide-group-intro">${escapeHtml(text)} <a href="${escapeHtml(href)}" rel="noopener">${escapeHtml(linkText)}</a></p>`;
 }
 
-function guideJourneyHtml(id, title, note, stepsHtml, leadText = "") {
+// guide.page.js makes the same markup when it renders the page in the browser.
+export function guideVideoHtml(video) {
+  const { title, simulatorNote, watchHref, watchText } = journeyVideoText(video);
+  const titleHtml = escapeHtml(title);
+  return `<div class="guide-test-note task-video"><p>${escapeHtml(simulatorNote)}</p><div class="video-frame"><button type="button" class="video-facade" data-video="${escapeHtml(video.id)}" data-video-title="${titleHtml}" aria-label="Play video: ${titleHtml}"><img src="${escapeHtml(videoPosterSrc(video.id))}" alt="" loading="lazy" width="${VIDEO_POSTER_WIDTH}" height="${VIDEO_POSTER_HEIGHT}" /><span class="video-facade-play" aria-hidden="true"></span></button></div><p><a href="${escapeHtml(watchHref)}">${escapeHtml(watchText)}</a></p></div>`;
+}
+
+function guideJourneyHtml(id, title, note, stepsHtml, { leadText = "", videoHtml = "" } = {}) {
   const noteHtml = note ? `<span class="guide-journey-note">${escapeHtml(note)}</span>` : "";
   const leadHtml = leadText ? `<p class="guide-test-note">${escapeHtml(leadText)}</p>` : "";
-  return `<details class="guide-journey" id="${escapeHtml(id)}"><summary>${escapeHtml(title)}${noteHtml}</summary>${leadHtml}<ol class="guide-steps-list">${stepsHtml.join("")}</ol></details>`;
+  return `<details class="guide-journey" id="${escapeHtml(id)}"><summary>${escapeHtml(title)}${noteHtml}</summary>${leadHtml}${videoHtml}<ol class="guide-steps-list">${stepsHtml.join("")}</ol></details>`;
 }
 
 export function renderGuideJourneys(manifest, catalog) {
@@ -111,7 +119,10 @@ export function renderGuideJourneys(manifest, catalog) {
         journeys.push({
           id: video.id,
           title,
-          html: guideJourneyHtml(video.id, title, note, steps, periodsNoteFor(journey, video)),
+          html: guideJourneyHtml(video.id, title, note, steps, {
+            leadText: periodsNoteFor(journey, video),
+            videoHtml: journey.embedsVideo ? guideVideoHtml(video) : "",
+          }),
         });
       } else {
         if (!isListedEverywhere(catalog, journey.catalogueActivity)) continue;
@@ -121,7 +132,7 @@ export function renderGuideJourneys(manifest, catalog) {
     }
     if (journeys.length === 0) return "";
     const jumps = journeys.map((journey) => `<li><a href="#${escapeHtml(journey.id)}">${escapeHtml(journey.title)}</a></li>`).join("");
-    return `<section class="guide-group"><h2>${escapeHtml(group.title)}</h2><p class="guide-group-intro">${escapeHtml(group.intro)}</p>${recordsNoteHtml(group)}<nav class="guide-jump-nav" aria-label="Journeys: ${escapeHtml(group.title)}"><ul class="guide-jump">${jumps}</ul></nav>${journeys.map((journey) => journey.html).join("")}</section>`;
+    return `<section class="guide-group"><h2>${escapeHtml(group.title)}</h2><p class="guide-group-intro">${escapeHtml(group.intro)}</p>${linkedNoteHtml(group)}<nav class="guide-jump-nav" aria-label="Journeys: ${escapeHtml(group.title)}"><ul class="guide-jump">${jumps}</ul></nav>${journeys.map((journey) => journey.html).join("")}</section>`;
   }).join("");
 }
 

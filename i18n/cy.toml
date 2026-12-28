@@ -36881,6 +36881,24 @@ cy = '''Mae’r naw blwch TAW yn llenwi o’ch cofnodion yn unig, fel taenlen DI
 hash = "26c4cbbc8307"
 cy = '''Darllenwch Hysbysiad TAW 700/22, adran 3.2.1 (yn agor tudalen Saesneg)'''
 
+# == The guide's assistants group: the way to add the assistant, and the words beside each video ==
+
+[strings."guide.assistant-setup-note"]
+hash = "db3367060051"
+cy = '''Yn gyntaf, ychwanegwch DIY Accounting Submit at eich cynorthwyydd.'''
+
+[strings."guide.assistant-setup-note-link"]
+hash = "b482db07f903"
+cy = '''Ei ychwanegu yn Claude neu ChatGPT (yn agor tudalen Saesneg)'''
+
+[strings."guide.video-simulator-note"]
+hash = "cbf8076f8803"
+cy = '''Mae’r ffeilio wedi’i recordio ar efelychydd gyda busnes enghreifftiol, ac nid oes Ffurflen yn cael ei hanfon i CThEF.'''
+
+[strings."guide.video-on-youtube"]
+hash = "3d3a87fd52a0"
+cy = '''Gwyliwch y fideo ar YouTube (yn Saesneg)'''
+
 [strings."vat.picture-product-se"]
 hash = "32f074477f7f"
 cy = '''Hunangyflogedig'''
