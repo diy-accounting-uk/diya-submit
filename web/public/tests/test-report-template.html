@@ -1,0 +1,344 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Report</title>
+    <style>
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          sans-serif;
+        max-width: 1200px;
+        margin: 24px auto;
+        padding: 0 16px;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        color: #34495e;
+        border-bottom: 2px solid #ecf0f1;
+        padding-bottom: 0.5rem;
+      }
+
+      h3 {
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #555;
+      }
+
+      /* Twistie (details/summary) styling to mimic h3 appearance */
+      details > summary {
+        font-size: 1.1rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #555;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      /* Add a simple disclosure triangle */
+      details > summary::before {
+        content: "▸";
+        display: inline-block;
+        margin-right: 0.5rem;
+        transition: transform 0.15s ease-in-out;
+      }
+
+      details[open] > summary::before {
+        transform: rotate(90deg);
+      }
+
+      .status {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-left: 1rem;
+      }
+
+      .status.passed {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .status.failed {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+
+      .status.unknown {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      .metadata {
+        background-color: #f8f9fa;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 2rem;
+      }
+
+      .metadata p {
+        margin: 0.5rem 0;
+        font-size: 0.95rem;
+      }
+
+      .metadata strong {
+        color: #555;
+      }
+
+      pre {
+        background-color: #f4f4f4;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 1rem;
+        overflow-x: auto;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+
+      .json-container {
+        margin: 1rem 0;
+      }
+
+      .api-request {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        background-color: #fafafa;
+      }
+
+      .api-request h4 {
+        margin: 0 0 0.5rem 0;
+        color: #2c3e50;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+      }
+
+      .api-method {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 3px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-right: 0.5rem;
+      }
+
+      .api-method.post {
+        background-color: #49cc90;
+        color: white;
+      }
+
+      .api-method.get {
+        background-color: #61affe;
+        color: white;
+      }
+
+      .api-method.put {
+        background-color: #fca130;
+        color: white;
+      }
+
+      .api-method.delete {
+        background-color: #f93e3e;
+        color: white;
+      }
+
+      .status-success {
+        color: #28a745;
+      }
+
+      .status-error {
+        color: #dc3545;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 1rem;
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        text-decoration: underline;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 3rem;
+        color: #666;
+      }
+
+      .error {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 1rem;
+        border-radius: 4px;
+        border: 1px solid #f5c6cb;
+      }
+
+      .artifact-list {
+        list-style: none;
+        padding: 0;
+      }
+
+      .artifact-list li {
+        margin: 0.5rem 0;
+      }
+
+      .artifact-list a {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      .artifact-list a:hover {
+        text-decoration: underline;
+      }
+
+      .screenshot-thumbnail {
+        max-width: 200px;
+        max-height: 150px;
+        margin: 0.5rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .screenshot-thumbnail:hover {
+        border-color: #007bff;
+      }
+
+      .video-container {
+        margin: 1rem 0;
+        border: 2px solid #007bff;
+        border-radius: 4px;
+        padding: 1rem;
+        background-color: #f8f9fa;
+      }
+
+      .video-container video {
+        width: 50%; /* approximately half the container width */
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto; /* center the video */
+      }
+
+      .screenshot-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1rem;
+        margin: 1rem 0;
+      }
+
+      .screenshot-item {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 0.5rem;
+        background-color: #fafafa;
+      }
+
+      .screenshot-item img {
+        width: 100%;
+        height: auto;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .screenshot-item img:hover {
+        opacity: 0.8;
+      }
+
+      .screenshot-caption {
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 0.5rem;
+        line-height: 1.4;
+      }
+
+      .api-request details > summary {
+        font-size: 0.95rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.25rem;
+        color: #333;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to Test Reports</a>
+
+    <div id="loading" class="loading">Loading test report...</div>
+    <div id="error" class="error" style="display: none"></div>
+    <div id="content" style="display: none">
+      <h1 id="testTitle">Test Report</h1>
+
+      <div class="metadata">
+        <p><strong>Test Name:</strong> <span id="testName"></span></p>
+        <p><strong>Generated:</strong> <span id="generatedAt"></span></p>
+      </div>
+
+      <h2>Test Context</h2>
+      <div class="json-container">
+        <pre id="testContextJson"></pre>
+      </div>
+
+      <h2>HMRC API Requests</h2>
+      <div id="hmrcApiSection">
+        <p>No HMRC API requests found for this test.</p>
+      </div>
+
+      <h2>Test Artifacts</h2>
+      <div id="artifactsSection">
+        <details id="videosDetails">
+          <summary>Videos</summary>
+          <div id="videosSection">
+            <p>No videos found for this test.</p>
+          </div>
+        </details>
+        <h3>Screenshots</h3>
+        <div id="screenshotsSection">
+          <p>No screenshots found for this test.</p>
+        </div>
+      </div>
+
+      <h2>Test Configuration</h2>
+      <div id="envConfigSection">
+        <details id="envConfigDetails">
+          <summary><span id="envConfigFilename">Environment Configuration</span></summary>
+          <pre id="envConfigContent"></pre>
+        </details>
+      </div>
+    </div>
+
+    <script src="test-report-template.js"></script>
+  </body>
+</html>

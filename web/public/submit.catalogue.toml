@@ -1,0 +1,1204 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+version = "1.1.0"
+
+# The Stripe portal configuration that shows and takes a change to a bundle that includes one the
+# person pays for, by Stripe mode. infra/stripe/portal-config.js --apply makes it and writes its id here.
+[stripePortal]
+test = "bpc_1Uq0vMFdFHdRoTOjyme8IXEB"
+live = "bpc_1Uq2yKCD0Ld2ukzInALV599u"
+
+# BUNDLE → PASS MAPPING SUMMARY
+# ==============================
+# Bundle ID          → Unlocked by pass types                                      → Payment required?
+# default            → (automatic, no pass needed)                                 → No
+# week-guest         → digital-pass                                                → No
+# day-guest          → self-service, no pass needed (enable = "always")               → No
+# invited-guest      → invited-guest, campaign                                     → No (admin passes) / 10 tokens (campaign, Phase 6)
+# resident-guest     → resident-guest                                              → No (admin-issued, email-restricted)
+# resident-pro-comp  → resident-pro-comp (includes resident-tax-agent)                → No (admin-issued, email-restricted)
+# resident-vat       → self-service, no pass needed (enable = "always")               → £9.99/year or £0.99/month via Stripe Checkout
+# resident-ltd       → self-service, no pass needed (enable = "always")               → £9.99/year or £0.99/month via Stripe Checkout
+# resident-se        → self-service, no pass needed (enable = "always")               → £9.99/year or £0.99/month via Stripe Checkout
+# resident-se-comp   → campaign pass (includes resident-se)                           → No
+# resident-pro       → self-service, includes resident-vat and resident-ltd           → £39.99/year or £3.99/month via Stripe Checkout
+# resident-tax-agent → self-service, includes resident-pro                            → £199.99/year or £19.99/month via Stripe Checkout
+#
+# passSummary: what a bundle lets the person do, as a phrase that follows "you can". The pass page shows it
+# for each bundle that a pass can grant. It names only what the bundle's activities allow on prod today.
+# passSummaryCy: the same phrase in Welsh, following "gallwch"; the bundles page shows it to a Welsh reader.
+#
+# See PASSES.md for full documentation and submit.passes.toml for pass type definitions.
+
+# default: Automatic bundle for all authenticated users
+# Unlocked by: No pass required (automatic allocation)
+# Payment: None
+# Activities: bundle management, receipts, help
+[[bundles]]
+id = "default"
+name = "Default"
+nameCy = "Diofyn"
+enable = "never"
+allocation = "automatic"
+
+# day-guest: Short-term HMRC access
+# Self-service: enable = "always" grants this bundle to any authenticated user on request,
+# no pass needed. Capped at 100 concurrent allocations across all users (see cap below).
+# day-guest-test-pass, digital-pass, physical-pass still exist for testing/priority access.
+# Payment: None
+# Tokens: 3 granted (enough for 3 VAT submissions), no refresh (single use period)
+# Access to free authenticated activities including VAT submission for a limited time
+[[bundles]]
+id = "day-guest"
+name = "Day pass"
+nameCy = "Tocyn diwrnod"
+passSummary = "submit VAT returns to HMRC"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF"
+levelName = "Guest"
+enable = "always"
+hidden = false
+# hidden
+# ======
+# Show this bundle on the bundles page
+allocation = "on-request"
+cap = 100
+# 100 is set from the peaks on the 7th of the month, when VAT returns and Income Tax quarterly
+# updates fall due together; the day pass unlocks both.
+# cap (GLOBAL capacity limit)
+# ===========================
+# Maximum number of active (non-expired) allocations of this bundle across ALL users.
+# When all cap slots are taken, the bundle shows "All day passes are in use. Try again
+# tomorrow, or choose a bundle." in the UI. As allocations expire (per timeout), slots return to the pool.
+# Each user can hold at most one of each bundle type (hard-wired rule, not configurable).
+# Renewal refreshes the existing allocation's expiry rather than creating a duplicate.
+# The GET /api/v1/bundle response includes bundleCapacityAvailable: true/false for each
+# catalog bundle so the UI can show availability without exposing exact take-up numbers.
+timeout = "P1D"
+# DONE: 1. Comment out for closed beta with production credentials validated by HMRC  <<<<---- WE ARE HERE 4th FEB 2026
+#listedInEnvironments = ["local", "test", "proxy", "proxyRunning", "ci"]
+# listedInEnvironments
+# ====================
+# Hidden in production until there are production credentials which have been validated by a trial user and checked by HMRC
+tokensGranted = 3
+# tokensGranted
+# =============
+# Number of HMRC API tokens allocated with this bundle
+# The tokens are credited to the user and expire after the period matching the timeout
+# Activities such as submitting VAT returns consume 1 token
+# There is a user token activity counter shown in the UI
+# Add to GET /api/v1/bundles/
+#{
+#  "bundles": [{
+#    "createdAt": "2026-01-31T20:52:50.772Z",
+#    "hashedSub": "a530dcdd1c77138dfd052736fc0790499abec9ae0ccbe63bcacb9cbc050471f7",
+#    "ttl": 1772398370,
+#    "expiry": "2026-02-01T20:52:50.772Z",
+#    "ttl_datestamp": "2026-03-01T20:52:50.772Z",
+#    "bundleId": "test"
+#  }],
+#  "tokensRemaining": 1
+#}
+
+# week-guest: What a digital pass gives the person who redeems it
+# Unlocked by: digital-pass (referral link from passes/generate-digital.html)
+# Payment: None
+# Tokens: 3 granted, no refresh, 7 days
+# Not self-service and not listed on the bundles page; the free day pass without a link stays day-guest.
+[[bundles]]
+id = "week-guest"
+name = "Week pass"
+nameCy = "Tocyn wythnos"
+passSummary = "submit VAT returns to HMRC"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF"
+levelName = "Guest"
+enable = "on-pass"
+hidden = true
+allocation = "on-email-match"
+timeout = "P7D"
+tokensGranted = 3
+
+# invited-guest: Month-long access for specific invited users
+# Unlocked by: invited-guest pass (email-restricted), campaign pass (user-issued, 10 tokens)
+# Payment: None for admin-issued passes; 10 tokens to issue campaign passes (Phase 6)
+# Tokens: 3 granted, refreshing monthly (tokenRefreshInterval = P1M)
+# Access to free authenticated activities including VAT submission for specific users with a pass for a longer time
+[[bundles]]
+id = "invited-guest"
+name = "Invited Guest"
+nameCy = "Gwestai drwy wahoddiad"
+passSummary = "submit VAT returns to HMRC"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF"
+levelName = "Guest"
+enable = "on-pass"
+hidden = true
+allocation = "on-email-match"
+# on-email-match
+# ==============
+# Allocate this bundle only if the user's email address matches one of those listed in restrictedToEmailHash on the pass
+timeout = "P1M"
+tokensGranted = 3
+tokenRefreshInterval = "P1M"
+# tokenRefreshInterval
+# ====================
+# Interval after which tokens are replenished to the users account (ideally the same as the timeout otherwise they will stack or have gaps)
+#
+# To do (later) screens showing the user's token balance and activities driven by more advanced APIs
+# GET /api/v1/tokens/ [ { "bundle": "day-guest", "tokens": 2, "expires": "2024-06-30T12:34:56Z" } ]
+# GET /api/v1/activities/ [ { "activity": "submit-vat", "tokens": 1, "started": "2024-05-30T12:34:56Z", "completed": "2024-05-30T12:34:56Z", requestId: "abc-123-def-456" } ]
+
+# resident-vat: VAT submission subscription - publicly visible, no pass required
+# Payment: £9.99/year (default) or £0.99/month via Stripe Checkout, one row per interval below
+# Tokens: 100 granted, refreshing monthly
+# Enables: VAT submission and generating digital/physical passes (costs 10 tokens each)
+[[bundles]]
+id = "resident-vat"
+name = "Resident VAT"
+passSummary = "submit VAT returns to HMRC and make pass links for other people"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF a gwneud dolenni tocyn i bobl eraill"
+description = "Submit VAT returns to HMRC. £9.99/yr / £0.99/mo, cancel anytime."
+levelName = "Resident"
+enable = "always"
+hidden = false
+allocation = "on-subscription"
+# on-subscription: Visible to all users, Subscribe button shown directly.
+# Stripe Checkout creates the subscription; webhook grants the bundle.
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+# prices
+# ======
+# One row per interval infra/stripe/stripe-sync.js creates a Stripe price for. The row
+# carrying default = true is the one billingCheckoutPost.js and bundles.html use when the
+# caller does not name an interval.
+[[bundles.prices]]
+interval = "year"
+amount = 999
+currency = "gbp"
+default = true
+
+[[bundles.prices]]
+interval = "month"
+amount = 99
+currency = "gbp"
+
+# resident-ltd: the three Companies House filings (accounts, confirmation statement, PSC
+# verification statement) and the company tax return
+# Payment: £9.99/year (default) or £0.99/month via Stripe Checkout
+# Tokens: 100 granted, refreshing monthly
+[[bundles]]
+id = "resident-ltd"
+name = "Resident Ltd"
+passSummary = "file accounts and confirmation statements to Companies House, and Company Tax Returns to HMRC"
+passSummaryCy = "ffeilio cyfrifon a datganiadau cadarnhau i Dŷ’r Cwmnïau, a Ffurflenni Treth y Cwmni i CThEF"
+description = "File accounts and confirmation statements to Companies House, and Company Tax Returns to HMRC. £9.99/yr / £0.99/mo, cancel anytime. A confirmation statement has its own fee of up to £61.35."
+levelName = "Resident"
+enable = "always"
+hidden = false
+allocation = "on-subscription"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+[[bundles.prices]]
+interval = "year"
+amount = 999
+currency = "gbp"
+default = true
+
+[[bundles.prices]]
+interval = "month"
+amount = 99
+currency = "gbp"
+
+# resident-se: the Income Tax (Making Tax Digital) activities for a sole trader or landlord: the
+# reads, the quarterly updates, the tax calculation, the year end and the property details
+# Payment: £9.99/year (default) or £0.99/month via Stripe Checkout
+# Tokens: 100 granted, refreshing monthly
+# listedInEnvironments leaves out prod until the Income Tax activities are listed there
+[[bundles]]
+id = "resident-se"
+name = "Resident SE"
+passSummary = "send Income Tax quarterly updates and the year end to HMRC"
+passSummaryCy = "anfon diweddariadau chwarterol Treth Incwm a diwedd y flwyddyn i CThEF"
+description = "Send Income Tax quarterly updates and the year end to HMRC. £9.99/yr / £0.99/mo, cancel anytime."
+levelName = "Resident"
+enable = "always"
+hidden = false
+allocation = "on-subscription"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci"]
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+[[bundles.prices]]
+interval = "year"
+amount = 999
+currency = "gbp"
+default = true
+
+[[bundles.prices]]
+interval = "month"
+amount = 99
+currency = "gbp"
+
+# resident-pro: Resident VAT, Resident Ltd and the Income Tax activities, plus diya-gl book storage.
+# The Income Tax activities name resident-pro beside resident-se: an aggregate listed on prod may
+# include only parts listed there, and resident-se is not listed on prod yet
+# Payment: £39.99/year (default) or £3.99/month via Stripe Checkout
+# Tokens: 100 granted, refreshing monthly
+[[bundles]]
+id = "resident-pro"
+name = "Resident Pro"
+passSummary = "submit VAT returns to HMRC, file accounts and confirmation statements to Companies House, file Company Tax Returns to HMRC, and make pass links for other people"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF, ffeilio cyfrifon a datganiadau cadarnhau i Dŷ’r Cwmnïau, ffeilio Ffurflenni Treth y Cwmni i CThEF, a gwneud dolenni tocyn i bobl eraill"
+description = "Submit VAT returns to HMRC and Accounts to Companies House, save your DIYA-GL books to your account, and download spreadsheets with no donation step, kept in a list. £39.99/yr / £3.99/mo, cancel anytime."
+includes = ["resident-vat", "resident-ltd"]
+levelName = "Pro"
+enable = "always"
+hidden = false
+allocation = "on-subscription"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+[[bundles.prices]]
+interval = "year"
+amount = 3999
+currency = "gbp"
+default = true
+
+[[bundles.prices]]
+interval = "month"
+amount = 399
+currency = "gbp"
+
+# resident-tax-agent: Resident Pro plus the practice licence
+# Payment: £199.99/year (default) or £19.99/month via Stripe Checkout
+# Tokens: unlimited, no refresh - an open client list, not metered per submission
+[[bundles]]
+id = "resident-tax-agent"
+name = "Resident Tax Agent"
+passSummary = "do everything in Resident Pro and manage a practice's clients, with no limit on tokens"
+passSummaryCy = "gwneud popeth yn Resident Pro a rheoli cleientiaid practis, heb derfyn ar gredyd (tokens)"
+description = "Manage a practice's clients and file for them, with everything in Resident Pro and no token limit. £199.99/yr / £19.99/mo, cancel anytime."
+includes = ["resident-pro"]
+levelName = "Tax agent"
+enable = "always"
+hidden = false
+allocation = "on-subscription"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci"]
+# tokensGranted = "unlimited" is the sentinel productCatalog.js's isUnlimitedTokenGrant()
+# recognises - the token enforcement and refresh paths treat this bundle as exempt from the
+# token count rather than assigning it a large numeric cap.
+tokensGranted = "unlimited"
+
+[[bundles.prices]]
+interval = "year"
+amount = 19999
+currency = "gbp"
+default = true
+
+[[bundles.prices]]
+interval = "month"
+amount = 1999
+currency = "gbp"
+
+# resident-guest: Permanent free access for existing DIY customers and partners
+# Unlocked by: resident-guest pass (email-restricted, admin-issued)
+# Payment: None (admin manually sends pass to verified customers via email support)
+# Tokens: 3 granted, refreshing monthly, no timeout (unlimited duration)
+# Access to free authenticated activities including VAT submission for specific users with a pass without time limit
+[[bundles]]
+id = "resident-guest"
+name = "Resident Guest"
+nameCy = "Gwestai Resident"
+passSummary = "submit VAT returns to HMRC"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF"
+levelName = "Guest"
+enable = "on-pass"
+hidden = true
+allocation = "on-email-match"
+# on-email-match
+# ==============
+# Allocate this bundle only if the user's email address matches one of those listed in restrictedToEmailHash on the pass
+tokensGranted = 3
+tokenRefreshInterval = "P1M"
+
+# resident-pro-comp: Complimentary Resident Tax Agent for beta testers and partners
+# Unlocked by: resident-pro-comp pass (email-restricted, admin-issued)
+# Payment: None
+# Tokens: unlimited, no refresh
+[[bundles]]
+id = "resident-pro-comp"
+name = "Resident Tax Agent (Complimentary)"
+nameCy = "Resident Tax Agent (am ddim)"
+passSummary = "do everything in Resident Pro and manage a practice's clients, with no limit on tokens"
+passSummaryCy = "gwneud popeth yn Resident Pro a rheoli cleientiaid practis, heb derfyn ar gredyd (tokens)"
+includes = ["resident-tax-agent"]
+levelName = "Pro"
+enable = "on-pass"
+hidden = true
+allocation = "on-email-match"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci"]
+tokensGranted = "unlimited"
+
+# resident-vat-comp: Complimentary Resident VAT, granted only through a campaign pass, so a pass
+# never grants the on-subscription resident-vat bundle itself
+# Unlocked by: a custom campaign pass that the operator creates on operator/campaign-passes.html
+# Payment: None
+# Tokens: 100, refreshing monthly, as resident-vat; a campaign pass may set its own duration and tokens
+[[bundles]]
+id = "resident-vat-comp"
+name = "Resident VAT (Complimentary)"
+nameCy = "Resident VAT (am ddim)"
+passSummary = "submit VAT returns to HMRC and make pass links for other people"
+passSummaryCy = "cyflwyno Ffurflenni TAW i CThEF a gwneud dolenni tocyn i bobl eraill"
+includes = ["resident-vat"]
+levelName = "Resident"
+enable = "on-pass"
+hidden = true
+allocation = "on-pass"
+timeout = "P1Y"
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+# resident-ltd-comp: Complimentary Resident Ltd, granted only through a campaign pass, so a pass
+# never grants the on-subscription resident-ltd bundle itself
+# Unlocked by: a custom campaign pass that the operator creates on operator/campaign-passes.html
+# Payment: None for the bundle; a confirmation statement still carries its per-filing price
+# Tokens: 100, refreshing monthly, as resident-ltd; a campaign pass may set its own duration and tokens
+[[bundles]]
+id = "resident-ltd-comp"
+name = "Resident Ltd (Complimentary)"
+nameCy = "Resident Ltd (am ddim)"
+passSummary = "file accounts and confirmation statements to Companies House, and Company Tax Returns to HMRC"
+passSummaryCy = "ffeilio cyfrifon a datganiadau cadarnhau i Dŷ'r Cwmnïau, a Ffurflenni Treth y Cwmni i CThEF"
+includes = ["resident-ltd"]
+levelName = "Resident"
+enable = "on-pass"
+hidden = true
+allocation = "on-pass"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+timeout = "P1Y"
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+# resident-se-comp: Complimentary Resident SE, granted only through a campaign pass, so a pass
+# never grants the on-subscription resident-se bundle itself
+# Unlocked by: a custom campaign pass that the operator creates on operator/campaign-passes.html
+# Payment: None
+# Tokens: 100, refreshing monthly, as resident-se; a campaign pass may set its own duration and tokens
+[[bundles]]
+id = "resident-se-comp"
+name = "Resident SE (Complimentary)"
+nameCy = "Resident SE (am ddim)"
+passSummary = "send Income Tax quarterly updates and the year end to HMRC"
+passSummaryCy = "anfon diweddariadau chwarterol Treth Incwm a diwedd y flwyddyn i CThEF"
+includes = ["resident-se"]
+levelName = "Resident"
+enable = "on-pass"
+hidden = true
+allocation = "on-pass"
+listedInEnvironments = ["local", "test", "simulator", "proxy", "ci"]
+timeout = "P1Y"
+tokensGranted = 100
+tokenRefreshInterval = "P1M"
+
+# operator: The one-stop objectives dashboard, for the site operator only
+# Unlocked by: operator pass (email-restricted, admin-issued to the operator's own account)
+# Payment: None
+# No customer holds this bundle; enforceBundles denies everyone else the same way it denies
+# any other unmatched bundle
+[[bundles]]
+id = "operator"
+name = "Operator"
+nameCy = "Gweithredwr"
+passSummary = "open the operator dashboard"
+passSummaryCy = "agor dangosfwrdd y gweithredwr"
+levelName = "Operator"
+enable = "on-pass"
+hidden = true
+allocation = "on-email-match"
+
+[[activities]]
+id = "bundle"
+name = "View and edit your bundles"
+display = "never"
+bundles = ["default"]
+metered = false
+# metered
+# =======
+# If false, this activity does not appear in the user's activity list and does not consume tokens
+paths = ["bundles.html", "pass.html", "^/api/v1/catalog.*", "^/api/v1/bundle.*"]
+
+[[activities]]
+id = "submit-vat"
+name = "Submit VAT (HMRC)"
+nameCy = "Cyflwyno TAW (CThEF)"
+display = "always-with-upsell"
+# display: always-with-upsell
+# shows upsell prompt if not entitled
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 1
+metered = true
+paths = ["hmrc/vat/submitVat.html", "^/api/v1/hmrc/vat.*"]
+hmrcScopesRequired = ["write:vat", "read:vat"]
+
+# vat-assist-check: HMRC Assist feedback on a draft VAT return before it is filed.
+# Unlocked by: the same bundles as submit-vat; costs no token (the report is part of
+# preparing the return). Off every environment that calls HMRC, because HMRC does not offer the
+# VAT Assist (MTD) API to our application; the simulator answers it.
+# display: never - it is a control on the submit-vat page, not a home page entry
+[[activities]]
+id = "vat-assist-check"
+name = "HMRC Assist check (VAT, preview)"
+display = "never"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = true
+paths = ["^/api/v1/hmrc/vat/assist.*"]
+hmrcScopesRequired = ["write:vat", "read:vat"]
+environments = ["local", "test", "simulator"]
+previewEnvironments = ["local", "test", "simulator"]
+
+[[activities]]
+id = "mcp-harness"
+name = "MCP chat harness (preview)"
+display = "never"
+bundles = ["operator"]
+tokenCost = 0
+metered = false
+paths = ["mcp-harness.html", "^/api/v1/dev/mcp-harness/.*", "^/api/v1/operator/mcp-harness/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "vat-obligations"
+name = "VAT Obligations (HMRC)"
+nameCy = "Rhwymedigaethau TAW (CThEF)"
+display = "always-with-upsell"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/vat/vatObligations.html", "^/api/v1/hmrc/vat.*"]
+hmrcScopesRequired = ["read:vat"]
+
+# environments
+# ============
+# Restricts an activity to the named environments (both the browser listing and the
+# server-side 403 gate honour it). Absent means every environment. A new activity stays
+# ci-only until the operator has tried it there and lifts the restriction.
+[[activities]]
+id = "vat-liabilities"
+name = "VAT Liabilities (HMRC)"
+nameCy = "Rhwymedigaethau talu TAW (CThEF)"
+display = "always-with-upsell"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/vat/vatLiabilities.html", "^/api/v1/hmrc/vat/liability.*"]
+hmrcScopesRequired = ["read:vat"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "vat-payments"
+name = "VAT Payments (HMRC)"
+nameCy = "Taliadau TAW (CThEF)"
+display = "always-with-upsell"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/vat/vatPayments.html", "^/api/v1/hmrc/vat/payment.*"]
+hmrcScopesRequired = ["read:vat"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# vat-payment: pay what is owed on HMRC's own pages, started from Submit with the VAT registration
+# number and the amount filled in. Unlocked by: the same bundles as vat-obligations; costs no token.
+# The routes use no customer HMRC token, so no HMRC scope. Off prod until the launch.
+# display: never - it is a panel on the receipt, liabilities and payments pages
+[[activities]]
+id = "vat-payment"
+name = "Pay VAT on HMRC's pages (preview)"
+nameCy = "Talu TAW ar dudalennau CThEF (rhagolwg (preview))"
+display = "never"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = false
+paths = ["^/api/v1/hmrc/vat/payment.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "vat-penalties"
+name = "VAT Penalties (HMRC)"
+nameCy = "Cosbau TAW (CThEF)"
+display = "always-with-upsell"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/vat/vatPenalties.html", "^/api/v1/hmrc/vat/penalty.*"]
+hmrcScopesRequired = ["read:vat"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "view-vat-return"
+name = "View VAT Return (HMRC)"
+nameCy = "Gweld Ffurflen TAW (CThEF)"
+display = "always-with-upsell"
+bundles = ["day-guest", "week-guest", "invited-guest", "resident-vat", "resident-guest"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/vat/viewVatReturn.html", "^/api/v1/hmrc/vat.*"]
+hmrcScopesRequired = ["read:vat"]
+
+[[activities]]
+id = "self-employed"
+name = "Self Assessment (HMRC, sandbox)"
+nameCy = "Hunanasesiad (CThEF, amgylchedd prawf)"
+display = "always-with-upsell"
+bundles = ["day-guest", "resident-se", "resident-pro"]
+tokenCost = 1
+metered = true
+# tokenCost covers the writes that spend a token: a quarterly update and its amendment. The final
+# declaration is "self-employed-final-declaration", which also spends a token. The read-only pages (business details, obligations, calculations, and the
+# period lists/views) are the free "self-employed-read" activity below. The annual submission,
+# its adjustments, losses and claims, and tax liability adjustments are "self-employed-year-end",
+# which also spends a token. A page's own activity tells the truth about what it costs.
+# The day pass reaches the quarterly updates only: their pages, the period routes they call, and the
+# foreign property details read the foreign property update needs. Every other Income Tax API route
+# falls to the catch-all on "self-employed-read", which the day pass does not grant.
+paths = ["hmrc/itsa/dashboard.html", "hmrc/itsa/selfEmploymentPeriod.html", "hmrc/itsa/selfEmploymentPeriodAmend.html", "hmrc/itsa/ukPropertyPeriod.html", "hmrc/itsa/ukPropertyPeriodAmend.html", "hmrc/itsa/foreignPropertyPeriod.html", "hmrc/itsa/foreignPropertyPeriodAmend.html", "^/api/v1/hmrc/itsa/(self-employment|uk-property|foreign-property)/period$", "^/api/v1/hmrc/itsa/foreign-property/details$"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment", "read:self-assessment-assist", "write:self-assessment-assist"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# self-employed-read: the free ITSA reads — business details, obligations, and the
+# self-employment, UK property and foreign property period lists and views
+# Unlocked by: the same bundles as self-employed
+# Payment: None
+# display: never - reached from the self-employed dashboard, not its own home page entry
+[[activities]]
+id = "self-employed-read"
+name = "Self Assessment reads (HMRC, sandbox)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+# The catch-all gates every Income Tax API route to Resident SE and the bundles that include it,
+# whichever page calls it; "self-employed" adds the day pass for the quarterly update routes alone.
+paths = ["hmrc/itsa/businessDetails.html", "hmrc/itsa/obligations.html", "hmrc/itsa/selfEmploymentPeriods.html", "hmrc/itsa/selfEmploymentPeriodView.html", "hmrc/itsa/ukPropertyPeriods.html", "hmrc/itsa/ukPropertyPeriodView.html", "hmrc/itsa/foreignPropertyPeriods.html", "hmrc/itsa/foreignPropertyPeriodView.html", "^/api/v1/hmrc/itsa.*"]
+hmrcScopesRequired = ["read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# self-employed-property-details: adding, renaming and ending a foreign property (2026-27 on).
+# The write sends a property name, a country and an end date, and no figures, so it costs nothing,
+# the same as reading business details. It needs write:self-assessment, which self-employed-read
+# does not carry.
+[[activities]]
+id = "self-employed-property-details"
+name = "Self Assessment property details (HMRC, sandbox)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/itsa/foreignPropertyDetails.html"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# itsa-reliefs: pension contributions, Gift Aid, state benefits and the High Income Child Benefit
+# Charge for the final declaration. The final declaration carries the year's token, so these
+# writes cost nothing.
+[[activities]]
+id = "itsa-reliefs"
+name = "Income Tax reliefs and benefits (HMRC, preview)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/itsa/reliefs.html"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# self-employed-calculation: the tax calculation page. It triggers a calculation at HMRC, which
+# needs write:self-assessment, and files nothing, so it costs nothing.
+[[activities]]
+id = "self-employed-calculation"
+name = "Self Assessment tax calculation (HMRC, sandbox)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/itsa/taxCalculation.html"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment", "read:self-assessment-assist", "write:self-assessment-assist"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# self-employed-year-end: the writes that finish or correct a self-employment tax year
+# Unlocked by: the same bundles as self-employed
+# Payment: 1 token, like a VAT return — the annual submission, its adjustments, losses and
+# claims, and tax liability adjustments all submit to HMRC.
+[[activities]]
+id = "self-employed-final-declaration"
+name = "Self Assessment final declaration (HMRC, sandbox)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 1
+metered = true
+paths = ["hmrc/itsa/finalDeclaration.html", "^/api/v1/hmrc/itsa/final-declaration$"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment", "read:self-assessment-assist", "write:self-assessment-assist"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "self-employed-year-end"
+name = "Self Assessment year-end submissions (HMRC, sandbox)"
+display = "never"
+# display: never - reached from the self-employed dashboard, not its own home page entry
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 1
+metered = true
+paths = ["hmrc/itsa/annualSubmission.html", "hmrc/itsa/adjustments.html", "hmrc/itsa/ukPropertyAnnualSubmission.html", "hmrc/itsa/ukPropertyAdjustments.html", "hmrc/itsa/foreignPropertyAnnualSubmission.html", "hmrc/itsa/foreignPropertyAdjustments.html", "hmrc/itsa/lossesAndClaims.html", "hmrc/itsa/taxLiabilityAdjustments.html"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# self-employed-year-end-delete: removing a loss claim or a tax liability adjustment. It sends
+# no new figures to HMRC and undoes a submission the customer already paid for under
+# self-employed-year-end, so it costs nothing. self-employed-read can't cover it: a DELETE needs
+# write:self-assessment, which self-employed-read doesn't carry. No paths: the delete pages
+# (lossesAndClaims.html, taxLiabilityAdjustments.html) stay on self-employed-year-end for their
+# own writes, and entitlement for the DELETE API routes is already gated by self-employed's
+# catch-all path; this activity exists only so the two delete handlers have a zero-cost id to
+# charge against.
+[[activities]]
+id = "self-employed-year-end-delete"
+name = "Self Assessment year-end deletions (HMRC, sandbox)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# itsa-cis: the CIS deductions page. It reads and changes the deductions HMRC holds for a tax
+# year, which the final declaration then counts; it files no return of its own, so it costs nothing.
+[[activities]]
+id = "itsa-cis"
+name = "Self Assessment CIS deductions (HMRC, preview)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/itsa/cisDeductions.html"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# itsa-income: the other income page (UK dividends, UK savings interest, employments and foreign
+# pensions). The final declaration counts what it holds; it files no return of its own, so it costs nothing.
+[[activities]]
+id = "itsa-income"
+name = "Self Assessment other income (HMRC, preview)"
+display = "never"
+bundles = ["resident-se", "resident-pro"]
+tokenCost = 0
+metered = true
+paths = ["hmrc/itsa/income.html"]
+hmrcScopesRequired = ["write:self-assessment", "read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "company-lookup"
+name = "Company Lookup (Companies House)"
+nameCy = "Chwilio am gwmni (Tŷ'r Cwmnïau)"
+display = "on-entitlement"
+bundles = ["default"]
+metered = false
+paths = ["companies-house/companySearch.html", "^/api/v1/companies-house/search$", "^/api/v1/companies-house/company/[^/]+$", "^/api/v1/companies-house/company/[^/]+/(officers|persons-with-significant-control|filing-history|registered-email-address/eligibility)$", "^/api/v1/public/company-deadlines$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# start-company-books: the company drill-down's books in the DIYA-GL app, made in the browser from
+# the register: the last filed accounts' document, and the shareholders and capital for the company
+# authentication code. It has no page of its own; the drill-down shows it to an account that holds it.
+[[activities]]
+id = "start-company-books"
+name = "Start company records in DIYA-GL (Companies House)"
+nameCy = "Dechrau cofnodion cwmni yn DIYA-GL (Tŷ'r Cwmnïau)"
+display = "never"
+bundles = ["default"]
+metered = false
+paths = ["^/api/v1/companies-house/company/[^/]+/filed-accounts$", "^/api/v1/companies-house/company/[^/]+/filed-accounts/[^/]+/document$", "^/api/v1/companies-house/company/[^/]+/filing-data$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "company-watch-list"
+name = "Company Watch List (Companies House)"
+nameCy = "Rhestr wylio cwmnïau (Tŷ'r Cwmnïau)"
+display = "on-entitlement"
+bundles = ["default"]
+metered = false
+paths = ["companies-house/watchList.html"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "due-list"
+name = "Due List"
+nameCy = "Rhestr dyddiadau dyledus"
+display = "on-entitlement"
+bundles = ["default"]
+metered = false
+paths = ["^/api/v1/due-list.*", "^/api/v1/public/due-calendar/[^/]+$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "company-reports"
+name = "Company Reports (Companies House)"
+nameCy = "Adroddiadau cwmni (Tŷ'r Cwmnïau)"
+display = "on-entitlement"
+bundles = ["default"]
+metered = false
+paths = ["^/api/v1/companies-house/company/[^/]+/reports/[^/]+$", "^/companies-house/company/[^/]+/reports(/[^/]+)?$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "change-registered-office"
+name = "Change Registered Office Address (Companies House)"
+nameCy = "Newid cyfeiriad y swyddfa gofrestredig (Tŷ'r Cwmnïau)"
+display = "always-with-upsell"
+bundles = ["default"]
+metered = false
+# The web/public/lib/toml-parser.js in-browser parser is line-based and does not support a
+# multi-line array, so this stays on one line, unlike the plan's example.
+paths = ["companies-house/changeRegisteredOffice.html", "^/api/v1/companies-house/transaction.*", "^/api/v1/companies-house/company/[^/]+/registered-office-address$", "^/api/v1/companies-house/token$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "change-registered-email"
+name = "Change Registered Email Address (Companies House)"
+nameCy = "Newid y cyfeiriad e-bost cofrestredig (Tŷ'r Cwmnïau)"
+display = "always-with-upsell"
+bundles = ["default"]
+metered = false
+paths = ["companies-house/changeRegisteredEmail.html", "^/api/v1/companies-house/transaction.*", "^/api/v1/companies-house/company/[^/]+/registered-email-address/eligibility$", "^/api/v1/companies-house/token$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "file-micro-entity-accounts"
+name = "File Micro-entity Accounts (Companies House)"
+nameCy = "Ffeilio cyfrifon micro-endid (Tŷ'r Cwmnïau)"
+display = "always-with-upsell"
+bundles = ["resident-ltd"]
+tokenCost = 1
+metered = true
+paths = ["companies-house/fileMicroEntityAccounts.html", "^/api/v1/companies-house/accounts.*", "^/api/v1/companies-house/company/[^/]+$", "^/api/v1/companies-house/company/[^/]+/last-accounts$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "file-small-company-accounts"
+name = "File Small Company Accounts (Companies House)"
+nameCy = "Ffeilio cyfrifon cwmni bach (Tŷ'r Cwmnïau)"
+display = "always-with-upsell"
+bundles = ["resident-ltd"]
+tokenCost = 1
+metered = true
+paths = ["companies-house/fileSmallCompanyAccounts.html", "^/api/v1/companies-house/accounts.*", "^/api/v1/companies-house/company/[^/]+$", "^/api/v1/companies-house/company/[^/]+/last-accounts$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "file-company-tax-return"
+name = "File Company Tax Return and Accounts (HMRC+Companies House)"
+nameCy = "Ffeilio Ffurflen Dreth Cwmni a chyfrifon (CThEF+Tŷ'r Cwmnïau)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+tokenCost = 1
+# The accounts cost a second token when the page sends them to Companies House with the return.
+maxTokenCost = 2
+maxTokenCostWhen = "with the accounts to Companies House"
+maxTokenCostWhenCy = "gyda'r cyfrifon i Dŷ'r Cwmnïau"
+metered = true
+paths = ["companies-house/fileCompanyTaxReturn.html", "^/api/v1/hmrc/ct/return.*", "^/api/v1/companies-house/company/[^/]+$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# file-company-tax-return-with-accounts: the accounts to Companies House and the Company Tax
+# Return to HMRC as one filing. It has no page or route of its own: the choice sits on the
+# file-company-tax-return page, the filing id rides on the return request, and this entry decides
+# whether that choice is offered and accepted in an environment.
+# display: never - it is a choice on the Company Tax Return page, not a home page entry
+[[activities]]
+id = "file-company-tax-return-with-accounts"
+name = "File Accounts and Company Tax Return Together"
+nameCy = "Ffeilio cyfrifon a Ffurflen Dreth Cwmni gyda’i gilydd"
+display = "never"
+bundles = ["resident-ltd"]
+tokenCost = 0
+metered = false
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# file-revised-accounts: accounts filed to replace accounts already filed for the same period. It
+# has no page of its own: a revision rides on the accounts request, and this entry decides whether a
+# revision is offered and accepted in an environment. Its two routes read the sets of accounts
+# Companies House already holds for the company, and one set's iXBRL document.
+# display: never - it is a choice on the pages that file accounts, not a home page entry
+[[activities]]
+id = "file-revised-accounts"
+name = "File Revised Accounts (Companies House)"
+display = "never"
+bundles = ["resident-ltd"]
+tokenCost = 0
+metered = false
+paths = ["^/api/v1/companies-house/company/[^/]+/filed-accounts$", "^/api/v1/companies-house/company/[^/]+/filed-accounts/[^/]+/document$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+[[activities]]
+id = "file-confirmation-statement"
+name = "File Confirmation Statement (Companies House)"
+nameCy = "Ffeilio datganiad cadarnhau (Tŷ'r Cwmnïau)"
+display = "always-with-upsell"
+bundles = ["resident-ltd"]
+tokenCost = 0
+metered = true
+paths = ["companies-house/fileConfirmationStatement.html", "^/api/v1/companies-house/confirmation-statement.*", "^/api/v1/companies-house/company/[^/]+/(officers|persons-with-significant-control|filing-data)$", "^/api/v1/companies-house/company/[^/]+$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# prices
+# ======
+# A per-filing price, same row shape as [[bundles.prices]], but interval = "submission"
+# marks a one-off charge rather than a subscription period.
+[[activities.prices]]
+interval = "submission"
+amount = 6135
+currency = "gbp"
+default = true
+# (Companies House fee + Stripe fee) x 1.2. Companies House fee is £50 (5000p). Stripe's
+# standard UK card rate is 1.5% + 20p, charged on the price itself: P = 1.2 x (5000 + 0.015P + 20),
+# so 0.982P = 6024, P = 6024 / 0.982 = 6134.42, rounded up to 6135 (£61.35). Change amount here
+# when either fee changes.
+
+[[activities]]
+id = "file-psc-verification-statement"
+name = "File PSC Verification Statement (Companies House, sandbox)"
+nameCy = "Ffeilio datganiad gwirio PRhA (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+paths = ["^/api/v1/companies-house/psc-verification-statement.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "cease-psc"
+name = "Tell Companies House a PSC has ceased (Companies House, sandbox)"
+nameCy = "Dweud wrth Dŷ'r Cwmnïau fod PRhA wedi peidio â bod yn un (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the PSCCessation form type for this presenter.
+paths = ["companies-house/ceasePsc.html", "^/api/v1/companies-house/psc-cessation.*", "^/api/v1/companies-house/forms/psc-cessation/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "change-psc-details"
+name = "Tell Companies House a PSC's details have changed (Companies House, sandbox)"
+nameCy = "Dweud wrth Dŷ'r Cwmnïau fod manylion PRhA wedi newid (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the PSCChangeDetails form type for this presenter.
+paths = ["companies-house/changePscDetails.html", "^/api/v1/companies-house/psc-change-details.*", "^/api/v1/companies-house/forms/psc-change-details/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "change-accounting-reference-date"
+name = "Change the accounting reference date (Companies House, sandbox)"
+nameCy = "Newid y dyddiad cyfeirnod cyfrifyddu (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the ChangeAccountingReferenceDate form type for this presenter.
+paths = ["companies-house/changeAccountingRefDate.html", "^/api/v1/companies-house/accounting-reference-date.*", "^/api/v1/companies-house/forms/accounting-reference-date/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "change-records-location"
+name = "Tell Companies House where the company keeps its records (Companies House, sandbox)"
+nameCy = "Dweud wrth Dŷ'r Cwmnïau ble mae'r cwmni'n cadw ei gofnodion (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the SailAddress and RecordChangeOfLocation form types for this presenter.
+paths = ["companies-house/recordsLocation.html", "^/api/v1/companies-house/sail-address.*", "^/api/v1/companies-house/record-location.*", "^/api/v1/companies-house/forms/sail-address/.*", "^/api/v1/companies-house/forms/record-location/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "change-company-name"
+name = "Change the company name (Companies House, sandbox)"
+nameCy = "Newid enw'r cwmni (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the ChangeOfName form type for this presenter.
+paths = ["companies-house/changeCompanyName.html", "^/api/v1/companies-house/change-of-name.*", "^/api/v1/companies-house/forms/change-of-name/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# The name the Stripe product, and so the customer's checkout and receipt, carries.
+stripeProductName = "Change of company name"
+
+# prices
+# ======
+# Two one-off prices for one Stripe product, "Change of company name": the standard service and
+# the same-day service. key names each price for the checkout and for its env var,
+# STRIPE_[TEST_]PRICE_ID_CHANGE_COMPANY_NAME_STANDARD and ..._SAME_DAY. Each is worked out as
+# the confirmation statement's is: (Companies House fee + Stripe fee) x 1.2, where Stripe's
+# standard UK card rate is 1.5% + 20p charged on the price itself, so P = 1.2 x (fee + 20) / 0.982,
+# rounded up to the penny. Change an amount here when either fee changes.
+[[activities.prices]]
+key = "standard"
+interval = "submission"
+amount = 2469
+currency = "gbp"
+default = true
+# Companies House fee £20 (2000p): P = 1.2 x 2020 / 0.982 = 2468.43, so 2469 (£24.69).
+
+[[activities.prices]]
+key = "same-day"
+interval = "submission"
+amount = 10412
+currency = "gbp"
+# Companies House fee £85 (8500p): P = 1.2 x 8520 / 0.982 = 10411.41, so 10412 (£104.12).
+
+[[activities]]
+id = "psc-statements"
+name = "Give or withdraw a PSC statement (Companies House, sandbox)"
+nameCy = "Rhoi neu dynnu datganiad PRhA yn ôl (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the PSCStatementNotification and PSCStatementWithdrawal form types for this presenter.
+paths = ["companies-house/pscStatements.html", "^/api/v1/companies-house/psc-statement-(notification|withdrawal).*", "^/api/v1/companies-house/forms/psc-statement-(notification|withdrawal)/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "notify-psc"
+name = "Tell Companies House about a new PSC (Companies House, sandbox)"
+nameCy = "Dweud wrth Dŷ'r Cwmnïau am PRhA newydd (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the PSCNotification form type for this presenter.
+paths = ["companies-house/notifyPsc.html", "^/api/v1/companies-house/psc-notification.*", "^/api/v1/companies-house/forms/psc-notification/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "allot-shares"
+name = "Return an allotment of shares (Companies House, sandbox)"
+nameCy = "Dychwelyd cyfrannau a glustnodwyd (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the ReturnofAllotmentShares form type for this presenter.
+paths = ["companies-house/allotShares.html", "^/api/v1/companies-house/allotment-of-shares.*", "^/api/v1/companies-house/forms/allotment-of-shares/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "diya-gl-storage"
+name = "Save diya-gl books (sandbox)"
+nameCy = "Cadw llyfrau diya-gl (amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-pro"]
+metered = false
+# The diya-gl storage PUT route (app/services/diyaGlEntitlement.js) checks the resident bundle
+# id directly rather than reading this activity, so this entry documents the entitlement
+# without adding a second enforcement path.
+# Matches both live prefixes. /api/v1/books and /api/v1/diya-gl are both served permanently, so
+# narrowing this to diya-gl only would stop this entry recognising traffic on the older prefix,
+# which the spreadsheets site's cloud.js still calls.
+paths = ["^/api/v1/(books|diya-gl).*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "practice"
+name = "Practice clients (HMRC agent, sandbox)"
+display = "never"
+bundles = ["default"]
+metered = false
+# The handlers check the practice licence themselves, so a signed-in visitor without it still sees
+# the licence-needed state; the activity asks for the automatic bundle and gates by environment.
+paths = ["practice.html", "^/api/v1/practice.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "my-receipts"
+name = "View previously submitted receipts"
+nameCy = "Gweld derbynebau a gyflwynwyd eisoes"
+display = "on-entitlement"
+bundles = ["default"]
+metered = false
+paths = ["hmrc/receipt/receipts.html", "companies-house/filings.html", "^/api/v1/hmrc/receipt.*"]
+
+[[activities]]
+id = "account-activity"
+name = "View your account activity"
+nameCy = "Gweld gweithgarwch eich cyfrif"
+display = "on-entitlement"
+bundles = ["default"]
+metered = false
+paths = ["account-activity.html", "^/api/v1/account/activity$"]
+
+[[activities]]
+id = "generate-pass-digital"
+name = "Generate Digital Pass"
+nameCy = "Creu tocyn digidol"
+display = "on-entitlement"
+bundles = ["resident-vat"]
+tokenCost = 10
+metered = true
+# generate-pass-digital
+# =====================
+# Each redeemer gets a week pass (week-guest: 3 tokens, 7 days). The pass works for 90 days with no use cap;
+# at 1000 uses it waits for operator review (see submit.passes.toml).
+# Encourages short digital campaigns (social media, email, messaging).
+paths = ["passes/generate-digital.html", "^/api/v1/pass/generate$"]
+accountSetting = "passGeneration"
+
+[[activities]]
+id = "generate-pass-physical"
+name = "Generate Physical Pass"
+nameCy = "Creu tocyn ffisegol"
+display = "on-entitlement"
+bundles = ["resident-vat"]
+tokenCost = 10
+metered = true
+# generate-pass-physical
+# ======================
+# Usage-limited (10 uses), unlimited time.
+# Encourages continued display on merchandise (t-shirts, mugs).
+paths = ["passes/generate-physical.html", "^/api/v1/pass/generate$"]
+accountSetting = "passGeneration"
+
+[[activities]]
+id = "help"
+name = "Learn about DIY Accounting Submit"
+nameCy = "Dysgu am DIY Accounting Submit"
+display = "always"
+bundles = ["default"]
+metered = false
+paths = ["about.html"]
+
+[[activities]]
+id = "operator-dashboard"
+name = "Operator Dashboard"
+nameCy = "Dangosfwrdd y gweithredwr"
+display = "on-entitlement"
+bundles = ["operator"]
+metered = false
+paths = ["operator/dashboard.html", "^/api/v1/operator/.*"]
+
+[[activities]]
+id = "operator-campaign-passes"
+name = "Campaign passes"
+nameCy = "Tocynnau ymgyrch"
+display = "on-entitlement"
+bundles = ["operator"]
+metered = false
+paths = ["operator/campaign-passes.html", "^/api/v1/pass/campaign$"]
+
+[[activities]]
+id = "remove-officer"
+name = "Remove a director or secretary (Companies House, sandbox)"
+nameCy = "Tynnu cyfarwyddwr neu ysgrifennydd (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the OfficerResignation form type for this presenter.
+paths = ["companies-house/removeOfficer.html", "^/api/v1/companies-house/officer-resignation.*", "^/api/v1/companies-house/forms/officer-resignation/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "appoint-officer"
+name = "Appoint a director or secretary (Companies House, sandbox)"
+nameCy = "Penodi cyfarwyddwr neu ysgrifennydd (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the OfficerAppointment form type for this presenter.
+paths = ["companies-house/appointOfficer.html", "^/api/v1/companies-house/officer-appointment.*", "^/api/v1/companies-house/forms/officer-appointment/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+[[activities]]
+id = "change-officer"
+name = "Change a director's or secretary's details (Companies House, sandbox)"
+nameCy = "Newid manylion cyfarwyddwr neu ysgrifennydd (Tŷ'r Cwmnïau, amgylchedd prawf)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+metered = false
+# Not listed for prod: the XML team has not approved the OfficerChangeDetails form type for this presenter.
+paths = ["companies-house/changeOfficer.html", "^/api/v1/companies-house/officer-change.*", "^/api/v1/companies-house/forms/officer-change/.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# self-employed-account: the Income Tax (MTD) account view - the balance and charges, the payments
+# and their allocations, a charge's history, the coding-out amounts and status, and the penalties,
+# read from HMRC's Self Assessment Accounts API. Reads only, so it costs nothing. Its API calls
+# are gated by self-employed-read's ^/api/v1/hmrc/itsa.* pattern.
+[[activities]]
+id = "self-employed-account"
+name = "Self Assessment account (HMRC, sandbox)"
+nameCy = "Cyfrif Hunanasesiad (CThEF, amgylchedd prawf)"
+display = "never"
+bundles = ["resident-pro"]
+tokenCost = 0
+metered = true
+hmrcScopesRequired = ["read:self-assessment"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+paths = ["hmrc/itsa/account.html"]
+
+# itsa-payment: pay Self Assessment on HMRC's own pages, started from the Income Tax account page
+# with the UTR and the amount filled in. Unlocked by: the same bundles as self-employed-account;
+# costs no token. The routes use no customer HMRC token, so no HMRC scope. Off prod until UH3.
+# display: never - it is a panel on the account page
+[[activities]]
+id = "itsa-payment"
+name = "Pay Income Tax on HMRC's pages (sandbox)"
+nameCy = "Talu Treth Incwm ar dudalennau CThEF (amgylchedd prawf)"
+display = "never"
+bundles = ["resident-pro"]
+tokenCost = 0
+metered = false
+paths = ["^/api/v1/hmrc/itsa/payment.*"]
+environments = ["local", "test", "simulator", "proxy", "ci"]
+
+# download-spreadsheets: the spreadsheets site's packages with no donation step, and the list of
+# what the person downloaded.
+[[activities]]
+id = "download-spreadsheets"
+name = "Download spreadsheets"
+nameCy = "Lawrlwytho taenlenni"
+display = "on-entitlement"
+bundles = ["resident-pro"]
+metered = false
+paths = ["spreadsheets/download.html", "^/api/v1/spreadsheets/downloads.*"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# Passes:
+# Example invite pass record in DynamoDB:
+# Do I need a pass admin screen?
+#
+# {
+#    pk: 'invite#correct-horse-battery-staple',
+#    code: 'correct-horse-battery-staple',
+#
+#    // Bundle granted by this invite
+#    bundleId: 'invited-guest',
+#
+#    // Validity window (when the invite can be used)
+#    validFrom: '2026-02-01T00:00:00Z',
+#    validUntil: '2026-02-14T23:59:59Z',
+#
+#    // DynamoDB TTL (auto-delete 1 month after validity ends)
+#    ttl: 1742169599,  // Unix timestamp: validUntil + 30 days
+#
+#    // Audit timestamps
+#    createdAt: '2026-01-31T12:00:00Z',
+#    updatedAt: '2026-01-31T12:00:00Z',
+#
+#    // Usage controls
+#    maxUses: 5,
+#    useCount: 0,
+#    revokedAt: null,
+#
+#    // Optional: restrict to specific email (null = anyone)
+#    restrictedToEmailHash: 'Ks7d9fJ2mNpQr...',  // or null
+#
+#    createdBy: 'user#abc123',
+# }

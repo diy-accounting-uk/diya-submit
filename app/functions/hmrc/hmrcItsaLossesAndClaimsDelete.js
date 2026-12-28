@@ -1,0 +1,509 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+// Copyright (C) 2006-2026 DIY Accounting Limited
+
+// app/functions/hmrc/hmrcItsaLossesAndClaimsDelete.js
+
+import { createLogger, context } from "../../lib/logger.js";
+import {
+  extractRequest,
+  parseRequestBody,
+  buildValidationError,
+  http401UnauthorizedResponse,
+  http403ForbiddenResponse,
+  http500ServerErrorResponse,
+  getHeader,
+} from "../../lib/httpResponseHelper.js";
+import { validateEnv } from "../../lib/env.js";
+import { isRetriedByQueue, processSqsRecords, workerFailureOf } from "../../lib/sqsWorkerHelper.js";
+import { registerLambdaRoute } from "../../lib/httpServerToLambdaAdaptor.js";
+import {
+  UnauthorizedTokenError,
+  validateHmrcAccessToken,
+  hmrcHttpDelete,
+  extractHmrcAccessTokenFromLambdaEvent,
+  generateHmrcErrorResponseWithRetryAdvice,
+  http400BadRequestFromHmrcResponse,
+  http403ForbiddenFromBundleEnforcement,
+  validateFraudPreventionHeaders,
+  buildHmrcHeaders,
+} from "../../services/hmrcApi.js";
+import { enforceBundles } from "../../services/bundleManagement.js";
+import { isValidNino, isValidTaxYear } from "../../lib/hmrcValidation.js";
+import * as asyncApiServices from "../../services/asyncApiServices.js";
+import { filingMayBeWithHmrc, oncePerFiling } from "../../services/hmrcFiling.js";
+import { polledFiling, processWithoutReceipt, sendWithoutReceipt } from "../../services/hmrcFilingOutcome.js";
+import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { initializeSalt } from "../../services/subHasher.js";
+import { publishActivityEvent, publishActivityFailureEvent, resolveActorClass } from "../../lib/activityAlert.js";
+import { emitMetric } from "../../lib/emfMetrics.js";
+
+const logger = createLogger({ source: "app/functions/hmrc/hmrcItsaLossesAndClaimsDelete.js" });
+
+const MAX_WAIT_MS = 25000;
+const DEFAULT_WAIT_MS = 0;
+
+// Individual Losses v7.0 - the API version this endpoint requires.
+const HMRC_API_VERSION = "7.0";
+
+const BUSINESS_ID_PATTERN = /^X[A-Za-z0-9]IS\d{11}$/;
+
+const BUSINESS_METRICS_NAMESPACE = "Submit/Business";
+
+function emitSubmissionMetric(metricName, actor) {
+  emitMetric({ namespace: BUSINESS_METRICS_NAMESPACE, metricName, dimensions: { Actor: actor } });
+}
+
+async function recordSubmissionFailure({ failure, summary, userSub, detail = {}, emitMetric = true }) {
+  const actor = resolveActorClass();
+  if (emitMetric) emitSubmissionMetric("ItsaSubmissionFailure", actor);
+  await publishActivityFailureEvent({
+    event: "itsa-losses-and-claims-deletion-failed",
+    summary,
+    failure,
+    userSub,
+    actor,
+    detail,
+  });
+}
+
+/**
+ * Serialize response headers to a plain object with lowercase keys
+ * @param {Headers|Object|null} headers - Response headers
+ * @returns {Array<[string, string]>} Array of [key, value] pairs for Object.fromEntries
+ */
+function serializeResponseHeaders(headers) {
+  if (!headers) {
+    return [];
+  }
+  if (typeof headers.forEach === "function") {
+    const headerEntries = {};
+    headers.forEach((value, key) => {
+      headerEntries[key.toLowerCase()] = value;
+    });
+    return Object.entries(headerEntries);
+  }
+  return Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]);
+}
+
+// Server hook for Express app, and construction of a Lambda-like event from HTTP request)
+/* v8 ignore start */
+export function apiEndpoint(app) {
+  registerLambdaRoute(app, "delete", "/api/v1/hmrc/itsa/losses-and-claims", ingestHandler);
+}
+/* v8 ignore stop */
+
+export function extractAndValidateParameters(event, errorMessages) {
+  const parsedBody = parseRequestBody(event);
+  const { nino, businessId, taxYear, suspendTemporalValidations, runFraudPreventionHeaderValidation } = parsedBody || {};
+
+  if (!nino) errorMessages.push("Missing nino parameter from body");
+  if (nino && !isValidNino(nino)) errorMessages.push("Invalid nino format");
+
+  if (!businessId) errorMessages.push("Missing businessId parameter from body");
+  if (businessId && !BUSINESS_ID_PATTERN.test(businessId)) errorMessages.push("Invalid businessId format");
+
+  if (!taxYear) errorMessages.push("Missing taxYear parameter from body");
+  if (taxYear && !isValidTaxYear(taxYear)) errorMessages.push("Invalid taxYear format - must be YYYY-YY");
+
+  // Extract HMRC account (synthetic/live) from header hmrcAccount
+  const hmrcAccountHeader = getHeader(event.headers, "hmrcAccount") || "";
+  const hmrcAccount = hmrcAccountHeader.toLowerCase();
+  if (hmrcAccount && hmrcAccount !== "synthetic" && hmrcAccount !== "live") {
+    errorMessages.push("Invalid hmrcAccount header. Must be either 'synthetic' or 'live' if provided.");
+  }
+
+  const runFraudPreventionHeaderValidationBool =
+    runFraudPreventionHeaderValidation === true || runFraudPreventionHeaderValidation === "true";
+  const suspendTemporalValidationsBool = suspendTemporalValidations === true || suspendTemporalValidations === "true";
+
+  return {
+    nino,
+    businessId,
+    taxYear,
+    suspendTemporalValidations: suspendTemporalValidationsBool,
+    hmrcAccount,
+    runFraudPreventionHeaderValidation: runFraudPreventionHeaderValidationBool,
+  };
+}
+
+// The send of one filing to HMRC.
+async function sendToHmrc(payload) {
+  const { deleted, hmrcResponse, hmrcResponseBody } = await deleteItsaLossesAndClaims(
+    payload.nino,
+    payload.businessId,
+    payload.taxYear,
+    payload.suspendTemporalValidations,
+    payload.hmrcAccessToken,
+    payload.govClientHeaders,
+    payload.testScenario,
+    payload.hmrcAccount,
+    payload.userSub,
+    payload.runFraudPreventionHeaderValidation,
+    payload.requestId,
+    payload.traceparent,
+    payload.correlationId,
+  );
+
+  const serializableHmrcResponse = {
+    ok: hmrcResponse.ok,
+    status: hmrcResponse.status,
+    statusText: hmrcResponse.statusText,
+    headers: Object.fromEntries(serializeResponseHeaders(hmrcResponse.headers)),
+  };
+
+  const result = { deleted, hmrcResponse: serializableHmrcResponse, hmrcResponseBody };
+
+  return { result, userSub: payload.userSub };
+}
+
+// The answer to a call from what is known of its filing: HMRC's refusal, what HMRC accepted, or a 202 while there is neither.
+function answerOfResult({ result, request, requestId, responseHeaders, hmrcAccessToken }) {
+  // Map HMRC error responses to our HTTP responses
+  if (result && result.hmrcResponse && !result.hmrcResponse.ok) {
+    if (result.hmrcResponse.status === 400) {
+      result.hmrcResponse.data = result.hmrcResponseBody;
+      return http400BadRequestFromHmrcResponse(request, result.hmrcResponse, responseHeaders);
+    }
+    return generateHmrcErrorResponseWithRetryAdvice(
+      request,
+      result.hmrcResponse,
+      result.hmrcResponseBody,
+      hmrcAccessToken,
+      responseHeaders,
+    );
+  }
+
+  return asyncApiServices.respond({
+    request,
+    requestId,
+    responseHeaders,
+    data: result ? { deleted: true } : null,
+  });
+}
+
+// HTTP request/response, aware Lambda ingestHandler function
+export async function ingestHandler(event) {
+  await initializeSalt();
+  await detectVendorPublicIp();
+  validateEnv([
+    "HMRC_BASE_URI",
+    "HMRC_SANDBOX_BASE_URI",
+    "BUNDLE_DYNAMODB_TABLE_NAME",
+    "HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME",
+    "HMRC_ITSA_LOSSES_AND_CLAIMS_DELETE_ASYNC_REQUESTS_TABLE_NAME",
+    "SQS_QUEUE_URL",
+  ]);
+
+  const { request, requestId, traceparent, correlationId } = extractRequest(event);
+
+  const asyncRequestsTableName = process.env.HMRC_ITSA_LOSSES_AND_CLAIMS_DELETE_ASYNC_REQUESTS_TABLE_NAME;
+  const sqsQueueUrl = process.env.SQS_QUEUE_URL;
+
+  const polled = await polledFiling({ event, request, requestId, tableName: asyncRequestsTableName, keepsReceipt: false });
+  if (polled) return polled.answer ?? answerOfResult({ result: polled.result, request, requestId, responseHeaders: {} });
+
+  let errorMessages = [];
+
+  // Bundle enforcement
+  let userSub;
+  let bundleIds;
+  try {
+    ({ userSub, bundleIds } = await enforceBundles(event));
+  } catch (error) {
+    await recordSubmissionFailure({
+      failure: "access-denied",
+      summary: "ITSA losses and claims deletion blocked: no entitlement",
+      emitMetric: false,
+    });
+    return http403ForbiddenFromBundleEnforcement(error, request);
+  }
+
+  const { govClientHeaders, govClientErrorMessages } = buildFraudHeaders(event, { bundleIds });
+  errorMessages = errorMessages.concat(govClientErrorMessages || []);
+
+  // Extract and validate parameters
+  const { nino, businessId, taxYear, suspendTemporalValidations, hmrcAccount, runFraudPreventionHeaderValidation } =
+    extractAndValidateParameters(event, errorMessages);
+
+  const responseHeaders = { ...govClientHeaders };
+
+  // Non-authorization validation errors
+  if (errorMessages.length > 0) {
+    const hmrcAccessTokenMaybe = await extractHmrcAccessTokenFromLambdaEvent(event);
+    if (!hmrcAccessTokenMaybe) errorMessages.push("Missing Authorization Bearer token");
+    return buildValidationError(request, errorMessages, responseHeaders);
+  }
+
+  const hmrcAccessToken = await extractHmrcAccessTokenFromLambdaEvent(event);
+  if (!hmrcAccessToken) {
+    return buildValidationError(request, ["Missing Authorization Bearer token"], responseHeaders);
+  }
+  try {
+    validateHmrcAccessToken(hmrcAccessToken);
+  } catch (err) {
+    if (err instanceof UnauthorizedTokenError) {
+      return http401UnauthorizedResponse({ request, headers: { ...responseHeaders }, message: err.message, error: {} });
+    }
+    return buildValidationError(request, [err.toString()], responseHeaders);
+  }
+
+  const govTestScenarioHeader = getHeader(govClientHeaders, "Gov-Test-Scenario");
+
+  logger.info({ "Checking for test scenario": govTestScenarioHeader });
+  if (govTestScenarioHeader === "SUBMIT_API_HTTP_500") {
+    return http500ServerErrorResponse({
+      request,
+      headers: { ...responseHeaders },
+      message: `Simulated server error for testing scenario: ${govTestScenarioHeader}`,
+    });
+  }
+
+  const waitTimeMs = parseInt(getHeader(event.headers, "x-wait-time-ms") || DEFAULT_WAIT_MS, 10);
+
+  const payload = {
+    nino,
+    businessId,
+    taxYear,
+    suspendTemporalValidations,
+    hmrcAccessToken,
+    govClientHeaders,
+    testScenario: govTestScenarioHeader,
+    hmrcAccount,
+    userSub,
+    userEmail: context.get("userEmail") || null,
+    runFraudPreventionHeaderValidation,
+    requestId,
+    traceparent,
+    correlationId,
+  };
+
+  const isInitialRequest = getHeader(event.headers, "x-initial-request") === "true";
+  let persistedRequest = null;
+  if (!isInitialRequest) {
+    persistedRequest = await getAsyncRequest(userSub, requestId, asyncRequestsTableName);
+  }
+
+  // Token enforcement: the deletion sends no new figures to HMRC and undoes a submission the
+  // customer already paid for, so it's priced free under self-employed-year-end-delete -
+  // initial request only.
+  if (isInitialRequest) {
+    const activityId = "self-employed-year-end-delete";
+    try {
+      const { hasTokensForActivity } = await import("../../services/tokenEnforcement.js");
+      const { loadCatalogFromRoot } = await import("../../services/productCatalog.js");
+      const catalog = loadCatalogFromRoot();
+      const tokenCheck = await hasTokensForActivity(userSub, activityId, catalog);
+      if (!tokenCheck.available) {
+        logger.info({ message: "Token enforcement blocked submission", activityId, reason: tokenCheck.reason });
+        await recordSubmissionFailure({
+          failure: "tokens-exhausted",
+          summary: "ITSA losses and claims deletion blocked: submission allowance used up",
+          userSub,
+        });
+        return http403ForbiddenResponse({
+          request,
+          headers: responseHeaders,
+          message: "Token limit reached",
+          error: { reason: "tokens_exhausted", tokensRemaining: 0 },
+        });
+      }
+    } catch (error) {
+      logger.error({ message: "Token enforcement error", error: error.message, stack: error.stack });
+      await recordSubmissionFailure({
+        failure: "internal-error",
+        summary: "ITSA losses and claims deletion failed while checking the submission allowance",
+        userSub,
+      });
+      return http500ServerErrorResponse({
+        request,
+        headers: { ...responseHeaders },
+        message: "Token enforcement failed",
+      });
+    }
+  }
+
+  logger.info({ message: "Handler entry", waitTimeMs, requestId, isInitialRequest });
+
+  let result = null;
+  try {
+    if (persistedRequest) {
+      logger.info({ message: "Found persisted request", requestId, status: persistedRequest.status });
+      if (persistedRequest.status === "completed") {
+        result = persistedRequest.data;
+      } else if (persistedRequest.status === "failed") {
+        throw asyncApiServices.storedFailureError(persistedRequest.data);
+      }
+      // If processing, result stays null and we skip initiation
+    } else {
+      logger.info({ message: "Initiating new processing", requestId });
+      const processor = (payload) => sendWithoutReceipt({ send: () => sendToHmrc(payload) });
+
+      result = await asyncApiServices.initiateProcessing({
+        processor,
+        userId: userSub,
+        requestId,
+        traceparent,
+        correlationId,
+        waitTimeMs,
+        payload,
+        tableName: asyncRequestsTableName,
+        queueUrl: sqsQueueUrl,
+        maxWaitMs: MAX_WAIT_MS,
+      });
+    }
+
+    // If still no result (async path) and we have a wait time, poll for completion
+    if (!result && waitTimeMs > 0) {
+      result = await asyncApiServices.wait({ userId: userSub, requestId, waitTimeMs, tableName: asyncRequestsTableName });
+    }
+
+    // One last check before deciding whether to yield or return the final result
+    if (!result) {
+      result = await asyncApiServices.check({ userId: userSub, requestId, tableName: asyncRequestsTableName });
+    }
+  } catch (error) {
+    const storedAnswer = asyncApiServices.storedFailureAnswer({ error, request, requestId, responseHeaders });
+    if (storedAnswer) return storedAnswer;
+    if (error instanceof asyncApiServices.RequestFailedError) {
+      result = error.data;
+    } else {
+      logger.error({ message: "Unexpected error during losses and claims deletion", error: error.message, stack: error.stack });
+      await recordSubmissionFailure({
+        failure: "internal-error",
+        summary: "ITSA losses and claims deletion failed unexpectedly",
+        userSub,
+      });
+      return http500ServerErrorResponse({
+        request,
+        headers: { ...responseHeaders },
+        message: "Internal server error",
+        error: error.message,
+      });
+    }
+  }
+
+  return answerOfResult({ result, request, requestId, responseHeaders, hmrcAccessToken });
+}
+
+// SQS worker Lambda ingestHandler function
+export async function workerHandler(event) {
+  const asyncRequestsTableName = process.env.HMRC_ITSA_LOSSES_AND_CLAIMS_DELETE_ASYNC_REQUESTS_TABLE_NAME;
+
+  return processSqsRecords(event, {
+    requiredEnv: [
+      "HMRC_BASE_URI",
+      "HMRC_SANDBOX_BASE_URI",
+      "BUNDLE_DYNAMODB_TABLE_NAME",
+      "HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME",
+      "HMRC_ITSA_LOSSES_AND_CLAIMS_DELETE_ASYNC_REQUESTS_TABLE_NAME",
+    ],
+    logger,
+    errorPolicy: "classify",
+    filingTableName: asyncRequestsTableName,
+    processRecord: async (payload, { userId: userSub, requestId }) => {
+      await processWithoutReceipt({ asyncRequestsTableName, requestId, userSub, send: () => sendToHmrc(payload) });
+      logger.info({ message: "Successfully processed SQS message", requestId });
+    },
+    onTerminalError: async (error, { userId: userSub, requestId }) => {
+      await recordSubmissionFailure({
+        ...workerFailureOf(error),
+        summary: "ITSA losses and claims deletion failed in the background worker",
+        userSub,
+      });
+      await asyncApiServices.error({
+        asyncRequestsTableName,
+        requestId,
+        userSub,
+        error,
+      });
+    },
+  });
+}
+
+// Service adaptor aware of the downstream service but not the consuming Lambda's incoming/outgoing HTTP request/response
+export async function deleteItsaLossesAndClaims(
+  nino,
+  businessId,
+  taxYear,
+  suspendTemporalValidations,
+  hmrcAccessToken,
+  govClientHeaders,
+  testScenario,
+  hmrcAccount,
+  auditForUserSub,
+  runFraudPreventionHeaderValidation = false,
+  requestId = undefined,
+  traceparent = undefined,
+  correlationId = undefined,
+) {
+  // Validate fraud prevention headers for synthetic accounts
+  if (hmrcAccount === "synthetic" && runFraudPreventionHeaderValidation) {
+    logger.info("Validating fraud prevention headers for HMRC API request", hmrcAccount, runFraudPreventionHeaderValidation);
+    try {
+      await validateFraudPreventionHeaders(hmrcAccessToken, govClientHeaders, auditForUserSub, requestId, traceparent, correlationId);
+    } catch (error) {
+      logger.error({ message: `Error validating fraud prevention headers: ${error.message}` });
+    }
+  } else {
+    logger.info({
+      message: "Skipping fraud prevention header validation for HMRC API request",
+      hmrcAccount,
+      runFraudPreventionHeaderValidation,
+    });
+  }
+
+  const hmrcBase = hmrcAccount === "synthetic" ? process.env.HMRC_SANDBOX_BASE_URI : process.env.HMRC_BASE_URI;
+  const hmrcRequestUrl = `${hmrcBase}/individuals/losses/${nino}/businesses/${businessId}/loss-claims/${taxYear}`;
+  let hmrcResponse = {};
+  let hmrcResponseBody;
+  /* v8 ignore start */
+  if (testScenario === "SUBMIT_HMRC_API_HTTP_500") {
+    logger.error({ message: `Simulated server error for testing scenario: ${testScenario}` });
+    hmrcResponse.ok = false;
+    hmrcResponse.status = 500;
+  } else if (testScenario === "SUBMIT_HMRC_API_HTTP_503") {
+    logger.error({ message: `Simulated server unavailable for testing scenario: ${testScenario}` });
+    hmrcResponse.ok = false;
+    hmrcResponse.status = 503;
+  } else {
+    const hmrcRequestHeaders = buildHmrcHeaders(
+      hmrcAccessToken,
+      govClientHeaders,
+      testScenario,
+      requestId,
+      traceparent,
+      correlationId,
+      HMRC_API_VERSION,
+    );
+    /* v8 ignore stop */
+    if (suspendTemporalValidations) hmrcRequestHeaders.suspendTemporalValidations = "true";
+    const httpResult = await hmrcHttpDelete(hmrcRequestUrl, hmrcRequestHeaders, govClientHeaders, auditForUserSub);
+    hmrcResponse = httpResult.hmrcResponse;
+    hmrcResponseBody = httpResult.hmrcResponseBody;
+  }
+
+  if (!hmrcResponse.ok) {
+    if (!isRetriedByQueue(hmrcResponse.status) && !filingMayBeWithHmrc()) {
+      await recordSubmissionFailure({
+        failure: "hmrc-rejected",
+        summary: "ITSA losses and claims deletion rejected by HMRC",
+        userSub: auditForUserSub,
+        detail: { hmrcStatus: hmrcResponse.status },
+      });
+    }
+    return { hmrcResponse, hmrcResponseBody, deleted: false };
+  }
+
+  await oncePerFiling("charge", async () => {
+    emitSubmissionMetric("ItsaSubmissionSuccess", resolveActorClass());
+    await publishActivityEvent({
+      event: "itsa-losses-and-claims-deleted",
+      summary: "ITSA losses and claims deleted",
+      userSub: auditForUserSub,
+    });
+    const { chargeTokenOnSuccess } = await import("../../services/tokenEnforcement.js");
+    await chargeTokenOnSuccess(auditForUserSub, "self-employed-year-end-delete");
+  });
+  return { hmrcResponse, hmrcResponseBody, deleted: true, hmrcRequestUrl };
+}

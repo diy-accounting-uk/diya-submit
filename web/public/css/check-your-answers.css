@@ -1,0 +1,281 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* ============================================
+   Check-your-answers tables
+
+   One column plan for every table of a review, money in tabular
+   figures on the right. Below 600px a row stacks: the question, then
+   the answer and its Change link on one line.
+   ============================================ */
+
+.review-table {
+  table-layout: fixed;
+}
+
+.review-table .review-table__question {
+  width: 55%;
+}
+
+.review-table .review-table__answer {
+  width: 30%;
+}
+
+.review-table .review-table__box {
+  width: 5.5rem;
+}
+
+.review-table--boxes td:first-child {
+  white-space: nowrap;
+}
+
+.review-table .review-table__value {
+  width: 10rem;
+}
+
+.review-table .review-table__change {
+  width: 6.5rem;
+}
+
+.review-table td {
+  overflow-wrap: anywhere;
+  font-family: var(--font-text);
+}
+
+/* A review table's questions, answers and Change links are words; its amounts and box numbers are figures. */
+.review-table td.amount,
+.review-table--boxes td:first-child {
+  font-family: var(--font-figures);
+}
+
+.review-table td:last-child,
+.review-table th:last-child {
+  text-align: right;
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table th.amount,
+.results-table td.amount {
+  text-align: right;
+}
+
+.amount--subtotal {
+  border-top: 1px solid currentColor;
+}
+
+.amount--total {
+  border-top: 1px solid currentColor;
+  border-bottom: 3px double currentColor;
+  font-weight: var(--weight-strong);
+}
+
+.results-table td.amount--total {
+  border-bottom: 3px double currentColor;
+}
+
+@media (max-width: 600px) {
+  .review-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .review-table,
+  .review-table tbody {
+    display: block;
+  }
+
+  .review-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--c-rule-subtle);
+  }
+
+  .review-table td,
+  .results-table.review-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .review-table td:first-child {
+    flex: 1 1 100%;
+    font-weight: var(--weight-strong);
+  }
+
+  .review-table td:nth-last-child(2) {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .review-table td:last-child {
+    flex: none;
+  }
+
+  .review-table td.review-table__words {
+    flex: 1 1 100%;
+    text-align: left;
+  }
+
+  .review-table--boxes td:first-child {
+    flex: 0 0 5.25rem;
+  }
+
+  .review-table--boxes td:nth-child(2) {
+    flex: 1 1 calc(100% - 5.25rem - var(--space-3));
+    min-width: 0;
+    font-weight: var(--weight-strong);
+  }
+
+  .review-table td.amount,
+  .results-table.review-table td.amount {
+    flex: 0 0 auto;
+    min-width: 7rem;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .review-table td.amount--subtotal,
+  .review-table td.amount--total {
+    border-top: 1px solid currentColor;
+  }
+
+  .review-table td.amount--total {
+    border-bottom: 3px double currentColor;
+  }
+}
+
+/* The step that sends a filing: set apart under a rule at the end of a review. */
+.send-step {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 2px solid var(--c-rule);
+}
+
+.send-step > h3 {
+  margin-top: 0;
+  font-size: var(--step-2);
+}
+
+.send-step .form-group {
+  max-width: 28rem;
+}
+
+/* The accounts in a review: a row per line, a column per year, each figure with its Change link. */
+.review-table--ledger caption,
+.review-table--notes caption {
+  text-align: left;
+  font-weight: var(--weight-strong);
+  padding: var(--space-2) 0;
+}
+
+.review-table--ledger th[scope="row"] {
+  font-weight: var(--weight-text);
+  text-align: left;
+}
+
+.review-table--ledger td.review-table__figure .review-change {
+  margin-left: var(--space-2);
+}
+
+@media (max-width: 600px) {
+  .review-table--answers td.review-table__box-cell:empty {
+    display: none;
+  }
+
+  /* With no box number the question takes the whole line, so the answer sits under it as it does under a boxed question. */
+  .review-table--answers td.review-table__box-cell:empty + td {
+    flex-basis: 100%;
+  }
+
+  .review-table--ledger caption,
+  .review-table--notes caption {
+    display: block;
+  }
+
+  .review-table--ledger th[scope="row"] {
+    flex: 1 1 100%;
+    padding: 0;
+    font-weight: var(--weight-strong);
+  }
+
+  .review-table--ledger td.review-table__figure,
+  .results-table.review-table--ledger td.amount {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-left: 0;
+    font-weight: var(--weight-text);
+  }
+
+  .review-table--ledger td.review-table__figure::before {
+    content: attr(data-column);
+    margin-right: auto;
+    color: var(--c-ink-muted);
+    font-family: var(--font-text);
+  }
+}
+
+/* A review whose figures name the record they came from. */
+.review-table--sourced caption {
+  text-align: left;
+  font-weight: var(--weight-strong);
+  padding: var(--space-2) 0;
+}
+
+.review-table--sourced th[scope="row"] {
+  font-weight: var(--weight-text);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.review-table--sourced thead .review-table__source {
+  width: 36%;
+}
+
+.review-table--sourced thead .amount {
+  width: 9rem;
+}
+
+.review-table--sourced td.review-table__source {
+  color: var(--c-ink-muted);
+}
+
+/* A figure the person typed: no record holds it. */
+.typed-tag {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--c-warn);
+  border-radius: var(--radius-control);
+  color: var(--c-warn);
+  font-size: var(--step--1);
+  font-weight: var(--weight-strong);
+}
+
+@media (max-width: 600px) {
+  .review-table--sourced caption {
+    display: block;
+  }
+
+  .review-table--sourced th[scope="row"] {
+    flex: 1 1 100%;
+    padding: 0;
+    border: 0;
+    font-weight: var(--weight-strong);
+  }
+
+  .review-table--sourced td.review-table__source {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}

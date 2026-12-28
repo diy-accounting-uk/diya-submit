@@ -1,0 +1,276 @@
+// SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+// Copyright (C) 2006-2026 DIY Accounting Limited
+
+// app/unit-tests/functions/hmrcItsaAssistAcknowledgePost.test.js
+import { describe, test, beforeEach, expect, vi } from "vitest";
+import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
+import { buildHmrcEvent } from "@app/test-helpers/eventBuilders.js";
+import { setupTestEnv, setupFetchMock, mockHmrcError } from "@app/test-helpers/mockHelpers.js";
+import { hmrcGrantHeader } from "@app/test-helpers/hmrcGrantTestDouble.js";
+
+vi.mock("@app/lib/mcpHmrcGrantAccess.js", async (importOriginal) =>
+  (await import("@app/test-helpers/hmrcGrantTestDouble.js")).hmrcGrantAccessDouble(await importOriginal()),
+);
+
+const mockSend = vi.fn();
+const mockSqsSend = vi.fn();
+
+vi.mock("@aws-sdk/client-sqs", () => {
+  class SQSClient {
+    constructor(_config) {}
+    send(cmd) {
+      return mockSqsSend(cmd);
+    }
+  }
+  class SendMessageCommand {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  return { SQSClient, SendMessageCommand };
+});
+
+vi.mock("@aws-sdk/lib-dynamodb", () => {
+  class PutCommand {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  class QueryCommand {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  class DeleteCommand {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  class GetCommand {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  class UpdateCommand {
+    constructor(input) {
+      this.input = input;
+    }
+  }
+  return {
+    DynamoDBDocumentClient: { from: () => ({ send: mockSend }) },
+    PutCommand,
+    QueryCommand,
+    DeleteCommand,
+    GetCommand,
+    UpdateCommand,
+  };
+});
+
+vi.mock("@aws-sdk/client-dynamodb", () => {
+  class DynamoDBClient {
+    constructor(_config) {}
+  }
+  return { DynamoDBClient };
+});
+
+const mockEventBridgeSend = vi.fn().mockResolvedValue({});
+vi.mock("@aws-sdk/client-eventbridge", () => ({
+  EventBridgeClient: class {
+    send(...args) {
+      return mockEventBridgeSend(...args);
+    }
+  },
+  PutEventsCommand: class {
+    constructor(input) {
+      this.input = input;
+    }
+  },
+}));
+
+import { ingestHandler } from "@app/functions/hmrc/hmrcItsaAssistAcknowledgePost.js";
+import { itsaAssist } from "@app/lib/hmrcAssistApi.js";
+
+dotenvConfigIfNotBlank({ path: ".env.test" });
+
+const REPORT_ID = "11111111-2222-4333-8444-555555555555";
+const CORRELATION_ID = "c".repeat(64);
+const HMRC_REPORT = {
+  reportId: REPORT_ID,
+  correlationId: CORRELATION_ID,
+  messages: [
+    {
+      title: "First",
+      body: "Body one",
+      action: "Action one",
+      links: [{ title: "Link one", url: "https://www.gov.uk/one" }],
+      path: "/path/one",
+    },
+    {
+      title: "Second",
+      body: "Body two",
+      action: "Action two",
+      links: [{ title: "Link two", url: "https://www.gov.uk/two" }],
+      path: "/path/two",
+    },
+  ],
+};
+
+let mockFetch;
+
+function mockHmrcNoContent() {
+  mockFetch.mockResolvedValueOnce({
+    ok: true,
+    status: 204,
+    json: () => Promise.reject(new Error("no body")),
+    text: () => Promise.resolve(""),
+  });
+}
+
+function hmrcCalls() {
+  return mockFetch.mock.calls.filter((call) => String(call[0]).startsWith(process.env.HMRC_BASE_URI));
+}
+
+function receiptAcknowledgements() {
+  return mockSend.mock.calls
+    .map((call) => call[0])
+    .filter(
+      (cmd) => cmd.input?.TableName === process.env.RECEIPTS_DYNAMODB_TABLE_NAME && cmd.input?.UpdateExpression?.includes("acknowledgedAt"),
+    );
+}
+
+function receiptPuts() {
+  return mockSend.mock.calls
+    .map((call) => call[0])
+    .filter((cmd) => cmd.input?.TableName === process.env.RECEIPTS_DYNAMODB_TABLE_NAME && cmd.input?.Item);
+}
+
+const NINO = "AB123456C";
+const RECEIPT_ID = `2000-01-01T00:00:00.000Z-${REPORT_ID}`;
+const STORED_RECEIPT = { kind: "itsa-assist-report", reportId: REPORT_ID, correlationId: CORRELATION_ID, messages: HMRC_REPORT.messages };
+
+function buildEvent({ body = {}, headers = {} } = {}) {
+  return buildHmrcEvent({
+    body: { nino: NINO, reportId: REPORT_ID, correlationId: CORRELATION_ID, receiptId: RECEIPT_ID, ...body },
+    headers: { ...hmrcGrantHeader(), ...headers },
+  });
+}
+
+describe("hmrcItsaAssistAcknowledgePost ingestHandler", () => {
+  beforeEach(() => {
+    Object.assign(process.env, setupTestEnv());
+    mockFetch = setupFetchMock();
+    vi.resetAllMocks();
+    mockEventBridgeSend.mockResolvedValue({});
+    mockSend.mockImplementation(async (cmd) => {
+      const lib = await import("@aws-sdk/lib-dynamodb");
+      if (cmd instanceof lib.QueryCommand) return { Items: [], Count: 0 };
+      if (cmd instanceof lib.GetCommand && cmd.input.TableName === process.env.RECEIPTS_DYNAMODB_TABLE_NAME)
+        return { Item: { receipt: STORED_RECEIPT } };
+      if (cmd instanceof lib.GetCommand) return { Item: null };
+      return {};
+    });
+  });
+
+  test("returns 400 when nino is missing", async () => {
+    const response = await ingestHandler(buildEvent({ body: { nino: undefined } }));
+    expect(response.statusCode).toBe(400);
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+
+  test("returns 400 when nino is malformed", async () => {
+    const response = await ingestHandler(buildEvent({ body: { nino: "nope" } }));
+    expect(response.statusCode).toBe(400);
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+
+  test("returns 400 when reportId is missing", async () => {
+    const response = await ingestHandler(buildEvent({ body: { reportId: undefined } }));
+    expect(response.statusCode).toBe(400);
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+
+  test("returns 400 when correlationId is missing", async () => {
+    const response = await ingestHandler(buildEvent({ body: { correlationId: undefined } }));
+    expect(response.statusCode).toBe(400);
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+
+  test("returns 400 when receiptId is missing", async () => {
+    const response = await ingestHandler(buildEvent({ body: { receiptId: undefined } }));
+    expect(response.statusCode).toBe(400);
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+
+  test("posts to the HMRC acknowledge URL with the version 1.0 Accept header and a bearer token", async () => {
+    mockHmrcNoContent();
+    await ingestHandler(buildEvent());
+
+    expect(hmrcCalls()).toHaveLength(1);
+    const [calledUrl, calledInit] = hmrcCalls()[0];
+    expect(calledInit.method).toBe("POST");
+    expect(calledUrl).toBe(
+      itsaAssist.acknowledgeUrl(process.env.HMRC_BASE_URI, { nino: NINO, reportId: REPORT_ID, correlationId: CORRELATION_ID }),
+    );
+    expect(calledInit.headers.Accept).toBe(itsaAssist.acceptHeader);
+    expect(calledInit.headers.Authorization).toBe("Bearer test-token");
+  });
+
+  test("the contract names the scopes the sign-in must grant", () => {
+    expect(itsaAssist.scopes).toEqual(["read:self-assessment-assist", "write:self-assessment-assist"]);
+  });
+
+  test("returns 204 and stamps the stored receipt with acknowledgedAt", async () => {
+    mockHmrcNoContent();
+    const response = await ingestHandler(buildEvent());
+
+    expect(response.statusCode).toBe(204);
+    const acknowledgements = receiptAcknowledgements();
+    expect(acknowledgements).toHaveLength(1);
+    expect(acknowledgements[0].input.Key.receiptId).toBe(RECEIPT_ID);
+    expect(acknowledgements[0].input.ExpressionAttributeValues[":at"]).toBeTruthy();
+    // The acknowledgement changes the stored receipt in place, so it keeps the actor, client and ttl it was filed with.
+    expect(receiptPuts()).toEqual([]);
+  });
+
+  test.each([
+    [400, "FORMAT_REPORT_ID"],
+    [403, "CORRELATION_ID_NOT_AUTHORISED"],
+    [404, "MATCHING_RESOURCE_NOT_FOUND"],
+  ])("maps an HMRC %i (%s) to the same status and leaves the receipt unstamped", async (status, code) => {
+    mockHmrcError(mockFetch, status, { code, message: "HMRC says no" });
+    const response = await ingestHandler(buildEvent());
+
+    expect(response.statusCode).toBe(status);
+    expect(receiptAcknowledgements()).toHaveLength(0);
+  });
+
+  test("returns 202 when x-wait-time-ms is 0", async () => {
+    const response = await ingestHandler(buildEvent({ headers: { "x-wait-time-ms": "0" } }));
+    expect(response.statusCode).toBe(202);
+  });
+
+  test("answers a poll with an error when the worker failed after HMRC's answer", async () => {
+    const lib = await import("@aws-sdk/lib-dynamodb");
+    mockSend.mockImplementation(async (cmd) => {
+      if (cmd instanceof lib.QueryCommand) return { Items: [], Count: 0 };
+      if (cmd instanceof lib.GetCommand)
+        return { Item: { status: "failed", data: { message: "not authorized to perform: dynamodb:UpdateItem", statusCode: 500 } } };
+      return {};
+    });
+    const response = await ingestHandler(
+      buildEvent({ headers: { "x-wait-time-ms": "0", "x-initial-request": "false", "x-request-id": "the-first-request" } }),
+    );
+
+    expect(response.statusCode).toBe(500);
+    expect(response.body).not.toContain("dynamodb");
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+
+  test("returns 403 when the user holds no entitled bundle", async () => {
+    const event = buildEvent();
+    event.requestContext.http.path = "/api/v1/hmrc/itsa/assist/acknowledge";
+    const response = await ingestHandler(event);
+    expect(response.statusCode).toBe(403);
+    expect(hmrcCalls()).toHaveLength(0);
+  });
+});

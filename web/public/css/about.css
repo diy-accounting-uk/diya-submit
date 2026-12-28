@@ -1,0 +1,87 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* About */
+.about-intro,
+.about-features {
+  margin-bottom: var(--space-6);
+}
+
+.about-intro h2,
+.about-features h2 {
+  margin-top: 0;
+}
+
+.about-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.about-feature {
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-4) var(--space-5);
+}
+
+.about-feature h3 {
+  color: var(--c-brand);
+}
+
+.about-feature p {
+  margin: 0;
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.about-actions .btn {
+  width: auto;
+}
+
+@media (min-width: 700px) {
+  .about-feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Get started */
+.get-started section {
+  margin-bottom: var(--space-6);
+}
+
+.get-started h2 {
+  margin-top: 0;
+}
+
+.get-started p,
+.get-started li {
+  max-width: var(--measure);
+}
+
+/* HMRC's Welsh services, on every Welsh page */
+.welsh-services {
+  margin: var(--space-6) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule-subtle);
+  border-left: 4px solid var(--c-brand);
+  border-radius: var(--radius-card);
+}
+
+.welsh-services h2 {
+  margin-top: 0;
+}
+
+.welsh-services p {
+  max-width: var(--measure);
+}
+
+.welsh-services .welsh-services-note {
+  color: var(--c-ink-muted);
+  font-size: var(--step--1);
+}

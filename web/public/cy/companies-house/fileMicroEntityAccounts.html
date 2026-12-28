@@ -1,0 +1,1936 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<!-- Built by scripts/build-welsh-pages.mjs from companies-house/fileMicroEntityAccounts.html and i18n/cy.toml: edit those and run npm run build:welsh. -->
+<html lang="cy">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ffeilio cyfrifon micro-endid - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/cy/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Neidio i’r prif gynnwys</a>
+    <header>
+      <p class="chrome-fallback"><a href="../index.html">DIY Accounting Submit</a></p>
+      <h1 data-i18n="ch-micro-entity.file-micro-entity-accounts-d7e856">Ffeilio cyfrifon micro-endid</h1>
+      <p data-i18n="ch-micro-entity.file-a-company-s-frs-105-ab5ace" class="subtitle">
+        Ffeilio cyfrifon blynyddol micro-endid FRS 105 cwmni gyda Thŷ’r Cwmnïau
+      </p>
+    </header>
+
+    <main id="mainContent">
+      <p
+        data-i18n="ch-micro-entity.status-production-accounts-you-file-here-1775a4"
+        class="hint"
+        data-feature-status="production"
+        data-companies-house-service="xml-gateway"
+        hidden
+      >
+        <strong>Statws: cynhyrchu (production).</strong> Mae’r cyfrifon rydych yn eu ffeilio yma yn cyrraedd cofrestr fyw Tŷ’r Cwmnïau.
+      </p>
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- Company entry view -->
+      <div
+        id="companyView"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Mewngofnodwch i ffeilio gyda Thŷ’r Cwmnïau"
+        data-sign-in-text="Mewngofnodwch i chwilio am eich cwmni a ffeilio gyda Thŷ’r Cwmnïau. Mae’r ffeilio’n cael ei wneud o’ch cyfrif."
+        data-i18n-data-sign-in-title="ch-micro-entity.sign-in-to-file-with-companies-5a7303"
+        data-i18n-data-sign-in-text="ch-micro-entity.sign-in-to-look-up-your-eb0bf2"
+        data-i18n-data-sign-in-title="ch-micro-entity.sign-in-to-file-with-companies-5a7303"
+        data-i18n-data-sign-in-text="ch-micro-entity.sign-in-to-look-up-your-eb0bf2"
+      >
+        <h2 data-i18n="ch-micro-entity.which-company-d9aae4">Pa gwmni?</h2>
+        <form id="companyForm" novalidate>
+          <div class="form-group">
+            <label data-i18n="ch-micro-entity.company-number-8b121b" for="companyNumber">Rhif y cwmni</label>
+            <p data-i18n="ch-micro-entity.8-characters-for-example-00000001-do-090062" id="companyNumber-hint" class="hint">
+              8 nod, er enghraifft 00000001. Ddim yn ei wybod? <a href="companySearch.html">Chwilio Tŷ’r Cwmnïau</a>.
+            </p>
+            <input
+              type="text"
+              id="companyNumber"
+              name="companyNumber"
+              class="input--code"
+              required
+              value=""
+              autocomplete="off"
+              aria-describedby="companyNumber-hint"
+              spellcheck="false"
+            />
+          </div>
+          <div id="replacesFiledGroup" class="form-group" hidden>
+            <div class="choice">
+              <input
+                type="checkbox"
+                id="replacesFiledAccounts"
+                name="replacesFiledAccounts"
+                aria-describedby="replacesFiledAccounts-hint"
+              /><label data-i18n="ch-micro-entity.these-accounts-replace-accounts-already-filed-db7445" for="replacesFiledAccounts"
+                >Mae’r cyfrifon hyn yn disodli cyfrifon sydd eisoes wedi’u ffeilio</label
+              >
+            </div>
+            <p data-i18n="ch-micro-entity.choose-the-accounts-to-revise-from-aea4ae" id="replacesFiledAccounts-hint" class="hint">
+              Dewiswch y cyfrifon i’w diwygio o blith y rhai sydd gan Dŷ’r Cwmnïau, sut bynnag y cawsant eu ffeilio.
+            </p>
+          </div>
+          <button data-i18n="ch-micro-entity.look-up-company-e9e4a8" type="submit" id="companyLookupBtn" class="btn">
+            Chwilio am y cwmni
+          </button>
+        </form>
+      </div>
+
+      <!-- The accounts on the register, to choose the set a revision replaces -->
+      <div id="registerView" class="form-container" style="display: none">
+        <h2 data-i18n="ch-micro-entity.which-accounts-do-these-revise-249981">Pa gyfrifon y mae’r rhain yn eu diwygio?</h2>
+        <p data-i18n="ch-micro-entity.company-82d3e2">
+          Cwmni <strong id="registerCompanyName"></strong> (<span id="registerCompanyNumber"></span>).
+        </p>
+        <div id="registerSets"></div>
+        <p data-i18n="ch-micro-entity.change-company-a1b98b"><a href="#" id="registerBackLink">Newid y cwmni</a></p>
+      </div>
+
+      <!-- Balance sheet form view -->
+      <div id="formView" class="form-container" style="display: none">
+        <h2 data-i18n="ch-micro-entity.micro-entity-accounts-b8156d">Cyfrifon micro-endid</h2>
+        <p data-i18n="ch-micro-entity.company-change-company-466dd4">
+          Cwmni <strong id="formCompanyName"></strong> (<span id="formCompanyNumber"></span>).
+          <span id="changeCompanyLine"><a href="#" id="changeCompanyLink">Newid y cwmni</a>.</span>
+        </p>
+        <div id="priorYearNote" class="outcome" role="status" hidden></div>
+        <div id="revisionBanner" class="outcome" role="note" hidden>
+          <p data-i18n="ch-micro-entity.you-are-revising-the-accounts-filed-372107">
+            <strong>Rydych yn diwygio’r cyfrifon a ffeiliwyd yn Nhŷ’r Cwmnïau</strong>
+          </p>
+          <p data-i18n="ch-micro-entity.the-original-accounts-stay-on-the-0de121">
+            Mae’r cyfrifon gwreiddiol yn aros ar y gofrestr gyhoeddus, ac mae’r cyfrifon diwygiedig yn cael eu ffeilio wrth eu hochr.
+          </p>
+        </div>
+        <div id="booksImport"></div>
+        <form id="accountsForm" novalidate>
+          <section id="revisionSection" class="form-section" hidden>
+            <h3 data-i18n="ch-micro-entity.the-revision-cc28da">Y diwygiad</h3>
+            <p data-i18n="ch-micro-entity.a-revision-corrects-what-was-wrong-59c335">
+              Mae diwygiad yn cywiro’r hyn a oedd yn anghywir yn y cyfrifon gwreiddiol, a’r hyn sy’n gorfod newid o’i herwydd, a dim byd
+              arall.
+            </p>
+            <p data-i18n="ch-micro-entity.the-directors-must-deliver-the-revised-bf000b">
+              Rhaid i’r cyfarwyddwyr gyflwyno’r cyfrifon diwygiedig i Dŷ’r Cwmnïau o fewn 28 diwrnod i’w cymeradwyo.
+            </p>
+            <div id="revisionRegisterNote" class="outcome form-group" role="note" hidden></div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.date-the-original-accounts-were-approved-a469b4" for="revisionOriginalDate"
+                >Dyddiad cymeradwyo’r cyfrifon gwreiddiol</label
+              >
+              <input type="date" id="revisionOriginalDate" name="revisionOriginalDate" readonly />
+            </div>
+            <p data-i18n="ch-micro-entity.companies-house-prints-both-texts-on-fe3e14" id="revisionTexts-hint" class="hint">
+              Mae Tŷ’r Cwmnïau yn argraffu’r ddau destun ar y cyfrifon diwygiedig, ar y gofrestr gyhoeddus.
+            </p>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.what-was-wrong-with-the-original-b6637a" for="revisionNonCompliance"
+                >Beth oedd yn anghywir yn y cyfrifon gwreiddiol?</label
+              >
+              <textarea
+                id="revisionNonCompliance"
+                name="revisionNonCompliance"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="revisionTexts-hint"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.what-do-the-revised-accounts-change-ff3c9b" for="revisionAmendments"
+                >Beth mae’r cyfrifon diwygiedig yn ei newid?</label
+              >
+              <textarea
+                id="revisionAmendments"
+                name="revisionAmendments"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="revisionTexts-hint"
+              ></textarea>
+            </div>
+            <p data-i18n="ch-micro-entity.the-accounts-filed-have-an-accountants-01c4ff" id="revisionAccountantsNote" class="hint" hidden>
+              Mae gan y cyfrifon a ffeiliwyd adroddiad cyfrifwyr na allai’r dudalen hon ei ddarllen. Rhowch adroddiad y cyfrifwyr eto isod.
+            </p>
+            <p id="revisionNotesNote" class="hint" hidden></p>
+            <div id="revisionDownloads"></div>
+          </section>
+          <section id="documentLanguageSection" class="form-section" hidden>
+            <h3 data-i18n="ch-micro-entity.language-of-the-accounts-8aae0f">Iaith y cyfrifon</h3>
+            <p data-i18n="ch-micro-entity.the-company-s-registered-office-is-01369a" id="documentLanguage-hint" class="hint">
+              Mae swyddfa gofrestredig y cwmni yng Nghymru, felly gall gyflwyno ei gyfrifon yn Gymraeg. Mae Tŷ’r Cwmnïau yn eu cyfieithu i’r
+              Saesneg ar gyfer y gofrestr. Nid yw iaith y dudalen yn newid y dewis hwn. Mae Tŷ’r Cwmnïau yn anfon ei ateb yn Saesneg.
+            </p>
+            <div class="form-group">
+              <div class="choice">
+                <input
+                  type="radio"
+                  id="documentLanguageEn"
+                  name="documentLanguage"
+                  value="en"
+                  checked
+                  aria-describedby="documentLanguage-hint"
+                /><label data-i18n="ch-micro-entity.english-ba118b" for="documentLanguageEn">Saesneg</label>
+              </div>
+              <div class="choice">
+                <input
+                  type="radio"
+                  id="documentLanguageCy"
+                  name="documentLanguage"
+                  value="cy"
+                  aria-describedby="documentLanguage-hint"
+                /><label data-i18n="ch-micro-entity.welsh-cymraeg-0ae24c" for="documentLanguageCy">Cymraeg</label>
+              </div>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.period-6e795d">Cyfnod</h3>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.period-start-32d302" for="periodStart">Dechrau’r cyfnod</label>
+              <input type="date" id="periodStart" name="periodStart" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.period-end-eeae9f" for="periodEnd">Diwedd y cyfnod</label>
+              <input type="date" id="periodEnd" name="periodEnd" required />
+            </div>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.registered-office-bc395e">Swyddfa gofrestredig</h3>
+            <p data-i18n="ch-micro-entity.filled-in-from-the-company-s-1bca2e" id="officeHint" class="hint">
+              Wedi’i llenwi o gofnod y cwmni yn Nhŷ’r Cwmnïau. Newidiwch ran i’w chywiro.
+            </p>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.address-line-1-ee760b" for="officeAddressLine1">Llinell 1 y cyfeiriad</label>
+              <input type="text" id="officeAddressLine1" name="officeAddressLine1" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.address-line-2-optional-9ada76" for="officeAddressLine2"
+                >Llinell 2 y cyfeiriad (dewisol)</label
+              >
+              <input type="text" id="officeAddressLine2" name="officeAddressLine2" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.address-line-3-optional-39373e" for="officeAddressLine3"
+                >Llinell 3 y cyfeiriad (dewisol)</label
+              >
+              <input type="text" id="officeAddressLine3" name="officeAddressLine3" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.town-or-city-9ce565" for="officeCityOrTown">Tref neu ddinas</label>
+              <input type="text" id="officeCityOrTown" name="officeCityOrTown" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.county-or-region-optional-8c5d96" for="officeCountyRegion"
+                >Sir neu ranbarth (dewisol)</label
+              >
+              <input type="text" id="officeCountyRegion" name="officeCountyRegion" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.postcode-0a4387" for="officePostalCode">Cod post</label>
+              <input type="text" id="officePostalCode" name="officePostalCode" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.country-optional-e54c63" for="officeCountry">Gwlad (dewisol)</label>
+              <input type="text" id="officeCountry" name="officeCountry" autocomplete="off" />
+            </div>
+            <p id="officeDiffersHint" class="hint" hidden></p>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.balance-sheet-659a65">Mantolen</h3>
+            <p data-i18n="ch-micro-entity.whole-pounds-for-example-600-or-a4c6e0" id="ledgerHint1" class="hint">
+              Punnoedd cyfan. Er enghraifft, £600 neu £1,200. Mae angen y ddwy flynedd, oni bai mai cyfrifon cyntaf y cwmni yw’r rhain.
+            </p>
+            <p id="firstAccountsLine" class="hint" aria-live="polite"></p>
+            <table id="balanceSheetLedger" class="ledger">
+              <thead>
+                <tr>
+                  <th data-i18n="ch-micro-entity.line-d7852c" scope="col">Llinell</th>
+                  <th data-i18n="ch-micro-entity.this-year-251996" scope="col" class="ledger__figure">Eleni (£)</th>
+                  <th data-i18n="ch-micro-entity.prior-year-9ca024" scope="col" class="ledger__figure ledger__prior">
+                    Y flwyddyn flaenorol (£)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th data-i18n="ch-micro-entity.called-up-share-capital-not-paid-30e7aa" scope="row">
+                    Cyfalaf cyfranddaliadau wedi’i alw na thalwyd (dewisol)
+                  </th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.called-up-share-capital-not-paid-9f0c82"
+                      for="currentCalledUpShareCapitalNotPaid"
+                      class="visually-hidden"
+                      >Cyfalaf cyfranddaliadau wedi’i alw na thalwyd, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCalledUpShareCapitalNotPaid"
+                        name="currentCalledUpShareCapitalNotPaid"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.called-up-share-capital-not-paid-c1f41d"
+                      for="priorCalledUpShareCapitalNotPaid"
+                      class="visually-hidden"
+                      >Cyfalaf cyfranddaliadau wedi’i alw na thalwyd, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCalledUpShareCapitalNotPaid"
+                        name="priorCalledUpShareCapitalNotPaid"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.fixed-assets-959c37" scope="row">Asedau sefydlog</th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label data-i18n="ch-micro-entity.fixed-assets-this-year-9cdb81" for="currentFixedAssets" class="visually-hidden"
+                      >Asedau sefydlog, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentFixedAssets"
+                        name="currentFixedAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch yr asedau sefydlog ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-fixed-assets-for-this-year-8a7559"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label data-i18n="ch-micro-entity.fixed-assets-last-year-7a8f8c" for="priorFixedAssets" class="visually-hidden"
+                      >Asedau sefydlog, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorFixedAssets"
+                        name="priorFixedAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch yr asedau sefydlog ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-fixed-assets-for-last-year-734c37"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.current-assets-ccafff" scope="row">Asedau cyfredol</th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label data-i18n="ch-micro-entity.current-assets-this-year-168bc4" for="currentCurrentAssets" class="visually-hidden"
+                      >Asedau cyfredol, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCurrentAssets"
+                        name="currentCurrentAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch yr asedau cyfredol ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-current-assets-for-this-year-31782e"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label data-i18n="ch-micro-entity.current-assets-last-year-d3e6ca" for="priorCurrentAssets" class="visually-hidden"
+                      >Asedau cyfredol, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCurrentAssets"
+                        name="priorCurrentAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch yr asedau cyfredol ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-current-assets-for-last-year-b6359d"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.prepayments-and-accrued-income-optional-c42ba6" scope="row">
+                    Rhagdaliadau ac incwm cronedig (dewisol)
+                  </th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.prepayments-and-accrued-income-this-year-93988f"
+                      for="currentPrepaymentsAccruedIncome"
+                      class="visually-hidden"
+                      >Rhagdaliadau ac incwm cronedig, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentPrepaymentsAccruedIncome"
+                        name="currentPrepaymentsAccruedIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.prepayments-and-accrued-income-last-year-6c802c"
+                      for="priorPrepaymentsAccruedIncome"
+                      class="visually-hidden"
+                      >Rhagdaliadau ac incwm cronedig, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorPrepaymentsAccruedIncome"
+                        name="priorPrepaymentsAccruedIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.creditors-amounts-falling-due-within-one-e33d88" scope="row">
+                    Credydwyr: symiau sy’n ddyledus o fewn blwyddyn
+                  </th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.creditors-amounts-falling-due-within-one-d2bb3c"
+                      for="currentCreditorsWithinOneYear"
+                      class="visually-hidden"
+                      >Credydwyr: symiau sy’n ddyledus o fewn blwyddyn, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCreditorsWithinOneYear"
+                        name="currentCreditorsWithinOneYear"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y credydwyr: symiau sy’n ddyledus o fewn blwyddyn ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-creditors-amounts-falling-due-within-a8546c"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.creditors-amounts-falling-due-within-one-8b2d0a"
+                      for="priorCreditorsWithinOneYear"
+                      class="visually-hidden"
+                      >Credydwyr: symiau sy’n ddyledus o fewn blwyddyn, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCreditorsWithinOneYear"
+                        name="priorCreditorsWithinOneYear"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y credydwyr: symiau sy’n ddyledus o fewn blwyddyn ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-creditors-amounts-falling-due-within-3258e1"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.creditors-amounts-falling-due-after-more-a35994" scope="row">
+                    Credydwyr: symiau sy’n ddyledus ar ôl mwy na blwyddyn
+                  </th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.creditors-amounts-falling-due-after-more-d5e45f"
+                      for="currentCreditorsAfterOneYear"
+                      class="visually-hidden"
+                      >Credydwyr: symiau sy’n ddyledus ar ôl mwy na blwyddyn, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCreditorsAfterOneYear"
+                        name="currentCreditorsAfterOneYear"
+                        required
+                        value="0"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y credydwyr: symiau sy’n ddyledus ar ôl mwy na blwyddyn ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-creditors-amounts-falling-due-after-76fa36"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.creditors-amounts-falling-due-after-more-dafc98"
+                      for="priorCreditorsAfterOneYear"
+                      class="visually-hidden"
+                      >Credydwyr: symiau sy’n ddyledus ar ôl mwy na blwyddyn, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCreditorsAfterOneYear"
+                        name="priorCreditorsAfterOneYear"
+                        required
+                        value="0"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y credydwyr: symiau sy’n ddyledus ar ôl mwy na blwyddyn ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-creditors-amounts-falling-due-after-c35bef"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.provisions-for-liabilities-optional-318955" scope="row">
+                    Darpariaethau ar gyfer rhwymedigaethau (dewisol)
+                  </th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.provisions-for-liabilities-this-year-f784ac"
+                      for="currentProvisionsForLiabilities"
+                      class="visually-hidden"
+                      >Darpariaethau ar gyfer rhwymedigaethau, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentProvisionsForLiabilities"
+                        name="currentProvisionsForLiabilities"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.provisions-for-liabilities-last-year-495eaa"
+                      for="priorProvisionsForLiabilities"
+                      class="visually-hidden"
+                      >Darpariaethau ar gyfer rhwymedigaethau, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorProvisionsForLiabilities"
+                        name="priorProvisionsForLiabilities"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.accruals-and-deferred-income-optional-254a3e" scope="row">
+                    Croniadau ac incwm gohiriedig (dewisol)
+                  </th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.accruals-and-deferred-income-this-year-549a72"
+                      for="currentAccrualsDeferredIncome"
+                      class="visually-hidden"
+                      >Croniadau ac incwm gohiriedig, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentAccrualsDeferredIncome"
+                        name="currentAccrualsDeferredIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.accruals-and-deferred-income-last-year-25f04e"
+                      for="priorAccrualsDeferredIncome"
+                      class="visually-hidden"
+                      >Croniadau ac incwm gohiriedig, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorAccrualsDeferredIncome"
+                        name="priorAccrualsDeferredIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.called-up-share-capital-4473b4" scope="row">Cyfalaf cyfranddaliadau wedi’i alw</th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.called-up-share-capital-this-year-4381cb"
+                      for="currentCalledUpShareCapital"
+                      class="visually-hidden"
+                      >Cyfalaf cyfranddaliadau wedi’i alw, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCalledUpShareCapital"
+                        name="currentCalledUpShareCapital"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y cyfalaf cyfranddaliadau wedi’i alw ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-called-up-share-capital-for-5d8ace"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.called-up-share-capital-last-year-74c14f"
+                      for="priorCalledUpShareCapital"
+                      class="visually-hidden"
+                      >Cyfalaf cyfranddaliadau wedi’i alw, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCalledUpShareCapital"
+                        name="priorCalledUpShareCapital"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y cyfalaf cyfranddaliadau wedi’i alw ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-called-up-share-capital-for-a6cf0f"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.profit-and-loss-account-dd8ab0" scope="row">Cyfrif elw a cholled</th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.profit-and-loss-account-this-year-f12556"
+                      for="currentProfitAndLossAccount"
+                      class="visually-hidden"
+                      >Cyfrif elw a cholled, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentProfitAndLossAccount"
+                        name="currentProfitAndLossAccount"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y cyfrif elw a cholled ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-profit-and-loss-account-for-b19176"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.profit-and-loss-account-last-year-96e336"
+                      for="priorProfitAndLossAccount"
+                      class="visually-hidden"
+                      >Cyfrif elw a cholled, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorProfitAndLossAccount"
+                        name="priorProfitAndLossAccount"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y cyfrif elw a cholled ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-profit-and-loss-account-for-4c4a29"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th data-i18n="ch-micro-entity.capital-and-reserves-2853bb" scope="row">Cyfalaf a chronfeydd wrth gefn</th>
+                  <td class="ledger__figure" data-column="Eleni" data-i18n-data-column="ch-micro-entity.this-year-985971">
+                    <label
+                      data-i18n="ch-micro-entity.capital-and-reserves-this-year-ed8dfb"
+                      for="currentCapitalAndReserves"
+                      class="visually-hidden"
+                      >Cyfalaf a chronfeydd wrth gefn, eleni</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCapitalAndReserves"
+                        name="currentCapitalAndReserves"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y cyfalaf a’r cronfeydd wrth gefn ar gyfer eleni"
+                        data-i18n-data-required-message="ch-micro-entity.enter-capital-and-reserves-for-this-3f655f"
+                      />
+                    </div>
+                  </td>
+                  <td
+                    class="ledger__figure ledger__prior"
+                    data-column="Y flwyddyn flaenorol"
+                    data-i18n-data-column="ch-micro-entity.prior-year-ff70f6"
+                  >
+                    <label
+                      data-i18n="ch-micro-entity.capital-and-reserves-last-year-3cced7"
+                      for="priorCapitalAndReserves"
+                      class="visually-hidden"
+                      >Cyfalaf a chronfeydd wrth gefn, y llynedd</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCapitalAndReserves"
+                        name="priorCapitalAndReserves"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Rhowch y cyfalaf a’r cronfeydd wrth gefn ar gyfer y llynedd"
+                        data-i18n-data-required-message="ch-micro-entity.enter-capital-and-reserves-for-last-119e3e"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p id="yearTotals" class="hint"></p>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.employees-and-director-048bfc">Gweithwyr a chyfarwyddwr</h3>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.average-number-of-employees-during-the-6d5b2b" for="averageEmployees"
+                >Nifer cyfartalog y gweithwyr yn ystod y cyfnod</label
+              >
+              <input type="number" id="averageEmployees" name="averageEmployees" required step="1" min="0" value="0" />
+            </div>
+            <div class="form-group" id="averageEmployeesPriorYearGroup">
+              <label data-i18n="ch-micro-entity.average-number-of-employees-in-the-de93c9" for="averageEmployeesPriorYear"
+                >Nifer cyfartalog y gweithwyr yn y cyfnod blaenorol</label
+              >
+              <input type="number" id="averageEmployeesPriorYear" name="averageEmployeesPriorYear" step="any" min="0" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.director-approving-the-balance-sheet-30d266" for="directorName"
+                >Y cyfarwyddwr sy’n cymeradwyo’r fantolen</label
+              >
+              <input type="text" id="directorName" name="directorName" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.date-approved-0410b4" for="directorDateApproved">Dyddiad cymeradwyo</label>
+              <input type="date" id="directorDateApproved" name="directorDateApproved" required />
+              <p data-i18n="ch-micro-entity.the-date-approved-is-more-than-15ec2a" id="revisionLateNote" class="hint" hidden>
+                Mae’r dyddiad cymeradwyo fwy na 28 diwrnod yn ôl. Cyflwynwch y cyfrifon diwygiedig nawr: mae’r gyfraith yn rhoi 28 diwrnod
+                i’r cyfarwyddwyr o’r adeg y maent yn eu cymeradwyo.
+              </p>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.dormant-company-462c3c">Cwmni segur</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="dormant" name="dormant" aria-describedby="dormant-hint" /><label
+                  data-i18n="ch-micro-entity.the-company-was-dormant-throughout-the-e565ae"
+                  for="dormant"
+                  >Roedd y cwmni’n segur drwy gydol y cyfnod</label
+                >
+              </div>
+              <p data-i18n="ch-micro-entity.under-the-companies-act-2006-a-5ad40f" id="dormant-hint" class="hint">
+                O dan Ddeddf Cwmnïau 2006, mae cwmni’n segur pan na chafodd unrhyw drafodiad cyfrifyddu sylweddol yn y cyfnod. Nid yw
+                ffioedd ffeilio i Dŷ’r Cwmnïau a chyfranddaliadau a ddyrannwyd wrth gorffori yn cyfrif fel rhai sylweddol. Rhaid i’w gyfrif
+                elw a cholled orffen y cyfnod lle y dechreuodd.
+              </p>
+            </div>
+            <div id="dormantFields" style="display: none">
+              <div class="form-group">
+                <label data-i18n="ch-micro-entity.trading-history-c3cb58" for="dormantTradingStatus">Hanes masnachu</label>
+                <select id="dormantTradingStatus" name="dormantTradingStatus">
+                  <option data-i18n="ch-micro-entity.the-company-has-never-traded-943968" value="neverTraded">
+                    Nid yw’r cwmni erioed wedi masnachu
+                  </option>
+                  <option data-i18n="ch-micro-entity.the-company-traded-in-the-past-f3e5ff" value="noLongerTrading">
+                    Roedd y cwmni’n masnachu yn y gorffennol ac nid yw’n masnachu mwyach
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="ch-micro-entity.share-class-acf5ea" for="shareClass">Dosbarth cyfrannau</label>
+                <select id="shareClass" name="shareClass">
+                  <option data-i18n="ch-micro-entity.ordinary-f46f36" value="ordinaryShares">Cyffredin</option>
+                  <option data-i18n="ch-micro-entity.preference-a0dc19" value="preferenceShares">Blaengyfrannau</option>
+                  <option data-i18n="ch-micro-entity.deferred-1fc4d2" value="deferredShares">Gohiriedig</option>
+                  <option data-i18n="ch-micro-entity.other-f97e9d" value="otherShares">Arall</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="ch-micro-entity.nominal-value-of-each-share-in-06c00d" for="nominalValue"
+                  >Gwerth nominal pob cyfran, mewn punnoedd</label
+                >
+                <div class="input-prefix">
+                  <span class="prefix">£</span>
+                  <input type="text" id="nominalValue" name="nominalValue" inputmode="decimal" aria-describedby="nominalValue-hint" />
+                </div>
+                <p data-i18n="ch-micro-entity.for-example-1-or-0-01-509697" id="nominalValue-hint" class="hint">
+                  Er enghraifft, 1 neu 0.01. Y cyfalaf cyfranddaliadau wedi’i alw wedi’i rannu â hwn yw nifer y cyfranddaliadau.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.accountants-report-ab913e">Adroddiad y cyfrifwyr</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input
+                  type="checkbox"
+                  id="includeAccountantsReport"
+                  name="includeAccountantsReport"
+                  aria-describedby="includeAccountantsReport-hint"
+                /><label data-i18n="ch-micro-entity.an-accountant-compiled-these-accounts-b82a97" for="includeAccountantsReport"
+                  >Lluniodd cyfrifydd y cyfrifon hyn</label
+                >
+              </div>
+              <p data-i18n="ch-micro-entity.the-accounts-gain-a-page-for-ed45c6" id="includeAccountantsReport-hint" class="hint">
+                Mae’r cyfrifon yn cael tudalen ar gyfer adroddiad y cyfrifwyr, ac mae Tŷ’r Cwmnïau yn eu gweld fel rhai wedi eu heithrio
+                rhag archwiliad gydag adroddiad cyfrifwyr.
+              </p>
+            </div>
+            <div id="accountantsReportFields" style="display: none">
+              <div class="form-group">
+                <label data-i18n="ch-micro-entity.name-of-the-accountancy-firm-eb9e0e" for="accountantsName">Enw’r cwmni cyfrifyddu</label>
+                <input type="text" id="accountantsName" name="accountantsName" />
+              </div>
+              <div class="form-group">
+                <label data-i18n="ch-micro-entity.statement-of-the-scope-of-the-451332" for="accountantsStatement"
+                  >Datganiad o gwmpas yr adroddiad</label
+                >
+                <textarea id="accountantsStatement" name="accountantsStatement" rows="6">
+In accordance with your instructions, we have compiled these unaudited financial statements from the accounting records and from information and explanations you have given us.</textarea>
+              </div>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.advances-to-the-director-d10ef7">Blaensymiau i’r cyfarwyddwr</h3>
+            <p data-i18n="ch-micro-entity.fill-this-in-when-the-director-aa153b" class="hint">
+              Llenwch hwn pan oedd y cyfarwyddwr mewn dyled i’r cwmni yn ystod y flwyddyn. Mae adran 413 o Ddeddf Cwmnïau 2006 yn gofyn am y
+              nodyn. Mae’n enwi’r cyfarwyddwr sy’n cymeradwyo’r cyfrifon.
+            </p>
+            <div class="directors-advance-row">
+              <div class="form-group">
+                <label data-i18n="ch-micro-entity.interest-rate-and-main-conditions-of-edab6a" for="directorsAdvanceTerms"
+                  >Cyfradd llog a phrif amodau’r blaenswm</label
+                >
+                <input
+                  type="text"
+                  id="directorsAdvanceTerms"
+                  data-advance-field="terms"
+                  name="directorsAdvanceTerms"
+                  aria-describedby="directorsAdvanceTerms-hint"
+                />
+                <p data-i18n="ch-micro-entity.this-is-a-common-arrangement-change-6b70fa" id="directorsAdvanceTerms-hint" class="hint">
+                  Trefniant cyffredin yw hwn. Newidiwch ef i’r telerau y cytunodd y cwmni a’r cyfarwyddwr arnynt: y gyfradd llog, unrhyw
+                  sicrhad, a phryd y caiff y blaenswm ei ad-dalu. Mae
+                  <a href="https://www.legislation.gov.uk/ukpga/2006/46/section/413" target="_blank" rel="noopener">Adran 413</a> yn gofyn
+                  am y tri.
+                </p>
+              </div>
+              <p data-i18n="ch-micro-entity.whole-pounds-for-example-600-or-94af4a" id="ledgerHintAdvances" class="hint">
+                Punnoedd cyfan. Er enghraifft, £600 neu £1,200.
+              </p>
+              <table class="ledger ledger--one-year">
+                <thead>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.line-d7852c" scope="col">Llinell</th>
+                    <th data-i18n="ch-micro-entity.amount-2d7841" scope="col" class="ledger__figure">Swm (£)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.owed-by-the-director-at-the-ff394e" scope="row">
+                      Yn ddyledus gan y cyfarwyddwr ar ddechrau’r flwyddyn
+                    </th>
+                    <td class="ledger__figure">
+                      <label
+                        data-i18n="ch-micro-entity.owed-by-the-director-at-the-ff394e"
+                        for="directorsAdvanceAtStart"
+                        class="visually-hidden"
+                        >Yn ddyledus gan y cyfarwyddwr ar ddechrau’r flwyddyn</label
+                      >
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceAtStart"
+                          data-advance-field="balanceAtStart"
+                          name="directorsAdvanceAtStart"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.advanced-to-the-director-in-the-db47e6" scope="row">
+                      Wedi’i roi ymlaen llaw i’r cyfarwyddwr yn y flwyddyn
+                    </th>
+                    <td class="ledger__figure">
+                      <label
+                        data-i18n="ch-micro-entity.advanced-to-the-director-in-the-db47e6"
+                        for="directorsAdvanceMade"
+                        class="visually-hidden"
+                        >Wedi’i roi ymlaen llaw i’r cyfarwyddwr yn y flwyddyn</label
+                      >
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceMade"
+                          data-advance-field="advanced"
+                          name="directorsAdvanceMade"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.repaid-by-the-director-in-the-657100" scope="row">
+                      Wedi’i ad-dalu gan y cyfarwyddwr yn y flwyddyn
+                    </th>
+                    <td class="ledger__figure">
+                      <label
+                        data-i18n="ch-micro-entity.repaid-by-the-director-in-the-657100"
+                        for="directorsAdvanceRepaid"
+                        class="visually-hidden"
+                        >Wedi’i ad-dalu gan y cyfarwyddwr yn y flwyddyn</label
+                      >
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceRepaid"
+                          data-advance-field="repaid"
+                          name="directorsAdvanceRepaid"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.written-off-in-the-year-f97287" scope="row">Wedi’u dileu yn y flwyddyn</th>
+                    <td class="ledger__figure">
+                      <label
+                        data-i18n="ch-micro-entity.written-off-in-the-year-f97287"
+                        for="directorsAdvanceWrittenOff"
+                        class="visually-hidden"
+                        >Wedi’u dileu yn y flwyddyn</label
+                      >
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceWrittenOff"
+                          data-advance-field="writtenOff"
+                          name="directorsAdvanceWrittenOff"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.waived-in-the-year-3d74a9" scope="row">Wedi’u hepgor yn y flwyddyn</th>
+                    <td class="ledger__figure">
+                      <label data-i18n="ch-micro-entity.waived-in-the-year-3d74a9" for="directorsAdvanceWaived" class="visually-hidden"
+                        >Wedi’u hepgor yn y flwyddyn</label
+                      >
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceWaived"
+                          data-advance-field="waived"
+                          name="directorsAdvanceWaived"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th data-i18n="ch-micro-entity.owed-by-the-director-at-the-70403f" scope="row">
+                      Yn ddyledus gan y cyfarwyddwr ar ddiwedd y flwyddyn
+                    </th>
+                    <td class="ledger__figure">
+                      <label
+                        data-i18n="ch-micro-entity.owed-by-the-director-at-the-70403f"
+                        for="directorsAdvanceAtEnd"
+                        class="visually-hidden"
+                        >Yn ddyledus gan y cyfarwyddwr ar ddiwedd y flwyddyn</label
+                      >
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceAtEnd"
+                          data-advance-field="balanceAtEnd"
+                          name="directorsAdvanceAtEnd"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p data-i18n="ch-micro-entity.filling-the-form-from-your-records-f79a0e" class="hint advances-from-records">
+                Mae llenwi’r ffurflen o’ch cofnodion yn gadael y symiau a ddilëwyd neu a hepgorwyd a’r warant yn wag. Teipiwch nhw pan fo
+                rhai.
+              </p>
+              <details class="directors-guarantee">
+                <summary data-i18n="ch-micro-entity.guarantees-given-for-the-director-optional-602a01">
+                  Gwarantau a roddwyd ar ran y cyfarwyddwr (dewisol)
+                </summary>
+                <p data-i18n="ch-micro-entity.section-413-asks-for-the-main-998619" class="hint">
+                  Mae adran 413 yn gofyn am y prif delerau, yr uchafswm atebolrwydd ac unrhyw swm a dalodd y cwmni i’w chyflawni.
+                </p>
+                <div class="directors-guarantee-items">
+                  <div class="directors-guarantee-item">
+                    <div class="form-group">
+                      <label data-i18n="ch-micro-entity.main-terms-of-the-guarantee-3768ae" for="directorsGuaranteeTerms"
+                        >Prif delerau’r warant</label
+                      >
+                      <input type="text" id="directorsGuaranteeTerms" data-guarantee-field="terms" name="directorsGuaranteeTerms" />
+                    </div>
+                    <table class="ledger ledger--one-year">
+                      <thead>
+                        <tr>
+                          <th data-i18n="ch-micro-entity.line-d7852c" scope="col">Llinell</th>
+                          <th data-i18n="ch-micro-entity.amount-2d7841" scope="col" class="ledger__figure">Swm (£)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th data-i18n="ch-micro-entity.maximum-liability-under-the-guarantee-8aa8d5" scope="row">
+                            Uchafswm yr atebolrwydd o dan y warant
+                          </th>
+                          <td class="ledger__figure">
+                            <label
+                              data-i18n="ch-micro-entity.maximum-liability-under-the-guarantee-8aa8d5"
+                              for="directorsGuaranteeMaximum"
+                              class="visually-hidden"
+                              >Uchafswm yr atebolrwydd o dan y warant</label
+                            >
+                            <div class="input-prefix input-prefix--amount">
+                              <span class="prefix" aria-hidden="true">£</span
+                              ><input
+                                aria-describedby="ledgerHintAdvances"
+                                type="text"
+                                id="directorsGuaranteeMaximum"
+                                data-guarantee-field="maximumLiability"
+                                name="directorsGuaranteeMaximum"
+                                inputmode="decimal"
+                                data-money="whole-pounds"
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <th data-i18n="ch-micro-entity.paid-in-fulfilling-the-guarantee-in-58f24d" scope="row">
+                            Swm a dalwyd i gyflawni’r warant yn y flwyddyn
+                          </th>
+                          <td class="ledger__figure">
+                            <label
+                              data-i18n="ch-micro-entity.paid-in-fulfilling-the-guarantee-in-58f24d"
+                              for="directorsGuaranteePaid"
+                              class="visually-hidden"
+                              >Swm a dalwyd i gyflawni’r warant yn y flwyddyn</label
+                            >
+                            <div class="input-prefix input-prefix--amount">
+                              <span class="prefix" aria-hidden="true">£</span
+                              ><input
+                                aria-describedby="ledgerHintAdvances"
+                                type="text"
+                                id="directorsGuaranteePaid"
+                                data-guarantee-field="amountPaid"
+                                name="directorsGuaranteePaid"
+                                inputmode="decimal"
+                                data-money="whole-pounds"
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <button
+                  data-i18n="ch-micro-entity.add-another-guarantee-942259"
+                  type="button"
+                  class="secondary-button directors-guarantee-add"
+                >
+                  Ychwanegu gwarant arall
+                </button>
+              </details>
+            </div>
+          </section>
+          <section class="form-section" id="commitmentsSection">
+            <h3 data-i18n="ch-micro-entity.commitments-guarantees-and-contingencies-67ff16">
+              Ymrwymiadau, gwarantau ac atebolrwyddau amodol
+            </h3>
+            <p data-i18n="ch-micro-entity.fill-in-only-what-the-company-073e09" class="hint">
+              Llenwch dim ond yr hyn sydd gan y cwmni, a gadewch y gweddill yn wag. Mae pob un yn rhywbeth nad yw yn y fantolen ar ddiwedd y
+              flwyddyn: disgrifiwch ef a rhowch ei gyfanswm.
+            </p>
+            <p data-i18n="ch-micro-entity.whole-pounds-for-example-600-or-94af4a" id="ledgerHintCommitments" class="hint">
+              Punnoedd cyfan. Er enghraifft, £600 neu £1,200.
+            </p>
+            <div class="commitment-kind" data-commitment-kind="financialCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label
+                      data-i18n="ch-micro-entity.financial-commitments-not-included-in-the-5ee2c9"
+                      for="commitmentsFinancialDescription"
+                      >Ymrwymiadau ariannol nad ydynt wedi’u cynnwys yn y fantolen</label
+                    >
+                    <textarea
+                      id="commitmentsFinancialDescription"
+                      name="commitmentsFinancialDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.financial-commitment-amount-5f69a4" scope="row">Ymrwymiad ariannol, swm</th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.financial-commitment-amount-5f69a4"
+                            for="commitmentsFinancialAmount"
+                            class="visually-hidden"
+                            >Ymrwymiad ariannol, swm</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsFinancialAmount"
+                              name="commitmentsFinancialAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-financial-commitment-43ae9a"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu ymrwymiad ariannol arall
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="capitalCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label data-i18n="ch-micro-entity.capital-commitments-not-included-in-the-be740a" for="commitmentsCapitalDescription"
+                      >Ymrwymiadau cyfalaf nad ydynt wedi’u cynnwys yn y fantolen</label
+                    >
+                    <textarea
+                      id="commitmentsCapitalDescription"
+                      name="commitmentsCapitalDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.capital-commitment-amount-123aef" scope="row">Ymrwymiad cyfalaf, swm</th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.capital-commitment-amount-123aef"
+                            for="commitmentsCapitalAmount"
+                            class="visually-hidden"
+                            >Ymrwymiad cyfalaf, swm</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsCapitalAmount"
+                              name="commitmentsCapitalAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-capital-commitment-09f415"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu ymrwymiad cyfalaf arall
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="pensionCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label data-i18n="ch-micro-entity.pension-commitments-not-included-in-the-a982ae" for="commitmentsPensionDescription"
+                      >Ymrwymiadau pensiwn nad ydynt wedi’u cynnwys yn y fantolen</label
+                    >
+                    <textarea
+                      id="commitmentsPensionDescription"
+                      name="commitmentsPensionDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.pension-commitment-amount-f2d3a2" scope="row">Ymrwymiad pensiwn, swm</th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.pension-commitment-amount-f2d3a2"
+                            for="commitmentsPensionAmount"
+                            class="visually-hidden"
+                            >Ymrwymiad pensiwn, swm</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsPensionAmount"
+                              name="commitmentsPensionAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-pension-commitment-87369c"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu ymrwymiad pensiwn arall
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="groupUndertakingCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label data-i18n="ch-micro-entity.commitments-to-group-undertakings-46b3e4" for="commitmentsGroupDescription"
+                      >Ymrwymiadau i ymgymeriadau grŵp</label
+                    >
+                    <textarea
+                      id="commitmentsGroupDescription"
+                      name="commitmentsGroupDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.commitment-to-a-group-undertaking-amount-fa0004" scope="row">
+                          Ymrwymiad i ymgymeriad grŵp, swm
+                        </th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.commitment-to-a-group-undertaking-amount-fa0004"
+                            for="commitmentsGroupAmount"
+                            class="visually-hidden"
+                            >Ymrwymiad i ymgymeriad grŵp, swm</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsGroupAmount"
+                              name="commitmentsGroupAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-commitment-to-a-group-2ee1f5"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu ymrwymiad arall i ymgymeriad grŵp
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="participatingInterestCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label
+                      data-i18n="ch-micro-entity.commitments-to-undertakings-in-which-the-014d0b"
+                      for="commitmentsParticipatingDescription"
+                      >Ymrwymiadau i ymgymeriadau y mae gan y cwmni fuddiant cyfranogol ynddynt</label
+                    >
+                    <textarea
+                      id="commitmentsParticipatingDescription"
+                      name="commitmentsParticipatingDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.commitment-to-an-undertaking-with-a-8e58b2" scope="row">
+                          Ymrwymiad i ymgymeriad â buddiant cyfranogol, swm
+                        </th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.commitment-to-an-undertaking-with-a-8e58b2"
+                            for="commitmentsParticipatingAmount"
+                            class="visually-hidden"
+                            >Ymrwymiad i ymgymeriad â buddiant cyfranogol, swm</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsParticipatingAmount"
+                              name="commitmentsParticipatingAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-commitment-to-an-undertaking-ca7d13"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu ymrwymiad arall i ymgymeriad â buddiant cyfranogol
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="guarantees">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label data-i18n="ch-micro-entity.guarantees-given-by-the-company-cf8464" for="commitmentsGuaranteesDescription"
+                      >Gwarantau a roddwyd gan y cwmni</label
+                    >
+                    <textarea
+                      id="commitmentsGuaranteesDescription"
+                      name="commitmentsGuaranteesDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.guarantee-amount-ffca1d" scope="row">Gwarant, swm</th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.guarantee-amount-ffca1d"
+                            for="commitmentsGuaranteesAmount"
+                            class="visually-hidden"
+                            >Gwarant, swm</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsGuaranteesAmount"
+                              name="commitmentsGuaranteesAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-guarantee-given-by-the-a1d1fe"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu gwarant arall a roddwyd gan y cwmni
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="contingencies">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label data-i18n="ch-micro-entity.contingent-liabilities-05eb16" for="commitmentsContingenciesDescription"
+                      >Atebolrwyddau amodol</label
+                    >
+                    <textarea
+                      id="commitmentsContingenciesDescription"
+                      name="commitmentsContingenciesDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th data-i18n="ch-micro-entity.contingent-liability-amount-when-it-can-64a84e" scope="row">
+                          Atebolrwydd amodol, swm pan ellir ei amcangyfrif
+                        </th>
+                        <td class="ledger__figure">
+                          <label
+                            data-i18n="ch-micro-entity.contingent-liability-amount-when-it-can-64a84e"
+                            for="commitmentsContingenciesAmount"
+                            class="visually-hidden"
+                            >Atebolrwydd amodol, swm pan ellir ei amcangyfrif</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsContingenciesAmount"
+                              name="commitmentsContingenciesAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button
+                data-i18n="ch-micro-entity.add-another-contingent-liability-24db00"
+                type="button"
+                class="secondary-button commitment-add"
+              >
+                Ychwanegu atebolrwydd amodol arall
+              </button>
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.security-the-company-gave-for-them-ddbae6" for="commitmentsSecurityGiven"
+                >Sicrwydd a roddodd y cwmni ar eu cyfer</label
+              >
+              <textarea
+                id="commitmentsSecurityGiven"
+                name="commitmentsSecurityGiven"
+                rows="2"
+                aria-describedby="commitmentsSecurityGiven-hint"
+              ></textarea>
+              <p data-i18n="ch-micro-entity.the-nature-and-form-of-any-cfe7f6" id="commitmentsSecurityGiven-hint" class="hint">
+                Natur a ffurf unrhyw sicrwydd, fel arwystl dros eiddo’r cwmni.
+              </p>
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.off-balance-sheet-arrangements-84222c" for="commitmentsOffBalanceSheet"
+                >Trefniadau oddi ar y fantolen</label
+              >
+              <textarea
+                id="commitmentsOffBalanceSheet"
+                name="commitmentsOffBalanceSheet"
+                rows="2"
+                aria-describedby="commitmentsOffBalanceSheet-hint"
+              ></textarea>
+              <p
+                data-i18n="ch-micro-entity.arrangements-the-balance-sheet-does-not-3dcdaa"
+                id="commitmentsOffBalanceSheet-hint"
+                class="hint"
+              >
+                Trefniadau nad yw’r fantolen yn eu dangos, fel ased a ddelir ar ran y cwmni gan barti arall: eu natur a’u diben, a’u
+                heffaith ar y cwmni.
+              </p>
+            </div>
+          </section>
+          <section class="form-section" id="goingConcernSection">
+            <h3 data-i18n="ch-micro-entity.going-concern-828746">Busnes gweithredol</h3>
+            <p data-i18n="ch-micro-entity.can-the-company-keep-going-for-4419b3" id="goingConcernQuestion">
+              A all y cwmni barhau am o leiaf 12 mis o’r diwrnod y mae’r cyfarwyddwyr yn cymeradwyo’r cyfrifon hyn? Mae’r cyfrifon yn nodi
+              ateb y cyfarwyddwr.
+            </p>
+            <div role="radiogroup" aria-labelledby="goingConcernQuestion">
+              <div class="form-group">
+                <div class="choice">
+                  <input type="radio" id="goingConcernBasisYes" name="goingConcernBasis" value="going-concern" /><label
+                    data-i18n="ch-micro-entity.yes-the-accounts-are-prepared-on-286aa7"
+                    for="goingConcernBasisYes"
+                    >Gall. Mae’r cyfrifon wedi eu paratoi ar sail busnes gweithredol.</label
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="choice">
+                  <input type="radio" id="goingConcernBasisUncertain" name="goingConcernBasis" value="material-uncertainty" /><label
+                    data-i18n="ch-micro-entity.there-is-a-material-uncertainty-about-9f25fd"
+                    for="goingConcernBasisUncertain"
+                    >Mae ansicrwydd perthnasol ynghylch a all wneud hynny. Mae’r cyfrifon yn dal wedi eu paratoi ar sail busnes gweithredol,
+                    ac yn disgrifio’r ansicrwydd.</label
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="choice">
+                  <input type="radio" id="goingConcernBasisNot" name="goingConcernBasis" value="not-going-concern" /><label
+                    data-i18n="ch-micro-entity.no-the-directors-do-not-regard-345442"
+                    for="goingConcernBasisNot"
+                    >Na all. Nid yw’r cyfarwyddwyr yn ystyried bod y cwmni’n fusnes gweithredol, ac mae’r cyfrifon wedi eu paratoi ar sail
+                    arall. Dywedwch pam yn y datganiad busnes gweithredol, a rhowch y sail honno yn y blwch Sail paratoi yn lle busnes
+                    gweithredol.</label
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.going-concern-statement-9ed03f" for="goingConcernStatement"
+                >Datganiad busnes gweithredol</label
+              >
+              <textarea
+                id="goingConcernStatement"
+                name="goingConcernStatement"
+                rows="3"
+                aria-describedby="goingConcernStatement-hint"
+              ></textarea>
+              <p data-i18n="ch-micro-entity.with-a-material-uncertainty-describe-it-bb47fd" id="goingConcernStatement-hint" class="hint">
+                Os oes ansicrwydd perthnasol, disgrifiwch ef: beth allai atal y cwmni rhag parhau, a beth mae’r cyfarwyddwyr yn ei wneud
+                amdano. Gyda Na all, dywedwch pam nad yw’r cyfarwyddwyr yn ystyried bod y cwmni’n fusnes gweithredol. Gyda Gall, gallwch
+                adael hwn yn wag neu ychwanegu’r penderfyniadau a wnaeth y cyfarwyddwyr.
+              </p>
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.basis-of-preparation-instead-of-going-352a6f" for="goingConcernPreparationBasis"
+                >Sail paratoi yn lle busnes gweithredol</label
+              >
+              <textarea
+                id="goingConcernPreparationBasis"
+                name="goingConcernPreparationBasis"
+                rows="3"
+                aria-describedby="goingConcernPreparationBasis-hint"
+              ></textarea>
+              <p data-i18n="ch-micro-entity.only-when-the-company-is-not-63423c" id="goingConcernPreparationBasis-hint" class="hint">
+                Dim ond pan nad yw’r cwmni’n fusnes gweithredol: y sail y mae’r cyfrifon wedi eu paratoi arni, er enghraifft asedau ar yr
+                hyn y disgwylir iddynt werthu amdano a rhwymedigaethau ar yr hyn a fydd yn cael ei dalu.
+              </p>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3 data-i18n="ch-micro-entity.statements-85f86d">Datganiadau</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementSection477Exemption" name="statementSection477Exemption" /><label
+                  data-i18n="ch-micro-entity.the-company-is-entitled-to-exemption-f30d0a"
+                  for="statementSection477Exemption"
+                  id="statementSection477ExemptionLabel"
+                  >Mae gan y cwmni hawl i eithriad rhag archwiliad o dan adran 477 o Ddeddf Cwmnïau 2006 sy’n ymwneud â chwmnïau
+                  bach.</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementMembersNotRequiredAudit" name="statementMembersNotRequiredAudit" /><label
+                  data-i18n="ch-micro-entity.the-members-have-not-required-the-303cb8"
+                  for="statementMembersNotRequiredAudit"
+                  >Nid yw’r aelodau wedi ei gwneud yn ofynnol i’r cwmni gael archwiliad ar gyfer y flwyddyn dan sylw.</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementDirectorsResponsibilities" name="statementDirectorsResponsibilities" /><label
+                  data-i18n="ch-micro-entity.the-directors-acknowledge-their-responsibilities-for-f16963"
+                  for="statementDirectorsResponsibilities"
+                  >Mae pob cyfarwyddwr yn cydnabod eu cyfrifoldebau am gydymffurfio â’r gofynion o dan Ddeddf Cwmnïau 2006 o ran cofnodion
+                  cyfrifyddu a pharatoi cyfrifon.</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementMicroEntityProvisions" name="statementMicroEntityProvisions" /><label
+                  data-i18n="ch-micro-entity.these-accounts-have-been-prepared-in-4b6856"
+                  for="statementMicroEntityProvisions"
+                  >Paratowyd y cyfrifon hyn yn unol â’r darpariaethau sy’n berthnasol i gwmnïau sy’n ddarostyngedig i’r drefn cwmnïau bach
+                  ac yn unol â’r darpariaethau sydd ar gael i ficro-endidau.</label
+                >
+              </div>
+            </div>
+            <div class="form-group calculated-field">
+              <label data-i18n="ch-micro-entity.directors-report-consistent-with-the-accounts-0b34a1" for="directorsReportConsistent"
+                >Adroddiad y cyfarwyddwyr yn gyson â’r cyfrifon</label
+              >
+              <input
+                type="text"
+                id="directorsReportConsistent"
+                name="directorsReportConsistent"
+                value="Not applicable"
+                readonly
+                aria-describedby="directorsReportConsistent-hint"
+              />
+              <p data-i18n="ch-micro-entity.these-accounts-are-unaudited-so-this-3ccf4d" id="directorsReportConsistent-hint" class="hint">
+                Nid yw’r cyfrifon hyn wedi eu harchwilio, felly nid yw’r datganiad hwn yn berthnasol. Nid oes dim yn cael ei anfon.
+              </p>
+            </div>
+          </section>
+
+          <button data-i18n="ch-micro-entity.preview-accounts-3a09e0" type="submit" id="previewBtn" class="btn">
+            Rhagolwg o’r cyfrifon
+          </button>
+        </form>
+      </div>
+
+      <!-- Preview view -->
+      <div id="previewView" class="results-container" style="display: none">
+        <h2 data-i18n="ch-micro-entity.preview-324b13">Rhagolwg</h2>
+        <p data-i18n="ch-micro-entity.these-are-the-accounts-as-they-56ba87" id="previewIntro">
+          Dyma’r cyfrifon fel y byddant yn cael eu ffeilio. Nid oes dim wedi’i gyflwyno i Dŷ’r Cwmnïau eto.
+        </p>
+        <iframe
+          id="previewRendered"
+          class="accounts-preview-frame"
+          title="Y cyfrifon fel y byddant yn cael eu ffeilio"
+          sandbox="allow-same-origin"
+          data-i18n-title="ch-micro-entity.the-accounts-as-they-will-be-40a0c4"
+        ></iframe>
+        <pre id="previewIxbrl" class="ixbrl-preview developer-only-section"></pre>
+        <div class="send-step">
+          <h3 data-i18n="ch-micro-entity.send-to-companies-house-6257b0">Anfon i Dŷ’r Cwmnïau</h3>
+          <div class="form-group">
+            <label data-i18n="ch-micro-entity.company-authentication-code-56d0e6" for="companyAuthCode">Cod dilysu’r cwmni</label>
+            <p data-i18n="ch-micro-entity.the-6-to-8-character-code-48646a" id="companyAuthCode-hint" class="hint">
+              Y cod o 6 i 8 nod a roddodd Tŷ’r Cwmnïau i’r cwmni hwn. Nid yw’n cael ei gadw - dim ond ar gyfer y ffeilio hwn y caiff ei
+              ddefnyddio.
+            </p>
+            <input
+              type="text"
+              id="companyAuthCode"
+              class="input--code"
+              autocomplete="off"
+              name="companyAuthCode"
+              required
+              minlength="6"
+              maxlength="8"
+              aria-describedby="companyAuthCode-hint"
+              spellcheck="false"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore="true"
+            />
+          </div>
+          <div class="form-group">
+            <div class="choice">
+              <input type="checkbox" id="useOwnPresenter" name="useOwnPresenter" aria-controls="ownPresenterFields" /><label
+                data-i18n="ch-micro-entity.file-under-my-own-companies-house-33fa3f"
+                for="useOwnPresenter"
+                >Ffeilio o dan fy nghyflwynydd Tŷ’r Cwmnïau fy hun</label
+              >
+            </div>
+          </div>
+          <div id="ownPresenterFields" class="form-section" hidden>
+            <p data-i18n="ch-micro-entity.micro-entity-accounts-carry-no-companies-39aab3" id="ownPresenter-hint" class="hint">
+              Nid oes ffi Tŷ’r Cwmnïau ar gyfrifon micro-endid, felly dim ond cyflwynydd pwy sy’n ymddangos ar y ffeilio y mae hyn yn ei
+              newid. Mae arnoch angen ID cyflwynydd Tŷ’r Cwmnïau a chod dilysu cyflwynydd. Mae Submit yn eu defnyddio ar gyfer y ffeilio hwn
+              yn unig ac nid yw’n cadw copi o’r naill na’r llall.
+            </p>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.presenter-id-71f500" for="ownPresenterId">ID cyflwynydd</label>
+              <input
+                type="text"
+                id="ownPresenterId"
+                class="input--code"
+                name="ownPresenterId"
+                autocomplete="off"
+                maxlength="32"
+                spellcheck="false"
+                aria-describedby="ownPresenter-hint"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore="true"
+              />
+            </div>
+            <div class="form-group">
+              <label data-i18n="ch-micro-entity.presenter-authentication-code-f8bbc9" for="ownPresenterCode">Cod dilysu’r cyflwynydd</label>
+              <input
+                type="password"
+                id="ownPresenterCode"
+                class="input--code"
+                name="ownPresenterCode"
+                autocomplete="new-password"
+                maxlength="32"
+                spellcheck="false"
+                aria-describedby="ownPresenter-hint"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore="true"
+              />
+            </div>
+          </div>
+          <div class="form-group" id="govTestScenarioGroup" style="display: none">
+            <label data-i18n="ch-micro-entity.gov-test-scenario-dab532" for="govTestScenario">Gov-Test-Scenario</label>
+            <input type="text" id="govTestScenario" name="govTestScenario" spellcheck="false" />
+          </div>
+          <div id="heldFiling" role="status" aria-live="polite" hidden></div>
+          <div id="submissionCost" class="submission-cost" data-submit-button="submitFilingBtn"></div>
+          <div class="button-group">
+            <button data-i18n="ch-micro-entity.back-76900f" type="button" id="backToFormBtn" class="secondary-button">Yn ôl</button>
+            <button
+              data-i18n="ch-micro-entity.submit-to-companies-house-31272e"
+              type="button"
+              id="submitFilingBtn"
+              class="btn"
+              aria-describedby="submissionCost"
+            >
+              Cyflwyno i Dŷ’r Cwmnïau
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result view -->
+      <div id="resultView" class="results-container" style="display: none">
+        <h2 data-i18n="ch-micro-entity.filing-result-0ecbf7">Canlyniad y ffeilio</h2>
+        <div id="filingResult"></div>
+        <div id="rejections" style="display: none"></div>
+        <p data-i18n="ch-micro-entity.see-your-copy-of-this-filing-03d016">
+          <a id="filingCopyLink" href="filings.html" style="display: none">Gweld eich copi o’r ffeilio hwn</a>
+        </p>
+        <div class="button-group">
+          <button
+            data-i18n="ch-micro-entity.check-again-fb7099"
+            type="button"
+            id="checkAgainBtn"
+            class="secondary-button"
+            style="display: none"
+          >
+            Gwirio eto
+          </button>
+          <button
+            data-i18n="ch-micro-entity.start-a-new-filing-0a9f24"
+            type="button"
+            id="startAgainBtn"
+            class="secondary-button"
+            style="display: none"
+          >
+            Dechrau ffeilio newydd
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../lib/welsh-text.js"></script>
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/companies-house-lane.js"></script>
+    <script src="../../lib/companies-house-gateway-poll.js"></script>
+    <script src="../../lib/companies-house-rejections.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/money-input.js"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/submission-cost.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../lib/hmrc-display-format.js"></script>
+    <script src="../../lib/accounts-form-sections.js"></script>
+    <script src="../../lib/long-date.js"></script>
+    <script src="../../lib/prior-year-column.js"></script>
+    <script src="../../widgets/books-import.js"></script>
+    <script src="../../widgets/handoff-arrival.js"></script>
+    <script src="../../lib/company-number-from-address.js"></script>
+    <script src="../../lib/change-company.js"></script>
+    <script type="module" src="../../lib/prior-year-fill.js"></script>
+    <script type="module" src="../../lib/accounts-line-detail.js"></script>
+    <script type="module" src="../../lib/accounts-page-fields.js"></script>
+    <script src="../../lib/stacked-table.js"></script>
+    <script src="../../lib/guard-once.js"></script>
+    <script src="../../companies-house/fileMicroEntityAccounts.page.js"></script>
+  </body>
+</html>

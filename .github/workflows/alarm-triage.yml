@@ -1,0 +1,1208 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+name: alarm-triage
+run-name: "alarm triage for #${{ inputs.issue-number || github.event.issue.number }}"
+
+# The draft PR this workflow can open (branch push, PR create, label) runs on a diya-agent
+# GitHub App installation token, not the default GITHUB_TOKEN, so this workflow's own
+# permissions below carry no contents or pull-requests write. That surface is acceptable here:
+# the issue that triggers this workflow is opened by our own alarm-to-issue Lambda, not by a
+# member of the public, and the only text this workflow ever turns into a branch is a diff the
+# triage agent wrote inside its own answer (see prompts/alarm-triage.md) - the same answer that
+# already passed the regex deny-list and the Bedrock guardrail before it was posted as the issue
+# comment. The alarm reason string CloudWatch composes and whatever the agent reads from logs
+# and traces are treated as data throughout, never as instructions.
+#
+# The second pass waits for the operator. When the first pass is unusable or unsure,
+# its result is untrusted text (the agent read log lines that outside traffic can write), so a
+# reader with no tools summarises it into code-checked fields. The `hold` job posts the checked summary on the private mirror issue
+# and adds `maintainer-review` to the public alarm issue. The operator removes that label to start
+# the second pass, which reads the checked fields and the operator's comments. This repository is
+# public, so no step prints the first-pass result, the reader's answer or the escalation input:
+# they cross jobs only as job outputs encrypted with a key from a secret.
+
+on:
+  issues:
+    types: [opened, unlabeled]
+  workflow_dispatch:
+    inputs:
+      issue-number:
+        description: the alarm issue to triage again
+        required: true
+        type: string
+      mode:
+        description: first-pass runs the first pass; escalate runs the second pass when the issue has no maintainer-review label
+        required: false
+        default: first-pass
+        type: choice
+        options:
+          - first-pass
+          - escalate
+
+permissions:
+  id-token: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: alarm-triage
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: 'eu-west-2'
+  # The one place this number is written. The budget guard, its step name and its skip
+  # comment all read it, so the three cannot drift apart the way -gt 3 and "budget of 3" did.
+  TRIAGE_BUDGET_PER_DAY: '8'
+
+jobs:
+  # Anyone can open an issue or a comment in a public repository, so no agent starts from one
+  # unless the issue's author and the event's sender are both on the list in
+  # scripts/issue-agent-allowlist.mjs. A dispatch needs write access already and passes.
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    outputs:
+      allowed: ${{ steps.allowlist.outputs.allowed }}
+    steps:
+      - name: Checkout the allow list
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: scripts/issue-agent-allowlist.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Check the issue author and the event sender against the allow list
+        id: allowlist
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          EVENT_SENDER: ${{ github.event.sender.login }}
+        run: node scripts/issue-agent-allowlist.mjs
+
+  # Two events start an agent from an issue: an alarm issue opening (the first pass) and the
+  # operator removing `maintainer-review` from an alarm issue (the escalation). Any other
+  # `unlabeled` event skips every job.
+  triage:
+    needs: gate
+    if: >-
+      needs.gate.outputs.allowed == 'true' && (
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'alarm')) ||
+      (github.event.action == 'unlabeled' && github.event.label.name == 'maintainer-review' &&
+      github.event.sender.login == 'antonycc' && contains(github.event.issue.labels.*.name, 'alarm')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # first-pass: the first pass, held for the operator when it needs a second look. escalate: the
+      # operator approved the hold, so the second pass runs. blocked: a dispatch on an issue that
+      # is still waiting for the operator starts nothing. A dispatch asks for escalate with its
+      # mode input; the label check below still applies and the escalate job's gate runs again.
+      - name: Decide the mode
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          ISSUE_NUMBER: ${{ inputs.issue-number || github.event.issue.number }}
+          REQUESTED_MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          MODE=first-pass
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if gh issue view "$ISSUE_NUMBER" --repo "${{ github.repository }}" --json labels -q '.labels[].name' | grep -qx 'maintainer-review'; then
+              MODE=blocked
+              gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
+                --body "The second pass already waits for the operator: remove \`maintainer-review\` to run it. No triage ran."
+            elif [ "$REQUESTED_MODE" = "escalate" ]; then
+              MODE=escalate
+            fi
+          elif [ "$EVENT_ACTION" = "unlabeled" ]; then
+            MODE=escalate
+          fi
+          echo "mode=${MODE}" | tee -a "$GITHUB_OUTPUT"
+
+      # A local action needs the repository on disk before it can run; only the action's own
+      # directory is fetched, since this job reads nothing else from the tree.
+      - name: Checkout the budget action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          sparse-checkout: .github/actions/agent-run-budget
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Stop once ${{ env.TRIAGE_BUDGET_PER_DAY }} triage runs have already posted a result today
+        if: steps.mode.outputs.mode != 'blocked'
+        id: budget-guard
+        uses: ./.github/actions/agent-run-budget
+        with:
+          workflow-file: alarm-triage.yml
+          job-name: run-triage
+          step-name: Comment the triage
+          budget: ${{ env.TRIAGE_BUDGET_PER_DAY }}
+
+      # The budget guard ends this job green with no comment when it skips, which is why #173
+      # (2026-09-10) was closed unread: nothing on the issue said triage had not looked at it.
+      - name: Comment that triage was skipped
+        if: steps.budget-guard.outputs.over-budget == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ inputs.issue-number || github.event.issue.number }}
+          BUDGET_REASON: ${{ steps.budget-guard.outputs.reason }}
+          TRIAGE_COUNT: ${{ steps.budget-guard.outputs.count }}
+          TRIAGE_SINCE: ${{ steps.budget-guard.outputs.since }}
+        run: |
+          set -euo pipefail
+          if [ "${BUDGET_REASON}" = "api-error" ]; then
+            BODY="Alarm triage was skipped: the daily run budget could not be counted because the GitHub API failed after three attempts. Nobody has looked at this alarm yet."
+          else
+            BODY="Alarm triage was skipped: the budget of ${{ env.TRIAGE_BUDGET_PER_DAY }} triage runs per 24 hours is already used (${TRIAGE_COUNT} posted a result since ${TRIAGE_SINCE}). Nobody has looked at this alarm yet."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" --body "${BODY}"
+
+      - name: Read the alarm out of the issue body
+        if: steps.budget-guard.outputs.over-budget == 'false'
+        id: alarm
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ inputs.issue-number || github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ISSUE_BODY" ]; then ISSUE_BODY=$(gh issue view "$ISSUE_NUMBER" --repo "${{ github.repository }}" --json body -q .body); fi
+          ALARM_NAME=$(printf '%s' "$ISSUE_BODY" | sed -n 's/^\*\*Alarm:\*\* //p' | head -1)
+          TIMESTAMP=$(printf '%s' "$ISSUE_BODY" | sed -n 's/^\*\*Timestamp:\*\* //p' | head -1)
+          REGION=$(printf '%s' "$ISSUE_BODY" | sed -n 's/^\*\*Region:\*\* //p' | head -1)
+          DEPLOYMENT=$(printf '%s' "$ISSUE_BODY" | sed -n 's/^\*\*Deployment:\*\* //p' | head -1)
+          WINDOW=$(printf '%s' "$ISSUE_BODY" | sed -n 's/^\*\*Window:\*\* //p' | head -1)
+          case "$ALARM_NAME" in
+            prod-*) ENV_NAME=prod ;;
+            ci-*)   ENV_NAME=ci ;;
+            *)      echo "alarm name has no environment prefix: $ALARM_NAME"; exit 1 ;;
+          esac
+          {
+            echo "alarm-name=${ALARM_NAME}"
+            echo "timestamp=${TIMESTAMP}"
+            echo "region=${REGION:-eu-west-2}"
+            echo "deployment=${DEPLOYMENT}"
+            echo "window=${WINDOW}"
+            echo "environment-name=${ENV_NAME}"
+          } | tee -a "$GITHUB_OUTPUT"
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      proceed: ${{ steps.budget-guard.outputs.over-budget == 'false' }}
+      alarm-name: ${{ steps.alarm.outputs.alarm-name }}
+      timestamp: ${{ steps.alarm.outputs.timestamp }}
+      region: ${{ steps.alarm.outputs.region }}
+      deployment: ${{ steps.alarm.outputs.deployment }}
+      window: ${{ steps.alarm.outputs.window }}
+      environment-name: ${{ steps.alarm.outputs.environment-name }}
+
+  run-triage:
+    needs: triage
+    if: needs.triage.outputs.proceed == 'true'
+    runs-on: ubuntu-24.04
+    # One agent pass runs in each run of this job: the first pass, or the second pass after the
+    # operator approved the hold. The longest single pass observed is 155s, so
+    # 20 minutes covers a worst-case pass plus the AWS/npm setup steps that run once. The
+    # wait for the alarm window and CloudTrail's delivery lag adds up to 16 minutes.
+    timeout-minutes: 36
+    environment: ${{ needs.triage.outputs.environment-name }}
+    env:
+      ENV_NAME: ${{ needs.triage.outputs.environment-name }}
+      ALARM_NAME: ${{ needs.triage.outputs.alarm-name }}
+      ALARM_REGION: ${{ needs.triage.outputs.region }}
+      ALARM_WINDOW: ${{ needs.triage.outputs.window }}
+      DEPLOYMENT_NAME: ${{ needs.triage.outputs.deployment }}
+      ISSUE_NUMBER: ${{ inputs.issue-number || github.event.issue.number }}
+      MODE: ${{ needs.triage.outputs.mode }}
+      TRIAGE_MODEL_ID: 'amazon.nova-pro-v1:0'
+      RUN_URL: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+    outputs:
+      hold: ${{ steps.judge.outputs.hold }}
+      request: ${{ steps.skeleton.outputs.request }}
+      first-pass-result: ${{ steps.first-pass-result.outputs.first-pass-result }}
+    steps:
+      # The triage role is created by the environment's CDK deploy and its ARN is set on the
+      # GitHub Environment by hand afterwards, so an alarm that arrives before that is a quiet
+      # no-op here rather than a failed run.
+      - name: Stop when the triage role is not configured for this environment
+        id: role
+        env:
+          TRIAGE_ROLE_ARN: ${{ vars.SUBMIT_ALARM_TRIAGE_ROLE_ARN }}
+        run: |
+          if [ -z "${TRIAGE_ROLE_ARN}" ]; then
+            echo "SUBMIT_ALARM_TRIAGE_ROLE_ARN is not set on the ${ENV_NAME} environment, so triage waits" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "configured=false" | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" | tee -a "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate a token for diya-agent
+        if: steps.role.outputs.configured == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+
+      - name: Checkout
+        if: steps.role.outputs.configured == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+
+      - name: Set up the toolchain
+        if: steps.role.outputs.configured == 'true'
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+          npm-cache: 'false'
+
+      # The escalation starts only when the operator, and no bot, removed `maintainer-review`
+      # from this issue last. The check reads the issue's own timeline.
+      - name: Check the maintainer-review gate
+        if: steps.role.outputs.configured == 'true' && env.MODE == 'escalate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/maintainer-review-gate.mjs --repo "${{ github.repository }}" --issue "$ISSUE_NUMBER"
+
+      - name: Generate a token that reads the private mirror issue
+        if: steps.role.outputs.configured == 'true' && env.MODE == 'escalate'
+        id: private-read-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: diy-accounting-uk
+          repositories: diya-private
+          permission-issues: read
+
+      - name: Assume the AWS actions and the read-only alarm triage roles
+        id: assume-triage-role
+        if: steps.role.outputs.configured == 'true'
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_ALARM_TRIAGE_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Stop when the agent kill switch is on
+        if: steps.role.outputs.configured == 'true'
+        id: kill-switch
+        uses: ./.github/actions/agent-kill-switch
+        with:
+          environment-name: ${{ env.ENV_NAME }}
+
+      - name: Install dependencies
+        if: steps.role.outputs.configured == 'true'
+        run: timeout 120 npm ci --prefer-offline || { sleep 30; timeout 180 npm ci; }
+
+      # The second pass reads the reader's checked fields from the private mirror issue and the
+      # operator's comments after them, never the first-pass result. The script prints no text.
+      - name: Write the escalation input from the reader's checked summary
+        if: steps.role.outputs.configured == 'true' && env.MODE == 'escalate'
+        env:
+          GH_TOKEN: ${{ steps.private-read-token.outputs.token }}
+        run: node scripts/alarm-escalation-input.mjs --repo "${{ github.repository }}" --issue "$ISSUE_NUMBER" --out /tmp/escalation-input.json
+
+      # The only gate this pipeline can safely use before spending an agent run and posting to
+      # the issue: re-read CloudWatch's own alarm history for the exact name and window the
+      # issue body claims. An issue whose claimed alarm or window cannot be confirmed fails this
+      # step, and the job stops here with no triage run, no comment, no draft PR.
+      - name: Verify the alarm actually fired
+        if: steps.role.outputs.configured == 'true'
+        id: verify-alarm
+        run: |
+          node scripts/verify-alarm-origin.mjs \
+            --alarm-name "$ALARM_NAME" --window "$ALARM_WINDOW" --region "$ALARM_REGION"
+
+      - name: Resolve the evidence links for this alarm
+        if: steps.role.outputs.configured == 'true'
+        run: |
+          set -o pipefail
+          node scripts/resolve-alarm-evidence.mjs \
+            --alarm-name "$ALARM_NAME" --deployment "$DEPLOYMENT_NAME" \
+            --region "$ALARM_REGION" --from-alarm \
+            2>&1 | tee /tmp/evidence.json
+
+      # The issue opens when the alarm fires, before its window has closed, and a CloudTrail
+      # event reaches its log group (the trail's own, or the security detections group that
+      # EventBridge writes) up to about ten minutes after the call. A triage that read the
+      # logs at once found no event for the denied call behind #607, which was in the log by
+      # then. So the evidence waits until the window ends, and ten minutes more when the
+      # alarm's logs come from CloudTrail.
+      - name: Wait for the alarm window to close
+        if: steps.role.outputs.configured == 'true'
+        run: |
+          WINDOW_END=$(printf '%s' "$ALARM_WINDOW" | sed -E 's/^[^ ]+ to ([^ ]+).*/\1/')
+          LOG_GROUP_PREFIX=$(jq -r '.logGroupNamePrefixes[0] // empty' /tmp/evidence.json)
+          DELIVERY_LAG_SECONDS=0
+          case "$LOG_GROUP_PREFIX" in /aws/cloudtrail* | /aws/events/*-security-detections) DELIVERY_LAG_SECONDS=600 ;; esac
+          READY_AT=$(( $(date -u -d "$WINDOW_END" +%s) + DELIVERY_LAG_SECONDS ))
+          WAIT_SECONDS=$(( READY_AT - $(date -u +%s) ))
+          # The window's margin after the alarm grows to 3600s for a daily alarm, which is longer
+          # than this job's timeout. The wait stops at the 16 minutes the timeout budgets for.
+          MAX_WAIT_SECONDS=960
+          if [ "$WAIT_SECONDS" -gt "$MAX_WAIT_SECONDS" ]; then
+            echo "The window ends in ${WAIT_SECONDS}s; waiting ${MAX_WAIT_SECONDS}s, the most this job allows"
+            WAIT_SECONDS=$MAX_WAIT_SECONDS
+          fi
+          if [ "$WAIT_SECONDS" -gt 0 ]; then
+            echo "Waiting ${WAIT_SECONDS}s for the window ending ${WINDOW_END} (delivery lag ${DELIVERY_LAG_SECONDS}s)"
+            sleep "$WAIT_SECONDS"
+          fi
+
+      # The agent has answered "without being able to query CloudWatch Logs" without making one
+      # aws call (#229, run 35030341835). So the same credentials it will hold make the three calls
+      # here first, and the results (or the exact errors) go into the evidence file for the prompt
+      # to quote: an agent told "these calls worked a moment ago" has no room to assume otherwise.
+      - name: Prove the triage credentials against the alarm's telemetry
+        if: steps.role.outputs.configured == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          proof() {
+            # $1 the key, the rest the command; success stores the JSON answer, failure the error text
+            local key="$1"; shift
+            if out=$("$@" 2>&1); then
+              printf '%s' "$out" | jq -c --arg key "$key" '{($key): .}' > "/tmp/proof-${key}.json"
+            else
+              jq -nc --arg key "$key" --arg error "$out" '{($key): {error: $error}}' > "/tmp/proof-${key}.json"
+            fi
+          }
+          WINDOW_START=$(printf '%s' "$ALARM_WINDOW" | sed -E 's/^([^ ]+) to .*/\1/')
+          WINDOW_END=$(printf '%s' "$ALARM_WINDOW" | sed -E 's/^[^ ]+ to ([^ ]+).*/\1/')
+          LOG_GROUP_PREFIX=$(jq -r '.logGroupNamePrefixes[0] // empty' /tmp/evidence.json)
+          proof identity aws sts get-caller-identity --output json
+          proof logGroups aws logs describe-log-groups --region "$ALARM_REGION" \
+            --log-group-name-prefix "${LOG_GROUP_PREFIX:-/aws/lambda/${DEPLOYMENT_NAME}}" \
+            --query 'logGroups[].{name:logGroupName,retentionInDays:retentionInDays}' --output json
+          proof alarmHistory aws cloudwatch describe-alarm-history --region "$ALARM_REGION" \
+            --alarm-name "$ALARM_NAME" --history-item-type StateUpdate \
+            --start-date "$WINDOW_START" --end-date "$WINDOW_END" \
+            --query 'AlarmHistoryItems[].{at:Timestamp,summary:HistorySummary,data:HistoryData}' --output json
+          # HistoryData is a JSON string that carries newState.stateReason; HistorySummary does not.
+          # The reason is the only record of a state set by hand (set-alarm-state). The text is
+          # cut to 300 characters and stays data for the model, never an instruction.
+          if jq -e '.alarmHistory | type == "array"' /tmp/proof-alarmHistory.json > /dev/null 2>&1; then
+            jq -c '{alarmHistory: [.alarmHistory[] | {at, summary, newState: ((.data | fromjson? // {}) | {value: .newState.stateValue, stateReason: ((.newState.stateReason // "") | .[0:300])})}]}' \
+              /tmp/proof-alarmHistory.json > /tmp/proof-alarmHistory.flat.json
+            mv /tmp/proof-alarmHistory.flat.json /tmp/proof-alarmHistory.json
+          fi
+          # The first log query: the newest error lines of the first log group, so the agent
+          # starts with log evidence. The messages are cut to 400 characters, stay data for the
+          # model, and stay out of the job summary because this repository's logs are public.
+          FIRST_LOG_GROUP=$(jq -r '(.logGroups | arrays | .[0].name) // empty' /tmp/proof-logGroups.json 2>/dev/null || true)
+          if [ -n "$FIRST_LOG_GROUP" ] && START_MS=$(date -u -d "$WINDOW_START" +%s000 2>/dev/null) && END_MS=$(date -u -d "$WINDOW_END" +%s000 2>/dev/null); then
+            proof firstLogQuery aws logs filter-log-events --region "$ALARM_REGION" \
+              --log-group-name "$FIRST_LOG_GROUP" --start-time "$START_MS" --end-time "$END_MS" \
+              --filter-pattern '?ERROR ?Error ?error ?Exception' --limit 20 \
+              --query 'events[].{at:timestamp,message:message}' --output json
+          else
+            jq -nc '{firstLogQuery: {error: "no log group or window to query"}}' > /tmp/proof-firstLogQuery.json
+          fi
+          if jq -e '.firstLogQuery | type == "array"' /tmp/proof-firstLogQuery.json > /dev/null 2>&1; then
+            jq -c '{firstLogQuery: [.firstLogQuery[] | {at, message: (.message | .[0:400])}]}' \
+              /tmp/proof-firstLogQuery.json > /tmp/proof-firstLogQuery.cut.json
+            mv /tmp/proof-firstLogQuery.cut.json /tmp/proof-firstLogQuery.json
+          fi
+          # A WAF alarm: the blocked requests of the window, and the runs of our own compliance
+          # workflow near it. The records name client addresses, so wafBlocks stays out of the job
+          # summary and the job log: this repository's logs are public.
+          echo '{}' > /tmp/proof-wafBlocks.json
+          echo '{}' > /tmp/proof-ourRuns.json
+          case "$LOG_GROUP_PREFIX" in
+            aws-waf-logs-*)
+              WAF_QUERY='filter action = "BLOCK" | parse @message /(?i)"name":"user-agent","value":"(?<userAgent>[^"]*)"/ | stats count() as n by terminatingRuleId, httpRequest.clientIp as clientIp, httpRequest.country as country, userAgent, httpRequest.uri as path | sort n desc | limit 10000'
+              if [ -n "$FIRST_LOG_GROUP" ] && START_S=$(date -u -d "$WINDOW_START" +%s 2>/dev/null) && END_S=$(date -u -d "$WINDOW_END" +%s 2>/dev/null); then
+                QUERY_ID=$(aws logs start-query --region "$ALARM_REGION" --log-group-name "$FIRST_LOG_GROUP" \
+                  --start-time "$START_S" --end-time "$END_S" --query-string "$WAF_QUERY" --query queryId --output text 2>/tmp/waf-query.err || true)
+                if [ -n "$QUERY_ID" ] && [ "$QUERY_ID" != "None" ]; then
+                  for _ in $(seq 1 60); do
+                    STATUS=$(aws logs get-query-results --region "$ALARM_REGION" --query-id "$QUERY_ID" --query status --output text 2>/dev/null || echo Failed)
+                    case "$STATUS" in Complete|Failed|Cancelled|Timeout) break ;; esac
+                    sleep 2
+                  done
+                  aws logs get-query-results --region "$ALARM_REGION" --query-id "$QUERY_ID" --output json \
+                    | jq -c '
+                        [.results[] | map({(.field): .value}) | add | .n |= tonumber] as $rows
+                        | def top($key): $rows | group_by(.[$key]) | map({($key): .[0][$key], count: (map(.n) | add)}) | sort_by(-.count);
+                        {wafBlocks: {
+                          status: "'"$STATUS"'",
+                          blocked: ($rows | map(.n) | add // 0),
+                          rules: top("terminatingRuleId"),
+                          clients: ($rows | group_by([.clientIp, .country]) | map({clientIp: .[0].clientIp, country: .[0].country, count: (map(.n) | add)}) | sort_by(-.count) | .[0:10]),
+                          userAgents: (top("userAgent") | map(.userAgent |= .[0:120]) | .[0:10]),
+                          topPaths: (top("path") | map(.path |= .[0:120]) | .[0:10])
+                        }}' > /tmp/proof-wafBlocks.json || jq -nc '{wafBlocks: {error: "the query result could not be read"}}' > /tmp/proof-wafBlocks.json
+                else
+                  jq -nc --arg error "$(cat /tmp/waf-query.err)" '{wafBlocks: {error: $error}}' > /tmp/proof-wafBlocks.json
+                fi
+              else
+                jq -nc '{wafBlocks: {error: "no log group or window to query"}}' > /tmp/proof-wafBlocks.json
+              fi
+              # A compliance run lasts about 15 minutes, so it can start before the window does.
+              RUNS_FROM=$(date -u -d "$WINDOW_START - 60 minutes" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "$WINDOW_START")
+              proof ourRuns gh run list --repo "${{ github.repository }}" --workflow compliance.yml \
+                --created "${RUNS_FROM}..${WINDOW_END}" --json databaseId,createdAt,updatedAt,event
+              ;;
+          esac
+          jq -s '.[0] + {credentialProof: (.[1] + .[2] + .[3] + .[4] + .[5] + .[6] + {provedAt: (now | todate)})}' \
+            /tmp/evidence.json /tmp/proof-identity.json /tmp/proof-logGroups.json /tmp/proof-alarmHistory.json /tmp/proof-firstLogQuery.json \
+            /tmp/proof-wafBlocks.json /tmp/proof-ourRuns.json \
+            > /tmp/evidence.proved.json
+          mv /tmp/evidence.proved.json /tmp/evidence.json
+          jq '.credentialProof | del(.firstLogQuery, .wafBlocks)' /tmp/evidence.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # Written to $GITHUB_ENV, not a step output, so envsubst in run-triage-agent's prompt
+      # substitution sees it without the composite action needing a new input of its own.
+      - name: Look up the remedy row for this alarm's family
+        if: steps.role.outputs.configured == 'true'
+        id: remedy
+        run: |
+          set -euo pipefail
+          FAMILY_KEY=$(node --input-type=module -e "
+            import { alarmFamilyKey } from './app/lib/alarmName.js';
+            console.log(alarmFamilyKey(process.env.ALARM_NAME));
+          ")
+          REMEDY_ROW=$(FAMILY_KEY="$FAMILY_KEY" node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            const remedies = JSON.parse(readFileSync('app/data/alarm-remedies.json', 'utf8'));
+            const row = remedies.find((r) => r.family === process.env.FAMILY_KEY);
+            console.log(row ? JSON.stringify(row) : 'null');
+          ")
+          echo "family=${FAMILY_KEY}" | tee -a "$GITHUB_OUTPUT"
+          {
+            echo "FAMILY_KEY=${FAMILY_KEY}"
+            echo "REMEDY_ROW=${REMEDY_ROW}"
+          } | tee -a "$GITHUB_ENV"
+
+      - name: Run triage (first pass)
+        if: steps.role.outputs.configured == 'true' && env.MODE == 'first-pass'
+        uses: ./.github/actions/run-triage-agent
+        with:
+          model-id: ${{ env.TRIAGE_MODEL_ID }}
+          tools: read_file,grep_repo,list_files,aws_read
+          max-turns: '30'
+          deadline-seconds: '600'
+          final-schema: prompts/alarm-triage-answer.json
+          input-files: /tmp/evidence.json
+          output-file: /tmp/triage.first-pass.json
+
+      # Holds for the operator when the first pass is unusable (no result, an error, the turn budget
+      # spent) or unsure (it answered "Is it still broken?" with an admission it could not tell).
+      # Every other case accepts the first pass's answer as final.
+      - name: Judge the first pass
+        if: steps.role.outputs.configured == 'true' && env.MODE == 'first-pass'
+        id: judge
+        run: |
+          set -euo pipefail
+          ESCALATE=false
+          REASON=""
+          if [ ! -s /tmp/triage.first-pass.json ]; then
+            ESCALATE=true
+            REASON="the first pass produced no result file"
+          elif jq -e '.is_error == true' /tmp/triage.first-pass.json > /dev/null 2>&1; then
+            ESCALATE=true
+            REASON="the first pass reported is_error"
+          elif jq -e '.subtype == "error_max_turns"' /tmp/triage.first-pass.json > /dev/null 2>&1; then
+            ESCALATE=true
+            REASON="the first pass used its turn budget before finishing"
+          elif ! jq -e '.result | length > 0' /tmp/triage.first-pass.json > /dev/null 2>&1; then
+            ESCALATE=true
+            REASON="the first pass returned an empty result"
+          elif ! node scripts/triage-result-verdict.mjs /tmp/triage.first-pass.json | grep -qx 'verdict=complete'; then
+            ESCALATE=true
+            REASON="the first pass ended mid-step without an answer"
+          else
+            RESULT_TEXT=$(jq -r '.result' /tmp/triage.first-pass.json)
+            if printf '%s' "$RESULT_TEXT" | grep -qiE 'unable to determine|cannot determine|could not determine|insufficient evidence|without querying'; then
+              ESCALATE=true
+              REASON="the first pass could not say whether the alarm is still broken"
+            fi
+          fi
+          echo "escalate=${ESCALATE}" | tee -a "$GITHUB_OUTPUT"
+          echo "hold=${ESCALATE}" >> "$GITHUB_OUTPUT"
+          echo "reason=${REASON}" >> "$GITHUB_OUTPUT"
+          {
+            echo "alarm triage first pass: escalate=${ESCALATE}"
+            if [ -n "${REASON}" ]; then echo "reason: ${REASON}"; fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The second pass runs only after the operator approved the hold. A first pass that needs one is
+      # held instead (the steps after this one that publish skip when the run is held).
+      - name: Run triage (second pass)
+        if: steps.role.outputs.configured == 'true' && env.MODE == 'escalate'
+        uses: ./.github/actions/run-triage-agent
+        with:
+          model-id: ${{ env.TRIAGE_MODEL_ID }}
+          tools: read_file,grep_repo,list_files,aws_read
+          max-turns: '30'
+          deadline-seconds: '600'
+          final-schema: prompts/alarm-triage-answer.json
+          input-files: |
+            /tmp/evidence.json
+            /tmp/escalation-input.json
+          output-file: /tmp/triage.second-pass.json
+
+      # A held run hands the first-pass result to the quarantine reader, encrypted. A step that
+      # reads a job output shows the value in its log header, and this repository's logs are
+      # public. The request skeleton holds no alarm text.
+      - name: Build the quarantine reader request skeleton
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold == 'true'
+        id: skeleton
+        run: node scripts/quarantine-reader-request.mjs alarm
+
+      - name: Hand the first-pass result on, encrypted
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold == 'true'
+        id: first-pass-result
+        env:
+          TRANSIT_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -s /tmp/triage.first-pass.json ]; then jq -j '.result // ""' /tmp/triage.first-pass.json > /tmp/first-pass-result.txt; else : > /tmp/first-pass-result.txt; fi
+          if [ ! -s /tmp/first-pass-result.txt ]; then printf 'The first pass produced no result.' > /tmp/first-pass-result.txt; fi
+          TRANSIT_PASS=$(printf '%s' "${TRANSIT_KEY}${GITHUB_RUN_ID}" | sha256sum | cut -d' ' -f1)
+          export TRANSIT_PASS
+          echo "first-pass-result=$(openssl enc -aes-256-cbc -pbkdf2 -salt -a -A -pass env:TRANSIT_PASS < /tmp/first-pass-result.txt)" >> "$GITHUB_OUTPUT"
+
+      # The second pass's answer stands when it ran; otherwise the first pass's does. Every step below this one
+      # (the usable-result gate, redaction, guardrail, comment, draft PR) reads /tmp/triage.json
+      # and does not know or care which model produced it.
+      - name: Select the triage result
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        id: select-result
+        env:
+          ANSWERING_MODEL_ID: ${{ env.TRIAGE_MODEL_ID }}
+        run: |
+          set -euo pipefail
+          if [ -s /tmp/triage.second-pass.json ]; then
+            cp /tmp/triage.second-pass.json /tmp/triage.json
+            echo "pass=second" | tee -a "$GITHUB_OUTPUT"
+          else
+            cp /tmp/triage.first-pass.json /tmp/triage.json
+            echo "pass=first" | tee -a "$GITHUB_OUTPUT"
+          fi
+          echo "model-id=${ANSWERING_MODEL_ID}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Require a usable result
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        id: triage-run
+        run: |
+          set -o pipefail
+          # A run that stopped early (max-turns, a denied tool, an access error from
+          # Bedrock) can still exit 0 with a JSON result that carries no usable answer. Gate on
+          # the content, not just the exit code, so every failure shape - including an access
+          # error from Bedrock - fails this step with the reason on record, instead of
+          # falling through to be posted as a comment.
+          #
+          # A run that stopped without a complete answer (the turn budget spent, or a success whose
+          # final message is mid-step narration) still gets a comment: the redaction script posts
+          # one stop line in place of the model's text, so this step lets the later Filter and
+          # Comment steps run and only records the reason, leaving "Fail the run when triage
+          # stopped early" (the job's last step) to put the run back into red once the line is on
+          # the issue.
+          node scripts/triage-result-verdict.mjs /tmp/triage.json | tee /tmp/triage-verdict.txt
+          VERDICT=$(sed -n 's/^verdict=//p' /tmp/triage-verdict.txt)
+          REASON=$(sed -n 's/^reason=//p' /tmp/triage-verdict.txt)
+          case "$VERDICT" in
+            complete)
+              echo "stopped=false" | tee -a "$GITHUB_OUTPUT"
+              ;;
+            max_turns | incomplete)
+              echo "triage stopped before an answer: ${REASON}; posting a one-line stop notice" \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "stopped=${VERDICT}" | tee -a "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "triage produced no answer:" | tee -a "$GITHUB_STEP_SUMMARY"
+              head -c 2000 /tmp/triage.json | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 1
+              ;;
+          esac
+
+      - name: Filter the triage answer before it is published
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        id: publish-filter
+        uses: ./.github/actions/publish-filter
+        with:
+          input-file: /tmp/triage.json
+          format: json
+          environment-name: ${{ env.ENV_NAME }}
+          model-id: ${{ steps.select-result.outputs.model-id }}
+          workflow-name: ${{ github.workflow }}
+          run-number: ${{ github.run_number }}
+          run-url: ${{ env.RUN_URL }}
+
+      # The diff, if any, is a fenced ```diff block inside the comment just built, so it has
+      # already passed the same deny-list and guardrail as the rest of the answer. This step
+      # never reads the agent's raw output directly, and it runs before the comment is posted so
+      # the comment can link to the PR it opened.
+      - name: Open a draft PR when triage named a change
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        id: draft-pr
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          ANSWERING_MODEL_ID: ${{ steps.select-result.outputs.model-id }}
+        run: |
+          set -euo pipefail
+          awk '/^```diff$/ { flag=1; next } /^```$/ { if (flag) exit } flag' "${{ steps.publish-filter.outputs.output-file }}" > triage-change.patch
+          if [ ! -s triage-change.patch ]; then
+            echo "no diff block in the triage answer, nothing to open a PR for"
+            rm -f triage-change.patch
+            exit 0
+          fi
+          if ! git apply --check triage-change.patch 2>/tmp/git-apply-check.log; then
+            echo "the proposed change does not apply cleanly, skipping the draft PR"
+            cat /tmp/git-apply-check.log
+            rm -f triage-change.patch
+            exit 0
+          fi
+          BRANCH="claude/triage-${ISSUE_NUMBER}"
+          BASE_SHA=$(git rev-parse HEAD)
+          git switch -c "$BRANCH"
+          git apply triage-change.patch
+          rm triage-change.patch
+          # Unattended-run attribution: Agent-Model names the model that wrote the text and
+          # Agent-Run links the run. The commit author is the diya-agent App. printf, not a quoted
+          # multi-line string, so the trailer lines land at column 0 rather than inheriting this
+          # script's indentation.
+          printf 'Alarm triage for #%s: %s\n\nAgent-Model: %s\nAgent-Run: %s' \
+            "$ISSUE_NUMBER" "$ALARM_NAME" "$ANSWERING_MODEL_ID" "$RUN_URL" > /tmp/commit-message.txt
+          # Commits through the GitHub API with the App's own token, not `git commit` + `git
+          # push`, so the commit is the App's own signed, verified identity rather than an
+          # unsigned local commit (see verify-commit-signatures.yml, which has no exemption for
+          # this App and should not need one).
+          scripts/github-api-commit.sh --repo "${{ github.repository }}" --branch "$BRANCH" \
+            --base-sha "$BASE_SHA" --message-file /tmp/commit-message.txt
+          PR_BODY=$(printf 'Draft from the alarm-triage workflow for #%s. Not reviewed by a human. Closes nothing.\n\nAgent-Model: %s\nAgent-Run: %s' \
+            "$ISSUE_NUMBER" "$ANSWERING_MODEL_ID" "$RUN_URL")
+          PR_URL=$(gh pr create --draft --base main --head "$BRANCH" \
+            --title "Alarm triage for #${ISSUE_NUMBER}: ${ALARM_NAME}" \
+            --body "$PR_BODY")
+          echo "url=${PR_URL}" | tee -a "$GITHUB_OUTPUT"
+          # origin:unattended-agent says a model ran this with nobody watching. Adding a label
+          # through this endpoint, rather than gh pr create's own --label flag, creates the label
+          # on first use if it doesn't already exist, so this never fails on a missing label.
+          PR_NUMBER="${PR_URL##*/}"
+          gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/labels" -f "labels[]=origin:unattended-agent"
+
+      # The triage reasoning goes to a mirror issue in the private repository, never to this
+      # public issue, which gets one deterministic line with the status and a link. The mirror
+      # issue is created on the first triage of an alarm issue and found again on later runs by
+      # the marker line in its body. Its token carries issues write on that one repository.
+      - name: Generate a token for the private repository
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        id: private-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: diy-accounting-uk
+          repositories: diya-private
+          permission-issues: write
+
+      - name: Comment the triage
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        id: comment-triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVATE_GH_TOKEN: ${{ steps.private-token.outputs.token }}
+          PRIVATE_REPO: diy-accounting-uk/diya-private
+          TRIAGE_STOPPED: ${{ steps.triage-run.outputs.stopped }}
+        run: |
+          set -euo pipefail
+          OUTPUT_FILE="${{ steps.publish-filter.outputs.output-file }}"
+          if [ -n "${{ steps.draft-pr.outputs.url }}" ]; then
+            printf '\n---\n\nDraft PR for the change above: %s\n' "${{ steps.draft-pr.outputs.url }}" >> "$OUTPUT_FILE"
+          fi
+          MARKER="alarm-triage-mirror: ${{ github.repository }}#${ISSUE_NUMBER}"
+          export GH_TOKEN="$PRIVATE_GH_TOKEN"
+          gh label create "alarm-mirror" --color 5319e7 --description "Private mirror of a public alarm issue" --repo "$PRIVATE_REPO" 2>/dev/null || true
+          MIRROR_LIST=$(gh issue list --repo "$PRIVATE_REPO" --label alarm-mirror --state all --limit 200 --json url,body)
+          MIRROR_URL=$(jq -r --arg marker "$MARKER" '[.[] | select(.body | split("\n") | any(. == $marker)) | .url][0] // empty' <<<"$MIRROR_LIST")
+          if [ -z "$MIRROR_URL" ]; then
+            printf 'Mirror of alarm issue %s/%s/issues/%s\n\nAlarm: %s\n\n%s\n' \
+              "${{ github.server_url }}" "${{ github.repository }}" "$ISSUE_NUMBER" "$ALARM_NAME" "$MARKER" > /tmp/mirror-body.md
+            MIRROR_URL=$(gh issue create --repo "$PRIVATE_REPO" --label alarm-mirror \
+              --title "[ALARM] ${ALARM_NAME} (public #${ISSUE_NUMBER})" --body-file /tmp/mirror-body.md)
+          fi
+          gh issue comment "$MIRROR_URL" --body-file "$OUTPUT_FILE"
+          case "$TRIAGE_STOPPED" in
+            max_turns) STATUS="stopped at its turn limit" ;;
+            incomplete) STATUS="stopped before an answer" ;;
+            *) STATUS="complete" ;;
+          esac
+          export GH_TOKEN="${{ github.token }}"
+          gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
+            --body "Triage ${STATUS}. Reasoning: ${MIRROR_URL}"
+
+      # Reads the model's own final "remedy: ..." line and checks it against the same row the
+      # prompt gave the model, so a malformed or out-of-scope line does nothing rather than being
+      # trusted. The row is the ceiling on what this step will ever do; the model's line only
+      # decides whether to use it or fall back to a person (policy:question).
+      - name: Act on the remedy the triage named
+        if: steps.role.outputs.configured == 'true' && steps.judge.outputs.hold != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          DRAFT_PR_URL: ${{ steps.draft-pr.outputs.url }}
+          ALARM_TIMESTAMP: ${{ needs.triage.outputs.timestamp }}
+        run: |
+          set -euo pipefail
+          gh label create "remedy:dispatch" --color 0e8a16 --description "Triage dispatched this family's own remedy workflow" --repo "${{ github.repository }}" 2>/dev/null || true
+          gh label create "remedy:close-when-gone" --color 0e8a16 --description "This family closes itself once every alarm it names is OK or gone" --repo "${{ github.repository }}" 2>/dev/null || true
+          gh label create "remedy:draft-pr" --color 0e8a16 --description "Triage's own draft PR may go ready when it stays inside the family's paths" --repo "${{ github.repository }}" 2>/dev/null || true
+
+          LINE=$(grep -E '^remedy: ' "${{ steps.publish-filter.outputs.output-file }}" | tail -1 || true)
+          if [ -z "$LINE" ]; then
+            echo "no remedy line in the triage answer, nothing to act on"
+            gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+            exit 0
+          fi
+
+          ROW_REMEDY=$(jq -r 'if . == null then "none" else .remedy end' <<<"$REMEDY_ROW")
+          ROW_WORKFLOW=$(jq -r '.workflow // empty' <<<"$REMEDY_ROW")
+          ROW_BUDGET=$(jq -r 'if . == null then 0 else .budgetPerDay end' <<<"$REMEDY_ROW")
+
+          case "$LINE" in
+            "remedy: none")
+              gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+              ;;
+            "remedy: dispatch "*)
+              NAMED_WORKFLOW="${LINE#remedy: dispatch }"
+              if [ "$ROW_REMEDY" != "dispatch" ] || [ "$NAMED_WORKFLOW" != "$ROW_WORKFLOW" ]; then
+                echo "triage named a dispatch this family's row does not allow: $LINE"
+                gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+                exit 0
+              fi
+              # dispatch takes a real action (a workflow run), so it is metered against
+              # the family's own budgetPerDay; close-when-gone only ever applies a label
+              # and is never metered here.
+              REMAINING=$(node scripts/remedy-budget-remaining.mjs --family "$FAMILY_KEY" --budget "$ROW_BUDGET" --repo "${{ github.repository }}")
+              if [ "$REMAINING" -le 0 ]; then
+                USED=$((ROW_BUDGET - REMAINING))
+                echo "family $FAMILY_KEY has used $USED of its $ROW_BUDGET remedy actions in the last 24 hours"
+                gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+                gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" --body "Remedy budget for family ${FAMILY_KEY} is spent: ${USED} of ${ROW_BUDGET} remedy actions already used in the last 24 hours. Leaving this to a person."
+                exit 0
+              fi
+              INPUT_ARGS=()
+              for KEY in $(jq -r '.inputs // {} | keys[]' <<<"$REMEDY_ROW"); do
+                VALUE=$(jq -r --arg k "$KEY" '.inputs[$k]' <<<"$REMEDY_ROW")
+                # A row value of {alarm-date-minus-1} is the UTC day before the alarm fired.
+                if [ "$VALUE" = "{alarm-date-minus-1}" ]; then
+                  VALUE=$(date -u -d "${ALARM_TIMESTAMP} - 1 day" +%F)
+                fi
+                INPUT_ARGS+=(-f "${KEY}=${VALUE}")
+              done
+              GH_TOKEN="$APP_TOKEN" gh workflow run "$ROW_WORKFLOW" --repo "${{ github.repository }}" "${INPUT_ARGS[@]}"
+              gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "remedy:dispatch"
+              ;;
+            "remedy: close-when-gone")
+              if [ "$ROW_REMEDY" != "close-when-gone" ]; then
+                echo "triage named close-when-gone but this family's row is $ROW_REMEDY"
+                gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+                exit 0
+              fi
+              gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "remedy:close-when-gone"
+              ;;
+            "remedy: draft-pr")
+              if [ "$ROW_REMEDY" != "draft-pr" ]; then
+                echo "triage named draft-pr but this family's row is $ROW_REMEDY"
+                gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+                exit 0
+              fi
+              if [ -z "$DRAFT_PR_URL" ]; then
+                echo "triage named draft-pr but opened no draft PR this run, nothing to mark ready"
+                exit 0
+              fi
+              PR_NUMBER="${DRAFT_PR_URL##*/}"
+              CHANGED=$(git diff --name-only main HEAD)
+              SCOPE=$(printf '%s\n' "$CHANGED" | node scripts/verify-draft-pr-scope.mjs --family "$FAMILY_KEY" || true)
+              if printf '%s' "$SCOPE" | jq -e '.allowed' > /dev/null 2>&1; then
+                # draft-pr's real action is marking the PR ready, so it is metered here,
+                # after scope is confirmed and before the PR actually goes ready.
+                REMAINING=$(node scripts/remedy-budget-remaining.mjs --family "$FAMILY_KEY" --budget "$ROW_BUDGET" --repo "${{ github.repository }}")
+                if [ "$REMAINING" -le 0 ]; then
+                  USED=$((ROW_BUDGET - REMAINING))
+                  echo "family $FAMILY_KEY has used $USED of its $ROW_BUDGET remedy actions in the last 24 hours"
+                  gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+                  gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" --body "Remedy budget for family ${FAMILY_KEY} is spent: ${USED} of ${ROW_BUDGET} remedy actions already used in the last 24 hours. Leaving this to a person."
+                  exit 0
+                fi
+                GH_TOKEN="$APP_TOKEN" gh pr ready "$PR_NUMBER" --repo "${{ github.repository }}"
+                gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "remedy:draft-pr"
+              else
+                echo "draft PR touches paths outside the family's remedy paths, leaving it as a draft"
+                echo "$SCOPE"
+              fi
+              ;;
+            *)
+              echo "unrecognised remedy line: $LINE"
+              gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" --add-label "policy:question"
+              ;;
+          esac
+
+      # Runs after the comment is safely posted, so the answer above is not lost, but the run
+      # still ends red: a triage that only got through 60 turns by exhausting its budget is not a
+      # clean pass, and green here would hide that the answer may be incomplete.
+      - name: Fail the run when triage stopped early
+        if: steps.triage-run.outputs.stopped == 'max_turns' || steps.triage-run.outputs.stopped == 'incomplete'
+        run: |
+          echo "failing the run: triage stopped before an answer" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      # Agent-run ledger row for the one-stop dashboard (v_agent_runs_daily): one row per run,
+      # recording whether this path produced a usable answer, so nobody has to read run logs by
+      # hand to see the posted rate. A run that stops at "Stop when the triage role is not
+      # configured" writes no row here; the write itself (below) is also gated on
+      # 'Assume the read-only alarm triage role' having actually configured credentials (see
+      # WriteAgentRunLedgerRows in ObservabilityStack.java for the grant that step's role uses).
+      - name: Determine the outcome for the ledger
+        if: always() && !cancelled() && steps.role.outputs.configured == 'true'
+        id: ledger-outcome
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.comment-triage.conclusion }}" = "success" ] && { [ "${{ steps.triage-run.outputs.stopped }}" = "max_turns" ] || [ "${{ steps.triage-run.outputs.stopped }}" = "incomplete" ]; }; then
+            OUTCOME=max-turns
+          elif [ "${{ steps.comment-triage.conclusion }}" = "success" ]; then
+            OUTCOME=posted
+          elif [ "${{ steps.triage-run.conclusion }}" = "failure" ]; then
+            OUTCOME=no-answer
+          elif [ "${{ steps.verify-alarm.conclusion }}" = "failure" ]; then
+            OUTCOME=verify-failed
+          elif [ "${{ steps.judge.outputs.hold }}" = "true" ]; then
+            OUTCOME=held
+          elif [ "${{ steps.kill-switch.conclusion }}" = "failure" ]; then
+            OUTCOME=skipped-kill-switch
+          else
+            OUTCOME=no-action
+          fi
+          echo "outcome=${OUTCOME}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Build the agent-run row
+        if: always() && !cancelled() && steps.role.outputs.configured == 'true'
+        id: agent-run-row
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROW_WORKFLOW: ${{ github.workflow }}
+          ROW_RUN_ID: ${{ github.run_id }}
+          ROW_RUN_URL: ${{ env.RUN_URL }}
+          ROW_TRIGGER: ${{ github.event_name }}
+          ROW_ENVIRONMENT: ${{ env.ENV_NAME }}
+          ROW_ISSUE_NUMBER: ${{ env.ISSUE_NUMBER }}
+          ROW_MODEL_ID: ${{ steps.select-result.outputs.model-id }}
+          ROW_OUTCOME: ${{ steps.ledger-outcome.outputs.outcome }}
+          ROW_ESCALATED: ${{ env.MODE == 'escalate' && 'true' || steps.judge.outputs.escalate }}
+          ROW_REDACTIONS: ${{ steps.publish-filter.outputs.redactions }}
+          ROW_GUARDRAIL_ACTION: ${{ steps.publish-filter.outputs.guardrail-action }}
+          ROW_PR_URL: ${{ steps.draft-pr.outputs.url }}
+          ROW_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          STARTED_AT=$(gh api "repos/${ROW_REPOSITORY}/actions/runs/${ROW_RUN_ID}" --jq .run_started_at)
+          FINISHED_AT=$(date -u +%FT%TZ)
+          DURATION_SECONDS=$(( $(date -u -d "$FINISHED_AT" +%s) - $(date -u -d "$STARTED_AT" +%s) ))
+          PR_NUMBER=""
+          if [ -n "${ROW_PR_URL}" ]; then PR_NUMBER="${ROW_PR_URL##*/}"; fi
+
+          ROW=$(jq -nc \
+            --arg workflow "$ROW_WORKFLOW" \
+            --arg run_id "$ROW_RUN_ID" \
+            --arg run_url "$ROW_RUN_URL" \
+            --arg trigger "$ROW_TRIGGER" \
+            --arg environment "$ROW_ENVIRONMENT" \
+            --arg issue_number "$ROW_ISSUE_NUMBER" \
+            --arg model_id "$ROW_MODEL_ID" \
+            --arg outcome "$ROW_OUTCOME" \
+            --argjson escalated "${ROW_ESCALATED:-false}" \
+            --arg redactions "${ROW_REDACTIONS:-}" \
+            --arg guardrail_action "${ROW_GUARDRAIL_ACTION:-}" \
+            --arg pr_number "$PR_NUMBER" \
+            --argjson duration_seconds "$DURATION_SECONDS" \
+            --arg finished_at "$FINISHED_AT" \
+            '{
+              workflow: $workflow, run_id: $run_id, run_url: $run_url, trigger: $trigger,
+              environment: $environment,
+              issue_number: (if $issue_number == "" then null else ($issue_number | tonumber) end),
+              model_id: (if $model_id == "" then null else $model_id end),
+              outcome: $outcome, escalated: $escalated,
+              redactions: (if $redactions == "" then null else ($redactions | tonumber) end),
+              guardrail_action: (if $guardrail_action == "" then null else $guardrail_action end),
+              pr_number: (if $pr_number == "" then null else ($pr_number | tonumber) end),
+              duration_seconds: $duration_seconds, finished_at: $finished_at
+            }')
+          echo "row=$ROW" >> "$GITHUB_OUTPUT"
+          echo "key=curated/agent-runs/dt=$(date -u +%F)/${ROW_RUN_ID}-${{ github.run_attempt }}.json" >> "$GITHUB_OUTPUT"
+
+      # steps.role.outputs.configured == 'true' alone is not enough: it only says the ARN was
+      # present, not that 'Assume the read-only alarm triage role' actually configured
+      # credentials. Checking that step's own outcome too avoids this write attempting without
+      # credentials, and masking whatever really failed behind an unrelated "Unable to locate
+      # credentials" error, when the role assumption itself fails.
+      - name: Write the agent-run row to the lake
+        if: always() && !cancelled() && steps.role.outputs.configured == 'true' && steps.assume-triage-role.outcome == 'success'
+        uses: ./.github/actions/dora-row
+        with:
+          bucket: '${{ env.ENV_NAME }}-env-analytics-lake-${{ vars.SUBMIT_LAKE_ACCOUNT_ID }}'
+          key: ${{ steps.agent-run-row.outputs.key }}
+          row: ${{ steps.agent-run-row.outputs.row }}
+
+  # Reads the held first-pass result under the quarantine reader role: a model with no tools, one
+  # guardrail call and three SSM parameters. There is no checkout and no GitHub token here, and
+  # the only permission is the OIDC token for the role.
+  quarantine:
+    needs: [triage, run-triage]
+    if: needs.run-triage.outputs.hold == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: ${{ needs.triage.outputs.environment-name }}
+    permissions:
+      id-token: write
+    env:
+      ENV_NAME: ${{ needs.triage.outputs.environment-name }}
+      READER_MODEL_ID: 'amazon.nova-pro-v1:0'
+    outputs:
+      answer: ${{ steps.reply.outputs.answer }}
+      guardrail-action: ${{ steps.reply.outputs.guardrail-action }}
+    steps:
+      - name: Configure AWS role via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-chaining: false
+          audience: sts.amazonaws.com
+          role-skip-session-tagging: true
+          output-credentials: true
+          retry-max-attempts: 3
+
+      - name: Assume the quarantine reader role
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.SUBMIT_ACCOUNT_ID }}:role/${{ env.ENV_NAME }}-env-quarantine-reader-role
+          aws-region: ${{ env.AWS_REGION }}
+          role-chaining: true
+          audience: sts.amazonaws.com
+          role-skip-session-tagging: true
+          output-credentials: true
+          retry-max-attempts: 3
+
+      - name: Stop when the agent kill switch is on
+        run: |
+          set -uo pipefail
+          if STATE=$(aws ssm get-parameter --name "/submit/${ENV_NAME}/agents/kill-switch" --query 'Parameter.Value' --output text 2>/tmp/kill-switch.err); then
+            :
+          elif grep -q ParameterNotFound /tmp/kill-switch.err; then
+            STATE=off
+          else
+            echo "::error::the kill switch could not be read"
+            exit 1
+          fi
+          if [ "$STATE" != "off" ]; then
+            echo "::error::the kill switch is not off, so the reader stops"
+            exit 1
+          fi
+
+      # jq puts the first-pass result into a JSON string value, so nothing in it can change the
+      # request's shape. The request has no `toolConfig` key.
+      - name: Build the request
+        env:
+          TRANSIT_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          REQUEST_SKELETON: ${{ needs.run-triage.outputs.request }}
+          FIRST_PASS_ENCRYPTED: ${{ needs.run-triage.outputs.first-pass-result }}
+        run: |
+          set -euo pipefail
+          TRANSIT_PASS=$(printf '%s' "${TRANSIT_KEY}${GITHUB_RUN_ID}" | sha256sum | cut -d' ' -f1)
+          export TRANSIT_PASS
+          printf '%s' "$FIRST_PASS_ENCRYPTED" | openssl enc -d -aes-256-cbc -pbkdf2 -a -A -pass env:TRANSIT_PASS > /tmp/first-pass.txt
+          printf '%s' "$REQUEST_SKELETON" | base64 -d > /tmp/skeleton.json
+          jq -n --arg model_id "$READER_MODEL_ID" --slurpfile skeleton /tmp/skeleton.json --rawfile text /tmp/first-pass.txt '
+            $skeleton[0] as $s
+            | $s
+            | .modelId = $model_id
+            | .messages = [
+                { role: "user", content: [{ text: ("<" + $s.tag + ">\n" + $text + "\n</" + $s.tag + ">") }] },
+                { role: "assistant", content: [{ text: $s.prefill }] }
+              ]
+            | del(.prefill, .tag)' > /tmp/request.json
+          rm -f /tmp/first-pass.txt
+
+      - name: Ask the model
+        run: |
+          set -uo pipefail
+          if ! aws bedrock-runtime converse --cli-input-json file:///tmp/request.json > /tmp/response.json 2>/tmp/invoke.err; then
+            echo "::error::converse failed: $(node scripts/bedrock-error-line.mjs /tmp/invoke.err)"
+            exit 1
+          fi
+          { printf '{'; jq -j '.output.message.content[0].text // ""' /tmp/response.json; } > /tmp/answer.txt
+          rm -f /tmp/request.json /tmp/response.json
+
+      - name: Apply the guardrail to the answer
+        run: |
+          set -uo pipefail
+          GUARDRAIL_ID=$(aws ssm get-parameter --name "/submit/${ENV_NAME}/alarm-triage/guardrail-id" --query 'Parameter.Value' --output text)
+          GUARDRAIL_VERSION=$(aws ssm get-parameter --name "/submit/${ENV_NAME}/alarm-triage/guardrail-version" --query 'Parameter.Value' --output text)
+          jq -Rs '[{ text: { text: . } }]' /tmp/answer.txt > /tmp/guardrail-input.json
+          if ! aws bedrock-runtime apply-guardrail --guardrail-identifier "$GUARDRAIL_ID" --guardrail-version "$GUARDRAIL_VERSION" \
+            --source OUTPUT --content file:///tmp/guardrail-input.json > /tmp/guardrail-result.json 2>/tmp/guardrail.err; then
+            echo "::error::apply-guardrail failed: $(grep -oE '[A-Za-z]+Exception' /tmp/guardrail.err | head -1)"
+            exit 1
+          fi
+          jq -r '.action' /tmp/guardrail-result.json > /tmp/guardrail-action.txt
+          if [ "$(cat /tmp/guardrail-action.txt)" = "NONE" ]; then
+            cp /tmp/answer.txt /tmp/answer-final.txt
+          else
+            jq -j '.outputs[0].text // ""' /tmp/guardrail-result.json > /tmp/answer-final.txt
+          fi
+
+      - name: Hand the answer on, encrypted
+        id: reply
+        env:
+          TRANSIT_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          TRANSIT_PASS=$(printf '%s' "${TRANSIT_KEY}${GITHUB_RUN_ID}" | sha256sum | cut -d' ' -f1)
+          export TRANSIT_PASS
+          echo "answer=$(openssl enc -aes-256-cbc -pbkdf2 -salt -a -A -pass env:TRANSIT_PASS < /tmp/answer-final.txt)" >> "$GITHUB_OUTPUT"
+          echo "guardrail-action=$(cat /tmp/guardrail-action.txt)" >> "$GITHUB_OUTPUT"
+
+  # Checks the reader's answer in code, posts the checked summary on the private mirror issue and
+  # adds `maintainer-review` to the public alarm issue. The operator removes that label to run
+  # the second pass. This job holds no AWS credentials. It runs when the reader failed too, so the issue
+  # still waits for the operator.
+  hold:
+    needs: [triage, run-triage, quarantine]
+    if: always() && !cancelled() && needs.run-triage.outputs.hold == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: ${{ needs.triage.outputs.environment-name }}
+    permissions:
+      contents: read
+      issues: write
+    env:
+      ISSUE_NUMBER: ${{ inputs.issue-number || github.event.issue.number }}
+      ALARM_NAME: ${{ needs.triage.outputs.alarm-name }}
+      PRIVATE_REPO: diy-accounting-uk/diya-private
+      RUN_NUMBER: ${{ github.run_number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up the toolchain
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+          npm-cache: 'false'
+
+      - name: Generate a token that writes issues in the private repository
+        id: private-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: diy-accounting-uk
+          repositories: diya-private
+          permission-issues: write
+
+      - name: Generate a token that labels this repository's issues
+        id: repo-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          permission-issues: write
+
+      - name: Check the reader's answer against the schema
+        env:
+          TRANSIT_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          ANSWER_ENCRYPTED: ${{ needs.quarantine.outputs.answer }}
+          GUARDRAIL_ACTION: ${{ needs.quarantine.outputs.guardrail-action }}
+          QUARANTINE_RESULT: ${{ needs.quarantine.result }}
+        run: |
+          set -euo pipefail
+          if [ "$QUARANTINE_RESULT" != "success" ]; then
+            {
+              echo "<!-- quarantine-reader:v1 -->"
+              echo "**Quarantine reader**: the reader did not run. Read the alarm and the first-pass run yourself, or dispatch alarm-triage again."
+            } > /tmp/reader-comment.md
+            exit 0
+          fi
+          TRANSIT_PASS=$(printf '%s' "${TRANSIT_KEY}${GITHUB_RUN_ID}" | sha256sum | cut -d' ' -f1)
+          export TRANSIT_PASS
+          printf '%s' "$ANSWER_ENCRYPTED" | openssl enc -d -aes-256-cbc -pbkdf2 -a -A -pass env:TRANSIT_PASS > /tmp/answer.txt
+          ANSWER_B64=$(base64 -w0 < /tmp/answer.txt)
+          rm -f /tmp/answer.txt
+          export ANSWER_B64
+          node scripts/quarantine-reader-check.mjs --kind alarm --out /tmp/reader-comment.md
+
+      # The mirror issue is created on the first triage of an alarm issue and found again by the
+      # marker line in its body. It is the same mirror the triage reasoning goes to.
+      - name: Post the reader comment on the private mirror issue
+        id: mirror
+        env:
+          GH_TOKEN: ${{ steps.private-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          MARKER="alarm-triage-mirror: ${{ github.repository }}#${ISSUE_NUMBER}"
+          gh label create "alarm-mirror" --color 5319e7 --description "Private mirror of a public alarm issue" --repo "$PRIVATE_REPO" 2>/dev/null || true
+          MIRROR_LIST=$(gh issue list --repo "$PRIVATE_REPO" --label alarm-mirror --state all --limit 200 --json url,body)
+          MIRROR_URL=$(jq -r --arg marker "$MARKER" '[.[] | select(.body | split("\n") | any(. == $marker)) | .url][0] // empty' <<<"$MIRROR_LIST")
+          if [ -z "$MIRROR_URL" ]; then
+            printf 'Mirror of alarm issue %s/%s/issues/%s\n\nAlarm: %s\n\n%s\n' \
+              "${{ github.server_url }}" "${{ github.repository }}" "$ISSUE_NUMBER" "$ALARM_NAME" "$MARKER" > /tmp/mirror-body.md
+            MIRROR_URL=$(gh issue create --repo "$PRIVATE_REPO" --label alarm-mirror \
+              --title "[ALARM] ${ALARM_NAME} (public #${ISSUE_NUMBER})" --body-file /tmp/mirror-body.md)
+          fi
+          echo "url=${MIRROR_URL}" >> "$GITHUB_OUTPUT"
+          node scripts/github-issue-comment.mjs --repo "$PRIVATE_REPO" --issue "${MIRROR_URL##*/}" --body-file /tmp/reader-comment.md
+
+      - name: Hold the alarm issue for the operator
+        env:
+          GH_TOKEN: ${{ steps.repo-token.outputs.token }}
+          MIRROR_URL: ${{ steps.mirror.outputs.url }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${{ github.repository }}/issues/${ISSUE_NUMBER}/labels" -f "labels[]=maintainer-review" > /dev/null
+          GH_TOKEN="${{ github.token }}" gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
+            --body "The second pass waits for the operator: remove \`maintainer-review\` to run it. Reader: ${MIRROR_URL}"
+
+  # Starts alarm-customer-lookup.yml, which looks up the customer behind a failed submission into
+  # the private repository. It runs as its own workflow, in its own concurrency group, because it
+  # waits for the lake to hold the alarm window's events; this job only dispatches it, so the
+  # triage run ends without waiting. The triage job does not depend on it.
+  customer-lookup:
+    needs: triage
+    if: >-
+      needs.triage.outputs.proceed == 'true' &&
+      needs.triage.outputs.mode != 'escalate' &&
+      (needs.triage.outputs.alarm-name == 'prod-env-hmrc-submission-failure' ||
+      needs.triage.outputs.alarm-name == 'prod-env-itsa-submission-failure')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the customer lookup workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALARM_NAME: ${{ needs.triage.outputs.alarm-name }}
+          ALARM_REGION: ${{ needs.triage.outputs.region }}
+          ALARM_WINDOW: ${{ needs.triage.outputs.window }}
+          ALARM_TIMESTAMP: ${{ needs.triage.outputs.timestamp }}
+          ISSUE_NUMBER: ${{ inputs.issue-number || github.event.issue.number }}
+        run: |
+          set -euo pipefail
+          gh workflow run alarm-customer-lookup.yml --repo "${{ github.repository }}" --ref "${{ github.event.repository.default_branch }}" \
+            -f alarm-name="$ALARM_NAME" -f region="${ALARM_REGION:-eu-west-2}" -f window="$ALARM_WINDOW" \
+            -f timestamp="$ALARM_TIMESTAMP" -f issue-number="$ISSUE_NUMBER"
+          echo "Started alarm-customer-lookup for #${ISSUE_NUMBER}" | tee -a "$GITHUB_STEP_SUMMARY"

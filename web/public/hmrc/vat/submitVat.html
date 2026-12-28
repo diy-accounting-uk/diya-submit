@@ -1,0 +1,553 @@
+<!-- submitVat.html -->
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Submit VAT return - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/hmrc/vat/submitVat.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/hmrc/vat/submitVat.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/hmrc/vat/submitVat.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/hmrc/vat/submitVat.html" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+    <!-- HEAD-prefetch to help mitigate API cold starts for this page's calls -->
+    <!--script async src="../../prefetch/prefetch-hmrc-vat-return-head.js"></script-->
+    <!--script async src="../../prefetch/prefetch-hmrc-receipt-head.js"></script-->
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
+      <h1>Submit VAT return</h1>
+      <p class="subtitle">Submit UK VAT returns to HMRC under Making Tax Digital (MTD)</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" role="status" hidden>
+        <strong>Status: production.</strong> Returns you submit here reach HMRC.
+        <span id="hmrcAssistStatusNote" hidden
+          >The HMRC Assist check on this page is preview: you can try the screens, and nothing is sent.</span
+        >
+      </p>
+      <div id="syntheticIndicator" class="synthetic-indicator"><span>Synthetic mode - calls go to HMRC's sandbox API</span></div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- VAT Submission Form -->
+      <div class="form-toggle-buttons">
+        <button type="button" id="toggleFormBtn" class="secondary-button" style="display: none">Show submission form</button>
+        <button type="button" id="cancelRequestBtn" class="cancel-button" style="display: none">Cancel request</button>
+      </div>
+      <div
+        id="vatForm"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to submit a VAT return"
+        data-sign-in-text="Sign in to submit your VAT return to HMRC. Your saved DIYA-GL books, your HMRC connection and your receipts are kept with your account."
+      >
+        <form id="vatSubmissionForm" novalidate>
+          <div class="form-group">
+            <label for="vatNumber">VAT registration number</label>
+            <p id="vatNumber-hint" class="hint">
+              This is 9 numbers, sometimes with 'GB' at the start, for example 123456789 or GB123456789. You can find it on your VAT
+              registration certificate.
+            </p>
+            <input
+              type="text"
+              id="vatNumber"
+              name="vatNumber"
+              required
+              value=""
+              maxlength="9"
+              pattern="[0-9]{9}"
+              aria-describedby="vatNumber-hint vatNumberNote"
+              spellcheck="false"
+            />
+            <p id="vatNumberNote" class="vat-number-note" role="status"></p>
+            <button type="button" id="useBookVatNumber" class="secondary-button" hidden></button>
+          </div>
+
+          <div class="form-group" role="group" aria-labelledby="vatPeriod-label">
+            <p id="vatPeriod-label" class="field-label">VAT period</p>
+            <div id="obligationChoiceGroup" hidden>
+              <p id="obligationChoice-hint" class="hint">Choose a period HMRC is expecting a return for</p>
+              <select id="obligationChoice" aria-label="VAT period to submit" aria-describedby="obligationChoice-hint"></select>
+            </div>
+            <p id="obligationStatus" class="hint" role="status"></p>
+            <button type="button" id="connectHmrcBtn" class="secondary-button" style="display: none">
+              Connect to HMRC to list your open periods
+            </button>
+            <div id="periodDates">
+              <p id="periodDates-hint" class="hint">Enter the start and end dates of your VAT period</p>
+              <div class="period-date-inputs">
+                <div>
+                  <label for="periodStart">Period start</label>
+                  <input type="date" id="periodStart" name="periodStart" required aria-describedby="periodDates-hint" />
+                </div>
+                <div>
+                  <label for="periodEnd">Period end</label>
+                  <input type="date" id="periodEnd" name="periodEnd" required aria-describedby="periodDates-hint" />
+                </div>
+              </div>
+            </div>
+            <input type="hidden" id="periodKey" name="periodKey" value="" />
+          </div>
+
+          <section id="vatBoxes" class="form-section vat-boxes vat-boxes--empty">
+            <h3>VAT return details</h3>
+            <p class="hint vat-hmrc-notice" id="vatNoTypingNote">
+              <a
+                href="https://www.gov.uk/government/publications/vat-notice-70022-making-tax-digital-for-vat/vat-notice-70022-making-tax-digital-for-vat#para3-2-1"
+                rel="noopener"
+                >HMRC does not permit typed figures</a
+              >. The nine boxes must come from your records through a digital link: load your DIY Accounting spreadsheet or your DIYA-GL
+              book (one business's sales, purchases and bank lines), or enter the quarter's totals in Accounting, which makes a DIYA-GL book
+              from them.
+            </p>
+            <div class="vat-loaded">
+              <p id="vatLoadedLine" class="vat-loaded__line" role="status" tabindex="-1"></p>
+              <button
+                type="button"
+                id="vatChangeSourceButton"
+                class="secondary-button"
+                aria-expanded="false"
+                aria-controls="vatRoutes"
+                hidden
+              >
+                Change the source
+              </button>
+            </div>
+            <p id="vatPeriodNote" class="vat-note" role="status"></p>
+            <div id="vatQuestion" class="records-question" role="region" aria-labelledby="recordsQuestionIntro" hidden></div>
+            <details id="vatSchemes" class="vat-schemes" hidden>
+              <summary>On the VAT Flat Rate or Cash Accounting Scheme? Read this before you submit</summary>
+              <p id="vatRatesNote"></p>
+              <p id="vatPaymentDatesNote"></p>
+            </details>
+            <div id="vatRoutes" class="vat-routes">
+              <section class="vat-route-card vat-route-card--records" aria-label="Your DIY Accounting spreadsheet">
+                <div id="booksImport"></div>
+              </section>
+              <section class="vat-route-card vat-route-card--records" aria-labelledby="vatQuickEntryHeading">
+                <h4 id="vatQuickEntryHeading">No spreadsheet? Enter this quarter's figures in Accounting</h4>
+                <p>
+                  <a id="vatQuickEntryLink" class="btn vat-route-button" href="/accounting/se.html?summary=vat" rel="noopener"
+                    >Enter your figures</a
+                  >
+                </p>
+                <p class="hint">
+                  A limited company?
+                  <a id="vatQuickEntryCompanyLink" href="/accounting/ltd.html?summary=vat" rel="noopener">Enter them on the company page</a
+                  >.
+                </p>
+                <p class="hint">
+                  Already keep a DIYA-GL book?
+                  <a id="vatOpenBookLink" href="/accounting/" rel="noopener">Open it in Accounting</a>.
+                </p>
+              </section>
+            </div>
+            <table class="ledger ledger--one-year">
+              <thead>
+                <tr>
+                  <th scope="col">Box</th>
+                  <th scope="col" class="ledger__figure">Amount (£)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 1</span>
+                    <label for="vatDueSales" data-i18n="vat.box-1">VAT due in the period on sales and other outputs</label>
+                    <p id="vatDueSales-hint" class="hint">Pounds and pence, from your records.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="vatDueSales"
+                        name="vatDueSales"
+                        required
+                        value=""
+                        inputmode="decimal"
+                        aria-describedby="vatDueSales-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 2</span>
+                    <label for="vatDueAcquisitions" data-i18n="vat.box-2"
+                      >VAT due in the period on acquisitions of goods made in Northern Ireland from EU member states</label
+                    >
+                    <p id="vatDueAcquisitions-hint" class="hint">Pounds and pence, from your records. Usually 0 since Brexit.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="vatDueAcquisitions"
+                        name="vatDueAcquisitions"
+                        required
+                        value="0"
+                        inputmode="decimal"
+                        aria-describedby="vatDueAcquisitions-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr class="calculated-field">
+                  <th scope="row">
+                    <span class="vat-box-number">Box 3</span>
+                    <label for="totalVatDue" data-i18n="vat.box-3">Total VAT due</label>
+                    <p id="totalVatDue-hint" class="hint">Calculated: the sum of boxes 1 and 2</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="totalVatDue"
+                        name="totalVatDue"
+                        required
+                        value=""
+                        inputmode="decimal"
+                        aria-describedby="totalVatDue-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 4</span>
+                    <label for="vatReclaimedCurrPeriod" data-i18n="vat.box-4"
+                      >VAT reclaimed in the period on purchases and other inputs (including acquisitions from the EU)</label
+                    >
+                    <p id="vatReclaimedCurrPeriod-hint" class="hint">Pounds and pence, from your records.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="vatReclaimedCurrPeriod"
+                        name="vatReclaimedCurrPeriod"
+                        required
+                        value=""
+                        inputmode="decimal"
+                        aria-describedby="vatReclaimedCurrPeriod-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr class="calculated-field">
+                  <th scope="row">
+                    <span class="vat-box-number">Box 5</span>
+                    <label for="netVatDue" data-i18n="vat.box-5">Net VAT to pay to HMRC or reclaim</label>
+                    <p id="netVatDue-hint" class="hint">Calculated: the difference between boxes 3 and 4, always positive</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="netVatDue"
+                        name="netVatDue"
+                        required
+                        value=""
+                        inputmode="decimal"
+                        aria-describedby="netVatDue-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 6</span>
+                    <label for="totalValueSalesExVAT" data-i18n="vat.box-6"
+                      >Total value of sales and all other outputs excluding any VAT</label
+                    >
+                    <p id="totalValueSalesExVAT-hint" class="hint">Whole pounds, from your records.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="totalValueSalesExVAT"
+                        name="totalValueSalesExVAT"
+                        required
+                        value=""
+                        inputmode="numeric"
+                        aria-describedby="totalValueSalesExVAT-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 7</span>
+                    <label for="totalValuePurchasesExVAT" data-i18n="vat.box-7"
+                      >Total value of purchases and all other inputs excluding any VAT</label
+                    >
+                    <p id="totalValuePurchasesExVAT-hint" class="hint">Whole pounds, from your records.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="totalValuePurchasesExVAT"
+                        name="totalValuePurchasesExVAT"
+                        required
+                        value=""
+                        inputmode="numeric"
+                        aria-describedby="totalValuePurchasesExVAT-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 8</span>
+                    <label for="totalValueGoodsSuppliedExVAT" data-i18n="vat.box-8"
+                      >Total value of all supplies of goods and related costs, excluding any VAT, to EU member states</label
+                    >
+                    <p id="totalValueGoodsSuppliedExVAT-hint" class="hint">Whole pounds, from your records. Usually 0 since Brexit.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="totalValueGoodsSuppliedExVAT"
+                        name="totalValueGoodsSuppliedExVAT"
+                        required
+                        value="0"
+                        inputmode="numeric"
+                        aria-describedby="totalValueGoodsSuppliedExVAT-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="vat-box-number">Box 9</span>
+                    <label for="totalAcquisitionsExVAT" data-i18n="vat.box-9"
+                      >Total value of all acquisitions of goods and related costs, excluding any VAT, from EU member states</label
+                    >
+                    <p id="totalAcquisitionsExVAT-hint" class="hint">Whole pounds, from your records. Usually 0 since Brexit.</p>
+                  </th>
+                  <td class="ledger__figure">
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        type="text"
+                        id="totalAcquisitionsExVAT"
+                        name="totalAcquisitionsExVAT"
+                        required
+                        value="0"
+                        inputmode="numeric"
+                        aria-describedby="totalAcquisitionsExVAT-hint"
+                        readonly
+                        autocomplete="off"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div id="vatLeftOut" class="records-note" hidden></div>
+            <div id="vatFillSourceDetail" class="vat-source" hidden></div>
+          </section>
+
+          <!-- Legal Declaration -->
+          <section class="form-section">
+            <h3>Declaration</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="declaration" name="declaration" required aria-describedby="declaration-hint" /><label
+                  for="declaration"
+                  >When you submit this VAT information you are making a legal declaration that the information is true and complete. A
+                  false declaration can result in prosecution.</label
+                >
+              </div>
+              <p id="declaration-hint" class="hint">Tick this box to confirm you understand before submitting.</p>
+            </div>
+          </section>
+
+          <!-- Developer Test Scenario Section -->
+          <div id="developerSection" class="form-group" style="display: none">
+            <div id="testDataLink" class="test-data-link">
+              <a href="#" id="addTestDataLink">add test data</a>
+            </div>
+            <label for="testScenario">Test scenario (Developer/Synthetic only)</label>
+            <p id="testScenario-hint" class="hint">Test different HMRC sandbox error scenarios</p>
+            <select id="testScenario" name="testScenario" aria-describedby="testScenario-hint" translate="no">
+              <option value="">Default</option>
+              <!-- Values aligned with reference/hmrc-mtd-vat-api-1.0.yaml (POST /organisations/vat/{vrn}/returns) -->
+              <option value="INVALID_VRN">Invalid VAT registration number</option>
+              <option value="QUARTERLY_2026_Q3_OPEN">Quarterly - July to September 2026 open (simulator)</option>
+              <option value="INVALID_PERIODKEY">Invalid Period Key</option>
+              <option value="INVALID_PAYLOAD">Invalid Payload</option>
+              <option value="DUPLICATE_SUBMISSION">Duplicate Submission</option>
+              <option value="TAX_PERIOD_NOT_ENDED">Tax Period Not Ended</option>
+              <option value="INSOLVENT_TRADER">Insolvent Trader</option>
+              <option value="SUBMIT_API_HTTP_500">Submit API responds with 500</option>
+              <option value="SUBMIT_HMRC_API_HTTP_500">HMRC API responds with 500</option>
+              <option value="SUBMIT_HMRC_API_HTTP_503">HMRC API responds with 503</option>
+              <option value="SUBMIT_HMRC_API_HTTP_SLOW_10S">HMRC API responds slowly</option>
+            </select>
+            <div class="choice">
+              <input type="checkbox" id="runFraudPreventionHeaderValidation" name="runFraudPreventionHeaderValidation" /><label
+                for="runFraudPreventionHeaderValidation"
+                >Validate fraud prevention headers</label
+              >
+            </div>
+            <div id="syntheticObligationsOption" class="choice" style="display: none">
+              <input type="checkbox" id="allowSyntheticObligations" name="allowSyntheticObligations" /><label
+                for="allowSyntheticObligations"
+                >Allow any open obligation (synthetic only: uses the first available period if the dates do not match)</label
+              >
+            </div>
+          </div>
+
+          <div id="hmrcAssistCheck"></div>
+
+          <p id="tokenCostInfo" class="hint" style="display: none"></p>
+          <p id="submitOffReason" class="vat-note" role="status"></p>
+          <button type="submit" class="btn" id="submitBtn" aria-describedby="submitOffReason" data-activity-start="submit-vat">
+            Submit VAT return
+          </button>
+        </form>
+      </div>
+
+      <!-- Receipt Display -->
+      <div id="receiptDisplay" class="receipt" style="display: none">
+        <h3>
+          <svg
+            class="icon-inline"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 12.5l3 3 5-6" />
+          </svg>
+          <span>VAT return submitted successfully</span>
+        </h3>
+        <p id="receiptMissingNote" hidden></p>
+        <div class="receipt-details">
+          <div class="receipt-item">
+            <span><strong>Processing date</strong></span>
+            <span id="processingDate"></span>
+          </div>
+          <div class="receipt-item">
+            <span><strong>Form bundle number</strong></span>
+            <span id="formBundleNumber"></span>
+          </div>
+          <div class="receipt-item">
+            <span><strong>Charge reference</strong></span>
+            <span id="chargeRefNumber"></span>
+          </div>
+        </div>
+        <div id="filedReturn" class="receipt-details" style="display: none">
+          <div class="receipt-item">
+            <span><strong>VAT registration number</strong></span>
+            <span id="filedVrn"></span>
+          </div>
+          <div class="receipt-item" id="filedPeriodItem">
+            <span><strong>Period</strong></span>
+            <span id="filedPeriod"></span>
+          </div>
+          <div id="filedFigures"></div>
+          <div class="receipt-item receipt-item--words" id="filedFillSourceItem" style="display: none">
+            <span><strong>Figures from</strong></span>
+            <span id="filedFillSource"></span>
+          </div>
+          <div class="receipt-item receipt-item--words" id="filedDaysOutsideItem" style="display: none">
+            <span><strong>Days outside your records' year</strong></span>
+            <span id="filedDaysOutside"></span>
+          </div>
+          <div class="receipt-item receipt-item--words" id="filedNotRefundsItem" style="display: none">
+            <span><strong>Entries you checked</strong></span>
+            <span id="filedNotRefunds"></span>
+          </div>
+          <nav id="filedRecordsLinks" class="vat-records-links" aria-label="Your records for this return" hidden></nav>
+        </div>
+        <nav class="next-steps" aria-label="What to do next">
+          <a id="receiptLink" href="../receipt/receipts.html">See your receipts</a>
+          <a href="vatObligations.html">See your VAT obligations</a>
+        </nav>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script src="../../lib/test-data-generator.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/carried-identifiers.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/hmrc-scope-check.js"></script>
+    <script src="../../lib/vat-period-choice.js"></script>
+    <script src="../../widgets/hmrc-assist-messages.js"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="../../lib/long-date.js"></script>
+    <script src="../../widgets/books-import.js"></script>
+    <script src="../../widgets/handoff-arrival.js"></script>
+    <script src="../../lib/money-format.js"></script>
+    <script src="../../lib/hmrc-display-format.js"></script>
+    <script src="../../lib/hmrc-sandbox-status.js"></script>
+    <script src="../../lib/guard-once.js"></script>
+    <script src="submitVat.page.js"></script>
+    <script type="module" src="submitVat.detail.js"></script>
+  </body>
+</html>

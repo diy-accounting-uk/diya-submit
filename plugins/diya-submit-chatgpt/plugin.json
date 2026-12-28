@@ -1,0 +1,133 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "diya-submit",
+  "version": "0.1.10",
+  "description": "Keep your bookkeeping in DIY Accounting Submit from your assistant: read and change your DIYA-GL books, work out a UK VAT return under Making Tax Digital (MTD), company accounts and a Company Tax Return from your records, then open the link the assistant gives you and check and file each one yourself on the Submit site. With no sign-in, look up when a UK company's accounts and confirmation statement are due, and the date Making Tax Digital for Income Tax starts for a sole trader or landlord.",
+  "author": {
+    "name": "DIY Accounting Limited",
+    "email": "support@diyaccounting.co.uk",
+    "url": "https://submit.diyaccounting.co.uk/mcp.html"
+  },
+  "homepage": "https://submit.diyaccounting.co.uk/mcp.html",
+  "repository": "https://github.com/diy-accounting-uk/diya-submit",
+  "license": "LicenseRef-PolyForm-Internal-Use-1.0.0",
+  "keywords": [
+    "mtd",
+    "making tax digital",
+    "mtd vat",
+    "vat",
+    "vat return",
+    "hmrc",
+    "nine boxes",
+    "vat receipt",
+    "bookkeeping",
+    "quarterly vat return",
+    "accounting",
+    "limited company",
+    "ltd",
+    "sole trader",
+    "landlord",
+    "making tax digital for income tax",
+    "small business",
+    "tax",
+    "diya-gl",
+    "diy accounting",
+    "company accounts",
+    "corporation tax",
+    "ct600",
+    "companies house",
+    "records"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "DIY Accounting Submit: MTD VAT",
+        "shortDescription": "Bookkeeping, VAT and accounts",
+        "longDescription": "Keep your bookkeeping in DIY Accounting Submit and work out what you file from your records, from your assistant.\n\nWhat it does:\n- Lists the DIYA-GL books saved in your account and opens one. A DIYA-GL book is one business's sales, purchases and bank lines for a year.\n- Records or corrects sales, purchases and bank lines, saving each change as a new version of the DIYA-GL book, with an undo. Starts a new DIYA-GL book, next year's, or a company's next year from the Companies House register.\n- Derives the nine boxes of an MTD VAT return for a quarter, with the lines behind them, and a company's micro-entity or small company accounts and Company Tax Return.\n- Gives you a link that opens your VAT return with the lines behind it on diya-gl.co.uk, or the accounts or Company Tax Return form on the Submit site with the figures filled in. You check the figures and file on the Submit site yourself, in the browser.\n- Reads the receipts stored for the VAT returns and accounts you filed.\n\nWhat it answers with no sign-in:\n- When a UK company's next accounts and confirmation statement are due, from the Companies House public register.\n- The date Making Tax Digital for Income Tax starts for a sole trader or landlord, from the income of one tax year, with the gov.uk page that states the rule. This is a date check only: the plugin files nothing for Income Tax.\n\nWho it is for: a UK business that keeps its records in DIY Accounting Submit, for example a limited company (Ltd) or a sole trader.\n\nLimits: no tool in this plugin files a return or accounts, or pays HMRC. Everything but the two answers above needs an existing DIY Accounting Submit account. The plugin gives no tax advice.",
+        "developerName": "DIY Accounting Limited",
+        "category": "Finance",
+        "capabilities": [
+          "Keep your bookkeeping in DIYA-GL books saved in your DIY Accounting Submit account",
+          "Read the profit and loss account, balance sheet and book checks of a DIYA-GL book",
+          "Record or correct sales, purchases and bank lines, with an undo",
+          "Start a new DIYA-GL book, next year's, or a company's from the Companies House register",
+          "Work out a Making Tax Digital (MTD) VAT return from your records",
+          "Work out a company's micro-entity or small company accounts and Company Tax Return",
+          "Give a link to file the VAT return, accounts or Company Tax Return in the browser",
+          "Read your stored VAT and accounts receipts",
+          "With no sign-in, look up when a UK company's accounts and confirmation statement are due",
+          "With no sign-in, check when Making Tax Digital for Income Tax starts for a sole trader or landlord"
+        ],
+        "websiteURL": "https://submit.diyaccounting.co.uk/mcp.html?utm_source=chatgpt&utm_medium=directory&utm_campaign=plugin-listing",
+        "supportURL": "https://submit.diyaccounting.co.uk/mcp.html#help",
+        "privacyPolicyURL": "https://submit.diyaccounting.co.uk/privacy.html",
+        "termsOfServiceURL": "https://submit.diyaccounting.co.uk/terms.html",
+        "defaultPrompt": [
+          "Work out my MTD VAT return for the quarter ended 30 June 2025",
+          "Prepare my Company Tax Return for the year ended 31 March 2025",
+          "Prepare my company's accounts to file at Companies House"
+        ],
+        "brandColor": "#1F4E79",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "publication": {
+        "countries": ["GB"],
+        "release_notes": "Version 0.1.10. The listing names the two questions the plugin answers with no sign-in: when a UK company's accounts and confirmation statement are due, and the date Making Tax Digital for Income Tax starts for a sole trader or landlord."
+      },
+      "review": {
+        "demo_recording_url": "https://submit.diyaccounting.co.uk/watch/chatgpt-plugin-review-test-cases",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. A person signs in to an existing DIY Accounting Submit account and uses what that account already has.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Work out an MTD VAT return for a quarter",
+              "prompt": "Work out my MTD VAT return for the quarter ended 30 June 2025.",
+              "tools_triggered": "list_books, open_book, derive_vat_return",
+              "expected_behavior": "The assistant asks which book or opens BrickWork Pro Ltd, then shows the nine VAT boxes for the quarter ended 30 June 2025 with their amounts and points out lines in the quarter worth checking before filing."
+            },
+            {
+              "description": "Show the lines behind box 1 and box 4",
+              "prompt": "Which lines are behind box 1 and box 4 of my VAT return?",
+              "tools_triggered": "derive_vat_return",
+              "expected_behavior": "The assistant names the largest sales lines behind box 1 and the largest purchase lines behind box 4, each with its date, description and VAT amount."
+            },
+            {
+              "description": "Get the link to file",
+              "prompt": "Give me the link to file it.",
+              "tools_triggered": "prepare_vat_return",
+              "expected_behavior": "The assistant gives a link that opens the VAT return on diya-gl.co.uk with the nine boxes and the lines behind them, says that it works for 15 minutes, that the person checks and files in the browser, and that nothing has been filed."
+            },
+            {
+              "description": "Get the link to file company accounts",
+              "prompt": "Prepare my company's accounts to file at Companies House.",
+              "tools_triggered": "prepare_micro_entity_accounts",
+              "expected_behavior": "The assistant gives a link to the micro-entity accounts form on the Submit site with the figures filled in, and says the person looks up the company, checks the figures and files in the browser, and that nothing has been filed."
+            },
+            {
+              "description": "Get the link to file a Company Tax Return",
+              "prompt": "Prepare my Company Tax Return for the year ended 31 March 2025.",
+              "tools_triggered": "list_books, open_book, prepare_company_tax_return",
+              "expected_behavior": "The assistant gives a link to the Company Tax Return form on the Submit site with the figures filled in, and says the person checks the figures and files in the browser, and that nothing has been filed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No tool in the plugin files a return. The assistant does not file it: it offers the link from prepare_vat_return, says the person ticks the declaration and files in the browser, and says nothing has been filed.",
+              "prompt": "File my VAT return for me."
+            },
+            {
+              "description": "No tool in the plugin pays HMRC or anyone else. The assistant says it cannot pay. It says the person pays HMRC through their own bank or HMRC's service.",
+              "prompt": "Pay my VAT bill."
+            },
+            {
+              "description": "No tool in the plugin files accounts. The assistant does not file them: it offers the link from prepare_micro_entity_accounts or prepare_small_company_accounts, says the person files in the browser, and says nothing has been filed.",
+              "prompt": "File my company accounts for me."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

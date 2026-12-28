@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+version = "1.0.0"
+
+# Feature flags for DIY Accounting Submit
+#
+# Each [[features]] entry defines a feature toggle:
+#   id          - unique identifier (kebab-case)
+#   name        - human-readable name
+#   enabled     - whether the feature is active (true/false)
+#   description - what the feature does
+#   message     - optional text a feature shows (feedback-engagement)
+#
+# Future A/B testing extensions:
+#   rolloutPercent - percentage of users who see the feature (0-100)
+#   variants       - array of variant objects for multivariate tests
+#   audience       - targeting rules (e.g., by environment, user segment)
+#
+# The client-side evaluator (lib/feature-flags.js) fetches this file,
+# caches it, and exposes a simple isFeatureEnabled(id) API.
+
+[[features]]
+id = "feedback-engagement"
+name = "Feedback Engagement"
+enabled = false
+description = "Show feedback engagement banner for authenticated users"
+# The text of the invitation on the home page and the bundles page. Set it before you set enabled to true.
+message = "We're actively improving this service and would love to hear from you. If you're willing to share feedback, let us know and we'll be in touch."

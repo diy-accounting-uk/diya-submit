@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# Standing compliance commitments the one-stop dashboard's compliance panel (v_compliance_status)
+# reads alongside the accessibility and fraud-prevention-header findings from the lake. Each item
+# carries the date that matters for it (date_kind says which: "reviewed", "due" or "expiry") and
+# the person who owns acting on it. Update the date and, where the source says so, the status
+# text when the item moves.
+
+[[items]]
+id = "hmrc-questionnaires"
+name = "HMRC production-approval questionnaires"
+description = "Software developer checklist and WCAG 2.1 AA checklist (reference/), parked until the ITSA recognition case is made"
+status = "parked"
+date = "2026-09-05"
+date_kind = "reviewed"
+owner = "Operator"
+source = "BACKLOG 11a"
+
+[[items]]
+id = "mtd-terms-of-use"
+name = "MTD terms of use"
+description = "HMRC's software developer terms of use, tracked against ../diya-private/hmrc/publications/HMRC_MTD_API_Production_Approval_Guide.pdf"
+status = "current"
+date = "2026-09-05"
+date_kind = "reviewed"
+owner = "Operator"
+source = "../diya-private/engineering/submit/archive/PLAN_ONE_STOP_DASHBOARD.md row D15"
+
+[[items]]
+id = "companies-house-presenter"
+name = "Companies House XML Gateway presenter and test account"
+description = "Live presenter E0000000000 issued 2026-09-05; test presenter 00000000000 issued 2026-09-11 with CI secrets set 2026-09-12"
+status = "current"
+date = "2026-09-23"
+date_kind = "due"
+owner = "Operator"
+source = "../diya-private/engineering/submit/archive/PLAN_COMPANIES_HOUSE_APPROVAL.md"
+
+[[items]]
+id = "companies-house-credit-account"
+name = "Companies House credit account behind the live presenter"
+description = "Companies House charges the 50 pound confirmation statement fee to this account for every statement filed under the live presenter; the presenter has authenticated on the live gateway since 2026-09-26"
+status = "current"
+date = "2026-11-02"
+date_kind = "reviewed"
+owner = "Operator"
+source = "../diya-private/engineering/submit/archive/PLAN_COMPANIES_HOUSE_APPROVAL.md CS-11b"
+
+[[items]]
+id = "companies-house-software-authorisation"
+name = "Companies House software authorisation for live filing"
+description = "XML Gateway package reference 4326 issued 2026-11-02 for the live service; covers micro-entity accounts, small company accounts and confirmation statements"
+status = "current"
+date = "2026-11-02"
+date_kind = "reviewed"
+owner = "Operator"
+source = "../diya-private/engineering/submit/archive/PLAN_COMPANIES_HOUSE_APPROVAL.md B34c, CS-11b"
+
+[[items]]
+id = "ico-registration"
+name = "ICO registration"
+description = "Registration ZB070902"
+status = "current"
+date = "2027-05-23"
+date_kind = "expiry"
+owner = "Operator"
+source = "BACKLOG 27c"
+
+[[items]]
+id = "breach-clock"
+name = "72-hour breach clock"
+description = "The UK GDPR personal-data-breach notification clock: a runbook, not a calendar date, reviewed on the compliance panel's cadence"
+status = "not-started"
+date = "2026-09-05"
+date_kind = "reviewed"
+owner = "Operator"
+source = "../diya-private/engineering/submit/archive/PLAN_ONE_STOP_DASHBOARD.md rows D15, D-Data-protection"

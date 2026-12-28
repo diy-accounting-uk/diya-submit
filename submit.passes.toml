@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# submit.passes.toml
+# Pass type definitions for DIY Accounting Submit
+#
+# This file defines the templates for generating invite passes.
+# It is read by the GitHub Actions generate-pass workflow and the passAdminPost Lambda
+# to populate defaults when creating passes. It is NOT validated at runtime when
+# passes are persisted or redeemed - the pass record itself is self-contained.
+#
+# Pass records store their own bundleId, maxUses, validUntil etc. so this file
+# can evolve independently without affecting existing passes.
+#
+# PASS → BUNDLE MAPPING SUMMARY
+# =============================
+# Pass Type              → Bundle Granted       → Payment Required?
+# day-guest-test-pass    → day-guest            → No (free, admin-issued, test/sandbox)
+# day-guest-pass         → day-guest            → No (free, admin-issued, production)
+# invited-guest          → invited-guest        → No (free, admin-issued, email-restricted)
+# resident-guest         → resident-guest       → No (free, admin-issued, email-restricted)
+# resident-pro-comp      → resident-pro-comp    → No (free, admin-issued, email-restricted)
+# operator               → operator             → No (free, admin-issued, email-restricted to the operator)
+# resident-pro-test-pass → resident-pro         → No (free, admin-issued, test/sandbox)
+# resident-pro-pass      → resident-pro         → No (free, admin-issued, production)
+# resident-tax-agent-test-pass → resident-tax-agent → No (free, admin-issued, test/sandbox)
+# resident-tax-agent-pass      → resident-tax-agent → No (free, admin-issued, production)
+# campaign               → invited-guest        → User-issued, tokens charged by the generate-pass activity
+# digital-pass           → day-guest            → User-issued, tokens charged by the generate-pass-digital activity
+# physical-pass          → day-guest            → User-issued, tokens charged by the generate-pass-physical activity
+#
+# See PASSES.md for full documentation and web/public/submit.catalogue.toml for bundle definitions.
+
+version = "1.0.0"
+
+# day-guest-test-pass → unlocks "day-guest" bundle (test/sandbox)
+# Grants: 3 tokens, 1 day timeout, HMRC sandbox access (testPass: true)
+# Tokens: 3 (enough for 3 VAT submissions; viewing obligations is free)
+# Payment: None (admin-issued via GitHub Actions for automated tests and CI)
+[[passTypes]]
+id = "day-guest-test-pass"
+name = "Day Guest Test Pass"
+description = "Single-day access to HMRC Sandbox APIs for testing"
+bundleId = "day-guest"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+test = true
+
+# day-guest-pass → unlocks "day-guest" bundle (production)
+# Grants: 3 tokens, 1 day timeout, production HMRC access
+# Tokens: 3 (enough for 3 VAT submissions; viewing obligations is free)
+# Payment: None (admin-issued via GitHub Actions for real users)
+[[passTypes]]
+id = "day-guest-pass"
+name = "Day Guest Pass"
+description = "Single-day access to production HMRC APIs"
+bundleId = "day-guest"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+
+# resident-pro-test-pass → unlocks "resident-pro" bundle (test/sandbox)
+# Grants: 100 tokens, refreshing monthly, HMRC sandbox access (testPass: true)
+# Tokens: 100 per month
+# Payment: None (admin-issued via GitHub Actions for automated tests and CI)
+[[passTypes]]
+id = "resident-pro-test-pass"
+name = "Resident Pro Test Pass"
+description = "Pro subscription access to HMRC Sandbox APIs for testing"
+bundleId = "resident-pro"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+test = true
+
+# resident-pro-pass → unlocks "resident-pro" bundle (production)
+# Grants: 100 tokens, refreshing monthly, production HMRC access
+# Tokens: 100 per month
+# Payment: None (admin-issued via GitHub Actions for real users)
+[[passTypes]]
+id = "resident-pro-pass"
+name = "Resident Pro Pass"
+description = "Pro subscription access to production HMRC APIs"
+bundleId = "resident-pro"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+
+# resident-tax-agent-test-pass → unlocks "resident-tax-agent" bundle (test/sandbox)
+# Grants: unlimited tokens, the practice licence, HMRC sandbox access (testPass: true)
+# Payment: None (admin-issued via GitHub Actions for automated tests and CI)
+[[passTypes]]
+id = "resident-tax-agent-test-pass"
+name = "Resident Tax Agent Test Pass"
+description = "Tax agent subscription access to HMRC Sandbox APIs for testing"
+bundleId = "resident-tax-agent"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+test = true
+
+# resident-tax-agent-pass → unlocks "resident-tax-agent" bundle (production)
+# Grants: unlimited tokens, the practice licence, production HMRC access
+# Payment: None (admin-issued via GitHub Actions for real users)
+[[passTypes]]
+id = "resident-tax-agent-pass"
+name = "Resident Tax Agent Pass"
+description = "Tax agent subscription access to production HMRC APIs"
+bundleId = "resident-tax-agent"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+
+# invited-guest → unlocks "invited-guest" bundle
+# Grants: 3 tokens refreshing monthly, 1 month timeout, production HMRC access
+# Tokens: 3 per month (refreshes on tokenRefreshInterval)
+# Payment: None (admin-issued, email-restricted to specific user)
+[[passTypes]]
+id = "invited-guest"
+name = "Invited Guest"
+description = "Month-long access for specific invited users"
+bundleId = "invited-guest"
+defaultValidityPeriod = "P1M"
+defaultMaxUses = 1
+requiresEmailRestriction = true
+
+# resident-guest → unlocks "resident-guest" bundle
+# Grants: 3 tokens refreshing monthly, no timeout (unlimited duration), production HMRC access
+# Tokens: 3 per month (refreshes on tokenRefreshInterval)
+# Payment: None (admin-issued, email-restricted; for existing DIY customers and partners)
+# DIY customers: email support, admin sends a resident-guest pass manually
+[[passTypes]]
+id = "resident-guest"
+name = "Resident Guest"
+description = "Ongoing free access for specific users"
+bundleId = "resident-guest"
+# No defaultValidityPeriod = unlimited
+defaultMaxUses = 1
+requiresEmailRestriction = true
+
+# resident-pro-comp → unlocks "resident-pro-comp" bundle
+# Grants: Resident Tax Agent (everything in Resident Pro, the practice licence), unlimited tokens
+# Tokens: unlimited
+# Payment: None (admin-issued, email-restricted; gifted to beta testers and partners)
+[[passTypes]]
+id = "resident-pro-comp"
+name = "Resident Tax Agent (Complimentary)"
+description = "Complimentary tax agent subscription for beta testers and partners"
+bundleId = "resident-pro-comp"
+defaultValidityPeriod = "P1Y"
+defaultMaxUses = 1
+requiresEmailRestriction = true
+
+# operator → unlocks "operator" bundle
+# Grants: access to the operator objectives dashboard, no timeout
+# Tokens: none (the dashboard is not a metered activity)
+# Payment: None (admin-issued to the operator's own sign-in email)
+[[passTypes]]
+id = "operator"
+name = "Operator"
+description = "Admin-issued access to the operator objectives dashboard, restricted to the operator's own sign-in"
+bundleId = "operator"
+defaultValidityPeriod = "P1Y"
+defaultMaxUses = 1
+requiresEmailRestriction = true
+
+# resident-vat-test-pass → unlocks "resident-vat" bundle (test/sandbox)
+# Grants: 100 tokens, refreshing monthly, HMRC sandbox access (testPass: true)
+# Tokens: 100 per month
+# Payment: None (admin-issued via GitHub Actions for automated tests and CI)
+[[passTypes]]
+id = "resident-vat-test-pass"
+name = "Resident VAT Test Pass"
+description = "VAT subscription access to HMRC Sandbox APIs for testing"
+bundleId = "resident-vat"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+test = true
+
+# resident-vat-pass → unlocks "resident-vat" bundle (production)
+# Grants: 100 tokens, refreshing monthly, production HMRC access
+# Tokens: 100 per month
+# Payment: Pass reveals the subscription card, £0.99/mo via Stripe
+[[passTypes]]
+id = "resident-vat-pass"
+name = "Resident VAT Pass"
+description = "VAT subscription access to production HMRC APIs"
+bundleId = "resident-vat"
+defaultValidityPeriod = "P1D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+
+# digital-pass → unlocks "week-guest" bundle
+# Grants: 3 tokens, 7 day timeout per redeemer: 7 days of free VAT submissions
+# Validity: the pass works for 90 days, a referral link with no use cap.
+# reviewLimit: at 1000 uses the pass refuses further redemptions until the operator reviews it.
+# Tokens: the issuer pays the tokenCost of the generate-pass-digital activity in submit.catalogue.toml.
+# userIssuable: a signed-in user may generate this pass type.
+[[passTypes]]
+id = "digital-pass"
+name = "Digital Pass"
+description = "Time-limited digital pass for short campaigns (social media, email, QR sharing)"
+bundleId = "week-guest"
+defaultValidityPeriod = "P90D"
+reviewLimit = 1000
+requiresEmailRestriction = false
+userIssuable = true
+
+# physical-pass → unlocks "day-guest" bundle
+# Grants: 3 tokens, 1 day timeout per redeemer, no expiry, 1 use
+# Tokens: the issuer pays the tokenCost of the generate-pass-physical activity in submit.catalogue.toml.
+# No time limit means merchandise retains value indefinitely.
+# Designed for t-shirts, mugs, stickers with QR code + 4-word passphrase.
+[[passTypes]]
+id = "physical-pass"
+name = "Physical Pass"
+description = "Usage-limited pass for printed merchandise (t-shirts, mugs)"
+bundleId = "day-guest"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+userIssuable = true
+
+# campaign → unlocks "invited-guest" bundle
+# Grants: 3 tokens refreshing monthly per redeemer, 3 day validity
+# Tokens: 3 per month per redeemer
+# Issued by the operator; no generate activity exists for it.
+[[passTypes]]
+id = "campaign-pass"
+name = "Campaign Pass"
+description = "Time-limited digital pass for larger campaigns (social media, email, QR sharing)"
+bundleId = "invited-guest"
+defaultValidityPeriod = "P3D"
+defaultMaxUses = 1
+requiresEmailRestriction = false
+userIssuable = false
+
+
+# custom-campaign → the bundles the operator names on operator/campaign-passes.html
+# Grants: each bundle with the duration and tokens the operator sets per pass, over the catalogue's
+# Payment: None (operator-issued; no generate activity exists for it)
+# The pass record carries its own grants, redemption window, total redemptions and redemptions per
+# account, so a campaign needs no change to this file or the catalogue.
+[[passTypes]]
+id = "custom-campaign"
+name = "Custom campaign pass"
+description = "Operator-made pass whose bundles, durations, tokens, window and redemption limits are set per pass"
+bundleId = "resident-vat-comp"
+requiresEmailRestriction = false
+userIssuable = false

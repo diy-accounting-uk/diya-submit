@@ -1,0 +1,481 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "view-return",
+  "title": "See a VAT return you already sent HMRC",
+  "description": "A signed-in walk through viewing a submitted VAT return: sign in, take out a day pass, ask HMRC for the periods, authorise, then open a return HMRC has already received and read the nine boxes.",
+  "auth": "user",
+  "pages": [
+    "web/public/index.html",
+    "web/public/auth/login.html",
+    "web/public/bundles.html",
+    "web/public/hmrc/vat/vatObligations.html",
+    "web/public/hmrc/vat/submitVat.html",
+    "web/public/hmrc/vat/viewVatReturn.html"
+  ],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 2,
+  "fps": 30,
+  "pacing": {
+    "perCharMs": 90,
+    "betweenActionsMs": 700,
+    "aroundMotionMs": 600,
+    "minResidualMs": 150,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 15,
+    "minMs": 1500,
+    "fadeMs": 250,
+    "safeArea": {
+      "topPct": 5,
+      "bottomPct": 5,
+      "sidePct": 12.5
+    }
+  },
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
+  "finalHoldMs": 3000,
+  "scenes": [
+    {
+      "id": "home",
+      "chapter": "Home",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/",
+          "waitFor": "#mainContent",
+          "caption": "You can look up a VAT return you already sent HMRC.",
+          "headline": "See a submitted return",
+          "keyWord": "submitted"
+        },
+        {
+          "action": "caption",
+          "text": "See the full sign-in and day pass walkthrough in our sign-in video.",
+          "holdMs": 1200,
+          "headline": "Sign in and day pass, faster",
+          "keyWord": "faster"
+        },
+        {
+          "action": "point",
+          "target": "#dynamicActivities",
+          "dwellMs": 300
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "chapter": "Sign in",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "a.login-link",
+          "caption": "Sign in with the account you already use.",
+          "headline": "Sign in first",
+          "keyWord": "Sign"
+        },
+        {
+          "action": "login",
+          "caption": "Your account keeps your submissions in one place.",
+          "headline": "Confirm your identity",
+          "keyWord": "identity"
+        },
+        {
+          "action": "consent"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        }
+      ]
+    },
+    {
+      "id": "day-pass",
+      "chapter": "Day pass",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Bundles"
+          },
+          "caption": "Bundles decide which activities you can run.",
+          "headline": "Open your bundles",
+          "keyWord": "bundles"
+        },
+        {
+          "action": "ensureBundle",
+          "bundle": "Day pass",
+          "testPass": true,
+          "caption": "A day pass opens the VAT activities for a day.",
+          "headline": "Get a day pass",
+          "keyWord": "pass"
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Activities"
+          },
+          "caption": "Every activity starts from the home page.",
+          "headline": "Go to activities",
+          "keyWord": "activities"
+        },
+        {
+          "action": "await",
+          "until": "button:has-text('VAT Obligations (HMRC)')",
+          "label": "Waiting for the day pass to unlock the activity"
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "obligations-form",
+      "chapter": "Ask HMRC",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "button:has-text('VAT Obligations (HMRC)')",
+          "caption": "First ask HMRC which periods it holds.",
+          "headline": "Ask which periods",
+          "keyWord": "periods"
+        },
+        {
+          "action": "await",
+          "until": "#vatObligationsForm",
+          "label": "Opening the obligations form"
+        },
+        {
+          "action": "type",
+          "target": "#vrn",
+          "text": "{{hmrcVatNumber}}",
+          "clear": true,
+          "caption": "Type the VAT registration number.",
+          "headline": "Enter your VAT number",
+          "keyWord": "number"
+        },
+        {
+          "action": "fill",
+          "target": "#fromDate",
+          "value": "{{monthsAgo:11}}",
+          "caption": "Then the stretch of time to look at.",
+          "headline": "Choose the start date",
+          "keyWord": "start",
+          "instruction": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds."
+        },
+        {
+          "action": "fill",
+          "target": "#toDate",
+          "value": "{{today}}"
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "id": "authorise",
+      "chapter": "Authorise with HMRC",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "expectsNavigation": true,
+          "caption": "The first request sends you to HMRC to grant access.",
+          "headline": "Ask HMRC for access",
+          "keyWord": "access"
+        },
+        {
+          "action": "hmrcAuthorise",
+          "caption": "See the full HMRC access walkthrough in our HMRC authorisation video.",
+          "headline": "Grant access, faster",
+          "keyWord": "faster",
+          "timeoutMs": 60000
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "chapter": "The periods on file",
+      "still": true,
+      "steps": [
+        {
+          "action": "await",
+          "until": "#obligationsResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 180000,
+          "caption": "HMRC answers with every period it holds.",
+          "headline": "HMRC sends the answer",
+          "keyWord": "answer"
+        },
+        {
+          "action": "scroll",
+          "target": "#obligationsTable"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        {
+          "action": "point",
+          "target": "#obligationsTable",
+          "caption": "One of these periods is still open, waiting for a return.",
+          "headline": "Find the open period",
+          "keyWord": "open",
+          "dwellMs": 600,
+          "instruction": "Read the obligations table and find the period you need."
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "action": "still",
+          "name": "obligations-table"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "id": "submit-open-return",
+      "chapter": "Submit the open return",
+      "offCamera": true,
+      "steps": [
+        {
+          "action": "submitReturn"
+        }
+      ]
+    },
+    {
+      "id": "obligations-again",
+      "chapter": "Ask again",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Activities"
+          },
+          "caption": "Back to the activities, to ask again.",
+          "headline": "Back to ask again",
+          "keyWord": "ask",
+          "instruction": "Choose Activities to go back to the list of what you can do."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        },
+        {
+          "action": "click",
+          "target": "button:has-text('VAT Obligations (HMRC)')",
+          "caption": "Ask HMRC the same question again.",
+          "headline": "Ask HMRC again",
+          "keyWord": "again",
+          "instruction": "Choose VAT Obligations (HMRC) to ask HMRC again."
+        },
+        {
+          "action": "await",
+          "until": "#vatObligationsForm",
+          "label": "Opening the obligations form"
+        },
+        {
+          "action": "type",
+          "target": "#vrn",
+          "text": "{{hmrcVatNumber}}",
+          "clear": true,
+          "caption": "The same VAT registration number.",
+          "headline": "Same number, asked again",
+          "keyWord": "number",
+          "instruction": "Enter the same VAT registration number."
+        },
+        {
+          "action": "fill",
+          "target": "#fromDate",
+          "value": "{{monthsAgo:11}}"
+        },
+        {
+          "action": "fill",
+          "target": "#toDate",
+          "value": "{{today}}"
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        },
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "caption": "This time no HMRC sign-in is needed.",
+          "headline": "No sign-in needed",
+          "keyWord": "needed",
+          "instruction": "Choose Retrieve obligations; HMRC does not ask you to sign in again."
+        },
+        {
+          "action": "await",
+          "until": "#obligationsResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000,
+          "caption": "The periods on file, after the submission.",
+          "headline": "Periods after filing",
+          "keyWord": "filing",
+          "instruction": "Read the obligations table again to see the period's new status."
+        },
+        {
+          "action": "scroll",
+          "target": "#obligationsTable"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "id": "view-return",
+      "chapter": "The return",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Activities"
+          },
+          "caption": "Back to the activities, to view a return.",
+          "headline": "Back to view a return",
+          "keyWord": "view",
+          "instruction": "Choose Activities to go back to the list of what you can do."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        },
+        {
+          "action": "click",
+          "target": "button:has-text('View VAT Return (HMRC)')",
+          "caption": "Ask to see a return you've already sent.",
+          "headline": "Open View VAT Return",
+          "keyWord": "View",
+          "instruction": "Choose View VAT Return (HMRC)."
+        },
+        {
+          "action": "await",
+          "until": "#vatReturnForm",
+          "label": "Opening the return form"
+        },
+        {
+          "action": "type",
+          "target": "#vrn",
+          "text": "{{hmrcVatNumber}}",
+          "clear": true,
+          "caption": "The same VAT registration number.",
+          "headline": "Same number, to view",
+          "keyWord": "number",
+          "instruction": "Enter the same VAT registration number."
+        },
+        {
+          "action": "fill",
+          "target": "#periodStart",
+          "value": "{{submittedPeriodStart}}",
+          "caption": "Then the period you want to read back.",
+          "headline": "Choose the period",
+          "keyWord": "period",
+          "instruction": "Enter the Period start and Period end of the return you want to read."
+        },
+        {
+          "action": "fill",
+          "target": "#periodEnd",
+          "value": "{{submittedPeriodEnd}}"
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        },
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "caption": "The same HMRC access already covers this.",
+          "headline": "Same access covers this",
+          "keyWord": "access",
+          "instruction": "Choose View return; the permission you gave already covers it."
+        },
+        {
+          "action": "await",
+          "until": "#returnResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 450000,
+          "caption": "HMRC sends back exactly what was filed.",
+          "headline": "HMRC sends the return",
+          "keyWord": "return",
+          "instruction": "Wait for HMRC to send back the return it holds."
+        },
+        {
+          "action": "scroll",
+          "target": "#returnDetails"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        {
+          "action": "point",
+          "target": "#returnDetails",
+          "caption": "All nine boxes, just as they were submitted.",
+          "headline": "Read all nine boxes",
+          "keyWord": "nine",
+          "dwellMs": 600,
+          "instruction": "Read all nine boxes as you submitted them."
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "action": "still",
+          "name": "return-details"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        }
+      ]
+    }
+  ]
+}

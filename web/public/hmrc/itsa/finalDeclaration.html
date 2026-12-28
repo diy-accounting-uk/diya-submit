@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Final declaration - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/hmrc/itsa/finalDeclaration.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/hmrc/itsa/finalDeclaration.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/hmrc/itsa/finalDeclaration.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/hmrc/itsa/finalDeclaration.html" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <link rel="stylesheet" href="../../lib/hmrc-field-table.css" />
+    <link rel="stylesheet" href="../../submission-record.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
+      <h1>Final declaration</h1>
+      <p class="subtitle">Confirm the calculation and file the return with HMRC</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" role="status" hidden>
+        <strong>Status: production.</strong> This uses your real HMRC record.
+      </p>
+      <div id="syntheticIndicator" class="synthetic-indicator"><span>Synthetic mode - calls go to HMRC's sandbox API</span></div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- Retrieve form -->
+      <div
+        id="retrieveForm"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to make your final declaration"
+        data-sign-in-text="Sign in to read your tax calculation again, confirm it is complete and correct, and file the return with HMRC."
+      >
+        <h2>Retrieve the calculation</h2>
+        <form id="itsaFinalDeclarationRetrieveForm" novalidate>
+          <div class="form-group">
+            <label for="nino">National Insurance number</label>
+            <p id="nino-hint" class="hint">
+              This is two letters, six numbers and a final letter, for example QQ 12 34 56 C. You can find it on your National Insurance
+              card, payslip or P60.
+            </p>
+            <input
+              type="text"
+              id="nino"
+              name="nino"
+              required
+              value=""
+              maxlength="13"
+              spellcheck="false"
+              autocapitalize="characters"
+              aria-describedby="nino-hint"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="taxYear">Tax year</label>
+            <p id="taxYear-hint" class="hint">Choose the tax year.</p>
+            <select id="taxYear" name="taxYear" required aria-describedby="taxYear-hint"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="calculationId">Calculation ID</label>
+            <p id="calculationId-hint" class="hint">
+              Filled in from the Tax calculation page after you request a final calculation. Enter it here if you started on this page.
+            </p>
+            <input type="text" id="calculationId" name="calculationId" required aria-describedby="calculationId-hint" />
+          </div>
+
+          <!-- Developer Test Scenario Section -->
+          <div id="developerSection" class="form-group" style="display: none">
+            <label for="testScenario">Test scenario (Developer/Sandbox only)</label>
+            <p id="testScenario-hint" class="hint">Test different HMRC sandbox scenarios for filing the final declaration</p>
+            <select id="testScenario" name="testScenario" aria-describedby="testScenario-hint" translate="no">
+              <option value="">Default (declaration succeeds)</option>
+              <option value="RECENT_SUBMISSIONS_EXIST">Recent submissions exist</option>
+              <option value="FINAL_DECLARATION_RECEIVED">Final declaration already received</option>
+            </select>
+            <div class="form-group">
+              <label for="calculationTestScenario">Calculation test scenario (Developer/Sandbox only)</label>
+              <p id="calculationTestScenario-hint" class="hint">The HMRC sandbox example returned when retrieving the calculation</p>
+              <select
+                id="calculationTestScenario"
+                name="calculationTestScenario"
+                aria-describedby="calculationTestScenario-hint"
+                translate="no"
+              >
+                <option value="">Default (a UK self-employment example)</option>
+                <option value="UK_SE_GIFTAID_EXAMPLE">UK self-employment with Gift Aid</option>
+                <option value="SCOT_SE_DIVIDENDS_EXAMPLE">Scottish self-employment with dividends</option>
+              </select>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="runFraudPreventionHeaderValidation" name="runFraudPreventionHeaderValidation" /><label
+                for="runFraudPreventionHeaderValidation"
+                >Validate fraud prevention headers</label
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="retrieveBtn" class="btn">Retrieve calculation</button>
+        </form>
+      </div>
+
+      <!-- Declaration form, shown after a successful retrieve -->
+      <div id="declarationContainer" class="results-container" style="display: none">
+        <div id="calculationDisclaimer" class="status-message status-warning">
+          <span
+            >This is an estimate based on the information you've submitted so far. HMRC produced this calculation, and it may change if you
+            submit more information.</span
+          >
+        </div>
+
+        <div id="calculationCopy"></div>
+        <div id="fieldKey"></div>
+
+        <h3>Businesses in this return</h3>
+        <p class="hint">
+          Every business HMRC counted in this calculation, so a business you have but HMRC did not count is a gap you can still fix before
+          you declare.
+        </p>
+        <div id="businessesList"></div>
+        <p id="taxLiabilityAdjustmentLine" class="hint"></p>
+        <div id="unclaimedLossWarning" class="status-message status-warning" style="display: none" role="alert">
+          <span
+            >A business above shows a loss with no claim recorded against it. Visit Losses and Claims before declaring if you meant to carry
+            it forward, sideways or back.</span
+          >
+        </div>
+
+        <div id="notReadyForDeclaration" class="status-message status-error" style="display: none" role="alert"></div>
+
+        <div id="declarationSection">
+          <div class="declaration-box">
+            <input type="checkbox" id="declarationTick" name="declarationTick" />
+            <label for="declarationTick">
+              I declare that the information and tax return I have submitted are (taken together) correct and complete to the best of my
+              knowledge. I understand that I may have to pay financial penalties and face prosecution if I give false information.
+            </label>
+          </div>
+          <p id="hmrcAssistUnacknowledged" class="hint" hidden>
+            HMRC Assist feedback was shown for this calculation and HMRC has not yet confirmed it was received. You can still submit.
+          </p>
+          <div id="submissionCost" class="submission-cost"></div>
+          <button type="button" id="submitDeclarationBtn" class="btn" disabled>Submit final declaration</button>
+        </div>
+      </div>
+
+      <div id="recentSubmissionsChanged" class="results-container" style="display: none">
+        <div class="status-message status-error" role="alert">
+          <span>A figure has changed since this calculation. Request a fresh calculation before declaring again.</span>
+        </div>
+        <a href="taxCalculation.html" class="btn">Request a fresh calculation</a>
+      </div>
+
+      <!-- Results Display -->
+      <div id="finalDeclarationResults" class="results-container" style="display: none">
+        <div id="declarationCopy"></div>
+        <div class="button-group">
+          <button type="button" id="newSearchBtn" class="secondary-button">Start again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/carried-identifiers.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../lib/hmrc-scope-check.js"></script>
+    <script type="module" src="../../lib/services/hmrc-service.js"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="../../widgets/submission-cost.js"></script>
+    <script src="../../widgets/hmrc-assist-messages.js"></script>
+    <script src="../../lib/money-format.js"></script>
+    <script src="../../lib/hmrc-field-table.js"></script>
+    <script src="../../lib/hmrc-sandbox-status.js"></script>
+    <script src="../../lib/guard-once.js"></script>
+    <script type="module" src="finalDeclaration.page.js"></script>
+  </body>
+</html>

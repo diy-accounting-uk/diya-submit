@@ -1,0 +1,580 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+
+<!-- @capability MCP-15 Explain the MCP connector and servers on the public site
+- **Use when:** checking or editing what the public site says about the hosted connector, the diya-gl MCP server and the submission MCP.
+- **Does:** web/public/mcp.html is a static page. It answers whether an AI assistant can file a VAT return, gives the hosted connector URL with the tools prod registers (PROD_HOSTED_TOOL_NAMES in mcp/lib/hosted-tools.js), and shows how to run the diya-gl and submission MCP servers from npm or Docker. Blocks tagged with an activity appear only where the catalogue lists it.
+- **Run:** no command; see Does and Entry
+- **Entry:** `web/public/mcp.html`
+- **Files:** web/public/mcp.html
+- **Keywords:** mcp.html, hosted connector, connector url, mcp tools, ai assistant vat return, public site
+@end-capability -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MTD VAT Return in ChatGPT, Claude or Gemini - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Work out an MTD VAT return from your bookkeeping in ChatGPT, Claude or Gemini with the DIY Accounting Submit connector, then file it yourself in your browser."
+    />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/mcp.html" />
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MTD VAT Return in ChatGPT, Claude or Gemini - DIY Accounting Submit" />
+    <meta
+      property="og:description"
+      content="Work out an MTD VAT return from your bookkeeping in ChatGPT, Claude or Gemini with the DIY Accounting Submit connector, then file it yourself in your browser."
+    />
+    <meta property="og:url" content="https://submit.diyaccounting.co.uk/mcp.html" />
+    <meta property="og:site_name" content="DIY Accounting" />
+    <meta property="og:image" content="https://submit.diyaccounting.co.uk/images/social/og-submit.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DIY Accounting Submit",
+            "item": "https://submit.diyaccounting.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MCP server",
+            "item": "https://submit.diyaccounting.co.uk/mcp.html"
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="submit.css" />
+    <script src="./lib/analytics.js"></script>
+    <script src="./lib/session-beacon.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="./">DIY Accounting Submit</a></p>
+      <h1>MCP server</h1>
+      <p class="subtitle">Work out a VAT return from your bookkeeping in an AI assistant</p>
+    </header>
+
+    <main id="mainContent">
+      <div class="feature-status-summary" data-feature-status="summary" hidden>
+        <p>
+          <strong>Status of each feature.</strong> Sandbox and preview features file nothing real.
+          <a href="mtd-calendar.html#availability">See the availability table</a>.
+        </p>
+        <ul data-feature-status-list="auto"></ul>
+      </div>
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div class="mcp-page">
+        <div class="mcp-intro">
+          <h2>Can an AI assistant file my VAT return?</h2>
+          <p>
+            Not through the hosted connector. It lets an assistant such as Claude open a DIYA-GL book you saved, work out the nine VAT
+            return boxes for a period, read your stored receipts and give you a link that opens the return, with the lines behind each box,
+            on diya-gl.co.uk. You check it there, then file it yourself on this site, in your browser.
+          </p>
+          <h2 id="file-a-vat-return">From the chat to a filed VAT return</h2>
+          <ol>
+            <li>Ask for the VAT return of a quarter. The assistant shows the nine boxes.</li>
+            <li>
+              Press See your records and file on the assistant's card, or open the link it gives. A link to a DIYA-GL book saved in your
+              account works for 15 minutes; ask again for a new one. For records you attached in an app that shows no card, the link opens
+              the VAT form with the figures only, so go to step 4.
+            </li>
+            <li>On diya-gl.co.uk, check the boxes and the lines behind them, then press File with DIY Accounting Submit.</li>
+            <li>
+              On the VAT form here, the panel at the top names the next step: sign in, get a pass, connect to HMRC, or check the return.
+              Your figures stay in the form through each one.
+            </li>
+            <li>Tick the declaration and press Submit VAT return.</li>
+          </ol>
+          <p>
+            If the sign-in does not open inside the Claude or ChatGPT app, press Copy the link on diya-gl.co.uk and open it in Safari,
+            Chrome or another browser. Anyone with that link can read the DIYA-GL book.
+          </p>
+          <h2 id="what-you-need">What you need first</h2>
+          <p>
+            The connector works out a VAT return or a company's accounts from your records. For those, you need the three things below.
+            <a href="#no-sign-in">Two tools</a> need no account and no records.
+          </p>
+          <ol>
+            <li>
+              A DIY Accounting Submit account. <a href="auth/login.html">Sign in or create one</a>; the assistant signs in with the same
+              account.
+            </li>
+            <li>
+              Your records, one of two ways. Attach them to the chat to file: a DIYA-GL book, a package zip or a spreadsheet workbook. The
+              connector works them out and saves nothing. Or keep them in your account with
+              <a href="bundles.html">Resident Pro</a>: a DIYA-GL book (one business's sales, purchases and bank lines) you save in
+              <a href="/accounting/">Accounting</a>, signed in with the same account. The tools that keep or change a book need Resident
+              Pro.
+            </li>
+            <li>The business registered for VAT, and the book holding the whole of the VAT quarter you want to work out.</li>
+          </ol>
+          <h2>What is MCP?</h2>
+          <p>The <strong>Model Context Protocol</strong> (MCP) is a standard way for an AI assistant to use another service.</p>
+          <p>
+            DIY Accounting offers three ways in: the hosted connector, which a chat client reaches with one URL; the diya-gl MCP server for
+            reading and editing a DIYA-GL book; and the submission MCP you run yourself for filing VAT returns<span
+              data-listed-activity="file-micro-entity-accounts"
+              hidden
+            >
+              and Companies House accounts</span
+            >. Every filing they make is one the web app can make too.
+          </p>
+        </div>
+
+        <div class="mcp-intro">
+          <span class="mcp-status mcp-status-available">Available now</span>
+          <h2>The hosted connector</h2>
+          <p>
+            The hosted connector gives a chat client your saved DIYA-GL books, the VAT, accounts and Company Tax Return figures worked out
+            from them, and links that open each form with the figures filled in, with nothing to install. It signs in with the same account
+            as the web app. Your DIYA-GL books are listed on <a href="records.html">Your records</a>.
+          </p>
+          <p>The connector URL is:</p>
+          <pre><code>https://submit.diyaccounting.co.uk/mcp</code></pre>
+          <h3>ChatGPT plugin</h3>
+          <p>
+            In ChatGPT, add the DIY Accounting Submit plugin from its listing:
+            <a href="https://chatgpt.com/plugins/plugin_asdk_app_6af90052c7f08191b817bdecceff0362" target="_blank" rel="noopener"
+              >chatgpt.com/plugins/plugin_asdk_app_6af90052c7f08191b817bdecceff0362</a
+            >. Sign in to your account when ChatGPT asks, then ask, for example, &ldquo;Work out my MTD VAT return for the quarter ended 30
+            June 2025.&rdquo;
+          </p>
+          <figure class="task-video">
+            <p>
+              Watch a builder ask ChatGPT for a VAT return, check it on diya-gl.co.uk and file it. The filing is recorded on a simulator
+              with a sample business, and no return is sent to HMRC.
+            </p>
+            <div class="video-frame">
+              <button
+                type="button"
+                class="video-facade"
+                data-video="assistant-vat-chatgpt"
+                data-video-title="VAT return in ChatGPT, filed by you"
+                aria-label="Play video: VAT return in ChatGPT, filed by you"
+              >
+                <img src="videos/posters/assistant-vat-chatgpt.jpg" alt="" loading="lazy" width="640" height="360" />
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p>
+              The same steps, with screenshots, are on the <a href="videos-hmrc-vat.html#assistant-vat-chatgpt">VAT videos</a> page. You can
+              also <a href="watch/assistant-vat-chatgpt">watch it on YouTube</a>.
+            </p>
+          </figure>
+          <h3>Add it in Claude</h3>
+          <p>This works in Claude on the web, in Claude Desktop, on mobile and in Cowork.</p>
+          <ol>
+            <li>Open Settings, then Connectors. On the web the page is <code>claude.ai/customize/connectors</code>.</li>
+            <li>Choose Add, then Add custom connector.</li>
+            <li>
+              Enter the name <code>DIY Accounting Submit</code> and the connector URL above, then choose Continue. Claude checks the server
+              and the sign-in settings.
+            </li>
+            <li>Keep the sign-in options Claude has chosen, then choose Add.</li>
+            <li>Choose Connect. Claude opens the page &ldquo;Allow access to DIY Accounting Submit&rdquo;. Choose Continue.</li>
+            <li>Sign in to your account. Claude returns to the connector page, which now shows Disconnect.</li>
+          </ol>
+          <p>
+            In a new chat, open the + menu, choose Connectors and check that DIY Accounting Submit is on. Then ask, for example, &ldquo;Work
+            out my MTD VAT return for the quarter ended 30 June 2025.&rdquo; Claude asks before it uses each tool. Choose Allow once, or
+            Always allow for a tool you trust. Claude shows the nine boxes of a VAT return as a card, with a button that
+            <a href="#file-a-vat-return">opens the return to check and file</a>.
+          </p>
+          <figure class="task-video">
+            <p>
+              Watch a builder ask Claude for a VAT return, check it on diya-gl.co.uk and file it. The filing is recorded on a simulator with
+              a sample business, and no return is sent to HMRC.
+            </p>
+            <div class="video-frame">
+              <button
+                type="button"
+                class="video-facade"
+                data-video="assistant-vat-claude"
+                data-video-title="VAT return in Claude, filed by you"
+                aria-label="Play video: VAT return in Claude, filed by you"
+              >
+                <img src="videos/posters/assistant-vat-claude.jpg" alt="" loading="lazy" width="640" height="360" />
+                <span class="video-facade-play" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p>
+              The same steps, with screenshots, are on the <a href="videos-hmrc-vat.html#assistant-vat-claude">VAT videos</a> page. You can
+              also <a href="watch/assistant-vat-claude">watch it on YouTube</a>.
+            </p>
+          </figure>
+          <p>In Claude Code, run:</p>
+          <pre><code>claude mcp add --transport http diya-submit https://submit.diyaccounting.co.uk/mcp</code></pre>
+          <p>Then run <code>/mcp</code> in Claude Code and choose the server to sign in.</p>
+          <h3>Add it in Gemini</h3>
+          <p>This works in Gemini on the web with a personal Google account.</p>
+          <ol>
+            <li>
+              Open Gemini, choose the settings gear at the foot of the sidebar, then Connected apps. The page is
+              <code>gemini.google.com/customize/connectors</code>.
+            </li>
+            <li>Choose + Custom. The dialog &ldquo;Connect to an MCP server&rdquo; opens.</li>
+            <li>Paste the connector URL above into MCP server URL, then choose Next.</li>
+            <li>Read the consent text in &ldquo;Connect this MCP server&rdquo; to its end, then choose Connect.</li>
+            <li>Google asks you to link your Google Account and the Diyaccounting account. Choose Continue.</li>
+            <li>Sign in to your account on the DIY Accounting Submit page.</li>
+            <li>
+              In &ldquo;Save your custom app&rdquo;, keep the name <code>DIY Accounting Submit</code>. It lists the sixty-one tools under
+              Available actions. Choose Connect.
+            </li>
+          </ol>
+          <p>
+            The connector now shows under Custom apps. In a new chat, ask &ldquo;Work out my MTD VAT return for the quarter ended 30 June
+            2025.&rdquo; Gemini asks which DIYA-GL book to use, then shows the nine boxes.
+          </p>
+          <h3 id="no-sign-in">Two tools that need no sign-in</h3>
+          <ul>
+            <li>
+              <code>company_filing_deadlines</code> gives the dates a UK company's next accounts and confirmation statement are due, from
+              the Companies House public register. Ask, for example, &ldquo;When are the accounts of company 00006400 due?&rdquo;
+            </li>
+            <li>
+              <code>mtd_start_date</code> gives the date Making Tax Digital for Income Tax starts for a sole trader or landlord. Ask, for
+              example, &ldquo;I am a landlord with &pound;40,000 of rent in 2025-26. When does Making Tax Digital for Income Tax start for
+              me?&rdquo; It checks the date only: the connector files nothing for Income Tax.
+            </li>
+          </ul>
+          <p>Every other tool needs your account.</p>
+          <h3>Tools</h3>
+          <p>The connector has sixty-one tools. It does not reach HMRC and it files nothing.</p>
+          <dl>
+            <dt><code>list_books</code></dt>
+            <dd>List the DIYA-GL books saved in your account, most recently updated first.</dd>
+            <dt><code>open_book</code></dt>
+            <dd>
+              Open a saved DIYA-GL book by its id. It gives the link that opens the book in the DIYA-GL app, then the product, the period
+              covered and the book's checks.
+            </dd>
+            <dt><code>derive_vat_return</code></dt>
+            <dd>The nine VAT return boxes for one period of the open book, or of records you attach, with the lines that fed them.</dd>
+            <dt><code>prepare_vat_return</code></dt>
+            <dd>
+              The same figures for one period, with a link that opens them on diya-gl.co.uk, with the lines behind each box and the button
+              to file. For attached records in an app that shows no card, or a DIYA-GL book too large to open from the card, the link opens
+              the VAT form on this site with the figures filled in. It saves nothing from attached records. The assistant files nothing.
+            </dd>
+            <dt><code>list_vat_receipts</code>, <code>get_vat_receipt</code></dt>
+            <dd>List the VAT receipts Submit stored for your account, and read one.</dd>
+            <dt><code>company_filing_deadlines</code></dt>
+            <dd>When a company's next accounts and confirmation statement are due, from the Companies House public register.</dd>
+            <dt><code>derive_micro_entity_accounts</code>, <code>derive_small_company_accounts</code></dt>
+            <dd>The figures a company's micro-entity or small company accounts take, from the open DIYA-GL book.</dd>
+            <dt><code>derive_company_tax_return</code></dt>
+            <dd>The figures a Company Tax Return (CT600) takes, from the open DIYA-GL book of a company.</dd>
+            <dt><code>list_accounts_receipts</code></dt>
+            <dd>List the accounts filings Submit stored for your account, accepted and rejected.</dd>
+            <dt><code>prepare_micro_entity_accounts</code>, <code>prepare_small_company_accounts</code></dt>
+            <dd>
+              A link that opens the micro-entity or small company accounts form on this site with the figures from the open DIYA-GL book, or
+              from records you attach, filled in. You look up the company, check the figures and file there.
+            </dd>
+            <dt><code>prepare_company_tax_return</code></dt>
+            <dd>A link that opens the Company Tax Return form on this site with the figures from the open DIYA-GL book filled in.</dd>
+            <dt><code>report</code>, <code>trial_balance</code>, <code>checks</code></dt>
+            <dd>
+              The open DIYA-GL book's profit and loss account, balance sheet, tax and VAT figures; a company's trial balance; and every book
+              check with the lines that fail it. The figures and the trial balance can be taken as at a past day, with the expected lines
+              marked.
+            </dd>
+            <dt><code>lines</code>, <code>chart</code>, <code>book</code></dt>
+            <dd>The book's lines, filtered and grouped; its chart of accounts; and its period, business, tax settings and registers.</dd>
+            <dt><code>ledger</code></dt>
+            <dd>
+              One ledger report of the open DIYA-GL book: an account's ledger with its running balance, a day book or the cash book, a
+              customer's or supplier's statement, the top customers or suppliers, spending by account, aged debtors or creditors by days
+              past due, what each project cost for a grant or an R&amp;D claim, or the cash flow by month with how many months the cash will
+              last; and for a company, the key figures (gross margin, overheads, debtor and creditor days) or the budget or forecast set
+              against what was posted.
+            </dd>
+            <dt><code>directors_loan</code>, <code>dividend_reserves</code></dt>
+            <dd>
+              A company's directors' loan account with its running balance, the s455 tax on loans still owed at the year end, and whether a
+              loan is a taxable benefit; and each dividend set against the reserves the company had on the day it was declared.
+            </dd>
+            <dt><code>month_end_status</code></dt>
+            <dd>
+              Whether the open DIYA-GL book is ready to close a month, bank account by bank account: a statement still to import, a
+              difference from the bank's balance, or expected lines to make again.
+            </dd>
+            <dt><code>pack</code></dt>
+            <dd>
+              A pack built from the open DIYA-GL book for someone the business hands it to: each VAT and Company Tax Return box traced to
+              its entries and documents, the year-end handover for an accountant, or what a lender, an insurer or a buyer asks for.
+            </dd>
+            <dt>
+              <code>add_sale_line</code>, <code>add_purchase_line</code>, <code>add_bank_line</code>, <code>add_payroll_line</code>,
+              <code>change_line</code>, <code>change_payroll_line</code>, <code>remove_line</code>
+            </dt>
+            <dd>
+              Record a sale, a purchase, a bank line or a payslip in the open DIYA-GL book, correct a line or a payslip, or remove a line
+              with the reason for it. Each change is saved in your account as a new version of the book.
+            </dd>
+            <dt><code>add_journal_entry</code></dt>
+            <dd>
+              Record a balanced journal entry in the open DIYA-GL book. An entry marked as an accrual or a prepayment reverses on the day
+              after the period end, so the next year's invoice is counted in full.
+            </dd>
+            <dt><code>reverse_entry</code></dt>
+            <dd>
+              Reverse an entry in the open DIYA-GL book, with the reason. The entry stays and a mirror line takes its effect out; a sale or
+              a purchase reverses as a credit note.
+            </dd>
+            <dt><code>import_statement</code></dt>
+            <dd>
+              Read a bank statement file (CSV, OFX, QIF, MT940, camt.053 or Excel) into the open DIYA-GL book. Rows the book already holds
+              are left out, the balances are checked, and the new lines come in proposed, only when the balances agree. Each import is
+              logged in the book, and the book is saved as a new version.
+            </dd>
+            <dt><code>add_bank_lines</code></dt>
+            <dd>
+              Add the lines of a bank statement your assistant has read from a screenshot, a PDF or a pasted page, with the statement's
+              opening and closing balances. Nothing is added when the balances do not agree or a line is already in the DIYA-GL book;
+              otherwise the lines come in proposed, the import is logged, and the book is saved as a new version.
+            </dd>
+            <dt><code>set_statement_balance</code></dt>
+            <dd>
+              Record the balance a bank statement shows for one of the book's bank accounts. Every DIYA-GL book stores it; a company's book
+              also checks its bank lines against it.
+            </dd>
+            <dt><code>set_dividend</code>, <code>set_members</code>, <code>set_charges</code></dt>
+            <dd>Set a company's dividend, its register of members or its register of charges, each saved as a new version of the book.</dd>
+            <dt><code>set_partners</code></dt>
+            <dd>
+              Set the partners of a partnership or the members of an LLP: each one's profit share, salary, interest on capital and opening
+              capital and current accounts, saved as a new version of the book. A partner's personal tax details in the book stay as they
+              are; you enter them outside the chat.
+            </dd>
+            <dt><code>undo_book_change</code></dt>
+            <dd>Puts back the version before a change, saved as a new version too.</dd>
+            <dt><code>new_book</code>, <code>roll_forward</code>, <code>new_book_from_register</code></dt>
+            <dd>
+              Start a new DIYA-GL book: an empty one for a new business, next year's from the open one, or a company's next year from the
+              Companies House register and its last filed accounts. Each is saved in your account as a new book.
+            </dd>
+            <dt><code>get_filed_accounts</code>, <code>new_book_from_companies_house</code></dt>
+            <dd>
+              Read the accounts a company has filed at Companies House, and start the DIYA-GL book of its next year from them, with a link
+              that opens it in the DIYA-GL app.
+            </dd>
+            <dt><code>upload_book_link</code>, <code>download_book_link</code></dt>
+            <dd>
+              A link to <a href="records.html">Your records</a>, where you upload a spreadsheet or package zip as a DIYA-GL book, or
+              download the open book as a spreadsheet or a file.
+            </dd>
+            <dt><code>open_book_link</code></dt>
+            <dd>A link that opens a saved DIYA-GL book in the DIYA-GL app on diya-gl.co.uk. It stops working after fifteen minutes.</dd>
+            <dt><code>look_up_rule</code></dt>
+            <dd>A tax rule, rate or deadline with the gov.uk page that states it.</dd>
+            <dt><code>mtd_start_date</code></dt>
+            <dd>
+              The date Making Tax Digital for Income Tax applies from, for a sole trader's or landlord's income in one tax year, with the
+              gov.uk page that states the rule. It takes the income you give and saves nothing.
+            </dd>
+            <dt><code>find_help</code>, <code>book_format</code></dt>
+            <dd>
+              The page of the guide, this page or the knowledge base that answers a question; and the fields of a DIYA-GL book or the CT600
+              box map.
+            </dd>
+            <dt><code>connect_source</code>, <code>pull_source</code></dt>
+            <dd>
+              Check the Stripe or PayPal account you connected on the <a href="settings.html#sources">Settings</a> page, and read its
+              records for a period into the open DIYA-GL book as the statement of one of its bank accounts, saved as a new version of the
+              book. You give the key or the app's secret on that page, never in the chat.
+            </dd>
+            <dt><code>book_inbox_address</code>, <code>attach_document</code></dt>
+            <dd>
+              The open DIYA-GL book's own email address: files attached to mail you send or forward to it are kept beside the book. Then
+              attach one of them, or a file you give in the chat, to the line it supports, saved as a new version of the book.
+            </dd>
+            <dt><code>start_tutorial</code>, <code>tutorial_step</code>, <code>check_tutorial_step</code></dt>
+            <dd>
+              Learn bookkeeping on a sample DIYA-GL book: a made-up business's records that file nothing live. Start a tutorial step, read
+              what it asks you to enter, and check your entries; the check says what to change. With Resident Pro the sample book is saved
+              in your account. Without it, nothing is saved and the assistant carries the sample records from one step to the next.
+            </dd>
+          </dl>
+          <p>
+            Open the link in your browser, check the figures, tick the declaration and file the return there. Nothing reaches HMRC until you
+            do.
+          </p>
+          <h3 id="help">Get help with the connector</h3>
+          <p>
+            Write to <a href="mailto:support@diyaccounting.co.uk">support@diyaccounting.co.uk</a>. Say which assistant you use, what you
+            asked it and what the tool answered.
+          </p>
+        </div>
+
+        <div class="mcp-intro">
+          <span class="mcp-status mcp-status-available">Available now</span>
+          <h2>The diya-gl MCP server</h2>
+          <p>
+            <code>diya-gl-mcp</code> reads and edits a diya-gl book &mdash; the small set of files behind a DIY Accounting Spreadsheets
+            workbook &mdash; from an MCP client such as Claude Desktop or Claude Code. It comes from the
+            <a href="https://spreadsheets.diyaccounting.co.uk/" target="_blank" rel="noopener">DIY Accounting Spreadsheets</a> product, in
+            the <code>@diy-accounting-uk/diya-gl</code> npm package.
+          </p>
+          <p>Install it:</p>
+          <pre><code>npm install -g @diy-accounting-uk/diya-gl</code></pre>
+          <p>Run it:</p>
+          <pre><code>diya-gl mcp</code></pre>
+          <p>Point an MCP client at <code>diya-gl-mcp</code> (or <code>diya-gl mcp</code>) with no arguments. Four tools:</p>
+          <dl>
+            <dt><code>extract_book</code></dt>
+            <dd>Loads a workbook or package zip into a book, its computed report, and its checks and warnings.</dd>
+            <dt><code>report</code></dt>
+            <dd>Works out the figures, report sections and compliance checks for the book that is loaded.</dd>
+            <dt><code>edit_lines</code></dt>
+            <dd>Applies one named change to the book's transaction lines and returns the recalculated figures.</dd>
+            <dt><code>save_workbook</code></dt>
+            <dd>Writes the book back out as a workbook, a package zip, a diya-gl zip, or a JSON file.</dd>
+          </dl>
+        </div>
+
+        <div class="mcp-intro">
+          <span class="mcp-status mcp-status-available">Available now</span>
+          <h2>The submission MCP on your computer</h2>
+          <p>
+            The submission MCP takes a customer's DIYA-GL book and files the VAT return to HMRC<span
+              data-listed-activity="file-micro-entity-accounts"
+              hidden
+            >
+              and the micro-entity accounts to Companies House</span
+            >. It works out the figures a filing needs, shows them for confirmation, and only then sends the filing.<span
+              data-listed-activity="self-employed"
+              hidden
+            >
+              It also works out the Self Employment quarterly update and annual submission figures for Income Tax (MTD).</span
+            >
+          </p>
+          <h3>Run it from npm</h3>
+          <p>It needs Node.js 24 or later. Run it without installing:</p>
+          <pre><code>npx @diy-accounting-uk/diya-submit</code></pre>
+          <h3>Run it from Docker</h3>
+          <p>The image runs the same server over stdin and stdout, so a client starts it with <code>docker run -i</code>:</p>
+          <pre><code>docker run -i --rm ghcr.io/diy-accounting-uk/diya-submit-mcp</code></pre>
+          <h3>Connect a client</h3>
+          <p>
+            Add the server to an MCP client such as Claude Desktop or Claude Code. For the npm package the client's configuration entry is:
+          </p>
+          <pre><code id="mcpClientConfig">{
+  "mcpServers": {
+    "diya-submit": {
+      "command": "npx",
+      "args": ["-y", "@diy-accounting-uk/diya-submit"],
+      "env": {
+        "DIYA_SUBMIT_BASE_URL": "https://submit.diyaccounting.co.uk",
+        "DIYA_SUBMIT_AUTH_DOMAIN": "prod-auth.diyaccounting.co.uk",
+        "DIYA_SUBMIT_MCP_CLIENT_ID": "5gpesn0rvb5vidtupcrgakq6tg"
+      }
+    }
+  }
+}</code></pre>
+          <p>
+            For the Docker image, set <code>"command": "docker"</code> and
+            <code
+              >"args": ["run", "-i", "--rm", "-e", "DIYA_SUBMIT_BASE_URL", "-e", "DIYA_SUBMIT_AUTH_DOMAIN", "-e",
+              "DIYA_SUBMIT_MCP_CLIENT_ID", "ghcr.io/diy-accounting-uk/diya-submit-mcp"]</code
+            >
+            with the same <code>env</code> block.
+          </p>
+          <h3>Sign in</h3>
+          <p>
+            Ask the client to run <code>sign_in</code>. It opens the same sign-in page the web app uses, catches the answer on a local
+            address, and keeps a refresh token in <code>~/.config/diya-submit/credentials.json</code> readable only by you. Run
+            <code>sign_out</code> to revoke it. HMRC's own grant stays a browser step, and a Companies House authentication code is passed
+            on the one call that files and is not stored. In the Docker image the credentials file lives inside the container, so mount a
+            volume at <code>/home/node/.config/diya-submit</code> to keep the sign-in between runs.
+          </p>
+          <h3>Tools</h3>
+          <dl>
+            <dt><code>open_book</code>, <code>save_book</code></dt>
+            <dd>Open a book from a file or from your account, and save it back in any of the four formats.</dd>
+            <dt><code>list_vat_obligations</code></dt>
+            <dd>The open and fulfilled VAT obligations HMRC holds for a business.</dd>
+            <dt><code>derive_vat_return</code></dt>
+            <dd>The nine VAT return boxes for a period, with the lines that fed each box.</dd>
+            <dt><code>submit_vat_return</code>, <code>get_vat_receipt</code></dt>
+            <dd>File the VAT return from the boxes of the open DIYA-GL book, once you confirm them, and fetch the stored receipt.</dd>
+            <div data-listed-activity="file-micro-entity-accounts" hidden>
+              <dt><code>derive_micro_entity_accounts</code></dt>
+              <dd>The seven micro-entity balance sheet figures for the current and prior year.</dd>
+              <dt>
+                <code>render_micro_entity_accounts_sandbox</code>, <code>submit_micro_entity_accounts_sandbox</code>,
+                <code>poll_submission</code>
+              </dt>
+              <dd>Render the filing, file confirmed accounts with Companies House, and check the filing's outcome.</dd>
+            </div>
+            <div data-listed-activity="file-revised-accounts" hidden>
+              <dt><code>revision</code> on the accounts tools</dt>
+              <dd>
+                Files revised accounts that replace accounts already filed for the same period, saying what was wrong and what changed. Its
+                <code>revisesReceipt</code> names the receipt of the accepted accounts it revises, which Submit checks.
+              </dd>
+            </div>
+            <div data-listed-activity="start-company-books" hidden>
+              <dt><code>get_filed_accounts</code>, <code>new_book_from_companies_house</code></dt>
+              <dd>
+                Read the accounts a company has filed at Companies House, and start the DIYA-GL book of its next year from them, with its
+                directors and, once you type the company authentication code, its shareholders.
+              </dd>
+            </div>
+            <div data-listed-activity="self-employed" hidden>
+              <dt><code>derive_itsa_quarterly_update</code>, <code>derive_itsa_annual_submission</code></dt>
+              <dd>The Self Employment figures for one quarter and for the year, from a self-employed book.</dd>
+            </div>
+          </dl>
+          <p>
+            A submit tool takes the figures the derive tool returned, never a book, so you see and approve the figures before anything
+            reaches HMRC or Companies House.
+          </p>
+        </div>
+
+        <div class="mcp-links">
+          <h2>About MCP</h2>
+          <p>The Model Context Protocol is an open-source standard maintained by the community.</p>
+          <a class="btn btn-secondary" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener"
+            >Visit modelcontextprotocol.io</a
+          >
+          <p><a class="link-target" href="videos.html">Watch the walkthrough videos</a></p>
+        </div>
+      </div>
+      <p class="tools-link">More free tools are on the <a href="tools.html">Tools</a> page.</p>
+    </main>
+
+    <footer></footer>
+
+    <script src="widgets/page-chrome.js"></script>
+    <script src="lib/env-loader.js"></script>
+    <script type="module" src="submit.js"></script>
+    <script src="developer-mode.js"></script>
+    <script src="lib/toml-parser.js"></script>
+    <script src="widgets/feature-status.js"></script>
+    <script src="widgets/entitlement-status.js"></script>
+    <script src="widgets/listed-content.js"></script>
+    <script src="widgets/auth-status.js"></script>
+    <script src="widgets/status-messages.js"></script>
+    <script type="module" src="widgets/task-page-video.js"></script>
+    <script type="module" src="widgets/view-source-link.js"></script>
+  </body>
+</html>

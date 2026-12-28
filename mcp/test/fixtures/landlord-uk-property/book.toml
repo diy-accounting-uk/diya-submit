@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+[documentInfo]
+entriesType = "journal"
+language = "en"
+creationDate = 2026-04-06
+periodCoveredStart = 2025-04-06
+periodCoveredEnd = 2026-04-05
+defaultCurrency = "GBP"
+entriesComment = "A landlord's book: rent, expenses, adjustments and allowances for UK property"
+
+[entityInformation]
+organizationIdentifier = "Hollis Lettings"
+organizationDescription = "Lettings of homes and a shop"
+taxAuthorityIdentifier = "HMRC"
+"diya-gl:product" = "SelfEmployed"
+"diya-gl:vatRegistered" = false
+"diya-gl:basisOfAccounting" = "cash"
+"diya-gl:nino" = "EF112233B"
+
+[accounts.sales."4100"]
+accountMainDescription = "Rent received"
+"diya-gl:ukPropertyField" = "income.periodAmount"
+
+[accounts.sales."4101"]
+accountMainDescription = "Lease premium"
+"diya-gl:ukPropertyField" = "income.premiumsOfLeaseGrant"
+
+[accounts.sales."4103"]
+accountMainDescription = "Other property income"
+"diya-gl:ukPropertyField" = "income.otherIncome"
+
+[accounts.sales."4106"]
+accountMainDescription = "Private use"
+"diya-gl:ukPropertyField" = "adjustments.privateUseAdjustment"
+
+[accounts.sales."4107"]
+accountMainDescription = "Balancing charge"
+"diya-gl:ukPropertyField" = "adjustments.balancingCharge"
+
+[accounts.purchases."6501"]
+accountMainDescription = "Repairs"
+"diya-gl:ukPropertyField" = "expenses.repairsAndMaintenance"
+
+[accounts.purchases."6507"]
+accountMainDescription = "Sundries"
+"diya-gl:ukPropertyField" = "expenses.other"
+
+[accounts.purchases."6504"]
+accountMainDescription = "Letting agent"
+"diya-gl:ukPropertyField" = "expenses.professionalFees"
+
+[accounts.purchases."6510"]
+accountMainDescription = "New appliances"
+"diya-gl:ukPropertyField" = "allowances.costOfReplacingDomesticItems"
+
+[accounts.purchases."6511"]
+accountMainDescription = "Shop boiler"
+"diya-gl:ukPropertyField" = "allowances.annualInvestmentAllowance"

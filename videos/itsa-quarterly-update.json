@@ -1,0 +1,618 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "itsa-quarterly-update",
+  "title": "From business details to a quarterly update with HMRC",
+  "description": "A signed-in walk through Making Tax Digital for Income Tax: sign in, take out Resident Pro, ask HMRC which businesses and quarterly obligations sit against a National Insurance number, then fill a quarterly update from a DIYA-GL book and file it.",
+  "auth": "user",
+  "pages": [
+    "web/public/index.html",
+    "web/public/auth/login.html",
+    "web/public/bundles.html",
+    "web/public/hmrc/itsa/dashboard.html",
+    "web/public/hmrc/itsa/obligations.html",
+    "web/public/hmrc/itsa/selfEmploymentPeriod.html"
+  ],
+  "hmrcServices": ["mtd-vat", "mtd-income-tax"],
+  "environments": ["simulator"],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 2,
+  "fps": 30,
+  "pacing": {
+    "perCharMs": 90,
+    "betweenActionsMs": 700,
+    "aroundMotionMs": 600,
+    "minResidualMs": 150,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 15,
+    "minMs": 1500,
+    "fadeMs": 250,
+    "safeArea": {
+      "topPct": 5,
+      "bottomPct": 5,
+      "sidePct": 12.5
+    }
+  },
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
+  "finalHoldMs": 4000,
+  "scenes": [
+    {
+      "id": "home",
+      "chapter": "Home",
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/",
+          "waitFor": "#mainContent"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        }
+      ],
+      "offCamera": true
+    },
+    {
+      "id": "sign-in",
+      "chapter": "Sign in",
+      "steps": [
+        {
+          "action": "click",
+          "target": "a.login-link"
+        },
+        {
+          "action": "login"
+        },
+        {
+          "action": "consent"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        }
+      ],
+      "offCamera": true
+    },
+    {
+      "id": "subscription",
+      "chapter": "Resident Pro",
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Bundles"
+          }
+        },
+        {
+          "action": "ensureBundle",
+          "bundle": "Resident Pro",
+          "testPass": true
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Activities"
+          }
+        },
+        {
+          "action": "await",
+          "until": "button:has-text('Self Assessment (HMRC, sandbox)')",
+          "label": "Waiting for the subscription to unlock the activity"
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ],
+      "offCamera": true
+    },
+    {
+      "id": "business-details",
+      "chapter": "Which businesses?",
+      "still": true,
+      "steps": [
+        {
+          "action": "caption",
+          "text": "This is recorded on a local simulator of HMRC. It is not a live filing.",
+          "headline": "A simulator, not a live filing",
+          "keyWord": "simulator",
+          "instruction": "Read the notice at the top of the page: nothing you send reaches your real HMRC record."
+        },
+        {
+          "action": "caption",
+          "text": "You are already signed in. See the full sign-in walkthrough in our sign-in video.",
+          "holdMs": 1200,
+          "headline": "Already signed in",
+          "keyWord": "signed",
+          "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first."
+        },
+        {
+          "action": "callToAction"
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Self Assessment (HMRC, sandbox)"
+          },
+          "expectsNavigation": true,
+          "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
+          "headline": "One dashboard for MTD",
+          "keyWord": "dashboard",
+          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
+        },
+        {
+          "action": "await",
+          "until": "#businessPickerForm",
+          "label": "Opening the ITSA dashboard"
+        },
+        {
+          "action": "type",
+          "target": "#nino",
+          "text": "{{hmrcNino}}",
+          "clear": true,
+          "secret": true,
+          "caption": "Type the National Insurance number HMRC asks for.",
+          "headline": "Enter your NI number",
+          "keyWord": "NI",
+          "instruction": "Enter your National Insurance number."
+        },
+        {
+          "action": "click",
+          "target": "#findBusinessesBtn",
+          "expectsNavigation": true,
+          "caption": "Ask HMRC which businesses it holds against that number.",
+          "headline": "Ask HMRC for businesses",
+          "keyWord": "businesses",
+          "instruction": "Choose Find my businesses to ask HMRC for the businesses behind that number."
+        },
+        {
+          "action": "hmrcAuthorise",
+          "caption": "See the full HMRC access walkthrough in our HMRC authorisation video.",
+          "headline": "Grant access, faster",
+          "keyWord": "faster",
+          "timeoutMs": 60000,
+          "fastForward": true
+        },
+        {
+          "action": "await",
+          "until": "#businessPickerResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000,
+          "caption": "HMRC answers with every business behind this Self Assessment.",
+          "headline": "HMRC lists your businesses",
+          "keyWord": "businesses",
+          "instruction": "Read the businesses that HMRC lists."
+        },
+        {
+          "action": "point",
+          "target": "#businessPickerList",
+          "caption": "Each business carries an ID. Every later filing needs it.",
+          "headline": "Note each business ID",
+          "keyWord": "ID",
+          "dwellMs": 600,
+          "instruction": "Note the business ID beside each business; every later filing needs it."
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        {
+          "action": "still",
+          "name": "itsa-businesses"
+        },
+        {
+          "action": "hold",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "id": "obligations",
+      "chapter": "What's due?",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Go to Obligations"
+          },
+          "caption": "Obligations groups the open and fulfilled quarters by business.",
+          "headline": "See quarters by business",
+          "keyWord": "quarters",
+          "instruction": "Choose Go to obligations."
+        },
+        {
+          "action": "await",
+          "until": "#itsaObligationsForm",
+          "label": "Opening the obligations form"
+        },
+        {
+          "action": "type",
+          "target": "#nino",
+          "text": "{{hmrcNino}}",
+          "clear": true,
+          "secret": true,
+          "caption": "The same National Insurance number, every business.",
+          "headline": "Same NI number",
+          "keyWord": "NI",
+          "instruction": "Enter the same National Insurance number."
+        },
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "caption": "The read:self-assessment access from before still counts.",
+          "headline": "Same access still counts",
+          "keyWord": "access",
+          "instruction": "Choose Retrieve obligations; the permission you gave already covers it."
+        },
+        {
+          "action": "await",
+          "until": "#obligationsResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000,
+          "caption": "HMRC answers with each quarter's due date and status.",
+          "headline": "Due dates and status",
+          "keyWord": "status",
+          "instruction": "Read each quarter's due date and status in the obligations table."
+        },
+        {
+          "action": "scroll",
+          "target": "#obligationsTable"
+        },
+        {
+          "action": "hold",
+          "ms": 1000
+        },
+        {
+          "action": "point",
+          "target": "#obligationsTable",
+          "caption": "Open means a quarterly update is still owed.",
+          "headline": "Open means still owed",
+          "keyWord": "Open",
+          "dwellMs": 600,
+          "instruction": "Find the quarters with status Open; each is a quarterly update you still owe."
+        },
+        {
+          "action": "hold",
+          "ms": 2000
+        },
+        {
+          "action": "still",
+          "name": "itsa-obligations"
+        },
+        {
+          "action": "hold",
+          "ms": 1000
+        }
+      ]
+    },
+    {
+      "id": "quarterly-update-form",
+      "chapter": "File a quarterly update",
+      "still": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/hmrc/itsa/dashboard.html",
+          "waitFor": "#businessPickerForm",
+          "caption": "Back to the dashboard to open the filing form.",
+          "headline": "Back to the dashboard",
+          "keyWord": "dashboard",
+          "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard."
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Go to File a Quarterly Update"
+          },
+          "caption": "This is the form an open quarter is filed on.",
+          "headline": "File the open quarter",
+          "keyWord": "quarter",
+          "instruction": "Check that this is the form that files the open quarter."
+        },
+        {
+          "action": "await",
+          "until": "#itsaSelfEmploymentPeriodForm",
+          "label": "Opening the quarterly update form"
+        },
+        {
+          "action": "type",
+          "target": "#nino",
+          "text": "{{hmrcNino}}",
+          "clear": true,
+          "secret": true,
+          "caption": "The National Insurance number carries over.",
+          "headline": "NI number carries over",
+          "keyWord": "NI",
+          "instruction": "Check that the National Insurance number is the one you entered before."
+        },
+        {
+          "action": "point",
+          "target": "#businessId",
+          "dwellMs": 500,
+          "caption": "The business you picked carries over with its ID.",
+          "headline": "Same business ID",
+          "keyWord": "ID",
+          "instruction": "Check that Business ID is the business you picked from HMRC's list."
+        },
+        {
+          "action": "select",
+          "target": "#taxYear",
+          "value": "2024-25",
+          "caption": "Then the tax year this quarter falls in.",
+          "headline": "Choose the tax year",
+          "keyWord": "year",
+          "instruction": "Choose the Tax year of the quarter."
+        },
+        {
+          "action": "fill",
+          "target": "#periodStartDate",
+          "value": "2024-07-06"
+        },
+        {
+          "action": "fill",
+          "target": "#periodEndDate",
+          "value": "2024-10-05"
+        },
+        {
+          "scrollTo": "#booksImport",
+          "action": "dropFile",
+          "target": "#booksImportDrop",
+          "file": "videos/books/hill-street-builders-2024-25.json",
+          "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
+          "headline": "Load your records",
+          "keyWord": "records",
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
+        },
+        {
+          "action": "await",
+          "until": "#booksImportStatus:has-text('hill-street-builders-2024-25.json'):not(:has-text('Reading'))",
+          "label": "Reading the book",
+          "timeoutMs": 30000,
+          "caption": "The income and expenses fill from the book.",
+          "headline": "Filled from your records",
+          "keyWord": "records",
+          "instruction": "Read the status line that says the figures are filled from your book."
+        },
+        {
+          "scrollTo": "#turnover",
+          "action": "point",
+          "target": "#turnover",
+          "dwellMs": 700,
+          "caption": "The quarter's sales. You type no figure here.",
+          "headline": "Sales from the book",
+          "keyWord": "Sales",
+          "instruction": "Check the turnover against your records."
+        },
+        {
+          "action": "point",
+          "target": "#costOfGoods",
+          "dwellMs": 700,
+          "caption": "Materials, wages and the other costs come from the same book.",
+          "headline": "Costs from the book",
+          "keyWord": "Costs",
+          "instruction": "Check each expense against your records."
+        },
+        {
+          "action": "still",
+          "name": "itsa-quarterly-update-form"
+        },
+        {
+          "action": "point",
+          "target": "#submitBtn",
+          "dwellMs": 600,
+          "caption": "Press File quarterly update to check it first.",
+          "headline": "Check before you file",
+          "keyWord": "Check",
+          "instruction": "Choose File quarterly update. The check page opens."
+        },
+        {
+          "action": "click",
+          "target": "#submitBtn"
+        },
+        {
+          "scrollTo": "#checkPage",
+          "action": "await",
+          "until": "#itsaCheckHeading",
+          "label": "Opening the check page",
+          "caption": "The check page: nothing has gone to HMRC yet.",
+          "headline": "Nothing is sent yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the check page. HMRC gets nothing until you file from it."
+        },
+        {
+          "scrollTo": "#checkPage .review-table",
+          "action": "point",
+          "target": "#checkPage .review-table",
+          "dwellMs": 900,
+          "caption": "Each figure, and the part of your records it came from.",
+          "headline": "Where each figure came from",
+          "keyWord": "figure",
+          "instruction": "Check each figure and where in your records it came from."
+        },
+        {
+          "scrollTo": "#checkPage .send-step",
+          "action": "click",
+          "target": "#itsaCheckConfirmation",
+          "caption": "Confirm that the figures match your records.",
+          "headline": "Confirm the figures",
+          "keyWord": "Confirm",
+          "instruction": "Tick the box to confirm that the figures match your records."
+        },
+        {
+          "action": "click",
+          "target": "#itsaCheckFileBtn",
+          "caption": "File it with HMRC.",
+          "headline": "File the quarter",
+          "keyWord": "File",
+          "instruction": "Choose File quarterly update on the check page."
+        },
+        {
+          "action": "await",
+          "until": "#selfEmploymentPeriodResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000,
+          "caption": "HMRC accepts the quarterly update.",
+          "headline": "HMRC accepts the quarter",
+          "keyWord": "accepts",
+          "instruction": "Read the result to check that HMRC accepted the quarterly update."
+        },
+        {
+          "action": "scroll",
+          "target": "#selfEmploymentPeriodResults"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        },
+        {
+          "action": "point",
+          "target": "#selfEmploymentPeriodResults .receipt-item strong:text-is(\"Period\")",
+          "caption": "The result shows the period and the HMRC reference.",
+          "headline": "The period and HMRC's reference",
+          "keyWord": "period",
+          "dwellMs": 600,
+          "instruction": "Check the period and note the HMRC reference on the result."
+        },
+        {
+          "action": "rest"
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "action": "still",
+          "name": "itsa-quarterly-update-filed"
+        },
+        {
+          "action": "hold",
+          "ms": 1200
+        }
+      ]
+    },
+    {
+      "id": "period-record",
+      "chapter": "The record of the quarter",
+      "still": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/hmrc/itsa/selfEmploymentPeriodView.html",
+          "waitFor": "#itsaSelfEmploymentPeriodViewForm",
+          "caption": "Open the quarter you filed to read its record.",
+          "headline": "Read the record back",
+          "keyWord": "record",
+          "instruction": "Choose Go to view a period summary, then look up the quarter you filed."
+        },
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "type",
+          "target": "#nino",
+          "text": "{{hmrcNino}}",
+          "clear": true,
+          "secret": true
+        },
+        {
+          "action": "select",
+          "target": "#taxYear",
+          "value": "2024-25"
+        },
+        {
+          "action": "fill",
+          "target": "#periodId",
+          "value": "2024-07-06_2024-10-05"
+        },
+        {
+          "action": "hold",
+          "ms": 400
+        },
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "caption": "Retrieve the period summary from HMRC.",
+          "headline": "Retrieve the record",
+          "keyWord": "Retrieve",
+          "instruction": "Choose Retrieve period summary."
+        },
+        {
+          "action": "await",
+          "until": "#periodViewResults .customer-copy-header",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000
+        },
+        {
+          "action": "point",
+          "scrollTo": "#periodDetails .customer-copy-header",
+          "target": "#periodDetails .customer-copy-header",
+          "caption": "The record shows its period ID, its status and the date it was retrieved.",
+          "headline": "Number, status and date",
+          "keyWord": "status",
+          "dwellMs": 600,
+          "instruction": "Read the period ID, status and date retrieved at the top of the record."
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "action": "point",
+          "scrollTo": "#periodDetails .customer-copy-section",
+          "target": "#periodDetails .customer-copy-section",
+          "caption": "Below it, the income and expenses HMRC holds for the quarter.",
+          "headline": "The totals HMRC holds",
+          "keyWord": "totals",
+          "dwellMs": 600,
+          "instruction": "Check the quarter's income and expenses in the record below its heading."
+        },
+        {
+          "action": "rest"
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "action": "hold",
+          "ms": 800
+        },
+        {
+          "action": "still",
+          "name": "itsa-quarterly-update-record"
+        },
+        {
+          "action": "hold",
+          "ms": 1200
+        },
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
+      ]
+    }
+  ]
+}

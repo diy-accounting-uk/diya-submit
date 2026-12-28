@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<!--
+  AWS_PROFILE below is the diya-submit-prod SSO profile, which cannot refresh itself unattended.
+  When the SSO token has expired, the Telegram publish step fails and this job exits non-zero
+  (see scripts/fraud-header-email-check.js). The check has still read the HMRC email and
+  written the month's JSON record; only the alert failed to reach Telegram. Fix: run
+  `aws sso login --sso-session diyaccounting`, then run the script by hand:
+    node scripts/fraud-header-email-check.js
+  Log: ~/Library/Logs/co.uk.diyaccounting.submit.fraud-header-check.log
+-->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>co.uk.diyaccounting.submit.fraud-header-check</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/node</string>
+		<string>scripts/fraud-header-email-check.js</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>REPLACE_WITH_REPO_PATH</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>AWS_PROFILE</key>
+		<string>diya-submit-prod</string>
+		<key>ACTIVITY_BUS_NAME</key>
+		<string>prod-activity-bus</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict>
+			<key>Day</key>
+			<integer>5</integer>
+			<key>Hour</key>
+			<integer>9</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+		<dict>
+			<key>Day</key>
+			<integer>12</integer>
+			<key>Hour</key>
+			<integer>9</integer>
+			<key>Minute</key>
+			<integer>0</integer>
+		</dict>
+	</array>
+	<key>StandardOutPath</key>
+	<string>/Users/USERNAME/Library/Logs/co.uk.diyaccounting.submit.fraud-header-check.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/USERNAME/Library/Logs/co.uk.diyaccounting.submit.fraud-header-check.log</string>
+</dict>
+</plist>

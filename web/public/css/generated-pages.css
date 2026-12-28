@@ -1,0 +1,414 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* Source quotes, the MTD calendar and the rates tables (generated pages) */
+.source-quote {
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--c-canvas);
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-control);
+  font-size: var(--step--1);
+  color: var(--c-ink-muted);
+}
+
+.source-quote:not(:last-child) {
+  margin-bottom: var(--space-3);
+}
+
+.source-quote p {
+  margin: 0 0 var(--space-1);
+}
+
+.source-quote footer {
+  overflow-wrap: anywhere;
+}
+
+.retrieved {
+  color: var(--c-ink-muted);
+  white-space: nowrap;
+}
+
+.calendar {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+main ol.calendar {
+  padding-left: 0;
+}
+
+.calendar-entry {
+  border-left: 4px solid var(--c-brand);
+  padding: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.calendar-entry h3 {
+  margin: 0 0 var(--space-1);
+}
+
+.calendar-date {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--c-ink-muted);
+  font-weight: var(--weight-text);
+}
+
+.deadline-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: var(--space-2) 0;
+}
+
+.deadline-table caption,
+.rates-table caption {
+  display: table-caption;
+  caption-side: top;
+  text-align: left;
+  font-weight: var(--weight-strong);
+  color: var(--c-ink);
+  font-size: var(--step-0);
+  margin-bottom: var(--space-1);
+}
+
+.deadline-table th,
+.deadline-table td {
+  border-bottom: 1px solid var(--c-rule-subtle);
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.deadline-table thead th {
+  border-bottom: 2px solid var(--c-rule);
+}
+
+/* A table of three or four columns keeps every header in view on a phone. */
+@media (max-width: 600px) {
+  .deadline-table:not(.stacked-table) th,
+  .deadline-table:not(.stacked-table) td {
+    padding: var(--space-1);
+    font-size: var(--step--1);
+  }
+}
+
+@media (max-width: 600px) {
+  .stacked-table,
+  .stacked-table tbody,
+  .stacked-table tr,
+  .stacked-table th,
+  .stacked-table td {
+    display: block;
+  }
+
+  .stacked-table thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .stacked-table tr {
+    border: 1px solid var(--c-rule-subtle);
+    border-radius: var(--radius-control);
+    margin-bottom: var(--space-2);
+  }
+
+  .stacked-table th,
+  .stacked-table td {
+    border: 0;
+  }
+
+  .stacked-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: var(--weight-strong);
+  }
+}
+
+/* Eight columns fit the card at desktop width without a hidden column: the cells keep a narrow side
+   padding there, and the full padding where the table stacks. */
+.availability-table th,
+.availability-table td {
+  padding: var(--space-1);
+}
+
+@media (min-width: 601px) {
+  .availability-table th,
+  .availability-table td {
+    padding: var(--space-1) 2px;
+  }
+}
+
+/* The Welsh cells carry HMRC's Welsh term with the English after it ("cynhyrchu (production)") and run
+   longer than the English, so at desktop width the Welsh table takes the smaller step to keep its eight
+   columns to a few words a line. The English table keeps the body size. */
+@media (min-width: 601px) {
+  html[lang="cy"] .availability-table th,
+  html[lang="cy"] .availability-table td {
+    font-size: var(--step--1);
+  }
+}
+
+/* Availability cells: the state shades the cell; a production cell also carries a tick after its text. */
+.avail-production {
+  background-color: var(--c-ok-tint);
+}
+
+.avail-preview {
+  background-color: var(--c-warn-tint);
+}
+
+.avail-sandbox {
+  background-color: var(--c-sandbox-tint);
+}
+
+.avail-not-offered {
+  background-color: var(--c-unavailable-tint);
+}
+
+.avail-production::after {
+  content: "\2713" / "";
+  color: var(--c-ok);
+  font-weight: var(--weight-strong);
+  margin-inline-start: var(--space-1);
+}
+
+.rates-table-scroll {
+  overflow-x: auto;
+  margin-bottom: var(--space-5);
+}
+
+.rates-table {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+
+.rates-table th,
+.rates-table td {
+  border-bottom: 1px solid var(--c-rule-subtle);
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rates-table thead th {
+  border-bottom: 2px solid var(--c-rule);
+}
+
+.rate-sources {
+  padding-left: var(--space-5);
+}
+
+.rate-sources li {
+  margin-bottom: var(--space-4);
+}
+
+#ratesCalculator [hidden],
+#ratesResults [hidden] {
+  display: none;
+}
+
+.rates-choice label {
+  display: inline;
+  font-weight: var(--weight-text);
+  margin-right: var(--space-4);
+}
+
+.rates-hint {
+  font-size: var(--step--1);
+  color: var(--c-ink-muted);
+  margin: 0 0 var(--space-4);
+}
+
+#ratesResults dl {
+  display: block;
+  margin: 0;
+}
+
+.rates-result {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--c-rule-subtle);
+  padding: var(--space-1) 0;
+}
+
+.rates-result dt,
+.rates-result dd {
+  margin: 0;
+}
+
+.rates-result dd {
+  font-weight: var(--weight-strong);
+  text-align: right;
+}
+
+/* Landing pages for each filing (build-filing-pages.mjs) */
+.filing-page .guide-steps-list {
+  padding: 0;
+}
+
+/* A step with no picture keeps its own height, at the top of its row, beside a step with one. */
+.filing-page .guide-step:not(:has(img)) {
+  align-self: start;
+}
+
+.filing-page .guide-step img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-control);
+}
+
+.filing-guides ul {
+  padding-left: var(--space-5);
+}
+
+/* A comparison row reads as one unit on a phone: the tool name leads, then its labelled cells. */
+@media (max-width: 600px) {
+  .compare-table td:first-child {
+    font-weight: var(--weight-strong);
+    padding-bottom: 0;
+  }
+
+  .compare-table td {
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-1);
+  }
+}
+
+/* Company filing deadlines lookup (company-filing-deadlines.html) */
+#companyLookupForm button {
+  margin-top: var(--space-3);
+}
+
+#companyMatches ul {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+#companyMatches li + li {
+  margin-top: var(--space-2);
+}
+
+/* Income Tax scope checker (mtd-income-tax-checker.html and its framed copy) */
+#itsaCheckerForm .btn {
+  margin-top: var(--space-4);
+}
+
+#itsaCheckerResult {
+  margin-top: var(--space-5);
+}
+
+.filing-page pre {
+  white-space: pre;
+}
+
+/* The tools page: one card for each tool */
+.tool-cards {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+}
+
+.tool-cards li {
+  border: 1px solid var(--c-rule);
+  border-radius: var(--radius-cell);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.tool-cards h3 {
+  font-size: var(--step-1);
+  margin: 0 0 var(--space-2);
+}
+
+.tool-cards p {
+  margin: 0;
+}
+
+/* The price and due date at the top of a how-to page, and the links to its sections */
+.page-facts {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+}
+
+.page-facts li {
+  margin: 0 0 var(--space-1);
+}
+
+.page-toc {
+  margin-top: var(--space-3);
+  font-size: var(--step--1);
+}
+
+.page-toc-title {
+  margin: 0 0 var(--space-1);
+  font-weight: var(--weight-strong);
+}
+
+.page-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* The row gap spaces the wrapped links; main's `li + li` margin would drop every link after the first. */
+.page-toc li + li {
+  margin-top: 0;
+}
+
+/* On a phone each link has a press area 44px tall. */
+@media (max-width: 600px) {
+  .page-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* A task page's poster has its words in the left 600 of 1280 px (build-video-thumbnails.mjs) and a
+   screenshot of the page on the right; the play button sits on the screenshot, clear of the words. */
+.task-video .video-facade-play {
+  left: 73.4%;
+}
+
+/* The links of one calendar cell are a list; on a phone each link has a press area 44px tall. */
+.cell-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .cell-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* The box around a wide table scrolls and takes focus, so the table inside it does not scroll again. */
+.table-scroll > table:not(.stacked-table, [hidden]) {
+  display: table;
+  overflow: visible;
+  background: none;
+}
+
+/* Under 40rem the rates tables stack (operator-dashboard.css); wider, they keep their table layout. */
+@media (min-width: 40.01rem) {
+  .rates-table-scroll > table {
+    display: table;
+    overflow: visible;
+    background: none;
+  }
+}

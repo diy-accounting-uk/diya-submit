@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# actionlint configuration
+# https://github.com/rhysd/actionlint/blob/main/docs/config.md
+
+self-hosted-runner:
+  labels: []
+
+# Configuration variables used in workflows (from GitHub repository settings)
+config-variables:
+  - AWS_CERTIFICATE_ARN
+  - ROOT_HOSTED_ZONE_ID
+  - AWS_HOSTED_ZONE_NAME
+  - COGNITO_USER_POOL_ARN
+  - COGNITO_CLIENT_ID
+  - GATEWAY_ACCOUNT_ID
+  - GATEWAY_ACTIONS_ROLE_ARN
+  - GATEWAY_DEPLOY_ROLE_ARN
+  - GATEWAY_CERTIFICATE_ARN
+  - SPREADSHEETS_ACCOUNT_ID
+  - SPREADSHEETS_ACTIONS_ROLE_ARN
+  - SPREADSHEETS_DEPLOY_ROLE_ARN
+  - SPREADSHEETS_CERTIFICATE_ARN
+  - SUBMIT_ACCOUNT_ID
+  - SUBMIT_LAKE_ACCOUNT_ID
+  - SUBMIT_ACTIONS_ROLE_ARN
+  - SUBMIT_ALARM_TRIAGE_ROLE_ARN
+  - SUBMIT_DEPLOY_ROLE_ARN
+  - SUBMIT_CERTIFICATE_ARN
+  - SUBMIT_HOLDING_CERTIFICATE_ARN
+  - SUBMIT_DEVELOPER_CERTIFICATE_ARN
+  - SUBMIT_MARKETING_CERTIFICATE_ARN
+  - SUBMIT_REGIONAL_CERTIFICATE_ARN
+  - SUBMIT_GA4_MEASUREMENT_ID
+  - GOOGLE_DRIVE_PICKER_API_KEY
+  - SUBMIT_COMPANY_BOOK_ID
+  - SUBMIT_COMPANY_BOOK_OWNER_PREFIX
+  - SUBMIT_OPERATOR_NOTIFY_EMAIL
+  - OPS_APP_ID
+  - OPS_APP_INSTALLATION_ID
+  - PAYPAL_CLIENT_ID
+  - AGENT_APP_ID
+  - SYNTHETIC_OPERATOR_EMAILS
+  - SYNTHETIC_FAMILY_AFFILIATE_EMAILS
+
+  - TEST_COMPANIES_HOUSE_USER_ID
+  - ROOT_ACCOUNT_ID
+  - ROOT_ACTIONS_ROLE_ARN
+  - ROOT_DEPLOY_ROLE_ARN
+
+# Ignore patterns (regex)
+# - Shellcheck informational warnings that don't affect workflow execution
+# - Type mismatch false positives for quoted 'true'/'false' string values
+ignore:
+  - 'SC2001'
+  - 'SC2002'
+  - 'SC2015'
+  - 'SC2016'
+  - 'SC2076'
+  - 'SC2086'
+  - 'SC2129'
+  - 'SC2155'
+  - 'SC2207'
+  - 'bool value cannot be assigned'

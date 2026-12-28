@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-45 Manage AWS Secrets Manager entries and rotation tags
+# - **Use when:** a secret's value or rotation date needs checking or listing.
+# - **Does:** manage-secrets.yml lists and checks secrets for an environment, including the format of the user-sub-hash salt. It never prints a secret value. put-secret-with-rotation-tag.sh writes or updates a secret and stamps a rotated-at tag only when the value changes. Otherwise every environment deploy would rewrite every secret's rotation tag regardless of change.
+# - **Run:** `gh workflow run manage-secrets.yml -f action=<list|check|check-salt|check-rotation> -f environment-name=<ci|prod>`
+# - **Entry:** `scripts/put-secret-with-rotation-tag.sh`
+# - **Files:** .github/workflows/manage-secrets.yml, scripts/put-secret-with-rotation-tag.sh, secrets-rotation.toml
+# - **Keywords:** secrets manager, rotation tag, manage-secrets workflow, rotated-at, salt secret
+# - **Related:** OPS-43, OPS-10, OPS-165
+# @end-capability
+
+#
+# Creates or updates a Secrets Manager secret and stamps it with a rotated-at tag,
+# so the tag reflects the last time the value changed rather than the last time
+# deploy-environment.yml ran. An unchanged value writes nothing, so the secret keeps
+# its version id, which EdgeStack's origin header reference names. Never prints the
+# secret value.
+#
+# Usage: scripts/put-secret-with-rotation-tag.sh <secret-name> <secret-value> [create-arg ...]
+#   <secret-name>   e.g. ci/submit/hmrc/client_secret
+#   <secret-value>  the value to write
+#   [create-arg ...] extra arguments passed to `aws secretsmanager create-secret`
+#                     only, when the secret does not exist yet (e.g. --description,
+#                     --tags for purpose/criticality tags beyond rotated-at)
+#
+# Requires AWS credentials already assumed for the target account.
+
+set -euo pipefail
+
+SECRET_NAME="${1:?Usage: put-secret-with-rotation-tag.sh <secret-name> <secret-value> [create-arg ...]}"
+if [ -z "${2:-}" ]; then
+  echo "::error::No value for $SECRET_NAME: the GitHub secret or variable that holds it is empty or not set." >&2
+  exit 1
+fi
+NEW_VALUE="$2"
+shift 2
+REGION="${AWS_REGION:-eu-west-2}"
+ROTATED_AT="$(date -u +%Y-%m-%d)"
+
+if aws secretsmanager describe-secret --secret-id "$SECRET_NAME" --region "$REGION" >/dev/null 2>&1; then
+  # A command substitution drops the line ends at the end of its output, and a PEM ends with one. The full stop keeps
+  # them, and goes with the line end that the CLI adds.
+  CURRENT_VALUE=$(aws secretsmanager get-secret-value --secret-id "$SECRET_NAME" \
+    --query 'SecretString' --output text --region "$REGION" 2>/dev/null && printf .) || CURRENT_VALUE=""
+  CURRENT_VALUE="${CURRENT_VALUE%$'\n'.}"
+
+  if [ "$CURRENT_VALUE" != "$NEW_VALUE" ]; then
+    echo "Secret $SECRET_NAME value changed, updating and stamping rotated-at=$ROTATED_AT"
+    aws secretsmanager update-secret --secret-id "$SECRET_NAME" --secret-string "$NEW_VALUE" \
+      --region "$REGION" >/dev/null
+    aws secretsmanager tag-resource --secret-id "$SECRET_NAME" \
+      --tags "Key=rotated-at,Value=$ROTATED_AT" --region "$REGION"
+  else
+    echo "Secret $SECRET_NAME value unchanged, leaving rotated-at alone"
+  fi
+else
+  echo "Creating secret $SECRET_NAME"
+  aws secretsmanager create-secret --name "$SECRET_NAME" --secret-string "$NEW_VALUE" \
+    --region "$REGION" "$@" >/dev/null
+  echo "Secret $SECRET_NAME created, stamping rotated-at=$ROTATED_AT"
+  aws secretsmanager tag-resource --secret-id "$SECRET_NAME" \
+    --tags "Key=rotated-at,Value=$ROTATED_AT" --region "$REGION"
+fi

@@ -1,0 +1,336 @@
+<!-- cy/index.html -->
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<!-- Built by scripts/build-welsh-pages.mjs from index.html and i18n/cy.toml: edit those and run npm run build:welsh. -->
+<html lang="cy">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ffeilio Ffurflenni TAW a Chyfrifon Cwmni - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ffeiliwch Ffurflenni TAW gyda CThEF a chyfrifon cwmni gyda Thŷ’r Cwmnïau o’ch taenlen. Mae Ffurflenni TAW yn costio £0.99 y mis neu £9.99 y flwyddyn."
+      data-i18n-content="index.description"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/cy/index.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/index.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/" />
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ffeilio Ffurflenni TAW a Chyfrifon Cwmni - DIY Accounting Submit" data-i18n-content="index.title" />
+    <meta
+      property="og:description"
+      content="Ffeiliwch Ffurflenni TAW gyda CThEF a chyfrifon cwmni gyda Thŷ’r Cwmnïau o’ch taenlen. Mae Ffurflenni TAW yn costio £0.99 y mis neu £9.99 y flwyddyn."
+      data-i18n-content="index.description"
+    />
+    <meta property="og:url" content="https://submit.diyaccounting.co.uk/cy/index.html" />
+    <meta property="og:site_name" content="DIY Accounting" />
+    <meta property="og:image" content="https://submit.diyaccounting.co.uk/images/social/og-submit.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="../submit.css" />
+    <!-- The cookie banner, the largest paint on a first visit, waits for submit.js and every module it imports. -->
+    <link rel="modulepreload" href="../submit.js" />
+    <link rel="modulepreload" href="../lib/utils/jwt-utils.js" />
+    <link rel="modulepreload" href="../lib/utils/crypto-utils.js" />
+    <link rel="modulepreload" href="../lib/utils/storage-utils.js" />
+    <link rel="modulepreload" href="../lib/utils/dom-utils.js" />
+    <link rel="modulepreload" href="../lib/bundles-href.js" />
+    <link rel="modulepreload" href="../lib/utils/correlation-utils.js" />
+    <link rel="modulepreload" href="../lib/services/viewer-settings.js" />
+    <link rel="modulepreload" href="../lib/utils/visitor-kind.js" />
+    <link rel="modulepreload" href="../lib/utils/status-bubble.js" />
+    <link rel="modulepreload" href="../lib/services/auth-service.js" />
+    <link rel="modulepreload" href="../lib/filing-failure.js" />
+    <link rel="modulepreload" href="../lib/services/api-client.js" />
+    <link rel="modulepreload" href="../lib/services/hmrc-service.js" />
+    <link rel="modulepreload" href="../lib/services/hmrc-write.js" />
+    <link rel="modulepreload" href="../lib/services/catalog-service.js" />
+    <link rel="modulepreload" href="../lib/services/catalogue-aggregates.js" />
+    <link rel="modulepreload" href="../lib/services/companies-house-service.js" />
+    <link rel="modulepreload" href="../lib/services/json-answer.js" />
+    <link rel="modulepreload" href="../lib/services/companies-house-filing-service.js" />
+    <link rel="modulepreload" href="../lib/services/companies-house-confirmation-service.js" />
+    <link rel="modulepreload" href="../lib/services/companies-house-psc-verification-service.js" />
+    <link rel="modulepreload" href="../lib/services/companies-house-form-service.js" />
+    <link rel="modulepreload" href="../lib/companies-house-forms.js" />
+    <link rel="modulepreload" href="../lib/services/hmrc-ct-return-service.js" />
+    <link rel="modulepreload" href="../lib/services/companies-house-error-messages.js" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DIY Accounting Submit",
+        "url": "https://submit.diyaccounting.co.uk",
+        "description": "Submit UK VAT returns to HMRC under Making Tax Digital (MTD). Secure VAT submission tool for DIY Accounting spreadsheet users.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "GBP",
+          "description": "Try it free: sign in and request a day pass on the Bundles page. It gives you 3 tokens for 24 hours, enough for 3 VAT returns."
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "DIY Accounting Limited",
+          "url": "https://diyaccounting.co.uk"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "DIY Accounting Limited",
+        "legalName": "DIY Accounting Limited",
+        "url": "https://diyaccounting.co.uk",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37 Sutherland Avenue",
+          "addressLocality": "Leeds",
+          "postalCode": "LS8 1BY",
+          "addressCountry": "GB"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "Companies House company number",
+          "value": "06846849"
+        },
+        "sameAs": [
+          "https://find-and-update.company-information.service.gov.uk/company/06846849",
+          "https://www.youtube.com/@DIYAccountingSubmit",
+          "https://github.com/diy-accounting-uk",
+          "https://www.npmjs.com/package/@diy-accounting-uk/diya-submit",
+          "https://www.npmjs.com/package/@diy-accounting-uk/diya-gl",
+          "https://www.wikidata.org/wiki/Q142144452"
+        ]
+      }
+    </script>
+    <script src="../lib/analytics.js"></script>
+    <script src="../lib/session-beacon.js"></script>
+    <!-- HEAD-prefetch scripts to prime API Gateway/Lambda and authorizers to reduce cold-start impact -->
+    <!--script async src="../prefetch/prefetch-bundle-head.js"></script-->
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Neidio i’r prif gynnwys</a>
+    <header>
+      <p class="chrome-fallback"><a href="index.html">DIY Accounting Submit</a></p>
+      <h1 data-i18n="index.heading">Ffeiliwch Ffurflenni TAW a chyfrifon cwmni o’ch taenlen</h1>
+      <p class="subtitle" id="homeIntro" data-i18n="index.intro">
+        Ffeiliwch Ffurflenni TAW a Ffurflenni Treth y Cwmni gyda CThEF, a chyfrifon a datganiadau cadarnhau gyda Thŷ’r Cwmnïau, o’ch taenlen
+        eich hun. Mae Ffurflenni TAW yn costio £0.99 y mis neu £9.99 y flwyddyn. Rhowch gynnig arni am ddim: mewngofnodwch a gofynnwch am
+        docyn diwrnod ar y dudalen <a href="bundles.html">Bundles</a>. Mae’n rhoi 3 chredyd (tokens) i chi am 24 awr, digon ar gyfer 3
+        Ffurflen TAW. Mae pob ffeilio yn defnyddio 1 credyd.
+      </p>
+    </header>
+
+    <main id="mainContent">
+      <div
+        id="feedbackEngagementBanner"
+        class="feedback-banner"
+        role="complementary"
+        aria-label="Rhannu adborth"
+        data-i18n-aria-label="index.feedback-label"
+        hidden
+      >
+        <span id="feedbackEngagementMessage"></span>
+        <button type="button" id="feedbackEngagementBtn" class="btn btn-small" data-i18n="index.feedback-button">
+          Rwy’n fodlon rhannu adborth
+        </button>
+        <button
+          type="button"
+          id="feedbackDismissBtn"
+          class="link-button"
+          aria-label="Cau’r neges am adborth"
+          data-i18n-aria-label="index.feedback-dismiss"
+        >
+          &#x2715;
+        </button>
+      </div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div class="form-container">
+        <div id="dynamicActivities" class="reserve-viewport-height">
+          <!-- generated:home-activities:start -->
+          <!-- generated:home-activities:end -->
+        </div>
+      </div>
+
+      <nav class="filing-guides" aria-label="Sut i ffeilio" data-i18n-aria-label="index.how-label">
+        <h2 data-i18n="index.how-heading">Sut i ffeilio</h2>
+        <ul>
+          <li data-i18n="index.how-vat"><a href="../vat-return-from-a-spreadsheet.html">Ffurflen TAW o daenlen</a> (yn Saesneg)</li>
+          <li data-i18n="index.how-micro"><a href="../micro-entity-accounts.html">Cyfrifon micro-endid</a> (yn Saesneg)</li>
+          <li data-i18n="index.how-small"><a href="../small-company-accounts.html">Cyfrifon cwmni bach</a> (yn Saesneg)</li>
+          <li data-i18n="index.how-dormant"><a href="../dormant-company-accounts.html">Cyfrifon cwmni segur</a> (yn Saesneg)</li>
+          <li data-i18n="index.how-confirmation"><a href="../confirmation-statement.html">Datganiad cadarnhau</a> (yn Saesneg)</li>
+        </ul>
+        <p class="tools-link" data-i18n="index.how-tools">
+          Mae gwirwyr, cyfrifianellau a thablau ar y dudalen <a href="tools.html">Offer</a>.
+        </p>
+      </nav>
+
+      <p class="hint" data-listed-activity="due-list" data-i18n="index.due-list" hidden>
+        <a href="due.html">Gweld popeth sy’n ddyledus</a>: ffeilio eich cwmnïau a’ch rhwymedigaethau CThEF, mewn un rhestr.
+      </p>
+
+      <p class="hint" data-i18n="index.get-started"><a href="get-started.html">Newydd i Submit? Darllenwch sut i ddechrau arni.</a></p>
+
+      <div class="feature-status-summary" data-feature-status="summary" hidden>
+        <p data-i18n="index.status">
+          <strong>Statws pob nodwedd.</strong> Nid yw nodweddion prawf (sandbox) a rhagolwg (preview) yn ffeilio dim byd go iawn.
+          <a href="mtd-calendar.html#availability">Gweld y tabl argaeledd</a>.
+        </p>
+        <ul id="featureStatusList"></ul>
+      </div>
+
+      <aside
+        class="proof-note"
+        aria-label="DIY Accounting, y cwmni y tu ôl i Submit, wedi’i raddio’n 5.0 o 9 adolygiad Google"
+        data-i18n-aria-label="index.reviews-label"
+      >
+        <p data-i18n="index.reviews">
+          <span class="proof-stars" role="img" aria-label="5 allan o 5 seren">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <strong>5.0</strong>
+          <a href="https://maps.app.goo.gl/a9vQaci6xLU6v2Gr7" target="_blank" rel="noopener">9 adolygiad o DIY Accounting ar Google</a>
+        </p>
+        <p data-i18n="index.reviews-featuredcustomers">
+          <a href="https://www.featuredcustomers.com/vendor/diy-accounting" target="_blank" rel="noopener"
+            >4.8 allan o 5 i DIY Accounting ar FeaturedCustomers</a
+          >
+        </p>
+        <p data-i18n="index.reviews-megalaunch">
+          <a href="https://megalaun.ch/" target="_blank" rel="noopener">Wedi'i gynnwys ar MegaLaunch</a>
+        </p>
+      </aside>
+
+      <aside class="proof-note" aria-label="Teclyn chwilio meddalwedd CThEF" data-i18n-aria-label="index.finder-label">
+        <p data-i18n="index.finder">
+          Mae DIY Accounting Submit wedi’i restru ar declyn chwilio swyddogol CThEF am feddalwedd Troi Treth yn Ddigidol ar gyfer TAW.
+          <a href="https://www.tax.service.gov.uk/making-tax-digital-software" target="_blank" rel="noopener"
+            >Chwiliwch am DIY Accounting</a
+          >
+          ar y teclyn i wirio drosoch eich hun.
+        </p>
+      </aside>
+      <section class="welsh-offer" aria-labelledby="welshOfferHeading" data-welsh-offer>
+        <h2 id="welshOfferHeading">Submit yn Gymraeg</h2>
+        <p>Dyma’r hyn y mae Submit yn ei gynnig yn Gymraeg. Dewiswch ‘Cymraeg’ ar frig unrhyw dudalen, ac mae Submit yn cofio’ch dewis.</p>
+        <ul>
+          <li>
+            Tudalennau’r wefan: <a href="get-started.html">dechrau arni</a>, <a href="bundles.html">Bundles</a>,
+            <a href="pass.html">defnyddio tocyn</a>, <a href="tools.html">offer</a>, <a href="mtd-calendar.html">calendr MTD</a>,
+            <a href="rates.html">cyfraddau a lwfansau</a>, <a href="spreadsheets.html">taenlenni</a> a
+            <a href="auth/login.html">mewngofnodi</a>.
+          </li>
+          <li>
+            TAW gyda CThEF: <a href="hmrc/vat/submitVat.html">cyflwyno Ffurflen TAW</a>,
+            <a href="hmrc/vat/vatObligations.html">rhwymedigaethau TAW</a>, <a href="hmrc/vat/vatLiabilities.html">rhwymedigaethau talu</a>,
+            <a href="hmrc/vat/vatPayments.html">taliadau</a>, <a href="hmrc/vat/vatPenalties.html">cosbau</a>,
+            <a href="hmrc/vat/viewVatReturn.html">bwrw golwg dros Ffurflen TAW</a> a’ch <a href="hmrc/receipt/receipts.html">derbynebau</a>.
+          </li>
+          <li>
+            Tŷ’r Cwmnïau: <a href="companies-house/companySearch.html">chwilio am gwmni</a>, y
+            <a href="companies-house/watchList.html">rhestr wylio</a>, <a href="companies-house/filings.html">eich ffeilio</a>,
+            <a href="companies-house/fileMicroEntityAccounts.html">cyfrifon micro-endid</a>,
+            <a href="companies-house/fileSmallCompanyAccounts.html">cyfrifon cwmni bach</a>, y
+            <a href="companies-house/fileConfirmationStatement.html">datganiad cadarnhau</a>, y
+            <a href="companies-house/changeRegisteredOffice.html">swyddfa gofrestredig</a> a’r
+            <a href="companies-house/changeRegisteredEmail.html">cyfeiriad e-bost cofrestredig</a>.
+          </li>
+          <li>
+            Gwybodaeth am y wefan: y <a href="help.html">cymorth a’r cwestiynau cyffredin</a>, y
+            <a href="privacy.html">polisi preifatrwydd</a>, y <a href="terms.html">telerau defnyddio</a> a’r
+            <a href="accessibility.html">datganiad hygyrchedd</a>.
+          </li>
+        </ul>
+        <p>
+          Gallwch ysgrifennu atom yn Gymraeg yn <a href="mailto:support@diyaccounting.co.uk">support@diyaccounting.co.uk</a>. Rydym yn ateb
+          yn Saesneg am y tro.
+        </p>
+      </section>
+      <aside class="welsh-services" aria-labelledby="welshServicesHeading" data-welsh-services>
+        <h2 id="welshServicesHeading">Gwasanaethau Cymraeg CThEF</h2>
+        <p>
+          Mae sgriniau a negeseuon ar-lein CThEF ar gael yn Gymraeg. Pan fydd Submit yn eich anfon i CThEF i fewngofnodi, dewiswch ‘Cymraeg’
+          ar dudalen CThEF.
+        </p>
+        <p>
+          Llinell gymorth Gymraeg CThEF ar gyfer Treth Incwm, Hunanasesiad, Yswiriant Gwladol a TWE:
+          <a href="tel:+443002001900">0300 200 1900</a>. Ar gyfer TAW, tollau ac ecséis: <a href="tel:+443002003705">0300 200 3705</a>.
+          Mae’r ddwy linell ar agor o ddydd Llun i ddydd Gwener, 8:30am i 5pm, ac ar gau ar wyliau banc.
+        </p>
+        <p>
+          <a href="https://www.gov.uk/find-hmrc-contacts/treth-incwm-hunanasesiad-a-mwy"
+            >Llinell gymorth Gymraeg Treth Incwm, Hunanasesiad a mwy ar GOV.UK</a
+          >
+        </p>
+        <p>
+          <a href="https://www.gov.uk/find-hmrc-contacts/ymholiadau-taw-tollau-ac-ecseis"
+            >Llinell gymorth Gymraeg TAW, tollau ac ecséis ar GOV.UK</a
+          >
+        </p>
+        <p class="welsh-services-note">
+          Cyfieithiad o’n tudalen Saesneg yw’r dudalen hon. Mae rhannau o Submit, a’r testun y mae CThEF yn ei anfon yn ôl, yn Saesneg.
+        </p>
+      </aside>
+    </main>
+
+    <template id="pageText">
+      <span data-i18n="index.rt-login-note">Mae angen cyfrif a Bundle ar gyfer y gweithgareddau hyn.</span>
+      <span data-i18n="index.rt-none">Nid oes gweithgareddau ar gael. Gofynnwch am Bundles ychwanegol i gael mwy o nodweddion.</span>
+      <span data-i18n="index.rt-error">Gwall wrth lwytho’r gweithgareddau. Adnewyddwch y dudalen.</span>
+      <span data-i18n="index.rt-unavailable">Methu llwytho’r gweithgareddau. Rhowch gynnig arall arni nes ymlaen.</span>
+      <span data-i18n="index.rt-bundles-unread"
+        >Nid oedd modd darllen eich bwndeli, felly efallai fod y rhestr hon yn gadael allan weithgareddau sydd gennych. Ail-lwythwch y
+        dudalen i roi cynnig arall arni.</span
+      >
+      <span data-i18n="index.rt-insufficient">Dim digon o gredyd</span>
+      <span data-i18n="index.rt-tokens-link">Gweld eich credydau (tokens) a sut i gael rhagor ar y dudalen Bundles</span>
+      <span data-i18n="index.rt-expired">Wedi dod i ben</span>
+      <span data-i18n="index.rt-requires">Angen</span>
+      <span data-i18n="index.rt-or">neu</span>
+      <span data-i18n="index.rt-sending">Yn anfon...</span>
+      <span data-i18n="index.rt-thanks">Diolch! Byddwn mewn cysylltiad cyn bo hir.</span>
+      <span data-i18n="index.rt-retry">Rhowch gynnig arall arni</span>
+      <span data-i18n="index.rt-status-production">Cynhyrchu</span>
+      <span data-i18n="index.rt-status-sandbox">Prawf</span>
+      <span data-i18n="index.rt-status-preview">Rhagolwg</span>
+      <span data-i18n="index.rt-meaning-production">at ddefnydd go iawn</span>
+      <span data-i18n="index.rt-meaning-sandbox">yn erbyn gwasanaeth prawf</span>
+      <span data-i18n="index.rt-meaning-preview">gallwch roi cynnig ar y sgriniau, ac nid oes dim yn cael ei anfon</span>
+      <span data-i18n="index.rt-and">a</span>
+      <span data-i18n="index.rt-and-vowel">ac</span>
+    </template>
+
+    <footer></footer>
+
+    <script src="../lib/welsh-text.js"></script>
+    <script src="../widgets/page-chrome.js"></script>
+    <script src="../lib/env-loader.js"></script>
+    <script type="module" src="../submit.js"></script>
+    <script src="../developer-mode.js"></script>
+    <script src="../lib/request-cache.js"></script>
+    <script src="../lib/toml-parser.js"></script>
+    <script src="../lib/feature-flags.js"></script>
+    <script src="../widgets/feature-status.js"></script>
+    <script src="../widgets/entitlement-status.js"></script>
+    <script src="../widgets/auth-status.js"></script>
+    <script type="module" src="../widgets/view-source-link.js"></script>
+    <script src="../index.page.js"></script>
+    <script src="../widgets/listed-activity.js"></script>
+  </body>
+</html>

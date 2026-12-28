@@ -1,0 +1,247 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-159 Run the unit, system and browser test tiers in CI
+# - **Use when:** checking which unit, MCP, system, web unit and browser test jobs run for a push, and in what shape.
+# - **Does:** test-unit.yml runs the npm unit, MCP, system, web unit and sharded browser tests. test.yml calls it with the code and build flags of its changes job.
+# - **Run:** no command; test.yml calls it (see OPS-26)
+# - **Entry:** `.github/workflows/test-unit.yml`
+# - **Files:** .github/workflows/test-unit.yml, scripts/browser-test-shard.mjs, scripts/browser-test-times.json
+# - **Keywords:** unit tests, system tests, browser tests, mcp tests, test shards, workflow_call
+# - **Related:** OPS-26
+# @end-capability
+
+name: test-unit
+run-name: "test-unit from ${{ github.ref_name }}"
+
+on:
+  workflow_call:
+    inputs:
+      code:
+        type: string
+        required: true
+      build:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  packages: read
+  id-token: write
+
+env:
+  JAVA_VERSION: '25'
+  AWS_REGION: 'eu-west-2'
+  BASE_IMAGE_TAG_PREFIX: 'submit-base'
+  loadTestDuration: '30s'
+  GITHUB_ACTOR: ${{ github.actor }}
+  SELF_DESTRUCT_DELAY_HOURS: '1'
+  BASE_IMAGE_TAG: ${{ github.sha }}
+  FORCE_ALL_STACK_DEPLOYMENT: 'false'
+  COMMIT_HASH: ${{ github.sha }}
+  BUILD_NUMBER: ${{ github.run_number }}
+  GITHUB_REF: ${{ github.ref }}
+
+jobs:
+
+  npm-unit-test:
+    if: ${{ inputs.code == 'true' }}
+    name: 'npm unit test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Setup Node
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      # The full output overflows the job log's display limit, so it goes to a file kept as
+      # an artifact and the console shows its last 29000 lines, where vitest's summary is.
+      - name: Run npm run test:coverage
+        shell: bash
+        run: |
+          set +e
+          npm run test:coverage > npm-unit-test.log 2>&1
+          status=$?
+          tail -n 29000 npm-unit-test.log
+          exit $status
+
+      - name: Save the npm run test:coverage log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: npm-unit-test-log-${{ github.run_id }}
+          path: npm-unit-test.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  npm-mcp-test:
+    if: ${{ inputs.code == 'true' && inputs.build == 'true' }}
+    name: 'npm mcp test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Read the MCP image's Node version
+        id: mcp-node
+        run: |
+          version=$(sed -n 's/^FROM node:\([0-9][0-9]*\)-slim$/\1/p' mcp/Dockerfile)
+          if [ -z "$version" ]; then
+            echo "::error::mcp/Dockerfile has no FROM node:<major>-slim line"
+            exit 1
+          fi
+          echo "version=${version}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: ${{ steps.mcp-node.outputs.version }}
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            mcp/package-lock.json
+
+      - run: timeout 120 npm ci --prefer-offline || { sleep 30; timeout 180 npm ci; }
+        working-directory: mcp
+        timeout-minutes: 6
+        env:
+          NPM_CONFIG_FETCH_RETRIES: "3"
+
+      # The accounts derivation test renders BrickWork Pro's lines through
+      # app/services/microEntityAccountsIxbrl.js, which resolves its own
+      # dependencies from the repository root.
+      - run: timeout 120 npm ci --prefer-offline --ignore-scripts || { sleep 30; timeout 180 npm ci --ignore-scripts; }
+        timeout-minutes: 6
+        env:
+          NPM_CONFIG_FETCH_RETRIES: "3"
+
+      - run: npx vitest run
+        working-directory: mcp
+
+  npm-system-test:
+    if: ${{ inputs.code == 'true' }}
+    name: 'npm system test'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Setup Node
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      - run: npm run test:system
+
+  npm-test-web-unit:
+    if: ${{ inputs.code == 'true' }}
+    name: 'npm unit test with coverage'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Setup Node
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+
+      - run: timeout 120 npm ci --prefer-offline || { sleep 30; timeout 180 npm install; }
+        timeout-minutes: 6
+        env:
+          NPM_CONFIG_FETCH_RETRIES: "3"
+
+      - name: Build bundle for tests
+        run: npm run bundle
+
+      - run: npm run test:web-unit
+
+  # Four shards, each with four tests at once: one for each CPU of the runner of a public repository.
+  # `npm-browser-test` below keeps the job name and gathers the shards.
+  npm-browser-test-shard:
+    if: ${{ inputs.code == 'true' && inputs.build == 'true' }}
+    name: 'npm browser test shard ${{ matrix.shard }}/4'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Setup Node
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      - run: scripts/playwright-install-chromium.sh
+
+      # The filings test that prints the customer copy to PDF reads its pages back with pdftotext.
+      - name: Install pdftotext for the printed-copy test
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends poppler-utils
+
+      # diya-gl caches the workbook templates it downloads under ~/.cache/diya-gl/<version>/
+      # (XDG_CACHE_HOME moves it); a warm cache lets savePackageZip run with no network.
+      - name: Read the installed diya-gl version
+        id: diya-gl-version
+        run: echo "version=$(node -p "require('./node_modules/@diy-accounting-uk/diya-gl/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache diya-gl templates
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/diya-gl
+          key: diya-gl-templates-${{ runner.os }}-${{ steps.diya-gl-version.outputs.version }}
+
+      # Each file goes whole to a shard, by the time it took in earlier rounds, so the shards end at about
+      # the same time. A file with no time yet counts as an average one. When a shard drifts, write the
+      # times again from a round's logs: scripts/browser-test-shard.mjs --times.
+      - name: Run the browser tests of the shard
+        env:
+          SHARD: ${{ matrix.shard }}/4
+          PW_BROWSER_WORKERS: '4'
+          PW_VIDEO: 'off'
+          PW_TRACE: 'retain-on-failure'
+          PW_SCREENSHOT: 'only-on-failure'
+        run: |
+          set -euo pipefail
+          FILES=$(node scripts/browser-test-shard.mjs "$SHARD")
+          # shellcheck disable=SC2086 # one path a line, none with a space
+          npx playwright test --project=browser-tests --workers="$PW_BROWSER_WORKERS" $FILES
+
+      # A failed shard keeps its screenshots and traces, so an intermittent failure can be read.
+      - name: Save the browser test results of a failed shard
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: browser-test-results-shard-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: target/browser-test-results
+          if-no-files-found: warn
+          retention-days: 14
+
+  npm-browser-test:
+    if: ${{ always() && needs.npm-browser-test-shard.result != 'skipped' }}
+    name: 'npm browser test'
+    runs-on: ubuntu-latest
+    needs:
+      - npm-browser-test-shard
+    permissions: {}
+    steps:
+      - name: Fail unless every shard passed
+        env:
+          SHARD_RESULT: ${{ needs.npm-browser-test-shard.result }}
+        run: |
+          echo "Browser test shards: ${SHARD_RESULT}"
+          test "${SHARD_RESULT}" = "success"

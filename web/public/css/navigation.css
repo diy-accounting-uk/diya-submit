@@ -1,0 +1,280 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* ============================================
+   Main navigation: text links under the band. The current page carries an
+   underline in the brand colour and aria-current="page". When the links
+   are wider than the screen they wrap onto further rows, so each one shows.
+   ============================================ */
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  min-height: var(--nav-height);
+  margin-top: var(--space-1);
+  border-bottom: 1px solid var(--c-rule-subtle);
+}
+
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: var(--nav-height);
+  box-sizing: border-box;
+  color: var(--c-ink);
+  text-decoration: none;
+  font-size: var(--step-0);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+  transition:
+    color 150ms,
+    border-color 150ms;
+}
+
+.main-nav a[hidden] {
+  display: none;
+}
+
+.main-nav a:hover {
+  color: var(--c-brand);
+  border-bottom-color: var(--c-rule);
+}
+
+.main-nav a.active {
+  font-weight: var(--weight-strong);
+  color: var(--c-ink);
+  border-bottom-color: var(--c-brand);
+}
+
+/* Between phone and desktop widths the links take two rows. Five equal columns
+   keep that count fixed, so header.css can reserve the height. */
+@media (min-width: 601px) and (max-width: 760px) {
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--space-3);
+  }
+
+  /* A label that wraps takes two lines inside the cell's height. */
+  .main-nav a {
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  /* The band stays one row here, so the brand and the gaps step down to leave the account line
+     its full width beside them. */
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .header-nav,
+  .auth-section {
+    gap: var(--space-2);
+  }
+
+  .language-switch {
+    margin-left: var(--space-1);
+  }
+
+  .login-link {
+    padding: 0 var(--space-2);
+  }
+}
+
+/* The Welsh labels are wider than the 48rem content column takes in one row, so from 601px wide
+   the Welsh nav keeps the two-row grid. The selector matches before page-chrome.js runs on a Welsh
+   page and, once it has run, wherever the chrome reads in Welsh; header.css reserves the same rows. */
+@media (min-width: 761px) {
+  :root:is([data-chrome-language="cy"], [lang="cy"]:not([data-chrome-language])) .main-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--space-3);
+  }
+}
+
+/* A tab to a page with no Welsh copy carries its "(yn Saesneg)" mark on a second line, inside the
+   tab's height, so the mark adds no width and no row. */
+.main-nav a:has(.lang-mark) {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.main-nav .lang-mark {
+  font-size: 0.75em;
+}
+
+/* About page navigation links (Help / User Guide) */
+.about-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 var(--space-5) 0;
+}
+
+.about-nav-link {
+  background: var(--c-paper);
+  color: var(--c-brand);
+  text-decoration: underline;
+  font-size: var(--step-1);
+  font-weight: var(--weight-strong);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-card);
+  transition: border-color 150ms;
+  flex: 1 1 28%;
+}
+
+.about-nav-link:hover {
+  border-color: var(--c-brand);
+}
+
+@media (orientation: portrait) {
+  .about-nav-link {
+    flex: 1 1 40%;
+  }
+}
+
+/* Definition lists: each label sits beside its value, one row per dt/dd pair. */
+dl {
+  display: grid;
+  grid-template-columns: fit-content(40%) 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+}
+
+dt {
+  font-weight: var(--weight-strong);
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+  dl {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  dd {
+    margin-bottom: var(--space-1);
+  }
+
+  .brand-name {
+    font-size: var(--step-0);
+  }
+
+  /* The band's controls join the header's own flex line, so the language switch, which does
+     not fit beside the brand, wraps to the account row and shares it with the account line. */
+  .header-left {
+    display: contents;
+  }
+
+  .header-nav:has(.language-switch) .auth-section {
+    flex-basis: 0;
+  }
+
+  /* The account row keeps room for the account line and Sign in (15rem holds the longest pair,
+     the Welsh "Heb fewngofnodi" and "Mewngofnodi"), so where the language switch fits beside the
+     brand the account line moves to the second row rather than shrinking beside it. A signed-in
+     name longer than the row still ends in its ellipsis. */
+  .auth-section {
+    min-width: min(100%, 15rem);
+  }
+
+  .language-switch {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .language-switch a {
+    min-height: 2.5rem;
+  }
+
+  .home-link {
+    min-width: 0;
+  }
+
+  /* Three rows: the 2.75rem icons, the 2.5rem account row, the account line, the padding and the rule.
+     The fallback reserves the same height so the band's insertion does not move the title. */
+  header {
+    --phone-account-line: 1.25rem;
+    --phone-band-height: calc(2.75rem + 2.5rem + var(--phone-account-line) + var(--space-1) + 3px);
+  }
+
+  .chrome-fallback {
+    height: var(--phone-band-height);
+  }
+
+  .header-nav {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: var(--phone-band-height);
+    row-gap: 0;
+    padding-bottom: var(--space-1);
+  }
+
+  .auth-section {
+    flex: 1 1 100%;
+    min-height: 2.5rem;
+  }
+
+  /* The account row has no room for a signed-in name beside the token count, settings and Sign out,
+     so the account line takes a line of its own under them, where an email address shows whole.
+     Signed out, the same line says so, and the band is the same height either way. */
+  .auth-section {
+    flex-wrap: wrap;
+    row-gap: 0;
+    justify-content: flex-end;
+  }
+
+  .login-status {
+    order: 99;
+    flex: 1 0 100%;
+    height: var(--phone-account-line);
+    line-height: var(--phone-account-line);
+    text-align: right;
+  }
+
+  header h1 {
+    font-size: var(--step-3);
+    margin-top: var(--space-4);
+  }
+
+  .subtitle {
+    font-size: var(--step-0);
+  }
+
+  .main-nav a {
+    font-size: var(--step--1);
+  }
+
+  /* Three equal columns give the same number of rows at every phone width, so
+     header.css can reserve the nav's height before page-chrome.js builds it. */
+  .main-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-2);
+  }
+
+  /* A label that wraps takes two lines inside the cell's height. */
+  .main-nav a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+}
+
+/* On the narrowest phones a third of the row is a little less than "Spreadsheets" in the current link's
+   bold, so the first column, which holds it, takes the room that the other two can spare. */
+@media (max-width: 360px) {
+  .main-nav {
+    grid-template-columns: minmax(0, 1.06fr) repeat(2, minmax(0, 1fr));
+  }
+}

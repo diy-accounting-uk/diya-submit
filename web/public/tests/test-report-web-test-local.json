@@ -1,0 +1,1300 @@
+{
+  "testName": "web-test-local",
+  "generatedAt": "2026-12-28T00:50:17.987Z",
+  "testContext": {
+    "testId": "web-test-local",
+    "name": "Click through: Submit a VAT return to HMRC",
+    "title": "Submit VAT Return (HMRC: VAT Return POST)",
+    "description": "Obligations-first flow: queries obligations (triggers read:vat auth), clicks open obligation to submit VAT (triggers scope upgrade to write:vat read:vat), verifies receipts, queries obligations again (token reuse, no re-auth), clicks fulfilled obligation to view return, checks token usage.",
+    "hmrcApis": [
+      {
+        "url": "/api/v1/hmrc/vat/return",
+        "method": "POST"
+      },
+      {
+        "url": "/api/v1/hmrc/vat/return/:periodKey",
+        "method": "GET"
+      },
+      {
+        "url": "/api/v1/hmrc/vat/obligation",
+        "method": "GET"
+      },
+      {
+        "url": "/test/fraud-prevention-headers/validate",
+        "method": "GET"
+      }
+    ],
+    "env": {
+      "envName": "simulator",
+      "baseUrl": "http://localhost:60630/",
+      "serverPort": "60630",
+      "runTestServer": "run",
+      "runMockOAuth2": "off",
+      "testAuthProvider": "simulator",
+      "testAuthUsername": "user",
+      "bundleTableName": "test-bundle-table",
+      "hmrcApiRequestsTableName": "test-hmrc-api-requests-table",
+      "receiptsTableName": "test-receipts-table",
+      "runDynamoDb": "run"
+    },
+    "testData": {
+      "hmrcTestUsername": "881491130032",
+      "hmrcTestPassword": "***MASKED***",
+      "hmrcTestVatNumber": "566481544",
+      "resolvedPeriodKey": "23N2",
+      "hmrcVatDueAmount": "1000.00",
+      "testUserGenerated": true,
+      "userSub": "user",
+      "observedTraceparent": "00-41511b277f837940cedc35b39cecd2b4-cef73cb03d5d0feb-01",
+      "testUrl": "http://localhost:60630/",
+      "isSyntheticMode": true,
+      "intentionallyNotSuppliedHeaders": []
+    },
+    "artefactsDir": "target/behaviour-test-results-60630/submitVat.behaviour-Click--3e6d3-Submit-a-VAT-return-to-HMRC-web-test-local",
+    "screenshotPath": "target/behaviour-test-results/screenshots/submitVat-behaviour-test",
+    "testStartTime": "2026-12-28T00:49:52.420Z"
+  },
+  "hmrcApiRequests": [
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-13983b57-5178-4bce-be79-d8792b9fe687",
+      "requestId": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/returns/25L7",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+          "x-correlationid": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:37.336Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 404,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "92",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:37 GMT",
+          "etag": "W/\"5c-7wO1wSZxl6NiD/wL2wp25o8fRfQ\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "28c78fe4-2ea5-45fd-be07-fda1d45962b4",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "The remote endpoint has indicated that no data can be found"
+        }
+      },
+      "duration": 6,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:37.368Z",
+      "actor": "test-user",
+      "ttl": 1798591777,
+      "ttl_datestamp": "2026-12-30T00:49:37.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-14ceabff-701b-472c-8dfd-2dd390a96cf1",
+      "requestId": "test_3c933e82-538a-4617-899e-0228617c3195",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-76d44eee9a8921b6-01",
+      "url": "http://localhost:60738/oauth/token",
+      "method": "POST",
+      "httpRequest": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "x-request-id": "test_3c933e82-538a-4617-899e-0228617c3195",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-76d44eee9a8921b6-01",
+          "x-correlationid": "test_3c933e82-538a-4617-899e-0228617c3195"
+        },
+        "body": "grant_type=authorization_code&client_id=uqMHA6RsDGGa7h8EG2VqfqAmv4tV&client_secret=***MASKED***&redirect_uri=http%3A%2F%2Flocalhost%3A60630%2Factivities%2FsubmitVatCallback.html&code=***MASKED***"
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "217",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:05 GMT",
+          "etag": "W/\"d9-+qdAQt1r8wau8Em6RsZXxHd0M4Y\"",
+          "keep-alive": "timeout=5",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "access_token": "***MASKED***",
+          "refresh_token": "***MASKED***",
+          "expires_in": 14400,
+          "scope": "read:vat",
+          "token_type": "bearer"
+        }
+      },
+      "duration": 7,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:05.209Z",
+      "actor": "test-user",
+      "ttl": 1798591745,
+      "ttl_datestamp": "2026-12-30T00:49:05.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-256933d0-e614-4cda-aab7-1a7ee21807d8",
+      "requestId": "test_091d07d5-1eea-4611-b960-5a4ff2b6533c",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-5d0098a65d3a0bd2-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2025-12-29&to=2026-12-28&status=O",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_091d07d5-1eea-4611-b960-5a4ff2b6533c",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-5d0098a65d3a0bd2-01",
+          "x-correlationid": "test_091d07d5-1eea-4611-b960-5a4ff2b6533c",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60850",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:18.243Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "110",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:18 GMT",
+          "etag": "W/\"6e-ew5kVZUufkxcqSfdhHjirF9ZkWI\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "f099de81-64a6-4c5f-b327-92ad6f144044",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 9,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:18.279Z",
+      "actor": "test-user",
+      "ttl": 1798591758,
+      "ttl_datestamp": "2026-12-30T00:49:18.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-2fb55f87-20d2-47c7-81d0-6c18340aaa36",
+      "requestId": "test_e06fe8ee-89c1-43ca-842f-4e4f12c757bc",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-4188c3d38c0ca9a5-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2025-12-29&to=2026-12-28&status=O",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_e06fe8ee-89c1-43ca-842f-4e4f12c757bc",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-4188c3d38c0ca9a5-01",
+          "x-correlationid": "test_e06fe8ee-89c1-43ca-842f-4e4f12c757bc",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60804",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:07.949Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "110",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:07 GMT",
+          "etag": "W/\"6e-ew5kVZUufkxcqSfdhHjirF9ZkWI\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "3dbbc86a-9bf4-434e-a6a0-3b553f2fe253",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 7,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:07.975Z",
+      "actor": "test-user",
+      "ttl": 1798591747,
+      "ttl_datestamp": "2026-12-30T00:49:07.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-380e97aa-8151-428a-9cc8-fe140381d0cc",
+      "requestId": "test_eb39b1bc-f9dc-4300-b468-d96ed5e394a4",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-082cef1ca35177d8-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/returns/23N2",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_eb39b1bc-f9dc-4300-b468-d96ed5e394a4",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-082cef1ca35177d8-01",
+          "x-correlationid": "test_eb39b1bc-f9dc-4300-b468-d96ed5e394a4",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:41.667Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "242",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:41 GMT",
+          "etag": "W/\"f2-XaoZIL8lBQyHC/eF5N2JxLGT2o4\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "79cd1e58-f2ed-4a48-afd0-1086168cbdad",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "periodKey": "23N2",
+          "vatDueSales": 1000,
+          "vatDueAcquisitions": 0,
+          "totalVatDue": 1000,
+          "vatReclaimedCurrPeriod": 0,
+          "netVatDue": 1000,
+          "totalValueSalesExVAT": 5000,
+          "totalValuePurchasesExVAT": 0,
+          "totalValueGoodsSuppliedExVAT": 0,
+          "totalAcquisitionsExVAT": 0
+        }
+      },
+      "duration": 3,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:41.692Z",
+      "actor": "test-user",
+      "ttl": 1798591781,
+      "ttl_datestamp": "2026-12-30T00:49:41.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-3a8c3a77-89a5-4340-9e6c-93382ead4b82",
+      "requestId": "test_eb39b1bc-f9dc-4300-b468-d96ed5e394a4",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-082cef1ca35177d8-01",
+      "url": "http://localhost:60738/test/fraud-prevention-headers/validate",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:41.667Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784",
+          "x-request-id": "test_eb39b1bc-f9dc-4300-b468-d96ed5e394a4",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-082cef1ca35177d8-01",
+          "x-correlationid": "test_eb39b1bc-f9dc-4300-b468-d96ed5e394a4"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "100",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:41 GMT",
+          "etag": "W/\"64-hI9/qAsjTG1DrN7ddV6y5bU3/lI\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "2f40af0c-4f88-44a1-b580-c1b2e21ce618",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "specVersion": "3.3",
+          "code": "VALID_HEADERS",
+          "message": "All headers valid",
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "duration": 5,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:41.686Z",
+      "actor": "test-user",
+      "ttl": 1798591781,
+      "ttl_datestamp": "2026-12-30T00:49:41.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-590e2fab-cbf4-4a04-b977-b7b9ade73352",
+      "requestId": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+      "url": "http://localhost:60738/test/fraud-prevention-headers/validate",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60850",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:19.355Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784",
+          "x-request-id": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+          "x-correlationid": "test_4c7ba2c9-5143-4a83-be29-f57731cae717"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "100",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:19 GMT",
+          "etag": "W/\"64-hI9/qAsjTG1DrN7ddV6y5bU3/lI\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "093ce411-b4cd-4238-8cf9-12b8829c8ede",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "specVersion": "3.3",
+          "code": "VALID_HEADERS",
+          "message": "All headers valid",
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "duration": 14,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:19.403Z",
+      "actor": "test-user",
+      "ttl": 1798591759,
+      "ttl_datestamp": "2026-12-30T00:49:19.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-5eb75d2c-2f85-45b0-89b7-1976f3a3e716",
+      "requestId": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2017-03-25&to=2017-07-07",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+          "x-correlationid": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60850",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:19.355Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "227",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:19 GMT",
+          "etag": "W/\"e3-+C0InOInF4ynM5mQSbNNzEpuHqs\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "f2ea776c-d6af-4b23-ba07-9be0cb291e20",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-01-01",
+              "end": "2017-03-31",
+              "due": "2017-05-07",
+              "status": "F",
+              "received": "2017-05-06",
+              "periodKey": "25L7"
+            },
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 7,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:19.415Z",
+      "actor": "test-user",
+      "ttl": 1798591759,
+      "ttl_datestamp": "2026-12-30T00:49:19.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-7889cf46-3827-412a-90ce-48145648c1cd",
+      "requestId": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/returns",
+      "method": "POST",
+      "httpRequest": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+          "x-correlationid": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60850",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:19.355Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        },
+        "body": "{\"periodKey\":\"23N2\",\"vatDueSales\":1000,\"vatDueAcquisitions\":0,\"totalVatDue\":1000,\"vatReclaimedCurrPeriod\":0,\"netVatDue\":1000,\"totalValueSalesExVAT\":5000,\"totalValuePurchasesExVAT\":0,\"totalValueGoodsSuppliedExVAT\":0,\"totalAcquisitionsExVAT\":0,\"finalised\":true}"
+      },
+      "httpResponse": {
+        "statusCode": 201,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "140",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:19 GMT",
+          "etag": "W/\"8c-faqSo9Wa0NZGum4DHi8XNqGONjM\"",
+          "keep-alive": "timeout=5",
+          "receipt-id": "7dadeb72-4beb-43b6-8104-839964629687",
+          "receipt-signature": "This has been deprecated - DO NOT USE",
+          "receipt-timestamp": "2026-12-28T00:49:19Z",
+          "x-correlationid": "4d7dfa90-d451-4a2b-bc4a-dacdd3e0baaf",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "processingDate": "2026-12-28T00:49:19.440Z",
+          "formBundleNumber": "428246954603",
+          "paymentIndicator": "DD",
+          "chargeRefNumber": "SpLcqGrBdm78LYt6"
+        }
+      },
+      "duration": 5,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:19.443Z",
+      "actor": "test-user",
+      "ttl": 1798591759,
+      "ttl_datestamp": "2026-12-30T00:49:19.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-7a10ca21-4e18-4d94-8d94-5755db2310a4",
+      "requestId": "test_6178390e-71c1-4336-9740-c5e27a4a2d37",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-56ae7d3caaa296a0-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2025-01-01&to=2025-12-01",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_6178390e-71c1-4336-9740-c5e27a4a2d37",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-56ae7d3caaa296a0-01",
+          "x-correlationid": "test_6178390e-71c1-4336-9740-c5e27a4a2d37",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60830",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:05.428Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "227",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:05 GMT",
+          "etag": "W/\"e3-+C0InOInF4ynM5mQSbNNzEpuHqs\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "d90dbf07-a018-48fc-a275-1b3a75d157bd",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-01-01",
+              "end": "2017-03-31",
+              "due": "2017-05-07",
+              "status": "F",
+              "received": "2017-05-06",
+              "periodKey": "25L7"
+            },
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 7,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:05.461Z",
+      "actor": "test-user",
+      "ttl": 1798591745,
+      "ttl_datestamp": "2026-12-30T00:49:05.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-84f3aa5a-d49f-4ca3-bfb9-36400f7851f0",
+      "requestId": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2016-12-25&to=2017-04-07",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+          "x-correlationid": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:37.336Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "227",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:37 GMT",
+          "etag": "W/\"e3-+C0InOInF4ynM5mQSbNNzEpuHqs\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "5598e33a-4b84-48c6-bf48-2dc586b4d032",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-01-01",
+              "end": "2017-03-31",
+              "due": "2017-05-07",
+              "status": "F",
+              "received": "2017-05-06",
+              "periodKey": "25L7"
+            },
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 5,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:37.355Z",
+      "actor": "test-user",
+      "ttl": 1798591777,
+      "ttl_datestamp": "2026-12-30T00:49:37.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-8cc5a56c-c1c6-4a2e-85a6-5d6d962a9782",
+      "requestId": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+      "url": "http://localhost:60738/test/fraud-prevention-headers/validate",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60850",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:19.355Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784",
+          "x-request-id": "test_4c7ba2c9-5143-4a83-be29-f57731cae717",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-fba7ea4ea67d25c5-01",
+          "x-correlationid": "test_4c7ba2c9-5143-4a83-be29-f57731cae717"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "100",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:19 GMT",
+          "etag": "W/\"64-hI9/qAsjTG1DrN7ddV6y5bU3/lI\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "7e7f6240-b032-4c65-809e-b0ba5a1508ba",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "specVersion": "3.3",
+          "code": "VALID_HEADERS",
+          "message": "All headers valid",
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "duration": 4,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:19.435Z",
+      "actor": "test-user",
+      "ttl": 1798591759,
+      "ttl_datestamp": "2026-12-30T00:49:19.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-8fd43223-61cc-4abf-a1a0-6338f0e03566",
+      "requestId": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/returns/17N2",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+          "x-correlationid": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:37.336Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 404,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "92",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:37 GMT",
+          "etag": "W/\"5c-7wO1wSZxl6NiD/wL2wp25o8fRfQ\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "38135581-0d9e-4e7a-9b8c-f9b27a5bdf69",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "The remote endpoint has indicated that no data can be found"
+        }
+      },
+      "duration": 5,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:37.376Z",
+      "actor": "test-user",
+      "ttl": 1798591777,
+      "ttl_datestamp": "2026-12-30T00:49:37.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-9b01c708-71a9-4f40-a780-dc33fbc3ce51",
+      "requestId": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/returns/17L7",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+          "x-correlationid": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:37.336Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 404,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "92",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:37 GMT",
+          "etag": "W/\"5c-7wO1wSZxl6NiD/wL2wp25o8fRfQ\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "5ba9c9cd-3508-4233-b094-371cd96ab579",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "The remote endpoint has indicated that no data can be found"
+        }
+      },
+      "duration": 3,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:37.397Z",
+      "actor": "test-user",
+      "ttl": 1798591777,
+      "ttl_datestamp": "2026-12-30T00:49:37.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-b06922fb-cdcf-472c-96ac-5009406d7d03",
+      "requestId": "test_6b94d0c0-2d8c-4725-a467-921ecbd365ba",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-e8e16c4af8542f84-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2025-01-01&to=2025-12-01",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_6b94d0c0-2d8c-4725-a467-921ecbd365ba",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-e8e16c4af8542f84-01",
+          "x-correlationid": "test_6b94d0c0-2d8c-4725-a467-921ecbd365ba",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:30.656Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "227",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:30 GMT",
+          "etag": "W/\"e3-+C0InOInF4ynM5mQSbNNzEpuHqs\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "fc4f1350-52af-4a92-84e2-b6590188ea48",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-01-01",
+              "end": "2017-03-31",
+              "due": "2017-05-07",
+              "status": "F",
+              "received": "2017-05-06",
+              "periodKey": "25L7"
+            },
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 6,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:30.676Z",
+      "actor": "test-user",
+      "ttl": 1798591770,
+      "ttl_datestamp": "2026-12-30T00:49:30.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-b9ac2c12-254c-40c3-8e95-5dde1ce7da91",
+      "requestId": "test_b72d037c-f4c1-41ce-87d9-bcbad7a154f1",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-9e1544439d93d515-01",
+      "url": "http://localhost:60738/oauth/token",
+      "method": "POST",
+      "httpRequest": {
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "x-request-id": "test_b72d037c-f4c1-41ce-87d9-bcbad7a154f1",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-9e1544439d93d515-01",
+          "x-correlationid": "test_b72d037c-f4c1-41ce-87d9-bcbad7a154f1"
+        },
+        "body": "grant_type=authorization_code&client_id=uqMHA6RsDGGa7h8EG2VqfqAmv4tV&client_secret=***MASKED***&redirect_uri=http%3A%2F%2Flocalhost%3A60630%2Factivities%2FsubmitVatCallback.html&code=***MASKED***"
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "227",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:17 GMT",
+          "etag": "W/\"e3-qRVN8I3KR+dUfnoAI5QB86PeVwY\"",
+          "keep-alive": "timeout=5",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "access_token": "***MASKED***",
+          "refresh_token": "***MASKED***",
+          "expires_in": 14400,
+          "scope": "write:vat read:vat",
+          "token_type": "bearer"
+        }
+      },
+      "duration": 6,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:17.720Z",
+      "actor": "test-user",
+      "ttl": 1798591757,
+      "ttl_datestamp": "2026-12-30T00:49:17.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-d6b36998-5ec7-46ae-8dce-d9e589ec806f",
+      "requestId": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/returns/A171",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-7d78c9cfc1cad51e-01",
+          "x-correlationid": "test_9ae3d0a8-77a0-4f93-bcfc-bdc13cfaf9d8",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60866",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:37.336Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 404,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "92",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:37 GMT",
+          "etag": "W/\"5c-7wO1wSZxl6NiD/wL2wp25o8fRfQ\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "d3e1a1e9-0a60-4abd-a37d-ad7c10715fe3",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "code": "NOT_FOUND",
+          "message": "The remote endpoint has indicated that no data can be found"
+        }
+      },
+      "duration": 10,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:37.390Z",
+      "actor": "test-user",
+      "ttl": 1798591777,
+      "ttl_datestamp": "2026-12-30T00:49:37.000Z"
+    },
+    {
+      "hashedSub": "5f202fdb051350c5da3294b66ca72ea2fe0b92e841a7b04d378300a848a3dfb0",
+      "id": "hmrcreq-dc58c8f7-2e20-4c24-9874-916f27bc4a78",
+      "requestId": "test_6103dd63-870d-4893-86e7-c876d2fe6654",
+      "amznTraceId": null,
+      "traceparent": "00-41511b277f837940cedc35b39cecd2b4-8f958dc266f595af-01",
+      "url": "http://localhost:60738/organisations/vat/566481544/obligations?from=2025-12-29&to=2026-12-28&status=O",
+      "method": "GET",
+      "httpRequest": {
+        "method": "GET",
+        "headers": {
+          "Content-Type": "application/json",
+          "Accept": "application/vnd.hmrc.1.0+json",
+          "Authorization": "***MASKED***",
+          "x-request-id": "test_6103dd63-870d-4893-86e7-c876d2fe6654",
+          "traceparent": "00-41511b277f837940cedc35b39cecd2b4-8f958dc266f595af-01",
+          "x-correlationid": "test_6103dd63-870d-4893-86e7-c876d2fe6654",
+          "Gov-Client-Public-IP": "198.51.100.10",
+          "Gov-Client-Public-Port": "60826",
+          "Gov-Client-Device-ID": "9fca109f-f76d-46f3-9fc1-f451866a7cb2",
+          "Gov-Client-User-IDs": "cognito=user",
+          "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
+          "Gov-Vendor-Public-IP": "198.51.100.10",
+          "Gov-Vendor-Forwarded": "by=198.51.100.10&for=198.51.100.10",
+          "Gov-Vendor-License-IDs": "diyaccounting=666af076126514ffcdd7a3a80c46deb0491d9af8c779a7bd10693d615c2ebc39",
+          "Gov-Vendor-Product-Name": "web-submit-diyaccounting-co-uk",
+          "Gov-Vendor-Version": "web-submit-diyaccounting-co-uk=1.0.2",
+          "Gov-Client-Browser-JS-User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
+          "Gov-Client-Public-IP-Timestamp": "2026-12-28T00:49:10.273Z",
+          "Gov-Client-Screens": "width=1280&height=1446&colour-depth=24&scaling-factor=1",
+          "Gov-Client-Timezone": "UTC+00:00",
+          "Gov-Client-Window-Size": "width=1280&height=1446",
+          "Gov-Client-Multi-Factor": "type=OTHER&timestamp=2026-12-28T00%3A48%3A44.861Z&unique-reference=5a2e62e2da89d848f8763ffdc30044356d5f6bf2f7bcc70a315182d0aaff6784"
+        }
+      },
+      "httpResponse": {
+        "statusCode": 200,
+        "headers": {
+          "access-control-allow-headers": "Content-Type, Authorization, Accept",
+          "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+          "access-control-allow-origin": "*",
+          "connection": "keep-alive",
+          "content-length": "110",
+          "content-type": "application/json; charset=utf-8",
+          "date": "Mon, 28 Dec 2026 00:49:10 GMT",
+          "etag": "W/\"6e-ew5kVZUufkxcqSfdhHjirF9ZkWI\"",
+          "keep-alive": "timeout=5",
+          "x-correlationid": "c9f51c34-78cd-4fe2-b669-7863e5684a0a",
+          "x-powered-by": "Express"
+        },
+        "body": {
+          "obligations": [
+            {
+              "start": "2017-04-01",
+              "end": "2017-06-30",
+              "due": "2017-08-07",
+              "status": "O",
+              "periodKey": "23N2"
+            }
+          ]
+        }
+      },
+      "duration": 6,
+      "saltVersion": "v1",
+      "createdAt": "2026-12-28T00:49:10.296Z",
+      "actor": "test-user",
+      "ttl": 1798591750,
+      "ttl_datestamp": "2026-12-30T00:49:10.000Z"
+    }
+  ],
+  "playwrightReport": {
+    "exists": true,
+    "status": "unknown"
+  },
+  "testSourceFile": {
+    "filename": "behaviour-tests/submitVat.behaviour.test.js",
+    "content": "// SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0\n// Copyright (C) 2006-2026 DIY Accounting Limited\n\n// behaviour-tests/submitVat.behaviour.test.js\n\nimport { test } from \"./helpers/playwrightTestWithout.js\";\nimport { expect } from \"@playwright/test\";\nimport fs from \"node:fs\";\nimport path from \"node:path\";\nimport { dotenvConfigIfNotBlank } from \"@app/lib/env.js\";\nimport {\n  addOnPageLogging,\n  createHmrcTestUser,\n  getEnvVarAndLog,\n  isSyntheticMode,\n  runLocalHttpServer,\n  runLocalOAuth2Server,\n  runLocalDynamoDb,\n  saveHmrcTestUserToFiles,\n} from \"./helpers/behaviour-helpers.js\";\nimport { consentToDataCollection, goToHomePage, goToHomePageExpectNotLoggedIn, goToHomePageUsingMainNav } from \"./steps/behaviour-steps.js\";\nimport {\n  clickLogIn,\n  loginWithCognitoOrMockAuth,\n  logOutAndExpectToBeLoggedOut,\n  verifyLoggedInStatus,\n} from \"./steps/behaviour-login-steps.js\";\nimport {\n  ensureBundlePresent,\n  getTokensRemaining,\n  goToBundlesPage,\n  goToUsagePage,\n  verifyTokenSources,\n  verifyTokenConsumption,\n} from \"./steps/behaviour-bundle-steps.js\";\nimport { goToReceiptsPageUsingMainNav, verifyAtLeastOneClickableReceipt } from \"./steps/behaviour-hmrc-receipts-steps.js\";\nimport { exportAllTables } from \"./helpers/dynamodb-export.js\";\nimport {\n  assertHmrcApiRequestExists,\n  assertHmrcApiRequestValues,\n  assertConsistentHashedSub,\n  assertEssentialFraudPreventionHeadersPresent,\n  readDynamoDbExport,\n  countHmrcApiRequestValues,\n  assertFraudPreventionHeaders,\n  intentionallyNotSuppliedHeaders,\n} from \"./helpers/dynamodb-assertions.js\";\nimport {\n  clickObligationSubmitReturn,\n  clickObligationViewReturn,\n  completeVat,\n  fillInVat,\n  fillInVatObligations,\n  fillInViewVatReturn,\n  initSubmitVat,\n  initVatObligations,\n  initViewVatReturn,\n  submitFormVat,\n  submitVatObligationsForm,\n  submitViewVatReturnForm,\n  verifyVatObligationsResults,\n  verifyVatSubmission,\n  verifyViewVatReturnResults,\n} from \"./steps/behaviour-hmrc-vat-steps.js\";\nimport {\n  acceptCookiesHmrc,\n  fillInHmrcAuth,\n  goToHmrcAuth,\n  grantPermissionHmrcAuth,\n  initHmrcAuth,\n  submitHmrcAuth,\n} from \"./steps/behaviour-hmrc-steps.js\";\nimport {\n  appendTraceparentTxt,\n  appendUserSubTxt,\n  appendHashedUserSubTxt,\n  deleteTraceparentTxt,\n  deleteUserSubTxt,\n  deleteHashedUserSubTxt,\n  extractUserSubFromLocalStorage,\n} from \"./helpers/fileHelper.js\";\n// if (!process.env.DIY_SUBMIT_ENV_FILEPATH) {\n//   dotenvConfigIfNotBlank({ path: \".env.test\" });\n// } else {\n//   console.log(`Already loaded environment from custom path: ${process.env.DIY_SUBMIT_ENV_FILEPATH}`);\n// }\ndotenvConfigIfNotBlank({ path: \".env\" }); // Not checked in, HMRC API credentials\n\nconst screenshotPath = \"target/behaviour-test-results/screenshots/submitVat-behaviour-test\";\n\nconst originalEnv = { ...process.env };\n\nconst envFilePath = getEnvVarAndLog(\"envFilePath\", \"DIY_SUBMIT_ENV_FILEPATH\", null);\nconst envName = getEnvVarAndLog(\"envName\", \"ENVIRONMENT_NAME\", \"local\");\nconst httpServerPort = getEnvVarAndLog(\"serverPort\", \"TEST_SERVER_HTTP_PORT\", 3000);\nconst runTestServer = getEnvVarAndLog(\"runTestServer\", \"TEST_SERVER_HTTP\", null);\nconst runMockOAuth2 = getEnvVarAndLog(\"runMockOAuth2\", \"TEST_MOCK_OAUTH2\", null);\nconst testAuthProvider = getEnvVarAndLog(\"testAuthProvider\", \"TEST_AUTH_PROVIDER\", null);\nconst testAuthUsername = getEnvVarAndLog(\"testAuthUsername\", \"TEST_AUTH_USERNAME\", null);\nconst testAuthPassword = getEnvVarAndLog(\"testAuthPassword\", \"TEST_AUTH_PASSWORD\", null);\nconst baseUrl = getEnvVarAndLog(\"baseUrl\", \"DIY_SUBMIT_BASE_URL\", null);\nconst hmrcTestUsername = getEnvVarAndLog(\"hmrcTestUsername\", \"TEST_HMRC_USERNAME\", null);\nconst hmrcTestPassword = getEnvVarAndLog(\"hmrcTestPassword\", \"TEST_HMRC_PASSWORD\", null);\nconst hmrcTestVatNumber = getEnvVarAndLog(\"hmrcTestVatNumber\", \"TEST_HMRC_VAT_NUMBER\", null);\nconst hmrcVatPeriodFromDate = \"2025-01-01\";\nconst hmrcVatPeriodToDate = \"2025-12-01\";\nconst runDynamoDb = getEnvVarAndLog(\"runDynamoDb\", \"TEST_DYNAMODB\", null);\nconst bundleTableName = getEnvVarAndLog(\"bundleTableName\", \"BUNDLE_DYNAMODB_TABLE_NAME\", null);\nconst hmrcApiRequestsTableName = getEnvVarAndLog(\"hmrcApiRequestsTableName\", \"HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME\", null);\nconst receiptsTableName = getEnvVarAndLog(\"receiptsTableName\", \"RECEIPTS_DYNAMODB_TABLE_NAME\", null);\n// Enable fraud prevention header validation in synthetic mode (required for HMRC API compliance testing)\nconst runFraudPreventionHeaderValidation = isSyntheticMode();\n// Enable synthetic obligation fallback - allows test to use any available open obligation if dates don't match\nconst allowSyntheticObligations = isSyntheticMode();\n\nconst hmrcVatDueAmount = \"1000.00\";\n// Period keys are unpredictable per HMRC documentation - they cannot be calculated, only validated.\n// Tests should capture the actual periodKey from the response and use that for subsequent calls.\n// Format validation: /^[0-9]{2}[A-Z][0-9A-Z]$/ (e.g., 18A1, 24B3, 17AC)\nconst periodKeyFormatRegex = /^[0-9]{2}[A-Z][0-9A-Z]$/;\n\nlet mockOAuth2Process;\nlet s3Endpoint;\nlet serverProcess;\nlet dynamoControl;\nlet userSub = null;\nlet observedTraceparent = null;\n// Capture the actual resolved period key from the submission response\nlet resolvedPeriodKey = null;\n\ntest.setTimeout(300_000);\n\ntest.beforeEach(async ({}, testInfo) => {\n  testInfo.annotations.push({ type: \"test-id\", description: \"web-test-local\" });\n});\n\ntest.beforeAll(async ({ page }, testInfo) => {\n  console.log(\"Starting beforeAll hook...\");\n\n  if (!envFilePath) {\n    throw new Error(\"Environment variable DIY_SUBMIT_ENV_FILEPATH is not set, assuming no environment; not attempting tests.\");\n  }\n\n  process.env = {\n    ...originalEnv,\n  };\n\n  // Run servers needed for the test\n  dynamoControl = await runLocalDynamoDb(runDynamoDb, bundleTableName, hmrcApiRequestsTableName, receiptsTableName);\n  mockOAuth2Process = await runLocalOAuth2Server(runMockOAuth2);\n  serverProcess = await runLocalHttpServer(runTestServer, httpServerPort);\n\n  // Clean up any existing artefacts from previous test runs\n  const outputDir = testInfo.outputPath(\"\");\n  fs.mkdirSync(outputDir, { recursive: true });\n  deleteUserSubTxt(outputDir);\n  deleteHashedUserSubTxt(outputDir);\n  deleteTraceparentTxt(outputDir);\n\n  console.log(\"beforeAll hook completed successfully\");\n});\n\ntest.afterAll(async () => {\n  // Shutdown local servers at end of test\n  if (serverProcess) {\n    serverProcess.kill();\n  }\n  if (mockOAuth2Process) {\n    mockOAuth2Process.kill();\n  }\n  try {\n    await dynamoControl?.stop?.();\n  } catch {}\n});\n\ntest.afterEach(async ({ page }, testInfo) => {\n  const outputDir = testInfo.outputPath(\"\");\n  fs.mkdirSync(outputDir, { recursive: true });\n  appendUserSubTxt(outputDir, testInfo, userSub);\n  await appendHashedUserSubTxt(outputDir, testInfo, userSub);\n  appendTraceparentTxt(outputDir, testInfo, observedTraceparent);\n});\n\ntest(\"Click through: Submit a VAT return to HMRC\", async ({ page }, testInfo) => {\n  const testUrl = baseUrl;\n\n  // Add console logging to capture browser messages\n  addOnPageLogging(page);\n\n  // ---------- Test artefacts (video-adjacent) ----------\n  const outputDir = testInfo.outputPath(\"\");\n  fs.mkdirSync(outputDir, { recursive: true });\n\n  // Capture the first traceparent header observed in any API response\n  // Also capture the resolved periodKey from the VAT return submission response\n  page.on(\"response\", async (response) => {\n    try {\n      const url = response.url();\n\n      // Capture traceparent header\n      if (!observedTraceparent) {\n        const headers = response.headers?.() ?? {};\n        const h = typeof headers === \"function\" ? headers() : headers;\n        const tp = (h && (h[\"traceparent\"] || h[\"Traceparent\"])) || null;\n        if (tp) {\n          observedTraceparent = tp;\n        }\n      }\n\n      // Capture periodKey from VAT return submission response (201) or retrieval (200)\n      // The backend returns the resolved periodKey at data.periodKey level\n      if (!resolvedPeriodKey && url.includes(\"/api/v1/hmrc/vat/return\") && (response.status() === 200 || response.status() === 201)) {\n        try {\n          const body = await response.json();\n          // The periodKey is returned at data.periodKey (resolved from obligations by the backend)\n          const pk = body?.data?.periodKey || body?.periodKey;\n          if (pk && periodKeyFormatRegex.test(pk)) {\n            resolvedPeriodKey = pk;\n            console.log(`[Test] Captured resolved periodKey from response: ${resolvedPeriodKey}`);\n          }\n        } catch (_jsonErr) {\n          // Response may not be JSON or may have been consumed\n        }\n      }\n    } catch (_e) {\n      // ignore header/body parsing errors\n    }\n  });\n\n  /* ************************* */\n  /* HMRC TEST USER CREATION   */\n  /* ************************* */\n\n  // Variables to hold test credentials (either from env or generated)\n  let testUsername = hmrcTestUsername;\n  let testPassword = hmrcTestPassword;\n  let testVatNumber = hmrcTestVatNumber;\n\n  // If in synthetic mode and credentials are not provided, create a test user\n  if (!hmrcTestUsername) {\n    console.log(\"[HMRC Test User] Synthetic mode detected without full credentials - creating test user\");\n\n    const hmrcClientId = process.env.HMRC_SANDBOX_CLIENT_ID || process.env.HMRC_CLIENT_ID;\n    const hmrcClientSecret = process.env.HMRC_SANDBOX_CLIENT_SECRET || process.env.HMRC_CLIENT_SECRET;\n\n    if (!hmrcClientId) {\n      console.error(\"[HMRC Test User] No HMRC client ID found in environment. Cannot create test user.\");\n      throw new Error(\"HMRC_SANDBOX_CLIENT_ID or HMRC_CLIENT_ID is required to create test users\");\n    }\n\n    if (!hmrcClientSecret) {\n      console.error(\"[HMRC Test User] No HMRC client secret found in environment. Cannot create test user.\");\n      throw new Error(\"HMRC_SANDBOX_CLIENT_SECRET or HMRC_CLIENT_SECRET is required to create test users\");\n    }\n\n    console.log(\"[HMRC Test User] Creating HMRC sandbox test user with VAT enrolment using client credentials\");\n\n    const testUser = await createHmrcTestUser(hmrcClientId, hmrcClientSecret, {\n      serviceNames: [\"mtd-vat\"],\n    });\n\n    // Extract credentials from the created test user\n    testUsername = testUser.userId;\n    testPassword = testUser.password;\n    testVatNumber = testUser.vrn;\n\n    console.log(\"[HMRC Test User] Successfully created test user:\");\n    console.log(`  User ID: ${testUser.userId}`);\n    console.log(`  User Full Name: ${testUser.userFullName}`);\n    console.log(`  VAT registration number: ${testUser.vrn}`);\n    console.log(`  Organisation: ${testUser.organisationDetails?.name || \"N/A\"}`);\n\n    // Save test user details to files\n    const repoRoot = path.resolve(process.cwd());\n\n    saveHmrcTestUserToFiles(testUser, outputDir, repoRoot);\n\n    // Update environment variables for this test run\n\n    console.log(\"[HMRC Test User] Updated environment variables with generated credentials\");\n  }\n\n  /* ****** */\n  /*  HOME  */\n  /* ****** */\n\n  await goToHomePageExpectNotLoggedIn(page, testUrl, screenshotPath);\n\n  /* ************************ */\n  /*  PRIVACY & TERMS CHECKS  */\n  /* ************************ */\n\n  // Verify privacy and terms links are present on home page\n  const privacyLink = page.locator('footer a[href=\"privacy.html\"]');\n  await expect(privacyLink).toBeVisible();\n  console.log(\"✅ [Compliance] Privacy link visible on home page\");\n\n  const termsLink = page.locator('footer a[href=\"terms.html\"]');\n  await expect(termsLink).toBeVisible();\n  console.log(\"✅ [Compliance] Terms link visible on home page\");\n\n  /* ******* */\n  /*  LOGIN  */\n  /* ******* */\n\n  await clickLogIn(page, screenshotPath);\n  await loginWithCognitoOrMockAuth(page, testAuthProvider, testAuthUsername, screenshotPath, testAuthPassword);\n  await verifyLoggedInStatus(page, screenshotPath);\n\n  await consentToDataCollection(page, screenshotPath);\n\n  // The local server registers no operator routes, so only a deployed lane has the route to refuse.\n  if (testAuthProvider === \"cognito-native\") {\n    const consoleImageResponse = await page.evaluate(async () => {\n      const accessToken = localStorage.getItem(\"cognitoAccessToken\");\n      const response = await fetch(\"/api/v1/operator/console-image?id=none\", { headers: { \"X-Authorization\": `Bearer ${accessToken}` } });\n      return { status: response.status, contentType: response.headers.get(\"content-type\") };\n    });\n    expect(consoleImageResponse.status).toBe(403);\n    expect(consoleImageResponse.contentType).toContain(\"application/json\");\n  }\n\n  /* ********* */\n  /*  BUNDLES  */\n  /* ********* */\n\n  await goToBundlesPage(page, screenshotPath);\n  if (isSyntheticMode()) {\n    await ensureBundlePresent(page, \"Day pass\", screenshotPath, { testPass: true });\n  }\n  // TODO: Support testing in non-synthetic mode with production credentials\n  // if (envName !== \"prod\") {\n  //   await ensureBundlePresent(page, \"Guest\", screenshotPath);\n  //   await goToHomePage(page, screenshotPath);\n  //   await goToBundlesPage(page, screenshotPath);\n  // }\n  await goToHomePage(page, screenshotPath);\n\n  /* ************************ */\n  /*  TOKEN BALANCE (BEFORE)  */\n  /* ************************ */\n\n  const tokensBefore = isSyntheticMode() ? await getTokensRemaining(page, \"day-guest\") : null;\n  if (tokensBefore !== null) {\n    console.log(`[Token check] Tokens before submission: ${tokensBefore}`);\n    expect(tokensBefore).toBeGreaterThan(0);\n  }\n\n  /* ******************************** */\n  /*  OBLIGATIONS (1st — read:vat)    */\n  /* ******************************** */\n\n  // Query obligations first — triggers HMRC auth for read:vat scope\n  await initVatObligations(page, screenshotPath);\n  await fillInVatObligations(page, { hmrcVatNumber: testVatNumber, hmrcVatPeriodFromDate, hmrcVatPeriodToDate }, screenshotPath);\n  await submitVatObligationsForm(page, screenshotPath);\n\n  /* ******************************************** */\n  /*  HMRC AUTH (1st — read:vat for obligations)  */\n  /* ******************************************** */\n\n  await goToHmrcAuth(page, screenshotPath);\n  await initHmrcAuth(page, screenshotPath);\n  await fillInHmrcAuth(page, testUsername, testPassword, screenshotPath);\n  await submitHmrcAuth(page, screenshotPath);\n  await grantPermissionHmrcAuth(page, screenshotPath);\n\n  /* ************************** */\n  /*  VIEW OBLIGATIONS RESULTS  */\n  /* ************************** */\n\n  // After HMRC auth callback, obligations page auto-retrieves via continueObligationsRetrieval()\n  await verifyVatObligationsResults(page, screenshotPath);\n\n  /* ********************************** */\n  /*  CLICK OPEN OBLIGATION → SUBMIT    */\n  /* ********************************** */\n\n  const obligationResult = await clickObligationSubmitReturn(page, screenshotPath);\n  let submitPeriodDates;\n  if (obligationResult.navigated) {\n    submitPeriodDates = { periodStart: obligationResult.periodStart, periodEnd: obligationResult.periodEnd };\n    console.log(`[Obligation→Submit] Using obligation period: ${submitPeriodDates.periodStart} to ${submitPeriodDates.periodEnd}`);\n  } else {\n    // Fallback: navigate via home page activity button\n    console.log(\"[Obligation→Submit] No open obligation found, falling back to home page navigation\");\n    await goToHomePageUsingMainNav(page, screenshotPath);\n    await initSubmitVat(page, screenshotPath);\n    submitPeriodDates = undefined; // use defaults\n  }\n\n  /* *********** */\n  /*  SUBMIT VAT */\n  /* *********** */\n\n  await fillInVat(\n    page,\n    testVatNumber,\n    submitPeriodDates,\n    hmrcVatDueAmount,\n    null,\n    runFraudPreventionHeaderValidation,\n    screenshotPath,\n    allowSyntheticObligations,\n  );\n  await submitFormVat(page, screenshotPath);\n\n  /* ******************************************************** */\n  /*  HMRC AUTH (2nd — scope upgrade to write:vat read:vat)   */\n  /* ******************************************************** */\n\n  // The submit page detects read:vat-only token is insufficient for write:vat read:vat,\n  // clears the token and redirects to HMRC OAuth for the broader scope\n  await goToHmrcAuth(page, screenshotPath);\n  await initHmrcAuth(page, screenshotPath);\n  await fillInHmrcAuth(page, testUsername, testPassword, screenshotPath);\n  await submitHmrcAuth(page, screenshotPath);\n  await grantPermissionHmrcAuth(page, screenshotPath);\n\n  /* ******************* */\n  /*  SUBMIT VAT RESULTS */\n  /* ******************* */\n\n  await completeVat(page, baseUrl, null, screenshotPath);\n  await verifyVatSubmission(page, null, screenshotPath);\n\n  /* *********************** */\n  /*  TOKEN BALANCE (AFTER)  */\n  /* *********************** */\n\n  if (tokensBefore !== null) {\n    const tokensAfter = await getTokensRemaining(page, \"day-guest\");\n    console.log(`[Token check] Tokens after submission: ${tokensAfter}`);\n    expect(tokensAfter).toBe(tokensBefore - 1);\n  }\n\n  /* ********** */\n  /*  RECEIPTS  */\n  /* ********** */\n\n  await goToReceiptsPageUsingMainNav(page, screenshotPath);\n  await verifyAtLeastOneClickableReceipt(page, screenshotPath);\n  await goToHomePageUsingMainNav(page, screenshotPath);\n\n  /* ************************************************ */\n  /*  OBLIGATIONS (2nd — token reuse, no HMRC auth)   */\n  /* ************************************************ */\n\n  // Token now has write:vat read:vat scope — covers read:vat requirement\n  await initVatObligations(page, screenshotPath);\n  await fillInVatObligations(page, { hmrcVatNumber: testVatNumber, hmrcVatPeriodFromDate, hmrcVatPeriodToDate }, screenshotPath);\n  await submitVatObligationsForm(page, screenshotPath);\n\n  // No HMRC auth needed — existing token scope is sufficient\n  await verifyVatObligationsResults(page, screenshotPath);\n\n  /* *********************************** */\n  /*  CLICK FULFILLED OBLIGATION → VIEW  */\n  /* *********************************** */\n\n  const viewResult = await clickObligationViewReturn(page, screenshotPath);\n  if (viewResult.autoSubmitted) {\n    // Page auto-submitted because an HMRC token with sufficient scope already existed.\n    // Results are already displayed — skip form filling and submission.\n    console.log(`[Obligation→View] Auto-submitted with period: ${viewResult.periodStart} to ${viewResult.periodEnd}`);\n  } else if (viewResult.navigated) {\n    // Check if the fulfilled obligation period matches the period we submitted to\n    const periodMatches =\n      submitPeriodDates && viewResult.periodStart === submitPeriodDates.periodStart && viewResult.periodEnd === submitPeriodDates.periodEnd;\n    if (periodMatches) {\n      console.log(`[Obligation→View] Fulfilled obligation matches submitted period: ${viewResult.periodStart} to ${viewResult.periodEnd}`);\n    } else if (submitPeriodDates) {\n      // Overwrite form with the submitted period to ensure we view a return that exists\n      console.log(\n        `[Obligation→View] Period mismatch: obligation=${viewResult.periodStart}..${viewResult.periodEnd}, submitted=${submitPeriodDates.periodStart}..${submitPeriodDates.periodEnd} — overwriting form`,\n      );\n      await fillInViewVatReturn(page, testVatNumber, submitPeriodDates, null, runFraudPreventionHeaderValidation, screenshotPath);\n    } else {\n      console.log(`[Obligation→View] Using obligation period: ${viewResult.periodStart} to ${viewResult.periodEnd}`);\n    }\n\n    // Inject resolvedPeriodKey into the page URL so the viewVatReturn form includes it\n    // This ensures the GET uses the same period key that was POSTed to the sandbox\n    if (resolvedPeriodKey) {\n      console.log(`[Obligation→View] Injecting resolvedPeriodKey=${resolvedPeriodKey} into URL`);\n      const currentUrl = new URL(page.url());\n      currentUrl.searchParams.set(\"periodKey\", resolvedPeriodKey);\n      await page.evaluate((newUrl) => {\n        window.history.replaceState({}, \"\", newUrl);\n      }, currentUrl.toString());\n    }\n\n    await submitViewVatReturnForm(page, screenshotPath);\n  } else {\n    // Fallback: navigate via home page activity button\n    console.log(\"[Obligation→View] No fulfilled obligation found, falling back to home page navigation\");\n    await goToHomePageUsingMainNav(page, screenshotPath);\n    await initViewVatReturn(page, screenshotPath);\n    await fillInViewVatReturn(page, testVatNumber, submitPeriodDates, null, runFraudPreventionHeaderValidation, screenshotPath);\n\n    // Inject resolvedPeriodKey into the page URL so the viewVatReturn form includes it\n    if (resolvedPeriodKey) {\n      console.log(`[Obligation→View] Injecting resolvedPeriodKey=${resolvedPeriodKey} into URL`);\n      const currentUrl = new URL(page.url());\n      currentUrl.searchParams.set(\"periodKey\", resolvedPeriodKey);\n      await page.evaluate((newUrl) => {\n        window.history.replaceState({}, \"\", newUrl);\n      }, currentUrl.toString());\n    }\n\n    await submitViewVatReturnForm(page, screenshotPath);\n  }\n\n  /* ******************* */\n  /*  VIEW VAT RESULTS   */\n  /* ******************* */\n\n  await verifyViewVatReturnResults(page, null, screenshotPath);\n  await goToHomePageUsingMainNav(page, screenshotPath);\n\n  /* ******************* */\n  /*  TOKEN USAGE        */\n  /* ******************* */\n\n  if (isSyntheticMode()) {\n    await goToUsagePage(page, screenshotPath);\n    await verifyTokenSources(page, [{ bundleId: \"day-guest\" }], screenshotPath);\n    await verifyTokenConsumption(page, [{ activity: \"submit-vat\", minCount: 1, tokensUsed: 1 }], screenshotPath);\n  }\n\n  /* ****************** */\n  /*  Extract user sub  */\n  /* ****************** */\n\n  userSub = await extractUserSubFromLocalStorage(page, testInfo);\n\n  /* ********* */\n  /*  LOG OUT  */\n  /* ********* */\n\n  await logOutAndExpectToBeLoggedOut(page, screenshotPath);\n\n  /* ****************** */\n  /*  TEST CONTEXT JSON */\n  /* ****************** */\n\n  // Build test context metadata and write testContext.json next to the video\n  const testContext = {\n    testId: \"web-test-local\",\n    name: testInfo.title,\n    title: \"Submit VAT Return (HMRC: VAT Return POST)\",\n    description:\n      \"Obligations-first flow: queries obligations (triggers read:vat auth), clicks open obligation to submit VAT (triggers scope upgrade to write:vat read:vat), verifies receipts, queries obligations again (token reuse, no re-auth), clicks fulfilled obligation to view return, checks token usage.\",\n    hmrcApis: [\n      { url: \"/api/v1/hmrc/vat/return\", method: \"POST\" },\n      { url: \"/api/v1/hmrc/vat/return/:periodKey\", method: \"GET\" },\n      {\n        url: \"/api/v1/hmrc/vat/obligation\",\n        method: \"GET\",\n      },\n      { url: \"/test/fraud-prevention-headers/validate\", method: \"GET\" },\n    ],\n    env: {\n      envName,\n      baseUrl,\n      serverPort: httpServerPort,\n      runTestServer,\n      runMockOAuth2,\n      testAuthProvider,\n      testAuthUsername,\n      bundleTableName,\n      hmrcApiRequestsTableName,\n      receiptsTableName,\n      runDynamoDb,\n    },\n    testData: {\n      hmrcTestUsername: testUsername,\n      hmrcTestPassword: testPassword ? \"***MASKED***\" : \"<not provided>\", // Mask password in test context\n      hmrcTestVatNumber: testVatNumber,\n      resolvedPeriodKey, // Actual periodKey resolved from HMRC obligations\n      hmrcVatDueAmount,\n      s3Endpoint,\n      testUserGenerated: isSyntheticMode() && (!hmrcTestUsername || !hmrcTestPassword || !hmrcTestVatNumber),\n      userSub,\n      observedTraceparent,\n      testUrl,\n      isSyntheticMode: isSyntheticMode(),\n      intentionallyNotSuppliedHeaders,\n    },\n    artefactsDir: outputDir,\n    screenshotPath,\n    testStartTime: new Date().toISOString(),\n  };\n  try {\n    fs.writeFileSync(path.join(outputDir, \"testContext.json\"), JSON.stringify(testContext, null, 2), \"utf-8\");\n  } catch (_e) {}\n\n  /* ****************** */\n  /*  FIGURES (SCREENSHOTS) */\n  /* ****************** */\n\n  // Select and copy key screenshots, then generate figures.json\n  const { selectKeyScreenshots, copyScreenshots, generateFiguresMetadata, writeFiguresJson } = await import(\"./helpers/figures-helper.js\");\n\n  const keyScreenshotPatterns = [\n    \"10.*fill.*in.*submission.*pagedown\",\n    \"02.*complete.*vat.*receipt\",\n    \"01.*submit.*hmrc.*auth\",\n    \"06.*view.*vat.*fill.*in.*filled\",\n    \"04.*view.*vat.*return.*results\",\n  ];\n\n  const screenshotDescriptions = {\n    \"10.*fill.*in.*submission.*pagedown\": \"VAT return form filled out with test data including VAT number, period key, and amount due\",\n    \"02.*complete.*vat.*receipt\": \"Successful VAT return submission confirmation showing receipt details from HMRC\",\n    \"01.*submit.*hmrc.*auth\": \"HMRC authorization page where user authenticates with HMRC\",\n    \"06.*view.*vat.*fill.*in.*filled\": \"VAT query form filled out with test data including VAT number and period key\",\n    \"04.*view.*vat.*return.*results\": \"Retrieved VAT return data showing previously submitted values\",\n  };\n\n  const selectedScreenshots = selectKeyScreenshots(screenshotPath, keyScreenshotPatterns, 5);\n  console.log(`[Figures]: Selected ${selectedScreenshots.length} key screenshots from ${screenshotPath}`);\n\n  const copiedScreenshots = copyScreenshots(screenshotPath, outputDir, selectedScreenshots);\n  console.log(`[Figures]: Copied ${copiedScreenshots.length} screenshots to ${outputDir}`);\n\n  const figures = generateFiguresMetadata(copiedScreenshots, screenshotDescriptions);\n  writeFiguresJson(outputDir, figures);\n  console.log(`[Figures]: Generated figures.json in ${outputDir}`);\n\n  /* **************** */\n  /*  EXPORT DYNAMODB */\n  /* **************** */\n\n  // Export DynamoDB tables if dynalite was used\n  if (runDynamoDb === \"run\" || runDynamoDb === \"useExisting\") {\n    console.log(\"[DynamoDB Export]: Starting export of all tables...\");\n    try {\n      const exportResults = await exportAllTables(\n        outputDir,\n        dynamoControl.endpoint,\n        {\n          bundleTableName,\n          hmrcApiRequestsTableName,\n          receiptsTableName,\n        },\n        userSub,\n      );\n      console.log(\"[DynamoDB Export]: Export completed:\", exportResults);\n    } catch (error) {\n      console.error(\"[DynamoDB Export]: Failed to export tables:\", error);\n    }\n  }\n\n  /* ********************************** */\n  /*  ASSERT DYNAMODB HMRC API REQUESTS */\n  /* ********************************** */\n\n  // Assert that HMRC API requests were logged correctly\n  if (runDynamoDb === \"run\" || runDynamoDb === \"useExisting\") {\n    const hmrcApiRequestsFile = path.join(outputDir, \"hmrc-api-requests.jsonl\");\n\n    // Assert OAuth token exchange request exists\n    const oauthRequests = assertHmrcApiRequestExists(hmrcApiRequestsFile, \"POST\", \"/oauth/token\", \"OAuth token exchange\");\n    console.log(`[DynamoDB Assertions]: Found ${oauthRequests.length} OAuth token exchange request(s)`);\n\n    // Assert VAT return POST request exists and validate key fields\n    const vatPostRequests = assertHmrcApiRequestExists(\n      hmrcApiRequestsFile,\n      \"POST\",\n      `/organisations/vat/${testVatNumber}/returns`,\n      \"VAT return submission\",\n    );\n    console.log(`[DynamoDB Assertions]: Found ${vatPostRequests.length} VAT return POST request(s)`);\n    //let http201CreatedResults = 0;\n    expect(vatPostRequests.length).toBeGreaterThan(0);\n    vatPostRequests.forEach((vatPostRequest) => {\n      assertEssentialFraudPreventionHeadersPresent(vatPostRequest, `POST ${vatPostRequest.url}`);\n      const thisRequestHttp201CreatedResults = countHmrcApiRequestValues(vatPostRequest, {\n        \"httpRequest.method\": \"POST\",\n        \"httpResponse.statusCode\": 201,\n      });\n      if (thisRequestHttp201CreatedResults === 1) {\n        // Check that request body contains a valid period key format and VAT due amount\n        // periodKey is unpredictable per HMRC - only validate format, not specific value\n        const requestBody = JSON.parse(vatPostRequest.httpRequest.body);\n        expect(requestBody.periodKey, \"periodKey should match HMRC format\").toMatch(periodKeyFormatRegex);\n        expect(requestBody.vatDueSales).toBe(parseFloat(hmrcVatDueAmount));\n        console.log(`[DynamoDB Assertions]: VAT POST request body validated - periodKey format: ${requestBody.periodKey}`);\n      }\n      // Assert that the request body contains the submitted data\n      // assertHmrcApiRequestValues(vatPostRequest, {\n      //   \"httpRequest.method\": \"POST\",\n      //   \"httpResponse.statusCode\": 201,\n      // });\n      // TODO: Response code counts based on getVatObligations.behaviour.test.js\n    });\n\n    // Assert VAT return GET request exists and validate key fields\n    // BE FLEXIBLE: periodKey may differ between submission and viewing due to synthetic obligation fallback\n    // Always use regex pattern to match any valid periodKey format\n    const vatGetUrlPattern = new RegExp(`/organisations/vat/${testVatNumber}/returns/\\\\w+`);\n\n    const vatGetRequests = assertHmrcApiRequestExists(hmrcApiRequestsFile, \"GET\", vatGetUrlPattern, \"VAT return retrieval\");\n    console.log(`[DynamoDB Assertions]: Found ${vatGetRequests.length} VAT return GET request(s)`);\n\n    expect(vatGetRequests.length).toBeGreaterThan(0);\n    vatGetRequests.forEach((vatGetRequest) => {\n      assertEssentialFraudPreventionHeadersPresent(vatGetRequest, `GET ${vatGetRequest.url}`);\n      const thisRequestHttp200OkResults = countHmrcApiRequestValues(vatGetRequest, {\n        \"httpRequest.method\": \"GET\",\n        \"httpResponse.statusCode\": 200,\n      });\n      if (thisRequestHttp200OkResults === 1) {\n        // Check that response body contains valid data with correct periodKey format\n        const responseBody = vatGetRequest.httpResponse.body;\n        expect(responseBody.periodKey, \"periodKey should match HMRC format\").toMatch(periodKeyFormatRegex);\n        expect(responseBody.vatDueSales).toBe(parseFloat(hmrcVatDueAmount));\n        console.log(`[DynamoDB Assertions]: VAT GET response body validated - periodKey format: ${responseBody.periodKey}`);\n      }\n      // Assert that the response contains the submitted data\n      // assertHmrcApiRequestValues(vatGetRequest, {\n      //   \"httpRequest.method\": \"GET\",\n      //   \"httpResponse.statusCode\": 200,\n      // });\n      // TODO: Response code counts based on getVatObligations.behaviour.test.js\n    });\n\n    // Assert Fraud prevention headers validation feedback GET request exists and validate key fields\n    // Pass userSub to filter to current test user's records (CI DynamoDB contains historical data)\n    if (runFraudPreventionHeaderValidation) {\n      await assertFraudPreventionHeaders(hmrcApiRequestsFile, true, true, false, userSub);\n    }\n\n    // Assert consistent hashedSub across authenticated requests\n    // Pass userSub to filter to current test user's records (CI DynamoDB contains historical data)\n    const hashedSubs = await assertConsistentHashedSub(hmrcApiRequestsFile, \"Submit VAT test\", { filterByUserSub: userSub });\n    console.log(`[DynamoDB Assertions]: Found ${hashedSubs.length} unique hashedSub value(s): ${hashedSubs.join(\", \")}`);\n  }\n});\n"
+  },
+  "envConfig": {
+    "filename": ".env.simulator",
+    "content": "# .env.simulator\n#\n# Features:\n#   Run behaviour tests entirely locally without Docker or real HMRC.\n#   HTTP Simulator replaces both OAuth servers and HMRC API.\n#   DynamoDB (like) storage via dynalite.\n#   No external network dependencies.\n#\n# Every secret-named value below is a mock, a fixed test constant, or a public identifier --\n# the HTTP Simulator does not validate any of them. No real secret is read from this file.\nDIY_SUBMIT_ENV_FILEPATH=.env.simulator\nDOTENV_CONFIG_QUIET=true\nENVIRONMENT_NAME=simulator\nDEPLOYMENT_NAME=simulator\nDIY_SUBMIT_BASE_URL=http://localhost:3000/\nBILLING_RETURN_URL_ORIGINS=http://localhost:3000\nDIYA_GL_BASE_URL=https://ci.diya-gl.co.uk/\nGA4_MEASUREMENT_ID=\nUET_TAG_ID=\n\nLOG_TO_CONSOLE=true\nLOG_TO_FILE=true\nCLOUD_TRAIL_ENABLED=\n\n# HTTP Simulator replaces HMRC API\n# Point all HMRC API calls to the simulator\n# Overwritten with the real simulator endpoint once it starts (see runLocalHttpSimulator)\nHMRC_BASE_URI=\nHMRC_SANDBOX_BASE_URI=\nHMRC_AGENT_AUTHORISATION_BASE_URI=\nCOMPANIES_HOUSE_BASE_URI=\nCOMPANIES_HOUSE_DOCUMENT_BASE_URI=\nCOMPANIES_HOUSE_FILING_BASE_URI=\nCOMPANIES_HOUSE_IDENTITY_BASE_URI=\n# Overwritten with the real simulator endpoint once it starts (see runLocalHttpSimulator)\nCOMPANIES_HOUSE_XMLGW_URI=\n# Enable synthetic mode so tests run all Gov-Test-Scenario scenarios\nHMRC_ACCOUNT=synthetic\n# NOTE: Client IDs are test application credentials - not production secrets\n# Mock credentials for simulator - the simulator doesn't validate these\nHMRC_CLIENT_ID=uqMHA6RsDGGa7h8EG2VqfqAmv4tV\nHMRC_SANDBOX_CLIENT_ID=uqMHA6RsDGGa7h8EG2VqfqAmv4tV\nHMRC_CLIENT_SECRET=mock-simulator-client-secret\nHMRC_SANDBOX_CLIENT_SECRET=mock-simulator-client-secret\nCOMPANIES_HOUSE_API_KEY=simulator-companies-house-key\nCOMPANIES_HOUSE_CLIENT_ID=simulator-companies-house-client\nCOMPANIES_HOUSE_CLIENT_SECRET=mock-simulator-client-secret\n# Fixed test presenter credentials the simulator's accounts-filing scenario authenticates against\n# (see SIMULATOR_PRESENTER_ID/SIMULATOR_PRESENTER_CODE in app/http-simulator/scenarios/accounts-filing.js)\nCOMPANIES_HOUSE_PRESENTER_ID=12345678901\nCOMPANIES_HOUSE_PRESENTER_CODE=SimTest1\n# Matches what a ci deployment sets on the accounts Lambdas: the simulator ignores both, but the\n# accounts submit Lambda requires COMPANIES_HOUSE_PACKAGE_REFERENCE to be set at all.\nCOMPANIES_HOUSE_GATEWAY_TEST=true\nCOMPANIES_HOUSE_PACKAGE_REFERENCE=0012\nGOOGLE_CLIENT_SECRET_ARN=\nMICROSOFT_CLIENT_SECRET_ARN=\nHMRC_CLIENT_SECRET_ARN=\nHMRC_SANDBOX_CLIENT_SECRET_ARN=\nCOGNITO_USER_POOL_ID=\nCOGNITO_CLIENT_ID=\nCOGNITO_BASE_URI=\nUSER_SUB_HASH_SALT={\"current\":\"v1\",\"versions\":{\"v1\":\"local-development-salt-not-for-production\"}}\nOPERATOR_EMAILS=person@example.com\nFAMILY_AFFILIATE_EMAILS=person@example.com\nBUNDLE_DYNAMODB_TABLE_NAME=test-bundle-table\nRECEIPTS_DYNAMODB_TABLE_NAME=test-receipts-table\nPRACTICE_CLIENTS_DYNAMODB_TABLE_NAME=test-practice-clients-table\nDUE_LIST_DYNAMODB_TABLE_NAME=test-due-list-table\nVAT_PAYMENT_JOURNEYS_DYNAMODB_TABLE_NAME=test-vat-payment-journeys-table\nCOMPANIES_HOUSE_CACHE_DYNAMODB_TABLE_NAME=test-companies-house-cache-table\nCOMMISSIONS_DYNAMODB_TABLE_NAME=test-commissions-table\nSUBSCRIPTIONS_DYNAMODB_TABLE_NAME=test-subscriptions-table\nPASSES_DYNAMODB_TABLE_NAME=test-passes-table\nEMAIL_HASH_SECRET={\"current\":\"v1\",\"versions\":{\"v1\":\"test-email-hash-secret-for-simulator\"}}\nHMRC_API_REQUESTS_DYNAMODB_TABLE_NAME=test-hmrc-api-requests-table\nINTEGRATION_CALLS_DYNAMODB_TABLE_NAME=test-integration-calls-table\nHMRC_VAT_RETURN_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-return-post-async-requests-table\nHMRC_VAT_RETURN_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-return-get-async-requests-table\nHMRC_VAT_OBLIGATION_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-obligation-get-async-requests-table\nHMRC_VAT_LIABILITIES_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-liabilities-get-async-requests-table\nHMRC_VAT_PAYMENTS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-payments-get-async-requests-table\nHMRC_VAT_PENALTIES_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-penalties-get-async-requests-table\nHMRC_ITSA_BUSINESS_DETAILS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-business-details-get-async-requests-table\nHMRC_ITSA_OBLIGATIONS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-obligations-get-async-requests-table\nHMRC_ITSA_SELF_EMPLOYMENT_PERIOD_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-self-employment-period-post-async-requests-table\nHMRC_ITSA_SELF_EMPLOYMENT_PERIODS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-self-employment-periods-get-async-requests-table\nHMRC_ITSA_SELF_EMPLOYMENT_PERIOD_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-self-employment-period-get-async-requests-table\nHMRC_ITSA_SELF_EMPLOYMENT_PERIOD_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-self-employment-period-put-async-requests-table\nHMRC_ITSA_UK_PROPERTY_PERIOD_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-uk-property-period-post-async-requests-table\nHMRC_ITSA_UK_PROPERTY_PERIODS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-uk-property-periods-get-async-requests-table\nHMRC_ITSA_UK_PROPERTY_PERIOD_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-uk-property-period-get-async-requests-table\nHMRC_ITSA_UK_PROPERTY_PERIOD_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-uk-property-period-put-async-requests-table\nHMRC_ITSA_UK_PROPERTY_ANNUAL_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-uk-property-annual-get-async-requests-table\nHMRC_ITSA_UK_PROPERTY_ANNUAL_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-uk-property-annual-put-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_PERIOD_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-period-post-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_PERIOD_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-period-get-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_PERIOD_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-period-put-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_ANNUAL_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-annual-get-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_ANNUAL_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-annual-put-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_DETAILS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-details-get-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_DETAILS_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-details-post-async-requests-table\nHMRC_ITSA_FOREIGN_PROPERTY_DETAILS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-foreign-property-details-put-async-requests-table\nHMRC_ITSA_SELF_EMPLOYMENT_ANNUAL_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-self-employment-annual-get-async-requests-table\nHMRC_ITSA_SELF_EMPLOYMENT_ANNUAL_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-self-employment-annual-put-async-requests-table\nHMRC_ITSA_LOSSES_AND_CLAIMS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-losses-and-claims-get-async-requests-table\nHMRC_ITSA_LOSSES_AND_CLAIMS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-losses-and-claims-put-async-requests-table\nHMRC_ITSA_LOSSES_AND_CLAIMS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-losses-and-claims-delete-async-requests-table\nHMRC_ITSA_TAX_LIABILITY_ADJUSTMENTS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-tax-liability-adjustments-get-async-requests-table\nHMRC_ITSA_ACCOUNT_BALANCE_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-account-balance-get-async-requests-table\nHMRC_ITSA_ACCOUNT_PAYMENTS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-account-payments-get-async-requests-table\nHMRC_ITSA_ACCOUNT_CHARGE_HISTORY_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-account-charge-history-get-async-requests-table\nHMRC_ITSA_CODING_OUT_AMOUNTS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-coding-out-amounts-get-async-requests-table\nHMRC_ITSA_CODING_OUT_STATUS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-coding-out-status-get-async-requests-table\nHMRC_ITSA_PENALTIES_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-penalties-get-async-requests-table\nHMRC_ITSA_TAX_LIABILITY_ADJUSTMENTS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-tax-liability-adjustments-put-async-requests-table\nHMRC_ITSA_TAX_LIABILITY_ADJUSTMENTS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-tax-liability-adjustments-delete-async-requests-table\nHMRC_ITSA_CIS_DEDUCTIONS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-cis-deductions-get-async-requests-table\nHMRC_ITSA_CIS_DEDUCTIONS_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-cis-deductions-post-async-requests-table\nHMRC_ITSA_CIS_DEDUCTIONS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-cis-deductions-put-async-requests-table\nHMRC_ITSA_CIS_DEDUCTIONS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-cis-deductions-delete-async-requests-table\nHMRC_ITSA_DIVIDENDS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-dividends-get-async-requests-table\nHMRC_ITSA_DIVIDENDS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-dividends-put-async-requests-table\nHMRC_ITSA_DIVIDENDS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-dividends-delete-async-requests-table\nHMRC_ITSA_SAVINGS_ACCOUNTS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-savings-accounts-get-async-requests-table\nHMRC_ITSA_SAVINGS_ACCOUNTS_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-savings-accounts-post-async-requests-table\nHMRC_ITSA_SAVINGS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-savings-get-async-requests-table\nHMRC_ITSA_SAVINGS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-savings-put-async-requests-table\nHMRC_ITSA_EMPLOYMENTS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-employments-get-async-requests-table\nHMRC_ITSA_EMPLOYMENTS_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-employments-post-async-requests-table\nHMRC_ITSA_EMPLOYMENTS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-employments-delete-async-requests-table\nHMRC_ITSA_EMPLOYMENT_PAY_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-employment-pay-get-async-requests-table\nHMRC_ITSA_EMPLOYMENT_PAY_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-employment-pay-put-async-requests-table\nHMRC_ITSA_EMPLOYMENT_IGNORE_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-employment-ignore-post-async-requests-table\nHMRC_ITSA_PENSIONS_INCOME_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-pensions-income-get-async-requests-table\nHMRC_ITSA_PENSIONS_INCOME_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-pensions-income-put-async-requests-table\nHMRC_ITSA_PENSIONS_INCOME_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-pensions-income-delete-async-requests-table\nHMRC_ITSA_CRYSTALLISATION_OBLIGATIONS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-crystallisation-obligations-get-async-requests-table\nHMRC_ITSA_STATUS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-status-get-async-requests-table\nHMRC_ITSA_BSAS_TRIGGER_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-trigger-post-async-requests-table\nHMRC_ITSA_BSAS_SELF_EMPLOYMENT_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-self-employment-get-async-requests-table\nHMRC_ITSA_BSAS_SELF_EMPLOYMENT_ADJUST_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-self-employment-adjust-post-async-requests-table\nHMRC_ITSA_BSAS_UK_PROPERTY_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-uk-property-get-async-requests-table\nHMRC_ITSA_BSAS_UK_PROPERTY_ADJUST_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-uk-property-adjust-post-async-requests-table\nHMRC_ITSA_BSAS_FOREIGN_PROPERTY_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-foreign-property-get-async-requests-table\nHMRC_ITSA_BSAS_FOREIGN_PROPERTY_ADJUST_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-bsas-foreign-property-adjust-post-async-requests-table\nHMRC_ITSA_PENSION_RELIEFS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-pension-reliefs-get-async-requests-table\nHMRC_ITSA_PENSION_RELIEFS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-pension-reliefs-put-async-requests-table\nHMRC_ITSA_PENSION_RELIEFS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-pension-reliefs-delete-async-requests-table\nHMRC_ITSA_GIFT_AID_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-gift-aid-get-async-requests-table\nHMRC_ITSA_GIFT_AID_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-gift-aid-put-async-requests-table\nHMRC_ITSA_GIFT_AID_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-gift-aid-delete-async-requests-table\nHMRC_ITSA_STATE_BENEFITS_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-state-benefits-get-async-requests-table\nHMRC_ITSA_STATE_BENEFITS_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-state-benefits-post-async-requests-table\nHMRC_ITSA_STATE_BENEFITS_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-state-benefits-delete-async-requests-table\nHMRC_ITSA_STATE_BENEFIT_AMOUNTS_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-state-benefit-amounts-put-async-requests-table\nHMRC_ITSA_CHILD_BENEFIT_CHARGE_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-child-benefit-charge-get-async-requests-table\nHMRC_ITSA_CHILD_BENEFIT_CHARGE_PUT_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-child-benefit-charge-put-async-requests-table\nHMRC_ITSA_CHILD_BENEFIT_CHARGE_DELETE_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-child-benefit-charge-delete-async-requests-table\nHMRC_ITSA_INCOME_SUMMARY_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-income-summary-get-async-requests-table\nHMRC_ITSA_CALCULATION_TRIGGER_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-calculation-trigger-post-async-requests-table\nHMRC_ITSA_CALCULATION_GET_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-calculation-get-async-requests-table\nHMRC_ITSA_FINAL_DECLARATION_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-final-declaration-post-async-requests-table\nHMRC_VAT_ASSIST_REPORT_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-assist-report-post-async-requests-table\nHMRC_VAT_ASSIST_ACKNOWLEDGE_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-vat-assist-acknowledge-post-async-requests-table\nHMRC_ITSA_ASSIST_REPORT_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-assist-report-post-async-requests-table\nHMRC_ITSA_ASSIST_ACKNOWLEDGE_POST_ASYNC_REQUESTS_TABLE_NAME=test-hmrc-itsa-assist-acknowledge-post-async-requests-table\nCOMPANIES_HOUSE_ACCOUNTS_ASYNC_REQUESTS_TABLE_NAME=test-companies-house-accounts-async-requests-table\nHMRC_CT_VENDOR_ID=1000\nHMRC_CT_GATEWAY_TEST=true\nACTIVITY_CHARGES_DYNAMODB_TABLE_NAME=test-activity-charges-table\nACCOUNT_ACTIVITY_DYNAMODB_TABLE_NAME=test-account-activity-table\nSECURITY_STATE_DYNAMODB_TABLE_NAME=test-security-state-table\nSQS_QUEUE_URL=none\n# Overwritten with the real dynalite endpoint once it starts (see runLocalDynamoDb)\nAWS_ENDPOINT_URL_DYNAMODB=\nACCESS_LOG_GROUP_RETENTION_PERIOD_DAYS=\nS3_RETAIN_RECEIPTS_BUCKET=\n\n# Local HTTP server (not via proxy)\nTEST_SERVER_HTTP_PORT=3000\nTEST_SERVER_HTTP=run\n\n# HTTP Simulator configuration\n# Blank means ephemeral: runLocalHttpSimulator picks a free port (see behaviour-helpers.js)\nTEST_HTTP_SIMULATOR=run\nTEST_HTTP_SIMULATOR_PORT=\n\n# HTTP Simulator replaces Docker mock-oauth2-server\nTEST_MOCK_OAUTH2=off\n# Overwritten with the real simulator endpoint once it starts (see runLocalHttpSimulator)\nTEST_MOCK_OAUTH2_BASE=\n\n# Local auth provider (simulator uses HTTP Simulator for OAuth)\nTEST_AUTH_PROVIDER=simulator\nTEST_AUTH_USERNAME=user\nTEST_AUTH_PASSWORD=\n\n# Local DynamoDB still runs, on its own ephemeral port (blank means ephemeral; see runLocalDynamoDb)\nTEST_DYNAMODB=run\nDYNAMODB_PORT=\n\n# MFA configuration for fraud prevention headers\nTEST_MFA_ENABLED=true\nTEST_MFA_TYPE=TOTP\nTEST_MFA_TIMESTAMP=2026-01-08T00:09:01Z\n\n# Bundle configuration\nTEST_BUNDLE_EXPIRY_DATE=2025-12-31\nTEST_BUNDLE_USER_LIMIT=1000\nTEST_BUNDLE_MOCK=true\nTEST_VAT_OBLIGATIONS={}\nTEST_VAT_LIABILITY={}\nTEST_VAT_PAYMENTS={}\nTEST_VAT_PENALTIES={}\nTEST_VAT_RETURN={}\n\nSTRIPE_PRICE_ID_RESIDENT_PRO_YEAR=\nSTRIPE_TEST_PRICE_ID_RESIDENT_PRO_YEAR=\nSTRIPE_PRICE_ID_RESIDENT_PRO_MONTH=\nSTRIPE_TEST_PRICE_ID_RESIDENT_PRO_MONTH=\nSTRIPE_PRICE_ID_RESIDENT_VAT_YEAR=\nSTRIPE_TEST_PRICE_ID_RESIDENT_VAT_YEAR=\nSTRIPE_PRICE_ID_RESIDENT_LTD_YEAR=\nSTRIPE_TEST_PRICE_ID_RESIDENT_LTD_YEAR=\nSTRIPE_PRICE_ID_RESIDENT_LTD_MONTH=\nSTRIPE_TEST_PRICE_ID_RESIDENT_LTD_MONTH=\nSTRIPE_PRICE_ID_RESIDENT_SE_YEAR=\nSTRIPE_TEST_PRICE_ID_RESIDENT_SE_YEAR=\nSTRIPE_PRICE_ID_RESIDENT_SE_MONTH=\nSTRIPE_TEST_PRICE_ID_RESIDENT_SE_MONTH=\nSTRIPE_PRICE_ID_RESIDENT_TAX_AGENT_YEAR=\nSTRIPE_TEST_PRICE_ID_RESIDENT_TAX_AGENT_YEAR=\nSTRIPE_PRICE_ID_RESIDENT_TAX_AGENT_MONTH=\nSTRIPE_TEST_PRICE_ID_RESIDENT_TAX_AGENT_MONTH=\nSTRIPE_PRICE_ID_FILE_CONFIRMATION_STATEMENT=\nSTRIPE_TEST_PRICE_ID_FILE_CONFIRMATION_STATEMENT=\nTELEGRAM_LIVE_CHAT_ID=\nTELEGRAM_OPS_CHAT_ID=\nMCP_SESSIONS_DYNAMODB_TABLE_NAME=test-mcp-sessions-table\nMCP_PUBLIC_HOSTS=localhost:3000,127.0.0.1:3000\n# The most bytes a stored DIYA-GL book, or one request body to /mcp, may hold; deployed, set by the CDK.\nDIYA_GL_MAX_BYTES=2097152\nMCP_ALLOWED_ORIGINS=\nMCP_OAUTH_BLOB_KEY=local-development-mcp-oauth-blob-key-not-for-production\n# Signs the operator tokens POST /api/v1/operator/token issues; deployed, a Secrets Manager secret.\nOPERATOR_TOKEN_SIGNING_KEY=local-development-operator-token-signing-key-not-for-production\nMCP_TOKEN_ISSUER=http://localhost:8080/mcp\nMCP_TOKEN_JWKS_URI=http://localhost:8080/mcp/jwks\nMCP_TOKEN_CLIENT_ID=mcp-local\nMCP_UPSTREAM_AUTHORIZE_URL=http://localhost:8080/mcp/authorize\nMCP_UPSTREAM_TOKEN_URL=http://localhost:8080/mcp/token\nMCP_UPSTREAM_REVOKE_URL=http://localhost:8080/mcp/revoke\nMCP_UPSTREAM_CLIENT_ID=mcp-local\n"
+  },
+  "artifacts": {
+    "screenshots": [
+      "10-fill-in-submission-pagedown.png",
+      "02-complete-vat-receipt.png",
+      "01-submit-hmrc-auth.png",
+      "02-view-vat-return-results.png",
+      "01-submit-mock.png"
+    ],
+    "videos": [],
+    "figures": [
+      {
+        "filename": "10-fill-in-submission-pagedown.png",
+        "order": 1,
+        "description": "VAT return form filled out with test data including VAT number, period key, and amount due",
+        "caption": "28 00 49 11 673655282 10 Fill In Submission Pagedown"
+      },
+      {
+        "filename": "02-complete-vat-receipt.png",
+        "order": 2,
+        "description": "Successful VAT return submission confirmation showing receipt details from HMRC",
+        "caption": "28 00 49 19 981218146 02 Complete Vat Receipt"
+      },
+      {
+        "filename": "01-submit-hmrc-auth.png",
+        "order": 3,
+        "description": "HMRC authorization page where user authenticates with HMRC",
+        "caption": "28 00 49 03 500690749 01 Submit Hmrc Auth"
+      },
+      {
+        "filename": "02-view-vat-return-results.png",
+        "order": 4,
+        "description": "Retrieved VAT return data showing previously submitted values",
+        "caption": "28 00 49 43 040585302 02 View Vat Return Results"
+      },
+      {
+        "filename": "01-submit-mock.png",
+        "order": 5,
+        "description": "Screenshot captured during test execution",
+        "caption": "28 00 48 44 521398008 01 Submit Mock"
+      }
+    ]
+  }
+}

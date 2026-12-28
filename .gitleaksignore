@@ -1,0 +1,14 @@
+.env.proxy:generic-api-key:173
+.env.proxyRunning:generic-api-key:52
+.env.test:stripe-access-token:158
+.github/content-scan-allow.txt:jwt:84
+app/unit-tests/functions/sourceConsent.test.js:generic-api-key:107
+app/unit-tests/functions/sourceConsent.test.js:stripe-access-token:100
+app/unit-tests/lib/loggerPiiRedaction.test.js:generic-api-key:191
+app/unit-tests/lib/loggerPiiRedaction.test.js:generic-api-key:203
+app/unit-tests/lib/loggerPiiRedaction.test.js:generic-api-key:214
+app/unit-tests/lib/loggerPiiRedaction.test.js:generic-api-key:215
+app/unit-tests/lib/stripeRecordingHttpClient.test.js:stripe-access-token:15
+app/unit-tests/scripts/ensure-cognito-test-user.test.js:generic-api-key:223
+app/unit-tests/scripts/redactTriageOutput.test.js:jwt:51
+web/public/lib/welsh-text.js:generic-api-key:1645

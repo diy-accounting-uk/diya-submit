@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# Values content-scan.mjs exempts from a hit because the repository publishes them on purpose.
+# One entry per line: an exact string, or a case-insensitive regex wrapped in a leading and
+# trailing `/`, matched against the whole matched text (the full email, the full "Bearer ..."
+# token, the full number). A human edits this list. Do not add a real customer's address or id
+# to work around a failing scan — fix the pattern or the line instead.
+#
+# Built by scanning every added line of the whole tracked tree (git diff from the empty tree to
+# HEAD) with an empty allow-list and classifying every distinct hit. Everything else that
+# matched (test fixtures using syntactically valid but fake identifiers, inside the scanner's
+# own exempt test directories) needed no entry here at all.
+
+# GitHub's own bot and per-user noreply addresses (committers listed in
+# .github/allowed-commit-identities.yml) and its system addresses (action@github.com,
+# noreply@github.com, and the "git@github.com:org/repo.git" SSH clone URL, which is
+# email-shaped but is not an address).
+/@users\.noreply\.github\.com$/
+/@github\.com$/
+
+# Claude's fixed commit co-author address (CLAUDE.md's attribution convention), in every commit
+# trailer this repository writes.
+noreply@anthropic.com
+
+# UK government department contact addresses this repository corresponds with about HMRC MTD
+# and Companies House filing (SDSTeam@hmrc.gov.uk, makingtaxdigital-softwarevendors@hmrc.gov.uk,
+# xml@companieshouse.gov.uk, noreply@tax.service.gov.uk) and the ICO's own complaints address.
+/@[a-z0-9.-]+\.gov\.uk$/
+/@([a-z0-9-]+\.)?ico\.org\.uk$/
+
+# The operator's own git-commit identities, documented in .github/allowed-commit-identities.yml
+# (current) and the operator's former employer accounts.
+antonyccartwright@gmail.com
+antony.cartwright@awaze.com
+antony.cartwright@westfieldhealth.com
+
+# The company's own GA4 reporting service account (infra/google/gcp/*, IngestionStack.java),
+# not a customer's identity.
+ga4-report-pull@diyaccounting-ga4.iam.gserviceaccount.com
+
+# Stripe's own published API-documentation contact address (reference/stripe-api-*).
+dev-platform@stripe.com
+
+# A deliberately misspelled placeholder domain ("diyaccunting", not "diyaccounting") used as a
+# local-dev sentinel value in app/lib/httpServerToLambdaAdaptor.js so it can never resolve to a
+# real address.
+test@test.submit.diyaccunting.co.uk
+
+# HMRC's own documented example identifiers and format placeholders, repeated throughout the
+# vendored OpenAPI specs under reference/ and this repository's own doc comments, test-data
+# generator and health-check probes.
+AA999999A
+AA000003A
+TC663795B
+AB123456C
+GB123456789012
+GB123456123456
+/^Bearer bb7fed3fe10dd235a2ccda3d50fb$/
+/^Bearer 59fc92c1cdf0b8ef1f138a702effdbd2$/
+
+# The company's own VAT registration numbers used with HMRC's sandbox: the developer test VRN
+# probed by infra/hmrc/hmrc.toml's health checks, and the one named in the API-approval
+# submission record (../diya-private/hmrc/vat/HMRC_MTD_API_APPROVAL_SUBMISSION.md).
+193051768
+239849510
+
+# HMRC's own documented example VRN in the vendored reference/hmrc-txm-fph-validator-api spec.
+107794340
+
+# An all-zero placeholder VRN sentinel.
+000000000
+
+# The VRN that the simulator made up and two picture timestamps that sit near the word "Vat" in
+# web/public/tests/test-report-web-test-local.json, a committed Playwright test report.
+566481544
+040585302
+981218146
+
+# This repository's own test-fixture secrets, already fake and already documented as such in
+# app/unit-tests/scripts/redactTriageOutput.test.js (AWS's own published example access key,
+# and a JWT with no real signature) and app/unit-tests/lib/loggerPiiRedaction.test.js.
+AKIAIOSFODNN7EXAMPLE
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PYLxDmkAmr1c
+/^Bearer abc123\.def456-ghi789$/
+/^Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.payload\.sig$/
+
+# Anthropic's published outbound range, which the hosted MCP design in PLAN_SUBMISSION_MCP.md
+# rate-limits by Authorization header instead of by IP.
+160.79.104.0
+
+# The UTR HMRC's own CT600 samples use, the default in scripts/hmrc-tpvs-ct600.js.
+8596148860
+
+# The made-up UTRs of the worked example books on the help pages, which mcp/lib/help-index.json quotes.
+1234567890
+3456789012
+
+# The simulator lane's VAT registration number in the MCP harness's scripted conversation
+# (web/public/mcp-harness/*.json); the simulator answers it with fixture obligations.
+111222333
+
+# Google's own role address in the finance fixtures (mcp/test/fixtures/finance/), not personal data.
+noreply@google.com
+
+# The public SES mailbox simulator address, used by the customer email tests.
+success@simulator.amazonses.com
+
+# Public DNS resolvers, named in dig commands and DNS notes: Google (8.8.8.8, 8.8.4.4),
+# Cloudflare (1.1.1.1, 1.0.0.1), Quad9 (9.9.9.9, 149.112.112.112) and Cisco OpenDNS
+# (208.67.222.222, 208.67.220.220). They are service addresses, not anyone's personal data.
+8.8.8.8
+8.8.4.4
+1.1.1.1
+1.0.0.1
+9.9.9.9
+149.112.112.112
+208.67.222.222
+208.67.220.220
+
+# The version of the Temurin JDK that .claude/skills/new-cloud-session/environment-setup.sh installs: four numbers, no address.
+25.0.5.1

@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Behaviour Test Reports - DIY Accounting Submit</title>
+    <link rel="stylesheet" href="../submit.css" />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../">DIY Accounting Submit</a></p>
+      <h1>Behaviour Test Reports</h1>
+      <p class="subtitle">End-to-end test execution results</p>
+    </header>
+
+    <main id="mainContent">
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div class="form-container">
+        <div id="loadingMessage" style="text-align: center; padding: 2rem; color: #666">
+          <p>Loading test reports...</p>
+        </div>
+
+        <div id="noReportsMessage" style="display: none; text-align: center; padding: 2rem; color: #666">
+          <a
+            href="test-report-template.html?test=web-test"
+            target="_blank"
+            class="btn"
+            style="text-decoration: none; display: inline-block"
+          >
+            Web Test Report (from AWS deployment)
+          </a>
+          <br />
+          <br />
+          <a
+            href="test-report-template.html?test=web-test-local"
+            target="_blank"
+            class="btn"
+            style="text-decoration: none; display: inline-block"
+          >
+            Web Test Local Report (from local build)
+          </a>
+        </div>
+        <div id="reportsContainer" style="display: none"></div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../widgets/page-chrome.js"></script>
+    <script src="../lib/env-loader.js"></script>
+    <script type="module" src="../submit.js"></script>
+    <script src="../lib/request-cache.js"></script>
+    <script src="../lib/toml-parser.js"></script>
+    <script src="../widgets/entitlement-status.js"></script>
+    <script src="../widgets/auth-status.js"></script>
+    <script type="module" src="../widgets/view-source-link.js"></script>
+
+    <script src="index.js"></script>
+  </body>
+</html>

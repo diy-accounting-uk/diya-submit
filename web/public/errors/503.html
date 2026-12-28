@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The service is busy - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/submit.css" />
+    <script src="../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="/">DIY Accounting Submit</a></p>
+      <h1>The service is busy</h1>
+      <p class="subtitle">We are busy or being updated.</p>
+    </header>
+
+    <main id="mainContent">
+      <div class="form-container error-panel">
+        <p>Wait a minute, then try again. Your sign-in is kept.</p>
+        <div class="error-actions">
+          <button type="button" class="btn" id="retryBtn">Try again</button>
+          <button type="button" class="btn btn-secondary" id="returnHomeBtn">Go to the home page</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="/widgets/page-chrome.js"></script>
+    <script src="/widgets/error-page.js"></script>
+    <script src="503.page.js"></script>
+  </body>
+</html>

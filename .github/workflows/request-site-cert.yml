@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-49 Request a site or holding-page certificate
+# - **Use when:** the developer site, the marketing site or the holding page needs a new or renewed ACM certificate.
+# - **Does:** request-site-cert.yml requests a DNS-validated ACM certificate in us-east-1 for one site and environment, writes the validation records into the management zone and waits for validation. The holding certificate also covers the live submit names, because failover adds them as aliases to the holding distribution.
+# - **Run:** `gh workflow run request-site-cert.yml -f site=<developer|marketing|holding> -f environment-name=<ci|prod>`
+# - **Entry:** `.github/workflows/request-site-cert.yml`
+# - **Files:** .github/workflows/request-site-cert.yml
+# - **Keywords:** holding page certificate, site certificate, acm certificate, certificate renewal, request-site-cert.yml, holding page domain, developer site, marketing site
+# - **Related:** OPS-30
+# @end-capability
+
+name: request site cert
+run-name: "request ${{ inputs.site }} site cert for ${{ inputs.environment-name }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        type: choice
+        description: 'Site to issue the certificate for'
+        required: true
+        options:
+          - 'developer'
+          - 'marketing'
+          - 'holding'
+        default: 'developer'
+      environment-name:
+        type: choice
+        description: 'Environment to issue the site certificate for'
+        required: true
+        options:
+          - 'ci'
+          - 'prod'
+        default: 'ci'
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: 'us-east-1'
+  ROUTE53_DELEGATE_ROLE_ARN: 'arn:aws:iam::887764105431:role/root-route53-record-delegate'
+
+jobs:
+
+  request:
+    name: 'request site certificate'
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.environment-name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Assume the AWS actions and deployment roles
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Request certificate
+        id: request
+        env:
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          SITE: ${{ inputs.site }}
+        run: |
+          set -euo pipefail
+          # ci serves <env>-<site>; prod serves prod-<site> and the plain <site> name, so both are
+          # on the certificate. The holding page lives under submit, and failover adds the live
+          # names as aliases to the holding distribution. CloudFront rejects an alias that the
+          # certificate does not cover, so the live names are SANs on the holding certificate.
+          if [ "${SITE?}" = "holding" ] && [ "${ENVIRONMENT_NAME?}" = "prod" ]; then
+            DOMAIN_NAME="holding.submit.diyaccounting.co.uk"
+            SUBJECT_ALTERNATIVE_NAMES="submit.diyaccounting.co.uk prod-submit.diyaccounting.co.uk"
+          elif [ "${SITE?}" = "holding" ]; then
+            DOMAIN_NAME="${ENVIRONMENT_NAME?}-holding.submit.diyaccounting.co.uk"
+            SUBJECT_ALTERNATIVE_NAMES="${ENVIRONMENT_NAME?}-submit.diyaccounting.co.uk"
+          elif [ "${ENVIRONMENT_NAME?}" = "prod" ]; then
+            DOMAIN_NAME="prod-${SITE?}.diyaccounting.co.uk"
+            SUBJECT_ALTERNATIVE_NAMES="${SITE?}.diyaccounting.co.uk"
+          else
+            DOMAIN_NAME="${ENVIRONMENT_NAME?}-${SITE?}.diyaccounting.co.uk"
+            SUBJECT_ALTERNATIVE_NAMES=""
+          fi
+          # shellcheck disable=SC2086
+          CERT_ARN=$(aws acm request-certificate \
+            --domain-name "${DOMAIN_NAME?}" \
+            ${SUBJECT_ALTERNATIVE_NAMES:+--subject-alternative-names ${SUBJECT_ALTERNATIVE_NAMES}} \
+            --validation-method DNS \
+            --region "${AWS_REGION?}" \
+            --query CertificateArn \
+            --output text)
+          echo "cert-arn=${CERT_ARN?}" | tee -a "$GITHUB_OUTPUT"
+          # The certificate covers the domain name plus every SAN
+          EXPECTED_RECORDS=$(( 1 + $(echo "${SUBJECT_ALTERNATIVE_NAMES}" | wc -w) ))
+          echo "expected-records=${EXPECTED_RECORDS?}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Write validation records into the management zone
+        env:
+          CERT_ARN: ${{ steps.request.outputs.cert-arn }}
+          EXPECTED_RECORDS: ${{ steps.request.outputs.expected-records }}
+          HOSTED_ZONE_ID: ${{ vars.ROOT_HOSTED_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          # ACM populates ResourceRecord asynchronously; reading it straight after
+          # request-certificate intermittently yields empty CNAMEs, so poll until every name has one.
+          for _ in $(seq 1 30); do
+            aws acm describe-certificate \
+              --certificate-arn "${CERT_ARN?}" \
+              --region "${AWS_REGION?}" \
+              --query 'Certificate.DomainValidationOptions[].ResourceRecord' \
+              --output json > /tmp/validation.json
+            # Straight after the request DomainValidationOptions is absent and the query yields null
+            FOUND=$(jq '(. // []) | map(select(. != null)) | length' /tmp/validation.json)
+            echo "Validation records available: ${FOUND} of ${EXPECTED_RECORDS?}"
+            [ "${FOUND}" = "${EXPECTED_RECORDS?}" ] && break
+            sleep 10
+          done
+          if [ "$(jq '(. // []) | map(select(. != null)) | length' /tmp/validation.json)" != "${EXPECTED_RECORDS?}" ]; then
+            echo "Error: ACM did not publish all ${EXPECTED_RECORDS?} validation records" >&2
+            exit 1
+          fi
+          cat /tmp/validation.json
+
+          CREDS=$(aws sts assume-role \
+            --role-arn "${ROUTE53_DELEGATE_ROLE_ARN?}" \
+            --role-session-name submit-site-cert)
+          AWS_ACCESS_KEY_ID=$(echo "$CREDS" | jq -r .Credentials.AccessKeyId)
+          AWS_SECRET_ACCESS_KEY=$(echo "$CREDS" | jq -r .Credentials.SecretAccessKey)
+          AWS_SESSION_TOKEN=$(echo "$CREDS" | jq -r .Credentials.SessionToken)
+          export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
+
+          CHANGES=$(jq '[.[] | {Action: "UPSERT", ResourceRecordSet: {
+              Name: .Name, Type: .Type, TTL: 300, ResourceRecords: [{Value: .Value}]}}] | unique' /tmp/validation.json)
+          aws route53 change-resource-record-sets \
+            --hosted-zone-id "${HOSTED_ZONE_ID?}" \
+            --change-batch "$(jq -n --argjson c "$CHANGES" '{Comment: "ACM validation", Changes: $c}')"
+
+      - name: Wait for validation
+        env:
+          CERT_ARN: ${{ steps.request.outputs.cert-arn }}
+          SITE: ${{ inputs.site }}
+        run: |
+          set -euo pipefail
+          SITE_UPPER=$(echo "${SITE?}" | tr '[:lower:]' '[:upper:]')
+          aws acm wait certificate-validated \
+            --certificate-arn "${CERT_ARN?}" \
+            --region "${AWS_REGION?}"
+          echo "Store this ARN as SUBMIT_${SITE_UPPER?}_CERTIFICATE_ARN for the ${{ inputs.environment-name }} environment:"
+          echo "${CERT_ARN?}"

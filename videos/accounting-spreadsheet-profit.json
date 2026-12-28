@@ -1,0 +1,444 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "accounting-spreadsheet-profit",
+  "title": "Record sales and purchases in the Excel workbook, see your profit",
+  "description": "A sole trader opens the Basic Sole Trader Excel workbook filled with the example business's year, enters three sales and two purchases in April and May, and reads the profit from the Profit & Loss sheet. The workbook is shown in Collabora Online, which runs the real .xlsx.",
+  "auth": "none",
+  "pages": ["scripts/collabora-sheet-host.js", "scripts/lib/video/collabora.js"],
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "deviceScaleFactor": 2,
+  "fps": 30,
+  "localApp": {
+    "command": "mkdir -p target/videos && curl -fsSL https://raw.githubusercontent.com/diy-accounting-uk/diya-spreadsheets/main/examples/bst-latest/GB_Accounts_Basic_Sole_Trader.xlsx -o target/videos/bst-example.xlsx && node scripts/collabora-sheet-host.js --file target/videos/bst-example.xlsx ${COLLABORA_URL:+--cool-url $COLLABORA_URL --wopi-base http://$(hostname -i | cut -d' ' -f1):8099}",
+    "url": "http://localhost:8099",
+    "readyPattern": "collabora sheet host ready",
+    "readyTimeoutMs": 240000
+  },
+  "pacing": {
+    "perCharMs": 90,
+    "betweenActionsMs": 700,
+    "aroundMotionMs": 600,
+    "minResidualMs": 150,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 15,
+    "minMs": 1500,
+    "fadeMs": 250,
+    "safeArea": {
+      "topPct": 5,
+      "bottomPct": 5,
+      "sidePct": 12.5
+    }
+  },
+  "finalHoldMs": 6000,
+  "scenes": [
+    {
+      "id": "setup",
+      "chapter": "Setup",
+      "offCamera": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/",
+          "note": "The host's start page posts the workbook to Collabora, so the page that loads is the editor itself. The first load in a fresh container can take a minute, which sheetPrepare waits out."
+        },
+        {
+          "action": "sheetPrepare"
+        },
+        {
+          "action": "sheetZoom",
+          "percent": 120
+        },
+        {
+          "action": "sheetHideColumns",
+          "sheet": "PurchasesApr",
+          "columns": ["C", "D", "F"],
+          "note": "The purchases stills show the date, supplier, expense letter and amount side by side."
+        },
+        {
+          "action": "sheetHideColumns",
+          "sheet": "PurchasesMay",
+          "columns": ["C", "D", "F"]
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Home!A1"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "chapter": "The workbook",
+      "still": true,
+      "steps": [
+        {
+          "action": "caption",
+          "text": "This is the Basic Sole Trader workbook. You download it free from our spreadsheets site.",
+          "headline": "The Basic Sole Trader workbook",
+          "keyWord": "workbook",
+          "crop": {
+            "cells": "Home!C6:D19"
+          }
+        },
+        { "action": "callToAction" },
+        {
+          "action": "point",
+          "target": "#spreadsheet-tab8",
+          "caption": "There's a sheet for each month's sales, and one for its purchases.",
+          "headline": "A sheet for every month",
+          "keyWord": "month",
+          "dwellMs": 600,
+          "instruction": "Download the Basic Sole Trader workbook from the spreadsheets site and open it; each month has a sheet for sales and one for purchases.",
+          "crop": {
+            "cells": "Home!C6:D19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "april",
+      "chapter": "April: two sales and a purchase",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "#spreadsheet-tab8",
+          "caption": "Open April's sales.",
+          "headline": "April's sales",
+          "keyWord": "sales",
+          "instruction": "Choose the sheet for April's sales.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "sheetCell",
+          "cell": "SalesApr!A13"
+        },
+        {
+          "action": "sheetType",
+          "text": "10/04/2026",
+          "then": "Tab",
+          "caption": "Type the date the customer paid you.",
+          "headline": "Date of the sale",
+          "keyWord": "Date",
+          "instruction": "Enter the date the customer paid you in the first empty row.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "Harbour Lane Joinery",
+          "then": "Tab",
+          "caption": "Then the customer.",
+          "headline": "The customer",
+          "keyWord": "customer",
+          "instruction": "Enter the customer and the job in the next column.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "Bank",
+          "then": "Tab",
+          "caption": "How they paid. Leave this blank if they still owe you.",
+          "headline": "How they paid",
+          "keyWord": "paid",
+          "instruction": "Enter Bank in the paid column; leave it blank if the customer still owes you.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "500",
+          "then": "Enter",
+          "caption": "And the amount: £500.",
+          "headline": "Amount: £500",
+          "keyWord": "500",
+          "instruction": "Enter the amount of the sale.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "sheetCell",
+          "cell": "SalesApr!A14",
+          "caption": "A second sale in April: £300 from Mill Lane Bakery.",
+          "headline": "A second sale",
+          "keyWord": "second",
+          "instruction": "Enter a second sale in the next row.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "24/04/2026",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "Mill Lane Bakery",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "Bank",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "300",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetPoint",
+          "cell": "SalesApr!F1",
+          "caption": "The month's total updates as you type: £34,200.",
+          "headline": "April's sales: £34,200",
+          "keyWord": "34,200",
+          "instruction": "Read the month's total, which updates as you type.",
+          "crop": {
+            "cells": "SalesApr!A1:F15"
+          }
+        },
+        {
+          "action": "still",
+          "name": "april-sales-total"
+        },
+        {
+          "action": "click",
+          "target": "#spreadsheet-tab9",
+          "caption": "Now April's purchases: licences you sell on.",
+          "headline": "A purchase",
+          "keyWord": "purchase",
+          "instruction": "Choose the sheet for April's purchases.",
+          "crop": {
+            "cells": "PurchasesApr!A1:G15"
+          }
+        },
+        {
+          "action": "sheetCell",
+          "cell": "PurchasesApr!A38"
+        },
+        {
+          "action": "sheetType",
+          "text": "15/04/2026",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "SoftStock Ltd",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "s",
+          "then": "Tab",
+          "caption": "The expense letter sorts it. S is for stock you sell.",
+          "headline": "Letter S: stock",
+          "keyWord": "S",
+          "instruction": "Enter the expense letter, such as s for stock and materials.",
+          "crop": {
+            "cells": "PurchasesApr!A28:G39"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "200",
+          "then": "Enter",
+          "caption": "They cost £200.",
+          "headline": "Amount: £200",
+          "keyWord": "200",
+          "instruction": "Enter the amount of the purchase.",
+          "crop": {
+            "cells": "PurchasesApr!A28:G39"
+          }
+        }
+      ]
+    },
+    {
+      "id": "may",
+      "chapter": "May: a sale and a purchase",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "#spreadsheet-tab10"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "SalesMay!A13",
+          "caption": "May: a sale of £700 to Kingfisher Design.",
+          "headline": "A sale in May",
+          "keyWord": "May",
+          "crop": {
+            "cells": "SalesMay!A1:F15"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "08/05/2026",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "Kingfisher Design",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "Bank",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "700",
+          "then": "Enter"
+        },
+        {
+          "action": "click",
+          "target": "#spreadsheet-tab11"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "PurchasesMay!A41"
+        },
+        {
+          "action": "sheetType",
+          "text": "12/05/2026",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "Leaflets",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "a",
+          "then": "Tab",
+          "caption": "And leaflets to find new customers. A is for advertising.",
+          "headline": "Letter A: advertising",
+          "keyWord": "advertising",
+          "crop": {
+            "cells": "PurchasesMay!A31:G42"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "100",
+          "then": "Enter",
+          "caption": "They cost £100.",
+          "headline": "Amount: £100",
+          "keyWord": "100",
+          "instruction": "Enter May's sale and each purchase on May's sheets, using a for advertising.",
+          "crop": {
+            "cells": "PurchasesMay!A31:G42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "profit",
+      "chapter": "See the profit",
+      "still": true,
+      "steps": [
+        { "action": "nextVideo" },
+        {
+          "action": "sheetZoom",
+          "percent": 85
+        },
+        {
+          "action": "click",
+          "target": "#spreadsheet-tab3",
+          "caption": "The Profit & Loss sheet adds up every month for you.",
+          "headline": "The Profit & Loss sheet",
+          "keyWord": "Profit",
+          "crop": {
+            "cells": "Profit & Loss Acc!A1:E28"
+          }
+        },
+        {
+          "action": "sheetPoint",
+          "cell": "Profit & Loss Acc!D24",
+          "caption": "£23,180 profit in April, and £23,233 in May.",
+          "headline": "£23,180 in April",
+          "keyWord": "23,180",
+          "crop": {
+            "cells": "Profit & Loss Acc!A1:E28"
+          }
+        },
+        {
+          "action": "sheetPoint",
+          "cell": "Profit & Loss Acc!E24"
+        },
+        {
+          "action": "sheetPoint",
+          "cell": "Profit & Loss Acc!C24",
+          "caption": "The year: £410,680 of sales and £265,851 profit.",
+          "headline": "Net profit: £265,851",
+          "keyWord": "265,851",
+          "instruction": "Choose the Profit & Loss sheet, then read each month's profit and the year so far.",
+          "crop": {
+            "cells": "Profit & Loss Acc!A1:E28"
+          }
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "action": "still",
+          "name": "profit-and-loss-final"
+        },
+        { "action": "subscribeAsk" },
+        { "action": "endCard" }
+      ]
+    }
+  ]
+}

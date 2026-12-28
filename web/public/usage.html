@@ -1,0 +1,139 @@
+<!-- usage.html -->
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Token usage - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="submit.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="./lib/analytics.js"></script>
+    <script src="./lib/session-beacon.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="./">DIY Accounting Submit</a></p>
+      <h1>Token usage</h1>
+      <p class="subtitle">Where your tokens come from and where they go</p>
+    </header>
+
+    <main id="mainContent">
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" hidden></div>
+
+      <div class="form-container">
+        <div
+          data-requires-sign-in
+          data-sign-in-title="Sign in to see your token usage"
+          data-sign-in-text="Your tokens, where they came from and where you used them are kept with your account. Sign in to see them."
+        >
+          <h2>Token sources</h2>
+          <div class="table-scroll">
+            <table id="tokenSourcesTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Bundle name</th>
+                  <th>Tokens granted</th>
+                  <th>Tokens remaining</th>
+                  <th>Expiry / refresh</th>
+                </tr>
+              </thead>
+              <tbody id="tokenSourcesBody">
+                <tr>
+                  <td colspan="4" class="no-data">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Token consumption</h2>
+          <div class="table-scroll">
+            <table id="tokenConsumptionTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Activity</th>
+                  <th>Date / time</th>
+                  <th>Tokens used</th>
+                </tr>
+              </thead>
+              <tbody id="tokenConsumptionBody">
+                <tr>
+                  <td colspan="3" class="no-data">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p id="itsaYearCostSummary" class="hint" hidden></p>
+
+          <div>
+            <button type="button" id="refreshUsageBtn" class="btn btn-secondary btn-small">Refresh</button>
+          </div>
+        </div>
+
+        <div id="subscriptionManagement" hidden>
+          <h2>Subscription</h2>
+          <p class="hint">Manage your subscription billing, payment method, and cancellation.</p>
+          <div id="manageSubscriptionButtons" class="button-group"></div>
+        </div>
+
+        <div id="browserStorageSection" class="developer-only-section">
+          <h2>Browser storage</h2>
+          <p class="hint">
+            Data stored on this device by this site. Only recognised application keys are shown; library-internal and sensitive values are
+            redacted.
+          </p>
+          <div class="table-scroll">
+            <table id="browserStorageTable" class="data-table">
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody id="browserStorageBody">
+                <tr>
+                  <td colspan="2" class="no-data">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" id="clearStorageBtn" class="btn btn-small cancel-button">Clear storage</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="widgets/page-chrome.js"></script>
+    <script src="lib/stacked-table.js"></script>
+    <script src="lib/env-loader.js"></script>
+    <script type="module" src="submit.js"></script>
+    <script src="developer-mode.js"></script>
+    <script src="lib/request-cache.js"></script>
+    <script src="lib/bundle-cache.js"></script>
+    <script src="lib/toml-parser.js"></script>
+    <script src="lib/catalogue-names.js"></script>
+    <script src="lib/feature-flags.js"></script>
+    <script src="widgets/entitlement-status.js"></script>
+    <script src="widgets/auth-status.js"></script>
+    <script src="widgets/status-messages.js"></script>
+    <script src="widgets/signed-out-panel.js"></script>
+    <script src="widgets/loading-spinner.js"></script>
+    <script type="module" src="widgets/view-source-link.js"></script>
+    <script src="usage.page.js"></script>
+  </body>
+</html>

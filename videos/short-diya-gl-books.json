@@ -1,0 +1,309 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "short-diya-gl-books",
+  "title": "Start a DIYA-GL book, add a sale and a purchase, see your profit",
+  "description": "A sole trader starts a new Basic Sole Trader DIYA-GL book on a phone, adds one sale and one purchase, and reads the profit from the month and the P&L, in under two minutes.",
+  "auth": "none",
+  "pages": ["videos/short-diya-gl-books.json"],
+  "viewport": {
+    "width": 360,
+    "height": 640
+  },
+  "frame": "portrait",
+  "fps": 30,
+  "localApp": {
+    "command": "curl -fsS -o /dev/null -w 'diya-gl.co.uk answered %{http_code}\\n' https://diya-gl.co.uk/bst.html",
+    "url": "https://diya-gl.co.uk",
+    "readyPattern": "diya-gl.co.uk answered 200",
+    "readyTimeoutMs": 30000
+  },
+  "pacing": {
+    "perCharMs": 80,
+    "betweenActionsMs": 500,
+    "aroundMotionMs": 500,
+    "minResidualMs": 150,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 15,
+    "minMs": 1500,
+    "fadeMs": 250,
+    "safeArea": {
+      "topPct": 5,
+      "bottomPct": 5,
+      "sidePct": 12.5
+    }
+  },
+  "finalHoldMs": 4000,
+  "chapterPosition": "top-center",
+  "scenes": [
+    {
+      "id": "setup",
+      "chapter": "Setup",
+      "offCamera": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/bst.html?example=bst-scenario-basic",
+          "waitFor": "#entries-toggle",
+          "note": "diya-gl shows a cookie banner until the visitor answers it. Declining it off camera answers it, so it never covers the recording. The example opens by deep link, which the page never autosaves, so the next page load starts empty."
+        },
+        {
+          "action": "click",
+          "target": "#consent-decline"
+        }
+      ]
+    },
+    {
+      "id": "new-book",
+      "chapter": "Start a new book",
+      "still": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/bst.html",
+          "waitFor": "#new-book-btn"
+        },
+        {
+          "action": "callToAction"
+        },
+        {
+          "action": "point",
+          "target": ".start-lede",
+          "caption": "DIYA-GL keeps a sole trader's records, free, in your browser.",
+          "headline": "A sole trader's records",
+          "keyWord": "records",
+          "dwellMs": 600,
+          "instruction": "Open DIYA-GL at diya-gl.co.uk/bst.html."
+        },
+        {
+          "action": "click",
+          "target": "#new-book-btn",
+          "caption": "Start a new DIYA-GL book.",
+          "headline": "Start a new book",
+          "keyWord": "new",
+          "instruction": "Choose Start a new book, then keep Sole trader chosen."
+        },
+        {
+          "action": "type",
+          "target": "#new-book-name",
+          "text": "Sam Green Gardening",
+          "caption": "Type your business name.",
+          "headline": "Your business name",
+          "keyWord": "name",
+          "instruction": "Enter your business name in the name box."
+        },
+        {
+          "action": "fill",
+          "target": "#new-book-year-end",
+          "value": "2027-04-05",
+          "caption": "The year ends on 5 April. Then create the book.",
+          "headline": "Set the year end",
+          "keyWord": "year",
+          "instruction": "Enter 5 April 2027 as the year end for the 2026 to 2027 tax year, then choose Create book."
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Create book"
+          }
+        },
+        {
+          "action": "await",
+          "until": "[data-open-add]",
+          "label": "the new book to open"
+        }
+      ]
+    },
+    {
+      "id": "entries",
+      "chapter": "A sale and a purchase",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "[data-open-add]"
+        },
+        {
+          "action": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Date for the new sales entry"
+          },
+          "value": "10/04/2026",
+          "caption": "Add a line: a sale, its date, the job and the £500 paid.",
+          "headline": "Add a sale",
+          "keyWord": "sale",
+          "instruction": "Choose Add a line. With Goes in set to Sales, enter the date, the job in Detail, how the customer paid in Paid by and the Amount, then choose Add."
+        },
+        {
+          "action": "type",
+          "target": {
+            "role": "textbox",
+            "name": "Detail for the new sales entry"
+          },
+          "text": "Lawn and hedges"
+        },
+        {
+          "action": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Paid by for the new sales entry"
+          },
+          "value": "bank-transfer"
+        },
+        {
+          "action": "type",
+          "target": {
+            "role": "textbox",
+            "name": "Amount for the new sales entry"
+          },
+          "text": "500"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        },
+        {
+          "action": "click",
+          "target": "[data-add-entry=\"sales\"]"
+        },
+        {
+          "action": "select",
+          "target": "[data-sheet-journal]",
+          "value": "purchases",
+          "caption": "Then a purchase: plants for the job, £200.",
+          "headline": "Record a purchase",
+          "keyWord": "purchase",
+          "instruction": "Set Goes in to Purchases, enter the date, choose Cost of sales as the Account, enter the detail, how you paid and the amount, then choose Add."
+        },
+        {
+          "action": "fill",
+          "target": {
+            "role": "textbox",
+            "name": "Date for the new purchases entry"
+          },
+          "value": "15/04/2026"
+        },
+        {
+          "action": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Account for the new purchases entry"
+          },
+          "value": "5000"
+        },
+        {
+          "action": "type",
+          "target": {
+            "role": "textbox",
+            "name": "Detail for the new purchases entry"
+          },
+          "text": "Plants"
+        },
+        {
+          "action": "select",
+          "target": {
+            "role": "combobox",
+            "name": "Paid by for the new purchases entry"
+          },
+          "value": "bank-transfer"
+        },
+        {
+          "action": "type",
+          "target": {
+            "role": "textbox",
+            "name": "Amount for the new purchases entry"
+          },
+          "text": "200"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        },
+        {
+          "action": "click",
+          "target": "[data-add-entry=\"purchases\"]"
+        },
+        {
+          "action": "click",
+          "target": "[data-close-sheet]"
+        },
+        {
+          "scrollTo": "[data-month-card=\"2026-04\"]",
+          "action": "point",
+          "target": "[data-month-card=\"2026-04\"] .month-card-head",
+          "caption": "The book adds up: April shows £300 profit.",
+          "headline": "April's profit: £300",
+          "keyWord": "profit",
+          "dwellMs": 600,
+          "instruction": "Choose Done, then read April's figures for its sales, expenses and profit."
+        }
+      ]
+    },
+    {
+      "id": "profit",
+      "chapter": "See the profit",
+      "still": true,
+      "steps": [
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Reports"
+          }
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "P&L"
+          },
+          "caption": "In Reports, P&L is the profit and loss account.",
+          "headline": "Open the P&L",
+          "keyWord": "P&L",
+          "instruction": "In Reports, choose P&L."
+        },
+        {
+          "action": "await",
+          "until": "h2:text-is(\"P&L\")",
+          "label": "the profit and loss account to show"
+        },
+        {
+          "action": "scroll",
+          "target": ".panel-card [data-r-key^=\"cell/Profit & Loss Acc!C24 \"]"
+        },
+        {
+          "action": "point",
+          "target": ".panel-card [data-r-key^=\"cell/Profit & Loss Acc!C24 \"]",
+          "caption": "Net profit: £300. Try it free at diya-gl.co.uk.",
+          "headline": "Net profit: £300",
+          "keyWord": "300",
+          "dwellMs": 600,
+          "instruction": "Read Net profit at the foot of the profit and loss account."
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-25 Record DORA and probe metrics
+# - **Use when:** a deploy or probe workflow step must record a metrics row for the dashboard.
+# - **Does:** dora-row writes one JSON row to the S3 analytics bucket per deploy or probe run. The row feeds the DORA and probe panels on the one-stop dashboard.
+# - **Run:** no command; see Does and Entry
+# - **Entry:** `.github/actions/dora-row/action.yml`
+# - **Files:** .github/actions/dora-row/action.yml
+# - **Keywords:** dora metrics, probe metrics, analytics lake, one-stop dashboard, deploy metrics row
+# - **Related:** OPS-26, OPS-27
+# @end-capability
+
+name: "Write a DORA or probe row to the lake"
+description: "Writes one JSON row to the analytics lake, for the DORA and probe panels on the one-stop dashboard"
+
+inputs:
+  bucket:
+    description: "The analytics lake bucket, e.g. ci-env-analytics-lake-367191799875"
+    required: true
+  key:
+    description: "The S3 key to write the row to, e.g. curated/dora/dt=2026-09-08/12345-1.json"
+    required: true
+  row:
+    description: "The row, as a JSON object string"
+    required: true
+
+runs:
+  using: "composite"
+  steps:
+    - name: Write row to the lake
+      shell: bash
+      env:
+        DORA_ROW_BUCKET: ${{ inputs.bucket }}
+        DORA_ROW_KEY: ${{ inputs.key }}
+        DORA_ROW_JSON: ${{ inputs.row }}
+      run: |
+        set -euo pipefail
+        printf '%s' "$DORA_ROW_JSON" | aws s3 cp - "s3://${DORA_ROW_BUCKET}/${DORA_ROW_KEY}" --content-type application/json

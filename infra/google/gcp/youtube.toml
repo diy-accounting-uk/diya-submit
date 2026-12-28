@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability DATA-46 Configure the YouTube channel as code
+# - **Use when:** the channel scripts/youtube-upload.js targets needs declaring or checking without a recorded channel id.
+# - **Does:** youtube.toml declares the YouTube channel scripts/youtube-upload.js uploads to, its description and one playlist per family of videos. The channel is resolved by handle through the YouTube Data API rather than a recorded channel id. `--sync-channel` plans the description and playlists against the live channel and writes them with `--apply`.
+# - **Run:** `node scripts/youtube-upload.js --sync-channel`; `node scripts/youtube-upload.js --sync-channel --apply`
+# - **Entry:** `infra/google/gcp/youtube.toml:`
+# - **Files:** infra/google/gcp/youtube.toml
+# - **Keywords:** youtube channel config, youtube data api, channel handle, youtube-upload.js, channel as code
+# - **Related:** DATA-44
+# @end-capability
+
+# The YouTube channel scripts/youtube-upload.js uploads to, as code.
+#
+# No numeric channel id is recorded here: the YouTube Data API resolves a channel by handle
+# directly (channels?forHandle=...), so scripts/youtube-upload.js --check can compare the
+# signed-in account's own channel against this handle without one. If that ever needs to
+# change, `npm run google:inventory` reads the signed-in channel's id and handle from the live
+# API.
+
+[channel]
+handle = "@DIYAccountingSubmit"
+
+# The channel's About text. scripts/youtube-upload.js --sync-channel tags each link to our sites
+# with utm_source=youtube, utm_medium=video and utm_campaign=channel before it writes the text.
+description = """
+DIY Accounting Submit files with HMRC and Companies House from your browser: VAT returns under Making Tax Digital, confirmation statements, micro-entity and small company accounts, and Company Tax Returns. Each video is a real recording of one filing from start to finish.
+
+File with DIY Accounting Submit: https://submit.diyaccounting.co.uk/
+Bookkeeping spreadsheets for Excel: https://spreadsheets.diyaccounting.co.uk/
+DIYA-GL, bookkeeping in your browser: https://diya-gl.co.uk/
+"""
+
+# The YouTube Data API bills quota to this Google Cloud project (every request carries an
+# x-goog-user-project header naming it), overridable locally with GOOGLE_CLOUD_QUOTA_PROJECT.
+quota_project = "diyaccounting-ga4"
+
+# AWS Secrets Manager secrets holding the OAuth client (id + secret, downloaded once from the
+# Google Cloud console — see videos/PUBLISH.md) and the refresh token consent produces.
+[secrets]
+oauth_client = "prod/submit/youtube/oauth_client"
+refresh_token = "prod/submit/youtube/refresh_token"
+
+# One playlist per family, each a path: its videos, by their videos/publish.json ids, in the order a
+# person does the tasks. --sync-channel matches a live playlist by its title and puts its videos in
+# this order. scripts/lib/video/paths.js reads the same paths for each recording's "Next:" line and
+# end card: the next video is the one after it on its first path, and the last leads back to the first.
+
+[[playlists]]
+key = "companies-house"
+title = "Companies House filings, step by step"
+description = "Confirmation statements, accounts, registered office and email changes and Company Tax Returns, each filed from start to finish: https://submit.diyaccounting.co.uk/"
+path = [
+  "company-lookup",
+  "start-company-books",
+  "file-confirmation-statement",
+  "file-confirmation-statement-no-changes",
+  "file-confirmation-statement-with-changes",
+  "confirmation-statement-from-scratch",
+  "file-psc-verification-statement",
+  "accounts-deadline-late-filing-penalty",
+  "short-file-micro-entity-accounts",
+  "file-micro-entity-accounts",
+  "company-accounts-from-scratch",
+  "file-dormant-accounts",
+  "micro-entity-accounts-by-software-2028",
+  "short-file-small-company-accounts",
+  "file-small-company-accounts",
+  "file-company-tax-return-with-accounts",
+  "file-company-tax-return-book",
+  "file-company-tax-return-typed",
+  "file-company-tax-return-long-period",
+  "file-company-tax-return-from-scratch",
+  "accounts-and-tax-from-excel-company",
+  "amend-company-accounts",
+  "change-registered-office",
+  "change-registered-email",
+]
+
+[[playlists]]
+key = "vat"
+title = "VAT returns under Making Tax Digital"
+description = "Connect to HMRC, submit a VAT return, and check what you owe, what you have paid and your penalty points: https://submit.diyaccounting.co.uk/hmrc/vat/submitVat.html"
+path = [
+  "hmrc-authorise",
+  "view-obligations",
+  "vat-return-due-date",
+  "short-submit-return",
+  "submit-return",
+  "vat-return-from-scratch",
+  "vat-from-books",
+  "vat-from-excel-self-employed",
+  "vat-from-excel-company",
+  "vat-hmrc-assist",
+  "assistant-vat-handoff",
+  "assistant-vat-claude",
+  "assistant-vat-chatgpt",
+  "view-return",
+  "view-liabilities",
+  "view-payments",
+  "view-penalties",
+]
+
+[[playlists]]
+key = "accounting"
+title = "Bookkeeping spreadsheets and DIYA-GL"
+description = "Record sales and purchases and see your profit, in the Excel spreadsheets (https://spreadsheets.diyaccounting.co.uk/) or in a DIYA-GL book in your browser (https://diya-gl.co.uk/)."
+path = [
+  "short-spreadsheets",
+  "accounting-spreadsheet-profit",
+  "manual-basic-sole-trader",
+  "manual-self-employed",
+  "manual-taxi-driver",
+  "manual-company",
+  "manual-payslip",
+  "short-diya-gl-books",
+  "accounting-diya-gl-profit",
+]
+
+[[playlists]]
+key = "bookkeeping-course"
+title = "Bookkeeping course"
+description = "Four videos mapped to AAT's learning outcomes, on the records of a cheese shop. AAT has not written or approved the course. The course pages: https://spreadsheets.diyaccounting.co.uk/courses/index.html"
+path = [
+  "course-h-618-3583",
+  "course-k-618-3584",
+  "course-r-618-3580",
+  "course-y-618-3581",
+]
+
+[[playlists]]
+key = "itsa"
+title = "Making Tax Digital for Income Tax"
+description = "Quarterly updates, the annual submission, losses and property income on HMRC's test service: https://submit.diyaccounting.co.uk/making-tax-digital-income-tax-over-30000.html"
+path = [
+  "itsa-business-details",
+  "itsa-quarterly-update",
+  "itsa-quarterly-from-books",
+  "itsa-quarterly-from-excel-sole-trader",
+  "itsa-quarterly-from-excel-taxi",
+  "itsa-self-employment-amend",
+  "itsa-uk-property-year",
+  "itsa-in-year-estimate",
+  "itsa-annual-from-book",
+  "itsa-loss-claims",
+  "itsa-carry-back-adjustments",
+  "itsa-foreign-property-losses",
+  "itsa-foreign-property-year",
+  "itsa-year-part",
+  "itsa-year-from-excel-self-employed",
+  "itsa-year",
+]
+
+[[playlists]]
+key = "mcp"
+title = "UK filing from an AI assistant (MCP)"
+description = "The MCP servers that let an AI assistant read your records and prepare a filing: https://submit.diyaccounting.co.uk/mcp.html"
+path = [
+  "mcp-hosted",
+  "mcp-cli",
+  "mcp-docker",
+  "mcp-diya-gl",
+  "mcp-harness",
+  "assistant-vat-handoff",
+  "chatgpt-plugin-review-test-cases",
+]
+
+[[playlists]]
+key = "getting-started"
+title = "Getting started with DIY Accounting Submit"
+description = "Sign in, take out a day pass, choose a bundle, see what a filing costs and find your receipts: https://submit.diyaccounting.co.uk/"
+path = [
+  "tour",
+  "sign-in",
+  "bundles",
+  "tokens",
+  "subscription-management",
+  "my-receipts",
+  "generate-pass-digital",
+  "generate-pass-physical",
+]

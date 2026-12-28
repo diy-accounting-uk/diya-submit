@@ -1,0 +1,127 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* ============================================
+   Long forms: sections, sub-heads and choices
+   ============================================ */
+
+/* A section of a long form opens with a rule and space, so the reader sees where one ends. */
+.form-section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--c-rule-subtle);
+}
+
+/* The first section under a form's heading needs no rule or extra room above it. */
+h2 + form > .form-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.form-section > h3 {
+  margin-top: 0;
+  margin-bottom: var(--space-4);
+  font-size: var(--step-2);
+}
+
+.form-section h4 {
+  margin: var(--space-5) 0 var(--space-3);
+  font-size: var(--step-0);
+  color: var(--c-ink-muted);
+}
+
+/* A radio or checkbox with its label beside it: the 24px control, then the text. */
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.choice[hidden] {
+  display: none;
+}
+
+.choice > input {
+  flex: none;
+  margin: 0;
+}
+
+.choice > label {
+  margin: 0;
+  font-weight: var(--weight-text);
+}
+
+/* An amount needs about twelve figures, not the full width of the form. */
+.input-prefix--amount {
+  max-width: 16rem;
+}
+
+/* Each director's advance after the first starts below a rule, so the rows read as separate notes. */
+.directors-advance-row__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--step-0);
+}
+
+.directors-advance-row__remove {
+  margin-top: var(--space-3);
+}
+
+.directors-advance-row + .directors-advance-row {
+  border-top: 1px solid var(--c-rule);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+}
+
+/* A row's Remove button and the buttons that add a row keep a gap from the fields next to them. */
+.form-section > .remove-row {
+  margin-bottom: var(--space-3);
+}
+
+#addAllotmentBtn,
+#addCurrencyBtn,
+.capital-table > .btn-small:not(.remove-row) {
+  margin-bottom: var(--space-4);
+}
+
+/* Rows the reader adds and removes: each row's Remove button stands off the next row, and the Add button stands off the question after it. */
+.loan-row {
+  margin-bottom: var(--space-3);
+}
+
+.add-row-button {
+  margin-bottom: var(--space-5);
+}
+
+/* The question's words can take two lines on a phone, where a border would run through them. */
+#expenseBasisGroup {
+  padding: 0;
+  border: 0;
+}
+
+#expenseBasisGroup legend {
+  padding: 0;
+}
+
+/* In the rows of share classes, holdings, holders and transfers, a button stands clear of the field above it and of the
+   button beside it. */
+[data-share-class-row] > .btn-small,
+[data-shareholding-row] > .btn-small,
+[data-shareholder-row] > .btn-small,
+[data-transfer-row] > .btn-small {
+  margin-top: var(--space-3);
+}
+
+.add-joint-holder-row {
+  margin-right: var(--space-3);
+}
+
+.add-transfer-row + .joint-holders-container {
+  margin-top: var(--space-4);
+}
+
+/* The licence of the public information that a form quotes, under the form's last card. */
+.licence-line {
+  margin-top: var(--space-5);
+}

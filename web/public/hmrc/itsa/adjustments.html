@@ -1,0 +1,205 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Year-end adjustments - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/hmrc/itsa/adjustments.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/hmrc/itsa/adjustments.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/hmrc/itsa/adjustments.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/hmrc/itsa/adjustments.html" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <link rel="stylesheet" href="../../lib/hmrc-field-table.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
+      <h1>Year-end adjustments</h1>
+      <p class="subtitle">Request the year-end summary, review the figures HMRC calculated, and adjust them if needed</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" role="status" hidden>
+        <strong>Status: production.</strong> This uses your real HMRC record.
+      </p>
+      <div id="syntheticIndicator" class="synthetic-indicator"><span>Synthetic mode - calls go to HMRC's sandbox API</span></div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- Trigger form -->
+      <div
+        id="triggerForm"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to see your year-end adjustments"
+        data-sign-in-text="Sign in to trigger the year-end summary for a self-employment business, read the figures HMRC calculated and adjust them."
+      >
+        <h2>Request the year-end summary</h2>
+        <div id="obligationsWarning" class="status-message status-error" style="display: none" role="alert"></div>
+        <form id="itsaBsasTriggerForm" novalidate>
+          <div class="form-group">
+            <label for="nino">National Insurance number</label>
+            <p id="nino-hint" class="hint">
+              This is two letters, six numbers and a final letter, for example QQ 12 34 56 C. You can find it on your National Insurance
+              card, payslip or P60.
+            </p>
+            <input
+              type="text"
+              id="nino"
+              name="nino"
+              required
+              value=""
+              maxlength="13"
+              spellcheck="false"
+              autocapitalize="characters"
+              aria-describedby="nino-hint"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="businessId">Business ID</label>
+            <p id="businessId-hint" class="hint">
+              Filled in when you pick a business on the Income Tax dashboard. Otherwise copy it from Business details, for example
+              XAIS12345678910.
+            </p>
+            <input type="text" id="businessId" name="businessId" required aria-describedby="businessId-hint" />
+          </div>
+
+          <div class="form-group">
+            <label for="taxYear">Tax year</label>
+            <p id="taxYear-hint" class="hint">Choose the tax year.</p>
+            <select id="taxYear" name="taxYear" required aria-describedby="taxYear-hint"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="accountingPeriodStartDate">Accounting period start date</label>
+            <input type="date" id="accountingPeriodStartDate" name="accountingPeriodStartDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="accountingPeriodEndDate">Accounting period end date</label>
+            <input type="date" id="accountingPeriodEndDate" name="accountingPeriodEndDate" required />
+          </div>
+
+          <!-- Developer Test Scenario Section -->
+          <div id="developerSection" class="form-group" style="display: none">
+            <label for="testScenario">Test scenario (Developer/Sandbox only)</label>
+            <p id="testScenario-hint" class="hint">Test different HMRC sandbox scenarios for requesting a summary</p>
+            <select id="testScenario" name="testScenario" aria-describedby="testScenario-hint" translate="no">
+              <option value="">Default (request succeeds)</option>
+              <option value="OBLIGATIONS_NOT_MET">Obligations not met</option>
+              <option value="ACCOUNTING_PERIOD_NOT_ENDED">Accounting period not ended</option>
+              <option value="NOT_FOUND">Not Found</option>
+            </select>
+            <div class="choice">
+              <input type="checkbox" id="runFraudPreventionHeaderValidation" name="runFraudPreventionHeaderValidation" /><label
+                for="runFraudPreventionHeaderValidation"
+                >Validate fraud prevention headers</label
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="triggerBtn" class="btn">Request year-end summary</button>
+        </form>
+      </div>
+
+      <!-- Summary and adjustment form, shown after a successful trigger and retrieve -->
+      <div id="summaryContainer" class="results-container" style="display: none">
+        <h3>Year-end summary</h3>
+        <div id="summaryDetails"></div>
+
+        <h3>Submit an adjustment</h3>
+        <section id="adjustmentRecords" class="vat-boxes vat-boxes--empty" aria-label="Adjustments from your records">
+          <p class="hint vat-hmrc-notice">
+            If HMRC's figures are not right for the year,
+            <a
+              href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/adjust-your-self-employment-and-property-income"
+              rel="noopener"
+              >change your records first</a
+            >. Enter each change as a journal in your DIYA-GL book (one business's sales, purchases and bank lines), then load the book
+            here. If the figures are right, press “Nothing to adjust”.
+          </p>
+          <div id="booksImport"></div>
+          <p data-records-line class="vat-loaded__line" role="status"></p>
+          <div data-records-figures hidden>
+            <p class="hint">
+              HMRC gets the change, not the corrected figure. A change above 0 adds to HMRC's figure, and one below 0 takes from it: for
+              advertising of £250 that should be £200, the change is -£50.
+            </p>
+            <table class="ledger ledger--change">
+              <thead>
+                <tr>
+                  <th scope="col">Income or expense</th>
+                  <th scope="col" class="ledger__figure">HMRC has</th>
+                  <th scope="col" class="ledger__figure">Change (£)</th>
+                  <th scope="col" class="ledger__figure">Corrected</th>
+                </tr>
+              </thead>
+              <tbody id="adjustmentFields"></tbody>
+            </table>
+          </div>
+          <div data-records-source hidden></div>
+        </section>
+        <p id="adjustmentEnds" class="hint"></p>
+        <div class="button-group">
+          <button type="button" id="submitAdjustmentBtn" class="btn">Submit adjustment</button>
+          <button type="button" id="zeroAdjustmentsBtn" class="secondary-button">Nothing to adjust</button>
+        </div>
+      </div>
+
+      <div id="checkPage" class="results-container" style="display: none"></div>
+
+      <!-- Results Display -->
+      <div id="adjustmentResults" class="results-container" style="display: none">
+        <div class="button-group">
+          <button type="button" id="newSearchBtn" class="secondary-button">Start again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/carried-identifiers.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../lib/hmrc-scope-check.js"></script>
+    <script type="module" src="../../lib/services/hmrc-service.js"></script>
+    <script src="../../lib/self-employment-expenses.js"></script>
+    <script type="module" src="../../lib/self-employment-field-detail.js" data-field-set="adjustments"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="../../lib/money-format.js"></script>
+    <script src="../../lib/money-input.js"></script>
+    <script src="../../lib/hmrc-field-table.js"></script>
+    <script src="../../lib/long-date.js"></script>
+    <script src="../../widgets/books-import.js"></script>
+    <script src="../../widgets/handoff-arrival.js"></script>
+    <script src="../../lib/hmrc-sandbox-status.js"></script>
+    <script src="../../lib/guard-once.js"></script>
+    <script src="adjustments.page.js"></script>
+  </body>
+</html>

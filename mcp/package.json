@@ -1,0 +1,56 @@
+{
+  "name": "@diy-accounting-uk/diya-submit",
+  "mcpName": "io.github.diy-accounting-uk/diya-submit",
+  "version": "0.1.11",
+  "description": "MCP server that opens a diya-gl book, derives filing figures and drives DIY Accounting Submit's HMRC and Companies House submissions",
+  "type": "module",
+  "license": "LicenseRef-PolyForm-Internal-Use-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/diy-accounting-uk/diya-submit.git",
+    "directory": "mcp"
+  },
+  "bin": {
+    "diya-submit-mcp": "bin/diya-submit-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    ".": "./lib/server.js"
+  },
+  "config": {
+    "workspaceDirName": "diy-accounting-limited"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "start": "node bin/diya-submit-mcp.js",
+    "test:system": "vitest run --config vitest.system.config.js"
+  },
+  "dependencies": {
+    "@diy-accounting-uk/diya-gl": "1.2.127",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "happy-dom": "21.0.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.5"
+  },
+  "overrides": {
+    "smol-toml": "^1.9.0",
+    "source-map-js": "^1.2.2",
+    "qs": "^6.16.1",
+    "fast-uri": "^3.1.9",
+    "body-parser": "^2.4.0",
+    "ip-address": "^10.7.4",
+    "@hono/node-server": "^2.1.3",
+    "cross-spawn": "^7.1.0",
+    "ws": "^8.23.0"
+  }
+}

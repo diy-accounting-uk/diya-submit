@@ -1,0 +1,231 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-03 Look up AWS resources by domain convention
+# - **Use when:** a workflow step needs a deployment's Cognito pool, API Gateway or CloudFront IDs without a stored ID.
+# - **Does:** lookup-resources queries AWS for the Cognito User Pool, API Gateway and CloudFront resources of a deployment. It derives every resource from the deployment's deterministic domain name, for example ci-<subdomain>.<domain>. No caller needs to store a resource ID.
+# - **Run:** no command; see Does and Entry
+# - **Entry:** `.github/actions/lookup-resources/action.yml`
+# - **Files:** .github/actions/lookup-resources/action.yml
+# - **Keywords:** lookup resources, cognito user pool, api gateway, cloudfront, domain convention, deterministic naming
+# - **Related:** OPS-02
+# @end-capability
+
+name: "Lookup AWS resources by domain convention"
+description: "Looks up Cognito, API Gateway, and CloudFront resources using deterministic domain names"
+
+inputs:
+  environment-name:
+    description: "Environment name (e.g. ci, prod)"
+    required: true
+  deployment-name:
+    description: "Deployment name (e.g. ci-rootdns, prod-a1b2c3d). Required for API Gateway and CloudFront lookups."
+    required: false
+    default: ""
+  hosted-zone-name:
+    description: "Hosted zone name"
+    required: false
+    default: "diyaccounting.co.uk"
+  sub-domain-name:
+    description: "Sub-domain name"
+    required: false
+    default: "submit"
+  lookup-cognito:
+    description: "Look up Cognito User Pool from domain"
+    required: false
+    default: "true"
+  mcp-client-required:
+    description: "'true' retries the MCP client lookup and fails without it; 'false' makes one attempt and goes on with an empty id. Only a destroy workflow passes 'false'."
+    required: false
+    default: "true"
+  lookup-api-gateway:
+    description: "Look up API Gateway from deployment custom domain"
+    required: false
+    default: "false"
+  lookup-cloudfront:
+    description: "Look up CloudFront distribution from OriginFor tag"
+    required: false
+    default: "false"
+
+outputs:
+  cognito-user-pool-arn:
+    description: "Cognito User Pool ARN"
+    value: ${{ steps.cognito.outputs.USER_POOL_ARN }}
+  cognito-user-pool-id:
+    description: "Cognito User Pool ID"
+    value: ${{ steps.cognito.outputs.USER_POOL_ID }}
+  cognito-client-id:
+    description: "Cognito User Pool Client ID (the main app client, selected by ClientName)"
+    value: ${{ steps.cognito.outputs.CLIENT_ID }}
+  cognito-mcp-client-id:
+    description: "Cognito User Pool Client ID for the submission MCP (selected by ClientName); empty only when mcp-client-required is false and it is not found"
+    value: ${{ steps.cognito.outputs.MCP_CLIENT_ID }}
+  http-api-id:
+    description: "API Gateway HTTP API ID"
+    value: ${{ steps.api-gateway.outputs.HTTP_API_ID }}
+  http-api-url:
+    description: "API Gateway HTTP API URL (execute-api endpoint with trailing slash)"
+    value: ${{ steps.api-gateway.outputs.HTTP_API_URL }}
+  cloudfront-distribution-id:
+    description: "CloudFront Distribution ID"
+    value: ${{ steps.cloudfront.outputs.DISTRIBUTION_ID }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Lookup Cognito User Pool from domain
+      id: cognito
+      if: ${{ inputs.lookup-cognito == 'true' }}
+      shell: bash
+      env:
+        COGNITO_DOMAIN: "${{ inputs.environment-name }}-auth.${{ inputs.hosted-zone-name }}"
+        MCP_CLIENT_REQUIRED: "${{ inputs.mcp-client-required }}"
+      run: |
+        set -euo pipefail
+        echo "Looking up Cognito User Pool from domain: ${COGNITO_DOMAIN}"
+
+        USER_POOL_ID=""
+        for ATTEMPT in 1 2 3; do
+          LOOKUP_OUTPUT=$(aws cognito-idp describe-user-pool-domain \
+            --domain "${COGNITO_DOMAIN}" \
+            --query 'DomainDescription.UserPoolId' \
+            --output text 2>&1) && {
+            USER_POOL_ID="$LOOKUP_OUTPUT"
+            break
+          }
+          echo "  Attempt ${ATTEMPT}/3 failed: ${LOOKUP_OUTPUT}"
+          sleep 5
+        done
+
+        if [ -z "$USER_POOL_ID" ] || [ "$USER_POOL_ID" = "None" ]; then
+          echo "ERROR: No Cognito User Pool found for domain ${COGNITO_DOMAIN}" >&2
+          echo "  Last output: ${LOOKUP_OUTPUT:-empty}" >&2
+          exit 1
+        fi
+        echo "Found User Pool ID: ${USER_POOL_ID}"
+
+        USER_POOL_ARN=$(aws cognito-idp describe-user-pool \
+          --user-pool-id "${USER_POOL_ID}" \
+          --query 'UserPool.Arn' \
+          --output text)
+        echo "Found User Pool ARN: ${USER_POOL_ARN}"
+
+        # Select by ClientName, not list position: the pool carries a second client (the submission
+        # MCP's), so array order is not a stable way to find the app client.
+        CLIENT_NAME="${{ inputs.environment-name }}-env-client"
+        CLIENT_ID=$(aws cognito-idp list-user-pool-clients \
+          --user-pool-id "${USER_POOL_ID}" \
+          --query "UserPoolClients[?ClientName=='${CLIENT_NAME}'].ClientId | [0]" \
+          --output text)
+        if [ -z "$CLIENT_ID" ] || [ "$CLIENT_ID" = "None" ]; then
+          echo "ERROR: No Cognito User Pool Client named ${CLIENT_NAME} found in pool ${USER_POOL_ID}" >&2
+          exit 1
+        fi
+        echo "Found Client ID: ${CLIENT_ID}"
+
+        # The submission MCP's own client, created by IdentityStack during the environment deploy
+        # (deploy-environment.yml), a separate workflow from the one that reads it here. Both fire
+        # off the same push, so a deploy that starts before IdentityStack has finished creating the
+        # client would see it missing when it is only late. Retry for long enough to ride out that
+        # race, then fail: with an empty id every API route refuses the MCP client's tokens, and the
+        # deploy that did it is green.
+        #
+        # A destroy workflow passes mcp-client-required: 'false'. There the client may already be
+        # gone, and a lookup problem must not stop the stack cleanup, so it makes one attempt.
+        MCP_CLIENT_NAME="${{ inputs.environment-name }}-env-mcp-client"
+        MCP_CLIENT_ID=""
+        MCP_LOOKUP_ERRORS=$(mktemp)
+        MCP_MAX_ATTEMPTS=30
+        MCP_SLEEP_SECONDS=15
+        if [ "$MCP_CLIENT_REQUIRED" = "false" ]; then
+          MCP_MAX_ATTEMPTS=1
+        fi
+        for ATTEMPT in $(seq 1 "${MCP_MAX_ATTEMPTS}"); do
+          MCP_CLIENT_ID=$(aws cognito-idp list-user-pool-clients \
+            --user-pool-id "${USER_POOL_ID}" \
+            --query "UserPoolClients[?ClientName=='${MCP_CLIENT_NAME}'].ClientId | [0]" \
+            --output text 2>"$MCP_LOOKUP_ERRORS") || MCP_CLIENT_ID=""
+          if [ "$MCP_CLIENT_ID" = "None" ]; then
+            MCP_CLIENT_ID=""
+          fi
+          if [ -n "$MCP_CLIENT_ID" ]; then
+            break
+          fi
+          echo "  No client named ${MCP_CLIENT_NAME} (attempt ${ATTEMPT}/${MCP_MAX_ATTEMPTS}). AWS error: $(cat "$MCP_LOOKUP_ERRORS")"
+          if [ "${ATTEMPT}" -lt "${MCP_MAX_ATTEMPTS}" ]; then
+            sleep "${MCP_SLEEP_SECONDS}"
+          fi
+        done
+
+        if [ -z "$MCP_CLIENT_ID" ] && [ "$MCP_CLIENT_REQUIRED" != "false" ]; then
+          echo "ERROR: No Cognito User Pool Client named ${MCP_CLIENT_NAME} found in pool ${USER_POOL_ID} after ${MCP_MAX_ATTEMPTS} attempts." >&2
+          echo "  Last AWS error: $(cat "$MCP_LOOKUP_ERRORS")" >&2
+          echo "  If a 'deploy environment' run for ${{ inputs.environment-name }} is still in progress, wait for it to finish and re-run this workflow." >&2
+          exit 1
+        fi
+        echo "Found MCP Client ID: ${MCP_CLIENT_ID:-<not found, and this caller does not require it>}"
+
+        echo "USER_POOL_ID=${USER_POOL_ID}" >> "$GITHUB_OUTPUT"
+        echo "USER_POOL_ARN=${USER_POOL_ARN}" >> "$GITHUB_OUTPUT"
+        echo "CLIENT_ID=${CLIENT_ID}" >> "$GITHUB_OUTPUT"
+        echo "MCP_CLIENT_ID=${MCP_CLIENT_ID}" >> "$GITHUB_OUTPUT"
+
+    - name: Lookup API Gateway from custom domain
+      id: api-gateway
+      if: ${{ inputs.lookup-api-gateway == 'true' && inputs.deployment-name != '' }}
+      shell: bash
+      env:
+        DEPLOYMENT_DOMAIN: "${{ inputs.deployment-name }}.${{ inputs.sub-domain-name }}.${{ inputs.hosted-zone-name }}"
+      run: |
+        set -euo pipefail
+        echo "Looking up API Gateway from custom domain: ${DEPLOYMENT_DOMAIN}"
+
+        # Retried for the same reason the Cognito lookups above are: the mapping is created by the
+        # deploy api job moments earlier and can take a little while to be visible here. A single
+        # attempt fails the EdgeStack deploy on a race, and every behaviour test after it then fails
+        # against a deployment that has no edge.
+        API_MAPPING_MAX_ATTEMPTS=10
+        API_MAPPING_SLEEP_SECONDS=10
+        HTTP_API_ID=""
+        for ATTEMPT in $(seq 1 "${API_MAPPING_MAX_ATTEMPTS}"); do
+          HTTP_API_ID=$(aws apigatewayv2 get-api-mappings \
+            --domain-name "${DEPLOYMENT_DOMAIN}" \
+            --query 'Items[0].ApiId' \
+            --output text 2>/dev/null || echo "")
+          if [ -n "$HTTP_API_ID" ] && [ "$HTTP_API_ID" != "None" ]; then
+            break
+          fi
+          if [ "${ATTEMPT}" -lt "${API_MAPPING_MAX_ATTEMPTS}" ]; then
+            echo "  No mapping for ${DEPLOYMENT_DOMAIN} yet (attempt ${ATTEMPT}/${API_MAPPING_MAX_ATTEMPTS}); the api deploy may still be publishing it. Retrying in ${API_MAPPING_SLEEP_SECONDS}s."
+            sleep "${API_MAPPING_SLEEP_SECONDS}"
+          fi
+        done
+
+        if [ -z "$HTTP_API_ID" ] || [ "$HTTP_API_ID" = "None" ]; then
+          echo "ERROR: No API Gateway mapping found for domain ${DEPLOYMENT_DOMAIN} after ${API_MAPPING_MAX_ATTEMPTS} attempts." >&2
+          exit 1
+        fi
+        echo "Found HTTP API ID: ${HTTP_API_ID}"
+
+        HTTP_API_URL=$(aws apigatewayv2 get-api \
+          --api-id "${HTTP_API_ID}" \
+          --query 'ApiEndpoint' \
+          --output text)
+        # Append trailing slash to match CDK output format
+        HTTP_API_URL="${HTTP_API_URL}/"
+        echo "Found HTTP API URL: ${HTTP_API_URL}"
+
+        echo "HTTP_API_ID=${HTTP_API_ID}" >> "$GITHUB_OUTPUT"
+        echo "HTTP_API_URL=${HTTP_API_URL}" >> "$GITHUB_OUTPUT"
+
+    - name: Lookup CloudFront distribution from OriginFor tag
+      id: cloudfront
+      if: ${{ inputs.lookup-cloudfront == 'true' && inputs.deployment-name != '' }}
+      shell: bash
+      env:
+        ORIGIN_DOMAIN: "${{ inputs.deployment-name }}.${{ inputs.sub-domain-name }}.${{ inputs.hosted-zone-name }}"
+        EDGE_STACK_NAME: "${{ inputs.deployment-name }}-app-EdgeStack"
+      run: |
+        set -euo pipefail
+        DISTRIBUTION_ID=$(scripts/lookup-cloudfront-distribution.sh "${ORIGIN_DOMAIN}" "${EDGE_STACK_NAME}")
+        echo "DISTRIBUTION_ID=${DISTRIBUTION_ID}" >> "$GITHUB_OUTPUT"

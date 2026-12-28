@@ -1,0 +1,385 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-51 Publish build artifacts and documentation
+# - **Use when:** checking where build artifacts or generated documentation get published.
+# - **Does:** publish.yml publishes build artifacts, npm packages and Docker images, and generated documentation, to their destinations.
+# - **Run:** no command; see Does and Entry
+# - **Entry:** `.github/workflows/publish.yml`
+# - **Files:** .github/workflows/publish.yml
+# - **Keywords:** publish artifacts, npm package, docker image, generated documentation, publish.yml
+# @end-capability
+
+# .github/workflows/publish.yml
+
+name: publish
+concurrency: publish
+run-name: 'publish ${{ inputs.versionIncrement }} [${{ github.ref_name }}]'
+
+on:
+  workflow_dispatch:
+    inputs:
+      versionIncrement:
+        description: 'Semantic version increment type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+env:
+  JAVA_VERSION: '25'
+
+jobs:
+  # ============================================================================
+  # Calculate the new version based on current version and increment type
+  # ============================================================================
+  calculate-version:
+    runs-on: ubuntu-latest
+    outputs:
+      current-version: ${{ steps.version.outputs.current_version }}
+      new-version: ${{ steps.version.outputs.new_version }}
+      release-tag: ${{ steps.version.outputs.release_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+          npm-cache: 'false'
+
+      # The ruleset on main refuses a push from the workflow's own token; only the agent App is a
+      # bypass actor, so an absent App variable or key must stop the run here.
+      - name: Require the agent App credentials
+        run: |
+          if [ -z "${AGENT_APP_ID}" ] || [ -z "${AGENT_APP_PRIVATE_KEY}" ]; then
+            echo "::error::AGENT_APP_ID or AGENT_APP_PRIVATE_KEY is not set. The version bump pushes to main as the agent App, a bypass actor on the main ruleset; set the repository variable AGENT_APP_ID and the repository secret AGENT_APP_PRIVATE_KEY."
+            exit 1
+          fi
+          echo "The agent App credentials are set"
+        env:
+          AGENT_APP_ID: ${{ vars.AGENT_APP_ID }}
+          AGENT_APP_PRIVATE_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+
+      - name: Calculate new version
+        id: version
+        run: |
+          CURRENT_VERSION=$(node -p "require('./package.json').version")
+          echo "current_version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
+
+          # Parse current version (handle prerelease suffix)
+          BASE_VERSION=$(echo "$CURRENT_VERSION" | sed 's/-.*//')
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"
+
+          # Increment based on input
+          case "${{ inputs.versionIncrement }}" in
+            major)
+              NEW_VERSION="$((MAJOR + 1)).0.0"
+              ;;
+            minor)
+              NEW_VERSION="${MAJOR}.$((MINOR + 1)).0"
+              ;;
+            patch)
+              NEW_VERSION="${MAJOR}.${MINOR}.$((PATCH + 1))"
+              ;;
+          esac
+
+          echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "release_tag=v$NEW_VERSION" >> $GITHUB_OUTPUT
+
+          echo "Current version: $CURRENT_VERSION"
+          echo "New version: $NEW_VERSION"
+          echo "Release tag: v$NEW_VERSION"
+
+  # ============================================================================
+  # Run all tests before publishing
+  # ============================================================================
+  test-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      - name: Run npm tests
+        run: npm test
+
+  test-maven:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+          java: 'true'
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@594f3bf4285d9ea8dc53c9a0c9c4092420091003 # v4
+      - name: Run Maven tests
+        run: ./mvnw clean verify
+
+  # ============================================================================
+  # Sync versions and commit
+  # ============================================================================
+  sync-versions:
+    needs:
+      - calculate-version
+      - test-npm
+      - test-maven
+    runs-on: ubuntu-latest
+    outputs:
+      commit-sha: ${{ steps.commit.outputs.commit_sha }}
+    steps:
+      - name: Generate a token that pushes to main
+        id: release-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          token: ${{ steps.release-token.outputs.token }}
+
+      - name: Set up the toolchain
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+          npm-cache: 'false'
+
+      - name: Update package.json version
+        run: |
+          npm version ${{ needs.calculate-version.outputs.new-version }} --no-git-tag-version --allow-same-version
+
+      - name: Update pom.xml version
+        run: |
+          # Use sed to update the version in pom.xml (first <version> tag after <artifactId>web</artifactId>)
+          sed -i '/<artifactId>web<\/artifactId>/,/<version>/{s|<version>[^<]*</version>|<version>${{ needs.calculate-version.outputs.new-version }}</version>|}' pom.xml
+
+          # Verify the change
+          echo "Updated pom.xml version to ${{ needs.calculate-version.outputs.new-version }}"
+          grep -A1 '<artifactId>web</artifactId>' pom.xml
+
+      - name: Generate a token for diya-agent
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+
+      # Commits through the GitHub API as the app, so GitHub signs the commit and
+      # verify-commit-signatures.yml sees a verified one.
+      - name: Commit version changes
+        id: commit
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          NEW_VERSION: ${{ needs.calculate-version.outputs.new-version }}
+        run: |
+          set -euo pipefail
+          git add package.json package-lock.json pom.xml
+
+          if git diff --staged --quiet; then
+            echo "No version changes to commit"
+            echo "commit_sha=${{ github.sha }}" >> $GITHUB_OUTPUT
+          else
+            printf 'chore: release v%s\n\n- Update package.json version to %s\n- Update pom.xml version to %s\n' \
+              "$NEW_VERSION" "$NEW_VERSION" "$NEW_VERSION" > /tmp/commit-message.txt
+            scripts/github-api-commit.sh --repo "${{ github.repository }}" --branch "${{ github.ref_name }}" \
+              --base-sha "$(git rev-parse HEAD)" --message-file /tmp/commit-message.txt | tee /tmp/api-commit.log
+            echo "commit_sha=$(sed -n 's/^commit-oid=//p' /tmp/api-commit.log)" >> $GITHUB_OUTPUT
+          fi
+
+  # ============================================================================
+  # Publish to npm (GitHub Packages)
+  # ============================================================================
+  publish-npm:
+    needs:
+      - calculate-version
+      - sync-versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.sync-versions.outputs.commit-sha }}
+
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+          registry-url: 'https://npm.pkg.github.com'
+
+      - name: Publish to GitHub Packages (npm)
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ============================================================================
+  # Publish to Maven (GitHub Packages)
+  # ============================================================================
+  publish-maven:
+    needs:
+      - calculate-version
+      - sync-versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.sync-versions.outputs.commit-sha }}
+
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+          java: 'true'
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@594f3bf4285d9ea8dc53c9a0c9c4092420091003 # v4
+      - name: Build with Maven
+        run: ./mvnw clean package -DskipTests
+
+      - name: Publish to GitHub Packages (Maven)
+        run: ./mvnw deploy -DskipTests -Dspotless.check.skip=true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ============================================================================
+  # Create Git tag and GitHub Release
+  # ============================================================================
+  create-release:
+    needs:
+      - calculate-version
+      - sync-versions
+      - publish-npm
+      - publish-maven
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate a token that pushes to main
+        id: release-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.sync-versions.outputs.commit-sha }}
+          fetch-depth: 0
+          token: ${{ steps.release-token.outputs.token }}
+
+      - name: Create and push tag
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+          TAG="${{ needs.calculate-version.outputs.release-tag }}"
+
+          # Check if tag already exists
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists, skipping"
+          else
+            git tag -a "$TAG" -m "Release $TAG"
+            git push origin "$TAG"
+            echo "Created and pushed tag $TAG"
+          fi
+
+      - name: Generate release notes
+        id: release-notes
+        run: |
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
+
+          if [ -n "$PREVIOUS_TAG" ]; then
+            echo "Generating changelog from $PREVIOUS_TAG to HEAD"
+            CHANGELOG=$(git log --pretty=format:"- %s (%h)" "$PREVIOUS_TAG"..HEAD 2>/dev/null || echo "Initial release")
+          else
+            echo "No previous tag found, this is the first release"
+            CHANGELOG="Initial release"
+          fi
+
+          # Build release notes file programmatically to handle special characters
+          {
+            echo "## What's Changed"
+            echo ""
+            echo "$CHANGELOG"
+            echo ""
+            echo "## Package Links"
+            echo ""
+            echo "- **npm**: [@${{ github.repository_owner }}/web-submit-diyaccounting-co-uk](https://github.com/${{ github.repository }}/packages)"
+            echo "- **Maven**: [submit.diyaccounting.co.uk:web](https://github.com/${{ github.repository }}/packages)"
+            echo ""
+            echo "## Version Info"
+            echo ""
+            echo "- **Version**: ${{ needs.calculate-version.outputs.new-version }}"
+            echo "- **Previous**: ${{ needs.calculate-version.outputs.current-version }}"
+            echo "- **Increment**: ${{ inputs.versionIncrement }}"
+          } > release_notes.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        with:
+          tag_name: ${{ needs.calculate-version.outputs.release-tag }}
+          name: Release ${{ needs.calculate-version.outputs.new-version }}
+          body_path: release_notes.md
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ============================================================================
+  # Summary
+  # ============================================================================
+  summary:
+    needs:
+      - calculate-version
+      - sync-versions
+      - publish-npm
+      - publish-maven
+      - create-release
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Publish Summary
+        run: |
+          echo "## Publish Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Item | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Previous Version | ${{ needs.calculate-version.outputs.current-version }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| New Version | ${{ needs.calculate-version.outputs.new-version }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Release Tag | ${{ needs.calculate-version.outputs.release-tag }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Increment Type | ${{ inputs.versionIncrement }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Commit SHA | ${{ needs.sync-versions.outputs.commit-sha }} |" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Job Status" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Job | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-----|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| npm publish | ${{ needs.publish-npm.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Maven publish | ${{ needs.publish-maven.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| GitHub Release | ${{ needs.create-release.result }} |" >> $GITHUB_STEP_SUMMARY

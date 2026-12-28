@@ -1,0 +1,353 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* ============================================
+   Messages
+
+   One component, four kinds: .status-success, .status-error,
+   .status-info and .status-warning. Each has a text colour, a tint and
+   an icon in the left gutter, so the kind never rests on colour alone.
+   ============================================ */
+
+.status-message {
+  overflow-wrap: anywhere;
+  --message-ink: var(--c-info);
+  --message-tint: var(--c-info-tint);
+  --message-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6'/%3E%3Cpath d='M12 7.5v.5'/%3E%3C/svg%3E");
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + 24px + var(--space-3));
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--message-ink);
+  border-left-width: 4px;
+  border-radius: var(--radius-control);
+  background-color: var(--message-tint);
+  color: var(--c-ink);
+}
+
+.status-message::before {
+  content: "";
+  position: absolute;
+  left: var(--space-4);
+  top: calc(var(--space-3) + 1px);
+  width: 22px;
+  height: 22px;
+  background-color: var(--message-ink);
+  mask: var(--message-icon) no-repeat center / contain;
+  -webkit-mask: var(--message-icon) no-repeat center / contain;
+}
+
+.status-success {
+  --message-ink: var(--c-ok);
+  --message-tint: var(--c-ok-tint);
+  --message-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.5 2.5L16 9.5'/%3E%3C/svg%3E");
+}
+
+.status-error {
+  --message-ink: var(--c-error);
+  --message-tint: var(--c-error-tint);
+  --message-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 16.5v.5'/%3E%3C/svg%3E");
+}
+
+.status-warning {
+  --message-ink: var(--c-warn);
+  --message-tint: var(--c-warn-tint);
+  --message-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 10v5'/%3E%3Cpath d='M12 18v.5'/%3E%3C/svg%3E");
+}
+
+.status-info {
+  --message-ink: var(--c-info);
+  --message-tint: var(--c-info-tint);
+}
+
+.status-message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.status-message-content:has(> .status-message-title) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.status-message-title {
+  font-weight: var(--weight-strong);
+}
+
+.status-message-next {
+  align-self: flex-start;
+  color: var(--c-brand);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.status-message-next:hover {
+  text-decoration-thickness: 2px;
+}
+
+.receipt-figure {
+  font-family: var(--font-figures);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.status-close-button {
+  background: none;
+  border: none;
+  color: var(--message-ink);
+  font-size: var(--step-1);
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  transition: background-color 150ms;
+  flex-shrink: 0;
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-2)) 0 0;
+}
+
+.status-close-button:hover {
+  background-color: var(--c-paper);
+}
+
+/* The bubbles at the top right of the window: the working bubble while the
+   page works, and the bubble that repeats a message added while the status
+   area is out of view. */
+.status-bubbles {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(24rem, calc(100vw - 2 * var(--space-4)));
+  pointer-events: none;
+}
+
+.status-bubble,
+.status-working-bubble {
+  pointer-events: auto;
+}
+
+.status-working-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--c-info);
+  border-left-width: 4px;
+  border-radius: var(--radius-control);
+  background-color: var(--c-info-tint);
+  color: var(--c-ink);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+}
+
+.status-working-label {
+  font-weight: var(--weight-strong);
+}
+
+.status-working-sign {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 3px solid var(--c-info-tint);
+  border-top-color: var(--c-info);
+  border-radius: 50%;
+  outline: 1px solid var(--c-info);
+  outline-offset: -1px;
+  animation: status-working-turn 0.9s linear infinite;
+}
+
+@keyframes status-working-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-working-sign {
+    animation: none;
+  }
+}
+
+.status-bubble {
+  --message-ink: var(--c-info);
+  --message-tint: var(--c-info-tint);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--message-ink);
+  border-left-width: 4px;
+  border-radius: var(--radius-control);
+  background-color: var(--message-tint);
+  color: var(--c-ink);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+}
+
+.status-bubble[data-kind="success"] {
+  --message-ink: var(--c-ok);
+  --message-tint: var(--c-ok-tint);
+}
+
+.status-bubble[data-kind="error"] {
+  --message-ink: var(--c-error);
+  --message-tint: var(--c-error-tint);
+}
+
+.status-bubble[data-kind="warning"] {
+  --message-ink: var(--c-warn);
+  --message-tint: var(--c-warn-tint);
+}
+
+.status-bubble-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status-bubble-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.status-bubble-link {
+  align-self: flex-start;
+  color: var(--c-brand);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.status-bubble-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Signed-out panel: what the page does, what signing in gives, and a Log in
+   button. A page shows it in place of its form to a signed-out visitor. */
+.signed-out-panel {
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule-subtle);
+  border-left: 4px solid var(--c-brand);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.signed-out-panel h2 {
+  margin-top: 0;
+}
+
+.signed-out-panel p {
+  max-width: var(--measure);
+}
+
+.signed-out-panel .btn {
+  width: auto;
+  min-width: 10rem;
+}
+
+/* Loading spinner */
+.spinner {
+  border: 4px solid var(--c-rule-subtle);
+  border-top-color: var(--c-brand);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: var(--space-5) auto;
+  display: none;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* The figures a page received from the customer's records, named before sign-in and above the form */
+.handoff-arrival {
+  background: var(--c-records-tint);
+  border-left: 4px solid var(--c-records);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.handoff-arrival p {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.handoff-arrival .handoff-arrival-summary {
+  font-weight: 600;
+}
+
+.handoff-arrival .handoff-arrival-next {
+  margin-top: var(--space-2);
+}
+
+.handoff-arrival .handoff-arrival-wait,
+.handoff-arrival .handoff-arrival-lines {
+  margin-top: var(--space-2);
+}
+
+.handoff-arrival-more ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+}
+
+.handoff-arrival-more li {
+  margin: var(--space-1) 0;
+}
+
+.handoff-arrival-more .btn {
+  width: auto;
+  margin-top: var(--space-3);
+}
+
+/* A sample DIYA-GL book's figures, which this account cannot file. The sandbox status line above
+   the panel is amber, so the panel stays in the records colour, boxed all round, and the sample
+   line carries the warning triangle in amber with the text in ink. */
+.handoff-arrival--sample {
+  border: 1px solid var(--c-records);
+  border-left-width: 4px;
+}
+
+.handoff-arrival--sample .handoff-arrival-next {
+  position: relative;
+  padding-left: calc(20px + var(--space-2));
+  font-weight: var(--weight-strong);
+}
+
+.handoff-arrival--sample .handoff-arrival-next::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 20px;
+  height: 20px;
+  background-color: var(--c-warn);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 10v5'/%3E%3Cpath d='M12 18v.5'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 10v5'/%3E%3Cpath d='M12 18v.5'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+}

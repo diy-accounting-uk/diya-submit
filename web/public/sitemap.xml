@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/index.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/" />
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/index.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/get-started.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/get-started.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/get-started.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/get-started.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/get-started.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/get-started.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/get-started.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/get-started.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/guide.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/help.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/help.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/help.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/help.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/help.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/help.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/help.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/help.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/spreadsheets.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/spreadsheets.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/spreadsheets.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/spreadsheets.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/spreadsheets.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/spreadsheets.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/spreadsheets.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/spreadsheets.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/mtd-calendar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/mtd-calendar.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/mtd-calendar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/mtd-calendar.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/mtd-calendar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/mtd-calendar.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/mtd-calendar.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/mtd-calendar.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/rates.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/rates.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/rates.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/rates.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/rates.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/rates.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/rates.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/rates.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/vat-return-from-a-spreadsheet.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/micro-entity-accounts.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/small-company-accounts.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/dormant-company-accounts.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/hmrc-company-tax-return-service-closed.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/company-accounts-by-software-from-april-2028.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/mtd-vat-bridging-software-compared.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/company-accounts-filing-software-compared.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/making-tax-digital-income-tax-over-30000.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/vat-return-due-date-and-penalty-points.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/tools.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/tools.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/tools.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/tools.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/tools.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/tools.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/tools.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/company-filing-deadlines.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/mtd-income-tax-checker.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/confirmation-statement.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/bundles.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/bundles.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/bundles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/bundles.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/bundles.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/bundles.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/bundles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/bundles.html" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/practice.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/diy-accounting-limited.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/policybee.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/videos.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/videos-hmrc-vat.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/videos-hmrc-itsa.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/videos-account.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/videos-ch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/videos-accounting.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/mcp.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/security.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/terms.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/terms.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/terms.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/terms.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/terms.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/accessibility.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/accessibility.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/accessibility.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/accessibility.html" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/accessibility.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/accessibility.html" />
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/accounting/</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/accounting/" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/accounting/index.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/accounting/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://submit.diyaccounting.co.uk/cy/accounting/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/accounting/" />
+    <xhtml:link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/accounting/index.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/accounting/" />
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

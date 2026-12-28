@@ -1,0 +1,269 @@
+<!-- index.html -->
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>File VAT Returns and Company Accounts - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="File Making Tax Digital VAT returns with HMRC and company accounts with Companies House from your spreadsheet. VAT returns cost £0.99 a month or £9.99 a year."
+      data-i18n-content="index.description"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/index.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/" />
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="File VAT Returns and Company Accounts - DIY Accounting Submit" data-i18n-content="index.title" />
+    <meta
+      property="og:description"
+      content="File Making Tax Digital VAT returns with HMRC and company accounts with Companies House from your spreadsheet. VAT returns cost £0.99 a month or £9.99 a year."
+      data-i18n-content="index.description"
+    />
+    <meta property="og:url" content="https://submit.diyaccounting.co.uk/" />
+    <meta property="og:site_name" content="DIY Accounting" />
+    <meta property="og:image" content="https://submit.diyaccounting.co.uk/images/social/og-submit.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="./submit.css" />
+    <!-- The cookie banner, the largest paint on a first visit, waits for submit.js and every module it imports. -->
+    <link rel="modulepreload" href="./submit.js" />
+    <link rel="modulepreload" href="./lib/utils/jwt-utils.js" />
+    <link rel="modulepreload" href="./lib/utils/crypto-utils.js" />
+    <link rel="modulepreload" href="./lib/utils/storage-utils.js" />
+    <link rel="modulepreload" href="./lib/utils/dom-utils.js" />
+    <link rel="modulepreload" href="./lib/bundles-href.js" />
+    <link rel="modulepreload" href="./lib/utils/correlation-utils.js" />
+    <link rel="modulepreload" href="./lib/services/viewer-settings.js" />
+    <link rel="modulepreload" href="./lib/utils/visitor-kind.js" />
+    <link rel="modulepreload" href="./lib/utils/status-bubble.js" />
+    <link rel="modulepreload" href="./lib/services/auth-service.js" />
+    <link rel="modulepreload" href="./lib/filing-failure.js" />
+    <link rel="modulepreload" href="./lib/services/api-client.js" />
+    <link rel="modulepreload" href="./lib/services/hmrc-service.js" />
+    <link rel="modulepreload" href="./lib/services/hmrc-write.js" />
+    <link rel="modulepreload" href="./lib/services/catalog-service.js" />
+    <link rel="modulepreload" href="./lib/services/catalogue-aggregates.js" />
+    <link rel="modulepreload" href="./lib/services/companies-house-service.js" />
+    <link rel="modulepreload" href="./lib/services/json-answer.js" />
+    <link rel="modulepreload" href="./lib/services/companies-house-filing-service.js" />
+    <link rel="modulepreload" href="./lib/services/companies-house-confirmation-service.js" />
+    <link rel="modulepreload" href="./lib/services/companies-house-psc-verification-service.js" />
+    <link rel="modulepreload" href="./lib/services/companies-house-form-service.js" />
+    <link rel="modulepreload" href="./lib/companies-house-forms.js" />
+    <link rel="modulepreload" href="./lib/services/hmrc-ct-return-service.js" />
+    <link rel="modulepreload" href="./lib/services/companies-house-error-messages.js" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "DIY Accounting Submit",
+        "url": "https://submit.diyaccounting.co.uk",
+        "description": "Submit UK VAT returns to HMRC under Making Tax Digital (MTD). Secure VAT submission tool for DIY Accounting spreadsheet users.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "GBP",
+          "description": "Try it free: sign in and request a day pass on the Bundles page. It gives you 3 tokens for 24 hours, enough for 3 VAT returns."
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "DIY Accounting Limited",
+          "url": "https://diyaccounting.co.uk"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "DIY Accounting Limited",
+        "legalName": "DIY Accounting Limited",
+        "url": "https://diyaccounting.co.uk",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "37 Sutherland Avenue",
+          "addressLocality": "Leeds",
+          "postalCode": "LS8 1BY",
+          "addressCountry": "GB"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "Companies House company number",
+          "value": "06846849"
+        },
+        "sameAs": [
+          "https://find-and-update.company-information.service.gov.uk/company/06846849",
+          "https://www.youtube.com/@DIYAccountingSubmit",
+          "https://github.com/diy-accounting-uk",
+          "https://www.npmjs.com/package/@diy-accounting-uk/diya-submit",
+          "https://www.npmjs.com/package/@diy-accounting-uk/diya-gl",
+          "https://www.wikidata.org/wiki/Q142144452"
+        ]
+      }
+    </script>
+    <script src="./lib/analytics.js"></script>
+    <script src="./lib/session-beacon.js"></script>
+    <!-- HEAD-prefetch scripts to prime API Gateway/Lambda and authorizers to reduce cold-start impact -->
+    <!--script async src="./prefetch/prefetch-bundle-head.js"></script-->
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="./">DIY Accounting Submit</a></p>
+      <h1 data-i18n="index.heading">File VAT returns and company accounts from your spreadsheet</h1>
+      <p class="subtitle" id="homeIntro" data-i18n="index.intro">
+        File VAT returns and Company Tax Returns with HMRC, and accounts and confirmation statements with Companies House, from your own
+        spreadsheet. VAT returns cost £0.99 a month or £9.99 a year. Try it free: sign in and request a day pass on the
+        <a href="bundles.html">Bundles</a> page. It gives you 3 tokens for 24 hours, enough for 3 VAT returns. Each filing uses one token.
+      </p>
+    </header>
+
+    <main id="mainContent">
+      <div
+        id="feedbackEngagementBanner"
+        class="feedback-banner"
+        role="complementary"
+        aria-label="Feedback engagement"
+        data-i18n-aria-label="index.feedback-label"
+        hidden
+      >
+        <span id="feedbackEngagementMessage"></span>
+        <button type="button" id="feedbackEngagementBtn" class="btn btn-small" data-i18n="index.feedback-button">
+          I'm willing to share feedback
+        </button>
+        <button
+          type="button"
+          id="feedbackDismissBtn"
+          class="link-button"
+          aria-label="Dismiss feedback banner"
+          data-i18n-aria-label="index.feedback-dismiss"
+        >
+          &#x2715;
+        </button>
+      </div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div class="form-container">
+        <div id="dynamicActivities" class="reserve-viewport-height">
+          <!-- generated:home-activities:start -->
+          <!-- generated:home-activities:end -->
+        </div>
+      </div>
+
+      <nav class="filing-guides" aria-label="How to file" data-i18n-aria-label="index.how-label">
+        <h2 data-i18n="index.how-heading">How to file</h2>
+        <ul>
+          <li data-i18n="index.how-vat"><a href="vat-return-from-a-spreadsheet.html">VAT return from a spreadsheet</a></li>
+          <li data-i18n="index.how-micro"><a href="micro-entity-accounts.html">Micro-entity accounts</a></li>
+          <li data-i18n="index.how-small"><a href="small-company-accounts.html">Small company accounts</a></li>
+          <li data-i18n="index.how-dormant"><a href="dormant-company-accounts.html">Dormant company accounts</a></li>
+          <li data-i18n="index.how-confirmation"><a href="confirmation-statement.html">Confirmation statement</a></li>
+        </ul>
+        <p class="tools-link" data-i18n="index.how-tools">
+          Checkers, calculators and tables are on the <a href="tools.html">Tools</a> page.
+        </p>
+      </nav>
+
+      <p class="hint" data-listed-activity="due-list" data-i18n="index.due-list" hidden>
+        <a href="due.html">See everything that is due</a>: your companies' filings and your HMRC obligations, in one list.
+      </p>
+
+      <p class="hint" data-i18n="index.get-started"><a href="get-started.html">New to Submit? Read how to get started.</a></p>
+
+      <div class="feature-status-summary" data-feature-status="summary" hidden>
+        <p data-i18n="index.status">
+          <strong>Status of each feature.</strong> Sandbox and preview features file nothing real.
+          <a href="mtd-calendar.html#availability">See the availability table</a>.
+        </p>
+        <ul id="featureStatusList"></ul>
+      </div>
+
+      <aside
+        class="proof-note"
+        aria-label="DIY Accounting, the company behind Submit, rated 5.0 from 9 Google reviews"
+        data-i18n-aria-label="index.reviews-label"
+      >
+        <p data-i18n="index.reviews">
+          <span class="proof-stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <strong>5.0</strong>
+          <a href="https://maps.app.goo.gl/a9vQaci6xLU6v2Gr7" target="_blank" rel="noopener">9 reviews of DIY Accounting on Google</a>
+        </p>
+        <p data-i18n="index.reviews-featuredcustomers">
+          <a href="https://www.featuredcustomers.com/vendor/diy-accounting" target="_blank" rel="noopener"
+            >4.8 out of 5 for DIY Accounting on FeaturedCustomers</a
+          >
+        </p>
+        <p data-i18n="index.reviews-megalaunch">
+          <a href="https://megalaun.ch/" target="_blank" rel="noopener">Featured on MegaLaunch</a>
+        </p>
+      </aside>
+
+      <aside class="proof-note" aria-label="HMRC software finder" data-i18n-aria-label="index.finder-label">
+        <p data-i18n="index.finder">
+          DIY Accounting Submit is listed on HMRC's official finder for Making Tax Digital VAT software.
+          <a href="https://www.tax.service.gov.uk/making-tax-digital-software" target="_blank" rel="noopener">Search for DIY Accounting</a>
+          on the finder to check for yourself.
+        </p>
+      </aside>
+    </main>
+
+    <template id="pageText">
+      <span data-i18n="index.rt-login-note">These activities need an account and a bundle.</span>
+      <span data-i18n="index.rt-none">No activities available. Request additional bundles to access more features.</span>
+      <span data-i18n="index.rt-error">Error loading activities. Please refresh the page.</span>
+      <span data-i18n="index.rt-unavailable">Unable to load activities. Please try again later.</span>
+      <span data-i18n="index.rt-bundles-unread"
+        >Your bundles could not be read, so this list may leave out activities you hold. Reload the page to try again.</span
+      >
+      <span data-i18n="index.rt-insufficient">Insufficient tokens</span>
+      <span data-i18n="index.rt-tokens-link">See your tokens and how to get more on the Bundles page</span>
+      <span data-i18n="index.rt-expired">Expired</span>
+      <span data-i18n="index.rt-requires">Requires</span>
+      <span data-i18n="index.rt-or">or</span>
+      <span data-i18n="index.rt-sending">Sending...</span>
+      <span data-i18n="index.rt-thanks">Thanks! We'll be in touch soon.</span>
+      <span data-i18n="index.rt-retry">Try again</span>
+      <span data-i18n="index.rt-status-production">Production</span>
+      <span data-i18n="index.rt-status-sandbox">Sandbox</span>
+      <span data-i18n="index.rt-status-preview">Preview</span>
+      <span data-i18n="index.rt-meaning-production">for real use</span>
+      <span data-i18n="index.rt-meaning-sandbox">against a test service</span>
+      <span data-i18n="index.rt-meaning-preview">you can try the screens, and nothing is sent</span>
+      <span data-i18n="index.rt-and">and</span>
+      <span data-i18n="index.rt-and-vowel">and</span>
+    </template>
+
+    <footer></footer>
+
+    <script src="widgets/page-chrome.js"></script>
+    <script src="lib/env-loader.js"></script>
+    <script type="module" src="./submit.js"></script>
+    <script src="developer-mode.js"></script>
+    <script src="lib/request-cache.js"></script>
+    <script src="lib/toml-parser.js"></script>
+    <script src="lib/feature-flags.js"></script>
+    <script src="widgets/feature-status.js"></script>
+    <script src="widgets/entitlement-status.js"></script>
+    <script src="widgets/auth-status.js"></script>
+    <script type="module" src="widgets/view-source-link.js"></script>
+    <script src="index.page.js"></script>
+    <script src="widgets/listed-activity.js"></script>
+  </body>
+</html>

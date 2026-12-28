@@ -1,0 +1,1400 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://submit.diyaccounting.co.uk/videos/scene-script.schema.json",
+  "title": "site-video-capture scene script",
+  "description": "One JSON file per video under videos/. See PLAN section 3 in the site-video-capture design for the full write-up. Enforced at load time by scripts/lib/video/scriptSchema.js, since this file is documentation and a $schema pointer, not itself the runtime validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "title", "description", "auth", "pages", "viewport", "fps", "pacing", "captions", "scenes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "auth": {
+      "type": "string",
+      "enum": ["none", "user"],
+      "description": "\"user\" says the journey needs a signed-in account, and unlocks the login, hostedUiLogin, consent, ensureBundle and hmrcAuthorise actions. Which identity provider signs the account in comes from TEST_AUTH_PROVIDER at run time, never from the script, so one script proves locally against the simulator variant and records against a deployment through the Cognito Hosted UI."
+    },
+    "readerViewIgnore": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "Selectors of elements that the reader-view check of the journey steps skips, each one element on one page, such as a sample configuration a page shows as code."
+    },
+    "pages": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "Every web/public/ page this script's scenes visit, as repo-relative paths. Lets a change to those pages (or a shared asset under web/public/) find the scripts that need re-recording without running any of them."
+    },
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 }
+      },
+      "description": "The CSS viewport the pages lay out at. A run with --phone plays the same script at 390x844 with touch, rendered at 3x, and runs its workbook scenes off camera at this viewport."
+    },
+    "deviceScaleFactor": { "type": "number", "exclusiveMinimum": 0 },
+    "frame": {
+      "type": "string",
+      "enum": ["landscape", "portrait"],
+      "description": "The shape of the recording. landscape (the default) is the script's viewport at deviceScaleFactor. portrait is a 9:16 Short: viewport 360x640 rendered at 3x into 1080x1920 frames, so YouTube shows it as a Short; the script states that viewport, sets no other deviceScaleFactor and no scene viewport. The overlay lays its banner and end card out for the narrow frame."
+    },
+    "fps": { "type": "integer", "minimum": 1 },
+    "pacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "perCharMs",
+        "betweenActionsMs",
+        "aroundMotionMs",
+        "minResidualMs",
+        "timerThresholdMs",
+        "timerFullScaleMs",
+        "waitCompressionAfterMs",
+        "waitCompressionFactor"
+      ],
+      "properties": {
+        "perCharMs": { "type": "number", "minimum": 0 },
+        "betweenActionsMs": { "type": "number", "minimum": 0 },
+        "aroundMotionMs": { "type": "number", "minimum": 0 },
+        "minResidualMs": { "type": "number", "minimum": 0 },
+        "timerThresholdMs": { "type": "number", "minimum": 0 },
+        "timerFullScaleMs": { "type": "number", "exclusiveMinimum": 0 },
+        "waitCompressionAfterMs": { "type": "number", "minimum": 0 },
+        "waitCompressionFactor": { "type": "number", "exclusiveMinimum": 1 }
+      }
+    },
+    "captions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fontPx", "lineHeightPx", "maxLines", "maxCharsPerLine", "charsPerSecond", "minMs", "fadeMs", "safeArea"],
+      "properties": {
+        "fontPx": { "type": "number", "exclusiveMinimum": 0 },
+        "lineHeightPx": { "type": "number", "exclusiveMinimum": 0 },
+        "maxLines": { "type": "integer", "minimum": 1 },
+        "maxCharsPerLine": { "type": "integer", "minimum": 1 },
+        "charsPerSecond": { "type": "number", "exclusiveMinimum": 0 },
+        "minMs": { "type": "number", "minimum": 0 },
+        "fadeMs": { "type": "number", "minimum": 0 },
+        "safeArea": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["topPct", "bottomPct", "sidePct"],
+          "properties": {
+            "topPct": { "type": "number", "minimum": 0, "maximum": 50 },
+            "bottomPct": { "type": "number", "minimum": 0, "maximum": 50 },
+            "sidePct": { "type": "number", "minimum": 0, "maximum": 50 }
+          }
+        }
+      }
+    },
+    "environments": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["ci", "prod", "simulator"] },
+      "minItems": 1,
+      "default": ["ci", "prod"],
+      "description": "Where this script can be recorded. Defaults to [\"ci\", \"prod\"] when absent. An activity absent from prod records against a ci set instead: declare [\"ci\"] and the on-deploy dispatcher sends this script to the live ci set. A simulator script records on the runner with no deployment."
+    },
+    "fullWidthFrames": {
+      "type": "boolean",
+      "description": "True keeps the whole width of each walkthrough frame, for a site page wider than the content column. Absent: the frame is cropped to the content column. A script with localApp always keeps the whole width."
+    },
+    "workbooks": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[A-Za-z0-9]+$" },
+      "additionalProperties": { "type": "string", "pattern": "\\.(xlsx|zip)$" },
+      "description": "The workbooks this script shows, a short name to each repo-relative .xlsx or package .zip. scripts/collabora-sheet-host.js --workbooks-of serves each at its short name, and a step's text reads a cell of one as {{pounds:L2/Sales.xlsx!Apr!G9}}; the forms are in scripts/lib/video/workbookCells.js."
+    },
+    "localApp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "url", "readyPattern"],
+      "description": "Starts a local app this recording needs, that is not the submit site itself (an MCP Inspector session over a stdio server, say). `command` is run as its own process group; `url` becomes the recording's base url once `readyPattern` matches the command's own stdout/stderr, or the run fails after `readyTimeoutMs` (default 30000). `--base-url` is optional when a script declares this and stays a plain override when given. The app is stopped when the run ends, on success or failure.",
+      "properties": {
+        "command": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 },
+        "readyPattern": { "type": "string", "minLength": 1 },
+        "readyTimeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+        "besideSite": {
+          "type": "boolean",
+          "description": "True runs the app beside the submit site: the site stays the base url, the site's consent answer applies, and steps reach the app at its own absolute url. Absent: the app replaces the site."
+        }
+      }
+    },
+    "suppress": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "chapterPosition": {
+      "type": "string",
+      "enum": ["top-left", "top-center"],
+      "description": "Where the chapter label sits. top-left (the default) suits the submit site's empty left margin; top-center puts it in the middle of the header bar, for a site whose logo and title fill the top-left corner."
+    },
+    "consentAnswer": {
+      "type": "string",
+      "enum": ["granted", "declined"],
+      "description": "The site's cookie-consent answer, stored in the browser before any page loads, so the banner never appears in a frame. Absent: declined for a script that records the submit site; none for a script with a localApp, whose site keeps its own banner."
+    },
+    "finalHoldMs": { "type": "number", "minimum": 0 },
+    "hmrcServices": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["mtd-vat", "mtd-income-tax"] },
+      "minItems": 1,
+      "default": ["mtd-vat"],
+      "description": "HMRC sandbox services the run's minted test user needs, passed to the Create Test User API. Defaults to [\"mtd-vat\"]. A script whose journey needs the user's National Insurance number (the {{hmrcNino}} placeholder) declares [\"mtd-vat\", \"mtd-income-tax\"]. Ignored when TEST_HMRC_USERNAME supplies a real test user instead of minting one."
+    },
+    "companiesHouseTestCompany": {
+      "type": "boolean",
+      "default": false,
+      "description": "Create a Companies House sandbox test company for the run and delete it at the end, even on failure. {{companiesHouseNumber}} resolves to its company number and the companiesHouseAuthorise action enters its authentication code. The simulator lane creates nothing and {{companiesHouseNumber}} stays the canned number."
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/scene" }
+    }
+  },
+  "definitions": {
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "chapter", "steps"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "pattern": "^[a-z][a-z0-9-]*$" },
+        "chapter": { "type": "string", "minLength": 1 },
+        "still": { "type": "boolean" },
+        "offCamera": {
+          "type": "boolean",
+          "description": "Runs the scene's steps with zero pacing, no captions, no chapter label and no stills, and pauses frame capture for its duration, so nothing from it reaches the encoded video, the vtt or the transcript. Its steps still land in the timeline (each carrying offCamera: true) so the acceptance checks can see them, but the timing checks skip timer and residual expectations for them. For a real step the video does not need to show, such as submitting a return before viewing it."
+        },
+        "fastForward": {
+          "type": "boolean",
+          "description": "Runs the scene's steps with zero pacing, the same treatment a CLI --scene run gives an unselected scene, but stays on camera: frames keep capturing, and the chapter label and any caption or headline still show, each held for only its minimum. No still is taken, same as a CLI-selected fast-forward. For a preamble every video repeats, such as signing in and taking a day pass, so the viewer sees it happen, faster, rather than sitting through it at full pace again."
+        },
+        "lesson": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The anchor of the course page's lesson this scene teaches, such as introduction-to-bookkeeping-1. A lesson's scenes follow each other and are one chapter, and scripts/video-lesson-parts.mjs cuts the recording into one video for each lesson."
+        },
+        "framePerCaption": {
+          "type": "boolean",
+          "description": "True gives the walkthrough one picture for each captioned step, for a scene whose captions name different parts of the page. Absent: a scene with three captions or fewer gets one picture."
+        },
+        "walkthrough": {
+          "type": "boolean",
+          "description": "False leaves the scene out of the guide's walkthrough: no step and no picture. The video still plays it at full pace, with its captions and its chapter. For a notice that a viewer reads and that is no step of the task. Absent: a scene with a caption is in the walkthrough."
+        },
+        "viewport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["width", "height"],
+          "properties": { "width": { "type": "integer", "minimum": 1 }, "height": { "type": "integer", "minimum": 1 } },
+          "description": "The CSS viewport the page lays out at from this scene on. The recording keeps one frame size, the largest viewport the script uses, and a narrower scene sits centred in it."
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/step" }
+        }
+      }
+    },
+    "frame": {
+      "description": "Chooses the walkthrough picture of this captioned step; a scene with one picture reads it from its last captioned step. step: the scene's step whose end the picture shows. atMs with run: a millisecond of the recording that run made; another recording uses the step's own picture. rows: the [top, bottom] rows of the page to keep, in CSS pixels of the viewport.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "step": { "type": "integer", "minimum": 0 },
+        "atMs": { "type": "integer", "minimum": 0 },
+        "run": { "type": "string", "pattern": "^[0-9]+$" },
+        "rows": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 2, "maxItems": 2 }
+      },
+      "dependencies": { "atMs": ["run"], "run": ["atMs"] }
+    },
+    "crop": {
+      "description": "Crops the step's still to this target's box with a small margin: a CSS selector, the span from one selector to another ({from, to}), or a cell range on the Collabora sheet host ({cells: \"Sheet!A1:F28\"}). The walkthrough cuts a cropped still as it is, at its own width.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cells"],
+          "properties": { "cells": { "type": "string", "pattern": "^.+!\\$?[A-Z]{1,3}\\$?\\d+:\\$?[A-Z]{1,3}\\$?\\d+$" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "to"],
+          "properties": { "from": { "type": "string", "minLength": 1 }, "to": { "type": "string", "minLength": 1 } }
+        }
+      ]
+    },
+    "target": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "name"],
+          "properties": { "role": { "type": "string", "minLength": 1 }, "name": { "type": "string", "minLength": 1 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text"],
+          "properties": { "text": { "type": "string", "minLength": 1 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frame", "selector"],
+          "description": "An element inside the iframe that the `frame` selector names.",
+          "properties": { "frame": { "type": "string", "minLength": 1 }, "selector": { "type": "string", "minLength": 1 } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frame", "role", "name"],
+          "description": "An element found by role and name inside the iframe that the `frame` selector names.",
+          "properties": {
+            "frame": { "type": "string", "minLength": 1 },
+            "role": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["frame", "text"],
+          "description": "An element found by text inside the iframe that the `frame` selector names.",
+          "properties": { "frame": { "type": "string", "minLength": 1 }, "text": { "type": "string", "minLength": 1 } }
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "required": ["action"],
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "const": "goto" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "url"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "url": { "type": "string", "minLength": 1 },
+              "waitFor": { "type": "string" },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" },
+              "delayRoutePattern": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Playwright route glob to intercept and delay before navigating. For rehearsing the timer overlay and wait-compression against a local instance with no slow backend of its own — not for the tour scripts."
+              },
+              "delayRouteMs": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "click" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "expectsNavigation": {
+                "type": "boolean",
+                "description": "Set when the click's own handler navigates via window.location.href rather than a real <a href> — races the click against the URL changing so a dropped or delayed navigation fails here, named, instead of a later await step timing out with no clue why."
+              },
+              "opensTab": {
+                "const": true,
+                "description": "Set when the click opens a new tab (a link with target=\"_blank\"). The recorder opens the tab's address in a page of its own with the overlay, records it, and runs the scene's later steps on it; the next scene starts back on the page the click was made on."
+              },
+              "staysOnTab": {
+                "const": true,
+                "description": "With opensTab: the tab the click opens carries the rest of the tour, and the page the click was made on closes. For a hand-off to another site, such as diya-gl.co.uk's \"File with DIY Accounting Submit\", after which the tour goes on in Submit."
+              },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The words on the wait timer while the click is answered. A click with no label and no caption shows no timer."
+              },
+              "waitFor": {
+                "type": "string",
+                "minLength": 1,
+                "description": "CSS selector of content that the page this step opens fills after it opens, such as a list. The recording stays on the page before until it shows."
+              },
+              "headlineBeside": {
+                "type": "boolean",
+                "description": "Place the headline in the margin left of the target, level with it. See the point step."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "point" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "dwellMs": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "headlineBeside": {
+                "type": "boolean",
+                "description": "Place the headline in the margin left of the target, level with it, for a target with content right above and below it. Needs a margin as wide as the headline; otherwise the headline goes above or below as usual."
+              },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "type" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target", "text"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "text": { "$ref": "#/definitions/substitutedText" },
+              "clear": { "type": "boolean" },
+              "secret": { "$ref": "#/definitions/secret" },
+              "headlineBeside": {
+                "type": "boolean",
+                "description": "Place the headline in the margin left of the target, level with it. See the point step."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "fill" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target", "value"],
+            "description": "Sets a field's value in one go, with the pointer move and highlight a type step gives but no per-character typing. For a date picker, where typing digit by digit lands them in the browser's own segment order and produces a different date.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "value": { "$ref": "#/definitions/substitutedText" },
+              "holdMs": { "type": "number", "minimum": 0 },
+              "secret": { "$ref": "#/definitions/secret" },
+              "headlineBeside": {
+                "type": "boolean",
+                "description": "Place the headline in the margin left of the target, level with it. See the point step."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "press" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "key"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "key": { "type": "string", "minLength": 1 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "tab" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "rest" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "select" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target"],
+            "oneOf": [{ "required": ["value"] }, { "required": ["option"] }],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "value": { "type": "string" },
+              "option": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The option's name as the page shows it, without an account's code: Advertising picks \"5500 \u2014 Advertising\". Use it in place of value where the value is a code."
+              },
+              "headlineBeside": {
+                "type": "boolean",
+                "description": "Place the headline in the margin left of the target, level with it. See the point step."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "dropFile" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target", "file"],
+            "description": "Drops a file from disk onto a drop target. Sets the file on the <input type=\"file\"> inside or associated with the target (the target itself, a label's control, or a descendant); when the target has no file input, dispatches drag and drop events carrying the file.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "file": { "type": "string", "minLength": 1, "description": "Path to the file, relative to the repository root." },
+              "name": { "type": "string", "minLength": 1, "description": "File name the page sees. Defaults to the file's own name." },
+              "vatNumber": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The VAT registration number that the page sees in the DIYA-GL book, in place of the file's own, for example {{hmrcVatNumber}}. The VAT form files only for the number of the book that filled it."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "scroll" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "to": { "enum": ["top", "bottom"] },
+              "durationMs": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "highlight" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "$ref": "#/definitions/target" },
+              "holdMs": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "picture" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "file"],
+            "description": "Shows a still picture in the frame, for a page that the recorder cannot open. It keeps its own proportions on the dark background of the end card. It stays until the next goto, so a step that acts on the page needs a goto first.",
+            "properties": {
+              "action": {},
+              "frame": { "$ref": "#/definitions/frame" },
+              "file": {
+                "type": "string",
+                "pattern": "\\.(png|webp)$",
+                "description": "The PNG or WebP file, as a path from the root of the repository. A file that is not there fails the recording."
+              },
+              "zoom": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["x", "y", "width", "height"],
+                "description": "The part of the picture that the camera moves to, in the picture's own pixels. The whole picture when left out.",
+                "properties": {
+                  "x": { "type": "number", "minimum": 0 },
+                  "y": { "type": "number", "minimum": 0 },
+                  "width": { "type": "number", "exclusiveMinimum": 0 },
+                  "height": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetPrepare" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Waits for the Collabora workbook to open, then clears its welcome panel, recalculates every formula and turns spelling underlines off. Off camera, once per load.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetHideColumns" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "sheet", "columns"],
+            "description": "Hides columns of a sheet, so a crop over the columns either side shows them side by side.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "sheet": { "type": "string", "minLength": 1 },
+              "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{1,3}$" } },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetWidenColumns" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "sheet", "columns", "widthMm"],
+            "description": "Sets columns of a sheet to a width in millimetres, so a value too long for its column reads in full.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "sheet": { "type": "string", "minLength": 1 },
+              "columns": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z]{1,3}$" } },
+              "widthMm": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetClear" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "cells"],
+            "description": "Empties a block of cells and keeps their formats, off camera, so a scene can type entries that the workbook already holds.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "cells": { "type": "string", "pattern": "^.+![A-Z]{1,3}[0-9]{1,7}:[A-Z]{1,3}[0-9]{1,7}$" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetFormatAmounts" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "cells"],
+            "description": "Shows a block of cells as amounts with two decimal places.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "cells": { "type": "string", "pattern": "^.+![A-Z]{1,3}[0-9]{1,7}:[A-Z]{1,3}[0-9]{1,7}$" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetZoom" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "percent"],
+            "description": "Sets the sheet zoom.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "percent": {
+                "type": "integer",
+                "description": "One of Collabora's zoom steps: 20, 25, 30, 35, 40, 50, 60, 70, 85, 100, 120, 150, 170, 200, 235, 280, 335, 400."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetCell" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "cell"],
+            "description": "Moves the cell cursor to a cell and points the on-screen pointer at it.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "cell": { "type": "string", "minLength": 1, "description": "Sheet and cell, like SalesApr!A4 or Profit & Loss Acc!C24." },
+              "dwellMs": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetSave" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Saves the workbook to the sheet host, which writes the saved package for a later dropFile step. The save is the step's wait.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetPoint" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "cell"],
+            "description": "Like sheetCell, with a default dwell, for pointing at a total.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "cell": { "type": "string", "minLength": 1, "description": "Sheet and cell, like SalesApr!F1." },
+              "dwellMs": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "sheetType" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "text"],
+            "description": "Types into the current cell, then presses Tab or Enter.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "text": {
+                "$ref": "#/definitions/substitutedText",
+                "description": "Typed into the cell the cursor is on, through Collabora's socket messages. Empty text presses the key alone."
+              },
+              "then": { "type": "string", "enum": ["Tab", "Enter"] },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "caption" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "text"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "text": { "type": "string", "minLength": 1 },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "holdMs": { "type": "number", "minimum": 0 },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "hold" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "ms"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "ms": { "type": "number", "minimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "companiesHouseAskAgain" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "until"],
+            "description": "While the page shows the choice to wait for Companies House, presses the wait button to ask again, until the until element shows; nothing when the first poll already answered. Fails when it never shows.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "until": { "type": "string", "minLength": 1 },
+              "button": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The button that asks Companies House again; #waitForCompaniesHouseBtn when left out."
+              },
+              "tries": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "How many times to ask again before the step fails; 5 when left out."
+              },
+              "label": { "type": "string" },
+              "timeoutMs": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "How long each wait for the outcome or the button may take; 60000 when left out."
+              },
+              "caption": { "type": "string" },
+              "instruction": { "type": "string", "minLength": 1 },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": { "$ref": "#/definitions/target" },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "await" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "until"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "until": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "callToAction" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "The moment the task's main action starts. The recorder draws the banner \"Do this now: submit.diyaccounting.co.uk/go/<the script's name>\" and narrates that the link is below; the words come from scripts/lib/video/engagement.js, and the same link is the first line of the video's description in videos/publish.json. Place it on a page the viewer sees, in a scene that is neither off camera nor fast-forwarded. One per script.",
+            "properties": {
+              "action": {},
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "subscribeAsk" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "The one ask at the end, after the filed result shows. The recorder draws the banner \"If this helped, subscribe for the next filing\" and narrates it, on screen for 3 to 5 seconds; the words come from scripts/lib/video/engagement.js. Place it in a scene that is neither off camera nor fast-forwarded, after the callToAction step. One per script.",
+            "properties": {
+              "action": {},
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "nextVideo" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "The start of the last chapter. The recorder shows the lower third \"Next: <title>\" for 4 seconds, with no narration; the next video is the one after this script's on its first path in infra/google/gcp/youtube.toml (scripts/lib/video/paths.js). After the callToAction step and before the subscribeAsk step.",
+            "properties": {
+              "action": {},
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "endCard" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "The end card, the last step of the script: 14 seconds that, with the script's final hold, give YouTube's end screen 10 to 20 seconds. It names the next video on the path and the path's playlist, and leaves clear the zones in scripts/lib/video/engagement.js END_CARD_ZONES where YouTube Studio places the next video, the playlist and Subscribe. Not for a portrait Short, which has no end screen.",
+            "properties": {
+              "action": {},
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "still" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "name"],
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "name": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "hostedUiLogin" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Fills in and submits the Cognito Hosted UI sign-in form (and the TOTP code when the account has one) that another application's OAuth sign-in opened, in the same tab or in a popup. Place it directly after the step that continues to the sign-in. The username, password and TOTP secret come from TEST_AUTH_USERNAME, TEST_AUTH_PASSWORD and TEST_AUTH_TOTP_SECRET, so no credential ever appears in a scene script. Needs auth \"user\" with TEST_AUTH_PROVIDER=cognito-native.",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "login" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Signs the account in from the site's sign-in options page and waits for the logged-in home page. The provider, username and password come from TEST_AUTH_PROVIDER, TEST_AUTH_USERNAME, TEST_AUTH_PASSWORD and TEST_AUTH_TOTP_SECRET, so no credential ever appears in a scene script. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "consent" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Accepts the analytics consent prompt when the environment shows one, and passes on when it does not. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "ensureBundle" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "bundle"],
+            "description": "Makes sure the signed-in account holds a bundle, granting it if it does not. Run it while the browser is on the bundles page. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "bundle": { "type": "string", "minLength": 1 },
+              "testPass": { "type": "boolean", "description": "Grant through a test pass, which carries the HMRC sandbox qualifier." },
+              "hidden": {
+                "type": "boolean",
+                "description": "The bundle is not in the catalogue and only ever appears under the account's current bundles."
+              },
+              "waitFor": {
+                "type": "string",
+                "minLength": 1,
+                "description": "CSS selector of content that the page this step opens fills after it opens, such as a list. The recording stays on the page before until it shows."
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The words on the wait timer while the bundle is granted. A step with no label and no caption shows no timer."
+              },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "createPass" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "bundle"],
+            "description": "Creates a pass for a bundle without redeeming it and keeps its code as {{passCode}} for a later type step. Run it off camera while the browser is signed in. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "bundle": { "type": "string", "minLength": 1 },
+              "testPass": { "type": "boolean", "description": "Create a test pass, which carries the HMRC sandbox qualifier." },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "testScenario" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "value"],
+            "description": "Sets the page's hidden Gov-Test-Scenario select (#testScenario unless target says otherwise) without opening the developer panel, so HMRC's sandbox answers with sample data instead of \"no data found\". Fails when the page has no such select or option. Place it before the step that submits the form. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "value": { "type": "string", "minLength": 1 },
+              "target": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "checkHidden" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action", "target"],
+            "description": "Ticks a checkbox the page keeps in its hidden developer section (for example #allowSyntheticObligations) without opening the developer panel, so a book's own periods can be filed on the sandbox account. Fails when the page has no such checkbox. Place it before the step that submits the form. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "target": { "type": "string", "minLength": 1 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "notePeriod" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Reads the VAT period the submit form holds and publishes it as {{submittedPeriodStart}} and {{submittedPeriodEnd}}, so a later scene can open the return this run filed. Shows nothing. Place it while the submit page is still open. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "hmrcAuthorise" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Walks HMRC's own authorise pages: cookies, continue, sign in with the test user, grant authority, back to the site. Place it directly after the step that triggers the redirect. The HMRC test user comes from TEST_HMRC_USERNAME, TEST_HMRC_PASSWORD and TEST_HMRC_VAT_NUMBER, or is minted for the run when HMRC_ACCOUNT is sandbox. Only the first HMRC call of a journey redirects, so a script makes at most one of these. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" },
+              "fastForward": {
+                "type": "boolean",
+                "description": "Runs this step at zero pacing while the rest of its scene keeps its own. For an HMRC authorisation a full-pace video already shows."
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "companiesHouseAuthorise" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Walks Companies House's sign-in: on the sandbox, GOV.UK One Login (sign in, email, password, authenticator code), the company authentication code page when the scope names a company, then Allow access; on the simulator, its one form. Ends back on the site. Place it directly after the step that triggers the redirect. The simulator lane's canned user and code come from resolveCompaniesHouseSignInCredentials; a real lane needs TEST_COMPANIES_HOUSE_USER_ID, TEST_COMPANIES_HOUSE_PASSWORD and TEST_COMPANIES_HOUSE_TOTP_SECRET. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "caption": { "type": "string" },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The step as an instruction for a reader of the guide and the how-to pages. The recording does not read it."
+              },
+              "headline": { "type": "string", "minLength": 1 },
+              "keyWord": { "type": "string", "minLength": 1 },
+              "scrollTo": {
+                "$ref": "#/definitions/target",
+                "description": "Before the step acts, scroll so this element's top edge sits a small margin below the top of the viewport, so the frame starts at it."
+              },
+              "pauseMs": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "action": { "const": "submitReturn" } } },
+          "then": {
+            "additionalProperties": false,
+            "required": ["action"],
+            "description": "Submits a VAT return for whatever open obligation the signed-in account currently has: home nav, the submit form with round figures, the write:vat scope authorise with HMRC, and the receipt. The period is resolved server-side from the account's own obligations, never a hard-coded period key. Belongs in an off-camera scene — it carries no caption of its own and drives its own HMRC authorise pages, which a viewer never needs to see twice. Needs auth \"user\".",
+            "properties": {
+              "action": {},
+              "crop": { "$ref": "#/definitions/crop" },
+              "frame": { "$ref": "#/definitions/frame" },
+              "timeoutMs": { "type": "number", "exclusiveMinimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      ]
+    },
+    "substitutedText": {
+      "type": "string",
+      "description": "Typed or filled text. {{hmrcVatNumber}} resolves to the run's HMRC test user's VAT registration number. {{hmrcNino}} resolves to that user's National Insurance number and needs \"mtd-income-tax\" in the script's hmrcServices. {{companiesHouseNumber}} resolves to the run's Companies House test company and needs companiesHouseTestCompany. {{today}}, {{daysAgo:N}}, {{monthsAgo:N}}, {{yearsAgo:N}} and {{quarterEnd}}, the last day of the calendar quarter in progress, resolve to a date in YYYY-MM-DD, from one clock fixed at the start of the run. An unknown placeholder, or one the run never resolved, fails the run."
+    },
+    "secret": {
+      "type": "boolean",
+      "description": "The value is a credential. It is still typed into the page, but the transcript and the timeline record only that a hidden value was entered. Prefer the login and hmrcAuthorise actions, which take their credentials from the environment and never carry one in the script at all."
+    }
+  }
+}

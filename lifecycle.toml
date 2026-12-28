@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-130 Track runtime and dependency lifecycle
+# - **Use when:** a Lambda or Synthetics runtime version, dependency, or certificate is approaching end-of-life and needs tracking.
+# - **Does:** lifecycle.toml tracks Lambda and Synthetics runtime versions, dependencies and certificates approaching end-of-life, recording the action taken against each. An optional per-item `alarm_days` (default 60) sets how many days before its end date the `lifecycle-days-remaining` alarm fires.
+# - **Run:** no command; see Does and Entry
+# - **Entry:** `lifecycle.toml`
+# - **Files:** lifecycle.toml
+# - **Keywords:** runtime lifecycle, end of life, dependency tracking, certificate expiry, synthetics runtime
+# @end-capability
+
+# DIY Accounting Submit - Lifecycle & Deprecation Tracker
+#
+# Tracks runtime versions, dependencies, certificates, and other lifecycle items.
+#
+# alarm_days (optional, default 60): the lifecycle alarm fires when an item is this many days from its end_date.
+
+[[lifecycle]]
+name = "Lambda Node.js Runtime"
+kind = "runtime"
+current = "24.0"
+end_date = ""  # Node.js 24 LTS lifecycle TBD
+source = "https://nodejs.org/about/releases/"
+action = "Updated from Node.js 22 to 24 in Sept 2026"
+
+[[lifecycle]]
+name = "Synthetics Puppeteer Runtime"
+kind = "runtime"
+current = "syn-nodejs-puppeteer-13.0"
+end_date = "2027-05-30"  # Lambda ends Node.js 22 support; every syn-nodejs-puppeteer runtime runs on Node.js 22
+source = "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Library_nodejs_puppeteer.html"
+action = "Both canaries run syn-nodejs-puppeteer-13.0 on Node.js 22. No Puppeteer runtime runs on a later Node.js yet (AWS's newest, 19.0, is Node.js 22.x; aws-cdk-lib 2.278.0's newest is 13.0): move the canaries when one does."
+
+[[lifecycle]]
+name = "ACM Certificate (*.submit.diyaccounting.co.uk, prod)"
+kind = "certificate"
+current = "arn:aws:acm:eu-west-2:972912397388:certificate/eea7a266-4b80-42d9-9d10-39af2455ce5b"
+end_date = "2027-02-06"  # the nightly reads ACM's own end date in place of this one
+alarm_days = 30  # inside ACM's 60-day managed renewal, so the alarm means a renewal failed
+source = "aws acm describe-certificate"
+action = "Eligible for DNS renewal via AWS Certificate Manager"
+
+[[lifecycle]]
+name = "Local Development Certificate"
+kind = "certificate"
+current = "local.submit.diyaccounting.co.uk"
+end_date = "2027-02-02"
+alarm_days = 21  # inside certbot's 30-day renewal window; a 90-day certificate is 60 days from its end for two thirds of each cycle
+source = ".github/workflows/local-tls-renew.yml - weekly renewal into ci/submit/local-tls/certificate"
+action = "The workflow renews it weekly when under 30 days remain. Developers run scripts/local-tls-fetch.sh to read the new certificate."
+
+[[lifecycle]]
+name = "Java Compiler Target"
+kind = "runtime"
+current = "25"
+end_date = ""
+source = "pom.xml (maven.compiler.target)"
+action = "Tracks Maven compiler configuration and GitHub Actions JAVA_VERSION environment variable"
+
+[[lifecycle]]
+name = "AWS CDK"
+kind = "dependency"
+current = "2.273.0"
+end_date = ""
+source = "pom.xml (cdk.version property)"
+action = "CDK major version: 2. No deprecation timeline available."
+
+[[lifecycle]]
+name = "Playwright Test Framework"
+kind = "dependency"
+current = "1.62.1"
+end_date = ""
+source = "package.json (@playwright/test)"
+action = "Behaviour tests use Playwright for browser automation. Tracks test framework versions."

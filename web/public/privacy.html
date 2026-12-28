@@ -1,0 +1,1459 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy policy - DIY Accounting Submit</title>
+    <meta
+      name="description"
+      content="Privacy policy for DIY Accounting Submit. How we collect, use, and protect your data when submitting VAT and Corporation Tax returns to HMRC."
+    />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/privacy.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/privacy.html" />
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy policy - DIY Accounting Submit" />
+    <meta
+      property="og:description"
+      content="Privacy policy for DIY Accounting Submit. How we collect, use, and protect your data when submitting VAT and Corporation Tax returns to HMRC."
+    />
+    <meta property="og:url" content="https://submit.diyaccounting.co.uk/privacy.html" />
+    <meta property="og:site_name" content="DIY Accounting" />
+    <meta property="og:image" content="https://submit.diyaccounting.co.uk/images/social/og-submit.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "DIY Accounting Submit",
+            "item": "https://submit.diyaccounting.co.uk/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy policy",
+            "item": "https://submit.diyaccounting.co.uk/privacy.html"
+          }
+        ]
+      }
+    </script>
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="./lib/analytics.js"></script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="./submit.css" />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="./">DIY Accounting Submit</a></p>
+      <h1>Privacy policy</h1>
+      <p class="legal-meta">Last updated: 26 December 2026</p>
+      <p class="legal-language">
+        <a href="cy/privacy.html" hreflang="cy">The Welsh copy of this policy</a> is a translation. If the Welsh and the English texts
+        differ, the English text applies.
+      </p>
+    </header>
+
+    <main id="mainContent" class="legal">
+      <nav class="legal-contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#what-we-collect">What we collect</a></li>
+          <li><a href="#hmrc-fraud-prevention">HMRC fraud prevention headers</a></li>
+          <li><a href="#how-and-when-we-collect-it">How and when we collect it</a></li>
+          <li><a href="#what-we-use-it-for">What we use it for</a></li>
+          <li><a href="#data-retention">Data retention</a></li>
+          <li><a href="#cookies-and-browser-storage">Cookies and browser storage</a></li>
+          <li><a href="#your-choices">Your choices</a></li>
+          <li><a href="#your-data-rights-uk-gdpr">Your data rights (UK GDPR)</a></li>
+          <li><a href="#data-recipients">Data recipients</a></li>
+          <li><a href="#international-data-transfers">International data transfers</a></li>
+          <li><a href="#ico-disclosure">ICO registration disclosure</a></li>
+          <li><a href="#security-measures">Security measures</a></li>
+          <li><a href="#security-incidents">Security incidents</a></li>
+          <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+          <li><a href="#referral-and-affiliate-records">Referral and affiliate records</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+      <section>
+        <p>
+          DIY Accounting Submit is a lightweight web application that helps you submit UK VAT returns via HMRC's Making Tax Digital (MTD)
+          service and file Company Tax Returns (CT600) with HMRC. We aim to collect the minimum data necessary to operate the service,
+          comply with legal requirements, and monitor performance.
+        </p>
+      </section>
+
+      <section id="what-we-collect">
+        <h2>What we collect</h2>
+
+        <h3>Account and authentication data</h3>
+        <ul>
+          <li>
+            <strong>Cognito user profile</strong>: Email address, name, and unique user identifier (sub) from the sign-in provider you
+            choose (Google or Microsoft)
+          </li>
+          <li>
+            <strong>One account per email address</strong>: If you sign in with another provider that confirms the same email address, we
+            link it to your existing account, so you keep one account and the same bundles.
+          </li>
+          <li>
+            <strong>Authentication tokens</strong>: JWT access, identity, and refresh tokens stored in your browser's localStorage for
+            session management
+          </li>
+          <li>
+            <strong>HMRC OAuth tokens</strong>: Temporary access tokens obtained when you authorise HMRC access (not stored long-term)
+          </li>
+          <li>
+            <strong>Spreadsheet downloads list</strong>: with Resident Pro, each spreadsheet package you download in Submit and the day you
+            downloaded it: the package's name and address, or for a package generated for a company, the company number and the year end.
+            You delete an item from the list, and we delete the list when we delete your account.
+          </li>
+        </ul>
+
+        <h3>VAT submission data</h3>
+        <ul>
+          <li>
+            <strong>VAT return data</strong>: The nine figures from your records, sent to HMRC (processed but not stored beyond the request)
+          </li>
+          <li>
+            <strong>Your records for a VAT return</strong>: A spreadsheet or DIYA-GL book that you load on the VAT form is read in your
+            browser and never uploaded. Submit keeps the DIYA-GL book it makes from it in this browser's storage, so that you can open or
+            download it again. Clearing the browser's site data removes it.
+          </li>
+          <li>
+            <strong>Where the figures came from</strong>: The receipt records the source of the nine figures, such as the file name of the
+            spreadsheet or the name of the DIYA-GL book, and the period
+          </li>
+          <li>
+            <strong>HMRC submission receipts</strong>: Confirmation receipts from HMRC including form bundle number, processing date, and
+            timestamp
+          </li>
+          <li><strong>Subscription bundles</strong>: Records of your service entitlements and expiry dates</li>
+        </ul>
+
+        <h3>Income Tax filing data</h3>
+        <ul>
+          <li>
+            <strong>Income Tax figures</strong>: The income and expenses you enter for a quarterly update or a year-end submission, sent to
+            HMRC
+          </li>
+          <li>
+            <strong>National Insurance number and business ID</strong>: You enter them to say whose return it is and which business it is
+            for. They go to HMRC with each request
+          </li>
+          <li>
+            <strong>HMRC acceptance receipts</strong>: HMRC's answer to each quarterly update or year-end submission, kept with the business
+            ID and the figures you sent
+          </li>
+        </ul>
+
+        <h3>Corporation Tax filing data</h3>
+        <ul>
+          <li><strong>Company UTR</strong>: The company's Unique Taxpayer Reference, which you enter to file a Company Tax Return</li>
+          <li>
+            <strong>Government Gateway user ID and password</strong>: You type them for each filing. They go to HMRC in the filing message
+            and are never logged or stored.
+          </li>
+          <li>
+            <strong>Accounts and computations</strong>: The accounts and tax computations, and the CT600 figures, built from the figures you
+            enter
+          </li>
+          <li>
+            <strong>HMRC acceptance receipts</strong>: HMRC's confirmation of the filing, kept with the figures, accounts and computations
+            that were filed
+          </li>
+        </ul>
+        <p>
+          While HMRC checks a return, we hold the UTR, the CT600 figures, the accounts and the computations for up to 31 days. We use them
+          to find the outcome when HMRC's answer does not arrive, and so that a return is never sent twice. When HMRC gives no final answer
+          in 30 days, we keep the UTR, the answers you entered and the CT600 figures for 30 days more, to show you that there was no answer.
+          When HMRC refuses a return, we delete the UTR, your answers, the figures, the accounts and the computations within 2 days. We keep
+          the company's name and number, the accounting period, HMRC's references for the return and HMRC's reasons for 30 days, to show you
+          why HMRC refused it.
+        </p>
+
+        <h3>Due list data</h3>
+        <ul>
+          <li>
+            <strong>Due list</strong>: the businesses you add to it (a name, and a company number for a company), and for each filing its
+            type, period, due date and when we last read it. We keep no VAT number, National Insurance number or amount. A row goes 90 days
+            after its due date.
+          </li>
+          <li>
+            <strong>Calendar feed</strong>: if you make one, a secret address that shows your due list to anyone who has it. Reset it in the
+            due list to stop the old address.
+          </li>
+        </ul>
+
+        <h3>Companies House records you look up</h3>
+        <p>
+          Submit keeps a copy of public Companies House records that a reader looks up for up to one hour, and the figures read from filed
+          accounts for up to 400 days.
+        </p>
+
+        <h3>HMRC Assist</h3>
+        <p>
+          When you submit a VAT return, you can choose to send a draft return to HMRC Assist for review before filing. When you press the
+          check button, the nine box figures and the period are sent to HMRC. HMRC returns up to five advisory messages with links to GOV.UK
+          guidance. The messages are shown exactly as HMRC sends them.
+        </p>
+        <p>
+          This report is kept with the return's receipt for seven years, the same as the receipts for submitted returns. Nothing is sent to
+          HMRC until you press the check button, and the return can be submitted whether or not the check is used.
+        </p>
+
+        <h3>HMRC fraud prevention data</h3>
+        <p>
+          When you submit a VAT return, we are legally required to collect and transmit fraud prevention data to HMRC. See the
+          <a href="#hmrc-fraud-prevention">HMRC Fraud Prevention Headers</a> section below for full details.
+        </p>
+
+        <h3>Real user monitoring (RUM)</h3>
+        <p>
+          We use Amazon CloudWatch RUM to collect performance and error data from your browser. This helps us improve the application's
+          speed, reliability, and user experience. RUM only starts after you click "Accept" in the consent banner.
+        </p>
+
+        <h4>Data collected by RUM</h4>
+        <ul>
+          <li><strong>Performance Metrics</strong>: Page load times, render times, interaction delays (Core Web Vitals: LCP, INP, CLS)</li>
+          <li><strong>JavaScript Errors</strong>: Unhandled exceptions and error messages</li>
+          <li><strong>HTTP Requests</strong>: API request URLs (without query parameters), status codes, durations</li>
+          <li><strong>Navigation Events</strong>: Pages visited, route changes</li>
+          <li><strong>Device Information</strong>: Browser type/version, operating system, screen resolution, viewport size</li>
+          <li>
+            <strong>Session Information</strong>: Anonymous session ID, hashed user ID (if signed in - we hash your identifier in the
+            browser before sending)
+          </li>
+        </ul>
+
+        <h4>Data not collected by RUM</h4>
+        <ul>
+          <li>Form input data (e.g., VAT numbers, financial figures)</li>
+          <li>Passwords or authentication tokens</li>
+          <li>Full URLs with query parameters or personal identifiers</li>
+          <li>IP addresses (AWS receives them for request routing but we do not store or process them for RUM)</li>
+        </ul>
+
+        <h3>Google Analytics 4</h3>
+        <p>
+          We use Google Analytics 4 (GA4) to understand how visitors use our sites (diyaccounting.co.uk, spreadsheets.diyaccounting.co.uk,
+          and submit.diyaccounting.co.uk). GA4 collects anonymised usage data to help us improve our services.
+        </p>
+        <h4>Data collected by GA4</h4>
+        <ul>
+          <li><strong>Page views</strong>: Pages visited and navigation paths across our three sites</li>
+          <li><strong>Events</strong>: Interactions such as product downloads, donation completions, and VAT submission milestones</li>
+          <li><strong>Device and browser information</strong>: Browser type, operating system, screen resolution, language</li>
+          <li>
+            <strong>Geographic information</strong>: Approximate location derived from IP address (IP addresses are not stored by GA4)
+          </li>
+          <li><strong>Referral data</strong>: How you arrived at our site (search engine, direct, referral link)</li>
+        </ul>
+        <h4>Data not collected by GA4</h4>
+        <ul>
+          <li>Personal information (names, email addresses, VAT numbers)</li>
+          <li>Financial data (VAT figures, payment details)</li>
+          <li>Authentication tokens or passwords</li>
+        </ul>
+        <h4>Consent and control</h4>
+        <p>
+          Our lawful basis for analytics and advertising measurement is your <strong>consent</strong>. Until you accept the cookie banner,
+          the GA4 and Microsoft Advertising scripts are not loaded, no request is made to Google or Microsoft, and nothing about your visit
+          is written to your browser for these purposes. If you decline, that stays the case. You can change or withdraw your choice at any
+          time with the "Cookie choices" link in the page footer. It opens the choice again.
+        </p>
+        <p>
+          When you answer the banner, accept or decline, we count the answer. The count holds the answer (accepted or rejected), where it
+          was given (banner or dialog) and your country. It holds no cookie, no stored identifier and no page. We send it after a decline as
+          well.
+        </p>
+        <h4>Google Ads measurement</h4>
+        <p>
+          If you arrive from a Google or Microsoft ad, the link carries a click identifier (<code>gclid</code> or <code>msclkid</code>) and
+          campaign tags (<code>utm_*</code>). With your consent we keep them in your browser for up to 90 days and send them with your
+          session, so we can count which ads lead to sign-ups and payments. Without consent they are not kept.
+        </p>
+        <h4>Microsoft Advertising measurement</h4>
+        <p>
+          With your consent we load Microsoft Advertising's Universal Event Tracking (UET) tag from <code>bat.bing.com</code>. It sends your
+          page views and the events for a purchase, a VAT return, a download and a donation to <code>bat.bing.com</code> and
+          <code>bat.bing.net</code>, so Microsoft can count which of its ads lead to those actions. The tag may set a cookie in your
+          browser. Microsoft Corporation is the processor; see
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft's Privacy Statement</a>.
+        </p>
+        <h4>Data retention and processing</h4>
+        <ul>
+          <li><strong>Retention period</strong>: 14 months (the maximum allowed by GA4)</li>
+          <li><strong>IP anonymisation</strong>: Enabled by default in GA4 (IP addresses are not stored)</li>
+          <li><strong>Data processor</strong>: Google Ireland Limited (EU data processing)</li>
+          <li>
+            <strong>Cross-domain tracking</strong>: Sessions are linked across our three domains to provide a unified view of user journeys
+          </li>
+        </ul>
+        <p>
+          For more information, see
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and
+          <a href="https://support.google.com/analytics/answer/6004245" target="_blank" rel="noopener">Google Analytics Data Safeguards</a>.
+        </p>
+
+        <h3>Infrastructure and operational data</h3>
+        <ul>
+          <li><strong>API Gateway access logs</strong>: Request metadata including timestamps, paths, response codes, and request IDs</li>
+          <li>
+            <strong>CloudFront/WAF logs</strong>: Edge request logs including IP addresses for security monitoring and rate limiting. We
+            also count the distinct visitors that bots and our own automated tests make each day: the address is turned into a one-way hash
+            with a salt that changes every day, only the count is kept, and the hash is never stored or compared across days.
+          </li>
+          <li>
+            <strong>Lambda execution logs</strong>: Structured operational logs with correlation IDs for debugging (sensitive data excluded)
+          </li>
+          <li>
+            <strong>HMRC API audit trail</strong>: Masked records of API requests and responses for compliance and troubleshooting
+            (sensitive data redacted)
+          </li>
+        </ul>
+
+        <h3>Google Drive and DIYA-GL books</h3>
+        <p>
+          You can open a DIYA-GL book from, or save one to, your own Google Drive. This uses Google's sign-in and the
+          <code>drive.file</code>
+          permission, which lets the site see only the files you pick or create with it. The book stays in your browser. Only the figures
+          you file reach Submit's servers.
+        </p>
+        <p>Google's own privacy policy governs your Drive account.</p>
+      </section>
+
+      <section id="hmrc-fraud-prevention">
+        <h2>HMRC fraud prevention headers</h2>
+        <p>
+          Under Making Tax Digital (MTD) regulations, HMRC requires all software providers to collect and transmit fraud prevention data
+          with each VAT return submission. This is a <strong>legal requirement</strong> that we cannot opt out of.
+        </p>
+
+        <h3>Legal basis</h3>
+        <p>
+          The collection and transmission of fraud prevention data is mandated by HMRC under the
+          <a href="https://developer.service.hmrc.gov.uk/api-documentation/docs/fraud-prevention" target="_blank" rel="noopener"
+            >HMRC Fraud Prevention Specification</a
+          >. HMRC uses this data to:
+        </p>
+        <ul>
+          <li>Identify and prevent fraudulent VAT submissions</li>
+          <li>Support criminal prosecutions for tax fraud</li>
+          <li>Verify the authenticity of submissions</li>
+          <li>Monitor for suspicious patterns across the MTD ecosystem</li>
+        </ul>
+
+        <h3>Data points collected</h3>
+        <p>The following data is collected and transmitted to HMRC with each VAT return submission:</p>
+
+        <table class="data-table table-words">
+          <thead>
+            <tr>
+              <th>Data Point</th>
+              <th>Description</th>
+              <th>How Collected</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Public IP Address</td>
+              <td>Your internet-facing IP address</td>
+              <td>Detected via WebRTC or external IP services, or extracted from request headers</td>
+            </tr>
+            <tr>
+              <td>Device ID</td>
+              <td>A unique identifier for your browser on this device</td>
+              <td>Generated once with <code>crypto.randomUUID()</code> and kept in localStorage until you clear it</td>
+            </tr>
+            <tr>
+              <td>Browser User Agent</td>
+              <td>Your browser type, version, and operating system</td>
+              <td>From <code>navigator.userAgent</code></td>
+            </tr>
+            <tr>
+              <td>Timezone</td>
+              <td>Your local timezone offset (e.g., UTC+00:00)</td>
+              <td>Calculated from JavaScript Date API</td>
+            </tr>
+            <tr>
+              <td>Screen Information</td>
+              <td>Screen resolution, colour depth, and device pixel ratio</td>
+              <td>From <code>window.screen</code> properties</td>
+            </tr>
+            <tr>
+              <td>Window Size</td>
+              <td>Browser window dimensions</td>
+              <td>From <code>window.innerWidth</code> and <code>window.innerHeight</code></td>
+            </tr>
+            <tr>
+              <td>User Identifier</td>
+              <td>Your Cognito user ID (or "anonymous" if not signed in)</td>
+              <td>From authentication token claims</td>
+            </tr>
+            <tr>
+              <td>Vendor Information</td>
+              <td>Our application name and version</td>
+              <td>From application configuration</td>
+            </tr>
+            <tr>
+              <td>Connection Method</td>
+              <td>How you connect to HMRC (WEB_APP_VIA_SERVER)</td>
+              <td>Fixed value for this application type</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>How device ID works</h3>
+        <p>
+          HMRC asks for a device ID that does not expire. Your browser makes one UUID with its cryptographic random number generator the
+          first time a submission needs it, and keeps it in localStorage as <code>hmrcDeviceId</code>. This means:
+        </p>
+        <ul>
+          <li>No cookies are used for the device ID</li>
+          <li>The same device ID goes with every submission from this browser</li>
+          <li>If you clear your browser storage, the next submission makes a new device ID</li>
+        </ul>
+
+        <h3>The installed MCP server and the hosted MCP endpoint</h3>
+        <p>
+          When you run our MCP server on your own computer and call HMRC through it, the server also reads and sends this data from that
+          computer: a device ID kept in your <code>~/.config/diya-submit</code> folder, your local IP addresses, your MAC addresses, your
+          operating system user name, your operating system and device model, and your screen sizes. This is the data HMRC requires for an
+          application installed on a desktop.
+        </p>
+        <p>
+          When your AI client calls our hosted MCP endpoint, we send HMRC the public IP address and port of the caller, and the time we read
+          them. An AI client can connect from its supplier's servers, so this address can be the supplier's address.
+        </p>
+
+        <h3 id="hosted-mcp-answers">What the hosted MCP endpoint sends to your AI client</h3>
+        <p>
+          You can connect an AI client, such as ChatGPT, Claude or Gemini, to the hosted MCP endpoint. The company filing deadlines and the
+          Making Tax Digital start date answer with no sign-in, and we do not keep the income that you give. For every other tool, you sign
+          in with your Submit account. The client can then call sixty-one tools. Each tool answers with data from your own account, except
+          the filing deadlines and a company's register details, which come from the Companies House public register, the tax rules, Making
+          Tax Digital dates and help pages, which are public, and the tutorials' sample DIYA-GL books, which hold a made-up business's
+          records:
+        </p>
+        <ul>
+          <li><strong>Your saved DIYA-GL books</strong>: the id, title and product of each book, and the period that it covers.</li>
+          <li>
+            <strong>An open DIYA-GL book</strong>: the name of the business, the product, the period, the number of journal lines and the
+            results of the book checks.
+          </li>
+          <li>
+            <strong>A VAT return worked out from a book</strong>: the VAT registration number that the book holds, the nine VAT boxes, the
+            figures for each month, the due date and the journal lines behind boxes 1, 4, 6 and 7. For each journal line, the tool sends the
+            date, the account, the reference, the counterparty and the amounts. A counterparty is the name of a customer or a supplier in
+            your book.
+          </li>
+          <li>
+            <strong>A link to the VAT form</strong>: the address of the VAT form on this site. The part of the link after the "#" holds the
+            period, the seven figures that the form takes, the name of the book and the version of our calculation engine. Your browser
+            reads that part. It does not reach our servers.
+          </li>
+          <li>
+            <strong>Your VAT receipts</strong>: for each VAT return that you filed through Submit, the name of the receipt, HMRC's form
+            bundle number and the day that you filed. For one receipt, the date and time that HMRC processed the return, the form bundle
+            number, the payment indicator and the charge reference.
+          </li>
+          <li>
+            <strong>A company's filing deadlines</strong>: for a company number that you give, the company's name, status and type, the due
+            date and period of its next accounts, whether they are overdue, the due date of its next confirmation statement and the type of
+            its last accounts. These come from the Companies House public register, not from your account.
+          </li>
+          <li>
+            <strong>Company accounts worked out from a DIYA-GL book</strong>: the company's name and number, the period, the balance sheet
+            and profit and loss figures, the names of the directors and the number of employees.
+          </li>
+          <li>
+            <strong>A Company Tax Return worked out from a DIYA-GL book</strong>: the accounting period, the computation figures, the profit
+            and loss account, the trading profit and the Corporation Tax.
+          </li>
+          <li>
+            <strong>Your accounts filings</strong>: for each set of accounts that you filed through Submit, the name of the receipt, the
+            company number, the period, the type of accounts and whether Companies House accepted it. For a rejected filing, its submission
+            number, the day it was rejected and Companies House's reasons.
+          </li>
+          <li>
+            <strong>The figures and lines of an open DIYA-GL book</strong>: its profit and loss account, balance sheet, tax and VAT figures,
+            trial balance, chart of accounts, book checks and ledger reports (an account's ledger, a day book, a customer's or supplier's
+            statement, the top customers or suppliers, spending by account, and aged debtors or creditors with each open invoice and its
+            days past due, and what each project in the book cost, with its purchases, staff pay and income), and the journal lines that you
+            or the client ask for. For each journal line, the tool sends its entry number, date, account, amount, counterparty, description,
+            reference and VAT fields.
+          </li>
+          <li>
+            <strong>Management reports from an open DIYA-GL book</strong>: the receipts, payments and closing bank balance for each month
+            with how many months the cash will last; for a company, the turnover, cost of sales, gross profit and margin, overheads and
+            debtor and creditor days; and the budget or forecast that the book holds for each account and month, set against what was
+            posted, with the difference.
+          </li>
+          <li>
+            <strong>The profile of an open DIYA-GL book</strong>: the name, trade and address of the business, its VAT registration and tax
+            settings, its bank accounts and the registers that the book holds, such as the names of its directors and employees, and a
+            partnership's or LLP's partners with each one's profit share.
+          </li>
+          <li>
+            <strong>A company's directors' loan account and dividends</strong>: each posting to the directors' loan account with its date,
+            description and the balance after it, the s455 tax on loans still owed at the year end, and for each tax year the largest
+            balance the directors owed and any taxable benefit; and for each dividend in the book, its date, amount and the reserves the
+            company had on that day.
+          </li>
+          <li>
+            <strong>Packs</strong>: the figures, lines, documents, history and checks of an open DIYA-GL book gathered for the person it is
+            for: each VAT and Company Tax Return box with the lines and documents behind it, the year-end items for an accountant, the
+            accounts, debtors and cash flow for a lender, the turnover, wage roll and assets for an insurer, or the accounts, filings,
+            directors' loan and dividends for a buyer. The tool answers the pack to your AI client only.
+          </li>
+          <li>
+            <strong>Whether a month is ready to close</strong>: for each bank account in the open DIYA-GL book, its name, the last day its
+            statements reach, the book's balance and the statement's balance on the latest statement day, any difference between them, and
+            the expected lines still to make again or to replace.
+          </li>
+          <li>
+            <strong>Changes that the client makes for you</strong>: when the client records, corrects or removes a line, with the reason you
+            give for a removal, sets a partnership's partners and their profit shares, undoes a change, or starts a new DIYA-GL book or next
+            year's book, the change is saved in your account as a new version or a new book. The tool answers the book's period, line count
+            and checks, and the figures that the change moved.
+          </li>
+          <li>
+            <strong>A bank statement read into a DIYA-GL book</strong>: when you give the client a bank statement file, or a link to one,
+            our server reads it into your book and keeps a record of the import in the book: the file's name and digest, its format, its
+            first and last days, the number of rows and the balance check. When the client gives a link, our server fetches the file from
+            that link. The tool answers the statement's rows (date, description, reference and amount), the balance check, the rows already
+            in the book and the lines that the import added or would have added.
+          </li>
+          <li>
+            <strong>A new DIYA-GL book from the Companies House register</strong>: for a company number that you give, the company's name,
+            registered office, current directors and secretaries, and the figures of its last filed accounts, from the Companies House
+            public register. This is saved in your account as a new DIYA-GL book.
+          </li>
+          <li>
+            <strong>Links to the accounts and Company Tax Return forms, and to Your records</strong>: as with the VAT form, the part of each
+            form link after the "#" holds the figures that the form takes, and your browser reads it.
+          </li>
+          <li>
+            <strong>A link that opens a DIYA-GL book in the DIYA-GL app</strong>: a link on this site that answers one saved version of the
+            book, and the address of the DIYA-GL app page that opens it. Anyone who holds the link can open that version of the book until
+            it stops working, fifteen minutes after it was made.
+          </li>
+          <li>
+            <strong>Records from a Stripe or PayPal account that you connect</strong>: for the period the client asks for, each balance
+            transaction or PayPal transaction in pounds, with its date, amount, fee, type, description and reference, and the account's
+            balance. The lines are added to your open DIYA-GL book and saved as a new version, and the records file is sent to the client.
+          </li>
+          <li>
+            <strong>A DIYA-GL book's email address and its documents</strong>: the book's own email address, and for a document attached to
+            a line, its file name, size, media type, kind, the day it was attached and a fingerprint of its content. The document itself is
+            not sent to the client.
+          </li>
+        </ul>
+        <p id="connected-sources">
+          <strong>Connected sources</strong>: on the Settings page you can connect a Stripe restricted key, or the client id and secret of
+          your own PayPal app. We send them to Stripe or PayPal to check they work, then keep them encrypted with your account, with the
+          name of the account they reach and the day you connected it. We send them to Stripe or PayPal again only when the AI client reads
+          the records, and never to the AI client. We keep them until you remove them on the Settings page.
+        </p>
+        <p id="book-email-address">
+          <strong>A DIYA-GL book's email address</strong>: when the AI client asks for it, we make an email address for the open DIYA-GL
+          book. When mail reaches that address, we keep the message for seven days and keep each attached file with the book, for as long as
+          we keep the book. Anyone who has the address can send to it. Ask the AI client for a new address to stop the old one: mail to the
+          old address is then not kept.
+        </p>
+        <p>The tools send no internal identifier of your account, no session or request identifier and no log data.</p>
+        <p>
+          When an AI client opens a session, we record which kind of client it is (ChatGPT, Claude, Gemini, Copilot, another client or
+          unknown), read from the name that the client gives, with the hashed identifier of your account. We use it to count which AI
+          clients people use. The link to the VAT form names the same kind of client before the "#", so that our pages can count the visits
+          that an AI client sent.
+        </p>
+        <p>
+          <strong>Purpose</strong>: the AI client uses the data to show you your DIYA-GL books, to keep your records in them when you ask it
+          to, to work out a VAT return, company accounts or a Company Tax Return, and to tell you when a company's filings are due. You then
+          check the figures and file them yourself in your browser. We use the data for no other purpose.
+        </p>
+        <p>
+          <strong>Recipient</strong>: the supplier of the AI client that you connect. This is OpenAI for ChatGPT, Anthropic for Claude and
+          Google for Gemini. The supplier receives each answer and uses it under its own privacy policy and the settings of your account
+          with it. The supplier can process the data outside the UK.
+        </p>
+        <p>
+          <strong>Retention</strong>: we keep no copy of an answer. While you are connected, we keep a record of the connection that holds
+          the id of the open book. We delete that record 24 hours after its last use. We keep a saved book while your account holds Resident
+          Pro, or Resident Tax Agent for a practice's clients, and delete it 35 days after that subscription ends. We keep VAT and accounts
+          receipts for 7 years. The supplier of the AI client decides how long it keeps the answers, under the settings of your account with
+          it.
+        </p>
+
+        <h3>HMRC consent</h3>
+        <p>
+          When you authorise this application to submit VAT returns on your behalf, you do so through HMRC's own OAuth authorisation flow.
+          HMRC's authorisation screen explains that fraud prevention data will be collected. By completing the authorisation, you consent to
+          this data collection as required by HMRC.
+        </p>
+        <p>
+          For more information about HMRC's fraud prevention requirements, see the
+          <a href="https://developer.service.hmrc.gov.uk/api-documentation/docs/fraud-prevention" target="_blank" rel="noopener"
+            >HMRC Fraud Prevention Documentation</a
+          >.
+        </p>
+      </section>
+
+      <section id="how-and-when-we-collect-it">
+        <h2>How and when we collect it</h2>
+        <ul>
+          <li>
+            <strong>Account data</strong>: Collected when you sign in with Google or Microsoft and stored in AWS Cognito and browser
+            localStorage.
+          </li>
+          <li>
+            <strong>VAT submission data</strong>: Collected when you submit a VAT return; receipts are stored in DynamoDB for 7 years.
+          </li>
+          <li>
+            <strong>Email delivery data</strong>: When we send you an email, Amazon SES records the delivery result. If your address bounces
+            or you mark our email as spam, SES keeps the address on a suppression list so that we stop sending to it.
+          </li>
+          <li>
+            <strong>Corporation Tax filing data</strong>: Collected when you file a Company Tax Return. The Gateway user ID and password are
+            used once and not kept. The receipt, with the CT600, accounts and computations, is stored in DynamoDB for 7 years.
+          </li>
+          <li>
+            <strong>Fraud prevention data</strong>: Collected at the moment of VAT return submission and transmitted immediately to HMRC.
+          </li>
+          <li><strong>RUM data</strong>: Only collected after you click "Accept" in the consent banner.</li>
+          <li>
+            <strong>Google Analytics and advertising measurement data</strong>: Only collected after you grant consent via the cookie
+            banner. Nothing is sent to Google and no campaign tags are stored before consent.
+          </li>
+          <li>
+            <strong>Infrastructure logs</strong>: Collected automatically by AWS services when you use the site, for security and
+            operational reasons.
+          </li>
+        </ul>
+      </section>
+
+      <section id="what-we-use-it-for">
+        <h2>What we use it for</h2>
+        <ul>
+          <li><strong>VAT submissions</strong>: To submit your VAT returns to HMRC and provide you with confirmation receipts.</li>
+          <li>
+            <strong>Corporation Tax filings</strong>: To file your Company Tax Return, accounts and computations with HMRC and give you the
+            acceptance receipt.
+          </li>
+          <li><strong>Authentication</strong>: To verify your identity and manage your session.</li>
+          <li><strong>Entitlements</strong>: To track your subscription bundles and service access.</li>
+          <li>
+            <strong>Service emails</strong>: To send you the details of a subscription, a copy of a filing receipt, a notice when a filing
+            still waits for HMRC or Companies House, is refused or gets no answer, and the link and QR code of a pass you generate or
+            redeem. These emails are part of the service, and they contain no marketing. We send them from support@diyaccounting.co.uk, and
+            your reply reaches our support team. If you turn on reminders, we email you before a filing or payment on your due list is due.
+            If you turn on watch alerts, we email you when a company you watch files something at Companies House. If you turn on month-end
+            alerts, we email you on the 5th of the month when a DIYA-GL book saved in your account is not ready to close the month before.
+            You can turn each off in Settings.
+          </li>
+          <li>
+            <strong>Support requests</strong>: To answer a request you send from the help page. We keep the email address you type there
+            with the request, so that we can reply. We do not check that the address is yours.
+          </li>
+          <li><strong>Fraud prevention compliance</strong>: To fulfill our legal obligations under Making Tax Digital regulations.</li>
+          <li><strong>Performance monitoring</strong>: To improve site speed, reliability, and user experience.</li>
+          <li><strong>Error detection</strong>: To identify and fix bugs and issues.</li>
+          <li><strong>Security</strong>: To protect the service and users from abuse, attacks, and unauthorised access.</li>
+          <li><strong>Compliance auditing</strong>: To maintain audit trails for regulatory compliance.</li>
+        </ul>
+      </section>
+
+      <section id="data-retention">
+        <h2>Data retention</h2>
+        <h3>Application data</h3>
+        <table class="data-table table-words">
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Retention Period</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                HMRC submission receipts (VAT, Income Tax with the figures you sent, and Corporation Tax with the filed CT600, accounts and
+                computations)
+              </td>
+              <td>7 years</td>
+              <td>UK tax record-keeping requirements</td>
+            </tr>
+            <tr>
+              <td>Corporation Tax filing in progress (UTR, CT600, accounts, computations)</td>
+              <td>
+                Up to 31 days while HMRC checks it. With no final answer from HMRC, the UTR, your answers and the CT600 figures for 30 days
+                more. After HMRC refuses it, the company's name and number, the period, HMRC's references and HMRC's reasons for 30 days
+              </td>
+              <td>
+                Finding the outcome when HMRC's answer does not arrive, never sending the return twice, and showing you why HMRC refused it
+              </td>
+            </tr>
+            <tr>
+              <td>Companies House filing in progress or refused (company number, the accounts or the form's details)</td>
+              <td>
+                100 days from when you send it, or from when Submit learns that Companies House did not receive it. After Companies House
+                refuses it, the company number, the period, the type of form, its submission number and Companies House's reasons for 100
+                days from the refusal
+              </td>
+              <td>Finding the outcome when Companies House's answer comes later, and showing you why it refused the filing</td>
+            </tr>
+            <tr>
+              <td>VAT or Income Tax filing in progress (VAT number or National Insurance number, figures, HMRC's answer)</td>
+              <td>1 hour after HMRC's answer, or up to 15 days when no answer arrives</td>
+              <td>Finding the outcome when HMRC's answer does not arrive, and never sending the filing twice</td>
+            </tr>
+            <tr>
+              <td>Government Gateway user ID and password</td>
+              <td>Not kept</td>
+              <td>Sent once to HMRC to authenticate the filing</td>
+            </tr>
+            <tr>
+              <td>User bundles (entitlements)</td>
+              <td>1 month after expiry</td>
+              <td>Service access management</td>
+            </tr>
+            <tr>
+              <td>Subscription records (the link between a payment and your account)</td>
+              <td>While the subscription runs, then 180 days after it ends</td>
+              <td>Answering a payment dispute and checking for an early cancellation</td>
+            </tr>
+            <tr>
+              <td>
+                Your account activity (each sign-in with its provider and the country it came from, and each bundle, filing, DIYA-GL book
+                save, HMRC access grant or removal and Companies House access grant), shown to you on the account activity page. The country
+                is the two-letter code of the country your connection came from; no IP address is kept.
+              </td>
+              <td>13 months</td>
+              <td>Letting you check your own sign-ins and account actions</td>
+            </tr>
+            <tr>
+              <td>Records made by our own tests</td>
+              <td>2 days</td>
+              <td>Checking that the service works</td>
+            </tr>
+            <tr>
+              <td>HMRC API audit logs (masked)</td>
+              <td>28 days</td>
+              <td>Compliance and troubleshooting</td>
+            </tr>
+            <tr>
+              <td>Async request tracking, for a request that is not a filing</td>
+              <td>1 hour</td>
+              <td>Request processing</td>
+            </tr>
+            <tr>
+              <td>Cognito user profile</td>
+              <td>While account active</td>
+              <td>Authentication</td>
+            </tr>
+            <tr>
+              <td>Email send queue</td>
+              <td>Up to 4 days, and up to 14 days after a failed send</td>
+              <td>Delivery of a service email</td>
+            </tr>
+            <tr>
+              <td>Email suppression list (Amazon SES)</td>
+              <td>Until we remove the address</td>
+              <td>Stop mail to an address that bounced or complained</td>
+            </tr>
+            <tr>
+              <td>Browser tokens (localStorage)</td>
+              <td>Until sign-out or expiry</td>
+              <td>Session management</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Monitoring and infrastructure data</h3>
+        <table class="data-table table-words">
+          <thead>
+            <tr>
+              <th>Data Category</th>
+              <th>Retention Period</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Analytics data</td>
+              <td>14 months</td>
+            </tr>
+            <tr>
+              <td>CloudWatch RUM events</td>
+              <td>30 days (raw), longer for aggregated metrics</td>
+            </tr>
+            <tr>
+              <td>API Gateway access logs</td>
+              <td>30 days</td>
+            </tr>
+            <tr>
+              <td>CloudFront request logs</td>
+              <td>400 days</td>
+            </tr>
+            <tr>
+              <td>WAF logs of blocked requests</td>
+              <td>30 days</td>
+            </tr>
+            <tr>
+              <td>Lambda execution logs</td>
+              <td>7 days, or 30 days for the functions that follow payments and subscriptions</td>
+            </tr>
+            <tr>
+              <td>CloudTrail audit logs</td>
+              <td>90 days. The copies that our security checks read stay 7 days</td>
+            </tr>
+            <tr>
+              <td>Outbound API call records (masked)</td>
+              <td>90 days, for monitoring and troubleshooting</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="cookies-and-browser-storage">
+        <h2>Cookies and browser storage</h2>
+        <p>
+          We use cookies only after you accept in the cookie banner. Before that, and if you decline, we set none for analytics or
+          advertising. The cookies are set by Amazon CloudWatch RUM (which is set to allow cookies), Google Analytics 4 and the Microsoft
+          Advertising UET tag. We use no cookie for the device ID.
+        </p>
+        <p>We also use browser localStorage and sessionStorage:</p>
+
+        <h3>localStorage (persistent until cleared)</h3>
+        <ul>
+          <li><strong>Authentication tokens</strong>: Cognito access, identity, and refresh tokens for session management</li>
+          <li><strong>User info</strong>: Parsed user profile from Cognito (sub, name, email)</li>
+          <li>
+            <strong>Sign-in details</strong>: Sign-in provider, last auth update time, and OAuth state for CSRF protection during sign-in
+          </li>
+          <li>
+            <strong><code>consent.rum</code> and <code>consent.analytics</code></strong
+            >: Your banner choice, so we do not ask again
+          </li>
+          <li>
+            <strong><code>attribution.landing</code></strong
+            >: Stored only after you accept. The click id, campaign tags and referral code from the link you arrived on, kept up to 90 days
+            to measure which ads and referrals lead to sign-ups and payments. Deleted if you decline.
+          </li>
+          <li>
+            <strong><code>attribution.landing.posted</code></strong
+            >: Set after you sign in, once the campaign tags and referral code above are recorded against your account, so they are recorded
+            once
+          </li>
+          <li>
+            <strong><code>rum.config</code></strong
+            >: Monitoring configuration for CloudWatch RUM, stored only after you accept
+          </li>
+          <li>
+            <strong><code>feedbackEngagementRegistered</code></strong
+            >: Remembers that you have already answered the feedback invitation
+          </li>
+          <li>
+            <strong><code>hmrcDeviceId</code></strong
+            >: A random identifier for this browser, sent to HMRC with each submission as a fraud prevention header
+          </li>
+          <li>
+            <strong><code>visitorKind.operator</code></strong
+            >: Marks the site operator's browser so it is excluded from visitor counts
+          </li>
+          <li>
+            <strong><code>formDraft.*</code></strong
+            >: The answers you type into the Company Tax Return, saved as you type so a closed tab or a new sign-in loses nothing: one
+            record for each company, with its period, when it was saved and when it expires. The Government Gateway user ID and password and
+            the Companies House authentication code are never saved. The answers stay in this browser and are never sent to our servers. You
+            choose on the form how long they are kept (7, 28 or 90 days, 28 by default) or that they are not kept, and "Delete my saved
+            answers" removes them. They are deleted when HMRC accepts the return, and on the first visit after they expire. Anyone who uses
+            this browser could see them, so choose "Do not keep" on a shared computer. They serve the filing you asked for, so they are kept
+            without asking for consent.
+          </li>
+        </ul>
+
+        <h3>sessionStorage (cleared when browser tab closes)</h3>
+        <ul>
+          <li><strong>MFA metadata</strong>: Multi-factor authentication information for fraud prevention headers (if applicable)</li>
+          <li>
+            <strong>Journey state</strong>: Pending requests, OAuth state, HMRC and Companies House tokens, form drafts, and the page to
+            return to after sign-in, so a journey survives redirects
+          </li>
+          <li>
+            <strong><code>__diy_session__</code></strong
+            >: Set after you accept, when the once-per-session visit beacon is sent, so it is sent once per tab session
+          </li>
+        </ul>
+
+        <p>
+          RUM may use cookies or localStorage to establish session information, but only after you consent via the banner. You can change
+          your choice with the "Cookie choices" link in the page footer. You can clear all stored data using your browser's "Clear site
+          data" function.
+        </p>
+      </section>
+
+      <section id="your-choices">
+        <h2>Your choices</h2>
+        <ul>
+          <li>
+            <strong>Analytics consent</strong>: You can decline both RUM and Google Analytics in the consent banner. No analytics data is
+            collected until you grant consent. You can change your choice at any time with the "Cookie choices" link in the page footer. We
+            count each answer, accepted or rejected, without an identifier. See Consent and Control.
+          </li>
+          <li>
+            <strong>HMRC authorisation</strong>: You can revoke HMRC access at any time through your
+            <a href="https://www.tax.service.gov.uk/applications-manage-authority" target="_blank" rel="noopener"
+              >Manage the authority you have granted to software applications</a
+            >
+            page.
+          </li>
+          <li>
+            <strong>Account deletion</strong>: Contact us to request deletion of your account and associated data (subject to legal
+            retention requirements).
+          </li>
+        </ul>
+        <p>
+          <strong>Note:</strong> You cannot opt out of fraud prevention data collection for VAT submissions. This is a legal requirement
+          mandated by HMRC for all MTD-compliant software.
+        </p>
+      </section>
+
+      <section id="your-data-rights-uk-gdpr">
+        <h2>Your data rights (UK GDPR)</h2>
+        <p>Under UK GDPR, you have the following rights regarding your personal data:</p>
+        <ul>
+          <li><strong>Right of access</strong>: Request a copy of the personal data we hold about you</li>
+          <li><strong>Right to rectification</strong>: Request correction of inaccurate data</li>
+          <li><strong>Right to erasure ("right to be forgotten")</strong>: Request deletion of your account and personal data</li>
+          <li>
+            <strong>Right to data portability</strong>: Request to export your data in a structured, machine-readable format (JSON or CSV)
+            to transfer to another service
+          </li>
+          <li><strong>Right to object</strong>: Object to processing of your personal data</li>
+          <li><strong>Right to restrict processing</strong>: Request temporary restriction of data processing</li>
+        </ul>
+
+        <h3>How to exercise your rights</h3>
+        <p>To exercise any of these rights, contact us at <strong>support@diyaccounting.co.uk</strong> with:</p>
+        <ul>
+          <li>Your name and email address associated with your account</li>
+          <li>The specific right you wish to exercise</li>
+          <li>Any additional details to help us process your request</li>
+        </ul>
+        <p>
+          We will respond to your request within <strong>30 days</strong>. For data deletion, we will delete your bundles, authentication
+          data, and audit logs within 30 days. HMRC submission receipts will be retained for 7 years per UK tax record-keeping requirements,
+          but will be anonymised where possible.
+        </p>
+        <p>
+          Deletion removes your data from the live service. Copies made before it stay in our encrypted backups until each backup ages out:
+          daily backups after 35 days, weekly backups after 90 days and monthly backups after 7 years. Nobody reads a backup in the
+          meantime. We restore from a backup only to recover the service after a failure, and before the restored data is used we delete
+          again the data of anyone erased since that backup was made. For this we keep a record of each erasure: a one-way code for your
+          account and the date, nothing else, kept for 2,600 days, past the time the oldest backup ages out. A copy of the record goes to
+          our separate backup account when you are erased, so it outlasts the loss of the main one. Three cases fall outside this: a backup
+          made before the record began, an erasure made after the newest copy of the record reached the backup account, if the main account
+          is lost, and your subscription details, if we rebuild the service in a new account. If your data comes back in one of these cases,
+          ask us and we delete it again.
+        </p>
+        <p>
+          Our lawful basis for backups is <strong>legitimate interests</strong>: recovering the service after a failure. A backup keeps the
+          data of anyone erased after it was made until that backup expires.
+        </p>
+      </section>
+
+      <section id="data-recipients">
+        <h2>Data recipients</h2>
+
+        <h3>HMRC (data controller)</h3>
+        <p>
+          When you submit a VAT return, your VAT figures and fraud prevention data are transmitted directly to HMRC. When you file a Company
+          Tax Return, the company's UTR, your Government Gateway user ID and password, the CT600, the accounts and the computations are
+          transmitted directly to HMRC. HMRC is an independent data controller for this data and processes it according to their own privacy
+          policy. We do not control how HMRC uses this data after transmission.
+        </p>
+        <ul>
+          <li>
+            <strong>Data shared</strong>: VAT return figures, fraud prevention headers (see above); for Corporation Tax, the UTR, Gateway
+            credentials, CT600, accounts and computations
+          </li>
+          <li><strong>Purpose</strong>: VAT and Corporation Tax return processing and fraud prevention</li>
+          <li><strong>Legal basis</strong>: Legal obligation (Making Tax Digital regulations)</li>
+          <li>
+            <strong>HMRC Privacy Notice</strong>:
+            <a href="https://www.gov.uk/government/publications/data-protection-act-dpa-information-hm-revenue-and-customs-hold-about-you"
+              >HMRC Data Protection Information</a
+            >
+          </li>
+        </ul>
+
+        <h3>Amazon Web Services (data processor)</h3>
+        <p>
+          We use Amazon Web Services (AWS) to host and operate the website, API, and monitoring services. AWS acts as a data processor on
+          our behalf under a Data Processing Agreement. All data is processed in the <strong>EU West (London) region</strong> unless
+          otherwise noted. The backup copies are held in a second AWS account of ours, in the same London region (eu-west-2).
+        </p>
+        <p>AWS services we use include:</p>
+        <ul>
+          <li><strong>Amazon Cognito</strong>: User authentication and identity management</li>
+          <li><strong>Amazon DynamoDB</strong>: Data storage for receipts, bundles, and audit logs</li>
+          <li><strong>AWS Lambda</strong>: Serverless API functions</li>
+          <li><strong>Amazon CloudFront</strong>: Content delivery and edge caching (global edge locations)</li>
+          <li><strong>Amazon CloudWatch</strong>: Logging, monitoring, and RUM</li>
+          <li><strong>AWS WAF</strong>: Web application firewall and rate limiting</li>
+          <li><strong>AWS Secrets Manager</strong>: Secure storage of API credentials</li>
+          <li><strong>Amazon SES</strong>: Sending service emails to your address</li>
+        </ul>
+        <p>
+          AWS is GDPR-compliant. See
+          <a href="https://aws.amazon.com/compliance/gdpr-center/" target="_blank" rel="noopener">AWS GDPR Center</a> for details.
+        </p>
+
+        <h3>Google (authentication provider and analytics processor)</h3>
+        <p>
+          If you sign in with Google, Google processes your authentication data according to their privacy policy. We receive only your
+          name, email address, and a unique identifier from Google.
+        </p>
+        <p>
+          We also use Google Analytics 4 to collect anonymised usage data about how visitors use our sites. Google acts as a data processor
+          for analytics data. Analytics data is only collected after you grant consent. See the
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> for details.
+        </p>
+
+        <h3>Microsoft (authentication provider)</h3>
+        <p>
+          If you sign in with Microsoft, Microsoft Ireland Operations Limited processes your authentication data according to Microsoft's
+          privacy statement. We receive only your name, email address, and a unique identifier from Microsoft. See the
+          <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.
+        </p>
+
+        <h3>Stripe (data processor)</h3>
+        <p>
+          We use Stripe to process subscription billing. Stripe acts as a data processor on our behalf. Checkout sends Stripe your email
+          address and a hashed identifier for your account; card details are entered directly into Stripe Checkout and never reach our
+          systems.
+        </p>
+        <p>
+          For a filing fee, we compare the fingerprint Stripe gives the card that paid it with the fingerprints of the cards that pay your
+          subscription and that have paid Submit for other accounts. A fingerprint identifies a card number without revealing it. We keep
+          the fingerprints of live payments with the subscriptions they paid for, and no card number. Our lawful basis for this check is
+          <strong>legitimate interests</strong>: preventing fraud on filing fees.
+        </p>
+        <p>
+          If you dispute a filing fee payment for a filing that Companies House accepted, we send Stripe the evidence for your card issuer:
+          the company number, the filing, its submission number and when Companies House accepted it, and your email address.
+        </p>
+        <p>
+          Stripe is GDPR-compliant. See
+          <a href="https://stripe.com/gb/privacy" target="_blank" rel="noopener">Stripe Privacy Policy</a> for details.
+        </p>
+
+        <h3>Telegram (data processor)</h3>
+        <p>
+          We use Telegram to deliver operational and security alerts to our team. Alert messages carry masked email addresses and hashed
+          account identifiers, never full account details or submission data.
+        </p>
+        <p>See the <a href="https://telegram.org/privacy" target="_blank" rel="noopener">Telegram Privacy Policy</a> for details.</p>
+      </section>
+
+      <section id="international-data-transfers">
+        <h2>International data transfers</h2>
+        <p>
+          The majority of your data is processed in the <strong>EU West (London) region</strong>. However, the following transfers may
+          occur:
+        </p>
+        <ul>
+          <li>
+            <strong>CloudFront edge caching</strong>: Static assets may be cached at global edge locations for performance. No personal data
+            is cached.
+          </li>
+          <li>
+            <strong>IP detection services</strong>: For fraud prevention, we may use external services (ipify.org, ipapi.co) to detect your
+            public IP if WebRTC detection fails. Only your IP address is sent to these services.
+          </li>
+        </ul>
+        <p>
+          These organisations also receive personal data from the service. Each says where it processes it and how it protects a transfer:
+        </p>
+        <table class="data-table table-words">
+          <thead>
+            <tr>
+              <th>Organisation</th>
+              <th>What it receives</th>
+              <th>Where</th>
+              <th>Transfer safeguard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Stripe</td>
+              <td>Your email and payment details, for subscriptions and filing fees</td>
+              <td>The United States, India and Stripe's other locations</td>
+              <td>
+                The UK Extension to the EU-US Data Privacy Framework, and the EU standard contractual clauses with the UK International Data
+                Transfer Addendum, as Stripe's <a href="https://stripe.com/gb/privacy" target="_blank" rel="noopener">privacy policy</a> and
+                <a href="https://stripe.com/legal/dpa" target="_blank" rel="noopener">data processing agreement</a> state
+              </td>
+            </tr>
+            <tr>
+              <td>Google</td>
+              <td>
+                Your sign-in with Google; with your consent, pseudonymous Google Analytics and Google Ads measurement data; and, when you
+                open a guide video, your IP address and browser details for YouTube
+              </td>
+              <td>The European Union and the United States</td>
+              <td>
+                The UK Extension to the EU-US Data Privacy Framework, and Google's standard contractual clauses, as Google's
+                <a href="https://policies.google.com/privacy/frameworks" target="_blank" rel="noopener">privacy frameworks</a> and
+                <a href="https://business.safety.google/adsprocessorterms/" target="_blank" rel="noopener">Ads Data Processing Terms</a>
+                state
+              </td>
+            </tr>
+            <tr>
+              <td>Microsoft</td>
+              <td>Your sign-in with Microsoft and, with your consent, the page views and events the Microsoft Advertising UET tag sends</td>
+              <td>The European Union and the United States</td>
+              <td>
+                The UK Extension to the EU-US Data Privacy Framework, and standard contractual clauses, as Microsoft's
+                <a href="https://privacy.microsoft.com/en-gb/privacystatement" target="_blank" rel="noopener">privacy statement</a> states
+              </td>
+            </tr>
+            <tr>
+              <td>Telegram</td>
+              <td>Operational alerts with masked email addresses and hashed account references</td>
+              <td>The Netherlands, for users in the UK and the EEA</td>
+              <td>UK adequacy regulations for the EEA</td>
+            </tr>
+            <tr>
+              <td>PayPal</td>
+              <td>Your name, email and the amount when you donate through PayPal</td>
+              <td>Where PayPal's privacy statement says</td>
+              <td>
+                PayPal is its own controller for the payment; its
+                <a href="https://www.paypal.com/uk/legalhub/paypal/privacy-full" target="_blank" rel="noopener">privacy statement</a> says
+                how it protects a transfer
+              </td>
+            </tr>
+            <tr>
+              <td>Companies House</td>
+              <td>The company filings you make, with the details they hold</td>
+              <td>The United Kingdom</td>
+              <td>No transfer: Companies House is a UK government body</td>
+            </tr>
+            <tr>
+              <td>GitHub</td>
+              <td>What you write in a support request, and alerts with masked account references</td>
+              <td>The United States</td>
+              <td>The UK Extension to the EU-US Data Privacy Framework, and standard contractual clauses</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>All AWS data processing is covered by AWS's Standard Contractual Clauses for international transfers where applicable.</p>
+      </section>
+
+      <section id="ico-disclosure">
+        <h2>ICO registration disclosure</h2>
+        <div class="legal-box">
+          <p>
+            <em
+              >This section provides a structured summary suitable for ICO (Information Commissioner's Office) registration and public
+              disclosure.</em
+            >
+          </p>
+
+          <h3>Data controller</h3>
+          <ul>
+            <li><strong>Organisation</strong>: DIY Accounting Limited</li>
+            <li>
+              <strong>ICO Registration Number</strong>:
+              <a href="https://ico.org.uk/ESDWebPages/Entry/ZB070902" target="_blank" rel="noopener">ZB070902</a>
+            </li>
+            <li><strong>Contact Email</strong>: support@diyaccounting.co.uk</li>
+            <li><strong>Website</strong>: https://submit.diyaccounting.co.uk</li>
+          </ul>
+
+          <h3>Categories of data subjects</h3>
+          <ul>
+            <li>UK VAT-registered businesses and individuals using Making Tax Digital services</li>
+            <li>Website visitors</li>
+          </ul>
+
+          <h3>Categories of personal data processed</h3>
+          <table class="data-table table-words">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Identity data</td>
+                <td>Name, email address, user identifier</td>
+              </tr>
+              <tr>
+                <td>Technical data</td>
+                <td>IP address, browser type, device information, timezone</td>
+              </tr>
+              <tr>
+                <td>Financial data</td>
+                <td>VAT return figures (processed, not stored)</td>
+              </tr>
+              <tr>
+                <td>Transaction data</td>
+                <td>HMRC submission receipts, subscription records</td>
+              </tr>
+              <tr>
+                <td>Usage data</td>
+                <td>Page views, performance metrics, error logs</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Purposes of processing</h3>
+          <table class="data-table table-words">
+            <thead>
+              <tr>
+                <th>Purpose</th>
+                <th>Legal Basis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VAT return submission to HMRC</td>
+                <td>Contract performance; Legal obligation</td>
+              </tr>
+              <tr>
+                <td>Corporation Tax return submission to HMRC</td>
+                <td>Contract performance; Legal obligation</td>
+              </tr>
+              <tr>
+                <td>Fraud prevention data transmission</td>
+                <td>Legal obligation (MTD regulations)</td>
+              </tr>
+              <tr>
+                <td>User authentication</td>
+                <td>Contract performance</td>
+              </tr>
+              <tr>
+                <td>Subscription management</td>
+                <td>Contract performance</td>
+              </tr>
+              <tr>
+                <td>Service emails (subscription, receipt copy, filing notices, pass, reminders, watch alerts and month-end alerts)</td>
+                <td>Contract performance</td>
+              </tr>
+              <tr>
+                <td>Support requests (reply by email)</td>
+                <td>Legitimate interests</td>
+              </tr>
+              <tr>
+                <td>Receipt storage (7 years)</td>
+                <td>Legal obligation (tax records)</td>
+              </tr>
+              <tr>
+                <td>Performance monitoring (RUM)</td>
+                <td>Consent</td>
+              </tr>
+              <tr>
+                <td>Website analytics (Google Analytics 4)</td>
+                <td>Consent</td>
+              </tr>
+              <tr>
+                <td>Security and fraud prevention</td>
+                <td>Legitimate interests</td>
+              </tr>
+              <tr>
+                <td>Filing fee card check (the paying card's fingerprint compared with the cards of other paying accounts)</td>
+                <td>Legitimate interests (fraud prevention)</td>
+              </tr>
+              <tr>
+                <td>Backups (encrypted copies kept until each expires, including data erased after the copy was made)</td>
+                <td>Legitimate interests</td>
+              </tr>
+              <tr>
+                <td>Compliance auditing</td>
+                <td>Legal obligation</td>
+              </tr>
+              <tr>
+                <td>Filing VAT and tax data on behalf of a practice's clients</td>
+                <td>
+                  Contract performance (practice-client business relationship; DIY Accounting processes the client list as processor for the
+                  practice)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Categories of recipients</h3>
+          <ul>
+            <li><strong>HMRC</strong>: VAT return data, fraud prevention headers and Corporation Tax filing data (data controller)</li>
+            <li><strong>Amazon Web Services</strong>: All processing and storage (data processor, EU-West London region)</li>
+            <li>
+              <strong>Google</strong>: Authentication provider (data controller for auth data) and analytics processor (Google Analytics 4,
+              consent-based)
+            </li>
+            <li><strong>Microsoft</strong>: Authentication provider (data controller for auth data)</li>
+          </ul>
+
+          <h3>International transfers</h3>
+          <p>
+            Primary processing in EU West (London). CloudFront edge caching at global locations (no personal data cached). AWS Standard
+            Contractual Clauses apply where required.
+          </p>
+
+          <h3>Retention periods</h3>
+          <ul>
+            <li><strong>HMRC submission receipts</strong>: 7 years (legal requirement)</li>
+            <li><strong>User account data</strong>: Duration of account plus 30 days</li>
+            <li><strong>Subscription records</strong>: 180 days after the subscription ends</li>
+            <li><strong>Records made by our own tests</strong>: 2 days</li>
+            <li><strong>HMRC API audit logs</strong>: 28 days</li>
+            <li><strong>Google Analytics data</strong>: 14 months</li>
+            <li><strong>RUM data</strong>: 30 days (raw)</li>
+          </ul>
+
+          <h3>Data subject rights</h3>
+          <p>
+            Data subjects may exercise rights of access, rectification, erasure, portability, objection, and restriction by contacting
+            support@diyaccounting.co.uk. Requests are processed within 30 days.
+          </p>
+
+          <h3>Security measures</h3>
+          <ul>
+            <li>Encryption at rest and in transit (TLS 1.2+, AES-256)</li>
+            <li>AWS WAF rate limiting and attack protection</li>
+            <li>JWT-based authentication with token expiry</li>
+            <li>Hashed user identifiers in database storage</li>
+            <li>Masked sensitive data in audit logs</li>
+            <li>Point-in-time recovery for critical data</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="security-measures">
+        <h2>Security measures</h2>
+        <p>We implement industry-standard security measures including:</p>
+        <ul>
+          <li><strong>Encryption</strong>: TLS 1.2+ for data in transit, AES-256 for data at rest</li>
+          <li><strong>Access controls</strong>: JWT-based authentication with automatic token expiry</li>
+          <li><strong>Rate limiting</strong>: AWS WAF protection against abuse (2000 requests per 5 minutes per IP)</li>
+          <li><strong>Data minimisation</strong>: Hashed user identifiers in database, masked sensitive data in logs</li>
+          <li><strong>Monitoring</strong>: Real-time security monitoring and alerting</li>
+          <li><strong>Backup and recovery</strong>: Point-in-time recovery enabled for critical data</li>
+        </ul>
+        <p>The <a href="security.html">security statement</a> gives the detail and lists the security checks we run.</p>
+
+        <h3>Content security policy</h3>
+        <p>
+          We use a Content Security Policy (CSP) to protect against cross-site scripting (XSS) and other code injection attacks. Our policy
+          restricts content sources to trusted origins. The script-src directive does not allow 'unsafe-inline', so inline scripts do not
+          run. One exception is accepted:
+        </p>
+        <ul>
+          <li>
+            <strong>style-src 'unsafe-inline'</strong>: Required for the style attributes on our pages and for third-party widgets.
+            Mitigated by: no user-controlled style values, no page that renders another user's HTML, and img-src, font-src and connect-src
+            limits that stop styles from sending data out.
+          </li>
+        </ul>
+        <p>
+          This exception is documented as an accepted risk in our security compliance process. We regularly review whether it can be
+          eliminated through code refactoring.
+        </p>
+      </section>
+
+      <section id="security-incidents">
+        <h2>Security incidents</h2>
+        <p>
+          In the event of a data breach affecting your personal data, we will notify you and the Information Commissioner's Office (ICO)
+          within
+          <strong>72 hours</strong> as required by UK GDPR. We will also notify HMRC within 72 hours if the breach affects HMRC-related data
+          or OAuth credentials.
+        </p>
+      </section>
+
+      <section id="changes-to-this-policy">
+        <h2>Changes to this policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time. The "Last updated" date at the top reflects the most recent changes. Material
+          changes will be notified via email or prominent notice in the application. Continued use after changes constitutes acceptance of
+          the updated policy.
+        </p>
+      </section>
+
+      <section id="referral-and-affiliate-records">
+        <h2>Referral and affiliate records</h2>
+        <p><em>These terms take effect when the first affiliate is approved.</em></p>
+        <p>When you make a pass, redeem one, or take part in the affiliate scheme, we keep these records.</p>
+        <ul>
+          <li>
+            <strong>Redemption record</strong>: when a pass was redeemed, the pass and its type, a one-way hash of the account that redeemed
+            it, and a one-way hash of the pass owner's account. We use it to count conversions and to stop a person using their own pass.
+          </li>
+          <li>
+            <strong>Commission lines</strong>: for each payment from a referred customer, the payment, the amount, the rate, the state of
+            the line and the date it is released. We use them to pay or credit the commission and to reverse it after a refund or dispute.
+          </li>
+          <li>
+            <strong>Affiliate record</strong>: the tier, the state of the application and the Stripe account id. Stripe collects your name,
+            address, date of birth and bank details and checks who you are. We do not hold them.
+          </li>
+        </ul>
+        <p>
+          The person who made a pass sees counts of what it brought in. We withhold a count below 3, so a small number cannot point to one
+          person. We never show the referred person's name or email. We keep the commission ledger for at least six years, as a tax record.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          For privacy questions, data requests, or security concerns, contact:<br />
+          <strong>Email:</strong> support@diyaccounting.co.uk<br />
+          <strong>Company:</strong> DIY Accounting Limited
+        </p>
+        <p>For issue reports, please include your browser, approximate time, and the page you were on.</p>
+        <p>
+          You also have the right to lodge a complaint with the Information Commissioner's Office (ICO) at
+          <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.
+        </p>
+        <p>
+          <strong>ICO Registration</strong>: DIY Accounting Limited's ICO registration reference is
+          <a href="https://ico.org.uk/ESDWebPages/Entry/ZB070902" target="_blank" rel="noopener">ZB070902</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="widgets/page-chrome.js"></script>
+    <script src="lib/stacked-table.js"></script>
+    <script src="lib/env-loader.js"></script>
+    <script type="module" src="./submit.js"></script>
+    <script src="./lib/request-cache.js"></script>
+    <script src="./lib/toml-parser.js"></script>
+    <script src="./widgets/entitlement-status.js"></script>
+    <script src="./widgets/auth-status.js"></script>
+    <script type="module" src="./widgets/view-source-link.js"></script>
+  </body>
+</html>

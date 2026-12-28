@@ -1,0 +1,439 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>File a Company Tax Return - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/companies-house/fileCompanyTaxReturn.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/companies-house/fileCompanyTaxReturn.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/companies-house/fileCompanyTaxReturn.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/companies-house/fileCompanyTaxReturn.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="../submit.css" />
+    <link rel="stylesheet" href="../submission-record.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../">DIY Accounting Submit</a></p>
+      <h1>File a Company Tax Return</h1>
+      <p class="subtitle">File a small company's CT600 return, computations and accounts with HMRC</p>
+    </header>
+
+    <main id="mainContent">
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- generated:ct600-scope:start -->
+      <details id="ct600Scope" class="page-fold">
+        <summary>Which Company Tax Returns Submit files</summary>
+        <h3>Submit files</h3>
+        <ul>
+          <li>The Company Tax Return CT600 (2026) Version 3 of a UK limited company.</li>
+          <li>With micro-entity accounts (FRS 105) or small company accounts (FRS 102 section 1A), and the tax computation, in iXBRL.</li>
+          <li>
+            The supplementary page CT600A, for loans to participators. A loan made on or after 6 April 2026 is filed at 33.75%, not the
+            later 35.75%, because HMRC's online rules accept only 33.75% until they move to RIM V1.995; the return then shows less tax than
+            is due, so amend it when HMRC accepts 35.75%.
+          </li>
+          <li>A short accounting period, of less than 12 months.</li>
+          <li>A period of account of up to 18 months, as two returns: the first 12 months, then the rest.</li>
+          <li>An amended return for a period already filed through Submit.</li>
+        </ul>
+        <h3>Submit does not file</h3>
+        <ul>
+          <li>A company of one of the types HMRC lists on the return (a company type other than 0).</li>
+          <li>A business that is not a limited company: only a Company (ltd) DIYA-GL book files a Company Tax Return.</li>
+          <li>A supplementary page other than CT600A (CT600B to CT600P), or a claim, election or statement sent as a PDF.</li>
+          <li>
+            Income other than trading profits and interest: property business income, chargeable gains, dividends from non-UK companies,
+            annual payments, non-trading gains on intangible assets, Tonnage Tax profits and other income (boxes 175, 180 and 190 to 230).
+          </li>
+          <li>
+            Deductions other than trading losses and qualifying donations: losses on unquoted shares, management expenses, property business
+            losses, non-trade deficits and losses, non-trade capital allowances and group relief (boxes 240 to 265, 290, 310 and 312).
+          </li>
+          <li>
+            Reliefs and credits in terms of tax: Community Investment Tax Relief, Double Taxation Relief, underlying rate relief, Advance
+            Corporation Tax, and research and development, creatives, land remediation, life assurance and first-year tax credits, with
+            group tax refunds and credits surrendered (boxes 445 to 465, 530 to 580 and 610 to 615).
+          </li>
+          <li>Research and development, creatives, land remediation and vaccine research enhanced expenditure (boxes 650 to 685).</li>
+          <li>
+            Capital allowances other than the annual investment allowance, full expensing, the main and special rate pools and first-year
+            allowances: structures and buildings, business premises renovation, the super-deduction, enterprise zones, electric vehicle
+            charge points and zero-emission vehicles (boxes 691, 692, 711 to 730, 736 to 755, 765 and 770 to 772).
+          </li>
+          <li>
+            A company in a group that is not small, with 51% group companies, that pays by quarterly instalments or in a group payment
+            arrangement, or that surrenders losses as group relief (boxes 60, 625 to 635, 785 and 795 to 855).
+          </li>
+          <li>
+            Banks, building societies and insurance companies, ring fence trades, Northern Ireland profits and trading, Controlled Foreign
+            Companies, the bank levy and surcharge, Residential Property Developer Tax, and the energy levies (boxes 150, 320, 325, 490 to
+            505, 616 to 618, 986 and 987).
+          </li>
+          <li>
+            Estimated figures, a notice of an avoidance scheme, a transfer pricing adjustment or exemption, a claim affecting an earlier
+            period other than a trading loss carried back, intangible assets written down or sold, cross-border royalties, Eat Out to Help
+            Out and coronavirus support payments (boxes 55, 65, 70, 75, 471 to 474, 526, 640, 645 and 647).
+          </li>
+          <li>A repayment claim (bank details, boxes 920 onward): more tax paid, or more Income Tax deducted, than the return charges.</li>
+          <li>Net non-trading loan relationship debits.</li>
+          <li>A period of account longer than 18 months.</li>
+          <li>A period that starts before 1 April 2015.</li>
+          <li>A negative turnover.</li>
+          <li>
+            A loss claim larger than the loss or the profits it is set against, or a loss carried back to a period whose tax cannot be
+            worked out.
+          </li>
+          <li>
+            Relief on a loan to a participator repaid on or before the end of the period, repaid after today, or claimed before the relief
+            is due.
+          </li>
+          <li>A period whose Corporation Tax rates, or section 455 rate, Submit does not hold yet.</li>
+          <li>Figures more than £5 away from the Corporation Tax working sheet of the DIYA-GL book, or from your own working.</li>
+          <li>An annual investment allowance above the maximum for the length of the period.</li>
+        </ul>
+        <p>
+          For a return Submit does not file, use
+          <a
+            href="https://www.gov.uk/government/publications/corporation-tax-commercial-software-suppliers/corporation-tax-commercial-software-suppliers"
+            >software from HMRC's list</a
+          >.
+        </p>
+      </details>
+      <!-- generated:ct600-scope:end -->
+
+      <!-- Company entry view -->
+      <div
+        id="companyView"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to file a Company Tax Return"
+        data-sign-in-text="Sign in to look up your company and file its CT600 return, computations and accounts."
+      >
+        <h2>Which company?</h2>
+        <form id="companyForm" novalidate>
+          <fieldset id="clientChoice" class="form-group" style="display: none">
+            <legend>Who is this return for?</legend>
+            <div id="clientChoiceOptions"></div>
+            <p id="clientStop" class="hint" role="alert" style="display: none"></p>
+            <div id="practiceNameGroup" style="display: none">
+              <label for="practiceName">Practice name (for HMRC's records)</label>
+              <p id="practiceName-hint" class="hint">Up to 35 characters. It goes in the return as the agent's name.</p>
+              <input
+                type="text"
+                id="practiceName"
+                name="practiceName"
+                maxlength="35"
+                autocomplete="organization"
+                aria-describedby="practiceName-hint"
+              />
+            </div>
+          </fieldset>
+          <div class="form-group">
+            <label for="companyNumber">Company number</label>
+            <p id="companyNumber-hint" class="hint">
+              8 characters, for example 00000001. Do not know it? <a href="companySearch.html">Search Companies House</a>.
+            </p>
+            <input
+              type="text"
+              id="companyNumber"
+              name="companyNumber"
+              class="input--code"
+              required
+              value=""
+              autocomplete="off"
+              aria-describedby="companyNumber-hint"
+              spellcheck="false"
+            />
+          </div>
+          <button type="submit" id="companyLookupBtn" class="btn">Look up company</button>
+        </form>
+      </div>
+
+      <!-- Return details view -->
+      <div id="formView" class="form-container" style="display: none">
+        <h2>Company Tax Return</h2>
+        <p>
+          Company <strong id="formCompanyName"></strong> (<span id="formCompanyNumber"></span>).
+          <a href="#" id="changeCompanyLink">Change company</a>.
+        </p>
+        <p id="amendingNotice" class="status-message status-info" role="status" style="display: none"></p>
+        <section id="lastYearPanel" class="form-section" aria-live="polite" hidden></section>
+        <div id="draftPanel" hidden></div>
+        <div id="booksImport"></div>
+        <form id="returnForm" novalidate>
+          <div id="formSections"></div>
+          <section id="agentSection" class="form-section" style="display: none" aria-labelledby="agentHeading">
+            <h3 id="agentHeading">Filing as the company's agent</h3>
+            <p class="hint">
+              The practice's own Government Gateway user ID, with Corporation Tax enrolled, signs the return. Box 975 is the name of the
+              person at the practice who makes the declaration. Box 985 is their status, and starts as Agent.
+            </p>
+            <div id="agentAuthorisedHost"></div>
+          </section>
+          <button type="submit" id="previewBtn" class="btn">Preview the return</button>
+        </form>
+      </div>
+
+      <!-- Review view -->
+      <div id="previewView" class="results-container" style="display: none">
+        <h2>Review</h2>
+        <p id="amendingReviewNotice" class="status-message status-info" role="status" style="display: none"></p>
+        <p id="alreadySent" class="status-message status-warning" style="display: none"></p>
+        <p id="reviewIntro">Check your answers. These are the figures HMRC will receive. Nothing has been sent to HMRC yet.</p>
+        <p>
+          The
+          <a id="companyTaxReturnGuideLink" href="https://www.gov.uk/guidance/the-company-tax-return-guide" target="_blank" rel="noopener"
+            >Company Tax Return guide</a
+          >
+          explains each box. The form itself is the
+          <a
+            id="ct600FormLink"
+            href="https://assets.publishing.service.gov.uk/media/69c543424a06660f085442bd/ct600.pdf"
+            target="_blank"
+            rel="noopener"
+            >CT600 (2026) Version 3</a
+          >.
+        </p>
+        <h3>The return you are about to file</h3>
+        <p id="singleReviewDue" class="review-due" hidden></p>
+        <div id="reviewSendTo"></div>
+        <div id="reviewAnswers"></div>
+        <div id="singleReview">
+          <div class="customer-copy-sheet"><div id="ct600Record" class="submission-record"></div></div>
+          <h3>Computations</h3>
+          <table id="computationsTable" class="results-table review-table">
+            <colgroup>
+              <col />
+              <col class="review-table__value" />
+              <col class="review-table__change" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Line</th>
+                <th scope="col" class="amount">£</th>
+                <th scope="col">Change</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="longReviews" hidden></div>
+        <pre id="previewIxbrl" class="ixbrl-preview developer-only-section"></pre>
+
+        <section class="send-step" aria-labelledby="sendStepHeading">
+          <h3 id="sendStepHeading">Send to HMRC</h3>
+          <p class="hint">How we protect your filing data is in the <a href="../security.html">security statement</a>.</p>
+          <p id="sendStepOrder" class="hint" style="display: none"></p>
+          <p id="longSendOrder" class="hint" style="display: none"></p>
+          <div class="form-group" id="companyAuthCodeGroup" style="display: none">
+            <label for="companyAuthCode">Company authentication code</label>
+            <p id="companyAuthCode-hint" class="hint">
+              6 to 8 characters, from Companies House. It is sent once with the accounts and never stored.
+            </p>
+            <input
+              type="text"
+              id="companyAuthCode"
+              name="companyAuthCode"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="8"
+              aria-describedby="companyAuthCode-hint"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore="true"
+            />
+          </div>
+          <div id="revisionGroup" style="display: none">
+            <div class="form-group">
+              <label for="revisionNonCompliance">What was wrong with the original accounts?</label>
+              <p id="revisionNonCompliance-hint" class="hint">
+                Say how the original accounts did not comply with the Companies Act 2006. Companies House prints this in the revised
+                accounts.
+              </p>
+              <textarea
+                id="revisionNonCompliance"
+                name="revisionNonCompliance"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="revisionNonCompliance-hint"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="revisionAmendments">What do the revised accounts change?</label>
+              <p id="revisionAmendments-hint" class="hint">
+                Companies House prints this in the revised accounts, under the statement that they replace the accounts it holds.
+              </p>
+              <textarea
+                id="revisionAmendments"
+                name="revisionAmendments"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="revisionAmendments-hint"
+              ></textarea>
+            </div>
+          </div>
+          <p class="hint">
+            <span id="gatewayWhose"
+              >Sign in with the Government Gateway user ID and password for the company's Corporation Tax enrolment.</span
+            >
+            <span id="gatewayStored">They are sent once with this return and never stored.</span>
+          </p>
+          <div class="form-group">
+            <label for="gatewayUserId">Government Gateway user ID</label>
+            <input
+              type="text"
+              id="gatewayUserId"
+              name="gatewayUserId"
+              required
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="128"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore="true"
+            />
+          </div>
+          <div class="form-group">
+            <label for="gatewayPassword">Government Gateway password</label>
+            <input
+              type="password"
+              id="gatewayPassword"
+              name="gatewayPassword"
+              required
+              autocomplete="new-password"
+              spellcheck="false"
+              maxlength="128"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore="true"
+            />
+          </div>
+          <p class="hint" id="gatewayNotSubmit">
+            This is the Government Gateway sign-in for Corporation Tax, not your DIY Accounting Submit sign-in.
+          </p>
+          <div class="form-group" id="govTestScenarioGroup" style="display: none">
+            <label for="govTestScenario">Gov-Test-Scenario</label>
+            <input type="text" id="govTestScenario" name="govTestScenario" spellcheck="false" />
+          </div>
+          <p id="alreadySentAtSend" class="status-message status-warning" style="display: none"></p>
+          <div id="heldFiling" role="status" aria-live="polite" hidden></div>
+          <div id="submissionCost" class="submission-cost" data-submit-button="submitReturnBtn"></div>
+          <div class="button-group">
+            <button type="button" id="backToFormBtn" class="secondary-button">Back</button>
+            <button type="button" id="submitReturnBtn" class="btn" aria-describedby="submissionCost">Submit to HMRC</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Result view -->
+      <div id="resultView" class="results-container" style="display: none">
+        <h2>Return result</h2>
+        <section id="jointProgress" aria-labelledby="companiesHouseHeading" style="display: none">
+          <h3 id="companiesHouseHeading">Companies House</h3>
+          <div id="companiesHouseOutcome" class="outcome" role="status"></div>
+          <div id="companiesHouseErrors" style="display: none"></div>
+          <div class="button-group">
+            <button type="button" id="sendCtNowBtn" class="btn" style="display: none">Send the Company Tax Return now</button>
+            <button type="button" id="waitForCompaniesHouseBtn" class="secondary-button" style="display: none">
+              Wait for Companies House
+            </button>
+          </div>
+          <h3 id="hmrcHeading">HMRC</h3>
+        </section>
+        <div id="returnOutcome" class="outcome">
+          <div id="returnResult"></div>
+          <div id="returnWait" role="status"></div>
+          <div id="returnIrmark" style="display: none"></div>
+          <div id="returnErrors" style="display: none"></div>
+        </div>
+        <div id="returnRecord"></div>
+        <section id="amendPanel" aria-labelledby="amendHeading" style="display: none">
+          <h3 id="amendHeading">Amend this filing</h3>
+          <p id="amendBothHint" class="hint">
+            Amend the return when a tax answer was wrong. Amend the accounts and the return when a figure in the accounts was wrong:
+            Companies House gets revised accounts, then HMRC gets an amended return. Your receipts show the amendments under this filing.
+          </p>
+          <p id="amendHmrcHint" class="hint" hidden>
+            Amend the return when a tax answer was wrong. Amend the accounts attached to the return when a figure in the accounts was wrong:
+            HMRC gets an amended return with the corrected accounts, and Companies House gets nothing. Your receipts show the amendments
+            under this filing.
+          </p>
+          <p id="amendLongNote" class="hint" hidden>
+            The loss claimed in return 2 changes return 1. Amend return 1 so HMRC holds the figures you sent with return 2.
+          </p>
+          <div class="button-group">
+            <button type="button" id="amendReturnBtn" class="secondary-button">Amend the return</button>
+            <button type="button" id="amendAccountsBtn" class="secondary-button" style="display: none">
+              Amend the accounts and the return
+            </button>
+            <button type="button" id="amendAttachedAccountsBtn" class="secondary-button" style="display: none">
+              Amend the accounts attached to the return
+            </button>
+          </div>
+        </section>
+        <section id="supportHelp" aria-labelledby="supportHelpHeading">
+          <h3 id="supportHelpHeading">Where to get help</h3>
+          <ul>
+            <li>
+              A problem with the live HMRC service, or with the Government Gateway: the
+              <a
+                href="https://www.gov.uk/government/organisations/hm-revenue-customs/contact/online-services-helpdesk"
+                target="_blank"
+                rel="noopener"
+                >HMRC Online Services Helpdesk</a
+              >.
+            </li>
+            <li>
+              A problem with this software: DIY Accounting at <a href="mailto:support@diyaccounting.co.uk">support@diyaccounting.co.uk</a>,
+              or the <a href="../help.html">Help page</a>.
+            </li>
+          </ul>
+        </section>
+        <div class="button-group">
+          <button type="button" id="tryAgainBtn" class="secondary-button" style="display: none">Check the return and try again</button>
+          <button type="button" id="startAgainBtn" class="secondary-button" style="display: none">Start a new return</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../widgets/page-chrome.js"></script>
+    <script src="../lib/env-loader.js"></script>
+    <script src="../lib/auth-url-builder.js"></script>
+    <script src="../lib/companies-house-rejections.js"></script>
+    <script src="../lib/companies-house-gateway-poll.js"></script>
+    <script src="../lib/form-errors.js"></script>
+    <script type="module" src="../submit.js"></script>
+    <script src="../developer-mode.js"></script>
+    <script src="../lib/request-cache.js"></script>
+    <script src="../lib/toml-parser.js"></script>
+    <script src="../widgets/entitlement-status.js"></script>
+    <script src="../widgets/submission-cost.js"></script>
+    <script src="../widgets/auth-status.js"></script>
+    <script src="../widgets/signed-out-panel.js"></script>
+    <script src="../widgets/status-messages.js"></script>
+    <script src="../lib/long-date.js"></script>
+    <script src="../widgets/books-import.js"></script>
+    <script src="../widgets/handoff-arrival.js"></script>
+    <script src="../lib/company-number-from-address.js"></script>
+    <script src="../lib/change-company.js"></script>
+    <script type="module" src="fileCompanyTaxReturn.page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,610 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "submit-return",
+  "title": "Submit a VAT return to HMRC",
+  "description": "A signed-in walk through submitting a VAT return: sign in, take out a day pass, ask HMRC for the periods, authorise, enter the quarter's totals in Accounting, file them with DIY Accounting Submit so the nine read-only boxes fill, then submit and read the receipt.",
+  "auth": "user",
+  "pages": [
+    "web/public/index.html",
+    "web/public/auth/login.html",
+    "web/public/bundles.html",
+    "web/public/hmrc/vat/vatObligations.html",
+    "web/public/hmrc/vat/submitVat.html",
+    "web/public/hmrc/vat/viewVatReturn.html"
+  ],
+  "environments": ["simulator"],
+  "viewport": { "width": 1920, "height": 1080 },
+  "deviceScaleFactor": 2,
+  "fps": 30,
+
+  "pacing": {
+    "perCharMs": 90,
+    "betweenActionsMs": 700,
+    "aroundMotionMs": 600,
+    "minResidualMs": 150,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 15,
+    "minMs": 1500,
+    "fadeMs": 250,
+    "safeArea": { "topPct": 5, "bottomPct": 5, "sidePct": 12.5 }
+  },
+
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
+
+  "finalHoldMs": 3000,
+
+  "scenes": [
+    {
+      "id": "home",
+      "chapter": "Home",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/",
+          "waitFor": "#mainContent",
+          "caption": "You can send a VAT return straight to HMRC.",
+          "headline": "Submit your VAT return",
+          "keyWord": "Submit"
+        },
+        {
+          "action": "caption",
+          "text": "See the full sign-in and day pass walkthrough in our sign-in video.",
+          "holdMs": 1200,
+          "headline": "Sign in and day pass, faster",
+          "keyWord": "faster"
+        },
+        { "action": "point", "target": "#dynamicActivities", "dwellMs": 300 },
+        { "action": "hold", "ms": 600 }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "chapter": "Sign in",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "a.login-link",
+          "caption": "Sign in with the account you already use.",
+          "headline": "Sign in first",
+          "keyWord": "Sign"
+        },
+        {
+          "action": "login",
+          "caption": "Your account keeps your submissions in one place.",
+          "headline": "Confirm your identity",
+          "keyWord": "identity"
+        },
+        { "action": "consent" },
+        { "action": "hold", "ms": 600 }
+      ]
+    },
+    {
+      "id": "day-pass",
+      "chapter": "Day pass",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": { "role": "link", "name": "Bundles" },
+          "caption": "Bundles decide which activities you can run.",
+          "headline": "Open your bundles",
+          "keyWord": "bundles"
+        },
+        {
+          "action": "ensureBundle",
+          "bundle": "Day pass",
+          "testPass": true,
+          "caption": "A day pass opens the VAT activities for a day.",
+          "headline": "Get a day pass",
+          "keyWord": "pass"
+        },
+        { "action": "hold", "ms": 700 },
+        {
+          "action": "click",
+          "target": { "role": "link", "name": "Activities" },
+          "caption": "Every activity starts from the home page.",
+          "headline": "Go to activities",
+          "keyWord": "activities"
+        },
+        {
+          "action": "await",
+          "until": "button:has-text('VAT Obligations (HMRC)')",
+          "label": "Waiting for the day pass to unlock the activity"
+        },
+        { "action": "hold", "ms": 500 }
+      ]
+    },
+    {
+      "id": "obligations-form",
+      "chapter": "Ask HMRC",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "button:has-text('VAT Obligations (HMRC)')",
+          "caption": "Ask HMRC what you still owe before you submit.",
+          "headline": "Check what you owe",
+          "keyWord": "owe"
+        },
+        { "action": "await", "until": "#vatObligationsForm", "label": "Opening the obligations form" },
+        { "action": "callToAction" },
+        {
+          "action": "testScenario",
+          "value": "QUARTERLY_2026_Q3_OPEN",
+          "note": "The simulator holds a quarter open that Accounting has tax data for."
+        },
+        {
+          "action": "type",
+          "target": "#vrn",
+          "text": "{{hmrcVatNumber}}",
+          "clear": true,
+          "caption": "Type the VAT registration number.",
+          "headline": "Enter your VAT number",
+          "keyWord": "number"
+        },
+        {
+          "action": "fill",
+          "target": "#fromDate",
+          "value": "{{monthsAgo:11}}",
+          "caption": "Then the stretch of time to look at.",
+          "instruction": "Enter your VAT registration number and the dates to search between, then choose Retrieve obligations.",
+          "headline": "Choose the start date",
+          "keyWord": "start"
+        },
+        { "action": "fill", "target": "#toDate", "value": "{{today}}" },
+        { "action": "hold", "ms": 700 }
+      ]
+    },
+    {
+      "id": "authorise",
+      "chapter": "Authorise with HMRC",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "expectsNavigation": true,
+          "caption": "The first request sends you to HMRC to grant access.",
+          "headline": "Ask HMRC for access",
+          "keyWord": "access"
+        },
+        {
+          "action": "hmrcAuthorise",
+          "caption": "See the full HMRC access walkthrough in our HMRC authorisation video.",
+          "headline": "Grant access, faster",
+          "keyWord": "faster",
+          "timeoutMs": 60000
+        },
+        { "action": "hold", "ms": 500 }
+      ]
+    },
+    {
+      "id": "results",
+      "chapter": "The periods on file",
+      "still": true,
+      "steps": [
+        {
+          "action": "await",
+          "until": "#obligationsResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 180000,
+          "caption": "HMRC answers with every period it holds.",
+          "headline": "HMRC sends the answer",
+          "keyWord": "answer"
+        },
+        { "action": "scroll", "target": "#obligationsTable" },
+        { "action": "hold", "ms": 1000 },
+        {
+          "action": "point",
+          "target": "#obligationsTable",
+          "caption": "An open period is still waiting for a return.",
+          "instruction": "Read the periods HMRC holds for you: a Fulfilled period already has its return, and an Open period is waiting for one.",
+          "headline": "Find the open period",
+          "keyWord": "open",
+          "dwellMs": 600
+        },
+        { "action": "hold", "ms": 1200 }
+      ]
+    },
+    {
+      "id": "submit-form",
+      "chapter": "Start the return",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": { "role": "button", "name": "Submit return" },
+          "caption": "Start a return for that open period.",
+          "instruction": "Choose Submit return beside the open period.",
+          "headline": "Start the return",
+          "keyWord": "Start"
+        },
+        { "action": "await", "until": "#vatSubmissionForm", "label": "Opening the submission form" },
+        {
+          "action": "await",
+          "until": "#obligationChoiceGroup",
+          "label": "Waiting for the open periods",
+          "timeoutMs": 60000
+        },
+        {
+          "action": "testScenario",
+          "value": "QUARTERLY_2026_Q3_OPEN",
+          "note": "The simulator holds a quarter open that Accounting has tax data for."
+        },
+        {
+          "action": "point",
+          "target": ".vat-hmrc-notice",
+          "caption": "The nine boxes fill from your records. HMRC does not let you type them in.",
+          "instruction": "Read the notice: the nine boxes fill only from your records, because HMRC's VAT Notice 700/22 section 3.2.1 does not permit typed figures.",
+          "headline": "The boxes fill from your records",
+          "keyWord": "records",
+          "dwellMs": 800
+        },
+        {
+          "action": "click",
+          "target": "#vatQuickEntryLink",
+          "caption": "No spreadsheet? Enter the quarter's totals in Accounting.",
+          "instruction": "With no spreadsheet, choose Enter your figures. The page that opens, Your VAT return from your totals, holds the period of the return.",
+          "headline": "Enter your figures",
+          "keyWord": "figures",
+          "frame": { "rows": [240, 900] }
+        },
+        { "action": "await", "until": "#summary-business", "label": "Opening the quarter's totals in Accounting" },
+        { "action": "hold", "ms": 700 }
+      ]
+    },
+    {
+      "id": "quick-entry",
+      "chapter": "Enter your totals",
+      "still": true,
+      "steps": [
+        {
+          "action": "type",
+          "target": "#summary-name",
+          "text": "Kestrel Cafe",
+          "caption": "Name the business. The totals become a DIYA-GL book in this browser.",
+          "instruction": "Enter the business name. The page makes a DIYA-GL book, one business's sales, purchases and bank lines, and saves it in this browser.",
+          "headline": "Name the business",
+          "keyWord": "business",
+          "frame": { "rows": [240, 900] }
+        },
+        {
+          "action": "point",
+          "target": "#summary-year-end",
+          "caption": "Check the year end and that the business is VAT registered.",
+          "instruction": "Check the year end, and that VAT registered is ticked.",
+          "headline": "Check the year end",
+          "keyWord": "year",
+          "dwellMs": 500,
+          "frame": { "rows": [240, 900] }
+        },
+        {
+          "action": "click",
+          "target": { "role": "button", "name": "Continue to the figures" },
+          "instruction": "Choose Continue to the figures.",
+          "headline": "Continue",
+          "keyWord": "Continue"
+        },
+        { "action": "await", "until": "#summary-figures", "label": "Opening the quarter's figures" },
+        {
+          "action": "type",
+          "target": "#summary-uk-sales-net",
+          "text": "5000",
+          "caption": "Enter the quarter's UK sales, without VAT, then the VAT on them.",
+          "instruction": "Under All UK sales, enter the net total of the quarter's sales invoices, without VAT.",
+          "headline": "Your UK sales",
+          "keyWord": "sales",
+          "frame": { "rows": [240, 1080] }
+        },
+        {
+          "action": "type",
+          "target": "#summary-uk-sales-vat",
+          "text": "1000",
+          "instruction": "Enter the VAT total of the same invoices."
+        },
+        {
+          "action": "type",
+          "target": "#summary-uk-costs-net",
+          "text": "1000",
+          "caption": "Then the quarter's UK costs and the VAT on them.",
+          "instruction": "Under All UK costs, enter the net total of the quarter's purchases and expenses, then their VAT total.",
+          "headline": "Your UK costs",
+          "keyWord": "costs",
+          "frame": { "rows": [240, 1080] }
+        },
+        {
+          "action": "type",
+          "target": "#summary-uk-costs-vat",
+          "text": "200"
+        },
+        {
+          "action": "point",
+          "target": "#summary-boxes-body",
+          "caption": "The panel works out the nine boxes from your totals.",
+          "instruction": "Check the nine boxes in the panel against your own figures.",
+          "headline": "The nine boxes",
+          "keyWord": "nine",
+          "dwellMs": 800,
+          "frame": { "rows": [240, 1080] }
+        },
+        {
+          "action": "click",
+          "target": "#summary-save",
+          "caption": "Save the book in this browser.",
+          "instruction": "Choose Save the book.",
+          "headline": "Save the book",
+          "keyWord": "Save",
+          "frame": { "step": 11, "rows": [270, 850] }
+        },
+        { "action": "await", "until": "#summary-file", "label": "Saving the DIYA-GL book" },
+        { "action": "hold", "ms": 700 }
+      ]
+    },
+    {
+      "id": "handoff",
+      "chapter": "Back on the VAT form",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "#summary-file",
+          "opensTab": true,
+          "staysOnTab": true,
+          "caption": "File with DIY Accounting Submit takes the figures to the VAT form.",
+          "instruction": "Choose File with DIY Accounting Submit. The VAT form opens in a new tab with the nine boxes filled.",
+          "headline": "File with DIY Accounting Submit",
+          "keyWord": "File",
+          "frame": { "rows": [0, 980] }
+        },
+        { "action": "await", "until": "#vatLoadedLine:not(:empty)", "label": "Filling the nine boxes" },
+        {
+          "action": "testScenario",
+          "value": "QUARTERLY_2026_Q3_OPEN",
+          "note": "The tab the book's handoff opens starts a new session, so the scenario is chosen again."
+        },
+        { "action": "scroll", "target": "#vatBoxes" },
+        {
+          "action": "point",
+          "target": "#vatFillSourceLine",
+          "caption": "The boxes are read-only. This line names the records they came from.",
+          "instruction": "Check the line under the boxes: it names the records the figures came from. To change a figure, follow the link under that line to your DIYA-GL book.",
+          "headline": "From your records",
+          "keyWord": "records",
+          "dwellMs": 800
+        },
+        {
+          "action": "point",
+          "target": "#netVatDue",
+          "caption": "Box 5 is what you pay HMRC, or what HMRC repays.",
+          "instruction": "Check box 5, the net VAT to pay to HMRC or reclaim.",
+          "headline": "Box 5, the net total",
+          "keyWord": "net",
+          "dwellMs": 500
+        },
+        {
+          "action": "type",
+          "target": "#vatNumber",
+          "text": "{{hmrcVatNumber}}",
+          "clear": true,
+          "caption": "Type the VAT registration number.",
+          "instruction": "Enter your VAT registration number.",
+          "headline": "Enter your VAT number",
+          "keyWord": "number"
+        },
+        {
+          "action": "click",
+          "target": "#declaration",
+          "caption": "Tick the declaration to confirm the return is accurate.",
+          "instruction": "Tick the declaration that the information is true and complete.",
+          "headline": "Confirm the declaration",
+          "keyWord": "declaration"
+        },
+        { "action": "hold", "ms": 700 }
+      ]
+    },
+    {
+      "id": "authorise-submit",
+      "chapter": "Authorise again",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "#submitBtn",
+          "expectsNavigation": true,
+          "caption": "Submitting needs a wider grant, so HMRC asks once more.",
+          "headline": "HMRC asks once more",
+          "keyWord": "once"
+        },
+        {
+          "action": "hmrcAuthorise",
+          "caption": "Sign in to HMRC and say yes again.",
+          "instruction": "Choose Submit VAT return, then sign in to HMRC and give permission again, because sending a return needs a wider grant than reading obligations.",
+          "headline": "Grant HMRC access again",
+          "keyWord": "again",
+          "timeoutMs": 60000
+        },
+        { "action": "hold", "ms": 500 }
+      ]
+    },
+    {
+      "id": "receipt",
+      "chapter": "Submitted",
+      "still": true,
+      "steps": [
+        {
+          "action": "await",
+          "until": "#receiptDisplay",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000,
+          "caption": "HMRC confirms the return is filed.",
+          "headline": "HMRC confirms it's filed",
+          "keyWord": "filed",
+          "instruction": "Wait for HMRC's receipt to show on the page."
+        },
+        { "action": "scroll", "target": "#receiptDisplay" },
+        { "action": "hold", "ms": 1500 },
+        {
+          "action": "point",
+          "target": "#filedPeriodItem",
+          "dwellMs": 600,
+          "caption": "Period: the quarter this return covers.",
+          "headline": "The period",
+          "keyWord": "period",
+          "instruction": "Check that the period on the receipt is the quarter you filed."
+        },
+        { "action": "rest" },
+        { "action": "hold", "ms": 2500 },
+        {
+          "action": "point",
+          "target": ".receipt-item:has(#formBundleNumber)",
+          "dwellMs": 600,
+          "caption": "Form bundle number: HMRC's reference for this return.",
+          "headline": "HMRC's reference",
+          "keyWord": "reference",
+          "instruction": "Note the form bundle number, HMRC's reference for the return."
+        },
+        { "action": "rest" },
+        { "action": "hold", "ms": 2500 },
+        {
+          "action": "point",
+          "target": "#filedFillSourceItem",
+          "dwellMs": 600,
+          "caption": "Figures from: the records this return was filed from.",
+          "headline": "Figures from",
+          "keyWord": "Figures",
+          "instruction": "Read Figures from: the receipt keeps the records the nine boxes came from."
+        },
+        {
+          "action": "point",
+          "target": "#filedRecordsLinks",
+          "dwellMs": 600,
+          "caption": "Open the DIYA-GL book in Accounting, or download it.",
+          "headline": "Your DIYA-GL book",
+          "keyWord": "book",
+          "instruction": "Under Your records for this return, choose Open it in your DIYA-GL book. To keep a copy, download the book from there."
+        },
+        { "action": "rest" },
+        { "action": "hold", "ms": 2500 },
+        { "action": "still", "name": "receipt" },
+        { "action": "hold", "ms": 1500 }
+      ]
+    },
+    {
+      "id": "record",
+      "chapter": "Your record",
+      "still": true,
+      "steps": [
+        { "action": "nextVideo" },
+        { "action": "notePeriod" },
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Activities"
+          },
+          "caption": "Back to the activities, to read the return you filed.",
+          "instruction": "Choose Activities to go back to the list of what you can do.",
+          "headline": "Read back what you filed",
+          "keyWord": "filed"
+        },
+        {
+          "action": "await",
+          "until": "button:has-text('View VAT Return (HMRC)')",
+          "label": "Opening the activities"
+        },
+        {
+          "action": "click",
+          "target": "button:has-text('View VAT Return (HMRC)')",
+          "caption": "Open the return you have just sent.",
+          "instruction": "Choose View VAT Return (HMRC).",
+          "headline": "Open View VAT Return",
+          "keyWord": "View"
+        },
+        {
+          "action": "await",
+          "until": "#vatReturnForm",
+          "label": "Opening the return form"
+        },
+        {
+          "action": "fill",
+          "target": "#periodStart",
+          "value": "{{submittedPeriodStart}}",
+          "caption": "Then the period you filed.",
+          "instruction": "Enter the start and end dates of the period you filed.",
+          "headline": "Choose the period",
+          "keyWord": "period"
+        },
+        { "action": "fill", "target": "#periodEnd", "value": "{{submittedPeriodEnd}}" },
+        {
+          "action": "testScenario",
+          "value": "QUARTERLY_2026_Q3_OPEN",
+          "note": "The simulator holds a quarter open that Accounting has tax data for."
+        },
+        { "action": "hold", "ms": 700 },
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "caption": "Ask HMRC for the return on file.",
+          "instruction": "Choose View return to ask HMRC for the return on file.",
+          "headline": "Ask HMRC for the record",
+          "keyWord": "record"
+        },
+        {
+          "action": "await",
+          "until": "#returnResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 450000,
+          "caption": "HMRC sends back the return as it holds it.",
+          "instruction": "Wait for HMRC to send back the return it holds.",
+          "headline": "HMRC sends the record",
+          "keyWord": "record"
+        },
+        {
+          "action": "scroll",
+          "target": ".customer-copy-section:nth-of-type(2)"
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "scrollTo": ".customer-copy-section:nth-of-type(2)",
+          "action": "point",
+          "target": ".customer-copy-section:last-of-type .approval",
+          "caption": "This is your record: the totals and the declaration, as submitted.",
+          "instruction": "Check the totals and the declaration in your copy against what you submitted.",
+          "headline": "Your record, as submitted",
+          "keyWord": "record",
+          "dwellMs": 600
+        },
+        {
+          "action": "still",
+          "name": "submission-record"
+        },
+        { "action": "hold", "ms": 4000 },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        { "action": "subscribeAsk" },
+        { "action": "endCard" }
+      ]
+    }
+  ]
+}

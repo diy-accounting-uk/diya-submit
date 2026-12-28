@@ -1,0 +1,232 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tax liability adjustments - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/hmrc/itsa/taxLiabilityAdjustments.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/hmrc/itsa/taxLiabilityAdjustments.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/hmrc/itsa/taxLiabilityAdjustments.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/hmrc/itsa/taxLiabilityAdjustments.html" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <link rel="stylesheet" href="../../submission-record.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
+      <h1>Tax liability adjustments</h1>
+      <p class="subtitle">Tell HMRC what a carry-back claim saves, so this year's liability is credited</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" role="status" hidden>
+        <strong>Status: production.</strong> This uses your real HMRC record.
+      </p>
+      <div id="syntheticIndicator" class="synthetic-indicator"><span>Synthetic mode - calls go to HMRC's sandbox API</span></div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- Load criteria -->
+      <div
+        id="loadCriteriaForm"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to adjust your tax liability"
+        data-sign-in-text="Sign in to tell HMRC what a carry-back claim saves, so this year's liability is credited."
+      >
+        <h2>Load a year's tax liability adjustments</h2>
+        <p class="hint">
+          This is the second half of a carry-back claim. Record the loss on the Losses and Claims page first, then come here to say what it
+          saves.
+        </p>
+        <form id="itsaAdjustmentsLoadForm" novalidate>
+          <div class="form-group">
+            <label for="nino">National Insurance number</label>
+            <p id="nino-hint" class="hint">
+              This is two letters, six numbers and a final letter, for example QQ 12 34 56 C. You can find it on your National Insurance
+              card, payslip or P60.
+            </p>
+            <input
+              type="text"
+              id="nino"
+              name="nino"
+              required
+              value=""
+              maxlength="13"
+              spellcheck="false"
+              autocapitalize="characters"
+              aria-describedby="nino-hint"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="taxYear">Tax year the claim decreases</label>
+            <p id="taxYear-hint" class="hint">The earlier tax year the carry-back claim reduces the liability for.</p>
+            <select id="taxYear" name="taxYear" required aria-describedby="taxYear-hint"></select>
+          </div>
+
+          <!-- Developer Test Scenario Section -->
+          <div id="developerSection" class="form-group" style="display: none">
+            <label for="testScenario">Test scenario (Developer/Sandbox only)</label>
+            <p id="testScenario-hint" class="hint">Test different HMRC sandbox scenarios for loading tax liability adjustments</p>
+            <select id="testScenario" name="testScenario" aria-describedby="testScenario-hint" translate="no">
+              <option value="">Default (loads an adjustment)</option>
+              <option value="NOT_FOUND">Not Found</option>
+            </select>
+            <div class="form-group">
+              <label for="calculationTestScenario">Calculation test scenario (Developer/Sandbox only)</label>
+              <p id="calculationTestScenario-hint" class="hint">The HMRC sandbox example used for that year's calculated liability</p>
+              <select
+                id="calculationTestScenario"
+                name="calculationTestScenario"
+                aria-describedby="calculationTestScenario-hint"
+                translate="no"
+              >
+                <option value="">Default (a UK self-employment example)</option>
+                <option value="UK_SE_GIFTAID_EXAMPLE">UK self-employment with Gift Aid</option>
+                <option value="SCOT_SE_DIVIDENDS_EXAMPLE">Scottish self-employment with dividends</option>
+              </select>
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="suspendTemporalValidations" name="suspendTemporalValidations" /><label
+                for="suspendTemporalValidations"
+                >Suspend temporal validations (sandbox tax year has not really ended)</label
+              >
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="runFraudPreventionHeaderValidation" name="runFraudPreventionHeaderValidation" /><label
+                for="runFraudPreventionHeaderValidation"
+                >Validate fraud prevention headers</label
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="loadBtn" class="btn">Load tax liability adjustments</button>
+        </form>
+      </div>
+
+      <!-- Edit form, shown once adjustments have been loaded (or for a first-time entry) -->
+      <div id="adjustmentsEditForm" class="form-container" style="display: none">
+        <h2>What HMRC calculated for that year</h2>
+        <p class="hint">
+          Retrieved fresh from HMRC's own calculation, so the figure in front of you while you enter the decrease is theirs, not ours. We
+          add nothing to it and subtract nothing from it.
+        </p>
+        <button type="button" id="showEarlierYearBtn" class="secondary-button">Show that year's calculated liability</button>
+        <dl>
+          <dt>Total Income Tax and National Insurance due, before this claim</dt>
+          <dd id="earlierYearFigure">Not yet retrieved</dd>
+        </dl>
+
+        <h2>What the carry-back claim saves</h2>
+        <p class="hint">
+          The amount by which the carry-back claim decreases this year's liability, from your own or your accountant's computation. Leave a
+          field at 0 if it does not apply.
+        </p>
+        <div class="form-group">
+          <label for="incomeTax">Income Tax decrease</label>
+          <p id="incomeTax-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="incomeTax"
+              name="incomeTax"
+              value="0"
+              aria-describedby="incomeTax-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="class4">Class 4 National Insurance decrease</label>
+          <p id="class4-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="class4"
+              name="class4"
+              value="0"
+              aria-describedby="class4-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="capitalGainsTax">Capital Gains Tax decrease</label>
+          <p id="capitalGainsTax-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="capitalGainsTax"
+              name="capitalGainsTax"
+              value="0"
+              aria-describedby="capitalGainsTax-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+
+        <div id="submissionCost" class="submission-cost"></div>
+        <button type="button" id="saveBtn" class="btn">Save tax liability adjustments</button>
+      </div>
+
+      <!-- The check page, between the form and HMRC -->
+      <div id="checkPage" class="form-container" style="display: none"></div>
+
+      <!-- Results Display -->
+      <div id="adjustmentsResults" class="results-container" style="display: none">
+        <div id="adjustmentsCopy"></div>
+        <div class="button-group">
+          <button type="button" id="newSearchBtn" class="secondary-button">Load another</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/carried-identifiers.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/money-input.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../lib/hmrc-scope-check.js"></script>
+    <script type="module" src="../../lib/services/hmrc-service.js"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="../../widgets/submission-cost.js"></script>
+    <script src="../../lib/money-format.js"></script>
+    <script src="../../lib/hmrc-field-table.js"></script>
+    <script src="../../lib/hmrc-sandbox-status.js"></script>
+    <script src="../../lib/guard-once.js"></script>
+    <script src="taxLiabilityAdjustments.page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,533 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-26 Run the automated test suite in CI
+# - **Use when:** checking which test tiers run on every push and pull request.
+# - **Does:** test.yml runs the unit, system, browser and behaviour test tiers, triggered on every push and pull request.
+# - **Run:** no command; see Does and Entry
+# - **Entry:** `.github/workflows/test.yml`
+# - **Files:** .github/workflows/test.yml
+# - **Keywords:** test suite, unit tests, system tests, browser tests, behaviour tests, push and pr trigger
+# - **Related:** OPS-33
+# @end-capability
+
+name: test
+run-name: "test from ${{ github.ref_name }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment-name:
+        type: choice
+        description: 'Environment name to use instead of computing from branch, e.g. ci or prod'
+        required: false
+        options:
+          - '(auto)'
+          - 'ci'
+          - 'prod'
+        default: '(auto)'
+      deployment-name:
+        type: string
+        description: 'Deployment name to use instead of computing from branch, e.g. ci-lambdas6 or prod-ea373de'
+        required: false
+        default: ''
+      runProxyBehaviourTests:
+        description: 'Run proxy behaviour tests (uses the real local TLS certificate and Docker)'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        required: false
+        default: 'false'
+      runExploratoryCrawl:
+        description: 'Run the exploratory crawl of the ci and prod sites now (it also runs on the Sunday scheduled run)'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        required: false
+        default: 'false'
+  workflow_call:
+    inputs:
+      environment-name:
+        type: string
+        description: 'Environment name to use instead of computing from branch, e.g. ci or prod'
+        required: true
+      deployment-name:
+        type: string
+        description: 'Deployment name to use instead of computing from branch, e.g. ci-lambdas6 or prod-ea373de'
+        required: true
+      runProxyBehaviourTests:
+        type: string
+        description: 'Run proxy behaviour tests (uses the real local TLS certificate and Docker)'
+        required: false
+        default: 'false'
+    secrets:
+      HMRC_SANDBOX_CLIENT_SECRET:
+        required: false
+
+  # Every branch push runs this workflow because the ruleset requires its contexts on pull
+  # requests. Main is excluded because deploy.yml calls this workflow for every main head it
+  # deploys, and the nightly schedule covers main heads deploy.yml skips.
+  push:
+    branches:
+      - '**'
+      - '!gh_pages'
+      - '!main'
+  schedule:
+    - cron: '23 4 * * *'
+
+concurrency:
+  # deploy.yml calls this workflow ('delegate to test workflow') with `uses:`, and a reusable
+  # workflow's own concurrency block runs in the CALLER's context — so `github.ref` alone would
+  # put the delegated call in the same group as the standalone push-triggered run on that same
+  # branch, and whichever started later cancels the other. `github.workflow` tells them apart:
+  # it is the name of the top-level triggering workflow, so it reads 'test' for a standalone run
+  # and 'deploy' for a call from deploy.yml. Keying on both keeps this workflow's own cancel-the-
+  # superseded-push behaviour (same `github.workflow`, same `github.ref`) while a delegated call
+  # never shares a group with, and so never cancels or is cancelled by, the standalone run. Same
+  # shape as destroy-prod.yml's caller/callee group split — see its concurrency comment.
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+  id-token: write
+
+env:
+  JAVA_VERSION: '25'
+  NODE_VERSION: '24'
+  AWS_REGION: 'eu-west-2'
+  BASE_IMAGE_TAG_PREFIX: 'submit-base'
+  loadTestDuration: '30s'
+  GITHUB_ACTOR: ${{ github.actor }}
+  SELF_DESTRUCT_DELAY_HOURS: '1'
+  BASE_IMAGE_TAG: ${{ github.sha }}
+  FORCE_ALL_STACK_DEPLOYMENT: 'false'
+  COMMIT_HASH: ${{ github.sha }}
+  BUILD_NUMBER: ${{ github.run_number }}
+  GITHUB_REF: ${{ github.ref }}
+  # GITHUB_REF_TO_ENV: resolved per-job via needs.params.outputs.github-environment
+
+jobs:
+
+  # The `build` output is false when the push touched only Markdown and video files, which the
+  # Maven, CDK, MCP, workflow-lint, browser and simulator jobs do not read.
+  # Decides whether the push touched anything but Markdown, so the heavy jobs below can skip on
+  # a docs-only push while still posting a status check for it. A job GitHub skips via its own
+  # `if:` reports 'skipped', and main's ruleset counts a skipped required check as passing — the
+  # documented way to keep a required context green on a push that has nothing for it to check.
+  # workflow_dispatch, workflow_call (deploy.yml's own delegated run) and the nightly schedule
+  # always run everything: the operator asked for it, deploy.yml only calls this workflow for a
+  # real deployment, and the nightly run should cover the whole suite regardless of what changed.
+  changes:
+    name: 'changes'
+    runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.check.outputs.code }}
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Decide which test tiers this change needs
+        id: check
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          case "${{ github.event_name }}" in
+            workflow_dispatch|workflow_call|schedule)
+              echo "code=true" >> "$GITHUB_OUTPUT"
+              echo "build=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+
+          # A push to a branch cancels the run of the push before it, and only the last run's checks
+          # count for a merge, so a branch is compared with the merge base of the default branch.
+          default_branch='${{ github.event.repository.default_branch }}'
+          before='${{ github.event.before }}'
+          if [ "$BRANCH" = "$default_branch" ] && git cat-file -e "${before}^{commit}" 2>/dev/null; then
+            range="${before}..${{ github.sha }}"
+          else
+            git fetch origin "$default_branch" --quiet
+            range="origin/${default_branch}...${{ github.sha }}"
+          fi
+
+          changed=$(git diff --name-only --no-renames $range)
+          echo "Changed files ($range):" >> "$GITHUB_STEP_SUMMARY"
+          echo "$changed" >> "$GITHUB_STEP_SUMMARY"
+
+          printf '%s\n' "$changed" | node scripts/changed-tiers.mjs | tee -a "$GITHUB_OUTPUT"
+
+  lint-workflows:
+    if: ${{ needs.changes.outputs.code == 'true' && needs.changes.outputs.build == 'true' }}
+    name: 'validate workflow syntax'
+    runs-on: ubuntu-24.04
+    needs:
+      - changes
+    env:
+      ACTIONLINT_VERSION: '1.7.12'
+      # From the release's own actionlint_<version>_checksums.txt.
+      ACTIONLINT_LINUX_AMD64_SHA256: '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Restore the actionlint release
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ runner.temp }}/actionlint-release
+          key: actionlint-${{ env.ACTIONLINT_LINUX_AMD64_SHA256 }}
+
+      - name: Install actionlint
+        run: |
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/actionlint-release/actionlint.tar.gz"
+          if [ ! -f "$tarball" ]; then
+            curl -fsSL --retry 3 --create-dirs -o "$tarball" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          fi
+          echo "${ACTIONLINT_LINUX_AMD64_SHA256}  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" actionlint
+
+      - name: Validate workflows
+        run: |
+          # Run actionlint with relaxed checking
+          # - Ignore shellcheck info/style warnings that don't affect execution
+          # - Only fail on actual syntax errors that prevent workflows from running
+          ./actionlint \
+            -ignore 'SC2001' \
+            -ignore 'SC2002' \
+            -ignore 'SC2015' \
+            -ignore 'SC2016' \
+            -ignore 'SC2076' \
+            -ignore 'SC2086' \
+            -ignore 'SC2129' \
+            -ignore 'SC2155' \
+            -ignore 'SC2207' \
+            .github/workflows/*.yml
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+          npm-cache: 'false'
+
+      - name: Validate nested workflow_call permissions
+        run: node scripts/check-workflow-permissions.mjs
+
+  capabilities:
+    name: 'capabilities report is current'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+          npm-cache: 'false'
+
+      - name: Check that REPORT_CAPABILITIES.md is what the headers generate
+        run: node scripts/capabilities-generate.mjs --check
+
+  lint-js:
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    name: 'eslint'
+    runs-on: ubuntu-24.04
+    needs:
+      - changes
+    # Gates JavaScript files this change ADDS, and reports the repository total without failing on
+    # it. Linting everything would be red on every run until a backlog of pre-existing findings is
+    # cleared, and a check that is always red teaches everyone to ignore red, the way an alarm that
+    # fires every night does. Gating modified files instead would force reformatting lines the
+    # change never touched, which CLAUDE.md forbids. A new file has no such history, so it is the
+    # one place the gate can bite without arguing with either rule.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      - name: Report the repository-wide finding count
+        id: repo-count
+        run: |
+          set +e
+          eslint_json=$(npx eslint . --format json)
+          eslint_exit=$?
+          set -e
+          if [ "$eslint_exit" -ge 2 ]; then
+            echo "eslint could not run (exit ${eslint_exit}) — see the job log above for the crash, not 0 findings." >> "$GITHUB_STEP_SUMMARY"
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+          else
+            # no-unsanitized/* (web/public HTML inline scripts and JS) is tracked as its own
+            # ratchet below, separately from every other rule, so a fix there can never mask
+            # a new finding from an unrelated rule anywhere else in the repository.
+            errors=$(printf '%s' "$eslint_json" | jq '[.[].messages[] | select(.severity == 2) | select((.ruleId // "") | startswith("no-unsanitized/") | not)] | length')
+            warnings=$(printf '%s' "$eslint_json" | jq '[.[].messages[] | select(.severity == 1) | select((.ruleId // "") | startswith("no-unsanitized/") | not)] | length')
+            printf '%s' "$eslint_json" | jq -r '.[] | .filePath as $file | .messages[] | select(.severity == 2) | "\($file):\(.line) \(.ruleId // "parse") \(.message)"'
+            unsanitized_errors=$(printf '%s' "$eslint_json" | jq '[.[].messages[] | select(.severity == 2) | select((.ruleId // "") | startswith("no-unsanitized/"))] | length')
+            unsanitized_warnings=$(printf '%s' "$eslint_json" | jq '[.[].messages[] | select(.severity == 1) | select((.ruleId // "") | startswith("no-unsanitized/"))] | length')
+            echo "eslint reports ${errors} error(s) and ${warnings} warning(s) across the repository, plus ${unsanitized_errors} no-unsanitized error(s) and ${unsanitized_warnings} no-unsanitized warning(s) in web/public." >> "$GITHUB_STEP_SUMMARY"
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+            echo "errors=${errors}" >> "$GITHUB_OUTPUT"
+            echo "warnings=${warnings}" >> "$GITHUB_OUTPUT"
+            echo "unsanitized_errors=${unsanitized_errors}" >> "$GITHUB_OUTPUT"
+            echo "unsanitized_warnings=${unsanitized_warnings}" >> "$GITHUB_OUTPUT"
+          fi
+          echo "This step never fails; the gate below covers the files this change touches." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ratchet the repository-wide error count against the baseline
+        if: steps.repo-count.outputs.ran == 'true'
+        run: |
+          current_errors='${{ steps.repo-count.outputs.errors }}'
+          current_warnings='${{ steps.repo-count.outputs.warnings }}'
+          baseline_errors=$(jq '.errors' .eslint-baseline.json)
+          baseline_warnings=$(jq '.warnings' .eslint-baseline.json)
+          echo "Baseline: ${baseline_errors} error(s), ${baseline_warnings} warning(s) (.eslint-baseline.json)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Current: ${current_errors} error(s), ${current_warnings} warning(s)." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$current_errors" -gt "$baseline_errors" ]; then
+            echo "eslint error count rose from ${baseline_errors} to ${current_errors}. Fix the new errors, or lower the baseline only by fixing findings, never by raising the number." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ "$current_errors" -lt "$baseline_errors" ] || [ "$current_warnings" -lt "$baseline_warnings" ]; then
+            echo "Findings dropped below the baseline. Commit this as the new .eslint-baseline.json:" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            printf '{\n  "errors": %s,\n  "warnings": %s\n}\n' "$current_errors" "$current_warnings" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Ratchet the web/public unsanitized-HTML count against the baseline
+        if: steps.repo-count.outputs.ran == 'true'
+        run: |
+          current_errors='${{ steps.repo-count.outputs.unsanitized_errors }}'
+          current_warnings='${{ steps.repo-count.outputs.unsanitized_warnings }}'
+          baseline_errors=$(jq '.unsanitizedErrors' .eslint-baseline.json)
+          baseline_warnings=$(jq '.unsanitizedWarnings' .eslint-baseline.json)
+          echo "no-unsanitized baseline: ${baseline_errors} error(s), ${baseline_warnings} warning(s) (.eslint-baseline.json)." >> "$GITHUB_STEP_SUMMARY"
+          echo "no-unsanitized current: ${current_errors} error(s), ${current_warnings} warning(s)." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$current_errors" -gt "$baseline_errors" ]; then
+            echo "no-unsanitized error count in web/public rose from ${baseline_errors} to ${current_errors}. Fix the new unsanitized DOM write, or lower the baseline only by fixing findings, never by raising the number." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if [ "$current_errors" -lt "$baseline_errors" ] || [ "$current_warnings" -lt "$baseline_warnings" ]; then
+            echo "no-unsanitized findings dropped below the baseline. Commit this as the new .eslint-baseline.json unsanitizedErrors/unsanitizedWarnings:" >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            printf '{\n  "unsanitizedErrors": %s,\n  "unsanitizedWarnings": %s\n}\n' "$current_errors" "$current_warnings" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Lint the JavaScript this change adds
+        run: |
+          base=$(git merge-base origin/${{ github.event.repository.default_branch }} HEAD || true)
+          if [ -z "$base" ]; then
+            echo "No merge base against the default branch; nothing to gate." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          added=$(git diff --name-only --diff-filter=A "$base" HEAD -- '*.js' '*.mjs' '*.cjs')
+          if [ -z "$added" ]; then
+            echo "This change adds no JavaScript file, so there is nothing to gate." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "Linting $(echo "$added" | wc -l | tr -d ' ') newly added file(s):" >> "$GITHUB_STEP_SUMMARY"
+          echo "$added" >> "$GITHUB_STEP_SUMMARY"
+          echo "$added" | xargs npx eslint
+
+      - name: Check formatting (Prettier)
+        run: npx prettier --check .
+
+      - name: Check external actions are pinned to a commit SHA
+        run: node scripts/check-action-pins.mjs
+
+      - name: Check tracked code files are within the size limit
+        run: node scripts/check-file-sizes.mjs
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: ${{ needs.changes.outputs.build == 'true' }}
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: 'maven'
+
+      - name: Check formatting (Spotless)
+        if: ${{ needs.changes.outputs.build == 'true' }}
+        run: ./mvnw spotless:check
+
+  params:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: "github.event_name=[${{ github.event_name }}]"
+        run: ":"
+      - name: "github.ref=[${{ github.ref }}]"
+        run: ":"
+      - name: "inputs.environment-name=[${{ inputs.environment-name }}]"
+        run: ":"
+      - name: "inputs.deployment-name=[${{ inputs.deployment-name }}]"
+        run: ":"
+      - name: "inputs.runProxyBehaviourTests=[${{ inputs.runProxyBehaviourTests }}]"
+        run: ":"
+      - name: Normalise Params
+        id: normalise
+        shell: bash
+        run: |
+          # Convert '(auto)' to empty string for downstream processing
+          ENV_NAME='${{ inputs.environment-name }}'; [[ "$ENV_NAME" == "(auto)" ]] && ENV_NAME=""
+          echo "environment-name=${ENV_NAME}" | tee -a "$GITHUB_OUTPUT"
+          # Resolve GitHub Actions environment from explicit input or branch
+          GH_ENV="${ENV_NAME}"
+          if [ -z "$GH_ENV" ]; then
+            if [ "${{ github.ref }}" == "refs/heads/main" ]; then GH_ENV="prod"; else GH_ENV="ci"; fi
+          fi
+          echo "github-environment=${GH_ENV}" | tee -a "$GITHUB_OUTPUT"
+          echo 'deployment-name=${{ inputs.deployment-name }}' | tee -a "$GITHUB_OUTPUT"
+          X='${{ inputs.runProxyBehaviourTests }}' ; echo "runProxyBehaviourTests=${X:-false}" | tee -a "$GITHUB_OUTPUT"
+    outputs:
+      environment-name: ${{ steps.normalise.outputs.environment-name }}
+      deployment-name: ${{ steps.normalise.outputs.deployment-name }}
+      runProxyBehaviourTests: ${{ steps.normalise.outputs.runProxyBehaviourTests }}
+      github-environment: ${{ steps.normalise.outputs.github-environment }}
+
+  names:
+    needs:
+      - params
+    runs-on: ubuntu-24.04
+    environment: ${{ needs.params.outputs.github-environment }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Compute deployment name and environment
+        id: deployment-config
+        uses: ./.github/actions/get-names
+        with:
+          environment-name: ${{ needs.params.outputs.environment-name }}
+          deployment-name: ${{ needs.params.outputs.deployment-name }}
+    outputs:
+      environment-name: ${{ steps.deployment-config.outputs.environment-name }}
+      deployment-name: ${{ steps.deployment-config.outputs.deployment-name }}
+      base-domain: ${{ steps.deployment-config.outputs.base-domain }}
+      base-url:      ${{ steps.deployment-config.outputs.base-url }}
+      apex-domain: ${{ steps.deployment-config.outputs.apex-domain }}
+      apex-url: ${{ steps.deployment-config.outputs.apex-url }}
+      holding-domain: ${{ steps.deployment-config.outputs.holding-domain }}
+      holding-url: ${{ steps.deployment-config.outputs.holding-url }}
+
+  npm-test:
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    name: 'npm test'
+    runs-on: ubuntu-24.04
+    needs:
+      - changes
+      - names
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Setup Node
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      # The full output overflows the job log's display limit, so it goes to a file kept as
+      # an artifact and the console shows its last 29000 lines, where vitest's summary is.
+      - name: Run npm test
+        shell: bash
+        run: |
+          set +e
+          npm test > npm-test.log 2>&1
+          status=$?
+          tail -n 29000 npm-test.log
+          exit $status
+
+      - name: Save the npm test log
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: npm-test-log-${{ github.run_id }}
+          path: npm-test.log
+          if-no-files-found: warn
+          retention-days: 14
+
+  mvn-test:
+    if: ${{ needs.changes.outputs.code == 'true' && needs.changes.outputs.build == 'true' }}
+    name: 'maven test'
+    runs-on: ubuntu-latest
+    needs:
+      - changes
+      - names
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: 'maven'
+
+      - name: test
+        id: test
+        shell: bash
+        run: |
+          ./mvnw clean test
+
+  unit-tiers:
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    name: 'unit tiers'
+    needs:
+      - changes
+      - names
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    uses: ./.github/workflows/test-unit.yml
+    with:
+      code: ${{ needs.changes.outputs.code }}
+      build: ${{ needs.changes.outputs.build }}
+
+  cdk-synth:
+    if: ${{ needs.changes.outputs.code == 'true' && needs.changes.outputs.build == 'true' }}
+    name: 'cdk synth'
+    needs:
+      - changes
+      - names
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    uses: ./.github/workflows/test-cdk.yml
+    with:
+      code: ${{ needs.changes.outputs.code }}
+      build: ${{ needs.changes.outputs.build }}
+
+  behaviour:
+    if: ${{ needs.changes.outputs.code == 'true' }}
+    name: 'behaviour'
+    needs:
+      - changes
+      - names
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    uses: ./.github/workflows/test-behaviour.yml
+    with:
+      code: ${{ needs.changes.outputs.code }}
+      build: ${{ needs.changes.outputs.build }}
+      run-proxy-behaviour-tests: ${{ inputs.runProxyBehaviourTests || 'false' }}
+      run-exploratory-crawl: ${{ github.event_name == 'schedule' && 'true' || inputs.runExploratoryCrawl || 'false' }}
+      crawl-sunday-only: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+    secrets:
+      HMRC_SANDBOX_CLIENT_SECRET: ${{ secrets.HMRC_SANDBOX_CLIENT_SECRET }}

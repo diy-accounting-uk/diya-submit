@@ -1,0 +1,123 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# Google roles as code.
+#
+# This file is the source of truth for what the analytics service account can do in Google
+# Analytics 4 and in Google Cloud. infra/google/gcp/google-roles-apply.js reads it, lists the live
+# bindings through the GA4 Analytics Admin API and the GCP Resource Manager IAM API, diffs
+# them against what is written here, and applies the difference. A grant that is not in this
+# file does not exist as far as this repo is concerned. Add it here before asking for it, and
+# remove it here before revoking it.
+#
+# The service account is ga4-report-pull@diyaccounting-ga4.iam.gserviceaccount.com, impersonated
+# by federated callers (see infra/google/gcp/identity.toml) rather than by a key: the analytics Lambdas
+# (app/functions/analytics/ga4ReportPull.js and ga4EventExportPull.js) present their AWS
+# execution role, and GitHub Actions presents its OIDC token.
+
+[service_account]
+email = "ga4-report-pull@diyaccounting-ga4.iam.gserviceaccount.com"
+
+# Google APIs the analytics scripts and the YouTube quota project need enabled on the GA4
+# project, applied by infra/google/gcp/gcp-enable-apis.js. Service Usage itself is enabled on every
+# project by default and is what enables the rest. iap.googleapis.com is here for its brands
+# resource (infra/google/gcp/google-oauth-assert.js), not for Identity-Aware Proxy itself.
+[apis]
+services = [
+  "serviceusage.googleapis.com",
+  "cloudresourcemanager.googleapis.com",
+  "analyticsadmin.googleapis.com",
+  "analyticsdata.googleapis.com",
+  "cloudbilling.googleapis.com",
+  "billingbudgets.googleapis.com",
+  "bigquery.googleapis.com",
+  "bigquerydatatransfer.googleapis.com",
+  "youtube.googleapis.com",
+  # YouTube Analytics (traffic sources, watch time, end-screen clicks) for the token that scripts/youtube-upload.js holds.
+  "youtubeanalytics.googleapis.com",
+  "googleads.googleapis.com",
+  # Data Manager (infra/google/ads/ads-conversions-upload.js): events:ingest for paid conversions.
+  "datamanager.googleapis.com",
+  "iap.googleapis.com",
+  "apikeys.googleapis.com",
+  # Workload identity federation (infra/google/gcp/gcp-identity-sync.js): the pool and providers live in
+  # the IAM API, the federated token exchange in STS, and service-account impersonation in
+  # IAM Credentials. Without iam.googleapis.com the pool read answers 403 "API has not been used".
+  "iam.googleapis.com",
+  "iamcredentials.googleapis.com",
+  "sts.googleapis.com",
+  # Search Console, Site Verification and CrUX APIs for the SEO checks (SEO1a). Without them each call
+  # answers 403 SERVICE_DISABLED.
+  "searchconsole.googleapis.com",
+  "siteverification.googleapis.com",
+  "chromeuxreport.googleapis.com",
+]
+
+# Google APIs enabled on the project that hosts the sign-in OAuth client (its number leads the
+# client id in infra/google/gcp/oauth.toml). Drive and Picker serve the browser-only Drive store on
+# the diya-gl pages and the Submit activity pages; API Keys hosts the restricted Picker key
+# declared in infra/google/gcp/api-keys.toml.
+[[apis.other_projects]]
+project_id = "diy-accounting-submit"
+services = [
+  "serviceusage.googleapis.com",
+  "apikeys.googleapis.com",
+  "drive.googleapis.com",
+  "picker.googleapis.com",
+  # The brands lookup in google-oauth-assert.js is checked against the project named in its URL.
+  "iap.googleapis.com",
+]
+
+# The billing budget infra/google/gcp/gcp-billing-assert.js reuses (it was created by hand on the
+# billing account) rather than duplicating, adding whichever alert threshold is missing.
+[budget]
+display_name = "diyaccounting-ga4 monthly budget"
+amount = "10"
+currency = "GBP"
+thresholds = [0.5, 0.9, 1.0]
+
+# GA4 Analytics Admin API access bindings (accounts/*/accessBindings). Account 1035014 is
+# "DIY Accounting" (see infra/google/ga4/analytics.toml), holding property 523400333 (live, what
+# ga4ReportPull.js queries) and the trashed property 395628828. A binding at account level
+# covers every property under the account, which is what was granted: admin on the account,
+# not a binding scoped to one property.
+#
+# One entry per (account_id, user) pair, with the full set of roles that user should hold on
+# that account. To revoke a role, remove it from this list; to stop tracking a user on an
+# account entirely, delete its entry. The script then leaves that user's live grants alone
+# instead of removing them, so an intentional revoke edits the roles list rather than deleting
+# the entry.
+[[ga4.account_bindings]]
+account_id = "1035014" # GA4 account "DIY Accounting"
+user = "ga4-report-pull@diyaccounting-ga4.iam.gserviceaccount.com"
+roles = ["predefinedRoles/admin"]
+
+# GCP Resource Manager IAM bindings on project diyaccounting-ga4, which hosts the GA4 BigQuery
+# event export dataset analytics_523400333 (ga4EventExportPull.js's GA4_BIGQUERY_PROJECT_ID and
+# GA4_BIGQUERY_DATASET_ID). Owner lets the service account manage the BigQuery link and export
+# config from the GCP side; bigquery.jobUser lets ga4EventExportPull.js run the query jobs that
+# read the daily export tables (Owner already carries this, the role is listed explicitly in
+# case Owner is ever narrowed).
+#
+# One entry per (project_id, member) pair, with the full set of roles that member should hold
+# on that project. To revoke a role, remove it from this list; to stop tracking a member on a
+# project entirely, delete its entry. The script then leaves that member's live grants alone
+# instead of removing them, so an intentional revoke edits the roles list rather than deleting
+# the entry.
+[[gcp.project_bindings]]
+project_id = "diyaccounting-ga4"
+member = "serviceAccount:ga4-report-pull@diyaccounting-ga4.iam.gserviceaccount.com"
+roles = ["roles/owner", "roles/bigquery.jobUser"]
+
+# The same service account on diy-accounting-submit, the sign-in client's project, narrowed to
+# what the scripts do there:
+#   roles/viewer                        reads the project's IAM policy (google-roles-apply.js) and its
+#                                       Auth Platform brand (google-oauth-assert.js)
+#   roles/serviceusage.serviceUsageAdmin  enables the APIs listed under [[apis.other_projects]]
+#   roles/serviceusage.apiKeysAdmin     creates and restricts the key in api-keys.toml
+# Applying this entry needs setIamPolicy on the project, which the service account does not yet
+# hold: a project owner grants these three roles to it once.
+[[gcp.project_bindings]]
+project_id = "diy-accounting-submit"
+member = "serviceAccount:ga4-report-pull@diyaccounting-ga4.iam.gserviceaccount.com"
+roles = ["roles/viewer", "roles/serviceusage.serviceUsageAdmin", "roles/serviceusage.apiKeysAdmin"]

@@ -1,0 +1,219 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-67 Apply Google Cloud / GA4 infrastructure
+# - **Use when:** Google Cloud or GA4 infrastructure must be planned or applied from its declared state.
+# - **Does:** google-apply.yml runs the infra/google/** scripts in dependency order. The order is API enablement, workload identity, IAM roles, billing, GA4, the GA4-in-BigQuery dataset, Search Console verification, then the OAuth client check. It plans on a manual dispatch with apply false and applies on a push to main or a manual dispatch with apply true.
+# - **Run:** `gh workflow run google-apply.yml -f apply=<true|false>`
+# - **Entry:** `.github/workflows/google-apply.yml`
+# - **Files:** .github/workflows/google-apply.yml
+# - **Keywords:** google cloud apply, ga4 infrastructure, workload identity, bigquery dataset, oauth client check
+# - **Related:** OPS-42
+# @end-capability
+
+name: google apply
+run-name: "google apply (${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apply)) && 'apply' || 'plan' }}) from ${{ github.ref_name }}"
+
+concurrency:
+  group: google-apply-${{ github.ref }}
+  cancel-in-progress: false
+
+# Every run step pipes through tee; without an explicit bash shell GitHub runs `bash -e` and the
+# pipe masks a failing script, which is how a failed identity sync once reported success.
+defaults:
+  run:
+    shell: bash
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Apply the difference (true) or plan only (false)"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches:
+      - 'main'
+    paths:
+      - 'infra/google/**'
+      - '.github/workflows/google-apply.yml'
+
+env:
+  AWS_REGION: 'eu-west-2'
+  # A dispatch with apply=false plans; push and a dispatch with apply=true apply. Every run is
+  # on the prod environment, so none runs for a pull request.
+  GOOGLE_APPLY: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apply)) && 'true' || 'false' }}
+
+jobs:
+  google-apply:
+    name: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apply)) && 'apply' || 'plan' }}
+    runs-on: ubuntu-24.04
+    environment: prod
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+
+      - name: Configure AWS role via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-chaining: false
+          audience: sts.amazonaws.com
+          role-skip-session-tagging: true
+          output-credentials: true
+          retry-max-attempts: 3
+
+      - name: Assume AWS deployment role
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6
+        with:
+          role-to-assume: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-chaining: true
+          audience: sts.amazonaws.com
+          role-skip-session-tagging: true
+          output-credentials: true
+          retry-max-attempts: 3
+
+      # Federated: the workflow's own OIDC token, exchanged through the pool
+      # infra/google/gcp/identity.toml declares, leaves application default credentials for
+      # every Google step below. The AWS chain above stays for ga4-sync's GitHub-variable write.
+      - name: Read the GitHub provider from infra/google/gcp/identity.toml
+        id: identity
+        run: |
+          node -e '
+            const TOML = require("@iarna/toml");
+            const fs = require("node:fs");
+            const c = TOML.parse(fs.readFileSync("infra/google/gcp/identity.toml", "utf-8"));
+            const provider = c.workload_identity_pool.provider.find((p) => p.type === "oidc");
+            console.log(`provider=projects/${c.project.number}/locations/global/workloadIdentityPools/${c.workload_identity_pool.id}/providers/${provider.id}`);
+            console.log(`service-account=${c.service_account.email}`);
+          ' | tee -a "$GITHUB_OUTPUT"
+
+      - name: Authenticate to Google by federation
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ steps.identity.outputs.provider }}
+          service_account: ${{ steps.identity.outputs.service-account }}
+
+      # Steps run in dependency order: APIs, then identity (the workload identity pool and its
+      # bindings), then IAM roles, then billing, then GA4, then the GA4-in-BigQuery dataset,
+      # then the OAuth clients. The YouTube credential check runs on its own schedule
+      # (.github/workflows/youtube-check.yml), not here.
+
+      - name: Read-only inventory
+        run: node infra/google/gcp/google-inventory.js 2>&1 | tee google-inventory.log
+
+      - name: Enable the Google APIs the scripts need
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/gcp/gcp-enable-apis.js 2>&1 | tee gcp-enable-apis.log
+          else
+            node infra/google/gcp/gcp-enable-apis.js --apply 2>&1 | tee gcp-enable-apis.log
+          fi
+
+      - name: Run gcp-identity-sync
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/gcp/gcp-identity-sync.js 2>&1 | tee gcp-identity-sync.log
+          else
+            node infra/google/gcp/gcp-identity-sync.js --apply 2>&1 | tee gcp-identity-sync.log
+          fi
+
+      - name: Run google-roles-apply
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/gcp/google-roles-apply.js 2>&1 | tee google-roles-apply.log
+          else
+            node infra/google/gcp/google-roles-apply.js --apply 2>&1 | tee google-roles-apply.log
+          fi
+
+      # The restricted Drive Picker key (infra/google/gcp/api-keys.toml). The key string goes only
+      # into a repository variable, never a log; a token that cannot manage variables yields a
+      # finding, not a failure.
+      - name: Run google-api-keys
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/gcp/google-api-keys.js 2>&1 | tee google-api-keys.log
+          else
+            node infra/google/gcp/google-api-keys.js --apply 2>&1 | tee google-api-keys.log
+          fi
+
+      - name: Run gcp-billing-assert
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/gcp/gcp-billing-assert.js 2>&1 | tee gcp-billing-assert.log
+          else
+            node infra/google/gcp/gcp-billing-assert.js --apply 2>&1 | tee gcp-billing-assert.log
+          fi
+
+      - name: Run ga4-sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/ga4/ga4-sync.js 2>&1 | tee ga4-sync.log
+          else
+            node infra/google/ga4/ga4-sync.js --apply 2>&1 | tee ga4-sync.log
+          fi
+
+      - name: Run ga4-bigquery-sync
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/ga4/ga4-bigquery-sync.js 2>&1 | tee ga4-bigquery-sync.log
+          else
+            node infra/google/ga4/ga4-bigquery-sync.js --apply 2>&1 | tee ga4-bigquery-sync.log
+          fi
+
+      # Verifies the Search Console domain properties in infra/google/searchconsole/searchconsole.toml.
+      # Verification needs the DNS_CNAME records in DNS; until they exist an apply reports the
+      # domains as unverified and exits zero, so the step never fails a merge for a record that
+      # lands later.
+      - name: Run searchconsole-sync
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/searchconsole/searchconsole-sync.js 2>&1 | tee searchconsole-sync.log
+          else
+            node infra/google/searchconsole/searchconsole-sync.js --apply 2>&1 | tee searchconsole-sync.log
+          fi
+
+      # Read-only: checks infra/google/gcp/oauth.toml against Cognito, Secrets Manager and the
+      # Google Auth Platform brand, the same on a plan and on an apply. Nothing to apply.
+      - name: Run google-oauth-assert
+        run: node infra/google/gcp/google-oauth-assert.js 2>&1 | tee google-oauth-assert.log
+
+      # Plans (or applies) infra/google/ads/ads.toml against the Google Ads account. Reads its
+      # OAuth client and refresh-token secrets from Secrets Manager through the AWS chain above
+      # only — it needs no Google federated credentials, since the Ads API takes its own OAuth
+      # user token rather than a Google Cloud REST call.
+      - name: Plan the Google Ads account
+        run: |
+          if [ "$GOOGLE_APPLY" != "true" ]; then
+            node infra/google/ads/ads-sync.js 2>&1 | tee ads-sync.log
+          else
+            node infra/google/ads/ads-sync.js --apply 2>&1 | tee ads-sync.log
+          fi
+
+      - name: Generate step summary
+        if: always()
+        run: |
+          echo "# Google apply ($([ "$GOOGLE_APPLY" = "true" ] && echo apply || echo plan))" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          for log in google-inventory.log gcp-enable-apis.log gcp-identity-sync.log google-roles-apply.log google-api-keys.log gcp-billing-assert.log ga4-sync.log ga4-bigquery-sync.log searchconsole-sync.log google-oauth-assert.log ads-sync.log; do
+            if [ -f "$log" ]; then
+              echo "## $log" >> "$GITHUB_STEP_SUMMARY"
+              echo '```' >> "$GITHUB_STEP_SUMMARY"
+              cat "$log" >> "$GITHUB_STEP_SUMMARY"
+              echo '```' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done

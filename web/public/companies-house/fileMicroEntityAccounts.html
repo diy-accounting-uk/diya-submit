@@ -1,0 +1,1500 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>File Micro-entity Accounts - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/companies-house/fileMicroEntityAccounts.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="../submit.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../">DIY Accounting Submit</a></p>
+      <h1>File micro-entity accounts</h1>
+      <p class="subtitle">File a company's FRS 105 micro-entity annual accounts with Companies House</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" data-companies-house-service="xml-gateway" hidden>
+        <strong>Status: production.</strong> Accounts you file here reach the live Companies House register.
+      </p>
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- Company entry view -->
+      <div
+        id="companyView"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to file with Companies House"
+        data-sign-in-text="Sign in to look up your company and file with Companies House. The filing is made from your account."
+      >
+        <h2>Which company?</h2>
+        <form id="companyForm" novalidate>
+          <div class="form-group">
+            <label for="companyNumber">Company number</label>
+            <p id="companyNumber-hint" class="hint">
+              8 characters, for example 00000001. Do not know it? <a href="companySearch.html">Search Companies House</a>.
+            </p>
+            <input
+              type="text"
+              id="companyNumber"
+              name="companyNumber"
+              class="input--code"
+              required
+              value=""
+              autocomplete="off"
+              aria-describedby="companyNumber-hint"
+              spellcheck="false"
+            />
+          </div>
+          <div id="replacesFiledGroup" class="form-group" hidden>
+            <div class="choice">
+              <input
+                type="checkbox"
+                id="replacesFiledAccounts"
+                name="replacesFiledAccounts"
+                aria-describedby="replacesFiledAccounts-hint"
+              /><label for="replacesFiledAccounts">These accounts replace accounts already filed</label>
+            </div>
+            <p id="replacesFiledAccounts-hint" class="hint">
+              Choose the accounts to revise from those Companies House holds, however they were filed.
+            </p>
+          </div>
+          <button type="submit" id="companyLookupBtn" class="btn">Look up company</button>
+        </form>
+      </div>
+
+      <!-- The accounts on the register, to choose the set a revision replaces -->
+      <div id="registerView" class="form-container" style="display: none">
+        <h2>Which accounts do these revise?</h2>
+        <p>Company <strong id="registerCompanyName"></strong> (<span id="registerCompanyNumber"></span>).</p>
+        <div id="registerSets"></div>
+        <p><a href="#" id="registerBackLink">Change company</a></p>
+      </div>
+
+      <!-- Balance sheet form view -->
+      <div id="formView" class="form-container" style="display: none">
+        <h2>Micro-entity accounts</h2>
+        <p>
+          Company <strong id="formCompanyName"></strong> (<span id="formCompanyNumber"></span>).
+          <span id="changeCompanyLine"><a href="#" id="changeCompanyLink">Change company</a>.</span>
+        </p>
+        <div id="priorYearNote" class="outcome" role="status" hidden></div>
+        <div id="revisionBanner" class="outcome" role="note" hidden>
+          <p><strong>You are revising the accounts filed at Companies House</strong></p>
+          <p>The original accounts stay on the public register, and the revised accounts are filed beside them.</p>
+        </div>
+        <div id="booksImport"></div>
+        <form id="accountsForm" novalidate>
+          <section id="revisionSection" class="form-section" hidden>
+            <h3>The revision</h3>
+            <p>A revision corrects what was wrong with the original accounts, and what has to change because of it, and nothing else.</p>
+            <p>The directors must deliver the revised accounts to Companies House within 28 days of approving them.</p>
+            <div id="revisionRegisterNote" class="outcome form-group" role="note" hidden></div>
+            <div class="form-group">
+              <label for="revisionOriginalDate">Date the original accounts were approved</label>
+              <input type="date" id="revisionOriginalDate" name="revisionOriginalDate" readonly />
+            </div>
+            <p id="revisionTexts-hint" class="hint">Companies House prints both texts on the revised accounts, on the public register.</p>
+            <div class="form-group">
+              <label for="revisionNonCompliance">What was wrong with the original accounts?</label>
+              <textarea
+                id="revisionNonCompliance"
+                name="revisionNonCompliance"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="revisionTexts-hint"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="revisionAmendments">What do the revised accounts change?</label>
+              <textarea
+                id="revisionAmendments"
+                name="revisionAmendments"
+                rows="4"
+                maxlength="2000"
+                aria-describedby="revisionTexts-hint"
+              ></textarea>
+            </div>
+            <p id="revisionAccountantsNote" class="hint" hidden>
+              The accounts filed have an accountants' report this page could not read. Enter the accountants' report again below.
+            </p>
+            <p id="revisionNotesNote" class="hint" hidden></p>
+            <div id="revisionDownloads"></div>
+          </section>
+          <section id="documentLanguageSection" class="form-section" hidden>
+            <h3>Language of the accounts</h3>
+            <p id="documentLanguage-hint" class="hint">
+              The company's registered office is in Wales, so it can deliver its accounts in Welsh. Companies House gets them translated
+              into English for the register. The page language does not change this choice. Companies House sends its answer in English.
+            </p>
+            <div class="form-group">
+              <div class="choice">
+                <input
+                  type="radio"
+                  id="documentLanguageEn"
+                  name="documentLanguage"
+                  value="en"
+                  checked
+                  aria-describedby="documentLanguage-hint"
+                /><label for="documentLanguageEn">English</label>
+              </div>
+              <div class="choice">
+                <input
+                  type="radio"
+                  id="documentLanguageCy"
+                  name="documentLanguage"
+                  value="cy"
+                  aria-describedby="documentLanguage-hint"
+                /><label for="documentLanguageCy">Welsh (Cymraeg)</label>
+              </div>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3>Period</h3>
+            <div class="form-group">
+              <label for="periodStart">Period start</label>
+              <input type="date" id="periodStart" name="periodStart" required />
+            </div>
+            <div class="form-group">
+              <label for="periodEnd">Period end</label>
+              <input type="date" id="periodEnd" name="periodEnd" required />
+            </div>
+          </section>
+          <section class="form-section">
+            <h3>Registered office</h3>
+            <p id="officeHint" class="hint">Filled in from the company's record at Companies House. Change a part to correct it.</p>
+            <div class="form-group">
+              <label for="officeAddressLine1">Address line 1</label>
+              <input type="text" id="officeAddressLine1" name="officeAddressLine1" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="officeAddressLine2">Address line 2 (optional)</label>
+              <input type="text" id="officeAddressLine2" name="officeAddressLine2" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="officeAddressLine3">Address line 3 (optional)</label>
+              <input type="text" id="officeAddressLine3" name="officeAddressLine3" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="officeCityOrTown">Town or city</label>
+              <input type="text" id="officeCityOrTown" name="officeCityOrTown" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="officeCountyRegion">County or region (optional)</label>
+              <input type="text" id="officeCountyRegion" name="officeCountyRegion" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="officePostalCode">Postcode</label>
+              <input type="text" id="officePostalCode" name="officePostalCode" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="officeCountry">Country (optional)</label>
+              <input type="text" id="officeCountry" name="officeCountry" autocomplete="off" />
+            </div>
+            <p id="officeDiffersHint" class="hint" hidden></p>
+          </section>
+          <section class="form-section">
+            <h3>Balance sheet</h3>
+            <p id="ledgerHint1" class="hint">
+              Whole pounds. For example, £600 or £1,200. Both years are needed, unless these are the company's first accounts.
+            </p>
+            <p id="firstAccountsLine" class="hint" aria-live="polite"></p>
+            <table id="balanceSheetLedger" class="ledger">
+              <thead>
+                <tr>
+                  <th scope="col">Line</th>
+                  <th scope="col" class="ledger__figure">This year (£)</th>
+                  <th scope="col" class="ledger__figure ledger__prior">Prior year (£)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Called up share capital not paid (optional)</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentCalledUpShareCapitalNotPaid" class="visually-hidden"
+                      >Called up share capital not paid, this year</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCalledUpShareCapitalNotPaid"
+                        name="currentCalledUpShareCapitalNotPaid"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorCalledUpShareCapitalNotPaid" class="visually-hidden"
+                      >Called up share capital not paid, last year</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCalledUpShareCapitalNotPaid"
+                        name="priorCalledUpShareCapitalNotPaid"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Fixed assets</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentFixedAssets" class="visually-hidden">Fixed assets, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentFixedAssets"
+                        name="currentFixedAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter fixed assets for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorFixedAssets" class="visually-hidden">Fixed assets, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorFixedAssets"
+                        name="priorFixedAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter fixed assets for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Current assets</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentCurrentAssets" class="visually-hidden">Current assets, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCurrentAssets"
+                        name="currentCurrentAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter current assets for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorCurrentAssets" class="visually-hidden">Current assets, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCurrentAssets"
+                        name="priorCurrentAssets"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter current assets for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Prepayments and accrued income (optional)</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentPrepaymentsAccruedIncome" class="visually-hidden">Prepayments and accrued income, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentPrepaymentsAccruedIncome"
+                        name="currentPrepaymentsAccruedIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorPrepaymentsAccruedIncome" class="visually-hidden">Prepayments and accrued income, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorPrepaymentsAccruedIncome"
+                        name="priorPrepaymentsAccruedIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Creditors: amounts falling due within one year</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentCreditorsWithinOneYear" class="visually-hidden"
+                      >Creditors: amounts falling due within one year, this year</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCreditorsWithinOneYear"
+                        name="currentCreditorsWithinOneYear"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter creditors: amounts falling due within one year for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorCreditorsWithinOneYear" class="visually-hidden"
+                      >Creditors: amounts falling due within one year, last year</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCreditorsWithinOneYear"
+                        name="priorCreditorsWithinOneYear"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter creditors: amounts falling due within one year for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Creditors: amounts falling due after more than one year</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentCreditorsAfterOneYear" class="visually-hidden"
+                      >Creditors: amounts falling due after more than one year, this year</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCreditorsAfterOneYear"
+                        name="currentCreditorsAfterOneYear"
+                        required
+                        value="0"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                        data-required-message="Enter creditors: amounts falling due after more than one year for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorCreditorsAfterOneYear" class="visually-hidden"
+                      >Creditors: amounts falling due after more than one year, last year</label
+                    >
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCreditorsAfterOneYear"
+                        name="priorCreditorsAfterOneYear"
+                        required
+                        value="0"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                        data-required-message="Enter creditors: amounts falling due after more than one year for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Provisions for liabilities (optional)</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentProvisionsForLiabilities" class="visually-hidden">Provisions for liabilities, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentProvisionsForLiabilities"
+                        name="currentProvisionsForLiabilities"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorProvisionsForLiabilities" class="visually-hidden">Provisions for liabilities, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorProvisionsForLiabilities"
+                        name="priorProvisionsForLiabilities"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Accruals and deferred income (optional)</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentAccrualsDeferredIncome" class="visually-hidden">Accruals and deferred income, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentAccrualsDeferredIncome"
+                        name="currentAccrualsDeferredIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorAccrualsDeferredIncome" class="visually-hidden">Accruals and deferred income, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorAccrualsDeferredIncome"
+                        name="priorAccrualsDeferredIncome"
+                        inputmode="decimal"
+                        data-money="whole-pounds"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Called up share capital</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentCalledUpShareCapital" class="visually-hidden">Called up share capital, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCalledUpShareCapital"
+                        name="currentCalledUpShareCapital"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter called up share capital for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorCalledUpShareCapital" class="visually-hidden">Called up share capital, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCalledUpShareCapital"
+                        name="priorCalledUpShareCapital"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter called up share capital for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Profit and loss account</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentProfitAndLossAccount" class="visually-hidden">Profit and loss account, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentProfitAndLossAccount"
+                        name="currentProfitAndLossAccount"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter profit and loss account for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorProfitAndLossAccount" class="visually-hidden">Profit and loss account, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorProfitAndLossAccount"
+                        name="priorProfitAndLossAccount"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter profit and loss account for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Capital and reserves</th>
+                  <td class="ledger__figure" data-column="This year">
+                    <label for="currentCapitalAndReserves" class="visually-hidden">Capital and reserves, this year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="currentCapitalAndReserves"
+                        name="currentCapitalAndReserves"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter capital and reserves for this year"
+                      />
+                    </div>
+                  </td>
+                  <td class="ledger__figure ledger__prior" data-column="Prior year">
+                    <label for="priorCapitalAndReserves" class="visually-hidden">Capital and reserves, last year</label>
+                    <div class="input-prefix input-prefix--amount">
+                      <span class="prefix" aria-hidden="true">£</span
+                      ><input
+                        aria-describedby="ledgerHint1"
+                        type="text"
+                        id="priorCapitalAndReserves"
+                        name="priorCapitalAndReserves"
+                        required
+                        inputmode="decimal"
+                        value="0"
+                        data-money="whole-pounds"
+                        data-required-message="Enter capital and reserves for last year"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p id="yearTotals" class="hint"></p>
+          </section>
+          <section class="form-section">
+            <h3>Employees and director</h3>
+            <div class="form-group">
+              <label for="averageEmployees">Average number of employees during the period</label>
+              <input type="number" id="averageEmployees" name="averageEmployees" required step="1" min="0" value="0" />
+            </div>
+            <div class="form-group" id="averageEmployeesPriorYearGroup">
+              <label for="averageEmployeesPriorYear">Average number of employees in the previous period</label>
+              <input type="number" id="averageEmployeesPriorYear" name="averageEmployeesPriorYear" step="any" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="directorName">Director approving the balance sheet</label>
+              <input type="text" id="directorName" name="directorName" required />
+            </div>
+            <div class="form-group">
+              <label for="directorDateApproved">Date approved</label>
+              <input type="date" id="directorDateApproved" name="directorDateApproved" required />
+              <p id="revisionLateNote" class="hint" hidden>
+                The date approved is more than 28 days ago. Deliver the revised accounts now: the law gives the directors 28 days from
+                approving them.
+              </p>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3>Dormant company</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="dormant" name="dormant" aria-describedby="dormant-hint" /><label for="dormant"
+                  >The company was dormant throughout the period</label
+                >
+              </div>
+              <p id="dormant-hint" class="hint">
+                Under the Companies Act 2006 a company is dormant when it had no significant accounting transaction in the period. Filing
+                fees to Companies House and shares allotted on incorporation do not count as significant. Its profit and loss account must
+                end the period where it began.
+              </p>
+            </div>
+            <div id="dormantFields" style="display: none">
+              <div class="form-group">
+                <label for="dormantTradingStatus">Trading history</label>
+                <select id="dormantTradingStatus" name="dormantTradingStatus">
+                  <option value="neverTraded">The company has never traded</option>
+                  <option value="noLongerTrading">The company traded in the past and no longer trades</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="shareClass">Share class</label>
+                <select id="shareClass" name="shareClass">
+                  <option value="ordinaryShares">Ordinary</option>
+                  <option value="preferenceShares">Preference</option>
+                  <option value="deferredShares">Deferred</option>
+                  <option value="otherShares">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nominalValue">Nominal value of each share, in pounds</label>
+                <div class="input-prefix">
+                  <span class="prefix">£</span>
+                  <input type="text" id="nominalValue" name="nominalValue" inputmode="decimal" aria-describedby="nominalValue-hint" />
+                </div>
+                <p id="nominalValue-hint" class="hint">
+                  For example, 1 or 0.01. The called up share capital divided by this is the number of shares.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3>Accountants' report</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input
+                  type="checkbox"
+                  id="includeAccountantsReport"
+                  name="includeAccountantsReport"
+                  aria-describedby="includeAccountantsReport-hint"
+                /><label for="includeAccountantsReport">An accountant compiled these accounts</label>
+              </div>
+              <p id="includeAccountantsReport-hint" class="hint">
+                The accounts gain a page for the accountants' report, and Companies House sees them as exempt from audit with an
+                accountants' report.
+              </p>
+            </div>
+            <div id="accountantsReportFields" style="display: none">
+              <div class="form-group">
+                <label for="accountantsName">Name of the accountancy firm</label>
+                <input type="text" id="accountantsName" name="accountantsName" />
+              </div>
+              <div class="form-group">
+                <label for="accountantsStatement">Statement of the scope of the report</label>
+                <textarea id="accountantsStatement" name="accountantsStatement" rows="6">
+In accordance with your instructions, we have compiled these unaudited financial statements from the accounting records and from information and explanations you have given us.</textarea>
+              </div>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3>Advances to the director</h3>
+            <p class="hint">
+              Fill this in when the director owed the company money during the year. Section 413 of the Companies Act 2006 requires the
+              note. It names the director approving the accounts.
+            </p>
+            <div class="directors-advance-row">
+              <div class="form-group">
+                <label for="directorsAdvanceTerms">Interest rate and main conditions of the advance</label>
+                <input
+                  type="text"
+                  id="directorsAdvanceTerms"
+                  data-advance-field="terms"
+                  name="directorsAdvanceTerms"
+                  aria-describedby="directorsAdvanceTerms-hint"
+                />
+                <p id="directorsAdvanceTerms-hint" class="hint">
+                  This is a common arrangement. Change it to the terms the company and the director agreed: the interest rate, any security,
+                  and when the advance is repaid.
+                  <a href="https://www.legislation.gov.uk/ukpga/2006/46/section/413" target="_blank" rel="noopener">Section 413</a> needs
+                  all three.
+                </p>
+              </div>
+              <p id="ledgerHintAdvances" class="hint">Whole pounds. For example, £600 or £1,200.</p>
+              <table class="ledger ledger--one-year">
+                <thead>
+                  <tr>
+                    <th scope="col">Line</th>
+                    <th scope="col" class="ledger__figure">Amount (£)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Owed by the director at the start of the year</th>
+                    <td class="ledger__figure">
+                      <label for="directorsAdvanceAtStart" class="visually-hidden">Owed by the director at the start of the year</label>
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceAtStart"
+                          data-advance-field="balanceAtStart"
+                          name="directorsAdvanceAtStart"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Advanced to the director in the year</th>
+                    <td class="ledger__figure">
+                      <label for="directorsAdvanceMade" class="visually-hidden">Advanced to the director in the year</label>
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceMade"
+                          data-advance-field="advanced"
+                          name="directorsAdvanceMade"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Repaid by the director in the year</th>
+                    <td class="ledger__figure">
+                      <label for="directorsAdvanceRepaid" class="visually-hidden">Repaid by the director in the year</label>
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceRepaid"
+                          data-advance-field="repaid"
+                          name="directorsAdvanceRepaid"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Written off in the year</th>
+                    <td class="ledger__figure">
+                      <label for="directorsAdvanceWrittenOff" class="visually-hidden">Written off in the year</label>
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceWrittenOff"
+                          data-advance-field="writtenOff"
+                          name="directorsAdvanceWrittenOff"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Waived in the year</th>
+                    <td class="ledger__figure">
+                      <label for="directorsAdvanceWaived" class="visually-hidden">Waived in the year</label>
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceWaived"
+                          data-advance-field="waived"
+                          name="directorsAdvanceWaived"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Owed by the director at the end of the year</th>
+                    <td class="ledger__figure">
+                      <label for="directorsAdvanceAtEnd" class="visually-hidden">Owed by the director at the end of the year</label>
+                      <div class="input-prefix input-prefix--amount">
+                        <span class="prefix" aria-hidden="true">£</span
+                        ><input
+                          aria-describedby="ledgerHintAdvances"
+                          type="text"
+                          id="directorsAdvanceAtEnd"
+                          data-advance-field="balanceAtEnd"
+                          name="directorsAdvanceAtEnd"
+                          inputmode="decimal"
+                          data-money="whole-pounds"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="hint advances-from-records">
+                Filling the form from your records leaves the amounts written off or waived and the guarantee empty. Type them when there
+                are any.
+              </p>
+              <details class="directors-guarantee">
+                <summary>Guarantees given for the director (optional)</summary>
+                <p class="hint">
+                  Section 413 asks for the main terms, the maximum liability and any amount the company paid in fulfilling it.
+                </p>
+                <div class="directors-guarantee-items">
+                  <div class="directors-guarantee-item">
+                    <div class="form-group">
+                      <label for="directorsGuaranteeTerms">Main terms of the guarantee</label>
+                      <input type="text" id="directorsGuaranteeTerms" data-guarantee-field="terms" name="directorsGuaranteeTerms" />
+                    </div>
+                    <table class="ledger ledger--one-year">
+                      <thead>
+                        <tr>
+                          <th scope="col">Line</th>
+                          <th scope="col" class="ledger__figure">Amount (£)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">Maximum liability under the guarantee</th>
+                          <td class="ledger__figure">
+                            <label for="directorsGuaranteeMaximum" class="visually-hidden">Maximum liability under the guarantee</label>
+                            <div class="input-prefix input-prefix--amount">
+                              <span class="prefix" aria-hidden="true">£</span
+                              ><input
+                                aria-describedby="ledgerHintAdvances"
+                                type="text"
+                                id="directorsGuaranteeMaximum"
+                                data-guarantee-field="maximumLiability"
+                                name="directorsGuaranteeMaximum"
+                                inputmode="decimal"
+                                data-money="whole-pounds"
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Paid in fulfilling the guarantee in the year</th>
+                          <td class="ledger__figure">
+                            <label for="directorsGuaranteePaid" class="visually-hidden">Paid in fulfilling the guarantee in the year</label>
+                            <div class="input-prefix input-prefix--amount">
+                              <span class="prefix" aria-hidden="true">£</span
+                              ><input
+                                aria-describedby="ledgerHintAdvances"
+                                type="text"
+                                id="directorsGuaranteePaid"
+                                data-guarantee-field="amountPaid"
+                                name="directorsGuaranteePaid"
+                                inputmode="decimal"
+                                data-money="whole-pounds"
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <button type="button" class="secondary-button directors-guarantee-add">Add another guarantee</button>
+              </details>
+            </div>
+          </section>
+          <section class="form-section" id="commitmentsSection">
+            <h3>Commitments, guarantees and contingencies</h3>
+            <p class="hint">
+              Fill in only what the company has, and leave the rest empty. Each is something not in the balance sheet at the end of the
+              year: describe it and give its total.
+            </p>
+            <p id="ledgerHintCommitments" class="hint">Whole pounds. For example, £600 or £1,200.</p>
+            <div class="commitment-kind" data-commitment-kind="financialCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsFinancialDescription">Financial commitments not included in the balance sheet</label>
+                    <textarea
+                      id="commitmentsFinancialDescription"
+                      name="commitmentsFinancialDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Financial commitment, amount</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsFinancialAmount" class="visually-hidden">Financial commitment, amount</label>
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsFinancialAmount"
+                              name="commitmentsFinancialAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">Add another financial commitment</button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="capitalCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsCapitalDescription">Capital commitments not included in the balance sheet</label>
+                    <textarea
+                      id="commitmentsCapitalDescription"
+                      name="commitmentsCapitalDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Capital commitment, amount</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsCapitalAmount" class="visually-hidden">Capital commitment, amount</label>
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsCapitalAmount"
+                              name="commitmentsCapitalAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">Add another capital commitment</button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="pensionCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsPensionDescription">Pension commitments not included in the balance sheet</label>
+                    <textarea
+                      id="commitmentsPensionDescription"
+                      name="commitmentsPensionDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Pension commitment, amount</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsPensionAmount" class="visually-hidden">Pension commitment, amount</label>
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsPensionAmount"
+                              name="commitmentsPensionAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">Add another pension commitment</button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="groupUndertakingCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsGroupDescription">Commitments to group undertakings</label>
+                    <textarea
+                      id="commitmentsGroupDescription"
+                      name="commitmentsGroupDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Commitment to a group undertaking, amount</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsGroupAmount" class="visually-hidden">Commitment to a group undertaking, amount</label>
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsGroupAmount"
+                              name="commitmentsGroupAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">Add another commitment to a group undertaking</button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="participatingInterestCommitments">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsParticipatingDescription"
+                      >Commitments to undertakings in which the company has a participating interest</label
+                    >
+                    <textarea
+                      id="commitmentsParticipatingDescription"
+                      name="commitmentsParticipatingDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Commitment to an undertaking with a participating interest, amount</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsParticipatingAmount" class="visually-hidden"
+                            >Commitment to an undertaking with a participating interest, amount</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsParticipatingAmount"
+                              name="commitmentsParticipatingAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">
+                Add another commitment to an undertaking with a participating interest
+              </button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="guarantees">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsGuaranteesDescription">Guarantees given by the company</label>
+                    <textarea
+                      id="commitmentsGuaranteesDescription"
+                      name="commitmentsGuaranteesDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Guarantee, amount</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsGuaranteesAmount" class="visually-hidden">Guarantee, amount</label>
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsGuaranteesAmount"
+                              name="commitmentsGuaranteesAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">Add another guarantee given by the company</button>
+            </div>
+            <div class="commitment-kind" data-commitment-kind="contingencies">
+              <div class="commitment-items">
+                <div class="commitment-item">
+                  <div class="form-group">
+                    <label for="commitmentsContingenciesDescription">Contingent liabilities</label>
+                    <textarea
+                      id="commitmentsContingenciesDescription"
+                      name="commitmentsContingenciesDescription"
+                      rows="2"
+                      data-commitment-field="description"
+                    ></textarea>
+                  </div>
+                  <table class="ledger ledger--one-year">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Contingent liability, amount when it can be estimated</th>
+                        <td class="ledger__figure">
+                          <label for="commitmentsContingenciesAmount" class="visually-hidden"
+                            >Contingent liability, amount when it can be estimated</label
+                          >
+                          <div class="input-prefix input-prefix--amount">
+                            <span class="prefix" aria-hidden="true">£</span
+                            ><input
+                              aria-describedby="ledgerHintCommitments"
+                              type="text"
+                              id="commitmentsContingenciesAmount"
+                              name="commitmentsContingenciesAmount"
+                              inputmode="decimal"
+                              data-money="whole-pounds"
+                              data-commitment-field="amount"
+                            />
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <button type="button" class="secondary-button commitment-add">Add another contingent liability</button>
+            </div>
+            <div class="form-group">
+              <label for="commitmentsSecurityGiven">Security the company gave for them</label>
+              <textarea
+                id="commitmentsSecurityGiven"
+                name="commitmentsSecurityGiven"
+                rows="2"
+                aria-describedby="commitmentsSecurityGiven-hint"
+              ></textarea>
+              <p id="commitmentsSecurityGiven-hint" class="hint">
+                The nature and form of any security, such as a charge over the company's property.
+              </p>
+            </div>
+            <div class="form-group">
+              <label for="commitmentsOffBalanceSheet">Off-balance sheet arrangements</label>
+              <textarea
+                id="commitmentsOffBalanceSheet"
+                name="commitmentsOffBalanceSheet"
+                rows="2"
+                aria-describedby="commitmentsOffBalanceSheet-hint"
+              ></textarea>
+              <p id="commitmentsOffBalanceSheet-hint" class="hint">
+                Arrangements the balance sheet does not show, such as an asset held for the company by another party: their nature and
+                purpose, and their effect on the company.
+              </p>
+            </div>
+          </section>
+          <section class="form-section" id="goingConcernSection">
+            <h3>Going concern</h3>
+            <p id="goingConcernQuestion">
+              Can the company keep going for at least 12 months from the day the directors approve these accounts? The accounts state the
+              director's answer.
+            </p>
+            <div role="radiogroup" aria-labelledby="goingConcernQuestion">
+              <div class="form-group">
+                <div class="choice">
+                  <input type="radio" id="goingConcernBasisYes" name="goingConcernBasis" value="going-concern" /><label
+                    for="goingConcernBasisYes"
+                    >Yes. The accounts are prepared on the going concern basis.</label
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="choice">
+                  <input type="radio" id="goingConcernBasisUncertain" name="goingConcernBasis" value="material-uncertainty" /><label
+                    for="goingConcernBasisUncertain"
+                    >There is a material uncertainty about whether it can. The accounts are still prepared on the going concern basis, and
+                    describe the uncertainty.</label
+                  >
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="choice">
+                  <input type="radio" id="goingConcernBasisNot" name="goingConcernBasis" value="not-going-concern" /><label
+                    for="goingConcernBasisNot"
+                    >No. The directors do not regard the company as a going concern, and the accounts are prepared on another basis. Say why
+                    in the going concern statement, and give that basis in the box Basis of preparation instead of going concern.</label
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="goingConcernStatement">Going concern statement</label>
+              <textarea
+                id="goingConcernStatement"
+                name="goingConcernStatement"
+                rows="3"
+                aria-describedby="goingConcernStatement-hint"
+              ></textarea>
+              <p id="goingConcernStatement-hint" class="hint">
+                With a material uncertainty, describe it: what might stop the company continuing, and what the directors are doing about it.
+                With No, say why the directors do not regard the company as a going concern. With Yes, you can leave this empty or add the
+                judgements the directors made.
+              </p>
+            </div>
+            <div class="form-group">
+              <label for="goingConcernPreparationBasis">Basis of preparation instead of going concern</label>
+              <textarea
+                id="goingConcernPreparationBasis"
+                name="goingConcernPreparationBasis"
+                rows="3"
+                aria-describedby="goingConcernPreparationBasis-hint"
+              ></textarea>
+              <p id="goingConcernPreparationBasis-hint" class="hint">
+                Only when the company is not a going concern: the basis the accounts are prepared on, for example assets at what they are
+                expected to sell for and liabilities at what will be paid.
+              </p>
+            </div>
+          </section>
+          <section class="form-section">
+            <h3>Statements</h3>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementSection477Exemption" name="statementSection477Exemption" /><label
+                  for="statementSection477Exemption"
+                  id="statementSection477ExemptionLabel"
+                  >The company is entitled to exemption from audit under section 477 of the Companies Act 2006 relating to small
+                  companies.</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementMembersNotRequiredAudit" name="statementMembersNotRequiredAudit" /><label
+                  for="statementMembersNotRequiredAudit"
+                  >The members have not required the company to obtain an audit for the year in question.</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementDirectorsResponsibilities" name="statementDirectorsResponsibilities" /><label
+                  for="statementDirectorsResponsibilities"
+                  >The directors acknowledge their responsibilities for complying with the requirements of the Companies Act 2006 with
+                  respect to accounting records and the preparation of accounts.</label
+                >
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="choice">
+                <input type="checkbox" id="statementMicroEntityProvisions" name="statementMicroEntityProvisions" /><label
+                  for="statementMicroEntityProvisions"
+                  >These accounts have been prepared in accordance with the provisions applicable to companies subject to the small
+                  companies regime and in accordance with the provisions available to micro-entities.</label
+                >
+              </div>
+            </div>
+            <div class="form-group calculated-field">
+              <label for="directorsReportConsistent">Directors' report consistent with the accounts</label>
+              <input
+                type="text"
+                id="directorsReportConsistent"
+                name="directorsReportConsistent"
+                value="Not applicable"
+                readonly
+                aria-describedby="directorsReportConsistent-hint"
+              />
+              <p id="directorsReportConsistent-hint" class="hint">
+                These accounts are unaudited, so this statement does not apply. Nothing is sent.
+              </p>
+            </div>
+          </section>
+
+          <button type="submit" id="previewBtn" class="btn">Preview accounts</button>
+        </form>
+      </div>
+
+      <!-- Preview view -->
+      <div id="previewView" class="results-container" style="display: none">
+        <h2>Preview</h2>
+        <p id="previewIntro">These are the accounts as they will be filed. Nothing has been submitted to Companies House yet.</p>
+        <iframe
+          id="previewRendered"
+          class="accounts-preview-frame"
+          title="The accounts as they will be filed"
+          sandbox="allow-same-origin"
+        ></iframe>
+        <pre id="previewIxbrl" class="ixbrl-preview developer-only-section"></pre>
+        <div class="send-step">
+          <h3>Send to Companies House</h3>
+          <div class="form-group">
+            <label for="companyAuthCode">Company authentication code</label>
+            <p id="companyAuthCode-hint" class="hint">
+              The 6 to 8 character code Companies House issued for this company. Not stored - used only for this filing.
+            </p>
+            <input
+              type="text"
+              id="companyAuthCode"
+              class="input--code"
+              autocomplete="off"
+              name="companyAuthCode"
+              required
+              minlength="6"
+              maxlength="8"
+              aria-describedby="companyAuthCode-hint"
+              spellcheck="false"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore="true"
+            />
+          </div>
+          <div class="form-group">
+            <div class="choice">
+              <input type="checkbox" id="useOwnPresenter" name="useOwnPresenter" aria-controls="ownPresenterFields" /><label
+                for="useOwnPresenter"
+                >File under my own Companies House presenter</label
+              >
+            </div>
+          </div>
+          <div id="ownPresenterFields" class="form-section" hidden>
+            <p id="ownPresenter-hint" class="hint">
+              Micro-entity accounts carry no Companies House fee, so this changes only whose presenter shows on the filing. You need a
+              Companies House presenter id and a presenter authentication code. Submit uses them for this filing only and keeps no copy of
+              either.
+            </p>
+            <div class="form-group">
+              <label for="ownPresenterId">Presenter id</label>
+              <input
+                type="text"
+                id="ownPresenterId"
+                class="input--code"
+                name="ownPresenterId"
+                autocomplete="off"
+                maxlength="32"
+                spellcheck="false"
+                aria-describedby="ownPresenter-hint"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore="true"
+              />
+            </div>
+            <div class="form-group">
+              <label for="ownPresenterCode">Presenter authentication code</label>
+              <input
+                type="password"
+                id="ownPresenterCode"
+                class="input--code"
+                name="ownPresenterCode"
+                autocomplete="new-password"
+                maxlength="32"
+                spellcheck="false"
+                aria-describedby="ownPresenter-hint"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore="true"
+              />
+            </div>
+          </div>
+          <div class="form-group" id="govTestScenarioGroup" style="display: none">
+            <label for="govTestScenario">Gov-Test-Scenario</label>
+            <input type="text" id="govTestScenario" name="govTestScenario" spellcheck="false" />
+          </div>
+          <div id="heldFiling" role="status" aria-live="polite" hidden></div>
+          <div id="submissionCost" class="submission-cost" data-submit-button="submitFilingBtn"></div>
+          <div class="button-group">
+            <button type="button" id="backToFormBtn" class="secondary-button">Back</button>
+            <button type="button" id="submitFilingBtn" class="btn" aria-describedby="submissionCost">Submit to Companies House</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result view -->
+      <div id="resultView" class="results-container" style="display: none">
+        <h2>Filing result</h2>
+        <div id="filingResult"></div>
+        <div id="rejections" style="display: none"></div>
+        <p><a id="filingCopyLink" href="filings.html" style="display: none">See your copy of this filing</a></p>
+        <div class="button-group">
+          <button type="button" id="checkAgainBtn" class="secondary-button" style="display: none">Check again</button>
+          <button type="button" id="startAgainBtn" class="secondary-button" style="display: none">Start a new filing</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../widgets/page-chrome.js"></script>
+    <script src="../lib/env-loader.js"></script>
+    <script src="../lib/companies-house-lane.js"></script>
+    <script src="../lib/companies-house-gateway-poll.js"></script>
+    <script src="../lib/companies-house-rejections.js"></script>
+    <script src="../lib/auth-url-builder.js"></script>
+    <script type="module" src="../submit.js"></script>
+    <script src="../developer-mode.js"></script>
+    <script src="../lib/request-cache.js"></script>
+    <script src="../lib/toml-parser.js"></script>
+    <script src="../lib/money-input.js"></script>
+    <script src="../widgets/entitlement-status.js"></script>
+    <script src="../widgets/submission-cost.js"></script>
+    <script src="../widgets/auth-status.js"></script>
+    <script src="../lib/form-errors.js"></script>
+    <script src="../widgets/status-messages.js"></script>
+    <script src="../widgets/signed-out-panel.js"></script>
+    <script src="../lib/hmrc-display-format.js"></script>
+    <script src="../lib/accounts-form-sections.js"></script>
+    <script src="../lib/long-date.js"></script>
+    <script src="../lib/prior-year-column.js"></script>
+    <script src="../widgets/books-import.js"></script>
+    <script src="../widgets/handoff-arrival.js"></script>
+    <script src="../lib/company-number-from-address.js"></script>
+    <script src="../lib/change-company.js"></script>
+    <script type="module" src="../lib/prior-year-fill.js"></script>
+    <script type="module" src="../lib/accounts-line-detail.js"></script>
+    <script type="module" src="../lib/accounts-page-fields.js"></script>
+    <script src="../lib/stacked-table.js"></script>
+    <script src="../lib/guard-once.js"></script>
+    <script src="fileMicroEntityAccounts.page.js"></script>
+  </body>
+</html>

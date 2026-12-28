@@ -1,0 +1,1024 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-27 Run probe tests against deployed environments
+# - **Use when:** a deployed environment's behaviour must be confirmed after a deploy, outside the full deploy.yml pipeline.
+# - **Does:** probe-test.yml runs end-to-end probe tests against a live ci or prod deployment. It confirms the deployment is working after a deploy, or on demand.
+# - **Run:** `gh workflow run probe-test.yml -f environment-name=<ci|prod>`
+# - **Entry:** `.github/workflows/probe-test.yml`
+# - **Files:** .github/workflows/probe-test.yml
+# - **Keywords:** probe test, end-to-end, deployed environment, post-deploy validation, smoke test
+# - **Related:** OPS-24, OPS-26
+# @end-capability
+
+name: probe-test
+run-name: "probe test of ${{ github.ref_name }}"
+
+# bump 00
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment-name:
+        type: choice
+        description: 'Environment name to use instead of computing from branch, e.g. ci or prod'
+        required: false
+        options:
+          - '(auto)'
+          - 'ci'
+          - 'prod'
+        default: '(auto)'
+      deployment-name:
+        type: string
+        description: 'Deployment name to use instead of computing from branch, e.g. ci-lambdas6 or prod-ea373de'
+        required: false
+        default: ''
+      behaviour-test-suite:
+        type: choice
+        description: 'Behaviour test to run'
+        required: false
+        options:
+          - 'bundleBehaviour'
+          - 'passRedemptionBehaviour'
+          - 'tokenEnforcementBehaviour'
+          - 'tokenRefreshBehaviour'
+          - 'postVatReturnBehaviour'
+          - 'practiceLicenceBehaviour'
+          - 'getVatObligationsBehaviour'
+          - 'getVatLiabilitiesBehaviour'
+          - 'getVatPaymentsBehaviour'
+          - 'getVatPenaltiesBehaviour'
+          - 'itsaBusinessDetailsBehaviour'
+          - 'itsaObligationsBehaviour'
+          - 'itsaSelfEmploymentPeriodBehaviour'
+          - 'itsaUkPropertyPeriodBehaviour'
+          - 'itsaUkPropertyAnnualSubmissionBehaviour'
+          - 'itsaForeignPropertyPeriodBehaviour'
+          - 'itsaForeignPropertyAnnualSubmissionBehaviour'
+          - 'itsaLossesAndClaimsBehaviour'
+          - 'itsaReliefsBehaviour'
+          - 'itsaAnnualSubmissionBehaviour'
+          - 'itsaFinalDeclarationBehaviour'
+          - 'itsaCisDeductionsBehaviour'
+          - 'itsaIncomeBehaviour'
+          - 'getVatReturnBehaviour'
+          - 'postVatReturnFraudPreventionHeadersBehaviour'
+          - 'submitVatBehaviour'
+          - 'authBehaviour'
+          - 'complianceBehaviour'
+          - 'helpBehaviour'
+          - 'vatValidationBehaviour'
+          - 'vatSchemesBehaviour'
+          - 'generatePassActivityBehaviour'
+          - 'paymentBehaviour'
+          - 'companiesHouseBehaviour'
+          - 'commissionJourneysStripeBehaviour'
+          - 'changeRegisteredOfficeBehaviour'
+          - 'changeRegisteredEmailBehaviour'
+          - 'diyaGlSubscriptionBehaviour'
+          - 'diyaGlBehaviour'
+        default: 'submitVatBehaviour'
+      generate-test-reports:
+        type: boolean
+        description: 'Generate test reports, e.g. true (default) or false'
+        required: false
+        default: true
+      skip-cleanup:
+        type: boolean
+        description: 'Keep test user and native auth enabled after test (for manual debugging)'
+        required: false
+        default: false
+      skip-native-auth-disable:
+        type: boolean
+        description: 'Skip disabling native auth after test (caller manages cleanup)'
+        required: false
+        default: false
+      runCompaniesHouseSandboxFiling:
+        description: 'Run the Companies House filing suites that sign in to the real sandbox on ci'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+        required: false
+        default: 'false'
+  workflow_call:
+    inputs:
+      environment-name:
+        type: string
+        description: 'Environment name to use instead of computing from branch, e.g. ci or prod'
+        required: true
+      deployment-name:
+        type: string
+        description: 'Deployment name to use instead of computing from branch, e.g. ci-lambdas6 or prod-ea373de'
+        required: true
+      behaviour-test-suite:
+        type: string
+        description: 'Behaviour test to run, e.g. submitVatBehaviour'
+        required: true
+      generate-test-reports:
+        type: boolean
+        description: 'Generate test reports, e.g. "true" or "false"'
+        required: true
+      skip-cleanup:
+        type: string
+        description: 'Keep test user and native auth enabled after test (for manual debugging)'
+        required: false
+      skip-native-auth-disable:
+        type: boolean
+        description: 'Skip disabling native auth after test (caller manages cleanup)'
+        required: false
+      test-auth-username:
+        type: string
+        description: 'Pre-created test user username (skips user creation if provided)'
+        required: false
+      test-auth-password:
+        type: string
+        description: 'Pre-created test user password (skips user creation if provided)'
+        required: false
+      test-auth-totp-secret:
+        type: string
+        description: 'Pre-created test user TOTP secret (for MFA challenge)'
+        required: false
+      runCompaniesHouseSandboxFiling:
+        type: string
+        description: 'Run the Companies House filing suites that sign in to the real sandbox on ci, e.g. "true" or "false"'
+        required: false
+    secrets:
+      HMRC_SANDBOX_CLIENT_SECRET:
+        required: true
+      COMPANIES_HOUSE_SANDBOX_API_KEY:
+        required: false
+      TEST_COMPANIES_HOUSE_PASSWORD:
+        required: false
+      TEST_COMPANIES_HOUSE_TOTP_SECRET:
+        required: false
+  schedule:
+    # Check for cold starts over the hour using CloudWatch Logs Insights query:
+    #   fields @timestamp, @message
+    #   | sort @timestamp desc
+    #   | filter @message like /REPORT/
+    #   | filter @message like /Init Duration/
+    # Scheduled runs execute the matrix in params.normalise
+    # (see behaviour-test-suites-json). Edit that step to add/remove suites.
+    - cron: '57 */4 * * *'
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: 'eu-west-2'
+
+jobs:
+
+  playwright-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - id: v
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright'].version")" >> "$GITHUB_OUTPUT"
+
+  params:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: "github.event_name=[${{ github.event_name }}]"
+        run: ":"
+      - name: "inputs.behaviour-test-suite=[${{ inputs.behaviour-test-suite }}]"
+        run: ":"
+      - name: "inputs.generate-test-reports=[${{ inputs.generate-test-reports }}]"
+        run: ":"
+      - name: "inputs.environment-name=[${{ inputs.environment-name }}]"
+        run: ":"
+      - name: "inputs.deployment-name=[${{ inputs.deployment-name }}]"
+        run: ":"
+      - name: "inputs.skip-cleanup=[${{ inputs.skip-cleanup }}]"
+        run: ":"
+      - name: "inputs.skip-native-auth-disable=[${{ inputs.skip-native-auth-disable }}]"
+        run: ":"
+      - name: "inputs.runCompaniesHouseSandboxFiling=[${{ inputs.runCompaniesHouseSandboxFiling }}]"
+        run: ":"
+      - name: "inputs.test-auth-username=[${{ inputs.test-auth-username }}]"
+        run: ":"
+      - name: "inputs.test-auth-password=[***]"
+        run: ":"
+      - name: Normalise Params
+        id: normalise
+        shell: bash
+        run: |
+          X='${{ inputs.behaviour-test-suite }}' ; SUITE="${X:-submitVatBehaviour}"
+          echo "behaviour-test-suite=${SUITE}" | tee -a "$GITHUB_OUTPUT"
+          # A direct scheduled run (no suite input) executes a matrix of suites. A workflow_call
+          # keeps the caller's event_name, so a suite passed in always wins: otherwise every
+          # per-suite call from a scheduled deploy runs the whole matrix, the invocations upload
+          # colliding artifact names, and the report-generating call downloads a suite's
+          # artifact built by an invocation that generated no report.
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "${{ inputs.behaviour-test-suite }}" ]; then
+            # VAT liabilities, payments and penalties are gated to non-prod environments until
+            # examined, so the scheduled prod matrix stays on the two open activities.
+            SUITES_JSON='["submitVatBehaviour","tokenRefreshBehaviour"]'
+          else
+            SUITES_JSON=$(printf '["%s"]' "${SUITE}")
+          fi
+          echo "behaviour-test-suites-json=${SUITES_JSON}" | tee -a "$GITHUB_OUTPUT"
+          X='${{ inputs.generate-test-reports }}' ; echo "generate-test-reports=${X:-true}" | tee -a "$GITHUB_OUTPUT"
+          # Convert '(auto)' to empty string for downstream processing
+          ENV_NAME='${{ inputs.environment-name }}'; [[ "$ENV_NAME" == "(auto)" ]] && ENV_NAME=""
+          echo "environment-name=${ENV_NAME}" | tee -a "$GITHUB_OUTPUT"
+          # Resolve GitHub Actions environment from explicit input or branch
+          GH_ENV="${ENV_NAME}"
+          if [ -z "$GH_ENV" ]; then
+            if [ "${{ github.ref }}" == "refs/heads/main" ]; then GH_ENV="prod"; else GH_ENV="ci"; fi
+          fi
+          echo "github-environment=${GH_ENV}" | tee -a "$GITHUB_OUTPUT"
+          echo 'deployment-name=${{ inputs.deployment-name }}' | tee -a "$GITHUB_OUTPUT"
+          X='${{ inputs.skip-cleanup }}' ; echo "skip-cleanup=${X:-false}" | tee -a "$GITHUB_OUTPUT"
+          X='${{ inputs.skip-native-auth-disable }}' ; echo "skip-native-auth-disable=${X:-false}" | tee -a "$GITHUB_OUTPUT"
+          X='${{ inputs.runCompaniesHouseSandboxFiling }}' ; echo "runCompaniesHouseSandboxFiling=${X:-false}" | tee -a "$GITHUB_OUTPUT"
+          echo 'test-auth-username=${{ inputs.test-auth-username }}' | tee -a "$GITHUB_OUTPUT"
+          echo 'test-auth-password=${{ inputs.test-auth-password }}' | tee -a "$GITHUB_OUTPUT"
+          echo 'test-auth-totp-secret=${{ inputs.test-auth-totp-secret }}' | tee -a "$GITHUB_OUTPUT"
+
+      # The scheduled probe runs every 4 hours regardless of what else is happening on main, and
+      # navigates the prod apex that a deploy on main promotes mid-run. The guard on
+      # github.workflow keeps this step out of the deploy's own prod probes (when probe-test is
+      # called from deploy.yml, it inherits the deploy's schedule event, and github.workflow is
+      # then 'deploy', not 'probe-test'). A ci probe does not wait: it navigates its own set's
+      # host, which no other run promotes. This check is cheap and catches the common case early,
+      # but a promotion can still land in the tens of minutes between here and a matrix job's
+      # Playwright navigation, so behaviour-test repeats it immediately before that navigation
+      # (issue #272) rather than relying on this one alone.
+      - name: Checkout
+        if: ${{ github.event_name == 'schedule' && github.workflow == 'probe-test' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Wait for a deploy in progress on main before running the scheduled probes
+        if: ${{ github.event_name == 'schedule' && github.workflow == 'probe-test' }}
+        uses: './.github/actions/wait-for-main-deploy'
+        with:
+          github-token: ${{ github.token }}
+    outputs:
+      behaviour-test-suite: ${{ steps.normalise.outputs.behaviour-test-suite }}
+      behaviour-test-suites-json: ${{ steps.normalise.outputs.behaviour-test-suites-json }}
+      generate-test-reports: ${{ steps.normalise.outputs.generate-test-reports }}
+      environment-name: ${{ steps.normalise.outputs.environment-name }}
+      deployment-name: ${{ steps.normalise.outputs.deployment-name }}
+      skip-cleanup: ${{ steps.normalise.outputs.skip-cleanup }}
+      skip-native-auth-disable: ${{ steps.normalise.outputs.skip-native-auth-disable }}
+      runCompaniesHouseSandboxFiling: ${{ steps.normalise.outputs.runCompaniesHouseSandboxFiling }}
+      test-auth-username: ${{ steps.normalise.outputs.test-auth-username }}
+      test-auth-password: ${{ steps.normalise.outputs.test-auth-password }}
+      test-auth-totp-secret: ${{ steps.normalise.outputs.test-auth-totp-secret }}
+      github-environment: ${{ steps.normalise.outputs.github-environment }}
+
+  names:
+    needs:
+      params
+    runs-on: ubuntu-24.04
+    environment: ${{ needs.params.outputs.github-environment }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Assume the AWS actions and deploy roles
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: If main, read back last known good prod deployment from SSM Parameter Store
+        if: ${{ needs.params.outputs.deployment-name == '' && github.ref == 'refs/heads/main' }}
+        run: |
+          PARAMETER_NAME="/submit/prod/last-known-good-deployment"
+          LAST_KNOWN_GOOD=$(aws ssm get-parameter --name "$PARAMETER_NAME" --query "Parameter.Value" --output text 2>/dev/null || echo "")
+          if [ -n "$LAST_KNOWN_GOOD" ] && [ "$LAST_KNOWN_GOOD" != "None" ]; then
+            echo "$LAST_KNOWN_GOOD" > /tmp/last_known_good_deployment.txt
+          fi
+          echo "Last known good deployment: ${LAST_KNOWN_GOOD:-<none>}"
+
+      - name: If not main, read back last known good ci deployment from SSM Parameter Store
+        if: ${{ needs.params.outputs.deployment-name == '' && github.ref != 'refs/heads/main' }}
+        run: |
+          PARAMETER_NAME="/submit/ci/last-known-good-deployment"
+          LAST_KNOWN_GOOD=$(aws ssm get-parameter --name "$PARAMETER_NAME" --query "Parameter.Value" --output text 2>/dev/null || echo "")
+          if [ -n "$LAST_KNOWN_GOOD" ] && [ "$LAST_KNOWN_GOOD" != "None" ]; then
+            echo "$LAST_KNOWN_GOOD" > /tmp/last_known_good_deployment.txt
+          fi
+          echo "Last known good deployment: ${LAST_KNOWN_GOOD:-<none>}"
+
+      - name: If last-known-good-deployment set use that otherwise use current deployment name
+        id: deployment-name
+        run: |
+            if [ -s /tmp/last_known_good_deployment.txt ]; then
+                echo "Using last known good deployment from SSM Parameter Store"
+                echo "deployment-name=$(cat /tmp/last_known_good_deployment.txt)" | tee -a "$GITHUB_OUTPUT"
+            else
+                echo "No last known good deployment found, using current deployment name"
+                echo "deployment-name=${{ needs.params.outputs.deployment-name }}" | tee -a "$GITHUB_OUTPUT"
+            fi
+
+      - name: Compute environment name and apex URL
+        id: deployment-config
+        uses: './.github/actions/get-names'
+        with:
+          environment-name: ${{ needs.params.outputs.environment-name }}
+          deployment-name: ${{ steps.deployment-name.outputs.deployment-name }}
+    outputs:
+      environment-name: ${{ steps.deployment-config.outputs.environment-name }}
+      deployment-name: ${{ steps.deployment-config.outputs.deployment-name }}
+      apex-domain: ${{ steps.deployment-config.outputs.apex-domain }}
+      apex-url: ${{ steps.deployment-config.outputs.apex-url }}
+      public-url: ${{ steps.deployment-config.outputs.public-url }}
+
+  behaviour-test:
+    name: 'behaviour test ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }}'
+    needs:
+      - params
+      - names
+      - playwright-version
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-jammy
+    # Match version number with @playwright/test in package.json with: https://mcr.microsoft.com/en-us/artifact/mar/playwright/tags
+    # and extension with ubuntu distribution e.g. https://releases.ubuntu.com/jammy/
+    environment: ${{ needs.params.outputs.github-environment }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.params.outputs.behaviour-test-suites-json) }}
+    # Each suite has one durable Cognito user per environment, and every run of this job purges
+    # that user's bundles, rotates its password and toggles the pool's native auth. A deploy's
+    # probe and a scheduled probe can reach the same user at the same time, and the second one
+    # to start deletes the bundle the first is mid-way through using. Jobs that share a user
+    # queue here instead of overlapping.
+    concurrency:
+      group: behaviour-test-user-${{ needs.names.outputs.environment-name }}-${{ matrix.suite }}
+      cancel-in-progress: false
+    steps:
+      - name: Running behaviour test - ${{ matrix.suite }}
+        run: ":"
+
+      - name: "Show needs.params.outputs.generate-test-reports=[${{ needs.params.outputs.generate-test-reports }}]"
+        run: ":"
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up the toolchain
+        uses: ./.github/actions/setup-toolchain
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+
+      - name: Assume the AWS actions and deploy roles (for test user creation)
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Read TEST_AUTH_PROVIDER
+        id: auth-provider
+        shell: bash
+        run: |
+          ENV_FILE=".env.${{ needs.names.outputs.environment-name }}"
+          PROVIDER=$(grep -E '^TEST_AUTH_PROVIDER=' "$ENV_FILE" | tail -n1 | cut -d'=' -f2)
+          echo "provider=${PROVIDER:-unset}" | tee -a "$GITHUB_OUTPUT"
+
+      # skip-native-auth-disable means a caller (deploy.yml) already holds native auth on for
+      # the whole run and will disable it once every job that depends on that hold has finished;
+      # this call's own enable is then a defensive, idempotent no-op and registers no hold of its
+      # own, because nothing here will ever call disable to release one.
+      - name: Enable native auth on Cognito Hosted UI (caller holds the disable)
+        id: native-auth-caller-held
+        if: ${{ steps.auth-provider.outputs.provider == 'cognito-native' && needs.params.outputs.skip-native-auth-disable == 'true' }}
+        run: node scripts/toggle-cognito-native-auth.js enable "${{ needs.names.outputs.environment-name }}"
+
+      # Otherwise this matrix leg owns its own enable/disable pair, so it registers its own
+      # hold, keyed by matrix leg (not just the run id: several suites in one scheduled run's
+      # matrix each toggle around their own test independently).
+      - name: Enable native auth on Cognito Hosted UI
+        id: native-auth
+        if: ${{ steps.auth-provider.outputs.provider == 'cognito-native' && needs.params.outputs.skip-native-auth-disable != 'true' }}
+        uses: './.github/actions/hold-native-auth'
+        with:
+          mode: enable
+          environment-name: ${{ needs.names.outputs.environment-name }}
+          holder-id: ${{ github.run_id }}-${{ strategy.job-index }}
+          run-id: ${{ github.run_id }}
+          workflow: ${{ github.workflow }}
+          github-token: ${{ github.token }}
+
+      - name: Ensure Cognito test user
+        id: cognito-test-user
+        shell: bash
+        run: |
+          # If credentials were passed in, use them instead of rotating our own
+          if [ -n "${{ needs.params.outputs.test-auth-username }}" ] && [ -n "${{ needs.params.outputs.test-auth-password }}" ]; then
+            echo "Using provided test credentials"
+            # Test system credentials - intentionally not masked so they appear in job summary
+            echo "test-auth-username=${{ needs.params.outputs.test-auth-username }}" >> "$GITHUB_OUTPUT"
+            echo "test-auth-password=${{ needs.params.outputs.test-auth-password }}" >> "$GITHUB_OUTPUT"
+            echo "test-auth-totp-secret=${{ needs.params.outputs.test-auth-totp-secret }}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          ENV_FILE=".env.${{ needs.names.outputs.environment-name }}"
+          PROVIDER=$(grep -E '^TEST_AUTH_PROVIDER=' "$ENV_FILE" | tail -n1 | cut -d'=' -f2)
+          if [ "$PROVIDER" = "cognito-native" ]; then
+            # The script writes test-auth-username and test-auth-password to $GITHUB_OUTPUT directly
+            node 'scripts/ensure-cognito-test-user.js' "${{ needs.names.outputs.environment-name }}" '${{ matrix.suite }}'
+          else
+            echo "Skipping Cognito test user setup (TEST_AUTH_PROVIDER=${PROVIDER:-unset})"
+          fi
+
+      # passRedemptionBehaviour redeems a pass from a second account, so that suite keeps a second
+      # durable user in its own lane; every other suite runs with the one user above.
+      - name: Ensure the second Cognito test user for the pass redemption suite
+        id: cognito-test-user-second
+        if: ${{ matrix.suite == 'passRedemptionBehaviour' && needs.params.outputs.test-auth-username == '' }}
+        shell: bash
+        run: |
+          ENV_FILE=".env.${{ needs.names.outputs.environment-name }}"
+          PROVIDER=$(grep -E '^TEST_AUTH_PROVIDER=' "$ENV_FILE" | tail -n1 | cut -d'=' -f2)
+          if [ "$PROVIDER" = "cognito-native" ]; then
+            node 'scripts/ensure-cognito-test-user.js' "${{ needs.names.outputs.environment-name }}" '${{ matrix.suite }}-second'
+          else
+            echo "Skipping the second Cognito test user (TEST_AUTH_PROVIDER=${PROVIDER:-unset})"
+          fi
+
+      # This step has no `if:`, so it succeeds only when every step before it did or was not needed:
+      # the native auth enable and the test users. The suite and its report steps below need its
+      # success: without a signed-in user a suite fails on its own sign-in and hides the step that
+      # broke.
+      - name: Mark the sign-in setup complete
+        id: sign-in-setup
+        run: ":"
+
+      - name: Report that ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }} did not run
+        if: ${{ !cancelled() && steps.sign-in-setup.outcome != 'success' }}
+        shell: bash
+        env:
+          NATIVE_AUTH_CALLER_HELD: ${{ steps.native-auth-caller-held.outcome }}
+          NATIVE_AUTH: ${{ steps.native-auth.outcome }}
+          TEST_USER: ${{ steps.cognito-test-user.outcome }}
+          SECOND_TEST_USER: ${{ steps.cognito-test-user-second.outcome }}
+        run: |
+          if [ "$NATIVE_AUTH_CALLER_HELD" = "failure" ] || [ "$NATIVE_AUTH" = "failure" ]; then
+            CAUSE="native auth was not enabled on the Cognito Hosted UI"
+          elif [ "$TEST_USER" = "failure" ]; then
+            CAUSE="the Cognito test user was not ready"
+          elif [ "$SECOND_TEST_USER" = "failure" ]; then
+            CAUSE="the second Cognito test user was not ready"
+          else
+            CAUSE="a step before the sign-in setup failed"
+          fi
+          MESSAGE="Probe setup failure: ${CAUSE}, so ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }} did not run."
+          echo "::error title=Probe setup failure::${MESSAGE}"
+          echo "$MESSAGE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Look up the submission MCP app client
+        id: mcp-client
+        shell: bash
+        run: |
+          # This job runs in the Playwright container, which has the AWS SDK but not the CLI.
+          STACK_NAME="${{ needs.names.outputs.environment-name }}-env-IdentityStack"
+          MCP_CLIENT_ID=$(node scripts/stack-output.js "$STACK_NAME" McpUserPoolClientId)
+          echo "mcp-client-id=$MCP_CLIENT_ID" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Stagger HMRC API calls
+        if: ${{ !cancelled() }}
+        run: |
+          DELAY=$((RANDOM % 30))
+          echo "Sleeping ${DELAY}s to stagger HMRC API calls across parallel workflows"
+          sleep "$DELAY"
+        shell: bash
+
+      - name: Guard the Companies House sandbox filing suite
+        id: companies-house-guard
+        if: ${{ !cancelled() && (matrix.suite == 'changeRegisteredOfficeBehaviour' || matrix.suite == 'changeRegisteredEmailBehaviour') }}
+        shell: bash
+        run: |
+          if [ "${{ needs.params.outputs.runCompaniesHouseSandboxFiling }}" != "true" ]; then
+            echo "::error::${{ matrix.suite }} signs in to the real Companies House sandbox and only runs when runCompaniesHouseSandboxFiling=true is passed to this workflow."
+            exit 1
+          fi
+          missing=""
+          [ -z "${{ vars.TEST_COMPANIES_HOUSE_USER_ID }}" ] && missing="${missing} TEST_COMPANIES_HOUSE_USER_ID"
+          [ -z "${{ secrets.TEST_COMPANIES_HOUSE_PASSWORD }}" ] && missing="${missing} TEST_COMPANIES_HOUSE_PASSWORD"
+          [ -z "${{ secrets.TEST_COMPANIES_HOUSE_TOTP_SECRET }}" ] && missing="${missing} TEST_COMPANIES_HOUSE_TOTP_SECRET"
+          [ -z "${{ secrets.COMPANIES_HOUSE_SANDBOX_API_KEY }}" ] && missing="${missing} COMPANIES_HOUSE_SANDBOX_API_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::${{ matrix.suite }} needs the ci environment to set:${missing}"
+            exit 1
+          fi
+
+      - name: Guard the commission journeys on Stripe test mode
+        id: commission-guard
+        if: ${{ !cancelled() && matrix.suite == 'commissionJourneysStripeBehaviour' }}
+        shell: bash
+        run: |
+          if [ "${{ needs.names.outputs.environment-name }}" != "ci" ]; then
+            echo "::error::${{ matrix.suite }} drives Stripe test mode and the ledger on ci, and only runs with environment-name=ci."
+            exit 1
+          fi
+
+      - name: Guard the DIYA-GL subscription suite on the ci environment
+        id: diya-gl-subscription-guard
+        if: ${{ !cancelled() && matrix.suite == 'diyaGlSubscriptionBehaviour' }}
+        shell: bash
+        run: |
+          if [ "${{ needs.names.outputs.environment-name }}" != "ci" ]; then
+            echo "::error::${{ matrix.suite }} has a ci script only and runs with environment-name=ci."
+            exit 1
+          fi
+
+      # paymentBehaviour's GA4 purchase assertion (behaviour-tests/helpers/ga4PurchaseQuery.js)
+      # reads BigQuery over application default credentials, the same federated path
+      # google-apply.yml's Google steps use: exchange this job's own OIDC token through the
+      # provider infra/google/gcp/identity.toml declares.
+      - name: Read the GitHub provider from infra/google/gcp/identity.toml
+        id: google-identity
+        if: ${{ matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci' }}
+        shell: bash
+        run: |
+          node -e '
+            const TOML = require("@iarna/toml");
+            const fs = require("node:fs");
+            const c = TOML.parse(fs.readFileSync("infra/google/gcp/identity.toml", "utf-8"));
+            const provider = c.workload_identity_pool.provider.find((p) => p.type === "oidc");
+            console.log(`provider=projects/${c.project.number}/locations/global/workloadIdentityPools/${c.workload_identity_pool.id}/providers/${provider.id}`);
+            console.log(`service-account=${c.service_account.email}`);
+          ' | tee -a "$GITHUB_OUTPUT"
+
+      - name: Authenticate to Google by federation
+        if: ${{ matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci' }}
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ steps.google-identity.outputs.provider }}
+          service_account: ${{ steps.google-identity.outputs.service-account }}
+
+      # The params job's own wait (see its comment) runs tens of minutes before this suite
+      # actually navigates the apex, and a deploy.yml promotion can land in that gap (issue #272:
+      # submitVatBehaviour and tokenRefreshBehaviour both hit
+      # ERR_SSL_VERSION_OR_CIPHER_MISMATCH after the test-user rotation ate most of the elapsed
+      # time). Re-checking here, immediately before the navigation, closes that gap. This job has
+      # already taken the per-suite concurrency lock above, so it checks once (max-wait-minutes:
+      # 0) rather than sitting on that lock for up to 40 minutes: a deploy's own probe of the
+      # same suite queues on the same lock, and it is often what needs to reach 'set origins'
+      # next, so a wait here can only make the gating run take longer to clear.
+      - name: Wait for a deploy in progress on main before navigating the apex
+        id: wait-before-navigate
+        if: ${{ !cancelled() && steps.sign-in-setup.outcome == 'success' && steps.companies-house-guard.outcome != 'failure' && steps.commission-guard.outcome != 'failure' && steps.diya-gl-subscription-guard.outcome != 'failure' && github.event_name == 'schedule' && github.workflow == 'probe-test' }}
+        uses: './.github/actions/wait-for-main-deploy'
+        with:
+          github-token: ${{ github.token }}
+          max-wait-minutes: 0
+
+      # A deploy already in flight runs this same suite itself once it reaches the probe stage,
+      # so this suite is superseded rather than skipped outright: the job still ends green.
+      - name: Note ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }} as superseded
+        if: ${{ steps.wait-before-navigate.outputs.deploy-in-progress == 'true' }}
+        run: |
+          echo "Superseded: deploy.yml run(s) ${{ steps.wait-before-navigate.outputs.gating-run-ids }} on main are still gating the apex; ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }} is skipped here and covered by that deploy's own probe." >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+      - name: 'Run behaviour test ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }}'
+        # A suite ends in a few minutes. With no limit, a hung browser holds the job for six hours.
+        timeout-minutes: 20
+        id: behaviour-test
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.sign-in-setup.outcome == 'success' && steps.companies-house-guard.outcome != 'failure' && steps.commission-guard.outcome != 'failure' && steps.diya-gl-subscription-guard.outcome != 'failure' && steps.wait-before-navigate.outputs.deploy-in-progress != 'true' }}
+        run: |
+          npm run 'test:${{ matrix.suite }}-${{ needs.names.outputs.environment-name }}' || exit_code=$? \
+          ; RESULT=${exit_code:-0} \
+          ; echo "RESULT=$RESULT" | tee -a "$GITHUB_OUTPUT" \
+          ; cp ./target/submit*.log ./target/behaviour-test-results/ || true \
+          ; [ -f ./hmrc-test-user.json ] && cp ./hmrc-test-user.json ./target/behaviour-test-results || : \
+          ; exit ${exit_code:-0} \
+          ;
+        env:
+          DIY_SUBMIT_BASE_URL: ${{ needs.names.outputs.public-url }}
+          DEPLOYMENT_NAME: ${{ needs.names.outputs.deployment-name }}
+          HMRC_ACCOUNT: synthetic
+          HMRC_SANDBOX_CLIENT_SECRET: ${{ secrets.HMRC_SANDBOX_CLIENT_SECRET }}
+          TEST_AUTH_USERNAME: ${{ steps.cognito-test-user.outputs.test-auth-username }}
+          TEST_AUTH_PASSWORD: ${{ steps.cognito-test-user.outputs.test-auth-password }}
+          TEST_AUTH_TOTP_SECRET: ${{ steps.cognito-test-user.outputs.test-auth-totp-secret }}
+          TEST_AUTH_SECOND_USERNAME: ${{ steps.cognito-test-user-second.outputs.test-auth-username }}
+          TEST_AUTH_SECOND_PASSWORD: ${{ steps.cognito-test-user-second.outputs.test-auth-password }}
+          TEST_AUTH_SECOND_TOTP_SECRET: ${{ steps.cognito-test-user-second.outputs.test-auth-totp-secret }}
+          COGNITO_MCP_CLIENT_ID: ${{ steps.mcp-client.outputs.mcp-client-id }}
+          # The two Companies House filing suites sign in to the real sandbox on ci; unused by
+          # every other suite.
+          COMPANIES_HOUSE_SANDBOX_API_KEY: ${{ secrets.COMPANIES_HOUSE_SANDBOX_API_KEY }}
+          TEST_COMPANIES_HOUSE_USER_ID: ${{ vars.TEST_COMPANIES_HOUSE_USER_ID }}
+          TEST_COMPANIES_HOUSE_PASSWORD: ${{ secrets.TEST_COMPANIES_HOUSE_PASSWORD }}
+          TEST_COMPANIES_HOUSE_TOTP_SECRET: ${{ secrets.TEST_COMPANIES_HOUSE_TOTP_SECRET }}
+          # paymentBehaviour's GA4 purchase assertion needs real gtag/collect traffic and a
+          # BigQuery read; scoped to ci only so no synthetic purchase reaches the shared prod
+          # GA4 property (see behaviour-tests/helpers/ga4PurchaseQuery.js).
+          DIY_SUBMIT_ALLOW_REAL_ANALYTICS: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'true' || '' }}
+          GA4_BIGQUERY_PROJECT_ID: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'diyaccounting-ga4' || '' }}
+          GA4_BIGQUERY_DATASET_ID: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'analytics_552917343' || '' }}
+          GA4_BIGQUERY_LOCATION: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'europe-west2' || '' }}
+
+      # The retry re-navigates the apex, so it needs the same check: a promotion that started
+      # during the first attempt can still be running when the retry begins.
+      - name: Wait for a deploy in progress on main before retrying
+        id: wait-before-retry
+        if: ${{ !cancelled() && steps.behaviour-test.outcome == 'failure' && github.event_name == 'schedule' && github.workflow == 'probe-test' }}
+        uses: './.github/actions/wait-for-main-deploy'
+        with:
+          github-token: ${{ github.token }}
+          max-wait-minutes: 0
+
+      - name: Note ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }} as superseded (retry)
+        if: ${{ steps.wait-before-retry.outputs.deploy-in-progress == 'true' }}
+        run: |
+          echo "Superseded: deploy.yml run(s) ${{ steps.wait-before-retry.outputs.gating-run-ids }} on main are still gating the apex; the retry of ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }} is skipped here and covered by that deploy's own probe." >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+
+      - name: 'Retry behaviour test ${{ matrix.suite }}-${{ needs.names.outputs.environment-name }}'
+        # A suite ends in a few minutes. With no limit, a hung browser holds the job for six hours.
+        timeout-minutes: 20
+        id: behaviour-test-retry
+        if: ${{ !cancelled() && steps.behaviour-test.outcome == 'failure' && steps.wait-before-retry.outputs.deploy-in-progress != 'true' }}
+        run: |
+          echo "Retrying behaviour test after initial failure..."
+          npm run 'test:${{ matrix.suite }}-${{ needs.names.outputs.environment-name }}' || exit_code=$? \
+          ; RESULT=${exit_code:-0} \
+          ; echo "RESULT=$RESULT" | tee -a "$GITHUB_OUTPUT" \
+          ; cp ./target/submit*.log ./target/behaviour-test-results/ || true \
+          ; [ -f ./hmrc-test-user.json ] && cp ./hmrc-test-user.json ./target/behaviour-test-results || : \
+          ; exit ${exit_code:-0} \
+          ;
+        env:
+          DIY_SUBMIT_BASE_URL: ${{ needs.names.outputs.public-url }}
+          DEPLOYMENT_NAME: ${{ needs.names.outputs.deployment-name }}
+          HMRC_ACCOUNT: synthetic
+          HMRC_SANDBOX_CLIENT_SECRET: ${{ secrets.HMRC_SANDBOX_CLIENT_SECRET }}
+          TEST_AUTH_USERNAME: ${{ steps.cognito-test-user.outputs.test-auth-username }}
+          TEST_AUTH_PASSWORD: ${{ steps.cognito-test-user.outputs.test-auth-password }}
+          TEST_AUTH_TOTP_SECRET: ${{ steps.cognito-test-user.outputs.test-auth-totp-secret }}
+          TEST_AUTH_SECOND_USERNAME: ${{ steps.cognito-test-user-second.outputs.test-auth-username }}
+          TEST_AUTH_SECOND_PASSWORD: ${{ steps.cognito-test-user-second.outputs.test-auth-password }}
+          TEST_AUTH_SECOND_TOTP_SECRET: ${{ steps.cognito-test-user-second.outputs.test-auth-totp-secret }}
+          COGNITO_MCP_CLIENT_ID: ${{ steps.mcp-client.outputs.mcp-client-id }}
+          # The two Companies House filing suites sign in to the real sandbox on ci; unused by
+          # every other suite.
+          COMPANIES_HOUSE_SANDBOX_API_KEY: ${{ secrets.COMPANIES_HOUSE_SANDBOX_API_KEY }}
+          TEST_COMPANIES_HOUSE_USER_ID: ${{ vars.TEST_COMPANIES_HOUSE_USER_ID }}
+          TEST_COMPANIES_HOUSE_PASSWORD: ${{ secrets.TEST_COMPANIES_HOUSE_PASSWORD }}
+          TEST_COMPANIES_HOUSE_TOTP_SECRET: ${{ secrets.TEST_COMPANIES_HOUSE_TOTP_SECRET }}
+          DIY_SUBMIT_ALLOW_REAL_ANALYTICS: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'true' || '' }}
+          GA4_BIGQUERY_PROJECT_ID: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'diyaccounting-ga4' || '' }}
+          GA4_BIGQUERY_DATASET_ID: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'analytics_552917343' || '' }}
+          GA4_BIGQUERY_LOCATION: ${{ (matrix.suite == 'paymentBehaviour' && needs.names.outputs.environment-name == 'ci') && 'europe-west2' || '' }}
+
+      - name: Assume the AWS actions and deploy roles
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Releases the hold this leg's own enable step registered (same holder-id: run id plus
+      # matrix leg index). Native auth turns off here only once no other hold on this
+      # environment remains, elsewhere in this run's matrix or in another workflow's run.
+      - name: Disable native auth on Cognito Hosted UI
+        if: ${{ !cancelled() && needs.params.outputs.skip-native-auth-disable != 'true' && needs.params.outputs.skip-cleanup != 'true' && steps.auth-provider.outputs.provider == 'cognito-native' }}
+        uses: './.github/actions/hold-native-auth'
+        with:
+          mode: disable
+          environment-name: ${{ needs.names.outputs.environment-name }}
+          holder-id: ${{ github.run_id }}-${{ strategy.job-index }}
+          run-id: ${{ github.run_id }}
+          workflow: ${{ github.workflow }}
+          github-token: ${{ github.token }}
+
+      - name: Export DynamoDB data for test users
+        if: ${{ !cancelled() && steps.sign-in-setup.outcome == 'success' && needs.params.outputs.generate-test-reports == 'true' && steps.wait-before-navigate.outputs.deploy-in-progress != 'true' && steps.wait-before-retry.outputs.deploy-in-progress != 'true' }}
+        run: |
+          chmod +x scripts/export-test-dynamodb.sh
+          scripts/export-test-dynamodb.sh ${{ needs.names.outputs.environment-name == 'prod' && 'prod-env' || format('{0}-env', needs.names.outputs.environment-name) }}
+        env:
+          AWS_REGION: ${{ env.AWS_REGION }}
+          ENVIRONMENT_NAME: ${{ needs.names.outputs.environment-name }}
+          RESULTS_DIR: target/behaviour-test-results
+
+      - name: Generate test report JSON files
+        if: ${{ !cancelled() && steps.sign-in-setup.outcome == 'success' && needs.params.outputs.generate-test-reports != 'false' && steps.wait-before-navigate.outputs.deploy-in-progress != 'true' && steps.wait-before-retry.outputs.deploy-in-progress != 'true' }}
+        run: |
+          echo "Generating test report JSON files from behaviour test results..."
+          node scripts/generate-test-reports.js \
+            --testName ${{ matrix.suite }} \
+            --envFile '.env.${{ needs.names.outputs.environment-name }}' \
+          ;
+        shell: bash
+
+      - name: List artefacts
+        if: ${{ !cancelled() && steps.sign-in-setup.outcome == 'success' && needs.params.outputs.generate-test-reports == 'true' && steps.wait-before-navigate.outputs.deploy-in-progress != 'true' && steps.wait-before-retry.outputs.deploy-in-progress != 'true' }}
+        run: |
+          echo "Behaviour test results files:"
+          find target/behaviour-test-results/ -type f -exec ls -l {} \;
+          echo "Test report files:"
+          find target/test-reports/ -type f -exec ls -l {} \;
+        shell: bash
+
+        # The artifact service can refuse finalize after the suite passed
+      - name: Upload artifacts (results)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.suite }}-artifacts
+          retention-days: 7
+          path: |
+            target/behaviour-test-results/
+
+      - name: Upload artifacts (reports)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.suite }}-reports
+          retention-days: 7
+          path: |
+            target/test-reports/
+    outputs:
+      result: ${{ steps.behaviour-test-retry.outputs.RESULT || steps.behaviour-test.outputs.RESULT }}
+      # 'true' when a deploy on main was gating and this suite ran neither the test nor the
+      # retry: the deploy's own probe of the suite covers it, so publish-cloudwatch-metric must
+      # not record a pass or a fail for it here.
+      superseded: ${{ (steps.wait-before-navigate.outputs.deploy-in-progress == 'true' || steps.wait-before-retry.outputs.deploy-in-progress == 'true') && 'true' || 'false' }}
+
+  # The developer site links this path as the latest Playwright report for submit. The ci
+  # environment's bucket holds it. A called run sees the caller's github.ref, so the
+  # submitVatBehaviour probe of every deploy.yml run on main publishes it.
+  publish-developer-report:
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.names.outputs.environment-name == 'ci' && contains(needs.params.outputs.behaviour-test-suites-json, 'submitVatBehaviour') && needs.behaviour-test.result == 'success' && needs.behaviour-test.outputs.superseded != 'true' }}
+    name: 'publish the Playwright report to the developer site'
+    needs:
+      - params
+      - names
+      - behaviour-test
+    runs-on: ubuntu-24.04
+    environment: ${{ needs.params.outputs.github-environment }}
+    steps:
+      - name: Download the submitVatBehaviour report
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: submitVatBehaviour-reports
+          path: report
+
+      - name: Assume the AWS actions and deploy roles
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Publish the Playwright report to the developer site
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if [ ! -d report/html-report ]; then
+            echo "::notice::the submitVatBehaviour run produced no html-report; the report is not published"
+            exit 0
+          fi
+          OUTPUTS=$(aws cloudformation describe-stacks --region us-east-1 \
+            --stack-name ci-env-DeveloperSiteStack \
+            --query 'Stacks[0].Outputs' --output json 2>/dev/null || echo '[]')
+          BUCKET=$(echo "${OUTPUTS}" | jq -r '.[] | select(.OutputKey == "BucketName") | .OutputValue')
+          DISTRIBUTION_ID=$(echo "${OUTPUTS}" | jq -r '.[] | select(.OutputKey == "DistributionId") | .OutputValue')
+          if [ -z "${BUCKET}" ]; then
+            echo "::notice::ci-env-DeveloperSiteStack is not deployed; the report is not published"
+            exit 0
+          fi
+          aws s3 sync report/html-report "s3://${BUCKET}/reports/submit/" --delete --region us-east-1
+          aws cloudfront create-invalidation --distribution-id "${DISTRIBUTION_ID}" --paths '/reports/submit/*'
+
+  publish-cloudwatch-metric:
+    if: ${{ !cancelled() }}
+    name: 'publish cloudwatch metric ${{ matrix.suite }}'
+    needs:
+      - params
+      - names
+      - behaviour-test
+    runs-on: ubuntu-24.04
+    environment: ${{ needs.params.outputs.github-environment }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.params.outputs.behaviour-test-suites-json) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Assume the AWS actions and deploy roles
+        if: ${{ !cancelled() }}
+        id: assume-deploy-role
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: publish cloudwatch metric
+        # Matrixed: this step runs once per suite with the same aggregate behaviour-test.result
+        # and superseded (GHA collapses a matrixed job's outputs to one value for every
+        # downstream matrix entry; converting job-level result to 0/1: 0 = all suites passed, 1
+        # = any suite failed). Skipped entirely when superseded, so a suite a deploy on main
+        # superseded (see wait-before-navigate/wait-before-retry) is not recorded as a pass or a
+        # fail here: the deploy's own probe of it does that instead.
+        if: ${{ !cancelled() && needs.behaviour-test.outputs.superseded != 'true' }}
+        run: |
+          if [ "${{ needs.behaviour-test.result }}" = "success" ]; then VALUE=0; else VALUE=1; fi
+          aws cloudwatch put-metric-data \
+            --namespace "${{ needs.names.outputs.apex-domain }}" \
+            --metric-name "behaviour-test" \
+            --dimensions test=${{ matrix.suite }} \
+            --value "$VALUE" \
+            --region ${{ env.AWS_REGION }}
+
+      # Probe row for the one-stop dashboard's availability SLI, reading the same pass/fail
+      # this step's CloudWatch metric already reads, so the two always agree.
+      - name: Build the probe row
+        if: ${{ !cancelled() }}
+        id: probe-row
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBE_ENVIRONMENT: ${{ needs.names.outputs.environment-name }}
+          PROBE_DEPLOYMENT: ${{ needs.names.outputs.deployment-name }}
+          PROBE_SUITE: ${{ matrix.suite }}
+          PROBE_RUN_ID: ${{ github.run_id }}
+          PROBE_RUN_ATTEMPT: ${{ github.run_attempt }}
+          PROBE_TRIGGER: ${{ github.event_name }}
+          PROBE_REPOSITORY: ${{ github.repository }}
+          PROBE_BEHAVIOUR_TEST_RESULT: ${{ needs.behaviour-test.result }}
+        run: |
+          set -euo pipefail
+          STARTED_AT=$(gh api "repos/${PROBE_REPOSITORY}/actions/runs/${PROBE_RUN_ID}" --jq .run_started_at)
+          FINISHED_AT=$(date -u +%FT%TZ)
+          DURATION_SECONDS=$(( $(date -u -d "$FINISHED_AT" +%s) - $(date -u -d "$STARTED_AT" +%s) ))
+          if [ "$PROBE_BEHAVIOUR_TEST_RESULT" = "success" ]; then PASSED=true; else PASSED=false; fi
+
+          ROW=$(jq -nc \
+            --arg environment "$PROBE_ENVIRONMENT" \
+            --arg deployment "$PROBE_DEPLOYMENT" \
+            --arg suite "$PROBE_SUITE" \
+            --arg run_id "$PROBE_RUN_ID" \
+            --argjson run_attempt "$PROBE_RUN_ATTEMPT" \
+            --arg finished_at "$FINISHED_AT" \
+            --argjson duration_seconds "$DURATION_SECONDS" \
+            --arg trigger "$PROBE_TRIGGER" \
+            --argjson passed "$PASSED" \
+            '{
+              environment: $environment, deployment: $deployment, suite: $suite,
+              run_id: $run_id, run_attempt: $run_attempt, finished_at: $finished_at,
+              duration_seconds: $duration_seconds, trigger: $trigger, passed: $passed
+            }')
+
+          echo "row=$ROW" >> "$GITHUB_OUTPUT"
+          echo "dt=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      # !cancelled() alone would still run this write after 'Assume AWS deployment role' itself
+      # failed, attempting it without credentials and masking whatever really failed behind an
+      # unrelated "Unable to locate credentials" error.
+      - name: Write the probe row to the lake
+        if: ${{ !cancelled() && steps.assume-deploy-role.outcome == 'success' }}
+        uses: './.github/actions/dora-row'
+        with:
+          bucket: '${{ needs.names.outputs.environment-name }}-env-analytics-lake-${{ vars.SUBMIT_LAKE_ACCOUNT_ID }}'
+          key: 'curated/probe/dt=${{ steps.probe-row.outputs.dt }}/${{ github.run_id }}-${{ matrix.suite }}.json'
+          row: ${{ steps.probe-row.outputs.row }}
+
+  upload-web-test-results:
+    if: ${{ !cancelled() && needs.params.outputs.generate-test-reports == 'true' && needs.behaviour-test.outputs.superseded != 'true' }}
+    name: 'upload web test results ${{ matrix.suite }}'
+    needs:
+      - params
+      - names
+      - behaviour-test
+    runs-on: ubuntu-24.04
+    environment: ${{ needs.params.outputs.github-environment }}
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(needs.params.outputs.behaviour-test-suites-json) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up the toolchain
+        uses: ./.github/actions/setup-toolchain
+        timeout-minutes: 6
+
+      # The producer (behaviour-test) job is matrixed by suite, so its outputs (including
+      # `superseded`) collapse to one value across matrix legs rather than one per suite, and
+      # this job's own top-level `if:` on that output cannot tell which suite actually ran.
+      # A suite whose leg was superseded (an in-progress main deploy gating the apex) or that
+      # otherwise produced no results uploads no artifact under that name; downloading it here
+      # must not fail the job, or a green scheduled probe reads red.
+      - name: Download artifacts - ${{ matrix.suite }}
+        id: download-artifacts
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ matrix.suite }}-artifacts
+          path: |
+            target/behaviour-test-results/${{ matrix.suite }}/
+
+      - name: Note ${{ matrix.suite }} produced no artifacts
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'failure' }}
+        shell: bash
+        run: |
+          echo "No ${{ matrix.suite }}-artifacts artifact was found (the suite's behaviour-test leg produced none); nothing to publish for ${{ matrix.suite }}." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: List downloaded artefacts
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'success' }}
+        shell: bash
+        run: |
+          echo "Behaviour test results files:"
+          find target/behaviour-test-results/ -type f -exec ls -l {} \;
+
+      - name: Download reports - ${{ matrix.suite }}
+        id: download-reports
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'success' }}
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ matrix.suite }}-reports
+          path: |
+            target/test-reports/${{ matrix.suite }}/
+
+      - name: List downloaded reports
+        if: ${{ !cancelled() && steps.download-reports.outcome == 'success' }}
+        shell: bash
+        run: |
+          echo "Test report files:"
+          find target/test-reports/ -type f -exec ls -l {} \;
+
+      - name: Assume the AWS actions and deploy roles
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'success' }}
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Lookup origin bucket name from EdgeStack
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'success' }}
+        id: lookup-bucket
+        shell: bash
+        run: |
+          EDGE_STACK="${{ needs.names.outputs.deployment-name }}-app-EdgeStack"
+          BUCKET_NAME=$(aws cloudformation describe-stacks \
+            --stack-name "${EDGE_STACK}" --region us-east-1 \
+            --query 'Stacks[0].Outputs[?OutputKey==`OriginBucketName`].OutputValue' \
+            --output text 2>/dev/null || echo "")
+          if [ -z "$BUCKET_NAME" ] || [ "$BUCKET_NAME" = "None" ]; then
+            echo "WARNING: Could not find OriginBucketName from stack ${EDGE_STACK}, skipping upload"
+            echo "BUCKET_NAME=" >> "$GITHUB_OUTPUT"
+          else
+            echo "Found origin bucket: ${BUCKET_NAME}"
+            echo "BUCKET_NAME=${BUCKET_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check downloaded test report exists
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'success' && steps.lookup-bucket.outputs.BUCKET_NAME != '' }}
+        shell: bash
+        run: |
+          REPORT_PATH="target/behaviour-test-results/${{ matrix.suite }}/test-report-${{ matrix.suite }}.json"
+          if [ ! -f "$REPORT_PATH" ]; then
+            echo "::error::Downloaded test report not found at ${REPORT_PATH}"
+            echo "Looked for: ${REPORT_PATH}"
+            echo "Contents of target/behaviour-test-results/${{ matrix.suite }}/:"
+            find "target/behaviour-test-results/${{ matrix.suite }}/" -type f 2>/dev/null || echo "  (directory does not exist)"
+            echo "All test-report-* files under target/:"
+            find target -name 'test-report-*'
+            exit 1
+          fi
+          echo "Found test report: ${REPORT_PATH}"
+
+      - name: Publish test results to local directory and upload to S3
+        if: ${{ !cancelled() && steps.download-artifacts.outcome == 'success' && steps.lookup-bucket.outputs.BUCKET_NAME != '' }}
+        env:
+          BUCKET_NAME: ${{ steps.lookup-bucket.outputs.BUCKET_NAME }}
+        shell: bash
+        run: |
+          chmod +x ./scripts/publish-web-test-local.sh
+          ./scripts/publish-web-test-local.sh "target/behaviour-test-results/${{ matrix.suite }}/test-report-${{ matrix.suite }}.json" web-test
+
+          # Copy the following files to S3:
+          # web/public/tests/test-report-web-test.json
+          # web/public/tests/test-reports-index.txt
+          # web/public/tests/behaviour-test-results/web-test/*
+
+          echo "Uploading test report JSON file to S3 bucket: ${BUCKET_NAME?}"
+          ls -l web/public/tests/test-report-web-test.json
+          aws s3 cp web/public/tests/test-report-web-test.json s3://${BUCKET_NAME?}/tests/test-report-web-test.json
+
+          aws s3 cp web/public/tests/test-reports-index.txt s3://${BUCKET_NAME?}/tests/test-reports-index.txt
+
+          echo "Uploading behaviour test artifacts to S3 bucket: ${BUCKET_NAME?}"
+          find web/public/tests/behaviour-test-results/web-test/ -type f
+          aws s3 cp web/public/tests/behaviour-test-results/web-test/ s3://${BUCKET_NAME?}/tests/behaviour-test-results/web-test/ --recursive

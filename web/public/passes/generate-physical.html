@@ -1,0 +1,143 @@
+<!-- generate-physical.html -->
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Generate a physical pass - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Generate a physical pass for printing on merchandise. QR code works forever with limited scans." />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/passes/generate-physical.html" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="../submit.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../lib/analytics.js"></script>
+    <script src="../lib/session-beacon.js"></script>
+    <script src="../lib/qrcode.min.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../">DIY Accounting Submit</a></p>
+      <h1>Generate a physical pass</h1>
+      <p class="subtitle">Share free VAT submissions through a pass.</p>
+    </header>
+
+    <main id="mainContent">
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" hidden></div>
+
+      <div class="form-container pass-panel">
+        <p class="pass-intro">
+          Create a pass to print on a t-shirt, mug or sticker. The QR code has no expiry date and works for 1 scan, so it suits a printed
+          item. You download the designs and send them to your own print service.
+        </p>
+
+        <div id="tokenInfo" class="pass-token-info" hidden>
+          <p>
+            This will use <strong id="tokenCostDisplay"></strong> of your <strong id="tokensRemainingDisplay">0</strong> remaining tokens
+          </p>
+        </div>
+
+        <fieldset id="productTypeGroup" class="pass-field">
+          <legend>Product type</legend>
+          <div id="productTypeOptions" class="product-type-options">
+            <label class="product-type-option">
+              <input type="radio" name="productType" data-product-type="tshirt" checked />
+              T-shirt
+            </label>
+            <label class="product-type-option">
+              <input type="radio" name="productType" data-product-type="mug-right" />
+              Mug (right-handed)
+            </label>
+            <label class="product-type-option">
+              <input type="radio" name="productType" data-product-type="mug-left" />
+              Mug (left-handed)
+            </label>
+            <label class="product-type-option">
+              <input type="radio" name="productType" data-product-type="sticker" />
+              Sticker
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="pass-field">
+          <label for="passNotes">Notes (optional)</label>
+          <input type="text" id="passNotes" placeholder="e.g. Conference merch batch" autocomplete="off" />
+        </div>
+
+        <div class="pass-actions">
+          <button type="button" id="generatePassBtn" class="btn" disabled data-activity-start="generate-pass-physical">
+            Generate pass
+          </button>
+        </div>
+
+        <!-- Result section (hidden until pass is generated) -->
+        <div id="passResult" class="pass-result" hidden>
+          <h3>Your physical pass</h3>
+
+          <div id="generatedPassCode" class="pass-code"></div>
+
+          <div class="pass-copy-row">
+            <span id="generatedPassUrl" class="pass-copy-text"></span>
+            <button type="button" id="copyUrlBtn" class="btn btn-small btn-secondary">Copy link</button>
+          </div>
+
+          <div class="pass-copy-row">
+            <span id="passCodeSmall" class="pass-copy-text"></span>
+            <button type="button" id="copyCodeBtn" class="btn btn-small btn-secondary">Copy code</button>
+          </div>
+
+          <div class="pass-design">
+            <h4>Front design</h4>
+            <div id="frontPreview" class="pass-preview"></div>
+          </div>
+
+          <div class="pass-design">
+            <h4>Back design</h4>
+            <div id="generatedPassQrCode" class="pass-preview"></div>
+          </div>
+
+          <div class="pass-actions">
+            <button type="button" id="downloadFrontSvg" class="btn btn-small btn-secondary">Download front (SVG)</button>
+            <button type="button" id="downloadBackSvg" class="btn btn-small btn-secondary">Download back (SVG)</button>
+            <button type="button" id="downloadBackPng" class="btn btn-small btn-secondary">Download back (PNG)</button>
+          </div>
+
+          <p><a data-fulfillment-link href="#" hidden>Order merchandise (coming soon)</a></p>
+
+          <p class="pass-note status-warning">This pass has no expiry date and works for 1 scan. It suits printed merchandise.</p>
+          <p class="pass-note status-info">
+            Merch ordering is coming soon. For now, download the designs and use your favourite print service.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../widgets/page-chrome.js"></script>
+    <script src="../lib/env-loader.js"></script>
+    <script type="module" src="../submit.js"></script>
+    <script src="../developer-mode.js"></script>
+    <script src="../lib/request-cache.js"></script>
+    <script src="../lib/toml-parser.js"></script>
+    <script src="../widgets/entitlement-status.js"></script>
+    <script src="../widgets/auth-status.js"></script>
+    <script src="../widgets/status-messages.js"></script>
+    <script src="../widgets/pass-redeemer.js"></script>
+    <script src="../widgets/loading-spinner.js"></script>
+    <script type="module" src="../widgets/view-source-link.js"></script>
+
+    <script src="generate-physical.page.js"></script>
+  </body>
+</html>

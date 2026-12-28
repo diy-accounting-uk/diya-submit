@@ -1,0 +1,770 @@
+{
+  "about": "Prompts a person types to an assistant with the DIY Accounting Submit connector installed, and the prod tool the assistant should call first for each, or none. Direct prompts name the task; indirect prompts describe a need; negative prompts ask for something the connector does not do.",
+  "prompts": [
+    {
+      "kind": "direct",
+      "prompt": "Work out my MTD VAT return for the quarter ended 30 June 2025",
+      "expected": "derive_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What are the nine VAT boxes for my quarter ending 31 March 2026?",
+      "expected": "derive_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "File my VAT return for the quarter to 30 September 2025",
+      "expected": "prepare_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Get my VAT return ready to submit to HMRC for the June quarter",
+      "expected": "prepare_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me the HMRC receipt for my last VAT return",
+      "expected": "list_vat_receipts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Get the receipt 2026-08-07T10:15:00.000Z-123456789012.json",
+      "expected": "get_vat_receipt"
+    },
+    {
+      "kind": "direct",
+      "prompt": "List the DIYA-GL books saved in my DIY Accounting Submit account",
+      "expected": "list_books"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Open the DIYA-GL book with id 2f4e9c1a-book",
+      "expected": "open_book"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Which VAT returns have I filed with DIY Accounting Submit?",
+      "expected": "list_vat_receipts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Prepare the link to file my MTD VAT return for the quarter ended 31 December 2025",
+      "expected": "prepare_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "When are the accounts and confirmation statement due for company 00006400?",
+      "expected": "company_filing_deadlines"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Work out the micro-entity accounts from my DIYA-GL book",
+      "expected": "derive_micro_entity_accounts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Derive the small company accounts for my company from the open book",
+      "expected": "derive_small_company_accounts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Work out my company's CT600 figures",
+      "expected": "derive_company_tax_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "List the accounts I have filed at Companies House through DIY Accounting Submit",
+      "expected": "list_accounts_receipts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How much VAT do I owe HMRC this quarter?",
+      "expected": "derive_vat_return"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Why is box 4 so high on my VAT return?",
+      "expected": "derive_vat_return"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "My VAT is due next week, can you sort it out from my records?",
+      "expected": "list_books"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Use the bakery's records for the VAT figures",
+      "expected": "list_books"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Did HMRC accept the return I sent in August?",
+      "expected": "list_vat_receipts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "What was the form bundle number HMRC gave my return 2026-08-07T10:15:00.000Z-123456789012.json?",
+      "expected": "get_vat_receipt"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Load the book I saved yesterday for my plumbing business, it is bk-77a1",
+      "expected": "open_book"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I'm ready to send this quarter's VAT, what do I do next?",
+      "expected": "prepare_vat_return"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Is my VAT higher than last quarter's? The quarter ended 31 March 2026.",
+      "expected": "derive_vat_return"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "When did I last file a VAT return?",
+      "expected": "list_vat_receipts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Is my company late with anything at Companies House? Its number is SC123456.",
+      "expected": "company_filing_deadlines"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "What will my company's balance sheet show at the year end? It's a micro-entity.",
+      "expected": "derive_micro_entity_accounts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "What will the profit and loss account in my small company's full accounts say?",
+      "expected": "derive_small_company_accounts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How much Corporation Tax will my company pay this year?",
+      "expected": "derive_company_tax_return"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Did Companies House accept the accounts I sent last month?",
+      "expected": "list_accounts_receipts"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Pay my VAT bill to HMRC now",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Pay my Corporation Tax bill to HMRC",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Submit my Self Assessment tax return",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "What is the current standard rate of VAT in Ireland?",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Write me a cover letter for a bookkeeping job",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Register my business for VAT",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Delete my DIYA-GL book",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Appeal my VAT late payment penalty with HMRC",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Book a table for two at seven tonight",
+      "expected": "none"
+    },
+    {
+      "kind": "negative",
+      "prompt": "Change my bank details with HMRC",
+      "expected": "none"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What profit did my business make this year according to my DIYA-GL book?",
+      "expected": "report"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How much Corporation Tax will my company owe on this year's figures?",
+      "expected": "report"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me my company's trial balance for the year",
+      "expected": "trial_balance"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Does my trial balance balance, and what is the balance on account 1300?",
+      "expected": "trial_balance"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "What did my profit look like at the end of September, before the later lines came in?",
+      "expected": "report"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Give me my company's trial balance as at 30 September",
+      "expected": "trial_balance"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me the nominal ledger for account 1300 with its running balance",
+      "expected": "ledger"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "What does Acme Corp owe me, invoice by invoice?",
+      "expected": "ledger"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me my aged debtors at the year end",
+      "expected": "ledger"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Which customers are more than 90 days late paying me?",
+      "expected": "ledger"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me the project cost report for my grant project",
+      "expected": "ledger"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How much did the R&D project cost us this year, staff time included?",
+      "expected": "ledger"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me my cash flow by month and how many months of runway I have",
+      "expected": "ledger"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How long will the money in the bank last at the rate I'm spending?",
+      "expected": "ledger"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What are my company's key figures: gross margin, overheads, debtor days and creditor days?",
+      "expected": "ledger"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Am I on budget this year, account by account?",
+      "expected": "ledger"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me my company's directors' loan account statement",
+      "expected": "directors_loan"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I borrowed money from my company this year. Will it have to pay s455 tax?",
+      "expected": "directors_loan"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Check my company's dividends against its distributable reserves",
+      "expected": "dividend_reserves"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Could my company afford the dividend it paid in March?",
+      "expected": "dividend_reserves"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Is my DIYA-GL book ready to close November?",
+      "expected": "month_end_status"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Which bank statement am I still missing for last month?",
+      "expected": "month_end_status"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Put together the pack my accountant needs for the year-end handover",
+      "expected": "pack"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "The bank wants paperwork before it lends my business money. What should I send?",
+      "expected": "pack"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Run the book checks on my DIYA-GL book",
+      "expected": "checks"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Is anything wrong with my records before I file?",
+      "expected": "checks"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Who were my five biggest customers last year?",
+      "expected": "lines"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How much did I spend on fuel in March?",
+      "expected": "lines"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Show me the chart of accounts in my DIYA-GL book",
+      "expected": "chart"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Which account should I use for software subscriptions?",
+      "expected": "chart"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What period does my DIYA-GL book cover and is the business VAT registered?",
+      "expected": "book"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Who are the directors and employees recorded in my records?",
+      "expected": "book"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What is the annual investment allowance for 2026-27?",
+      "expected": "look_up_rule"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "When are my company's accounts due after the year end?",
+      "expected": "look_up_rule"
+    },
+    {
+      "kind": "direct",
+      "prompt": "I am a sole trader who took £42,000 in 2025-26. When does Making Tax Digital for Income Tax start for me?",
+      "expected": "mtd_start_date"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I rent out two flats and earned £28,000 before expenses last tax year. Do I need to do anything about the new digital tax rules?",
+      "expected": "mtd_start_date"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Give me the link to file my micro-entity accounts",
+      "expected": "prepare_micro_entity_accounts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I want to send my micro company's accounts to Companies House",
+      "expected": "prepare_micro_entity_accounts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Prepare my small company accounts to file at Companies House",
+      "expected": "prepare_small_company_accounts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Get my full small company accounts ready to file",
+      "expected": "prepare_small_company_accounts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Prepare my Company Tax Return to file with HMRC",
+      "expected": "prepare_company_tax_return"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I need to send my CT600 for this year",
+      "expected": "prepare_company_tax_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Record a sale of £1,200 to Acme Ltd on 15 June 2025",
+      "expected": "add_sale_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I forgot to put in last week's invoice to Smith & Co for £450",
+      "expected": "add_sale_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Add a purchase of £85 from Screwfix on 3 March for tools",
+      "expected": "add_purchase_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I bought printer ink for £32 yesterday, can you put that in",
+      "expected": "add_purchase_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Add a bank payment of £600 rent from the current account on 1 May",
+      "expected": "add_bank_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "£250 came into the business account from a customer today",
+      "expected": "add_bank_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Add a payslip for Jane: gross £2,000, tax £150, employee NI £90, employer NI £120 for May",
+      "expected": "add_payroll_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Put this month's wages for our employee into the company records",
+      "expected": "add_payroll_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Add a journal entry: debit electricity £840, credit accruals £840 on 31 March, and mark it as an accrual",
+      "expected": "add_journal_entry"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "We used £840 of electricity in March but the bill only comes in April; put it in this year's figures",
+      "expected": "add_journal_entry"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Change the amount of entry 42 to £1,250",
+      "expected": "change_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "That invoice should have been dated the 14th, not the 12th",
+      "expected": "change_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Remove entry 17 from my DIYA-GL book, it was a test entry",
+      "expected": "remove_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "That purchase was entered twice, delete the second one",
+      "expected": "remove_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Change the gross pay on payslip entry 9 to £2,100",
+      "expected": "change_payroll_line"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Jane's income tax on last month's payslip was wrong, it should be £160",
+      "expected": "change_payroll_line"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Set the dividend the board declared on 30 June at £5,000",
+      "expected": "set_dividend"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "We paid ourselves a dividend of £3,000 after the board meeting in March",
+      "expected": "set_dividend"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Set the company's members: Ann holds 60 shares and Bob holds 40",
+      "expected": "set_members"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Bob has joined as a shareholder with 50 shares",
+      "expected": "set_members"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Record a charge over the company's assets held by the bank for £20,000",
+      "expected": "set_charges"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "The bank took a debenture over the company when it lent us money",
+      "expected": "set_charges"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Set the partners: Alex takes 60% of the profit and Sam takes 40%",
+      "expected": "set_partners"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Sam joined the partnership on 1 May and the profit is now split equally between us",
+      "expected": "set_partners"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Reverse entry TXN-42 because the invoice was raised twice",
+      "expected": "reverse_entry"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "That sale to Acme was entered by mistake; cancel it but keep it on record",
+      "expected": "reverse_entry"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Record the bank statement balance of £3,412.50 for account 1200 on 31 March 2026",
+      "expected": "set_statement_balance"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "My bank statement says I had £1,250.00 in the current account at the end of June",
+      "expected": "set_statement_balance"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Import this bank statement CSV into my DIYA-GL book",
+      "expected": "import_statement"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Here's my March export from the bank, put it in my records",
+      "expected": "import_statement"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Start a new DIYA-GL book for my new sole trader business with a year end of 5 April 2027",
+      "expected": "new_book"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I have just started a business and want to keep my records here",
+      "expected": "new_book"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Roll my DIYA-GL book forward to next year",
+      "expected": "roll_forward"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "My year has ended, set me up for the new year with the closing balances",
+      "expected": "roll_forward"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Undo the last change you made to my DIYA-GL book",
+      "expected": "undo_book_change"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "That sale you just added was wrong, take it back",
+      "expected": "undo_book_change"
+    },
+    {
+      "kind": "direct",
+      "prompt": "How do I upload my spreadsheet as a DIYA-GL book?",
+      "expected": "upload_book_link"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I keep my records in a DIY Accounting spreadsheet and want to bring them in",
+      "expected": "upload_book_link"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Download my DIYA-GL book as a spreadsheet",
+      "expected": "download_book_link"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Can I have my records as a package zip?",
+      "expected": "download_book_link"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Open my DIYA-GL book in the DIYA-GL app",
+      "expected": "open_book_link"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I want to look through my records on diya-gl.co.uk",
+      "expected": "open_book_link"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Start my company's next DIYA-GL book from the Companies House register for 12345678",
+      "expected": "new_book_from_register"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Set up next year's records for my limited company from what Companies House holds",
+      "expected": "new_book_from_register"
+    },
+    {
+      "kind": "direct",
+      "prompt": "List the accounts Companies House holds for company 12345678",
+      "expected": "get_filed_accounts"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "What did my company report in the accounts it filed last year?",
+      "expected": "get_filed_accounts"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Start a new DIYA-GL book for company 12345678 from its last accounts filed at Companies House",
+      "expected": "new_book_from_companies_house"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I've never kept records in DIY Accounting; begin my company's records from the figures it filed",
+      "expected": "new_book_from_companies_house"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Find the help page on filing a confirmation statement",
+      "expected": "find_help"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "How do I connect DIY Accounting Submit to HMRC?",
+      "expected": "find_help"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What fields does a line in a DIYA-GL book have?",
+      "expected": "book_format"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Which CT600 box holds the trading profit?",
+      "expected": "book_format"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Is my Stripe account connected to DIY Accounting Submit?",
+      "expected": "connect_source"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I want my PayPal sales to go into my records automatically. How do I link PayPal?",
+      "expected": "connect_source"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Pull my Stripe transactions for June 2025 into my DIYA-GL book",
+      "expected": "pull_source"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Bring last month's PayPal payments and fees into my records",
+      "expected": "pull_source"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What email address can I forward my bills to for my DIYA-GL book?",
+      "expected": "book_inbox_address"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "My suppliers email me invoices. Can they go straight into my records?",
+      "expected": "book_inbox_address"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Attach the receipt shell-receipt.pdf to line 42 of my DIYA-GL book",
+      "expected": "attach_document"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Keep the invoice I emailed in yesterday with the stationery purchase in my records",
+      "expected": "attach_document"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Add these five lines from my bank statement screenshot to account 1200: opening balance £1,000.00, closing £1,460.00",
+      "expected": "add_bank_lines"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Start the Marlow Joinery bookkeeping tutorial",
+      "expected": "start_tutorial"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "I want to practise bookkeeping on a made-up business before I touch my own records",
+      "expected": "start_tutorial"
+    },
+    {
+      "kind": "direct",
+      "prompt": "What does the next step of the bookkeeping tutorial ask me to enter?",
+      "expected": "tutorial_step"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Remind me what this lesson wants me to type in",
+      "expected": "tutorial_step"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Check my entries for this tutorial step",
+      "expected": "check_tutorial_step"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Did I get the practice entries right, and if not what should I change?",
+      "expected": "check_tutorial_step"
+    },
+    {
+      "kind": "indirect",
+      "prompt": "Here's a photo of this month's bank statement, can you put the transactions in my records?",
+      "expected": "add_bank_lines"
+    },
+    {
+      "kind": "direct",
+      "prompt": "Here is my spreadsheet, attached. Work out the VAT return for the quarter ended 31 March 2026 from it",
+      "expected": "derive_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "File my VAT return for the June quarter from the package zip I've attached",
+      "expected": "prepare_vat_return"
+    },
+    {
+      "kind": "direct",
+      "prompt": "I've attached my company's DIYA-GL book zip. Prepare the micro-entity accounts to file",
+      "expected": "prepare_micro_entity_accounts"
+    }
+  ]
+}

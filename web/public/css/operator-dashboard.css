@@ -1,0 +1,707 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* Operator dashboard: the full window width, so every column shows without a scroll. */
+body.page-dashboard {
+  max-width: none;
+}
+
+.objective {
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+  margin: 0 0 var(--space-5) 0;
+}
+
+/* On a narrow screen a table wider than its card scrolls inside the card, not the page. */
+@media (max-width: 900px) {
+  .objective {
+    overflow-x: auto;
+  }
+}
+
+.objective h2 {
+  margin: 0 0 var(--space-3) 0;
+  font-size: var(--step-1);
+}
+
+.objective-empty {
+  color: var(--c-ink-muted);
+  font-style: italic;
+}
+
+.observation-class-toggle {
+  margin-top: 0.5rem;
+}
+
+table.observations {
+  margin: 0;
+}
+
+table.observations th,
+table.observations td {
+  padding: 0.4em 0.6em;
+}
+
+table.observations th {
+  white-space: nowrap;
+}
+
+.trend-good {
+  color: var(--c-ok);
+}
+
+.trend-bad {
+  color: var(--c-error);
+}
+
+.observation-source {
+  display: block;
+  color: var(--c-ink-muted);
+  font-size: var(--step--1);
+}
+
+/* Phone width: each row of the Integrations tables stacks as a card. Each cell names its column from
+   data-label, so the header row is hidden and every value reads in full. */
+@media (max-width: 600px) {
+  :is(.header-checks-table, .integrations-table, #integrationsSummaryTable),
+  :is(.header-checks-table, .integrations-table, #integrationsSummaryTable) tbody {
+    display: block;
+    width: 100%;
+  }
+
+  :is(.header-checks-table, .integrations-table, #integrationsSummaryTable) thead {
+    display: none;
+  }
+
+  :is(.integrations-check-row, .integrations-call-row, .integrations-summary-row) {
+    display: block;
+    margin: 0 0 var(--space-3) 0;
+    padding: var(--space-3);
+    border: 1px solid var(--c-rule-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  :is(.integrations-check-row, .integrations-call-row, .integrations-summary-row) td {
+    display: block;
+    padding: 0.25em 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.header-checks-table, .integrations-table) :is(.integrations-check-row, .integrations-call-row) td:is(:nth-child(n)) {
+    white-space: normal;
+  }
+
+  :is(.integrations-check-row, .integrations-call-row, .integrations-summary-row) td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--c-ink-muted);
+    font-size: var(--step--1);
+  }
+}
+
+.objective-guidance {
+  margin: 0 0 var(--space-4) 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--step--1);
+}
+
+.objective-guidance dt {
+  color: var(--c-ink-muted);
+}
+
+.objective-guidance dd {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .objective-guidance {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The eight objectives share one column grid so figures line up from panel to panel. */
+#objectivesContainer [data-objective-slot] table.observations {
+  table-layout: fixed;
+  width: 100%;
+}
+
+/* Eight columns: Observation, Today, Previous day, Last 7 days, Last 30 days, 30 day trend,
+   Last 90 days, Where to look. */
+#objectivesContainer [data-objective-slot] table.observations th:nth-child(1) {
+  width: 24%;
+}
+
+#objectivesContainer [data-objective-slot] table.observations th:nth-child(n + 2):nth-child(-n + 7) {
+  width: 9%;
+}
+
+#objectivesContainer [data-objective-slot] table.observations th:nth-child(8) {
+  width: 22%;
+}
+
+#objectivesContainer [data-objective-slot] table.observations th:nth-child(n + 2):nth-child(-n + 7),
+#objectivesContainer [data-objective-slot] table.observations td:nth-child(n + 2):nth-child(-n + 7) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#objectivesContainer [data-objective-slot] table.observations td:nth-child(8) {
+  overflow-wrap: anywhere;
+}
+
+#objectivesContainer [data-objective-slot] table.observations th {
+  white-space: normal;
+}
+
+@media (max-width: 600px) {
+  #objectivesContainer [data-objective-slot] table.observations {
+    min-width: 36rem;
+  }
+
+  #objectivesContainer [data-objective-slot] table.observations th:nth-child(1) {
+    min-width: 10rem;
+  }
+
+  #objectivesContainer [data-objective-slot] table.observations th:nth-child(8) {
+    min-width: 11rem;
+  }
+}
+
+/* The "Last updated" subtitles under the window columns. */
+table.observations thead tr.last-updated th.last-updated-cell,
+#objectivesContainer [data-objective-slot] table.observations thead tr.last-updated th.last-updated-cell {
+  padding-top: 0;
+  font-size: var(--step--1);
+  font-weight: normal;
+  color: var(--c-ink-muted);
+  text-align: left;
+  white-space: normal;
+}
+
+.trend-flat,
+.trend-unknown {
+  color: var(--c-ink-muted);
+}
+
+/* Activity column: wide enough that a long catalogue name sits on one or two lines. */
+.activities-table th:first-child,
+.activities-table td:first-child {
+  min-width: 18em;
+}
+
+.activities-table thead th,
+.activities-table tbody td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.activities-table thead th:first-child {
+  text-align: left;
+}
+
+#integrationsSummaryTable th:nth-child(n + 3),
+#integrationsSummaryTable td:nth-child(n + 3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-scroll {
+  overflow-x: auto;
+}
+
+.data-scroll + .data-scroll {
+  margin-top: var(--space-4);
+}
+
+#dataTablesTable th:nth-child(n + 2):not(:last-child),
+#dataTablesTable td:nth-child(n + 2):not(:last-child),
+#dataSplitTable th:nth-child(n + 2),
+#dataSplitTable td:nth-child(n + 2),
+#dataBucketsTable th:nth-child(n + 2),
+#dataBucketsTable td:nth-child(n + 2),
+#dataBucketsSplitTable th:nth-child(n + 2),
+#dataBucketsSplitTable td:nth-child(n + 2),
+#dataAnalyticsTable th:nth-child(n + 2),
+#dataAnalyticsTable td:nth-child(n + 2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.data-no-figure {
+  color: var(--c-ink-muted);
+}
+
+.integrations-table th:nth-child(3),
+.integrations-table td:nth-child(3) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.integrations-table td:nth-child(1),
+.integrations-table td:nth-child(6) {
+  white-space: nowrap;
+}
+
+.header-checks-table td:nth-child(1),
+.header-checks-table td:nth-child(2),
+.header-checks-table td:nth-child(3),
+.header-checks-table td:nth-child(5) {
+  white-space: nowrap;
+}
+
+.header-checks-table td:nth-child(6),
+.header-checks-table td:nth-child(7) {
+  overflow-wrap: anywhere;
+}
+
+#monthlyMarketingBudgetTable th:nth-child(2),
+#monthlyMarketingBudgetTable td:nth-child(2),
+#companyProfitAndLossTable th:nth-child(2),
+#companyProfitAndLossTable td:nth-child(2),
+#companyBalanceSheetTable th:nth-child(2),
+#companyBalanceSheetTable td:nth-child(2),
+#visitorsTable th:not(:first-child),
+#visitorsTable td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page fills in after the snapshot arrives. The main area is at least one screen tall, so
+   the footer starts below the fold and the fill moves nothing the reader sees. The tab bar and
+   the two source lines keep their place before the data, so the panels do not move down when
+   they appear. The main area is a flex item with a basis of 0 in a body of fixed height, and an
+   explicit min-height replaces its content minimum. With the basis left at 0 the main area is
+   exactly one screen tall, and its blocks clip or scroll inside themselves. A basis of auto
+   and no shrink keep it as tall as its content. */
+body.page-dashboard #mainContent {
+  min-height: 100vh;
+  flex: 1 0 auto;
+}
+
+.dashboard-tabs-pending {
+  visibility: hidden;
+}
+
+#snapshotMeta,
+#snapshotSource {
+  min-height: 1lh;
+}
+
+/* A panel's own height is reserved where its rows arrive after the panel is drawn. */
+#visitorsPanel {
+  min-height: 440px;
+}
+
+@media (max-width: 900px) {
+  #visitorsPanel {
+    min-height: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  #visitorsPanel {
+    min-height: 670px;
+  }
+}
+
+/* Operator dashboard daily charts. */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .charts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.chart-card {
+  min-width: 0;
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}
+
+.chart-card h3 {
+  margin: 0;
+  font-size: var(--step-0);
+}
+
+.console-capture {
+  margin: 0 0 var(--space-4) 0;
+}
+
+.console-capture h4 {
+  margin: 0 0 var(--space-2) 0;
+  font-size: var(--step-0);
+}
+
+.console-capture-item {
+  min-width: 0;
+  margin: 0 0 var(--space-3) 0;
+}
+
+.console-capture-time,
+.console-capture-empty {
+  margin: 0 0 var(--space-1) 0;
+  color: var(--c-ink-muted);
+}
+
+.console-capture-error {
+  margin: 0;
+  color: var(--c-ink);
+  border-left: 3px solid var(--c-error);
+  padding-left: var(--space-2);
+}
+
+.console-capture-image {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border: 1px solid var(--c-rule-subtle);
+  border-radius: var(--radius-card);
+}
+
+.console-capture-table tr[data-state="ALARM"] td {
+  font-weight: 600;
+}
+
+.chart-card[data-chart-id="conversion-to-paid"] {
+  grid-column: 1 / -1;
+}
+
+/* A section heading with its "#" link and, at the right, its table and auto-refresh links. */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3) 0;
+}
+
+.section-heading-row > h2,
+.section-heading-row > h3 {
+  margin: 0;
+}
+
+.section-heading-row .anchor-link,
+.section-heading-row .chart-table-link,
+.section-heading-row .refresh-link {
+  font-size: var(--step--1);
+}
+
+.section-heading-row .anchor-link {
+  text-decoration: none;
+  color: var(--c-ink-muted);
+}
+
+.section-heading-row .section-heading-first-action {
+  margin-left: auto;
+}
+
+.chart-svg {
+  display: block;
+  max-width: 100%;
+  touch-action: pan-y;
+}
+
+.chart-grid {
+  stroke: var(--c-rule-subtle);
+  stroke-width: 1;
+}
+
+.chart-axis {
+  fill: var(--c-ink-muted);
+  font-size: 11px;
+  font-family: var(--font-figures);
+}
+
+.chart-guide {
+  stroke: var(--c-ink-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.chart-readout {
+  margin: var(--space-2) 0;
+  min-height: 2.8em;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-plot {
+  position: relative;
+}
+
+/* Over the plot, so hiding every line does not move the legend under the pointer. */
+.chart-plot .chart-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  /* Clear of the value labels at the left, so a message of two lines does not cover them. */
+  padding: 0 var(--space-4) 0 3.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.chart-plot .chart-empty[hidden] {
+  display: none;
+}
+
+.chart-empty,
+/* The cohort table under the Retention graph scrolls inside its card when its months are wider. */
+.chart-cohort {
+  margin: var(--space-2) 0;
+  overflow-x: auto;
+}
+
+.chart-cohort-table caption {
+  text-align: left;
+  font-size: var(--step--1);
+  color: var(--c-ink-muted);
+}
+
+.chart-cohort-table td,
+.chart-cohort-table th[scope="col"] {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.chart-cohort-table th[scope="col"]:first-child,
+.chart-cohort-table th[scope="row"] {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.chart-note {
+  margin: var(--space-2) 0;
+  color: var(--c-ink-muted);
+  font-size: var(--step--1);
+}
+
+.chart-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.chart-mode,
+.chart-legend-item {
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule);
+  border-radius: var(--radius-card);
+  padding: 0.25em 0.6em;
+  cursor: pointer;
+}
+
+.chart-mode[aria-pressed="true"],
+.chart-legend-item[aria-pressed="true"] {
+  background: var(--c-brand-tint);
+  border-color: var(--c-brand);
+}
+
+.chart-legend-item[aria-pressed="false"] {
+  color: var(--c-ink-muted);
+  text-decoration: line-through;
+}
+
+.chart-legend-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.chart-range {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.chart-range[hidden] {
+  display: none;
+}
+
+.chart-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.chart-swatch {
+  display: inline-block;
+  width: 1.4em;
+  border-top: 2px solid;
+}
+
+/* Data tables under 40rem: each row is a block of label and value pairs, so no column sits out
+   of sight. lib/stacked-table.js copies the column headings onto the cells as data-label. The
+   operator dashboard's other observation tables keep scrolling inside their cards. */
+@media (max-width: 40rem) {
+  .data-table:not(.observations:not(.activities-table)),
+  .data-table:not(.observations:not(.activities-table)) tbody,
+  .rates-table,
+  .rates-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) caption,
+  .rates-table caption,
+  .stacked-table caption {
+    display: block;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) thead,
+  .rates-table thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) tr,
+  .rates-table tr {
+    display: block;
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid var(--c-rule);
+  }
+
+  .data-table:not(.observations:not(.activities-table)) td,
+  .rates-table td {
+    display: grid;
+    grid-template-columns: minmax(6rem, 40%) minmax(0, 1fr);
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-1) 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) td[data-label]::before,
+  .rates-table td[data-label]::before {
+    content: attr(data-label);
+    font-weight: var(--weight-strong);
+    color: var(--c-ink-muted);
+  }
+
+  .data-table:not(.observations:not(.activities-table)) td[colspan],
+  .rates-table td[colspan] {
+    display: block;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) tbody th,
+  .rates-table tbody th {
+    display: block;
+    text-align: left;
+    border: 0;
+    padding: var(--space-2) 0 0;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) .receipt-nowrap {
+    white-space: normal;
+  }
+
+  .data-table:not(.observations:not(.activities-table)) td .link-button {
+    text-align: left;
+  }
+
+  .activities-table th:first-child,
+  .activities-table td:first-child {
+    min-width: 0;
+  }
+}
+
+/* Above 1100px the tilted header grid still fans past the content column far enough to make the
+   page scroll sideways, so the header clips it there too. */
+@media (min-width: 1101px) {
+  header {
+    overflow-x: clip;
+  }
+}
+
+/* The dashboard tabs: pill buttons under the title; a section for another tab is not drawn. */
+.dashboard-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0 0;
+}
+
+.dashboard-tabs[hidden] {
+  display: none;
+}
+
+.dashboard-tab {
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border: 1px solid var(--c-rule);
+  border-radius: 999px;
+  padding: 0.3em 1em;
+  cursor: pointer;
+}
+
+.dashboard-tab[aria-pressed="true"] {
+  background: var(--c-brand-tint);
+  border-color: var(--c-brand);
+  font-weight: 600;
+}
+
+.tab-off {
+  display: none !important;
+}
+
+#integrationsAccountNote {
+  margin-top: var(--space-3);
+}
+
+/* Deployments: one heading and table per account. The status and slot claim cells take the long
+   texts, so the short cells (deployment, age, pointer, self-destruct) stay on one line. */
+#deploymentsBody h3 {
+  margin-top: var(--space-4);
+}
+
+#deploymentsBody h3:first-child {
+  margin-top: 0;
+}
+
+.deployments-table td:nth-child(-n + 2),
+.deployments-table td:nth-child(4),
+.deployments-table td:nth-child(5) {
+  white-space: nowrap;
+}

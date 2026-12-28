@@ -1,0 +1,302 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Losses and claims - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/hmrc/itsa/lossesAndClaims.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/hmrc/itsa/lossesAndClaims.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/hmrc/itsa/lossesAndClaims.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/hmrc/itsa/lossesAndClaims.html" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <link rel="stylesheet" href="../../submission-record.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
+      <h1>Losses and claims</h1>
+      <p class="subtitle">Tell HMRC how a loss carries forward, sideways or back once the tax year has ended</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" role="status" hidden>
+        <strong>Status: production.</strong> This uses your real HMRC record.
+      </p>
+      <div id="syntheticIndicator" class="synthetic-indicator"><span>Synthetic mode - calls go to HMRC's sandbox API</span></div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- Load criteria -->
+      <div
+        id="loadCriteriaForm"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to record losses and claims"
+        data-sign-in-text="Sign in to tell HMRC how a loss carries forward, sideways or back."
+      >
+        <h2>Load a business's losses and claims</h2>
+        <form id="itsaLossesLoadForm" novalidate>
+          <div class="form-group">
+            <label for="nino">National Insurance number</label>
+            <p id="nino-hint" class="hint">
+              This is two letters, six numbers and a final letter, for example QQ 12 34 56 C. You can find it on your National Insurance
+              card, payslip or P60.
+            </p>
+            <input
+              type="text"
+              id="nino"
+              name="nino"
+              required
+              value=""
+              maxlength="13"
+              spellcheck="false"
+              autocapitalize="characters"
+              aria-describedby="nino-hint"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="businessId">Business ID</label>
+            <p id="businessId-hint" class="hint">
+              Filled in when you pick a business on the Income Tax dashboard. Otherwise copy it from Business details, for example
+              XAIS12345678910.
+            </p>
+            <input type="text" id="businessId" name="businessId" required aria-describedby="businessId-hint" />
+          </div>
+
+          <div class="form-group">
+            <label for="typeOfBusiness">Business type</label>
+            <p id="typeOfBusiness-hint" class="hint">Carry-back is only available for a sole trade. A landlord's loss carries forward.</p>
+            <select id="typeOfBusiness" name="typeOfBusiness" aria-describedby="typeOfBusiness-hint">
+              <option value="self-employment">Self-employment (sole trade)</option>
+              <option value="uk-property">UK property</option>
+              <option value="foreign-property">Foreign property</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taxYear">Tax year</label>
+            <p id="taxYear-hint" class="hint">Choose the tax year.</p>
+            <select id="taxYear" name="taxYear" required aria-describedby="taxYear-hint"></select>
+          </div>
+
+          <!-- Developer Test Scenario Section -->
+          <div id="developerSection" class="form-group" style="display: none">
+            <label for="testScenario">Test scenario (Developer/Sandbox only)</label>
+            <p id="testScenario-hint" class="hint">Test different HMRC sandbox scenarios for loading losses and claims</p>
+            <select id="testScenario" name="testScenario" aria-describedby="testScenario-hint" translate="no">
+              <option value="">Default (loads a carry-forward claim)</option>
+              <option value="TERMINAL_LOSS_CLAIM">Terminal loss claim</option>
+              <option value="NOT_FOUND">Not Found</option>
+            </select>
+            <div class="choice">
+              <input type="checkbox" id="suspendTemporalValidations" name="suspendTemporalValidations" /><label
+                for="suspendTemporalValidations"
+                >Suspend temporal validations (sandbox tax year has not really ended)</label
+              >
+            </div>
+            <div class="choice">
+              <input type="checkbox" id="runFraudPreventionHeaderValidation" name="runFraudPreventionHeaderValidation" /><label
+                for="runFraudPreventionHeaderValidation"
+                >Validate fraud prevention headers</label
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="loadBtn" class="btn">Load losses and claims</button>
+        </form>
+      </div>
+
+      <!-- Edit form, shown once losses and claims have been loaded (or for a first-time entry) -->
+      <div id="lossesEditForm" class="form-container" style="display: none">
+        <h2>Losses brought forward</h2>
+        <p class="hint">The amount of earlier losses applied in this tax year. Leave at 0 if none.</p>
+        <div class="form-group">
+          <label for="broughtForwardLosses">Brought forward losses</label>
+          <p id="broughtForwardLosses-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="broughtForwardLosses"
+              name="broughtForwardLosses"
+              value="0"
+              aria-describedby="broughtForwardLosses-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+
+        <h2>Carry forward</h2>
+        <p class="hint">The ordinary first-year-of-trading case, and any bad year. Also how a landlord's rental loss carries.</p>
+        <div class="form-group">
+          <label for="currentYearLosses">This year's loss to carry forward</label>
+          <p id="currentYearLosses-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="currentYearLosses"
+              name="currentYearLosses"
+              value="0"
+              aria-describedby="currentYearLosses-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="previousYearsLosses">Previous years' losses used this year</label>
+          <p id="previousYearsLosses-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="previousYearsLosses"
+              name="previousYearsLosses"
+              value="0"
+              aria-describedby="previousYearsLosses-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+
+        <h2>Carry sideways</h2>
+        <p class="hint">Set this year's trading loss against this year's other income. Real for a sole trader who also has a job.</p>
+        <div class="form-group">
+          <label for="currentYearGeneralIncome">Loss set against this year's other income</label>
+          <p id="currentYearGeneralIncome-money-hint" class="hint">For example, £600 or £193.54</p>
+          <div class="input-prefix input-prefix--amount">
+            <span class="prefix">£</span>
+            <input
+              type="text"
+              id="currentYearGeneralIncome"
+              name="currentYearGeneralIncome"
+              value="0"
+              aria-describedby="currentYearGeneralIncome-money-hint"
+              inputmode="decimal"
+              data-money="pounds-and-pence"
+            />
+          </div>
+        </div>
+
+        <div id="carryBackSection">
+          <h2>Carry back</h2>
+          <p class="hint">Carries a loss back to an earlier year. Not available for a property business.</p>
+          <div class="form-group">
+            <label for="previousYearGeneralIncome">Set against an earlier year's general income</label>
+            <p id="previousYearGeneralIncome-money-hint" class="hint">For example, £600 or £193.54</p>
+            <div class="input-prefix input-prefix--amount">
+              <span class="prefix">£</span>
+              <input
+                type="text"
+                id="previousYearGeneralIncome"
+                name="previousYearGeneralIncome"
+                value="0"
+                aria-describedby="previousYearGeneralIncome-money-hint"
+                inputmode="decimal"
+                data-money="pounds-and-pence"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="earlyYearLosses">Early years losses</label>
+            <p id="earlyYearLosses-money-hint" class="hint">For example, £600 or £193.54</p>
+            <div class="input-prefix input-prefix--amount">
+              <span class="prefix">£</span>
+              <input
+                type="text"
+                id="earlyYearLosses"
+                name="earlyYearLosses"
+                value="0"
+                aria-describedby="earlyYearLosses-money-hint"
+                inputmode="decimal"
+                data-money="pounds-and-pence"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="terminalLosses">Terminal losses, on ceasing to trade</label>
+            <p id="terminalLosses-money-hint" class="hint">For example, £600 or £193.54</p>
+            <div class="input-prefix input-prefix--amount">
+              <span class="prefix">£</span>
+              <input
+                type="text"
+                id="terminalLosses"
+                name="terminalLosses"
+                value="0"
+                aria-describedby="terminalLosses-money-hint"
+                inputmode="decimal"
+                data-money="pounds-and-pence"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="preferenceOrderSection" class="form-group" style="display: none">
+          <label for="applyFirst">Which claim applies first</label>
+          <p class="hint">Only meaningful when both a carry-sideways and a carry-back claim are made in the same year.</p>
+          <select id="applyFirst" name="applyFirst">
+            <option value="">Not specified</option>
+            <option value="carry-sideways">Carry sideways first</option>
+            <option value="carry-back">Carry back first</option>
+          </select>
+        </div>
+
+        <p id="claimSummary" class="hint" aria-live="polite"></p>
+
+        <div id="submissionCost" class="submission-cost"></div>
+        <button type="button" id="saveBtn" class="btn">Save losses and claims</button>
+      </div>
+
+      <!-- Results Display -->
+      <div id="lossesResults" class="results-container" style="display: none">
+        <div id="lossesCopy"></div>
+        <div class="button-group">
+          <button type="button" id="newSearchBtn" class="secondary-button">Load another</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/carried-identifiers.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/money-input.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../lib/hmrc-scope-check.js"></script>
+    <script type="module" src="../../lib/services/hmrc-service.js"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="../../widgets/submission-cost.js"></script>
+    <script src="../../lib/hmrc-sandbox-status.js"></script>
+    <script src="../../lib/guard-once.js"></script>
+    <script src="lossesAndClaims.page.js"></script>
+  </body>
+</html>

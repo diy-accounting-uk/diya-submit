@@ -1,0 +1,97 @@
+DIY Accounting Submit
+Copyright (C) 2006-2026 DIY Accounting Limited
+
+This repository is licensed under the PolyForm Internal Use License 1.0.0 with an
+additional grant. See LICENSE and LICENSING.md.
+
+Source: https://github.com/diy-accounting-uk/diya-submit
+
+This repository includes third-party material. See LICENSING.md for the full list and
+each item's file location; summarised here:
+
+- node-qrcode (web/public/lib/qrcode.min.js), MIT, Copyright (c) 2012 Ryan Day.
+- swagger-ui 5.36.0 (web/public/docs/api/vendor/), Apache-2.0, SmartBear Software, built with
+  dompurify 3.5.2 (MPL-2.0 OR Apache-2.0) and react and react-dom 18.3.1 (MIT); swagger-ui
+  licence text beside the files. Its notice reads: swagger-ui, Copyright 2020-2021 SmartBear
+  Software Inc. The build also includes:
+  - 0BSD: tslib.
+  - Apache-2.0: @swagger-api/apidom-ast, @swagger-api/apidom-core, @swagger-api/apidom-error,
+    @swagger-api/apidom-json-pointer, @swagger-api/apidom-ns-json-schema-2019-09,
+    @swagger-api/apidom-ns-json-schema-2020-12, @swagger-api/apidom-ns-json-schema-draft-4,
+    @swagger-api/apidom-ns-json-schema-draft-6, @swagger-api/apidom-ns-json-schema-draft-7,
+    @swagger-api/apidom-ns-openapi-3-0, @swagger-api/apidom-ns-openapi-3-1,
+    @swagger-api/apidom-ns-openapi-3-2, @swagger-api/apidom-reference, @swaggerexpert/cookie,
+    @swaggerexpert/json-pointer, openapi-path-templating, openapi-server-url-templating,
+    short-unique-id, swagger-client.
+  - BSD-2-Clause: apg-lite.
+  - BSD-3-Clause: highlight.js, ieee754, ramda-adjunct.
+  - BlueOak-1.0.0: minimatch.
+  - MIT: @babel/runtime, @babel/runtime-corejs3, @tanstack/react-virtual,
+    @tanstack/virtual-core, autolinker, available-typed-arrays, base64-js, buffer, call-bind,
+    call-bind-apply-helpers, call-bound, classnames, copy-to-clipboard, core-js-pure,
+    css.escape, deepmerge, define-data-property, drange, dunder-proto, es-define-property,
+    es-errors, es-object-atoms, fast-json-patch, fault, for-each, format, function-bind,
+    get-intrinsic, get-proto, gopd, has-property-descriptors, has-symbols, has-tostringtag,
+    hasown, immutable, is-callable, is-typed-array, isarray, js-file-download, js-yaml, lodash,
+    lodash.debounce, lowlight, math-intrinsics, minim, neotraverse, possible-typed-array-names,
+    prop-types, querystringify, ramda, randexp, react-copy-to-clipboard, react-debounce-input,
+    react-immutable-proptypes, react-immutable-pure-component, react-redux,
+    react-syntax-highlighter, redux, remarkable, repeat-string, requires-port, reselect, ret,
+    safe-buffer, scheduler, serialize-error, set-function-length, to-buffer, toggle-selection,
+    ts-mixer, typed-array-buffer, url-parse, which-typed-array, xml-but-prettier.
+  - Unlicense: zenscroll.
+- The Google "G" logo (web/public/images/g-logo.png), used under Google's brand
+  guidelines for a sign-in button. Not licensed onward.
+- The Microsoft logo (web/public/images/microsoft-logo.svg), used under Microsoft's identity
+  platform brand guidelines for a sign-in button. Not licensed onward.
+- The PolicyBee logo (web/public/images/policybee-logo.png), used under PolicyBee's
+  affiliate terms. Not licensed onward.
+- Atkinson Hyperlegible and Arimo fonts (web/public/fonts/ and web/marketing/brand/fonts/), SIL
+  Open Font License 1.1; licence texts beside the files (OFL.txt and OFL-Arimo.txt).
+- Lighthouse (Apache-2.0), Playwright (Apache-2.0, including the React-based UI its HTML
+  reporter embeds, MIT) and OWASP ZAP reports under web/public/tests/, generated
+  third-party tool output.
+- The Companies House XML Gateway schemas and samples in fixtures/companies-house-xmlgw/, Crown
+  copyright, used under the Open Government Licence v3.0.
+- The content patterns and the terminology that the demo in
+  web/public/docs/hmrc-form-field-standards/ quotes, Crown copyright, used under the Open
+  Government Licence v3.0. The demo code is DIY Accounting Limited's.
+- HMRC material, Crown copyright, used under the Open Government Licence v3.0: the CT600
+  schema (fixtures/hmrc-ct600/), the Transaction Engine samples and replies
+  (fixtures/hmrc-transaction-engine/), the API field descriptions in
+  web/public/lib/hmrc-field-table.js, and the API descriptions in reference/hmrc-*.yaml.
+- HMRC Corporation Tax computations taxonomy, Crown copyright, used under the Open Government
+  Licence v3.0: the concept names of the 2025 version and English labels from the 2024 version
+  (fixtures/hmrc-ct-comp/).
+- The names that Submit writes in accounts (fixtures/frc-taxonomy/) come from the Financial
+  Reporting Council's FRS 102 taxonomy at https://xbrl.frc.org.uk/FRS-102/2026-01-01/. Copyright
+  © The Financial Reporting Council and its licensors.
+- Quotations from GOV.UK (.claude/skills/tax-sources/sources/), Crown copyright, used under the
+  Open Government Licence v3.0.
+- Stripe API description (reference/stripe-api-spec3.json, reference/stripe-api-spec3.yaml and
+  the extract reference/stripe-api-payment-integration-subset.yaml), MIT, Copyright (c) 2011-
+  Stripe, Inc.; licence text in reference/LICENSE-STRIPE.txt.
+- Companies House filing descriptions (web/public/lib/company/filing-history-descriptions.js),
+  from Companies House's api-enumerations repository, which has no licence file.
+- Filed accounts from the Companies House public register, with the names and addresses replaced
+  (the register-* files in app/unit-tests/fixtures/filed-accounts/).
+- The DIYA-GL tax modules (web/public/lib/diya-gl/tax/), Apache-2.0, copied from the
+  @diy-accounting-uk/diya-gl package.
+- web/public/lib/books-bundle.js and the service image include, through
+  @diy-accounting-uk/diya-gl (Apache-2.0): JSZip (MIT, taken under the MIT side of its MIT or
+  GPL-3.0 offer), pako (MIT and Zlib), smol-toml (BSD-3-Clause, copyright Squirrel Chat et
+  al.), Ajv and ajv-formats (MIT, Copyright (c) 2015-2021 Evgeny Poberezkin) and @xmldom/xmldom
+  (MIT). The engine's own notice adds: its field names use the semantics of the XBRL Global Ledger
+  Taxonomy Framework 2015, (c) XBRL International Inc.; the names in accounts come from the FRC's
+  taxonomies; its tax rates, form layouts and box mappings derive from HMRC publications, Crown
+  copyright, used under the Open Government Licence v3.0; and sa103f_mapping_v3.csv is copyright
+  HM Revenue & Customs, Apache-2.0.
+- ffmpeg-static (GPL-3.0-or-later) and the ffmpeg binary that it downloads are tools for the
+  video scripts under scripts/. They are not part of the service, its image or its published
+  packages. The videos that they encode are DIY Accounting Limited's own recordings.
+- The Apache Maven Wrapper (mvnw, mvnw.cmd, .mvn/wrapper/maven-wrapper.properties),
+  Apache License 2.0, copyright the Apache Software Foundation.
+- The Java libraries in the jars that build the CDK stacks, each under its own licence. See
+  LICENSING.md for the table.
+- The runtime dependencies named in package.json, each under its own package's licence.
+  See LICENSING.md for the full table.

@@ -1,0 +1,24 @@
+{
+  "name": "diya-submit",
+  "title": "DIY Accounting Submit",
+  "description": "Keep and read your DIYA-GL books, work out a UK VAT return, company accounts and a Company Tax Return from them, and get links that open each form with the figures filled in. A person checks and files in the browser. Two tools need no sign-in: when a UK company's accounts and confirmation statement are due, and the date Making Tax Digital for Income Tax starts for a sole trader or landlord.",
+  "websiteUrl": "https://submit.diyaccounting.co.uk/mcp.html",
+  "icons": [{ "src": "https://submit.diyaccounting.co.uk/images/connector-icon.png", "mimeType": "image/png", "sizes": ["512x512"] }],
+  "privacyPolicyUrl": "https://submit.diyaccounting.co.uk/privacy.html",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://submit.diyaccounting.co.uk/mcp"
+    }
+  ],
+  "authentication": {
+    "type": "oauth2",
+    "protectedResourceMetadata": "https://submit.diyaccounting.co.uk/.well-known/oauth-protected-resource/mcp",
+    "authorizationServerMetadata": "https://submit.diyaccounting.co.uk/.well-known/oauth-authorization-server",
+    "pkce": "S256",
+    "dynamicClientRegistration": true,
+    "clientIdMetadataDocuments": true,
+    "scopes": ["openid", "email", "profile"],
+    "tokenBinding": "A bearer token is accepted only when it is a Cognito access token from this server's issuer and its client_id is the app client that only this server uses. A Cognito access token carries no aud claim, so the audience is not checked."
+  }
+}

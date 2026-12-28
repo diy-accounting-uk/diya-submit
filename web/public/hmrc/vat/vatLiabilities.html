@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VAT liabilities - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://submit.diyaccounting.co.uk/hmrc/vat/vatLiabilities.html" />
+    <link rel="alternate" hreflang="en-GB" href="https://submit.diyaccounting.co.uk/hmrc/vat/vatLiabilities.html" />
+    <link rel="alternate" hreflang="cy" href="https://submit.diyaccounting.co.uk/cy/hmrc/vat/vatLiabilities.html" />
+    <link rel="alternate" hreflang="x-default" href="https://submit.diyaccounting.co.uk/hmrc/vat/vatLiabilities.html" />
+    <link rel="stylesheet" href="../../submit.css" />
+    <link rel="stylesheet" href="../../lib/hmrc-field-table.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../../lib/analytics.js"></script>
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link" data-i18n="common.skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
+      <h1>VAT liabilities</h1>
+      <p class="subtitle">Retrieve VAT liabilities from HMRC</p>
+    </header>
+
+    <main id="mainContent">
+      <p class="hint" data-feature-status="production" role="status" hidden>
+        <strong>Status: production.</strong> This reads your real records at HMRC.
+      </p>
+      <div id="syntheticIndicator" class="synthetic-indicator"><span>Synthetic mode - calls go to HMRC's sandbox API</span></div>
+
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <div id="loadingSpinner" class="spinner" style="display: none"></div>
+
+      <!-- VAT Liabilities Form -->
+      <div
+        id="liabilitiesForm"
+        class="form-container"
+        data-requires-sign-in
+        data-sign-in-title="Sign in to see your VAT liabilities"
+        data-sign-in-text="Sign in to retrieve your VAT liabilities from HMRC. They show what you owe for each period."
+      >
+        <div class="form-toggle-buttons">
+          <button type="button" id="toggleSearchCriteriaBtn" class="secondary-button" style="display: none">
+            Show liabilities search criteria
+          </button>
+          <button type="button" id="cancelRequestBtn" class="cancel-button" style="display: none">Cancel request</button>
+        </div>
+        <div id="searchCriteriaContainer">
+          <h2>Retrieve VAT liabilities</h2>
+          <form id="vatLiabilitiesForm" novalidate>
+            <div class="form-group">
+              <label for="vrn">VAT registration number</label>
+              <p id="vrn-hint" class="hint">
+                This is 9 numbers, sometimes with 'GB' at the start, for example 123456789 or GB123456789. You can find it on your VAT
+                registration certificate.
+              </p>
+              <input
+                type="text"
+                id="vrn"
+                name="vrn"
+                required
+                value=""
+                maxlength="9"
+                pattern="[0-9]{9}"
+                aria-describedby="vrn-hint"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="fromDate">From date (optional)</label>
+              <p id="fromDate-hint" class="hint">
+                Start date for liability search. Defaults to the start of the current calendar year if not specified.
+              </p>
+              <input type="date" id="fromDate" name="fromDate" value="" aria-describedby="fromDate-hint" />
+            </div>
+
+            <div class="form-group">
+              <label for="toDate">To date (optional)</label>
+              <p id="toDate-hint" class="hint">
+                End date for liability search. Defaults to today's date if not specified. Maximum range is 365 days.
+              </p>
+              <input type="date" id="toDate" name="toDate" value="" aria-describedby="toDate-hint" />
+            </div>
+
+            <!-- Developer Test Scenario Section -->
+            <div id="developerSection" class="form-group" style="display: none">
+              <div id="testDataLink" class="test-data-link">
+                <a href="#" id="addTestDataLink">add test data</a>
+              </div>
+              <label for="testScenario">Test scenario (Developer/Synthetic only)</label>
+              <p id="testScenario-hint" class="hint">Test different HMRC sandbox scenarios</p>
+              <select id="testScenario" name="testScenario" aria-describedby="testScenario-hint" translate="no">
+                <option value="">Default (No data found)</option>
+                <option value="SINGLE_LIABILITY">Single Liability</option>
+                <option value="MULTIPLE_LIABILITIES">Multiple Liabilities</option>
+                <option value="SINGLE_LIABILITY_2018_19">Single Liability 2018-19</option>
+                <option value="MULTIPLE_LIABILITIES_2018_19">Multiple Liabilities 2018-19</option>
+                <option value="CURRENT_YEAR">Current year (simulator)</option>
+                <option value="INSOLVENT_TRADER">Insolvent Trader</option>
+                <option value="SUBMIT_API_HTTP_500">Submit API responds with 500</option>
+                <option value="SUBMIT_HMRC_API_HTTP_500">HMRC API responds with 500</option>
+                <option value="SUBMIT_HMRC_API_HTTP_503">HMRC API responds with 503</option>
+                <option value="SUBMIT_HMRC_API_HTTP_SLOW_10S">HMRC API responds slowly</option>
+              </select>
+              <div class="choice">
+                <input type="checkbox" id="runFraudPreventionHeaderValidation" name="runFraudPreventionHeaderValidation" /><label
+                  for="runFraudPreventionHeaderValidation"
+                  >Validate fraud prevention headers</label
+                >
+              </div>
+            </div>
+
+            <button type="submit" id="retrieveBtn" class="btn" data-activity-start="vat-liabilities">Retrieve liabilities</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Results Display -->
+      <div id="liabilitiesResults" class="results-container" style="display: none">
+        <h3>VAT liabilities</h3>
+        <div id="liabilitiesTable"></div>
+        <div class="button-group">
+          <button type="button" id="newSearchBtn" class="secondary-button">New search</button>
+        </div>
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="../../widgets/page-chrome.js"></script>
+    <script src="../../lib/env-loader.js"></script>
+    <script src="../../lib/auth-url-builder.js"></script>
+    <script src="../../lib/test-data-generator.js"></script>
+    <script type="module" src="../../submit.js"></script>
+    <script src="../../developer-mode.js"></script>
+    <script src="../../lib/request-cache.js"></script>
+    <script src="../../lib/carried-identifiers.js"></script>
+    <script src="../../lib/money-format.js"></script>
+    <script src="../../lib/hmrc-display-format.js"></script>
+    <script src="../../lib/hmrc-sandbox-status.js"></script>
+    <script src="../../lib/toml-parser.js"></script>
+    <script src="../../lib/hmrc-scope-check.js"></script>
+    <script src="../../widgets/entitlement-status.js"></script>
+    <script src="../../widgets/auth-status.js"></script>
+    <script src="../../lib/form-errors.js"></script>
+    <script src="../../widgets/status-messages.js"></script>
+    <script src="../../widgets/signed-out-panel.js"></script>
+    <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="vatLiabilities.page.js"></script>
+  </body>
+</html>

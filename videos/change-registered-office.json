@@ -1,0 +1,307 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "change-registered-office",
+  "title": "Change a company's registered office address",
+  "description": "A signed-in walk through changing a registered office address: look up the current address, enter the new one, review it, then file with Companies House's sandbox.",
+  "auth": "user",
+  "companiesHouseTestCompany": true,
+  "environments": ["ci"],
+  "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/companies-house/changeRegisteredOffice.html"],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 2,
+  "fps": 30,
+  "pacing": {
+    "perCharMs": 90,
+    "betweenActionsMs": 700,
+    "aroundMotionMs": 600,
+    "minResidualMs": 150,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 15,
+    "minMs": 1500,
+    "fadeMs": 250,
+    "safeArea": {
+      "topPct": 5,
+      "bottomPct": 5,
+      "sidePct": 12.5
+    }
+  },
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
+  "finalHoldMs": 3000,
+  "scenes": [
+    {
+      "id": "home",
+      "chapter": "Home",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/",
+          "waitFor": "#mainContent",
+          "caption": "A company can change its registered office address with Companies House.",
+          "headline": "Change a registered office",
+          "keyWord": "office"
+        },
+        {
+          "action": "caption",
+          "text": "See the full sign-in walkthrough in our sign-in video.",
+          "holdMs": 1200,
+          "headline": "Sign in, faster",
+          "keyWord": "faster"
+        },
+        {
+          "action": "hold",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "chapter": "Sign in",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "a.login-link"
+        },
+        {
+          "action": "login"
+        },
+        {
+          "action": "consent"
+        },
+        {
+          "action": "await",
+          "until": "button:has-text('Change Registered Office Address (Companies House)')",
+          "label": "Waiting for the activity to appear"
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "company-lookup",
+      "chapter": "Which company?",
+      "still": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Change Registered Office Address (Companies House)"
+          },
+          "expectsNavigation": true,
+          "caption": "Open Change Registered Office Address to find the company.",
+          "headline": "Open the activity",
+          "keyWord": "activity",
+          "instruction": "Choose Change Registered Office Address (Companies House) on the activities page."
+        },
+        {
+          "action": "await",
+          "until": "#companyForm",
+          "label": "Opening the company lookup form"
+        },
+        { "action": "callToAction" },
+        {
+          "action": "type",
+          "target": "#companyNumber",
+          "text": "{{companiesHouseNumber}}",
+          "clear": true,
+          "caption": "Type the company number.",
+          "headline": "Enter the company number",
+          "keyWord": "number",
+          "instruction": "Enter your company number."
+        },
+        {
+          "action": "click",
+          "target": "#companyLookupBtn",
+          "caption": "This looks up the current address at Companies House.",
+          "headline": "Look up the address",
+          "keyWord": "address",
+          "instruction": "Choose Look up current address."
+        },
+        {
+          "action": "await",
+          "until": "#formView",
+          "label": "Looking up the current address"
+        },
+        {
+          "action": "point",
+          "target": "#currentAddressList",
+          "caption": "This is the address on file today.",
+          "headline": "The address on file",
+          "keyWord": "address",
+          "dwellMs": 400,
+          "instruction": "Check the current registered office address on file."
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "id": "new-address",
+      "chapter": "The new address",
+      "still": true,
+      "steps": [
+        {
+          "action": "type",
+          "target": "#premises",
+          "text": "13",
+          "caption": "Enter the new address, one field at a time.",
+          "headline": "Enter the new address",
+          "keyWord": "address"
+        },
+        {
+          "action": "fill",
+          "target": "#addressLine1",
+          "value": "Bedford Road"
+        },
+        {
+          "action": "fill",
+          "target": "#locality",
+          "value": "Leeds"
+        },
+        {
+          "action": "fill",
+          "target": "#region",
+          "value": "West Yorkshire"
+        },
+        {
+          "action": "fill",
+          "target": "#postalCode",
+          "value": "LS12 3AB"
+        },
+        {
+          "action": "select",
+          "target": "#country",
+          "value": "England"
+        },
+        {
+          "action": "click",
+          "target": "#acceptOfficeStatement",
+          "caption": "Confirm the address is one the company can be reached at.",
+          "headline": "Confirm it's reachable",
+          "keyWord": "reachable"
+        },
+        {
+          "action": "click",
+          "target": "#continueBtn",
+          "caption": "Review before anything is filed.",
+          "headline": "Review before filing",
+          "keyWord": "Review",
+          "instruction": "Tick the statement that the company can be reached at the address, then choose Continue."
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "chapter": "Review",
+      "still": true,
+      "steps": [
+        {
+          "action": "await",
+          "until": "#reviewView",
+          "label": "Loading the review",
+          "caption": "Nothing has gone to Companies House yet.",
+          "headline": "Review before filing",
+          "keyWord": "Review"
+        },
+        {
+          "action": "point",
+          "target": "#reviewAddress",
+          "dwellMs": 400
+        },
+        {
+          "action": "click",
+          "target": "#submitFilingBtn",
+          "expectsNavigation": true,
+          "caption": "File the change with Companies House.",
+          "headline": "File the change",
+          "keyWord": "change"
+        },
+        {
+          "action": "companiesHouseAuthorise",
+          "caption": "Sign in to Companies House and say yes once.",
+          "headline": "Grant Companies House access",
+          "keyWord": "Grant",
+          "timeoutMs": 60000,
+          "instruction": "Choose File with Companies House, then sign in to Companies House and give permission."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "chapter": "The outcome",
+      "still": true,
+      "steps": [
+        {
+          "action": "companiesHouseAskAgain",
+          "until": "#startAgainBtn",
+          "button": "#checkAgainBtn",
+          "label": "Waiting for Companies House",
+          "timeoutMs": 60000,
+          "caption": "Companies House settles on an outcome.",
+          "headline": "The filing outcome",
+          "keyWord": "outcome"
+        },
+        { "action": "nextVideo" },
+        {
+          "action": "point",
+          "target": "#filingResult",
+          "dwellMs": 500
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        {
+          "action": "scroll",
+          "target": "#filingRecord"
+        },
+        {
+          "action": "hold",
+          "ms": 4000
+        },
+        {
+          "action": "still",
+          "name": "change-registered-office-result"
+        },
+        {
+          "action": "hold",
+          "ms": 6500,
+          "caption": "The record shows the submission number, the status, the date and the change as submitted.",
+          "headline": "The filing record",
+          "keyWord": "record",
+          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
+        },
+        { "action": "subscribeAsk" },
+        { "action": "endCard" }
+      ]
+    }
+  ]
+}

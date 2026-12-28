@@ -1,0 +1,271 @@
+{
+  "defaultThresholds": {
+    "performance": 80,
+    "accessibility": 95,
+    "seo": 95,
+    "bestPractices": 95
+  },
+  "urls": [
+    {
+      "path": "/",
+      "thresholds": {
+        "performance": 50,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/about.html",
+      "thresholds": {
+        "performance": 69,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/index.html",
+      "thresholds": {
+        "performance": 50,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/get-started.html",
+      "thresholds": {
+        "performance": 69,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/get-started.html",
+      "thresholds": {
+        "performance": 69,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/guide.html",
+      "thresholds": {
+        "performance": 65,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/help.html",
+      "thresholds": {
+        "performance": 58,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/help.html",
+      "thresholds": {
+        "performance": 58,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/spreadsheets.html",
+      "thresholds": {
+        "performance": 49,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/spreadsheets.html",
+      "thresholds": {
+        "performance": 49,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/accounting/"
+    },
+    {
+      "path": "/cy/accounting/index.html"
+    },
+    {
+      "path": "/mtd-calendar.html"
+    },
+    {
+      "path": "/cy/mtd-calendar.html"
+    },
+    {
+      "path": "/rates.html"
+    },
+    {
+      "path": "/cy/rates.html"
+    },
+    {
+      "path": "/vat-return-from-a-spreadsheet.html"
+    },
+    {
+      "path": "/micro-entity-accounts.html"
+    },
+    {
+      "path": "/small-company-accounts.html"
+    },
+    {
+      "path": "/dormant-company-accounts.html"
+    },
+    {
+      "path": "/hmrc-company-tax-return-service-closed.html"
+    },
+    {
+      "path": "/company-accounts-by-software-from-april-2028.html"
+    },
+    {
+      "path": "/mtd-vat-bridging-software-compared.html"
+    },
+    {
+      "path": "/company-accounts-filing-software-compared.html"
+    },
+    {
+      "path": "/making-tax-digital-income-tax-over-30000.html"
+    },
+    {
+      "path": "/vat-return-due-date-and-penalty-points.html"
+    },
+    {
+      "path": "/tools.html"
+    },
+    {
+      "path": "/cy/tools.html"
+    },
+    {
+      "path": "/company-filing-deadlines.html"
+    },
+    {
+      "path": "/mtd-income-tax-checker.html"
+    },
+    {
+      "path": "/confirmation-statement.html"
+    },
+    {
+      "path": "/bundles.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/bundles.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/practice.html",
+      "thresholds": {
+        "performance": 60,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/diy-accounting-limited.html",
+      "thresholds": {
+        "performance": 62,
+        "bestPractices": 88
+      }
+    },
+    {
+      "path": "/policybee.html",
+      "thresholds": {
+        "performance": 72,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/videos.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/mcp.html",
+      "thresholds": {
+        "performance": 73,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/privacy.html",
+      "thresholds": {
+        "performance": 67,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/privacy.html",
+      "thresholds": {
+        "performance": 67,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/security.html",
+      "thresholds": {
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/terms.html",
+      "thresholds": {
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/terms.html",
+      "thresholds": {
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/accessibility.html",
+      "thresholds": {
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/cy/accessibility.html",
+      "thresholds": {
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/videos-hmrc-vat.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/videos-hmrc-itsa.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/videos-account.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/videos-ch.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    },
+    {
+      "path": "/videos-accounting.html",
+      "thresholds": {
+        "performance": 51,
+        "bestPractices": 92
+      }
+    }
+  ]
+}

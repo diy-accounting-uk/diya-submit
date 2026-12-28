@@ -1,0 +1,36 @@
+build/
+coverage/
+exports/
+node_modules/
+target/
+cdk.out/
+_developers/
+reference/
+.*
+*.env
+*.md
+*.sh
+LICENSE
+eslint.config.js
+eslint-txt.config.js
+jsconfig.json
+package.json
+package-lock.json
+pom.xml
+prettier.config.js
+app/index.js/exports/
+cdk/cdk.out/
+infra/main/java/co/uk/diyaccounting/submit/stacks/AccountStack.java
+web/public/tests/
+web/public/docs/api/
+web/developer/mcp-api.html
+web/marketing/marketing.json
+web/public/docs/hmrc-form-field-standards/
+web/public/lib/diya-gl/
+web/public/lib/books-bundle.js
+
+# iXBRL documents copied byte for byte from the spreadsheets fixtures; the reader parses them as filed.
+web/browser-tests/fixtures/ixds-two-file/
+web/browser-tests/fixtures/ixds-two-file-disagree/
+# Filed accounts documents that the last-accounts mapping reads as filed, byte for byte.
+app/unit-tests/fixtures/filed-accounts/

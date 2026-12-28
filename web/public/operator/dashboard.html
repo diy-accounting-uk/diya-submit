@@ -1,0 +1,630 @@
+<!-- dashboard.html -->
+<!doctype html>
+<!-- SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 -->
+<!-- Copyright (C) 2006-2026 DIY Accounting Limited -->
+
+<!-- @capability DATA-26 Render the operator objectives dashboard
+- **Use when:** the operator-only dashboard page must show the eight one-stop objectives or the account's activity list.
+- **Does:** web/public/operator/dashboard.html is the operator-only page, behind the operator bundle entitlement. It renders the eight one-stop objectives' trailing 30/90-day observations, trend and deep links from operatorSnapshotGet.js. It also lists the account's entitled bundles; ../diya-private/engineering/submit/archive/PLAN_ONE_STOP_DASHBOARD.md is the plan it implements.
+- **Run:** no command; see Does and Entry
+- **Entry:** `web/public/operator/dashboard.html:`
+- **Files:** web/public/operator/dashboard.html, web/browser-tests/operatorDashboard.browser.test.js, web/browser-tests/operatorDashboardActivity.browser.test.js, ../diya-private/engineering/submit/archive/PLAN_ONE_STOP_DASHBOARD.md
+- **Keywords:** operator dashboard page, one-stop objectives, operator bundle entitlement, activity list, trend deep link
+- **Related:** DATA-19
+@end-capability -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Operator Dashboard - DIY Accounting Submit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <link rel="stylesheet" href="../submit.css" />
+    <!-- CloudWatch RUM configuration placeholders; replace values during deployment -->
+    <meta name="rum:appMonitorId" content="${RUM_APP_MONITOR_ID}" />
+    <meta name="rum:region" content="${AWS_REGION}" />
+    <script src="../lib/analytics.js"></script>
+  </head>
+  <body class="page-dashboard">
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+    <header>
+      <p class="chrome-fallback"><a href="../">DIY Accounting Submit</a></p>
+      <h1>Operator Dashboard</h1>
+      <nav id="dashboardTabs" class="dashboard-tabs dashboard-tabs-pending" aria-label="Dashboard sections">
+        <button type="button" class="dashboard-tab" data-tab-id="main" aria-pressed="true">Main</button>
+        <button type="button" class="dashboard-tab" data-tab-id="adoption" aria-pressed="false">Adoption</button>
+        <button type="button" class="dashboard-tab" data-tab-id="behaviour" aria-pressed="false">Behaviour</button>
+        <button type="button" class="dashboard-tab" data-tab-id="integrations" aria-pressed="false">Integrations</button>
+        <button type="button" class="dashboard-tab" data-tab-id="data" aria-pressed="false">Data</button>
+        <button type="button" class="dashboard-tab" data-tab-id="ops" aria-pressed="false">Ops</button>
+        <button type="button" class="dashboard-tab" data-tab-id="affiliates" aria-pressed="false">Affiliates</button>
+        <button type="button" class="dashboard-tab" data-tab-id="aws-prod" aria-pressed="false">AWS prod</button>
+        <button type="button" class="dashboard-tab" data-tab-id="aws-ci" aria-pressed="false">AWS ci</button>
+      </nav>
+    </header>
+
+    <main id="mainContent" data-activity-view="operator-dashboard">
+      <div id="statusMessagesContainer" role="status" aria-live="polite"></div>
+
+      <p id="snapshotMeta" class="snapshot-meta"></p>
+      <p id="snapshotSource" class="snapshot-meta"></p>
+      <p id="snapshotAge" class="status-message status-warning" role="status" hidden></p>
+      <p id="refreshNote" class="status-message" role="status" hidden></p>
+
+      <section id="chartsPanel" class="objective" hidden data-tab="main">
+        <h2>Daily trends, last 90 days</h2>
+        <p class="subtitle">
+          One point a day. Press a name below a chart to hide or show its line; double-click a name to show only that line, and again to
+          show all. Move over a chart to read a day.
+        </p>
+        <div id="chartsGrid" class="charts-grid"></div>
+      </section>
+
+      <section id="heldPassesPanel" class="objective" hidden data-tab="affiliates">
+        <h2>Passes held for review</h2>
+        <p class="subtitle">Every pass at its review limit, whoever issued it. Release lets a pass run for another thousand uses.</p>
+        <p id="heldPassesEmpty" class="status-message" role="status" hidden>No pass is held for review.</p>
+        <table class="observations data-table" id="heldPassesTable" hidden>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Issuer</th>
+              <th>Uses</th>
+              <th>Review limit</th>
+              <th>Held since</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="heldPassesBody"></tbody>
+        </table>
+      </section>
+
+      <div id="objectivesContainer">
+        <div data-objective-slot="conversion-to-paid" data-tab="adoption"></div>
+        <section id="visitorsPanel" class="objective" hidden data-tab="main">
+          <h2>Visitors</h2>
+          <p class="subtitle">
+            Operator, authenticated user and human count Google Analytics sessions, so only visitors who accepted analytics. Synthetic and
+            bot count distinct visitors each day in the CloudFront access log.
+          </p>
+          <table class="observations data-table" id="visitorsTable">
+            <thead>
+              <tr>
+                <th>Kind</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="visitorsBody"></tbody>
+          </table>
+        </section>
+        <div data-objective-slot="conversion-to-submission" data-tab="adoption"></div>
+        <div data-objective-slot="retention" data-tab="adoption"></div>
+        <section id="activitiesPanel" class="objective" hidden data-tab="behaviour">
+          <h2>Activity started and completed</h2>
+          <p class="subtitle">Each activity's primary button clicked, and how often it went on to complete</p>
+          <p class="subtitle" id="activitiesDataSince" hidden></p>
+          <table class="observations data-table activities-table" id="activitiesStartedTable">
+            <caption
+              title="Clicks on the activity's start button by a signed-in customer. Counting began on the day noted above the table."
+            >
+              Started
+            </caption>
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesStartedBody"></tbody>
+          </table>
+          <table class="observations data-table activities-table" id="activitiesCompletedTable">
+            <caption
+              title="Every completion event for the activity, whether or not the customer clicked its start button first: queries that run when a page loads, failed VAT submissions and bundle grants included."
+            >
+              Completed
+            </caption>
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="activitiesCompletedBody"></tbody>
+          </table>
+        </section>
+        <section id="pageVisitorsPanel" class="objective" hidden data-tab="behaviour">
+          <h2>Pages by visitor</h2>
+          <p class="subtitle">
+            Visitors to each page over the last 30 days, and the time each spent on it. Counts only visitors who accepted analytics. A
+            visitor who reads a page on two days counts once on each day. The operator's own visits are counted apart; test traffic is left
+            out.
+          </p>
+          <table class="observations data-table" id="pageVisitorsTable">
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th title="Visitors signed in to an account">Signed in</th>
+                <th title="Time the page was open for each signed-in visitor">Time each</th>
+                <th title="Visitors who were not signed in">Other</th>
+                <th title="Time the page was open for each other visitor">Time each</th>
+                <th title="Operator visits, not counted in the other columns">Operator</th>
+              </tr>
+            </thead>
+            <tbody id="pageVisitorsBody"></tbody>
+          </table>
+          <p class="objective-empty" id="pageVisitorsEmpty" hidden>
+            No page figures yet. They arrive with the next nightly Google Analytics pull.
+          </p>
+        </section>
+        <section id="integrationsSummaryPanel" class="objective" hidden data-tab="integrations">
+          <h2>Requests to HMRC, Companies House and Stripe</h2>
+          <p class="subtitle">
+            Live calls only, one row for each organisation, response code and caller. The customer rows match the customer lines of the
+            graphs below. A call that got no response reads timeout, network-error or refused. Figures come from the snapshot, which runs
+            once a day.
+          </p>
+          <table class="observations data-table" id="integrationsSummaryTable">
+            <thead>
+              <tr>
+                <th>Organisation</th>
+                <th>Status</th>
+                <th
+                  title="Customer, test user, probe, other (an operator or a scheduled job) or unknown (a call recorded before the caller was recorded)"
+                >
+                  Caller
+                </th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="integrationsSummaryBody"></tbody>
+          </table>
+          <p class="objective-empty" id="integrationsSummaryEmpty" hidden>
+            No call records yet. They arrive once the call table's change log has reached the lake.
+          </p>
+          <p class="subtitle" id="integrationsAccountNote" hidden></p>
+        </section>
+        <section id="integrationsHmrcPanel" class="objective integrations-detail" hidden data-tab="integrations" data-org="hmrc">
+          <h2>HMRC calls</h2>
+          <p class="subtitle integrations-detail-note"></p>
+          <div class="integrations-scroll">
+            <table class="observations data-table integrations-table" id="integrationsHmrcPanelTable">
+              <thead>
+                <tr>
+                  <th>Time called</th>
+                  <th>API</th>
+                  <th title="Time until the response arrived, or until the call failed">Duration</th>
+                  <th>Status</th>
+                  <th title="Result of the in-process check of the fraud prevention headers against HMRC's published formats">
+                    Headers checked
+                  </th>
+                  <th>Raw record</th>
+                </tr>
+              </thead>
+              <tbody id="integrationsHmrcPanelBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="integrationsHmrcPanelEmpty" hidden>No calls recorded yet.</p>
+        </section>
+        <section id="integrationsHeaderChecksPanel" class="objective integrations-detail" hidden data-tab="integrations">
+          <h2>Header checks</h2>
+          <p class="subtitle integrations-detail-note">
+            HMRC's validator's verdict on each shape of fraud prevention headers we send, per day, newest first.
+          </p>
+          <div class="integrations-scroll">
+            <table class="observations data-table header-checks-table" id="integrationsHeaderChecksPanelTable">
+              <thead>
+                <tr>
+                  <th>Checked</th>
+                  <th>Result</th>
+                  <th>API</th>
+                  <th>Connection method</th>
+                  <th>HMRC code</th>
+                  <th title="The first error, or the first warning when there is no error">Message</th>
+                  <th>Headers</th>
+                </tr>
+              </thead>
+              <tbody id="integrationsHeaderChecksPanelBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="integrationsHeaderChecksPanelEmpty" hidden>No header checks recorded in the last 7 days.</p>
+        </section>
+        <section
+          id="integrationsCompaniesHousePanel"
+          class="objective integrations-detail"
+          hidden
+          data-tab="integrations"
+          data-org="companies-house"
+        >
+          <h2>Companies House calls</h2>
+          <p class="subtitle integrations-detail-note"></p>
+          <div class="integrations-scroll">
+            <table class="observations data-table integrations-table" id="integrationsCompaniesHousePanelTable">
+              <thead>
+                <tr>
+                  <th>Time called</th>
+                  <th>API</th>
+                  <th title="Time until the response arrived, or until the call failed">Duration</th>
+                  <th>Status</th>
+                  <th title="Result of the in-process check of the fraud prevention headers against HMRC's published formats">
+                    Headers checked
+                  </th>
+                  <th>Raw record</th>
+                </tr>
+              </thead>
+              <tbody id="integrationsCompaniesHousePanelBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="integrationsCompaniesHousePanelEmpty" hidden>No calls recorded yet.</p>
+        </section>
+        <section id="integrationsStripePanel" class="objective integrations-detail" hidden data-tab="integrations" data-org="stripe">
+          <h2>Stripe calls</h2>
+          <p class="subtitle integrations-detail-note"></p>
+          <div class="integrations-scroll">
+            <table class="observations data-table integrations-table" id="integrationsStripePanelTable">
+              <thead>
+                <tr>
+                  <th>Time called</th>
+                  <th>API</th>
+                  <th title="Time until the response arrived, or until the call failed">Duration</th>
+                  <th>Status</th>
+                  <th title="Result of the in-process check of the fraud prevention headers against HMRC's published formats">
+                    Headers checked
+                  </th>
+                  <th>Raw record</th>
+                </tr>
+              </thead>
+              <tbody id="integrationsStripePanelBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="integrationsStripePanelEmpty" hidden>No calls recorded yet.</p>
+        </section>
+        <section id="dataTablesPanel" class="objective" hidden data-tab="data">
+          <h2>DynamoDB tables</h2>
+          <p class="subtitle">
+            Items in each table now and on earlier days, from the table's own count, which lags about six hours. Each snapshot writes the
+            day's counts to the lake, so a day before the first file shows no figure. Customers is the items of customer accounts now, from
+            the split below; n/a is a table that holds no customer items.
+          </p>
+          <div class="data-scroll">
+            <table class="observations data-table" id="dataTablesTable">
+              <thead>
+                <tr>
+                  <th>Table</th>
+                  <th>Today</th>
+                  <th title="Items of customer accounts now, from Who the items belong to">Customers</th>
+                  <th>1 day ago</th>
+                  <th>7 days ago</th>
+                  <th>30 days ago</th>
+                  <th>90 days ago</th>
+                  <th title="The attribute DynamoDB deletes items by, when expiry is on">Default TTL</th>
+                </tr>
+              </thead>
+              <tbody id="dataTablesBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="dataTablesEmpty" hidden>No table counts yet. They arrive with the next snapshot.</p>
+        </section>
+        <section id="dataSplitPanel" class="objective" hidden data-tab="data">
+          <h2>Who the items belong to</h2>
+          <p class="subtitle">
+            Items that exist now, for the tables the lake holds, by the class of the item's actor and its owner account. Any test, probe or
+            operator record of the account makes it test, synthetic or other; other is also an item the system wrote. Unknown is an item
+            that no record names a class for; it is never counted as a customer. Not in the lake is the table's count less these: items last
+            changed before the lake began, and items the lake leaves out. The row adds up to the table's count. Refreshed once a day.
+          </p>
+          <div class="data-scroll">
+            <table class="observations data-table" id="dataSplitTable">
+              <thead>
+                <tr>
+                  <th>Table</th>
+                  <th>Customer</th>
+                  <th>Test</th>
+                  <th>Synthetic</th>
+                  <th>Other</th>
+                  <th>Unknown</th>
+                  <th title="The table's count less the items the lake holds">Not in the lake</th>
+                </tr>
+              </thead>
+              <tbody id="dataSplitBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="dataSplitEmpty" hidden>No split yet. It arrives with the next snapshot.</p>
+        </section>
+        <section id="dataBucketsPanel" class="objective" hidden data-tab="data">
+          <h2>Buckets and books</h2>
+          <p class="subtitle">
+            Customer content: the objects in the diya-gl bucket and its books and book versions, counted from its listing. The second table
+            gives each row's count now by the class of the account that owns it; an owner with no activity event reads unknown.
+          </p>
+          <div class="data-scroll">
+            <table class="observations data-table" id="dataBucketsTable">
+              <thead>
+                <tr>
+                  <th>Bucket or type</th>
+                  <th>Today</th>
+                  <th>1 day ago</th>
+                  <th>7 days ago</th>
+                  <th>30 days ago</th>
+                  <th>90 days ago</th>
+                </tr>
+              </thead>
+              <tbody id="dataBucketsBody"></tbody>
+            </table>
+          </div>
+          <div class="data-scroll">
+            <table class="observations data-table" id="dataBucketsSplitTable">
+              <thead>
+                <tr>
+                  <th>Bucket or type, by owner</th>
+                  <th>Customer</th>
+                  <th>Test</th>
+                  <th>Synthetic</th>
+                  <th>Other</th>
+                  <th>Unknown</th>
+                </tr>
+              </thead>
+              <tbody id="dataBucketsSplitBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="dataBucketsEmpty" hidden>No bucket counts yet. They arrive with the next snapshot.</p>
+          <p class="subtitle" id="dataBooksNote" hidden>The book count stopped at the listing limit, so it is a lower bound.</p>
+        </section>
+        <section id="dataAnalyticsPanel" class="objective" hidden data-tab="data">
+          <h2>Analytics buckets</h2>
+          <p class="subtitle">
+            Objects in the analytics lake and its query results, from the daily S3 object count. They hold no customer content, so they sit
+            apart from the table above.
+          </p>
+          <div class="data-scroll">
+            <table class="observations data-table" id="dataAnalyticsTable">
+              <thead>
+                <tr>
+                  <th>Bucket</th>
+                  <th>Today</th>
+                  <th>1 day ago</th>
+                  <th>7 days ago</th>
+                  <th>30 days ago</th>
+                  <th>90 days ago</th>
+                </tr>
+              </thead>
+              <tbody id="dataAnalyticsBody"></tbody>
+            </table>
+          </div>
+          <p class="objective-empty" id="dataAnalyticsEmpty" hidden>No analytics bucket counts yet. They arrive with the next snapshot.</p>
+        </section>
+        <div data-objective-slot="low-running-cost" data-tab="main"></div>
+        <div data-objective-slot="uptime" data-tab="ops"></div>
+        <div data-objective-slot="compliance" data-tab="main"></div>
+        <div data-objective-slot="security" data-tab="main"></div>
+        <div data-objective-slot="operator-effort" data-tab="ops"></div>
+        <section id="companyAccountsPanel" class="objective" hidden data-tab="main">
+          <h2>Company accounts</h2>
+          <p class="subtitle">The company's own resident diya-gl book, derived nightly</p>
+          <table class="observations data-table" id="companyProfitAndLossTable">
+            <thead>
+              <tr>
+                <th>Profit and loss</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="companyProfitAndLossBody"></tbody>
+          </table>
+          <table class="observations data-table" id="companyBalanceSheetTable">
+            <thead>
+              <tr>
+                <th>Balance sheet</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="companyBalanceSheetBody"></tbody>
+          </table>
+          <table class="observations data-table" id="companyContributionTable">
+            <thead>
+              <tr>
+                <th>Contribution and runway</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="companyContributionBody"></tbody>
+          </table>
+        </section>
+        <section id="reservePanel" class="objective" hidden data-tab="main">
+          <h2>Reserve</h2>
+          <p class="subtitle">Cash at bank in the company book against the reserve floor</p>
+          <p id="reserveState" class="status-message" role="status"></p>
+          <table class="observations data-table" id="reserveTable">
+            <thead>
+              <tr>
+                <th>Figure</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="reserveBody"></tbody>
+          </table>
+        </section>
+        <section id="monthlyMarketingBudgetPanel" class="objective" hidden data-tab="adoption">
+          <h2>Monthly marketing budget</h2>
+          <p class="subtitle">Share × (last month's net income − running costs); the £1 a day Search floor sits outside</p>
+          <table class="observations data-table" id="monthlyMarketingBudgetTable">
+            <thead>
+              <tr>
+                <th>Figure</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyMarketingBudgetBody"></tbody>
+          </table>
+        </section>
+        <section id="deploymentsPanel" class="objective" hidden data-tab="ops">
+          <h2>Deployments</h2>
+          <p class="subtitle">The deployments standing in each account, from CloudFormation and the deployment pointers</p>
+          <div id="deploymentsBody"></div>
+        </section>
+        <section id="operatorsPanel" class="objective" hidden data-tab="main">
+          <h2>Operators</h2>
+          <p class="subtitle">The accounts on the operator list</p>
+          <table class="observations data-table" id="operatorsTable">
+            <thead>
+              <tr>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody id="operatorsBody"></tbody>
+          </table>
+        </section>
+        <section id="familyAffiliatesPanel" class="objective" hidden data-tab="affiliates">
+          <h2>Family affiliates</h2>
+          <p class="subtitle">One row for each email on the family affiliate list, over the same windows</p>
+          <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesGeneratedTable">
+            <caption title="Passes the affiliate generated, from the pass-generated events.">
+              Passes generated
+            </caption>
+            <thead>
+              <tr>
+                <th>Affiliate</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="familyAffiliatesPassesGeneratedBody"></tbody>
+          </table>
+          <table class="observations data-table family-affiliates-table" id="familyAffiliatesLinkClicksTable">
+            <caption title="Opens of one of the affiliate's pass links on the bundles page, whether or not the visitor then signed in.">
+              Pass link clicks
+            </caption>
+            <thead>
+              <tr>
+                <th>Affiliate</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="familyAffiliatesLinkClicksBody"></tbody>
+          </table>
+          <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesRedeemedTable">
+            <caption title="Accounts that redeemed one of the affiliate's passes.">
+              Passes redeemed
+            </caption>
+            <thead>
+              <tr>
+                <th>Affiliate</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="familyAffiliatesPassesRedeemedBody"></tbody>
+          </table>
+          <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesConvertedTable">
+            <caption title="Redeemers who went on to a paid subscription charge, counted on the day of their first charge.">
+              Passes converted to paid
+            </caption>
+            <thead>
+              <tr>
+                <th>Affiliate</th>
+                <th title="Since midnight UK time">Today</th>
+                <th>Previous day</th>
+                <th>Last 7 days</th>
+                <th>Last 30 days</th>
+                <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                <th>Last 90 days</th>
+              </tr>
+            </thead>
+            <tbody id="familyAffiliatesPassesConvertedBody"></tbody>
+          </table>
+        </section>
+        <section id="affiliateGroupsPanel" class="objective" hidden data-tab="affiliates">
+          <h2>Affiliates by group</h2>
+          <p class="subtitle">Every referrer with a charged referral, by group, in pence converted to pounds. Live charges only</p>
+          <table class="observations data-table" id="affiliateFamilyPayableTable">
+            <thead>
+              <tr>
+                <th>Figure</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="affiliateFamilyPayableBody"></tbody>
+          </table>
+          <table class="observations data-table" id="affiliateGroupsTable">
+            <thead>
+              <tr>
+                <th>Referrer</th>
+                <th>Tier</th>
+                <th title="State of the referrer's newest commission line">State</th>
+                <th>Referrals</th>
+                <th title="Referred accounts with a charge that is not reversed">Paying accounts</th>
+                <th>Held</th>
+                <th>Payable</th>
+                <th>Paid</th>
+                <th title="Payable on charges made in the current UTC month">Payable this month</th>
+              </tr>
+            </thead>
+            <tbody id="affiliateGroupsBody"></tbody>
+          </table>
+        </section>
+      </div>
+
+      <section id="awsLinksPanel" class="objective" hidden data-tab="aws-prod aws-ci">
+        <h2>AWS links</h2>
+        <p class="subtitle">
+          Figures the page above does not chart, in the AWS console. A link opens in the account named beside it; sign in to that account
+          first, because the console cannot switch account from a link.
+        </p>
+        <div id="awsLinksGroups"></div>
+      </section>
+    </main>
+
+    <footer></footer>
+
+    <script src="../widgets/page-chrome.js"></script>
+    <script src="../lib/stacked-table.js"></script>
+    <script src="../lib/env-loader.js"></script>
+    <script type="module" src="../submit.js"></script>
+    <script src="../developer-mode.js"></script>
+    <script src="../lib/request-cache.js"></script>
+    <script src="../lib/toml-parser.js"></script>
+    <script src="../widgets/entitlement-status.js"></script>
+    <script src="../widgets/auth-status.js"></script>
+    <script src="../widgets/status-messages.js"></script>
+    <script type="module" src="../widgets/view-source-link.js"></script>
+    <script src="dashboard.charts.js"></script>
+    <script src="dashboard.page.js"></script>
+    <script src="dashboard.awslinks.js"></script>
+  </body>
+</html>

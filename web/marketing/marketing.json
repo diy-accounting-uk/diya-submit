@@ -1,0 +1,4017 @@
+{
+  "version": 1,
+  "disclosure": "#ad",
+  "generatePassUrl": "https://submit.diyaccounting.co.uk/passes/generate-digital.html",
+  "passUrlTemplate": "https://submit.diyaccounting.co.uk/pass.html?pass={code}",
+  "passHosts": [
+    "submit.diyaccounting.co.uk",
+    "ci-submit.diyaccounting.co.uk"
+  ],
+  "passCodePattern": "^[a-z]{3,7}(-[a-z]{3,7}){3}$",
+  "passCodeExample": "tiger-happy-maple-river",
+  "submitHosts": [
+    "submit.diyaccounting.co.uk"
+  ],
+  "affiliates": {
+    "applyUrl": "https://submit.diyaccounting.co.uk/bundles.html#affiliateApplySection",
+    "ratePercent": 33,
+    "months": 3,
+    "annualRatePercent": 25,
+    "creditHoldDays": 30,
+    "cashHoldDays": 120,
+    "capMonthPounds": 100,
+    "capTaxYearPounds": 1000
+  },
+  "offers": {
+    "withPass": "3 tokens for 7 days, enough for 3 VAT returns",
+    "withoutPass": "a free day pass"
+  },
+  "lengths": [
+    {
+      "id": "headline",
+      "label": "Headline",
+      "max": 80
+    },
+    {
+      "id": "short",
+      "label": "Short",
+      "max": 240
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "max": 800
+    },
+    {
+      "id": "long",
+      "label": "Long",
+      "max": 1600
+    }
+  ],
+  "networks": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "urlTemplate": "https://www.linkedin.com/sharing/share-offsite/?url={url}",
+      "utmMedium": "social",
+      "copiesText": true
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "urlTemplate": "https://x.com/intent/post?text={text}",
+      "utmMedium": "social",
+      "copiesText": false,
+      "maxWeightedLength": 280
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "urlTemplate": "https://www.facebook.com/sharer/sharer.php?u={url}",
+      "utmMedium": "social",
+      "copiesText": true
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "urlTemplate": "https://wa.me/?text={text}",
+      "utmMedium": "social",
+      "copiesText": false
+    },
+    {
+      "id": "reddit",
+      "label": "Reddit",
+      "urlTemplate": "https://www.reddit.com/submit?url={url}&title={title}",
+      "utmMedium": "social",
+      "copiesText": true
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "urlTemplate": "mailto:?subject={subject}&body={text}",
+      "utmMedium": "email",
+      "copiesText": false
+    }
+  ],
+  "imageSizes": [
+    {
+      "id": "og",
+      "width": 1200,
+      "height": 630,
+      "label": "Link preview",
+      "use": "LinkedIn, Facebook, X and WhatsApp link previews; Reddit link posts"
+    },
+    {
+      "id": "square",
+      "width": 1080,
+      "height": 1080,
+      "label": "Square post",
+      "use": "LinkedIn, Facebook and Instagram feed posts"
+    },
+    {
+      "id": "portrait",
+      "width": 1080,
+      "height": 1350,
+      "label": "Portrait post",
+      "use": "Instagram and Facebook feed posts (4:5)"
+    },
+    {
+      "id": "story",
+      "width": 1080,
+      "height": 1920,
+      "label": "Story",
+      "use": "Instagram and Facebook Stories, Reels, YouTube Shorts, TikTok (9:16)"
+    },
+    {
+      "id": "x",
+      "width": 1600,
+      "height": 900,
+      "label": "X image",
+      "use": "X in-stream image (16:9)"
+    },
+    {
+      "id": "display-landscape",
+      "width": 1200,
+      "height": 628,
+      "label": "Display ad, landscape",
+      "use": "Google Ads and Microsoft Advertising responsive display ads"
+    },
+    {
+      "id": "display-square",
+      "width": 1200,
+      "height": 1200,
+      "label": "Display ad, square",
+      "use": "Google Ads and Microsoft Advertising responsive display ads"
+    },
+    {
+      "id": "mrec",
+      "width": 300,
+      "height": 250,
+      "label": "Medium rectangle",
+      "use": "IAB display banner"
+    },
+    {
+      "id": "leaderboard",
+      "width": 728,
+      "height": 90,
+      "label": "Leaderboard",
+      "use": "IAB display banner"
+    },
+    {
+      "id": "mobile-banner",
+      "width": 320,
+      "height": 50,
+      "label": "Mobile banner",
+      "use": "IAB display banner"
+    },
+    {
+      "id": "skyscraper",
+      "width": 160,
+      "height": 600,
+      "label": "Wide skyscraper",
+      "use": "IAB display banner"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "submit-vat",
+      "label": "Post Submit VAT",
+      "target": "submit-vat",
+      "start": "2026-11-01",
+      "end": "2027-10-31"
+    },
+    {
+      "id": "submit",
+      "label": "Post DIY Accounting Submit",
+      "target": "submit-all",
+      "start": "2026-11-01",
+      "end": "2027-10-31"
+    }
+  ],
+  "sections": [
+    {
+      "id": "submit",
+      "name": "DIY Accounting Submit",
+      "summary": "DIY Accounting Submit™ files your VAT return with HMRC under Making Tax Digital, and your company accounts and confirmation statement with Companies House, from the figures you already keep.",
+      "site": "https://submit.diyaccounting.co.uk/",
+      "brand": "submit",
+      "hasDark": true,
+      "swatches": [
+        {
+          "token": "--c-canvas",
+          "label": "Canvas"
+        },
+        {
+          "token": "--c-paper",
+          "label": "Paper"
+        },
+        {
+          "token": "--c-ink",
+          "label": "Ink"
+        },
+        {
+          "token": "--c-ink-muted",
+          "label": "Muted ink"
+        },
+        {
+          "token": "--c-brand",
+          "label": "Brand"
+        },
+        {
+          "token": "--c-brand-strong",
+          "label": "Brand, hover"
+        },
+        {
+          "token": "--c-ok",
+          "label": "Success"
+        },
+        {
+          "token": "--c-error",
+          "label": "Error"
+        },
+        {
+          "token": "--c-warn",
+          "label": "Warning"
+        },
+        {
+          "token": "--c-focus",
+          "label": "Focus"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "header",
+          "source": "submit",
+          "page": "index.html",
+          "selector": "header",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The DIY Accounting Submit header: the name, the language option, the sign-in button and the menu"
+        },
+        {
+          "id": "features",
+          "source": "submit",
+          "page": "about.html",
+          "selector": "section.about-features",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "What Submit files: VAT returns and Company Tax Returns to HMRC, and company accounts and confirmation statements to Companies House"
+        },
+        {
+          "id": "vat-form",
+          "source": "submit",
+          "page": "hmrc/vat/submitVat.html",
+          "selector": "#vatSubmissionForm",
+          "width": 390,
+          "signedIn": true,
+          "alt": "The VAT return form on a phone"
+        }
+      ],
+      "products": [
+        {
+          "id": "submit-vat",
+          "name": "Submit VAT"
+        },
+        {
+          "id": "submit-ltd",
+          "name": "Limited company filings"
+        },
+        {
+          "id": "submit-affiliate",
+          "name": "Affiliates"
+        }
+      ],
+      "sets": [
+        {
+          "id": "submit-vat-price",
+          "product": "submit-vat",
+          "title": "99p a month",
+          "link": "https://submit.diyaccounting.co.uk/",
+          "emailSubject": "VAT returns to HMRC for 99p a month",
+          "image": {
+            "headline": "VAT returns to HMRC",
+            "subline": "99p a month. Cancel any time."
+          },
+          "posts": {
+            "headline": "Send your VAT return to HMRC for 99p a month",
+            "short": "DIY Accounting Submit™ sends your VAT return to HMRC under Making Tax Digital. 99p a month, cancel any time. Start with {offer}: {link}",
+            "medium": "Making Tax Digital means your VAT return goes to HMRC from software. DIY Accounting Submit™ is that software, and it costs 99p a month.\n\nYou fill in the nine boxes, or drop your DIY Accounting spreadsheet on the page, and we send the return to HMRC. HMRC's receipt comes back with its Form Bundle Number, and we keep it with your account.\n\nCancel any time. Start with {offer}: {link}",
+            "long": "Making Tax Digital means your VAT return goes to HMRC from software. DIY Accounting Submit™ is that software, and it costs 99p a month.\n\nYou fill in the nine boxes, or drop your DIY Accounting spreadsheet or a DIYA-GL™ book on the page to fill them in. Boxes 3 and 5 add up for you. We send the return to HMRC, and HMRC's receipt comes back with its Form Bundle Number. We keep it with your account.\n\nYou can also see which VAT periods are due, and look up any return you have already sent.\n\nDIY Accounting Submit is listed on HMRC's software finder for Making Tax Digital VAT. We are DIY Accounting Limited, a family company. Our founder, Terry Cartwright, started designing our accounting spreadsheets in 2006.\n\nCancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/submit/bundles.png",
+              "alt": "The Bundles page, with the subscriptions to Resident VAT and Resident Ltd",
+              "source": "the listing pack screenshot of bundles.html, signed in on the simulator",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-spreadsheet",
+          "product": "submit-vat",
+          "title": "Keep your spreadsheet",
+          "link": "https://submit.diyaccounting.co.uk/",
+          "emailSubject": "Keep your spreadsheet for Making Tax Digital VAT",
+          "image": {
+            "headline": "Keep your spreadsheet",
+            "subline": "Send the VAT return from its figures."
+          },
+          "posts": {
+            "headline": "Keep your spreadsheet. Send the VAT return from it.",
+            "short": "Making Tax Digital doesn't mean giving up your spreadsheet. Put its figures into DIY Accounting Submit™ and we send the VAT return to HMRC. Start with {offer}: {link}",
+            "medium": "If you keep your records in a spreadsheet, you can carry on under Making Tax Digital for VAT. You need bridging software to send the return, and DIY Accounting Submit™ is bridging software.\n\nDrop a DIY Accounting spreadsheet or a DIYA-GL™ book on the page to fill in the nine boxes. Check them, then send. HMRC's receipt comes straight back.\n\n99p a month. Start with {offer}: {link}",
+            "long": "If you keep your records in a spreadsheet, you can carry on under Making Tax Digital for VAT. You need bridging software to send the return, and DIY Accounting Submit™ is bridging software.\n\nIf you use our spreadsheets, drop the workbook on the VAT return page and the boxes fill in. A DIYA-GL™ book works the same way. If your spreadsheet is your own, drop it on the page and choose the cell that holds each box. HMRC does not let anyone type the boxes.\n\nCheck the figures, then send. HMRC's receipt comes back with its Form Bundle Number, and we keep it with your account. You can look up any return you have sent, straight from HMRC.\n\n99p a month, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-vat-spreadsheet/1-open-the-vat-form.png",
+              "alt": "Step 1 of 6, open the VAT form: the Submit VAT return page with the VAT registration number and the VAT period",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-spreadsheet/2-drop-the-package-zip.png",
+              "alt": "Step 2 of 6, drop the package zip: the Your DIY Accounting spreadsheet card with its drop box and the picture of the VAT tab",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-spreadsheet/3-check-the-nine-boxes.png",
+              "alt": "Step 3 of 6, check the nine boxes: boxes 1 to 5 filled from the spreadsheet, £220 to pay",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-spreadsheet/4-check-the-source-line.png",
+              "alt": "Step 4 of 6, check the source line: the line that names the spreadsheet and the period the figures came from",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-spreadsheet/5-tick-the-declaration.png",
+              "alt": "Step 5 of 6, tick the declaration and file: the declaration box and the Submit VAT return button",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-spreadsheet/6-read-the-receipt.png",
+              "alt": "Step 6 of 6, read the receipt: the form bundle number, the period and boxes 1 to 9",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-free",
+          "product": "submit-vat",
+          "title": "Try it free",
+          "link": "https://submit.diyaccounting.co.uk/",
+          "emailSubject": "Try DIY Accounting Submit™ free",
+          "image": {
+            "headline": "Try it free",
+            "subline": "Send a real VAT return to HMRC."
+          },
+          "posts": {
+            "headline": "Try DIY Accounting Submit™ free",
+            "short": "Try DIY Accounting Submit™ with {offer}. Sign in with Google or Microsoft, connect to HMRC and send your VAT return. {link}",
+            "medium": "You can send a real VAT return to HMRC with DIY Accounting Submit™ without paying. Start with {offer}.\n\nSign in with your Google or Microsoft account, then connect to HMRC with your Government Gateway details. Pick the VAT period that is due, fill in the nine boxes and send. You get HMRC's receipt with its Form Bundle Number.\n\nIf you want to keep going, it is 99p a month. {link}",
+            "long": "You can send a real VAT return to HMRC with DIY Accounting Submit™ without paying. Start with {offer}.\n\nSign in with your Google or Microsoft account, then connect to HMRC with your Government Gateway details. We show the VAT periods HMRC has open for you. Pick the one that is due, fill in the nine boxes, or drop your DIY Accounting spreadsheet on the page, and send.\n\nHMRC's receipt comes back with its Form Bundle Number, and we keep it with your account.\n\nIf you want to keep going, it is 99p a month, and you can cancel any time. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/submit-vat/vat-form.png",
+              "alt": "The VAT return page: the VAT registration number and the period of the return",
+              "source": "the listing pack screenshot of hmrc/vat/submitVat.html, signed in on the simulator",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-mtd",
+          "product": "submit-vat",
+          "title": "Making Tax Digital for VAT",
+          "link": "https://submit.diyaccounting.co.uk/",
+          "emailSubject": "Making Tax Digital for VAT covers every VAT-registered business",
+          "image": {
+            "headline": "Making Tax Digital for VAT",
+            "subline": "Every VAT-registered business, whatever its turnover."
+          },
+          "posts": {
+            "headline": "Every VAT-registered business sends VAT returns through Making Tax Digital",
+            "short": "Every VAT-registered business sends its VAT return through Making Tax Digital software, whatever its turnover. DIY Accounting Submit™ is 99p a month. {link}",
+            "medium": "Making Tax Digital for VAT covers every VAT-registered business, whatever its turnover. Your first VAT period that started on or after 1 April 2022 was the first one under the rule.\n\nIt means your VAT return goes to HMRC from software. DIY Accounting Submit™ is HMRC recognised software for it, and it is listed on HMRC's software finder.\n\n99p a month. Start with {offer}: {link}",
+            "long": "Making Tax Digital for VAT covers every VAT-registered business, whatever its turnover. Your first VAT period that started on or after 1 April 2022 was the first one under the rule.\n\nIt means your VAT return goes to HMRC from software. DIY Accounting Submit™ is HMRC recognised software for it, and it is listed on HMRC's software finder for Making Tax Digital VAT.\n\nYou fill in the nine boxes, or drop your DIY Accounting spreadsheet on the page. We send the return, and HMRC's receipt comes back with its Form Bundle Number. You can see which VAT periods are due, and look up any return you have sent.\n\n99p a month, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-vat-spreadsheet/3-check-the-nine-boxes.png",
+              "alt": "The nine boxes of the VAT return filled from a spreadsheet: boxes 1 to 5, £220 to pay",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-receipt",
+          "product": "submit-vat",
+          "title": "HMRC's receipt",
+          "link": "https://submit.diyaccounting.co.uk/",
+          "emailSubject": "HMRC's receipt for every VAT return",
+          "image": {
+            "headline": "HMRC's receipt, kept for you",
+            "subline": "Proof of every VAT return you send."
+          },
+          "posts": {
+            "headline": "HMRC's receipt for every VAT return, kept with your account",
+            "short": "Send a VAT return with DIY Accounting Submit™ and HMRC's receipt comes back with its Form Bundle Number. We keep it with your account. {link}",
+            "medium": "A VAT return is done when HMRC says so. With DIY Accounting Submit™ you see HMRC's answer on the page: the receipt with its Form Bundle Number, your proof that you sent it.\n\nYou can also see which VAT periods are open and which are done, and look up any return you have sent before, straight from HMRC.\n\n99p a month. Start with {offer}: {link}",
+            "long": "A VAT return is done when HMRC says so. With DIY Accounting Submit™ you see HMRC's answer on the page: the receipt with its Form Bundle Number, your proof that you sent it. We keep it with your account.\n\nYou can also see which VAT periods are open and which are done, in words as well as colour, and look up any return you have sent before, straight from HMRC.\n\nThe site is built to WCAG 2.2 Level AA, and it works with screen readers and the keyboard.\n\n99p a month, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-vat-receipt/your-copy-of-the-receipt.png",
+              "alt": "Your copy of the receipt for a VAT return: the form bundle number, Accepted by HMRC and HMRC's receipt beside what it means",
+              "source": "web/public/videos/my-receipts/receipts-5.webp, cropped to the receipt",
+              "width": 830,
+              "height": 580
+            },
+            {
+              "file": "screens/submit-vat-spreadsheet/6-read-the-receipt.png",
+              "alt": "The receipt after a VAT return is sent: the form bundle number, the period and boxes 1 to 9",
+              "source": "the slide set POST_HOWTO_VAT of 2026-12-21 (private strategy/marketing), frames of the guide recording vat-from-excel-self-employed",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-phone",
+          "product": "submit-vat",
+          "title": "On your phone",
+          "link": "https://submit.diyaccounting.co.uk/vat-return-from-a-spreadsheet.html",
+          "emailSubject": "Send a VAT return from your spreadsheet, on your phone",
+          "image": {
+            "headline": "Your VAT return, on your phone",
+            "subline": "From your spreadsheet to HMRC's receipt."
+          },
+          "posts": {
+            "headline": "Send a VAT return from your spreadsheet, on your phone",
+            "short": "Your VAT spreadsheet is on your phone. Choose it in DIY Accounting Submit™, check the nine boxes and send them to HMRC. The pictures show made-up data. Start with {offer}: {link}",
+            "medium": "You keep your records in a spreadsheet, and you are away from your desk when the VAT return is due.\n\nOpen the VAT form of DIY Accounting Submit™ on your phone and choose the spreadsheet. The nine boxes fill from it. Check them, tick the declaration and send. HMRC's receipt comes back on the same page.\n\nThe pictures show made-up data.\n\n99p a month. Start with {offer}: {link}",
+            "long": "You keep your records in a spreadsheet, and you are away from your desk when the VAT return is due.\n\nOpen the VAT form of DIY Accounting Submit™ on your phone and choose your DIY Accounting spreadsheet, or your own. With your own, you choose the cell that holds each box. The nine boxes fill from it, because HMRC does not let anyone type them.\n\nCheck each figure, tick the declaration and send. HMRC asks you to sign in and give permission. Then its receipt comes back on the same page, with the Form Bundle Number, and we keep it with your account.\n\nThe form fits the width of the screen, with the labels above the boxes.\n\nThe pictures show made-up data: the business and its figures are examples.\n\n99p a month, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-vat-phone/1-check-the-boxes.png",
+              "alt": "Made-up data on a phone: boxes 1 and 2 of a VAT return, filled from a spreadsheet",
+              "source": "a recording of the VAT form at phone width on the local simulator, with a made-up business",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-phone/2-read-the-receipt.png",
+              "alt": "Made-up data on a phone: HMRC's receipt for the VAT return, with the Form Bundle Number, the period and box 1",
+              "source": "a recording of the VAT form at phone width on the local simulator, with a made-up business",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-points",
+          "product": "submit-vat",
+          "title": "Due dates, bills and points",
+          "link": "https://submit.diyaccounting.co.uk/vat-return-due-date-and-penalty-points.html",
+          "emailSubject": "See your VAT due dates, what you owe and your penalty points",
+          "image": {
+            "headline": "What HMRC holds on your VAT",
+            "subline": "Due dates, what you owe and penalty points."
+          },
+          "posts": {
+            "headline": "See your VAT due dates, what you owe HMRC and your penalty points",
+            "short": "Which VAT return is due, what do you owe, how many penalty points do you hold? DIY Accounting Submit™ asks HMRC and shows the answer. The pictures show made-up data. {link}",
+            "medium": "Each late VAT return adds a penalty point. At the threshold, 4 points if you file each quarter, HMRC charges £200.\n\nDIY Accounting Submit™ asks HMRC for the record it holds on your business: each VAT period with its due date, what you owe, and your points and penalties of the last 24 months.\n\nThe page behind this link works out a due date and your points from the dates you enter, with no account.\n\nThe pictures show made-up data. {link}",
+            "long": "Each late VAT return adds a penalty point. At the threshold, 4 points if you file each quarter, HMRC charges £200, and £200 again for each later return that is late.\n\nDIY Accounting Submit™ asks HMRC for the record it holds on your business, and shows it on three pages:\n\nVAT obligations: each period, the date its return is due, and whether HMRC has it.\nVAT liabilities: what HMRC says you owe for each period, and what is left to pay.\nVAT penalties: the points and charges of the last 24 months.\n\nAn open period has a button that starts its return.\n\nThe page behind this link works out a due date and your points from the dates you enter, with no account and nothing sent to HMRC.\n\nThe pictures show made-up data: the business, the amounts and the points are examples.\n\n99p a month, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-vat-points/1-due-dates.png",
+              "alt": "Made-up data: three VAT periods of a business with their due dates, two fulfilled and one still open",
+              "source": "the VAT obligations, liabilities and penalties pages on the local simulator, with dates of this year and a made-up business",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-points/2-what-you-owe.png",
+              "alt": "Made-up data: three VAT bills with their amounts and due dates, all paid",
+              "source": "the VAT obligations, liabilities and penalties pages on the local simulator, with dates of this year and a made-up business",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-points/3-penalty-points.png",
+              "alt": "Made-up data: the one penalty point that a business holds, of the 4 that bring a charge, and the date it expires",
+              "source": "the VAT obligations, liabilities and penalties pages on the local simulator, with dates of this year and a made-up business",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-vat-cymraeg",
+          "product": "submit-vat",
+          "title": "Yn Gymraeg",
+          "link": "https://submit.diyaccounting.co.uk/cy/index.html",
+          "emailSubject": "Eich Ffurflen TAW yn Gymraeg: your VAT return in Welsh",
+          "image": {
+            "headline": "Eich Ffurflen TAW yn Gymraeg",
+            "subline": "Your VAT return to HMRC, in Welsh."
+          },
+          "posts": {
+            "headline": "Eich Ffurflen TAW yn Gymraeg: your VAT return in Welsh",
+            "short": "Anfonwch eich Ffurflen TAW i CThEF yn Gymraeg gyda DIY Accounting Submit™. The VAT form and your copy of the receipt are in Welsh. Data ffug sydd yn y lluniau: made-up data. {link}",
+            "medium": "Anfonwch eich Ffurflen TAW i CThEF yn Gymraeg gyda DIY Accounting Submit™. Dewiswch eich taenlen, gwiriwch y naw blwch a chyflwynwch y ffurflen. Mae eich copi o’r dderbynneb yn Gymraeg hefyd. Data ffug sydd yn y lluniau.\n\nIn English: send your VAT return to HMRC in Welsh. Choose your spreadsheet, check the nine boxes and submit. Your copy of the receipt is in Welsh too. Choose Cymraeg at the top of any page. The pictures show made-up data.\n\n99p a month. Start with {offer}: {link}",
+            "long": "Anfonwch eich Ffurflen TAW i CThEF yn Gymraeg gyda DIY Accounting Submit™. Dewiswch eich taenlen neu eich llyfr DIYA-GL™, gwiriwch y naw blwch a chyflwynwch y ffurflen. Mae eich copi o’r dderbynneb yn Gymraeg hefyd.\n\nGallwch hefyd weld yn Gymraeg pa gyfnodau TAW sydd ar agor, beth sy’n ddyledus gennych, a’ch cosbau. Dewiswch Cymraeg ar frig unrhyw dudalen, ac mae Submit yn cofio’r dewis. Data ffug sydd yn y lluniau.\n\nIn English: send your VAT return to HMRC in Welsh. Choose your spreadsheet or your DIYA-GL book, check the nine boxes and submit. Your copy of the receipt is in Welsh too.\n\nYou can also see in Welsh which VAT periods are open, what you owe and your penalties. Choose Cymraeg at the top of any page, and Submit remembers the choice. The pictures show made-up data.\n\n99p a month, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-vat-cymraeg/1-check-the-boxes-in-welsh.png",
+              "alt": "Made-up data in Welsh: boxes 3 to 5 of the VAT form, with the date to pay HMRC by",
+              "source": "the Welsh VAT form and receipt, signed in on the local simulator, with a made-up business",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-vat-cymraeg/2-read-the-receipt-in-welsh.png",
+              "alt": "Made-up data in Welsh: HMRC's receipt for the VAT return, with the period and boxes 1 to 4",
+              "source": "the Welsh VAT form and receipt, signed in on the local simulator, with a made-up business",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-ltd-micro-entity",
+          "product": "submit-ltd",
+          "title": "Micro-entity accounts",
+          "link": "https://submit.diyaccounting.co.uk/micro-entity-accounts.html",
+          "emailSubject": "File your company's micro-entity accounts with Companies House",
+          "image": {
+            "headline": "Micro-entity accounts",
+            "subline": "Filed with Companies House from your figures."
+          },
+          "posts": {
+            "headline": "File your company's micro-entity accounts with Companies House",
+            "short": "DIY Accounting Submit™ files your company's micro-entity accounts with Companies House. Look up the company, fill in the balance sheet, preview, then file. {link}",
+            "medium": "DIY Accounting Submit™ files micro-entity accounts with Companies House.\n\nLook up the company by its number. Drop your DIYA-GL™ book or spreadsheets package zip on the page to fill in the balance sheet, or type the figures. The file is read in your browser and never uploaded.\n\nCheck that the net assets equal capital and reserves, name the director who approves the accounts, and preview them. Enter the company authentication code and file. Your copy shows the submission number and the status. {link}",
+            "long": "HMRC's online service for company accounts closed on 31 March 2026. A company now files its accounts through software. DIY Accounting Submit™ files micro-entity accounts with Companies House.\n\nLook up the company by its number. Drop your DIYA-GL™ book or spreadsheets package zip on the page to fill in the balance sheet, or type the figures. The file is read in your browser and never uploaded. Only the figures you file are sent.\n\nEnter this year and last year. Check that the net assets equal capital and reserves. Name the director who approves the accounts and tick the four statements.\n\nPreview the accounts as they will be filed. Then enter the company authentication code and choose Submit to Companies House. Your copy shows the filed accounts, the submission number and the status.\n\n99p a month for Companies House filings, cancel any time. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-ltd-micro-entity/1-look-up-the-company.png",
+              "alt": "Step 1 of 7, look up the company: the File micro-entity accounts page with the company number box",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-micro-entity-accounts",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-ltd-micro-entity/2-fill-from-your-records.png",
+              "alt": "Step 2 of 7, fill from your records: the drop box for a DIYA-GL book or package zip, and the period start and end",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-micro-entity-accounts",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-ltd-micro-entity/3-check-the-balance-sheet.png",
+              "alt": "Step 3 of 7, check the balance sheet: the lines for this year and last year, ending with capital and reserves",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-micro-entity-accounts",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-ltd-micro-entity/4-file-with-the-authentication-code.png",
+              "alt": "Step 4 of 7, file with the authentication code: the company authentication code and the Submit to Companies House button",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-micro-entity-accounts",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-ltd-micro-entity/5-read-the-receipt.png",
+              "alt": "Step 5 of 7, read the receipt: your copy of the accounts filed at Companies House, with the submission number and the status",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-micro-entity-accounts",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-ltd-small-company",
+          "product": "submit-ltd",
+          "title": "Small company accounts",
+          "link": "https://submit.diyaccounting.co.uk/small-company-accounts.html",
+          "emailSubject": "File your company's small company accounts with Companies House",
+          "image": {
+            "headline": "Small company accounts",
+            "subline": "FRS 102 section 1A, filed with Companies House."
+          },
+          "posts": {
+            "headline": "File small company accounts with Companies House",
+            "short": "DIY Accounting Submit™ files small company accounts with Companies House. Enter the figures; it works out the profit lines and checks the balance sheet. {link}",
+            "medium": "DIY Accounting Submit™ files small company accounts with Companies House, under FRS 102 section 1A.\n\nEnter the profit and loss account. Submit works out the gross profit, the operating profit and the profit for the year. Enter the balance sheet, and Submit checks that the net assets equal capital and reserves. Last year's figures sit beside this year's.\n\nAdd the principal activity, the accounting policies, the directors and the average number of employees. Preview the accounts, then file them. {link}",
+            "long": "DIY Accounting Submit™ files small company accounts with Companies House, under FRS 102 section 1A.\n\nEnter the profit and loss account, or fill the form from a DIYA-GL™ book, a spreadsheets package zip or an iXBRL accounts file. Submit works out the gross profit, the operating profit and the profit for the year. Enter the balance sheet, and Submit checks that the net assets equal capital and reserves. Last year's figures sit beside this year's.\n\nAdd the principal activity, the accounting policies, the directors and the average number of employees. Name the director who approves the balance sheet.\n\nPreview the accounts as they will be filed, then file them. Your copy shows the filed accounts and Companies House's receipt with the submission number.\n\n99p a month for Companies House filings, cancel any time. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-ltd-small-company/1-profit-and-balance-sheet.png",
+              "alt": "The small company accounts form: the profit lines Submit works out, then the start of the balance sheet",
+              "source": "web/public/videos/file-small-company-accounts/accounts-form-8.webp",
+              "width": 1000,
+              "height": 1046
+            },
+            {
+              "file": "screens/submit-ltd-small-company/2-preview-of-the-accounts.png",
+              "alt": "The preview of the accounts as they will be filed: the title page and the directors' report",
+              "source": "web/public/videos/file-small-company-accounts/preview.webp",
+              "width": 1000,
+              "height": 1080
+            },
+            {
+              "file": "screens/submit-ltd-small-company/3-receipt.png",
+              "alt": "Companies House's receipt for the accounts: the submission number, the company number and Accepted by Companies House",
+              "source": "web/public/videos/file-small-company-accounts/result-6.webp",
+              "width": 1000,
+              "height": 1070
+            }
+          ]
+        },
+        {
+          "id": "submit-ltd-confirmation-statement",
+          "product": "submit-ltd",
+          "title": "Confirmation statement",
+          "link": "https://submit.diyaccounting.co.uk/confirmation-statement.html",
+          "emailSubject": "File your company's confirmation statement with Companies House",
+          "image": {
+            "headline": "Confirmation statement",
+            "subline": "Read from the register, checked by you, filed."
+          },
+          "posts": {
+            "headline": "File your company's confirmation statement with Companies House",
+            "short": "File your company's confirmation statement with DIY Accounting Submit™. It reads the register from Companies House. You change what is out of date, then file. {link}",
+            "medium": "DIY Accounting Submit™ files the confirmation statement (CS01) with Companies House.\n\nLook up the company. Submit shows the directors and the people with significant control that Companies House holds. Enter the company authentication code and read the register data into the statement.\n\nChange what is out of date, tick the lawful purpose statement and the statement of confirmation, and preview it. Then file. Your copy shows the statement as filed and the status. {link}",
+            "long": "A company files a confirmation statement at least every 12 months. DIY Accounting Submit™ files it (CS01) with Companies House.\n\nLook up the company. Submit shows the directors and the people with significant control that Companies House holds, so you can check them against what you know. Enter the company authentication code and choose Read register data to fill in the statement.\n\nCheck each section, starting with the confirmation statement date, and change anything that is out of date. Tick the lawful purpose statement and the statement of confirmation. Preview the statement as it will be filed, then choose Submit to Companies House.\n\nYour copy shows the statement as filed, the submission number and the status. You can also file under your own Companies House presenter. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-ltd-confirmation-statement/1-start-the-confirmation-statement.png",
+              "alt": "Start the confirmation statement: the directors and persons with significant control on the register, and the company authentication code",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-confirmation-statement",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-ltd-confirmation-statement/2-review-preview-and-file.png",
+              "alt": "Review, preview and file: the confirmation statement date, the SIC codes and the statement of capital",
+              "source": "the slide set POST_HOWTO_COMPANY_FILING of 2026-12-21 (private strategy/marketing), frames of the guide recording file-confirmation-statement",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/submit-ltd-confirmation-statement/3-your-copy.png",
+              "alt": "Your copy of the confirmation statement: the statement as filed, the submission number and Accepted by Companies House",
+              "source": "web/public/videos/file-confirmation-statement/result.webp",
+              "width": 1000,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "id": "submit-ltd-registered-office",
+          "product": "submit-ltd",
+          "title": "Registered office",
+          "link": "https://submit.diyaccounting.co.uk/companies-house/changeRegisteredOffice.html",
+          "emailSubject": "Change your company's registered office address at Companies House",
+          "image": {
+            "headline": "New registered office",
+            "subline": "The change of address, filed with Companies House."
+          },
+          "posts": {
+            "headline": "Change your company's registered office address at Companies House",
+            "short": "Has your company's registered office moved? DIY Accounting Submit™ files the new address with Companies House and keeps your copy with the submission number. {link}",
+            "medium": "DIY Accounting Submit™ changes your company's registered office address at Companies House.\n\nLook up the company, enter the new address and review it. Choose File with Companies House. Your copy shows the address as submitted, the submission number and the status.\n\nThe registered email address changes in the same way. {link}",
+            "long": "DIY Accounting Submit™ changes your company's registered office address at Companies House.\n\nLook up the company by its number, enter the new address and review it. Choose File with Companies House. Your copy shows the address as submitted, the submission number and the status. All your receipts stay with your account.\n\nThe registered email address changes in the same way.\n\nSign in with a Google or Microsoft account. 99p a month for Companies House filings, cancel any time. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-ltd-registered-office/1-review-the-filing.png",
+              "alt": "Review the filing: the new registered office address of company 00000004 and the File with Companies House button",
+              "source": "web/public/videos/change-registered-office/new-address.webp, cropped to the review box",
+              "width": 800,
+              "height": 354
+            },
+            {
+              "file": "screens/submit-ltd-registered-office/2-your-copy.png",
+              "alt": "Your copy of the change of registered office address: the address as submitted and Companies House's receipt",
+              "source": "web/public/videos/change-registered-office/result.webp",
+              "width": 1000,
+              "height": 1070
+            }
+          ]
+        },
+        {
+          "id": "submit-ltd-company-tax-return",
+          "product": "submit-ltd",
+          "title": "Company Tax Return",
+          "link": "https://submit.diyaccounting.co.uk/hmrc-company-tax-return-service-closed.html",
+          "emailSubject": "File your Company Tax Return (CT600) with HMRC",
+          "image": {
+            "headline": "Company Tax Return",
+            "subline": "The CT600 to HMRC, with the accounts and the computation."
+          },
+          "posts": {
+            "headline": "HMRC's Company Tax Return service has closed. File your CT600 here.",
+            "short": "HMRC's own Company Tax Return service closed on 31 March 2026. DIY Accounting Submit™ files the CT600 with HMRC, with the accounts and the tax computation. {link}",
+            "medium": "HMRC's online service for the Company Tax Return closed on 31 March 2026. A company now files its CT600 through software.\n\nDIY Accounting Submit™ files the CT600 with HMRC, with micro-entity or small company accounts and the tax computation in iXBRL. Type the figures, or fill them from a DIYA-GL™ book. Check the computation, then sign with the Government Gateway user ID that has Corporation Tax.\n\nHMRC's receipt comes back with its IRmark and correlation ID. {link}",
+            "long": "HMRC's online service for company accounts and the Company Tax Return closed on 31 March 2026. A company now files its CT600 through software.\n\nDIY Accounting Submit™ files the CT600 with HMRC, with micro-entity or small company accounts and the tax computation in iXBRL. Type the figures, or fill them from a DIYA-GL™ book. It includes the CT600A for loans to participators.\n\nA period of account of up to 18 months goes as two returns: the first 12 months, then the rest.\n\nCheck the computation, then sign with the Government Gateway user ID and password of the company's Corporation Tax. HMRC's receipt comes back with its IRmark and correlation ID, and it stays with your account.\n\nThe return is due 12 months after the end of the accounting period it covers. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-ltd-company-tax-return/1-profit-and-loss.png",
+              "alt": "The Company Tax Return form: the kind of accounts and the profit and loss lines for this year and last year",
+              "source": "web/public/videos/file-company-tax-return-typed/figures-1.webp",
+              "width": 1000,
+              "height": 1080
+            },
+            {
+              "file": "screens/submit-ltd-company-tax-return/2-computation-and-send.png",
+              "alt": "The tax computation and Send to HMRC, with the Government Gateway user ID and password boxes",
+              "source": "web/public/videos/file-company-tax-return-typed/preview.webp",
+              "width": 1000,
+              "height": 1080
+            },
+            {
+              "file": "screens/submit-ltd-company-tax-return/3-hmrc-receipt.png",
+              "alt": "HMRC's receipt for a Company Tax Return: the IRmark, the correlation ID and HMRC's message",
+              "source": "web/public/videos/file-company-tax-return-typed/result-12.webp",
+              "width": 1000,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "id": "submit-affiliate-earnings",
+          "product": "submit-affiliate",
+          "title": "What an affiliate earns",
+          "link": "https://submit.diyaccounting.co.uk/bundles.html#affiliateApplySection",
+          "emailSubject": "Share DIY Accounting Submit and earn 33% for 3 months",
+          "image": {
+            "headline": "Share it, and earn 33%",
+            "subline": "Of the net amount a customer you refer pays, for 3 months."
+          },
+          "posts": {
+            "headline": "Share DIY Accounting Submit™ and earn 33% for 3 months",
+            "short": "Give someone a DIY Accounting Submit™ pass. When they subscribe, you earn 33% of the net amount they pay for their first 3 months. The picture shows made-up data. {link}",
+            "medium": "You know people who file VAT returns or company accounts. Give one a DIY Accounting Submit™ pass, and when they subscribe you earn 33% of the net amount they pay for their first 3 months.\n\nWith a subscription of your own, you earn credit towards it. An approved affiliate earns cash in its place. Cash payments are not open yet. The Bundles page shows what you earned: held, payable and paid. For each pass, it shows how many people subscribed.\n\nThe scheme is for people in the UK. The picture shows made-up data. {link}",
+            "long": "You know people who file VAT returns or company accounts: clients, readers, members of a group. Give one a DIY Accounting Submit™ pass, and when they subscribe you earn 33% of the net amount they pay for their first 3 months.\n\nThe net amount is the payment less the card fee.\n\nWith a subscription of your own, you earn credit towards it. The credit is held for 30 days. An approved affiliate earns cash in its place, and 25% of an annual payment, once. Cash payments are not open yet. Cash is held for 120 days. It is capped at £100 a month and £1,000 a tax year, and paid when it reaches £5.\n\nThe Bundles page shows what you earned: held with its dates, payable and paid. For each pass you made, it shows how many people used it, subscribed and paid. A refund or a cancellation inside the hold takes the amount back out.\n\nTo become an affiliate, apply on the Bundles page. Stripe checks who you are, and we approve each affiliate. The scheme is for people of 18 or over in the UK, with a UK bank account. A post that carries your pass starts with #ad.\n\nThe picture shows made-up data: the customers and the amounts are examples. {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/submit-affiliate-earnings/credit-and-cash.png",
+              "alt": "Made-up data: an affiliate's earnings on the Bundles page, with credit apart from cash. The credit is £0.75 paid. The cash is £6.60 held and £3.69 payable. Below them, a pass that brought 3 subscribers",
+              "source": "the Bundles page on the local simulator, with a made-up affiliate and made-up referrals",
+              "width": 1080,
+              "height": 1350
+            }
+          ]
+        },
+        {
+          "id": "submit-all",
+          "product": "",
+          "title": "DIY Accounting Submit",
+          "link": "https://submit.diyaccounting.co.uk/",
+          "emailSubject": "DIY Accounting Submit™: VAT returns to HMRC and accounts to Companies House",
+          "image": {
+            "headline": "DIY Accounting Submit™",
+            "subline": "VAT returns to HMRC. Accounts to Companies House."
+          },
+          "posts": {
+            "headline": "DIY Accounting Submit™: VAT returns to HMRC, accounts to Companies House",
+            "short": "DIY Accounting Submit™ files your VAT return with HMRC for 99p a month, and your company accounts and confirmation statement with Companies House. Start with {offer}: {link}",
+            "medium": "DIY Accounting Submit™ is our Making Tax Digital software, from the family company behind DIY Accounting Spreadsheets™.\n\nIt sends your VAT return to HMRC from the figures you already keep: drop your DIY Accounting spreadsheet on the page and the nine boxes fill in. HMRC's receipt comes back with its Form Bundle Number.\n\nFor a limited company, it files micro-entity and small company accounts and the confirmation statement with Companies House, and changes the registered office and email address.\n\n99p a month for each, cancel any time. Start with {offer}: {link}",
+            "long": "DIY Accounting Submit™ is our Making Tax Digital software, from the family company behind DIY Accounting Spreadsheets™.\n\nIt sends your VAT return to HMRC from the figures you already keep. Drop your DIY Accounting spreadsheet or a DIYA-GL™ book on the page and the nine boxes fill in. HMRC's receipt comes back with its Form Bundle Number, and we keep it with your account. You can see which VAT periods are due, and look up any return you have sent.\n\nIt is listed on HMRC's software finder for Making Tax Digital VAT.\n\nFor a limited company, it files micro-entity and small company accounts with Companies House, and the confirmation statement. It also changes the company's registered office and registered email address.\n\n99p a month for VAT and 99p a month for Companies House, cancel any time. Start with {offer}: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/submit/home.png",
+              "alt": "The DIY Accounting Submit home page: VAT returns and company accounts from your spreadsheet",
+              "source": "the listing pack screenshot of index.html",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets",
+      "name": "DIY Accounting Spreadsheets",
+      "summary": "DIY Accounting Spreadsheets™ are Excel bookkeeping and accounts workbooks for UK small businesses, free to download.",
+      "site": "https://spreadsheets.diyaccounting.co.uk/",
+      "brand": "spreadsheets",
+      "hasDark": false,
+      "swatches": [
+        {
+          "token": "--color-brand-primary",
+          "label": "Teal"
+        },
+        {
+          "token": "--color-brand-primary-dark",
+          "label": "Teal, hover"
+        },
+        {
+          "token": "--color-brand-primary-light",
+          "label": "Teal, light"
+        },
+        {
+          "token": "--color-text-primary",
+          "label": "Text"
+        },
+        {
+          "token": "--color-text-secondary",
+          "label": "Secondary text"
+        },
+        {
+          "token": "--color-background",
+          "label": "Background"
+        },
+        {
+          "token": "--color-surface",
+          "label": "Surface"
+        },
+        {
+          "token": "--color-border",
+          "label": "Border"
+        },
+        {
+          "token": "--color-accent-green",
+          "label": "Feature tick"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "nav",
+          "source": "spreadsheets",
+          "page": "index.html",
+          "selector": "nav.top-nav",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The DIY Accounting Spreadsheets menu bar"
+        },
+        {
+          "id": "product-card",
+          "source": "spreadsheets",
+          "page": "index.html",
+          "selector": ".product-cards .product-card",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The Basic Sole Trader product card with its feature list and Download button"
+        },
+        {
+          "id": "reviews",
+          "source": "spreadsheets",
+          "page": "index.html",
+          "selector": ".reviews-section",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "Customer reviews on the DIY Accounting Spreadsheets home page"
+        }
+      ],
+      "products": [
+        {
+          "id": "spreadsheets-basic-sole-trader",
+          "name": "Basic Sole Trader"
+        },
+        {
+          "id": "spreadsheets-self-employed",
+          "name": "Self Employed"
+        },
+        {
+          "id": "spreadsheets-company",
+          "name": "Company Accounts"
+        },
+        {
+          "id": "spreadsheets-taxi-driver",
+          "name": "Taxi Driver"
+        },
+        {
+          "id": "spreadsheets-payslips",
+          "name": "Payslips"
+        },
+        {
+          "id": "spreadsheets-how-to",
+          "name": "How-to"
+        }
+      ],
+      "sets": [
+        {
+          "id": "spreadsheets-basic-sole-trader",
+          "product": "spreadsheets-basic-sole-trader",
+          "title": "Basic Sole Trader",
+          "link": "https://spreadsheets.diyaccounting.co.uk/download.html?product=BasicSoleTrader",
+          "emailSubject": "Free bookkeeping spreadsheets for sole traders",
+          "image": {
+            "headline": "Basic Sole Trader",
+            "subline": "Free bookkeeping spreadsheets for sole traders."
+          },
+          "posts": {
+            "headline": "Free bookkeeping spreadsheets for sole traders",
+            "short": "Not VAT registered, no employees? Our Basic Sole Trader spreadsheets give you sales, purchases, profit and loss and your self-employed tax return figures. Free to download: {link}",
+            "medium": "Our Basic Sole Trader package is the simplest set of DIY Accounting Spreadsheets™. It is for sole traders who are not VAT registered and have no employees.\n\nYou get a sales spreadsheet and a purchases spreadsheet. The accounts add them up into a profit and loss account and the figures for the short self-employed tax return.\n\nIt works in Microsoft Excel and OpenOffice Calc, comes with a step-by-step guide, and is free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets-basic-sole-trader/workbook.png",
+              "alt": "The profit and loss account of the Basic Sole Trader workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-self-employed",
+          "product": "spreadsheets-self-employed",
+          "title": "Self Employed",
+          "link": "https://spreadsheets.diyaccounting.co.uk/download.html?product=SelfEmployed",
+          "emailSubject": "Free accounts spreadsheets for the self-employed",
+          "image": {
+            "headline": "Self Employed",
+            "subline": "Free accounts spreadsheets, with or without VAT."
+          },
+          "posts": {
+            "headline": "Free accounts spreadsheets for the self-employed",
+            "short": "Self-employed, VAT registered or not? Our Self Employed spreadsheets cover sales, purchases, VAT returns, bank reconciliation and your tax return figures. Free: {link}",
+            "medium": "Our Self Employed package of DIY Accounting Spreadsheets™ is for anyone self-employed, whether VAT registered or not, with or without employees.\n\nIt covers sales and purchases, cash and bank reconciliation, VAT returns, and the profit and loss account. It produces the figures for both the short and the full self-employed tax return.\n\nIt works in Microsoft Excel and OpenOffice Calc, and it is free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets-self-employed/workbook.png",
+              "alt": "The profit and loss account of the Self Employed workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            },
+            {
+              "file": "brand/packs/spreadsheets-self-employed/cash-and-bank.png",
+              "alt": "The bank account sheet for April in the Self Employed workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            },
+            {
+              "file": "brand/packs/spreadsheets-self-employed/vat-return.png",
+              "alt": "The VAT return for the first quarter in the Self Employed workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-company",
+          "product": "spreadsheets-company",
+          "title": "Company Accounts",
+          "link": "https://spreadsheets.diyaccounting.co.uk/download.html?product=Company",
+          "emailSubject": "Free company accounts spreadsheets",
+          "image": {
+            "headline": "Company Accounts",
+            "subline": "Free spreadsheets for limited companies."
+          },
+          "posts": {
+            "headline": "Free accounts spreadsheets for limited companies",
+            "short": "Run a limited company? Our Company Accounts spreadsheets do double-entry bookkeeping, VAT returns, year-end accounts and CT600 figures. Free to download: {link}",
+            "medium": "Our Company Accounts package of DIY Accounting Spreadsheets™ is for limited companies, VAT registered or not, with or without employees.\n\nIt uses double-entry bookkeeping and works with our payroll spreadsheets. It produces VAT returns, the profit and loss account, the balance sheet, year-end accounts for Companies House, and the CT600 Corporation Tax figures.\n\nIt works in Microsoft Excel and OpenOffice Calc, and it is free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets-company/workbook.png",
+              "alt": "The monthly profit and loss account of the Company Accounts workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            },
+            {
+              "file": "brand/packs/spreadsheets-company/balance-sheet.png",
+              "alt": "The published balance sheet of the Company Accounts workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            },
+            {
+              "file": "brand/packs/spreadsheets-company/trial-balance.png",
+              "alt": "The trial balance of the Company Accounts workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-taxi-driver",
+          "product": "spreadsheets-taxi-driver",
+          "title": "Taxi Driver",
+          "link": "https://spreadsheets.diyaccounting.co.uk/download.html?product=TaxiDriver",
+          "emailSubject": "Free accounts spreadsheets for taxi drivers",
+          "image": {
+            "headline": "Taxi Driver",
+            "subline": "Free accounts spreadsheets for taxi and private hire."
+          },
+          "posts": {
+            "headline": "Free accounts spreadsheets for taxi and private hire drivers",
+            "short": "Drive a taxi or private hire car? Our Taxi Driver spreadsheets have the income and expense headings you need, and give you your tax return figures. Free: {link}",
+            "medium": "Our Taxi Driver package of DIY Accounting Spreadsheets™ is made for taxi and private hire work.\n\nIt has the income and expense headings a driver needs, and it produces the figures for your self assessment tax return.\n\nIt works in Microsoft Excel and OpenOffice Calc, and it is free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets-taxi-driver/workbook.png",
+              "alt": "The profit and loss account of the Taxi Driver workbook",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-payslips",
+          "product": "spreadsheets-payslips",
+          "title": "Payslips",
+          "link": "https://spreadsheets.diyaccounting.co.uk/download.html?product=Payslip05",
+          "emailSubject": "Free payslip spreadsheets",
+          "image": {
+            "headline": "Payslips",
+            "subline": "Free payslip spreadsheets for small employers."
+          },
+          "posts": {
+            "headline": "Free payslip spreadsheets for small employers",
+            "short": "Our Payslips spreadsheet prints weekly or monthly payslips on plain paper from the figures your PAYE tax calculator gives, for 5 or 10 employees. Free: {link}",
+            "medium": "Our Payslips package of DIY Accounting Spreadsheets™ is for small employers who work out tax and National Insurance with a separate calculator, such as HMRC's Basic PAYE Tools.\n\nEnter those figures and it prints weekly or monthly payslips on plain paper, with a running total of wages and deductions through the year. There are versions for 5 or 10 employees.\n\nIt works in Microsoft Excel and OpenOffice Calc, and it is free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets-payslips/workbook.png",
+              "alt": "The payslips sheet: a monthly and a weekly payslip with pay, tax, National Insurance and the totals for the year to date",
+              "source": "the listing pack screenshot, from the spreadsheets site's rendered workbook picture",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-how-to-sale",
+          "product": "spreadsheets-how-to",
+          "title": "Record a sale and see your profit",
+          "link": "https://spreadsheets.diyaccounting.co.uk/download.html?product=BasicSoleTrader",
+          "emailSubject": "Record a sale and a purchase in a free Excel workbook",
+          "image": {
+            "headline": "A sale, a purchase, your profit",
+            "subline": "In the free Basic Sole Trader workbook."
+          },
+          "posts": {
+            "headline": "Record a sale and a purchase in a free Excel workbook and see your profit",
+            "short": "Record a sale and a purchase in the free Basic Sole Trader workbook from DIY Accounting Spreadsheets™, then read your profit on the Profit & Loss Acc tab. {link}",
+            "medium": "Six steps in the free Basic Sole Trader workbook from DIY Accounting Spreadsheets™:\n\n1. Download the workbook and open it in Excel.\n2. Click the SalesApr tab.\n3. Type the date in A4 and the customer in B4.\n4. Type Bank in D4 and the amount in F4.\n5. Open PurchasesApr and fill in row 5: the date, the supplier, Bank, the letter s and the amount.\n6. Open the Profit & Loss Acc tab and read Net Profit/Loss in C24.\n\nThe month's total changes as you type. Free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/spreadsheets-how-to-sale/1-download-and-open.png",
+              "alt": "Step 1 of 6, download the free workbook and open it: the Home sheet of the Basic Sole Trader workbook",
+              "source": "the slide set POST_HOWTO_SPREADSHEETS of 2026-12-21 (private strategy/marketing), frames of the recording short-spreadsheets",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/spreadsheets-how-to-sale/2-click-the-salesapr-tab.png",
+              "alt": "Step 2 of 6, click the SalesApr tab: the empty April sales sheet",
+              "source": "the slide set POST_HOWTO_SPREADSHEETS of 2026-12-21 (private strategy/marketing), frames of the recording short-spreadsheets",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/spreadsheets-how-to-sale/3-type-the-date-and-customer.png",
+              "alt": "Step 3 of 6, type the date and the customer: 10/04/2026 in A4 and the customer in B4",
+              "source": "the slide set POST_HOWTO_SPREADSHEETS of 2026-12-21 (private strategy/marketing), frames of the recording short-spreadsheets",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/spreadsheets-how-to-sale/4-type-how-they-paid-and-the-amount.png",
+              "alt": "Step 4 of 6, type how they paid and the amount: Bank in D4 and 500 in F4, and the month total reads 500.00",
+              "source": "the slide set POST_HOWTO_SPREADSHEETS of 2026-12-21 (private strategy/marketing), frames of the recording short-spreadsheets",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/spreadsheets-how-to-sale/5-enter-the-purchase.png",
+              "alt": "Step 5 of 6, enter the purchase in PurchasesApr: the date, the supplier, Bank, the letter s and 200",
+              "source": "the slide set POST_HOWTO_SPREADSHEETS of 2026-12-21 (private strategy/marketing), frames of the recording short-spreadsheets",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/spreadsheets-how-to-sale/6-read-your-profit.png",
+              "alt": "Step 6 of 6, read your profit: Net Profit/Loss of 300 in C24 of the Profit & Loss Acc tab",
+              "source": "the slide set POST_HOWTO_SPREADSHEETS of 2026-12-21 (private strategy/marketing), frames of the recording short-spreadsheets",
+              "width": 1080,
+              "height": 1350
+            },
+            {
+              "file": "screens/spreadsheets-how-to-sale/7-the-workbook-in-excel.png",
+              "alt": "The same workbook open in Microsoft Excel: sales of 500, cost of sales of 200 and Net Profit/Loss of 300 on the Profit & Loss Acc tab",
+              "source": "Microsoft Excel for Mac, the Basic Sole Trader workbook for the year to 5 April 2027 with the figures of the six steps, 2026-12-26",
+              "width": 1880,
+              "height": 1400
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-all",
+          "product": "",
+          "title": "DIY Accounting Spreadsheets",
+          "link": "https://spreadsheets.diyaccounting.co.uk/",
+          "emailSubject": "Free bookkeeping and accounts spreadsheets",
+          "image": {
+            "headline": "DIY Accounting Spreadsheets™",
+            "subline": "Bookkeeping and accounts in Excel. Free to download."
+          },
+          "posts": {
+            "headline": "Free bookkeeping and accounts spreadsheets for UK small businesses",
+            "short": "DIY Accounting Spreadsheets™: Excel bookkeeping and accounts for sole traders, the self-employed, limited companies and taxi drivers. Free to download: {link}",
+            "medium": "DIY Accounting Spreadsheets™ are Excel workbooks for UK small business bookkeeping and accounts, designed by a Chartered Management Accountant.\n\nThere is a package for sole traders, the self-employed, limited companies and taxi drivers, and one for payslips. Each covers sales, purchases, profit and loss and the tax figures for that kind of business.\n\nThey work in Microsoft Excel and OpenOffice Calc, come with step-by-step guides, and are free to download: {link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets/home.png",
+              "alt": "The DIY Accounting Spreadsheets home page with the product cards",
+              "source": "the listing pack screenshot of spreadsheets.diyaccounting.co.uk",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diya-gl",
+      "name": "DIYA-GL",
+      "summary": "DIYA-GL™ keeps your Basic Sole Trader, Self Employed, Taxi Driver or Limited Company records, free in your browser.",
+      "site": "https://diya-gl.co.uk/",
+      "brand": "diya-gl",
+      "hasDark": true,
+      "swatches": [
+        {
+          "token": "--paper",
+          "label": "Paper"
+        },
+        {
+          "token": "--paper-raised",
+          "label": "Raised paper"
+        },
+        {
+          "token": "--ink",
+          "label": "Ink"
+        },
+        {
+          "token": "--ink-faint",
+          "label": "Faint ink"
+        },
+        {
+          "token": "--pencil",
+          "label": "Pencil"
+        },
+        {
+          "token": "--rule",
+          "label": "Rule"
+        },
+        {
+          "token": "--rule-dark",
+          "label": "Rule, hover"
+        },
+        {
+          "token": "--tint",
+          "label": "Tint"
+        },
+        {
+          "token": "--correction",
+          "label": "Correction"
+        },
+        {
+          "token": "--caution",
+          "label": "Caution"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "products",
+          "source": "diya-gl",
+          "page": "index.html",
+          "selector": "#view-root",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The DIYA-GL start page: open or start a DIYA-GL book, where it is kept, and examples for the four kinds of business"
+        },
+        {
+          "id": "topbar",
+          "source": "diya-gl",
+          "page": "ltd.html",
+          "selector": "header.app-topbar",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The DIYA-GL top bar over a Limited Company book"
+        },
+        {
+          "id": "book",
+          "source": "diya-gl",
+          "page": "ltd.html",
+          "selector": "#view-root",
+          "width": 390,
+          "signedIn": false,
+          "alt": "The DIYA-GL Limited Company page on a phone: choose a file, start a new book or load an example"
+        }
+      ],
+      "products": [
+        {
+          "id": "diya-gl-basic-sole-trader",
+          "name": "Basic Sole Trader bookkeeping"
+        },
+        {
+          "id": "diya-gl-self-employed",
+          "name": "Self Employed bookkeeping"
+        },
+        {
+          "id": "diya-gl-taxi-driver",
+          "name": "Taxi Driver bookkeeping"
+        },
+        {
+          "id": "diya-gl-limited-company",
+          "name": "Limited Company bookkeeping"
+        }
+      ],
+      "sets": [
+        {
+          "id": "diya-gl-basic-sole-trader",
+          "product": "diya-gl-basic-sole-trader",
+          "title": "Basic Sole Trader bookkeeping",
+          "link": "https://submit.diyaccounting.co.uk/accounting/bst.html",
+          "emailSubject": "Sole trader bookkeeping, free in your browser",
+          "image": {
+            "headline": "Sole trader bookkeeping",
+            "subline": "Free in your browser."
+          },
+          "posts": {
+            "headline": "Sole trader bookkeeping, free in your browser",
+            "short": "Keep your Basic Sole Trader records in DIYA-GL™, free in your browser. Sign in to start, and download the file to keep it. {link}",
+            "medium": "DIYA-GL™ keeps Basic Sole Trader records in your browser, free.\n\nSign in to start. Your records stay on your device until you clear your browser data, and you can download the DIYA-GL book to keep it for good. A paid Submit subscription keeps the book in your account, on any device.\n\n{link}"
+          },
+          "screenshots": [
+            {
+              "file": "screens/diya-gl-basic-sole-trader/1-start-a-book.png",
+              "alt": "Start a new book in DIYA-GL: Sole trader is chosen, with the business name and the year end",
+              "source": "a still of the scene script short-diya-gl-books on a screen 360 by 1300, cropped to the New book card",
+              "width": 800,
+              "height": 1720
+            },
+            {
+              "file": "screens/diya-gl-basic-sole-trader/2-a-sale-and-a-purchase.png",
+              "alt": "April in the book: a sale of £500, a purchase of £200 and the net profit of £300",
+              "source": "a still of the scene script short-diya-gl-books on a screen 360 by 1300, cropped to April",
+              "width": 800,
+              "height": 1409
+            },
+            {
+              "file": "screens/diya-gl-basic-sole-trader/3-profit-and-loss.png",
+              "alt": "The profit and loss account of the book: sales £500, cost of sales £200 and net profit £300",
+              "source": "a still of the scene script short-diya-gl-books on a screen 360 by 1300, cropped to the account",
+              "width": 800,
+              "height": 1789
+            }
+          ]
+        },
+        {
+          "id": "diya-gl-self-employed",
+          "product": "diya-gl-self-employed",
+          "title": "Self Employed bookkeeping",
+          "link": "https://submit.diyaccounting.co.uk/accounting/se.html",
+          "emailSubject": "Self-employed bookkeeping, free in your browser",
+          "image": {
+            "headline": "Self-employed bookkeeping",
+            "subline": "Free in your browser."
+          },
+          "posts": {
+            "headline": "Self-employed bookkeeping, free in your browser",
+            "short": "Keep your Self Employed records in DIYA-GL™, free in your browser. Sign in to start, and download the file to keep it. {link}",
+            "medium": "DIYA-GL™ keeps Self Employed records in your browser, free.\n\nSign in to start. Your records stay on your device until you clear your browser data, and you can download the DIYA-GL book to keep it for good. A paid Submit subscription keeps the book in your account, on any device.\n\n{link}"
+          },
+          "screenshots": []
+        },
+        {
+          "id": "diya-gl-taxi-driver",
+          "product": "diya-gl-taxi-driver",
+          "title": "Taxi Driver bookkeeping",
+          "link": "https://submit.diyaccounting.co.uk/accounting/taxi.html",
+          "emailSubject": "Taxi driver bookkeeping, free in your browser",
+          "image": {
+            "headline": "Taxi driver bookkeeping",
+            "subline": "Free in your browser."
+          },
+          "posts": {
+            "headline": "Taxi driver bookkeeping, free in your browser",
+            "short": "Keep your Taxi Driver records in DIYA-GL™, free in your browser. Sign in to start, and download the file to keep it. {link}",
+            "medium": "DIYA-GL™ keeps Taxi Driver records in your browser, free.\n\nSign in to start. Your records stay on your device until you clear your browser data, and you can download the DIYA-GL book to keep it for good. A paid Submit subscription keeps the book in your account, on any device.\n\n{link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/spreadsheets-taxi-driver/actual-cost-book.png",
+              "alt": "An example Taxi Driver book that claims the real vehicle costs, open in DIYA-GL",
+              "source": "the listing pack screenshot of diya-gl.co.uk/taxi.html",
+              "width": 1270,
+              "height": 760
+            },
+            {
+              "file": "brand/packs/spreadsheets-taxi-driver/mileage-book.png",
+              "alt": "An example Taxi Driver book that claims the mileage allowance, open in DIYA-GL",
+              "source": "the listing pack screenshot of diya-gl.co.uk/taxi.html",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "diya-gl-limited-company",
+          "product": "diya-gl-limited-company",
+          "title": "Limited Company bookkeeping",
+          "link": "https://submit.diyaccounting.co.uk/accounting/ltd.html",
+          "emailSubject": "Limited company bookkeeping, free in your browser",
+          "image": {
+            "headline": "Limited company bookkeeping",
+            "subline": "Free in your browser."
+          },
+          "posts": {
+            "headline": "Limited company bookkeeping, free in your browser",
+            "short": "Keep your Limited Company records in DIYA-GL™, free in your browser. Sign in to start, and download the file to keep it. {link}",
+            "medium": "DIYA-GL™ keeps Limited Company records in your browser, free.\n\nSign in to start. Your records stay on your device until you clear your browser data, and you can download the DIYA-GL book to keep it for good. A paid Submit subscription keeps the book in your account, on any device.\n\n{link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/diya-gl/example-book.png",
+              "alt": "The Summary of an example Limited Company book in DIYA-GL: the year's figures and the charts",
+              "source": "the listing pack screenshot of diya-gl.co.uk/ltd.html",
+              "width": 1270,
+              "height": 760
+            },
+            {
+              "file": "brand/packs/diya-gl/open-a-book.png",
+              "alt": "The Limited Company page of DIYA-GL: choose a file, start a new book or load an example",
+              "source": "the listing pack screenshot of diya-gl.co.uk/ltd.html",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        },
+        {
+          "id": "diya-gl-all",
+          "product": "",
+          "title": "DIYA-GL",
+          "link": "https://diya-gl.co.uk/",
+          "emailSubject": "Bookkeeping, free in the browser",
+          "image": {
+            "headline": "DIYA-GL™",
+            "subline": "Bookkeeping, free in the browser."
+          },
+          "posts": {
+            "headline": "DIYA-GL™: bookkeeping, free in the browser",
+            "short": "DIYA-GL™ keeps Basic Sole Trader, Self Employed, Taxi Driver and Limited Company records, free in your browser. {link}",
+            "medium": "DIYA-GL™ is bookkeeping in your browser, from the makers of DIY Accounting Spreadsheets™. It keeps Basic Sole Trader, Self Employed, Taxi Driver and Limited Company records, free.\n\nWith no account, your records stay on your device, and you can download the DIYA-GL book to keep it. A paid Submit subscription keeps it in your account, on any device.\n\n{link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/diya-gl/home.png",
+              "alt": "The DIYA-GL home page: open a file, start a new book or look at an example of each kind of business",
+              "source": "the listing pack screenshot of diya-gl.co.uk",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limited",
+      "name": "DIY Accounting Limited",
+      "summary": "DIY Accounting Limited is the family company behind DIY Accounting Spreadsheets™, DIYA-GL™ and DIY Accounting Submit™.",
+      "site": "https://diyaccounting.co.uk/",
+      "brand": "limited",
+      "hasDark": false,
+      "swatches": [
+        {
+          "token": "--color-brand-primary",
+          "label": "Blue"
+        },
+        {
+          "token": "--color-brand-primary-dark",
+          "label": "Blue, hover"
+        },
+        {
+          "token": "--color-text-primary",
+          "label": "Text"
+        },
+        {
+          "token": "--color-text-secondary",
+          "label": "Secondary text"
+        },
+        {
+          "token": "--color-background",
+          "label": "Background"
+        },
+        {
+          "token": "--color-surface",
+          "label": "Surface"
+        },
+        {
+          "token": "--color-border",
+          "label": "Border"
+        },
+        {
+          "token": "--color-focus",
+          "label": "Focus"
+        }
+      ],
+      "fragments": [
+        {
+          "id": "buttons",
+          "source": "limited",
+          "page": "index.html",
+          "selector": "nav.gateway-buttons",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The product buttons on diyaccounting.co.uk"
+        },
+        {
+          "id": "summary",
+          "source": "limited",
+          "page": "index.html",
+          "selector": ".company-summary",
+          "width": 1280,
+          "signedIn": false,
+          "alt": "The company summary on diyaccounting.co.uk"
+        },
+        {
+          "id": "buttons-phone",
+          "source": "limited",
+          "page": "index.html",
+          "selector": "nav.gateway-buttons",
+          "width": 390,
+          "signedIn": false,
+          "alt": "The product buttons on diyaccounting.co.uk on a phone"
+        }
+      ],
+      "sets": [
+        {
+          "id": "limited-all",
+          "product": "",
+          "title": "DIY Accounting Limited",
+          "link": "https://diyaccounting.co.uk/",
+          "emailSubject": "DIY Accounting™: accounting software from a family company",
+          "image": {
+            "headline": "DIY Accounting™",
+            "subline": "Accounting software from a family company."
+          },
+          "posts": {
+            "headline": "DIY Accounting™: accounting software from a family company",
+            "short": "DIY Accounting™ is a family company. Our founder, Terry Cartwright, a Chartered Management Accountant, started designing our accounting spreadsheets in 2006. {link}",
+            "medium": "DIY Accounting™ is a family company. Our founder, Terry Cartwright, was a Chartered Management Accountant and Chartered Company Secretary. He started designing payroll and accounting spreadsheets in 2006.\n\nTerry died in December 2009, and his children have run the company since. We make DIY Accounting Spreadsheets™, DIYA-GL™ for bookkeeping in the browser, and DIY Accounting Submit™ for VAT returns to HMRC and accounts to Companies House.\n\n{link}"
+          },
+          "screenshots": [
+            {
+              "file": "brand/packs/company/gateway.png",
+              "alt": "diyaccounting.co.uk: the three products and the company summary",
+              "source": "the listing pack screenshot of diyaccounting.co.uk",
+              "width": 1270,
+              "height": 760
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "packFields": [
+    {
+      "id": "name",
+      "label": "Name",
+      "kind": "text",
+      "unit": "characters",
+      "max": 40,
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "max": 40,
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "SoftwareSuggest",
+          "max": 64,
+          "rule": "Company Name field",
+          "source": "https://www.softwaresuggest.com/vendors",
+          "read": "2026-11-13",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "tagline",
+      "label": "Tagline",
+      "kind": "text",
+      "unit": "characters",
+      "max": 60,
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "max": 60,
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "SaaSHub",
+          "max": 250,
+          "source": "https://www.saashub.com/services/submit",
+          "read": "2026-11-13",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "description160",
+      "label": "Short description",
+      "kind": "text",
+      "unit": "characters",
+      "max": 160,
+      "limits": [
+        {
+          "place": "Typical directory short description",
+          "max": 250,
+          "rule": "160 to 250 characters",
+          "source": "web search, 2026-11-17",
+          "read": "2026-11-17",
+          "confirmed": false
+        },
+        {
+          "place": "Tekpon",
+          "rule": "Short Description, no limit stated",
+          "source": "https://tekpon.com/get-listed/",
+          "read": "2026-11-13",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "description500",
+      "label": "Description",
+      "kind": "text",
+      "unit": "characters",
+      "max": 500,
+      "noContact": true,
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "max": 500,
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "AlternativeTo",
+          "rule": "No address, phone number, email address or website link",
+          "source": "https://alternativeto.net/faq",
+          "read": "2026-11-17",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "long",
+      "label": "Long description",
+      "kind": "text",
+      "unit": "words",
+      "min": 150,
+      "max": 500,
+      "noContact": true,
+      "noCallToAction": true,
+      "limits": [
+        {
+          "place": "Capterra, GetApp and Software Advice",
+          "rule": "Original text, a true overview of the product, no call to action, no phone, email, fax or URL",
+          "source": "https://www.capterra.co.nz/legal/listing-guidelines",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "Capterra, GetApp and Software Advice",
+          "min": 150,
+          "max": 500,
+          "rule": "150 to 500 words",
+          "source": "web search, 2026-11-17",
+          "read": "2026-11-17",
+          "confirmed": false
+        },
+        {
+          "place": "Trustpilot",
+          "min": 200,
+          "rule": "200 words or more recommended",
+          "source": "Trustpilot Business, Settings, Profile page",
+          "read": "2026-11-13",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "keywords",
+      "label": "Keywords",
+      "kind": "list",
+      "minItems": 3,
+      "maxItems": 10,
+      "limits": [
+        {
+          "place": "AlternativeTo",
+          "rule": "Tags, no count stated",
+          "source": "https://alternativeto.net/faq",
+          "read": "2026-11-17",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "label": "Categories",
+      "kind": "list",
+      "minItems": 3,
+      "maxItems": 3,
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "max": 3,
+          "rule": "Launch tags, up to 3",
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "SaaSHub",
+          "min": 3,
+          "rule": "Categories, 3 or more",
+          "source": "https://www.saashub.com/services/submit",
+          "read": "2026-11-13",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "label": "Features",
+      "kind": "list",
+      "minItems": 3,
+      "maxItems": 8
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations",
+      "kind": "list",
+      "minItems": 1,
+      "maxItems": 6
+    },
+    {
+      "id": "priceText",
+      "label": "Price",
+      "kind": "text",
+      "unit": "characters",
+      "max": 80,
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "rule": "Free, Paid or Free options",
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "label": "Square logo",
+      "kind": "image",
+      "rule": "SVG, and PNG at 240, 400 and 512 px, for light and dark backgrounds",
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "rule": "240 by 240 px, JPG, PNG or GIF, up to 2 MB",
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "AlternativeTo",
+          "rule": "Square PNG or SVG, 280 by 280 px or bigger, transparent background",
+          "source": "https://alternativeto.net/faq",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "G2",
+          "rule": "SVG advised",
+          "source": "https://www.g2.com/add_product_requests/new",
+          "read": "2026-11-13",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "logoWide",
+      "label": "Wide logo",
+      "kind": "image",
+      "rule": "SVG and PNG, for light and dark backgrounds"
+    },
+    {
+      "id": "icon",
+      "label": "Icon",
+      "kind": "image",
+      "rule": "The site's own icon, SVG"
+    },
+    {
+      "id": "screenshots",
+      "label": "Screenshots",
+      "kind": "image",
+      "minItems": 3,
+      "maxItems": 8,
+      "width": 1270,
+      "height": 760,
+      "maxBytes": 3000000,
+      "rule": "3 to 8 screenshots of the real interface, 1270 by 760 px, under 3 MB each",
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "rule": "Gallery: at least 1, 1270 by 760 px recommended; 3 or more suggested",
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "AlternativeTo",
+          "rule": "3 MB a screenshot; a submission without screenshots may be declined",
+          "source": "https://alternativeto.net/manage-item/",
+          "read": "2026-11-13",
+          "confirmed": false
+        },
+        {
+          "place": "Capterra, GetApp and Software Advice",
+          "rule": "At least one screenshot or video; no stock images",
+          "source": "https://www.getapp.com/listing_guidelines/",
+          "read": "2026-11-17",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "label": "Demo video",
+      "kind": "video",
+      "rule": "On YouTube, under 2 minutes",
+      "limits": [
+        {
+          "place": "Product Hunt",
+          "rule": "Optional, added by link",
+          "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+          "read": "2026-11-17",
+          "confirmed": true
+        },
+        {
+          "place": "Typical directory video",
+          "rule": "Under 2 minutes",
+          "source": "web search, 2026-11-17",
+          "read": "2026-11-17",
+          "confirmed": false
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "label": "Tagged link",
+      "kind": "link"
+    }
+  ],
+  "company": {
+    "name": "DIY Accounting Limited",
+    "number": "06846849",
+    "registeredOffice": "37 Sutherland Avenue, Leeds, LS8 1BY, United Kingdom",
+    "supportEmail": "support@diyaccounting.co.uk",
+    "phone": "0845 0756015",
+    "phoneInternational": "+44 845 075 6015",
+    "website": "https://diyaccounting.co.uk/",
+    "linkedin": "https://www.linkedin.com/company/3095113/",
+    "founded": 2006,
+    "headCount": 4,
+    "country": "United Kingdom",
+    "boilerplate": "DIY Accounting Limited is a family company, registered in England and Wales. Its founder, Terry Cartwright, a Chartered Management Accountant, started designing its accounting spreadsheets in 2006. It makes DIY Accounting Spreadsheets, free Excel bookkeeping and accounts workbooks for UK small businesses; DIYA-GL, free bookkeeping in the browser; and DIY Accounting Submit, which files VAT returns with HMRC and company accounts with Companies House.",
+    "founderName": "Terry Cartwright",
+    "founderShort": "Terry Cartwright founded DIY Accounting. A Chartered Management Accountant (ACMA) and Chartered Company Secretary (ACIS), he began designing payroll and accounting systems on Excel spreadsheets in 2006, and he designed all of its accounting and payroll software himself. Terry passed away in December 2009, and his children now manage the company.",
+    "founderLong": "Terry Cartwright founded DIY Accounting. He qualified as a Chartered Management Accountant (ACMA) in 1971 and designed a revenue budgeting system for British Rail. He was Management and Works Accountant at New World Gas Cookers, then qualified as a Chartered Company Secretary (ACIS). At British Steel he became Head of Finance and Administration for the Refractories division. He worked in Saudi Arabia as Chief Accountant for an American corporation, then as Chief Accountant at Dunlop Industrial Hose. In the early 1980s he started his own retail and wholesale company, with turnover approaching £1 million. In the 1990s he returned to accountancy and served as Finance Director for a communications company. In 2006 he started DIY Accounting, designing payroll and accounting systems on Excel spreadsheets. As a Chartered Company Secretary he also acted as a company formation agent. Terry passed away in December 2009, and his children now manage the company.",
+    "founderPhoto": "brand/company/founder-square.jpg",
+    "founderPhotoSource": "web/public/images/company/diyaccounting-founder.jpg",
+    "founderPhotoCrop": {
+      "x": 30,
+      "y": 0,
+      "size": 185
+    },
+    "team": "DIY Accounting Limited is managed by the family of its founder, Terry Cartwright. The four current directors are Samantha, Jane, Antony and Lindsey Cartwright. Since January 2010 they have run the company day to day, and they keep the ease of use and the personal customer service that Terry established.",
+    "teamPhoto": "brand/company/directors.png",
+    "teamPhotoSource": "web/public/images/company/four-diyaccounting-shareholders.png",
+    "teamPhotoAlt": "The current DIY Accounting directors: Samantha, Jane, Antony and Lindsey Cartwright",
+    "links": [
+      {
+        "id": "privacy",
+        "label": "Privacy policy",
+        "url": "https://submit.diyaccounting.co.uk/privacy.html"
+      },
+      {
+        "id": "terms",
+        "label": "Terms of use",
+        "url": "https://submit.diyaccounting.co.uk/terms.html"
+      },
+      {
+        "id": "accessibility",
+        "label": "Accessibility statement",
+        "url": "https://submit.diyaccounting.co.uk/accessibility.html"
+      },
+      {
+        "id": "security",
+        "label": "Security",
+        "url": "https://submit.diyaccounting.co.uk/security.html"
+      },
+      {
+        "id": "company",
+        "label": "About the company",
+        "url": "https://submit.diyaccounting.co.uk/diy-accounting-limited.html"
+      }
+    ]
+  },
+  "listingGroups": [
+    {
+      "id": "review",
+      "label": "Review, comparison and editorial sites"
+    },
+    {
+      "id": "launch",
+      "label": "Launch and company-profile directories"
+    },
+    {
+      "id": "citation",
+      "label": "Local and citation directories"
+    },
+    {
+      "id": "professional",
+      "label": "Professional bodies and trade directories"
+    }
+  ],
+  "listingProducts": [
+    {
+      "id": "submit",
+      "name": "DIY Accounting Submit",
+      "activity": "",
+      "parent": "",
+      "section": "submit",
+      "link": "https://submit.diyaccounting.co.uk/",
+      "category": "Tax and VAT filing software",
+      "priceBundle": "resident-vat",
+      "priceNote": "A free day pass first. Companies House filings are a separate bundle at the same price. A confirmation statement is £61.35 a filing, which includes the Companies House fee.",
+      "tagline": "VAT returns to HMRC and accounts to Companies House",
+      "oneLine": "File your VAT return with HMRC and your company accounts with Companies House, from the figures you already keep.",
+      "description160": "DIY Accounting Submit files VAT returns with HMRC under Making Tax Digital, and company accounts with Companies House. Free day pass, then £9.99/yr / £0.99/mo.",
+      "description500": "DIY Accounting Submit files VAT returns with HMRC under Making Tax Digital. Drop a DIY Accounting spreadsheet or a DIYA-GL book on the page to fill in the nine boxes. HMRC's receipt comes back, and we keep it. For a limited company it files micro-entity and small company accounts and the confirmation statement with Companies House. It is listed on HMRC's software finder for MTD VAT. Start with a free day pass, then £9.99/yr / £0.99/mo.",
+      "long": "DIY Accounting Submit is web software that files a small business's returns with HMRC and Companies House from the figures the business already keeps. It suits a business that keeps its records in a spreadsheet, in a DIYA-GL book or in other software, and wants to file without a move to a new accounting package.\n\nFor VAT, Submit is bridging software for Making Tax Digital. The nine boxes of the VAT return are filled from a DIY Accounting spreadsheet or a DIYA-GL book. Boxes 3 and 5 add up as the figures go in. HMRC's receipt comes back with its Form Bundle Number and is kept with the account. Submit also shows the VAT periods that are due, what is owed, the payments HMRC has recorded, penalty points, and any return already sent.\n\nFor a limited company, Submit files micro-entity and small company accounts and the confirmation statement with Companies House, and changes the registered office and the registered email address. A company lookup reads the public record first.\n\nSign-in is with a Google or Microsoft account, and HMRC access is given through Government Gateway. The site is built to WCAG 2.2 Level AA and works with a screen reader and the keyboard. Submit is listed on HMRC's software finder for Making Tax Digital VAT. It is made by DIY Accounting Limited, a family company that has made accounting spreadsheets since 2006.",
+      "keywords": [
+        "Making Tax Digital",
+        "MTD VAT",
+        "VAT return",
+        "bridging software",
+        "Companies House",
+        "company accounts",
+        "confirmation statement",
+        "HMRC",
+        "spreadsheet",
+        "small business"
+      ],
+      "categories": [
+        "Tax software",
+        "Accounting software",
+        "Compliance software"
+      ],
+      "features": [
+        "Files VAT returns with HMRC under Making Tax Digital",
+        "Fills the nine boxes from a DIY Accounting spreadsheet or a DIYA-GL book",
+        "Keeps HMRC's receipt with its Form Bundle Number",
+        "Shows the VAT periods due, what is owed, payments and penalty points",
+        "Files micro-entity and small company accounts with Companies House",
+        "Files the confirmation statement and changes the registered office and email address",
+        "Sign-in with a Google or Microsoft account",
+        "Built to WCAG 2.2 Level AA"
+      ],
+      "integrations": [
+        "HMRC Making Tax Digital for VAT",
+        "Companies House filing",
+        "Stripe payments",
+        "MCP connector for AI assistants"
+      ],
+      "videos": [
+        {
+          "id": "sign-in",
+          "title": "Sign in and take out a day pass | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/sign-in",
+          "seconds": 84
+        },
+        {
+          "id": "tour",
+          "title": "A tour of the site | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/tour",
+          "seconds": 146
+        },
+        {
+          "id": "submit-return",
+          "title": "Submit a VAT return online, Making Tax Digital, HMRC | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/submit-return",
+          "seconds": 236
+        },
+        {
+          "id": "file-micro-entity-accounts",
+          "title": "File micro-entity accounts online, Companies House | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/file-micro-entity-accounts",
+          "seconds": 204
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "home",
+          "source": "submit",
+          "page": "index.html",
+          "signedIn": false,
+          "alt": "The DIY Accounting Submit home page: VAT returns and company accounts from your spreadsheet",
+          "file": "brand/packs/submit/home.png"
+        },
+        {
+          "id": "vat-form",
+          "source": "submit",
+          "page": "hmrc/vat/submitVat.html",
+          "signedIn": true,
+          "alt": "The VAT return page, where the nine boxes fill from a spreadsheet or a DIYA-GL book",
+          "file": "brand/packs/submit/vat-form.png"
+        },
+        {
+          "id": "micro-entity",
+          "source": "submit",
+          "page": "companies-house/fileMicroEntityAccounts.html",
+          "signedIn": true,
+          "alt": "The page that files micro-entity accounts with Companies House",
+          "file": "brand/packs/submit/micro-entity.png"
+        },
+        {
+          "id": "bundles",
+          "source": "submit",
+          "page": "bundles.html",
+          "signedIn": true,
+          "alt": "The Bundles page, with the subscriptions to Resident VAT and Resident Ltd",
+          "file": "brand/packs/submit/bundles.png"
+        }
+      ],
+      "priceText": "£9.99/yr / £0.99/mo",
+      "logos": {
+        "icon": "brand/logos/submit/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/submit/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/submit/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/submit/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/submit/wide-light.svg",
+            "png": "brand/logos/submit/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/submit/wide-dark.svg",
+            "png": "brand/logos/submit/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "submit-vat",
+      "name": "DIY Accounting Submit",
+      "activity": "MTD VAT",
+      "parent": "submit",
+      "section": "submit",
+      "link": "https://submit.diyaccounting.co.uk/",
+      "category": "Tax and VAT filing software",
+      "priceBundle": "resident-vat",
+      "priceNote": "A free day pass first: 3 tokens for 24 hours, enough for 3 VAT returns.",
+      "tagline": "Send your VAT return to HMRC from your own figures",
+      "oneLine": "Send your VAT return to HMRC under Making Tax Digital from the figures you already keep.",
+      "description160": "DIY Accounting Submit sends your VAT return to HMRC under Making Tax Digital from the figures you already keep. Free day pass, then £9.99/yr / £0.99/mo.",
+      "description500": "DIY Accounting Submit sends your VAT return to HMRC under Making Tax Digital. Drop a DIY Accounting spreadsheet or a DIYA-GL book on the page to fill in the nine boxes. HMRC's receipt comes back with its Form Bundle Number, and we keep it with your account. You can see which VAT periods are due and look up any return you have sent. It is listed on HMRC's software finder for Making Tax Digital VAT. Start with a free day pass, then £9.99/yr / £0.99/mo.",
+      "long": "DIY Accounting Submit is bridging software for Making Tax Digital for VAT. Every VAT-registered business sends its VAT return to HMRC from software, and Submit lets a business keep the records it has, in a spreadsheet, a DIYA-GL book or other software, and send the return from them.\n\nThe VAT return page shows the nine boxes. The figures are filled when a DIY Accounting spreadsheet or a DIYA-GL book is dropped on the page. Boxes 3 and 5 are worked out as the other figures go in, and each box says what it holds. After the declaration, Submit sends the return to HMRC. HMRC's receipt comes back with its Form Bundle Number and the processing date, and Submit keeps it with the account, so the receipt can be found again later.\n\nSubmit also reads from HMRC the VAT periods that are open and those that are done, what is owed, the payments HMRC has recorded, penalty points, and any return already sent.\n\nHMRC access is given once through Government Gateway. Sign-in is with a Google or Microsoft account. The site is built to WCAG 2.2 Level AA and shows every status in words as well as colour. Submit is listed on HMRC's software finder for Making Tax Digital VAT, and it is made by DIY Accounting Limited, a family company that has made accounting spreadsheets since 2006.",
+      "keywords": [
+        "Making Tax Digital",
+        "MTD VAT",
+        "VAT return",
+        "bridging software",
+        "HMRC",
+        "VAT software",
+        "spreadsheet",
+        "nine boxes"
+      ],
+      "categories": [
+        "Tax software",
+        "VAT software",
+        "Accounting software"
+      ],
+      "features": [
+        "Sends the VAT return to HMRC under Making Tax Digital",
+        "Fills the nine boxes from a DIY Accounting spreadsheet or a DIYA-GL book",
+        "Works out boxes 3 and 5 as the figures go in",
+        "Keeps HMRC's receipt with its Form Bundle Number",
+        "Shows the VAT periods due, what is owed, payments and penalty points",
+        "Looks up any VAT return already sent"
+      ],
+      "integrations": [
+        "HMRC Making Tax Digital for VAT",
+        "DIY Accounting Spreadsheets",
+        "DIYA-GL books",
+        "MCP connector for AI assistants"
+      ],
+      "videos": [
+        {
+          "id": "view-obligations",
+          "title": "View your VAT obligations online, Making Tax Digital for VAT | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/view-obligations",
+          "seconds": 77
+        },
+        {
+          "id": "hmrc-authorise",
+          "title": "Connect VAT software to HMRC, Making Tax Digital authorisation | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/hmrc-authorise",
+          "seconds": 52
+        },
+        {
+          "id": "assistant-vat-handoff",
+          "title": "Prepare a VAT return with an AI assistant, MCP and HMRC | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/assistant-vat-handoff",
+          "seconds": 77
+        },
+        {
+          "id": "submit-return",
+          "title": "Submit a VAT return online, Making Tax Digital, HMRC | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/submit-return",
+          "seconds": 236
+        },
+        {
+          "id": "short-submit-return",
+          "title": "Submit a VAT return to HMRC online in under 3 minutes | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/short-submit-return",
+          "seconds": 86
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "vat-form",
+          "source": "submit",
+          "page": "hmrc/vat/submitVat.html",
+          "signedIn": true,
+          "alt": "The VAT return page: the VAT registration number and the period of the return",
+          "file": "brand/packs/submit-vat/vat-form.png"
+        },
+        {
+          "id": "nine-boxes",
+          "source": "submit",
+          "page": "hmrc/vat/submitVat.html",
+          "signedIn": true,
+          "scrollTo": "#vatBoxes table",
+          "alt": "The nine boxes of the VAT return, each with what it holds",
+          "file": "brand/packs/submit-vat/nine-boxes.png"
+        },
+        {
+          "id": "obligations",
+          "source": "submit",
+          "page": "hmrc/vat/vatObligations.html",
+          "signedIn": true,
+          "alt": "The page that asks HMRC which VAT periods are due",
+          "file": "brand/packs/submit-vat/obligations.png"
+        },
+        {
+          "id": "from-a-spreadsheet",
+          "source": "submit",
+          "page": "vat-return-from-a-spreadsheet.html",
+          "signedIn": false,
+          "alt": "How a VAT return goes to HMRC from a spreadsheet",
+          "file": "brand/packs/submit-vat/from-a-spreadsheet.png"
+        }
+      ],
+      "priceText": "£9.99/yr / £0.99/mo",
+      "logos": {
+        "icon": "brand/logos/submit/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/submit/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/submit/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/submit/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/submit/wide-light.svg",
+            "png": "brand/logos/submit/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/submit/wide-dark.svg",
+            "png": "brand/logos/submit/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "submit-ltd",
+      "name": "DIY Accounting Submit",
+      "activity": "Limited company accounts",
+      "parent": "submit",
+      "section": "submit",
+      "link": "https://submit.diyaccounting.co.uk/",
+      "category": "Company accounts filing software",
+      "priceBundle": "resident-ltd",
+      "priceNote": "A confirmation statement is £61.35 a filing, which includes the Companies House fee.",
+      "tagline": "File company accounts with Companies House",
+      "oneLine": "File micro-entity and small company accounts and the confirmation statement with Companies House.",
+      "description160": "DIY Accounting Submit files micro-entity and small company accounts and the confirmation statement with Companies House. £9.99/yr / £0.99/mo.",
+      "description500": "DIY Accounting Submit files a limited company's accounts with Companies House: micro-entity accounts and small company accounts, from the figures in your own spreadsheet or DIYA-GL book. It also files the confirmation statement, and changes the registered office and the registered email address. A company lookup reads the public record first, so a filing starts from the company's own details. Companies House's answer comes back on the page. The filings bundle is £9.99/yr / £0.99/mo.",
+      "long": "DIY Accounting Submit files a limited company's records with Companies House from the figures the company already keeps. It suits a small company that keeps its accounting records in a spreadsheet, a DIYA-GL book or other software, and files its own accounts.\n\nSubmit files micro-entity accounts and small company accounts. The figures go into a form laid out as the accounts are, and Submit builds the filing from them. It also files the annual confirmation statement, and it changes the company's registered office address and registered email address.\n\nA company lookup reads the public record first, so a filing starts from the company's details as Companies House holds them. Each filing brings Companies House's answer back to the page, and the filings are kept with the account, so they can be found again later.\n\nThe Companies House filings are a bundle of their own, separate from VAT. A confirmation statement has a charge for each filing that includes the Companies House fee.\n\nSign-in is with a Google or Microsoft account. The site is built to WCAG 2.2 Level AA and works with a screen reader and the keyboard. Submit is made by DIY Accounting Limited, a family company that has made accounting spreadsheets since 2006, and whose Company Accounts workbook produces the year-end accounts that Submit files.",
+      "keywords": [
+        "Companies House",
+        "company accounts",
+        "micro-entity accounts",
+        "small company accounts",
+        "confirmation statement",
+        "CS01",
+        "registered office",
+        "limited company",
+        "filing software"
+      ],
+      "categories": [
+        "Accounting software",
+        "Compliance software",
+        "Small business software"
+      ],
+      "features": [
+        "Files micro-entity accounts with Companies House",
+        "Files small company accounts with Companies House",
+        "Files the annual confirmation statement",
+        "Changes the registered office address",
+        "Changes the registered email address",
+        "Looks up a company on the public record first",
+        "Keeps each filing and Companies House's answer with the account"
+      ],
+      "integrations": [
+        "Companies House filing",
+        "Companies House public data",
+        "Stripe payments"
+      ],
+      "videos": [
+        {
+          "id": "company-lookup",
+          "title": "Look up a company at Companies House, by name or number | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/company-lookup",
+          "seconds": 70
+        },
+        {
+          "id": "change-registered-office",
+          "title": "Change a registered office address, Companies House AD01 | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/change-registered-office",
+          "seconds": 115
+        },
+        {
+          "id": "change-registered-email",
+          "title": "Change a registered email address, Companies House | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/change-registered-email",
+          "seconds": 97
+        },
+        {
+          "id": "file-micro-entity-accounts",
+          "title": "File micro-entity accounts online, Companies House | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/file-micro-entity-accounts",
+          "seconds": 204
+        },
+        {
+          "id": "short-file-micro-entity-accounts",
+          "title": "File micro-entity accounts online in under 2 minutes, Companies House | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/short-file-micro-entity-accounts",
+          "seconds": 101
+        },
+        {
+          "id": "file-small-company-accounts",
+          "title": "File small company accounts online, Companies House | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/file-small-company-accounts",
+          "seconds": 281
+        },
+        {
+          "id": "short-file-small-company-accounts",
+          "title": "File small company accounts online in under 2 minutes, Companies House | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/short-file-small-company-accounts",
+          "seconds": 84
+        },
+        {
+          "id": "file-confirmation-statement",
+          "title": "File a confirmation statement online, Companies House, 2026-27 | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/file-confirmation-statement",
+          "seconds": 204
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "lookup",
+          "source": "submit",
+          "page": "companies-house/companySearch.html",
+          "signedIn": true,
+          "alt": "The company lookup on the Companies House public record",
+          "file": "brand/packs/submit-ltd/lookup.png"
+        },
+        {
+          "id": "micro-entity",
+          "source": "submit",
+          "page": "companies-house/fileMicroEntityAccounts.html",
+          "signedIn": true,
+          "alt": "The page that files micro-entity accounts",
+          "file": "brand/packs/submit-ltd/micro-entity.png"
+        },
+        {
+          "id": "small-company",
+          "source": "submit",
+          "page": "companies-house/fileSmallCompanyAccounts.html",
+          "signedIn": true,
+          "alt": "The page that files small company accounts",
+          "file": "brand/packs/submit-ltd/small-company.png"
+        },
+        {
+          "id": "confirmation-statement",
+          "source": "submit",
+          "page": "companies-house/fileConfirmationStatement.html",
+          "signedIn": true,
+          "alt": "The page that files the confirmation statement",
+          "file": "brand/packs/submit-ltd/confirmation-statement.png"
+        },
+        {
+          "id": "registered-office",
+          "source": "submit",
+          "page": "companies-house/changeRegisteredOffice.html",
+          "signedIn": true,
+          "alt": "The page that changes the registered office address",
+          "file": "brand/packs/submit-ltd/registered-office.png"
+        }
+      ],
+      "priceText": "£9.99/yr / £0.99/mo",
+      "logos": {
+        "icon": "brand/logos/submit/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/submit/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/submit/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/submit/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/submit/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/submit/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/submit/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/submit/wide-light.svg",
+            "png": "brand/logos/submit/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/submit/wide-dark.svg",
+            "png": "brand/logos/submit/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "spreadsheets",
+      "name": "DIY Accounting Spreadsheets",
+      "activity": "",
+      "parent": "",
+      "section": "spreadsheets",
+      "link": "https://spreadsheets.diyaccounting.co.uk/",
+      "category": "Bookkeeping spreadsheets",
+      "priceText": "Free to download",
+      "priceNote": "Funded by voluntary donations.",
+      "tagline": "Free Excel bookkeeping for UK small businesses",
+      "oneLine": "Free Excel bookkeeping and accounts workbooks for UK small businesses.",
+      "description160": "Excel workbooks for UK small business bookkeeping and accounts, for sole traders, the self-employed, limited companies and taxi drivers. Free to download.",
+      "description500": "DIY Accounting Spreadsheets are Excel workbooks for UK small business bookkeeping and accounts, designed by a Chartered Management Accountant. There is a package for sole traders, the self-employed, limited companies and taxi drivers, and one for payslips. Each covers sales, purchases, profit and loss and the tax figures for that kind of business. They work in Microsoft Excel and OpenOffice Calc, come with step-by-step guides, and are free to download.",
+      "long": "DIY Accounting Spreadsheets are Excel workbooks for the bookkeeping and accounts of UK small businesses. A Chartered Management Accountant, Terry Cartwright, designed them, and the family company he founded has made them since 2006.\n\nThere is a package for each kind of business. Basic Sole Trader is for a sole trader who is not VAT registered and has no employees. Self Employed covers anyone self-employed, VAT registered or not, with or without employees. Company Accounts is for a limited company and uses double-entry bookkeeping. Taxi Driver, also called Cabsmart, is for taxi and private hire drivers, van drivers and couriers. Payslips prints payslips for a small employer.\n\nEach workbook holds the spreadsheets that its business needs: sales and purchases, and where they apply cash and bank reconciliation, VAT returns, the profit and loss account, the balance sheet, final accounts and the tax figures. The totals add up as the entries go in.\n\nEach download is one accounting period, so a business picks the year end that matches its accounts. The workbooks work in Microsoft Excel and OpenOffice Calc, come with step-by-step guides, and are free to download, funded by voluntary donations. A VAT-registered business can send its VAT return from the workbook with DIY Accounting Submit, and DIYA-GL keeps the same records in a browser.",
+      "keywords": [
+        "bookkeeping spreadsheet",
+        "accounts spreadsheet",
+        "Excel",
+        "sole trader",
+        "self-employed",
+        "limited company",
+        "taxi driver",
+        "payslips",
+        "VAT return",
+        "free"
+      ],
+      "categories": [
+        "Accounting software",
+        "Bookkeeping software",
+        "Spreadsheet templates"
+      ],
+      "features": [
+        "A package for sole traders, the self-employed, limited companies and taxi drivers",
+        "Sales and purchases spreadsheets that add up as entries go in",
+        "VAT returns, profit and loss and the balance sheet where they apply",
+        "Self-employed tax return and Corporation Tax figures",
+        "Payslips for a small employer",
+        "Works in Microsoft Excel and OpenOffice Calc",
+        "Free to download, with step-by-step guides"
+      ],
+      "integrations": [
+        "Microsoft Excel",
+        "OpenOffice Calc",
+        "DIY Accounting Submit",
+        "DIYA-GL"
+      ],
+      "videos": [
+        {
+          "id": "accounting-spreadsheet-profit",
+          "title": "Bookkeeping spreadsheet in Excel: sales, purchases and profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/accounting-spreadsheet-profit",
+          "seconds": 270
+        },
+        {
+          "id": "short-spreadsheets",
+          "title": "Record a sale and a purchase in an Excel bookkeeping spreadsheet, see your profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/short-spreadsheets",
+          "seconds": 113
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "home",
+          "source": "spreadsheets",
+          "page": "index.html",
+          "signedIn": false,
+          "alt": "The DIY Accounting Spreadsheets home page with the product cards",
+          "file": "brand/packs/spreadsheets/home.png"
+        },
+        {
+          "id": "profit-and-loss",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/se-profit-and-loss-account-1200.png",
+          "alt": "The profit and loss account of the Self Employed workbook",
+          "file": "brand/packs/spreadsheets/profit-and-loss.png"
+        },
+        {
+          "id": "vat-return",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/ltd-vat-return-quarter-1.png",
+          "alt": "The VAT return for the first quarter in the Company Accounts workbook",
+          "file": "brand/packs/spreadsheets/vat-return.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/spreadsheets/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/spreadsheets/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/wide-light.svg",
+            "png": "brand/logos/spreadsheets/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/wide-dark.svg",
+            "png": "brand/logos/spreadsheets/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "spreadsheets-basic-sole-trader",
+      "name": "DIY Accounting Spreadsheets",
+      "activity": "Basic Sole Trader",
+      "parent": "spreadsheets",
+      "section": "spreadsheets",
+      "link": "https://spreadsheets.diyaccounting.co.uk/products/basic-sole-trader.html",
+      "category": "Bookkeeping spreadsheets",
+      "priceText": "Free to download",
+      "priceNote": "Funded by voluntary donations.",
+      "tagline": "Free bookkeeping spreadsheet for sole traders",
+      "oneLine": "Sales, purchases, profit and loss and the short tax return figures in Excel, free.",
+      "description160": "A free Excel bookkeeping workbook for sole traders who are not VAT registered and have no employees: sales, purchases, profit and loss and tax figures.",
+      "description500": "Basic Sole Trader is the simplest package of DIY Accounting Spreadsheets. It is for sole traders who are not VAT registered and have no employees. Enter your sales and purchases in Excel, and the workbook produces a profit and loss account, the figures for the short self-employed tax return and an income tax calculation. It works in Microsoft Excel and OpenOffice Calc and is free to download.",
+      "long": "Basic Sole Trader is the simplest package of DIY Accounting Spreadsheets. It is made for a sole trader who is not VAT registered and has no employees, and who wants to keep the records in Excel without learning double-entry bookkeeping.\n\nThe workbook holds a sales spreadsheet and a purchases spreadsheet. Each sale and each purchase goes on one row, with its date, its amount and its heading, and the totals for each month and for the year add up as the entries go in. A purchases-paid sheet records when each bill was paid, and a fixed assets sheet records equipment that the business buys.\n\nFrom those entries the workbook produces a profit and loss account for the year, the figures for the short self-employed tax return, and an income tax calculation, so the sole trader can see what tax the year is likely to bring.\n\nEach download is one accounting period, so the sole trader picks the year end that matches the accounts. The workbook works in Microsoft Excel and OpenOffice Calc and comes with a step-by-step guide. It is free to download and funded by voluntary donations. It was designed by a Chartered Management Accountant, and DIY Accounting Limited, a family company, has made it since 2006. DIYA-GL keeps the same records in a browser.",
+      "keywords": [
+        "sole trader",
+        "bookkeeping spreadsheet",
+        "Excel",
+        "self-employed tax return",
+        "profit and loss",
+        "income tax",
+        "free"
+      ],
+      "categories": [
+        "Bookkeeping software",
+        "Accounting software",
+        "Spreadsheet templates"
+      ],
+      "features": [
+        "Sales and purchases spreadsheets",
+        "Monthly and yearly totals that add up as entries go in",
+        "Profit and loss account",
+        "Short self-employed tax return figures",
+        "Income tax calculation",
+        "Fixed assets sheet"
+      ],
+      "integrations": [
+        "Microsoft Excel",
+        "OpenOffice Calc",
+        "DIYA-GL"
+      ],
+      "videos": [
+        {
+          "id": "accounting-spreadsheet-profit",
+          "title": "Bookkeeping spreadsheet in Excel: sales, purchases and profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/accounting-spreadsheet-profit",
+          "seconds": 270
+        },
+        {
+          "id": "short-spreadsheets",
+          "title": "Record a sale and a purchase in an Excel bookkeeping spreadsheet, see your profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/short-spreadsheets",
+          "seconds": 113
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "workbook",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/bst-profit-and-loss-account-1200.png",
+          "alt": "The profit and loss account of the Basic Sole Trader workbook",
+          "file": "brand/packs/spreadsheets-basic-sole-trader/workbook.png"
+        },
+        {
+          "id": "product-page",
+          "source": "spreadsheets",
+          "page": "products/basic-sole-trader.html",
+          "signedIn": false,
+          "alt": "The Basic Sole Trader product page: what the workbook holds",
+          "file": "brand/packs/spreadsheets-basic-sole-trader/product-page.png"
+        },
+        {
+          "id": "download",
+          "source": "spreadsheets",
+          "page": "download.html?product=BasicSoleTrader",
+          "signedIn": false,
+          "alt": "The download page of the Basic Sole Trader workbook",
+          "file": "brand/packs/spreadsheets-basic-sole-trader/download.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/spreadsheets/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/spreadsheets/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/wide-light.svg",
+            "png": "brand/logos/spreadsheets/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/wide-dark.svg",
+            "png": "brand/logos/spreadsheets/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "spreadsheets-self-employed",
+      "name": "DIY Accounting Spreadsheets",
+      "activity": "Self Employed",
+      "parent": "spreadsheets",
+      "section": "spreadsheets",
+      "link": "https://spreadsheets.diyaccounting.co.uk/products/self-employed.html",
+      "category": "Bookkeeping spreadsheets",
+      "priceText": "Free to download",
+      "priceNote": "Funded by voluntary donations.",
+      "tagline": "Free accounts spreadsheets for the self-employed",
+      "oneLine": "Sales, purchases, bank, VAT returns and both self-employed tax returns in Excel, free.",
+      "description160": "A free Excel accounts workbook for anyone self-employed, VAT registered or not: sales, purchases, bank, VAT returns, profit and loss and tax returns.",
+      "description500": "Self Employed is the DIY Accounting Spreadsheets package for anyone self-employed, VAT registered or not, with or without employees. It covers sales and sales invoices, purchases, cash and bank reconciliation, quarterly VAT returns, the profit and loss account and payslips. It produces the figures for both the short and the full self-employed tax return. It works in Microsoft Excel and OpenOffice Calc and is free to download.",
+      "long": "Self Employed is the DIY Accounting Spreadsheets package for anyone who works for themselves, whether VAT registered or not, and with or without employees. It keeps the whole year's records in one Excel workbook.\n\nThe workbook holds a sales spreadsheet and sales invoices, a purchases spreadsheet, and a cash and bank reconciliation that checks the records against the bank statement. Each entry goes on one row with its date, its amount and its heading, and the totals add up as the entries go in.\n\nFor a VAT-registered business, the workbook produces the quarterly VAT return figures from the same entries, and DIY Accounting Submit can send that return to HMRC under Making Tax Digital. For any business, it produces the profit and loss account and the figures for both the short and the full self-employed tax return. A payslips sheet covers a business with employees.\n\nEach download is one accounting period, so the business picks the year end that matches its accounts. The workbook works in Microsoft Excel and OpenOffice Calc and comes with a step-by-step guide. It is free to download and funded by voluntary donations. It was designed by a Chartered Management Accountant, and DIY Accounting Limited, a family company, has made it since 2006.",
+      "keywords": [
+        "self-employed",
+        "bookkeeping spreadsheet",
+        "Excel",
+        "VAT return",
+        "bank reconciliation",
+        "self assessment",
+        "profit and loss",
+        "free"
+      ],
+      "categories": [
+        "Bookkeeping software",
+        "Accounting software",
+        "Spreadsheet templates"
+      ],
+      "features": [
+        "Sales spreadsheet and sales invoices",
+        "Purchases spreadsheet",
+        "Cash and bank reconciliation",
+        "Quarterly VAT returns",
+        "Profit and loss account",
+        "Short and full self-employed tax return figures",
+        "Payslips"
+      ],
+      "integrations": [
+        "Microsoft Excel",
+        "OpenOffice Calc",
+        "DIY Accounting Submit",
+        "DIYA-GL"
+      ],
+      "videos": [
+        {
+          "id": "accounting-spreadsheet-profit",
+          "title": "Bookkeeping spreadsheet in Excel: sales, purchases and profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/accounting-spreadsheet-profit",
+          "seconds": 270
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "workbook",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/se-profit-and-loss-account-1200.png",
+          "alt": "The profit and loss account of the Self Employed workbook",
+          "file": "brand/packs/spreadsheets-self-employed/workbook.png"
+        },
+        {
+          "id": "cash-and-bank",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/se-bank-account-april-1200.png",
+          "alt": "The bank account sheet for April in the Self Employed workbook",
+          "file": "brand/packs/spreadsheets-self-employed/cash-and-bank.png"
+        },
+        {
+          "id": "vat-return",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/se-vat-return-quarter-1.png",
+          "alt": "The VAT return for the first quarter in the Self Employed workbook",
+          "file": "brand/packs/spreadsheets-self-employed/vat-return.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/spreadsheets/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/spreadsheets/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/wide-light.svg",
+            "png": "brand/logos/spreadsheets/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/wide-dark.svg",
+            "png": "brand/logos/spreadsheets/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "spreadsheets-taxi-driver",
+      "name": "DIY Accounting Spreadsheets",
+      "activity": "Taxi Driver",
+      "parent": "spreadsheets",
+      "section": "spreadsheets",
+      "link": "https://spreadsheets.diyaccounting.co.uk/products/taxi-driver.html",
+      "category": "Bookkeeping spreadsheets",
+      "priceText": "Free to download",
+      "priceNote": "Funded by voluntary donations.",
+      "tagline": "Free bookkeeping spreadsheet for taxi drivers",
+      "oneLine": "Income, expenses, mileage and the self-employed tax return for taxi drivers, free in Excel.",
+      "description160": "A free Excel bookkeeping workbook for taxi and private hire drivers, van drivers and couriers. It picks the cheaper of mileage or running costs.",
+      "description500": "Taxi Driver, also called Cabsmart, is the DIY Accounting Spreadsheets package for self-employed taxi and private hire drivers, van drivers and couriers. Record income and expenses, and the workbook compares the mileage allowance with your real vehicle running costs and uses the method that saves more tax. It produces the profit and loss account, the self-employed tax return figures and an income tax estimate. It is free to download.",
+      "long": "Taxi Driver, also called Cabsmart, is the DIY Accounting Spreadsheets package for self-employed taxi drivers and private hire drivers, and also for van drivers and couriers. It keeps a driver's records for the year in one Excel workbook.\n\nThe driver records income and expenses under the headings that a driver's work has. The workbook then makes the choice that matters most for a driver's tax: it compares the mileage allowance with the real running costs of the vehicle and uses whichever method gives the larger claim. A fixed assets sheet works out the capital allowances on the vehicle and other equipment.\n\nFrom those entries the workbook produces the profit and loss account, the figures for the self-employed tax return, and an estimate of the income tax for the year, so the driver can put money aside for it.\n\nEach download is one accounting period, so the driver picks the year end that matches the accounts. The workbook works in Microsoft Excel and OpenOffice Calc and comes with a step-by-step guide. It is free to download and funded by voluntary donations. It was designed by a Chartered Management Accountant, and DIY Accounting Limited, a family company, has made it since 2006. A driver who is VAT registered can send the VAT return with DIY Accounting Submit, and DIYA-GL keeps the same records in a browser.",
+      "keywords": [
+        "taxi driver",
+        "private hire",
+        "courier",
+        "mileage allowance",
+        "bookkeeping spreadsheet",
+        "Excel",
+        "self-employed tax return",
+        "free"
+      ],
+      "categories": [
+        "Bookkeeping software",
+        "Accounting software",
+        "Spreadsheet templates"
+      ],
+      "features": [
+        "Income and expenses tracking",
+        "Mileage allowance calculation",
+        "Compares mileage with real vehicle costs",
+        "Profit and loss account",
+        "Self-employed tax return figures",
+        "Fixed assets and capital allowances",
+        "Income tax estimate"
+      ],
+      "integrations": [
+        "Microsoft Excel",
+        "OpenOffice Calc",
+        "DIYA-GL"
+      ],
+      "videos": [
+        {
+          "id": "accounting-spreadsheet-profit",
+          "title": "Bookkeeping spreadsheet in Excel: sales, purchases and profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/accounting-spreadsheet-profit",
+          "seconds": 270
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "workbook",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/taxi-profit-and-loss-account-1200.png",
+          "alt": "The profit and loss account of the Taxi Driver workbook",
+          "file": "brand/packs/spreadsheets-taxi-driver/workbook.png"
+        },
+        {
+          "id": "product-page",
+          "source": "spreadsheets",
+          "page": "products/taxi-driver.html",
+          "signedIn": false,
+          "alt": "The Taxi Driver product page: what the workbook holds",
+          "file": "brand/packs/spreadsheets-taxi-driver/product-page.png"
+        },
+        {
+          "id": "download",
+          "source": "spreadsheets",
+          "page": "download.html?product=TaxiDriver",
+          "signedIn": false,
+          "alt": "The download page of the Taxi Driver workbook",
+          "file": "brand/packs/spreadsheets-taxi-driver/download.png"
+        },
+        {
+          "id": "actual-cost-book",
+          "source": "diya-gl",
+          "page": "taxi.html?example=taxi-scenario-basic&view=summary",
+          "signedIn": false,
+          "click": "a.tab-btn[data-view=summary]",
+          "alt": "An example Taxi Driver book that claims the real vehicle costs, open in DIYA-GL",
+          "file": "brand/packs/spreadsheets-taxi-driver/actual-cost-book.png"
+        },
+        {
+          "id": "mileage-book",
+          "source": "diya-gl",
+          "page": "taxi.html?example=taxi-scenario-sp-sixty&view=summary",
+          "signedIn": false,
+          "click": "a.tab-btn[data-view=summary]",
+          "alt": "An example Taxi Driver book that claims the mileage allowance, open in DIYA-GL",
+          "file": "brand/packs/spreadsheets-taxi-driver/mileage-book.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/spreadsheets/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/spreadsheets/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/wide-light.svg",
+            "png": "brand/logos/spreadsheets/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/wide-dark.svg",
+            "png": "brand/logos/spreadsheets/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "spreadsheets-company",
+      "name": "DIY Accounting Spreadsheets",
+      "activity": "Limited company",
+      "parent": "spreadsheets",
+      "section": "spreadsheets",
+      "link": "https://spreadsheets.diyaccounting.co.uk/products/company.html",
+      "category": "Bookkeeping spreadsheets",
+      "priceText": "Free to download",
+      "priceNote": "Funded by voluntary donations.",
+      "tagline": "Free accounts spreadsheets for limited companies",
+      "oneLine": "Double-entry bookkeeping, VAT returns, year-end accounts and CT600 figures in Excel, free.",
+      "description160": "A free Excel accounts workbook for limited companies: double-entry bookkeeping, VAT returns, balance sheet, year-end accounts and Corporation Tax figures.",
+      "description500": "Company Accounts is the DIY Accounting Spreadsheets package for limited companies, VAT registered or not, with or without employees. It uses double-entry bookkeeping and produces quarterly VAT returns, the profit and loss account, the balance sheet, year-end accounts for Companies House and the CT600 Corporation Tax figures. Payslips cover 5, 10 or 20 employees. It works in Microsoft Excel and OpenOffice Calc and is free to download.",
+      "long": "Company Accounts is the DIY Accounting Spreadsheets package for a limited company, whether VAT registered or not, and with or without employees. It keeps the company's records for the year in Excel with double-entry bookkeeping.\n\nThe workbook holds a sales spreadsheet and sales invoices, a purchases spreadsheet, and a cash and bank reconciliation that checks the records against the bank statements. A fixed assets sheet works out the capital allowances, and the payslips cover 5, 10 or 20 employees.\n\nFrom those entries the workbook produces the quarterly VAT returns, the monthly and yearly profit and loss account, the balance sheet, the final accounts for Companies House, and the CT600 Corporation Tax calculation. DIY Accounting Submit can send the VAT return to HMRC under Making Tax Digital and file the micro-entity or small company accounts with Companies House.\n\nEach download is one accounting period, so the company picks the year end that matches its accounts. The workbook works in Microsoft Excel and OpenOffice Calc and comes with a step-by-step guide. It is free to download and funded by voluntary donations. It was designed by a Chartered Management Accountant who was also a Chartered Company Secretary, and DIY Accounting Limited, a family company, has made it since 2006. DIYA-GL keeps the same records in a browser.",
+      "keywords": [
+        "limited company",
+        "company accounts",
+        "double-entry bookkeeping",
+        "Excel",
+        "balance sheet",
+        "CT600",
+        "Corporation Tax",
+        "VAT return",
+        "free"
+      ],
+      "categories": [
+        "Accounting software",
+        "Bookkeeping software",
+        "Spreadsheet templates"
+      ],
+      "features": [
+        "Double-entry bookkeeping",
+        "Sales, purchases and cash and bank reconciliation",
+        "Quarterly VAT returns",
+        "Profit and loss account and balance sheet",
+        "Final accounts for Companies House",
+        "CT600 Corporation Tax calculation",
+        "Fixed assets and capital allowances",
+        "Payslips for 5, 10 or 20 employees"
+      ],
+      "integrations": [
+        "Microsoft Excel",
+        "OpenOffice Calc",
+        "DIY Accounting Submit",
+        "DIYA-GL"
+      ],
+      "videos": [
+        {
+          "id": "accounting-spreadsheet-profit",
+          "title": "Bookkeeping spreadsheet in Excel: sales, purchases and profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/accounting-spreadsheet-profit",
+          "seconds": 270
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "workbook",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/ltd-monthly-profit-and-loss-1200.png",
+          "alt": "The monthly profit and loss account of the Company Accounts workbook",
+          "file": "brand/packs/spreadsheets-company/workbook.png"
+        },
+        {
+          "id": "balance-sheet",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/ltd-published-balance-sheet.png",
+          "alt": "The published balance sheet of the Company Accounts workbook",
+          "file": "brand/packs/spreadsheets-company/balance-sheet.png"
+        },
+        {
+          "id": "trial-balance",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/ltd-trial-balance.png",
+          "alt": "The trial balance of the Company Accounts workbook",
+          "file": "brand/packs/spreadsheets-company/trial-balance.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/spreadsheets/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/spreadsheets/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/wide-light.svg",
+            "png": "brand/logos/spreadsheets/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/wide-dark.svg",
+            "png": "brand/logos/spreadsheets/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "spreadsheets-payslips",
+      "name": "DIY Accounting Spreadsheets",
+      "activity": "Payslips",
+      "parent": "spreadsheets",
+      "section": "spreadsheets",
+      "link": "https://spreadsheets.diyaccounting.co.uk/products/payslip-05.html",
+      "category": "Payroll spreadsheets",
+      "priceText": "Free to download",
+      "priceNote": "Funded by voluntary donations.",
+      "tagline": "Free payslip spreadsheet for small employers",
+      "oneLine": "Weekly or monthly payslips on plain paper from your PAYE figures, free in Excel.",
+      "description160": "A free Excel payslip workbook for small employers who use a PAYE tax calculator: weekly or monthly payslips on plain paper, for 5 or 10 employees.",
+      "description500": "Payslips is the DIY Accounting Spreadsheets package for small employers who work out tax and National Insurance with a separate calculator, such as HMRC's Basic PAYE Tools. Enter those figures and the workbook prints weekly or monthly payslips on plain paper, with a running total of wages and deductions through the year. There are versions for 5 or 10 employees. It is free to download.",
+      "long": "Payslips is the DIY Accounting Spreadsheets package for a small employer who works out each employee's tax and National Insurance with a separate calculator, such as HMRC's Basic PAYE Tools, and needs payslips to hand to the employees.\n\nThe employer enters the figures that the calculator gives for each pay day: the gross pay, the tax, the National Insurance and any other deductions. The workbook then prints a payslip for each employee on plain paper, weekly or monthly, with no special stationery.\n\nIt keeps a running total of each employee's wages and deductions through the tax year, so the year-to-date figures on each payslip stay right and the employer can check the totals against the calculator at the year end. There are two versions, one for up to 5 employees and one for up to 10 employees. The Company Accounts package holds payslips for up to 20 employees beside the company's records.\n\nEach download covers one tax year. The workbook works in Microsoft Excel and OpenOffice Calc and comes with a step-by-step guide. It is free to download and funded by voluntary donations. It was designed by a Chartered Management Accountant, and DIY Accounting Limited, a family company, has made payroll and accounting spreadsheets since 2006.",
+      "keywords": [
+        "payslips",
+        "payroll spreadsheet",
+        "small employer",
+        "Basic PAYE Tools",
+        "Excel",
+        "PAYE",
+        "free"
+      ],
+      "categories": [
+        "Payroll software",
+        "Accounting software",
+        "Spreadsheet templates"
+      ],
+      "features": [
+        "Weekly or monthly payslips",
+        "Prints on plain paper",
+        "Running yearly totals of wages and deductions",
+        "Uses the figures from HMRC's Basic PAYE Tools",
+        "Versions for 5 or 10 employees"
+      ],
+      "integrations": [
+        "Microsoft Excel",
+        "OpenOffice Calc",
+        "HMRC Basic PAYE Tools"
+      ],
+      "videos": [],
+      "screenshots": [
+        {
+          "id": "workbook",
+          "source": "spreadsheets",
+          "image": "images/spreadsheets/rendered/se-payslip.png",
+          "alt": "The payslips sheet: a monthly and a weekly payslip with pay, tax, National Insurance and the totals for the year to date",
+          "file": "brand/packs/spreadsheets-payslips/workbook.png"
+        },
+        {
+          "id": "download",
+          "source": "spreadsheets",
+          "page": "download.html?product=Payslip05",
+          "signedIn": false,
+          "alt": "The download page of the Payslips workbook",
+          "file": "brand/packs/spreadsheets-payslips/download.png"
+        },
+        {
+          "id": "product-page",
+          "source": "spreadsheets",
+          "page": "products/payslip-05.html",
+          "signedIn": false,
+          "alt": "The Payslips product page: what the workbook holds",
+          "file": "brand/packs/spreadsheets-payslips/product-page.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/spreadsheets/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/spreadsheets/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/spreadsheets/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/spreadsheets/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/spreadsheets/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/spreadsheets/wide-light.svg",
+            "png": "brand/logos/spreadsheets/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/spreadsheets/wide-dark.svg",
+            "png": "brand/logos/spreadsheets/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "diya-gl",
+      "name": "DIYA-GL",
+      "activity": "",
+      "parent": "",
+      "section": "diya-gl",
+      "link": "https://diya-gl.co.uk/",
+      "category": "Bookkeeping software",
+      "priceText": "Free",
+      "priceNote": "No account needed. A paid Submit subscription keeps your DIYA-GL books in your account.",
+      "tagline": "Bookkeeping, free in the browser",
+      "oneLine": "Keep your Basic Sole Trader, Self Employed, Taxi Driver or Limited Company records, free in your browser.",
+      "description160": "DIYA-GL keeps your Basic Sole Trader, Self Employed, Taxi Driver or Limited Company records, free in your browser.",
+      "description500": "DIYA-GL keeps your Basic Sole Trader, Self Employed, Taxi Driver or Limited Company records, free in your browser. With no account, your records stay on your device, and you can download the DIYA-GL book to keep it. A paid Submit subscription keeps the book in your account, on any device. It comes from the family company behind DIY Accounting Spreadsheets and DIY Accounting Submit.",
+      "long": "DIYA-GL is bookkeeping in the browser, from the family company that makes DIY Accounting Spreadsheets. It keeps the same four kinds of records as the spreadsheets: Basic Sole Trader, Self Employed, Taxi Driver and Limited Company.\n\nA DIYA-GL book, one business's sales, purchases and bank lines, can start new, or open from a DIY Accounting workbook, a zip of workbooks or a saved book file. Nothing is uploaded to open it: the file stays on the device. The book opens as sheets, as the workbook has them, and DIYA-GL works out its totals again from the entries. Where a figure read from a workbook differs from the figure that DIYA-GL works out, it shows the difference as a pencil correction, so a mistake in the workbook can be found.\n\nWith no account, the records stay on the device until the browser data is cleared, and the book downloads as a file to keep for good. A paid Submit subscription keeps the book in the account, on any device.\n\nDIYA-GL is free. A VAT-registered business can fill its VAT return in DIY Accounting Submit from a DIYA-GL book, and DIYA-GL's own MCP server lets an AI assistant read a book. It is made by DIY Accounting Limited, a family company that has made accounting spreadsheets since 2006.",
+      "keywords": [
+        "bookkeeping",
+        "general ledger",
+        "browser",
+        "sole trader",
+        "self-employed",
+        "limited company",
+        "taxi driver",
+        "free"
+      ],
+      "categories": [
+        "Bookkeeping software",
+        "Accounting software",
+        "Small business software"
+      ],
+      "features": [
+        "Keeps Basic Sole Trader, Self Employed, Taxi Driver and Limited Company records",
+        "Opens DIY Accounting workbooks with nothing uploaded",
+        "Starts a new book, or opens a workbook, a zip of workbooks or a saved book",
+        "Shows where a workbook's figure differs from the worked-out figure",
+        "Downloads the book as a file to keep",
+        "A paid Submit subscription keeps the book in your account, on any device"
+      ],
+      "integrations": [
+        "DIY Accounting Spreadsheets",
+        "DIY Accounting Submit",
+        "MCP server for AI assistants"
+      ],
+      "videos": [
+        {
+          "id": "accounting-diya-gl-profit",
+          "title": "Record sales and purchases and see your profit, DIYA-GL bookkeeping | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/accounting-diya-gl-profit",
+          "seconds": 223
+        },
+        {
+          "id": "mcp-diya-gl",
+          "title": "MCP server for UK bookkeeping: the DIYA-GL MCP server, inspected | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/mcp-diya-gl",
+          "seconds": 106
+        },
+        {
+          "id": "short-diya-gl-books",
+          "title": "Start a DIYA-GL book, add a sale and a purchase, see your profit | DIY Accounting",
+          "url": "https://submit.diyaccounting.co.uk/watch/short-diya-gl-books",
+          "seconds": 99
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "home",
+          "source": "diya-gl",
+          "page": "index.html",
+          "signedIn": false,
+          "alt": "The DIYA-GL home page: open a file, start a new book or look at an example of each kind of business",
+          "file": "brand/packs/diya-gl/home.png"
+        },
+        {
+          "id": "open-a-book",
+          "source": "diya-gl",
+          "page": "ltd.html",
+          "signedIn": false,
+          "alt": "The Limited Company page: choose a file, start a new book or load an example",
+          "file": "brand/packs/diya-gl/open-a-book.png"
+        },
+        {
+          "id": "example-book",
+          "source": "diya-gl",
+          "page": "ltd.html?example=ltd-scenario-full&view=summary",
+          "signedIn": false,
+          "click": "a.tab-btn[data-view=summary]",
+          "alt": "An example Limited Company book open in DIYA-GL",
+          "file": "brand/packs/diya-gl/example-book.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/diya-gl/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/diya-gl/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/diya-gl/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/diya-gl/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/diya-gl/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/diya-gl/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/diya-gl/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/diya-gl/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/diya-gl/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/diya-gl/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/diya-gl/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/diya-gl/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/diya-gl/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/diya-gl/wide-light.svg",
+            "png": "brand/logos/diya-gl/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/diya-gl/wide-dark.svg",
+            "png": "brand/logos/diya-gl/wide-dark.png"
+          }
+        }
+      }
+    },
+    {
+      "id": "company",
+      "name": "DIY Accounting Limited",
+      "activity": "",
+      "parent": "",
+      "section": "limited",
+      "link": "https://diyaccounting.co.uk/",
+      "category": "Accounting software and spreadsheets",
+      "priceText": "Spreadsheets and DIYA-GL free; Submit from £0.99/mo",
+      "priceNote": "",
+      "tagline": "Accounting software from a family company",
+      "oneLine": "The family company behind DIY Accounting Spreadsheets, DIYA-GL and DIY Accounting Submit.",
+      "description160": "DIY Accounting Limited is the family company behind DIY Accounting Spreadsheets, DIYA-GL and DIY Accounting Submit.",
+      "description500": "DIY Accounting Limited is a family company. Our founder, Terry Cartwright, started designing our accounting spreadsheets in 2006. We make DIY Accounting Spreadsheets, free Excel bookkeeping and accounts workbooks for UK small businesses; DIYA-GL, free bookkeeping in your browser; and DIY Accounting Submit, which files VAT returns with HMRC and company accounts with Companies House.",
+      "long": "DIY Accounting Limited is a family company, registered in England and Wales, that makes bookkeeping and filing software for UK small businesses. Its founder, Terry Cartwright, was a Chartered Management Accountant and a Chartered Company Secretary. He began designing payroll and accounting systems on Excel spreadsheets in 2006, and he answered customers' questions himself. His children have run the company since January 2010, with the same aim of ease of use and personal customer service.\n\nThe company makes three products. DIY Accounting Spreadsheets are free Excel workbooks for sole traders, the self-employed, limited companies and taxi drivers, with a payslip workbook for small employers. DIYA-GL keeps the same records free in a browser, with nothing uploaded, and keeps them in the account with a paid Submit subscription.\n\nDIY Accounting Submit files returns from the figures a business already keeps. It sends VAT returns to HMRC under Making Tax Digital, and files micro-entity and small company accounts and the confirmation statement with Companies House. It is listed on HMRC's software finder for Making Tax Digital VAT.\n\nThe products work together. A DIY Accounting workbook or a DIYA-GL book fills the VAT return in Submit, and the Company Accounts workbook produces the year-end accounts that Submit files. The spreadsheets and DIYA-GL are free, funded by voluntary donations, and Submit is a low monthly or yearly subscription.",
+      "keywords": [
+        "accounting software",
+        "bookkeeping spreadsheets",
+        "Making Tax Digital",
+        "Companies House",
+        "small business",
+        "family company",
+        "UK"
+      ],
+      "categories": [
+        "Accounting software",
+        "Bookkeeping software",
+        "Tax software"
+      ],
+      "features": [
+        "Free Excel bookkeeping and accounts spreadsheets",
+        "Free bookkeeping in the browser with DIYA-GL",
+        "VAT returns to HMRC under Making Tax Digital",
+        "Company accounts and confirmation statements to Companies House, and Company Tax Returns to HMRC",
+        "Designed by a Chartered Management Accountant",
+        "A family company, making accounting spreadsheets since 2006"
+      ],
+      "integrations": [
+        "HMRC Making Tax Digital for VAT",
+        "Companies House filing",
+        "Microsoft Excel",
+        "MCP connector for AI assistants"
+      ],
+      "videos": [
+        {
+          "id": "tour",
+          "title": "A tour of the site | DIY Accounting Submit",
+          "url": "https://submit.diyaccounting.co.uk/watch/tour",
+          "seconds": 146
+        }
+      ],
+      "screenshots": [
+        {
+          "id": "gateway",
+          "source": "limited",
+          "page": "index.html",
+          "signedIn": false,
+          "alt": "diyaccounting.co.uk: the three products and the company summary",
+          "file": "brand/packs/company/gateway.png"
+        },
+        {
+          "id": "company-page",
+          "source": "submit",
+          "page": "diy-accounting-limited.html",
+          "signedIn": false,
+          "alt": "The company page: the directors, the founder and the contact details",
+          "file": "brand/packs/company/company-page.png"
+        },
+        {
+          "id": "spreadsheets-home",
+          "source": "spreadsheets",
+          "page": "index.html",
+          "signedIn": false,
+          "alt": "The DIY Accounting Spreadsheets home page",
+          "file": "brand/packs/company/spreadsheets-home.png"
+        },
+        {
+          "id": "submit-home",
+          "source": "submit",
+          "page": "index.html",
+          "signedIn": false,
+          "alt": "The DIY Accounting Submit home page",
+          "file": "brand/packs/company/submit-home.png"
+        }
+      ],
+      "logos": {
+        "icon": "brand/logos/limited/icon.svg",
+        "square": {
+          "light": {
+            "svg": "brand/logos/limited/square-light.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/limited/square-light-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/limited/square-light-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/limited/square-light-512.png"
+              }
+            ]
+          },
+          "dark": {
+            "svg": "brand/logos/limited/square-dark.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/limited/square-dark-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/limited/square-dark-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/limited/square-dark-512.png"
+              }
+            ]
+          },
+          "transparent": {
+            "svg": "brand/logos/limited/icon.svg",
+            "png": [
+              {
+                "size": 240,
+                "file": "brand/logos/limited/square-transparent-240.png"
+              },
+              {
+                "size": 400,
+                "file": "brand/logos/limited/square-transparent-400.png"
+              },
+              {
+                "size": 512,
+                "file": "brand/logos/limited/square-transparent-512.png"
+              }
+            ]
+          }
+        },
+        "wide": {
+          "light": {
+            "svg": "brand/logos/limited/wide-light.svg",
+            "png": "brand/logos/limited/wide-light.png"
+          },
+          "dark": {
+            "svg": "brand/logos/limited/wide-dark.svg",
+            "png": "brand/logos/limited/wide-dark.png"
+          }
+        }
+      }
+    }
+  ],
+  "listings": [
+    {
+      "id": "capterra",
+      "place": "Capterra, GetApp and Software Advice",
+      "group": "review",
+      "products": [
+        "submit"
+      ],
+      "url": "https://www.capterra.com/p/10287544/DIY-Accounting-Submit/",
+      "state": "live",
+      "date": "2026-11-13",
+      "terms": "Published through the G2 request (my.G2 Manage Listings, 2026-12-14): GetApp at https://www.getapp.com/all-software/a/diy-accounting-submit/ and Software Advice at https://www.softwareadvice.com/product/794865-DIY-Accounting-Submit/. G2 owns the three sites; one my.G2 profile carries the description and the four pricing tiers.",
+      "priceText": "",
+      "utmSource": "capterra"
+    },
+    {
+      "id": "trustpilot",
+      "place": "Trustpilot",
+      "group": "review",
+      "products": [
+        "submit"
+      ],
+      "url": "https://www.trustpilot.com/review/diyaccounting.co.uk",
+      "state": "live",
+      "date": "2026-11-13",
+      "terms": "Claimed profile on diyaccounting.co.uk; free plan.",
+      "priceText": "",
+      "utmSource": "trustpilot"
+    },
+    {
+      "id": "alternativeto",
+      "place": "AlternativeTo",
+      "group": "review",
+      "products": [
+        "submit",
+        "spreadsheets",
+        "diya-gl"
+      ],
+      "url": "",
+      "state": "submitted",
+      "date": "2026-11-13",
+      "terms": "Submitted 2026-11-13. The normal queue gives no review date. A paid priority review exists and is not bought. An app limited to one country may be declined; Submit files UK VAT only.",
+      "priceText": "",
+      "utmSource": "alternativeto"
+    },
+    {
+      "id": "saashub",
+      "place": "SaaSHub",
+      "group": "review",
+      "products": [
+        "submit"
+      ],
+      "url": "https://www.saashub.com/diy-accounting-submit",
+      "state": "live",
+      "date": "2026-11-20",
+      "terms": "Approved and verified 2026-11-20 on the Free plan.",
+      "priceText": "",
+      "utmSource": "saashub"
+    },
+    {
+      "id": "saashub-diy-accounting",
+      "place": "SaaSHub",
+      "group": "review",
+      "products": [
+        "spreadsheets"
+      ],
+      "url": "https://www.saashub.com/diy-accounting",
+      "state": "live",
+      "date": "2026-11-20",
+      "terms": "Approved and verified 2026-11-20 on the Free plan.",
+      "priceText": "",
+      "utmSource": "saashub-diy-accounting"
+    },
+    {
+      "id": "g2",
+      "place": "G2",
+      "group": "review",
+      "products": [
+        "submit"
+      ],
+      "url": "https://www.g2.com/products/diy-accounting-submit/reviews",
+      "state": "live",
+      "date": "2026-11-13",
+      "terms": "G2 approved the profile on 2026-11-13. The free profile takes a logo, a description, screenshots and pricing; videos, a banner, a custom CTA and downloads unlock only with the paid Starter plan (operator's screenshot, 2026-12-14). The one request also asks for Capterra, GetApp and Software Advice, which G2 verifies.",
+      "priceText": "",
+      "utmSource": "g2"
+    },
+    {
+      "id": "softwarereview",
+      "place": "SoftwareReview",
+      "group": "review",
+      "products": [
+        "spreadsheets"
+      ],
+      "url": "https://softwarereview.com/s/diy-accounting-spreadsheets",
+      "state": "live",
+      "date": "",
+      "terms": "Page exists, unclaimed. Claiming needs a paid plan, from 8.95 US dollars a month; not bought.",
+      "priceText": "",
+      "utmSource": "softwarereview"
+    },
+    {
+      "id": "featuredcustomers",
+      "place": "FeaturedCustomers",
+      "group": "review",
+      "products": [],
+      "url": "https://www.featuredcustomers.com/vendor/diy-accounting",
+      "state": "live",
+      "date": "",
+      "terms": "Vendor page exists. A free verify request was sent on 2026-11-13 and their sales team answers it. Paid upgrades are not bought.",
+      "priceText": "",
+      "utmSource": "featuredcustomers"
+    },
+    {
+      "id": "crozdesk",
+      "place": "Crozdesk",
+      "group": "review",
+      "products": [
+        "submit"
+      ],
+      "url": "https://crozdesk.com/software/diy-accounting-submit",
+      "state": "live",
+      "date": "2026-11-29",
+      "terms": "Vendor claim forms. Some sell placement; the free tier is enough for the page.",
+      "priceText": "",
+      "utmSource": "crozdesk"
+    },
+    {
+      "id": "producthunt",
+      "place": "Product Hunt",
+      "group": "launch",
+      "products": [
+        "submit"
+      ],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open to post; the vote decides reach.",
+      "priceText": "",
+      "utmSource": "producthunt"
+    },
+    {
+      "id": "showhn",
+      "place": "Show HN",
+      "group": "launch",
+      "products": [
+        "submit"
+      ],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open to post; the vote decides reach.",
+      "priceText": "",
+      "utmSource": "showhn"
+    },
+    {
+      "id": "betalist",
+      "place": "BetaList",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "betalist"
+    },
+    {
+      "id": "uneed",
+      "place": "Uneed",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "uneed"
+    },
+    {
+      "id": "peerlist",
+      "place": "Peerlist",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "peerlist"
+    },
+    {
+      "id": "microlaunch",
+      "place": "Microlaunch",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "microlaunch"
+    },
+    {
+      "id": "tinylaunch",
+      "place": "TinyLaunch",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "tinylaunch"
+    },
+    {
+      "id": "fazier",
+      "place": "Fazier",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "fazier"
+    },
+    {
+      "id": "devhunt",
+      "place": "DevHunt",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "devhunt"
+    },
+    {
+      "id": "indiehackers",
+      "place": "Indie Hackers",
+      "group": "launch",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Open or a free queue.",
+      "priceText": "",
+      "utmSource": "indiehackers"
+    },
+    {
+      "id": "theresanaiforthat",
+      "place": "There's An AI For That",
+      "group": "launch",
+      "products": [
+        "submit"
+      ],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Free tier with a slow queue.",
+      "priceText": "",
+      "utmSource": "theresanaiforthat"
+    },
+    {
+      "id": "futurepedia",
+      "place": "Futurepedia",
+      "group": "launch",
+      "products": [
+        "submit"
+      ],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Free tier with a slow queue.",
+      "priceText": "",
+      "utmSource": "futurepedia"
+    },
+    {
+      "id": "toolify",
+      "place": "Toolify",
+      "group": "launch",
+      "products": [
+        "submit"
+      ],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Free tier with a slow queue.",
+      "priceText": "",
+      "utmSource": "toolify"
+    },
+    {
+      "id": "linkedin",
+      "place": "LinkedIn company page",
+      "group": "launch",
+      "products": [],
+      "url": "https://www.linkedin.com/company/3095113/",
+      "state": "live",
+      "date": "",
+      "terms": "The company page exists; the operator is its admin.",
+      "priceText": "",
+      "utmSource": "linkedin"
+    },
+    {
+      "id": "yell",
+      "place": "Yell",
+      "group": "citation",
+      "products": [],
+      "url": "https://www.yell.com/biz/diy-accounting-limited-leeds-11067852/",
+      "state": "live",
+      "date": "2026-11-20",
+      "terms": "Free basic listing, live 2026-11-20.",
+      "priceText": "",
+      "utmSource": "yell"
+    },
+    {
+      "id": "freeindex",
+      "place": "FreeIndex",
+      "group": "citation",
+      "products": [],
+      "url": "https://www.freeindex.co.uk/profile(diy-accounting-limited)_871225.htm",
+      "state": "live",
+      "date": "2026-11-17",
+      "terms": "Free basic listings.",
+      "priceText": "",
+      "utmSource": "freeindex"
+    },
+    {
+      "id": "accountingweb",
+      "place": "AccountingWEB",
+      "group": "professional",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Reviewed by hand; cost not confirmed.",
+      "priceText": "",
+      "utmSource": "accountingweb"
+    },
+    {
+      "id": "accountingfirms",
+      "place": "accountingfirms.co.uk",
+      "group": "professional",
+      "products": [
+        "submit"
+      ],
+      "url": "",
+      "state": "submitted",
+      "date": "2026-11-13",
+      "terms": "Free. Reviewed by hand, with a reply within a few working days. Sent through List your software.",
+      "priceText": "",
+      "utmSource": "accountingfirms"
+    },
+    {
+      "id": "insightfulaccountant",
+      "place": "Insightful Accountant",
+      "group": "professional",
+      "products": [],
+      "url": "",
+      "state": "planned",
+      "date": "",
+      "terms": "Reviewed by hand; cost not confirmed.",
+      "priceText": "",
+      "utmSource": "insightfulaccountant"
+    }
+  ]
+}

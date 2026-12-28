@@ -1,0 +1,463 @@
+{
+  "$schema": "./scene-script.schema.json",
+  "name": "vat-from-books",
+  "title": "Fill a VAT return from a DIYA-GL book",
+  "description": "A signed-in walk through a VAT return filled from a DIYA-GL book: drop the book on the form, check the nine read-only boxes it fills and the line that names the book, submit the return to HMRC's test service and see the receipt.",
+  "auth": "user",
+  "pages": [
+    "web/public/index.html",
+    "web/public/auth/login.html",
+    "web/public/bundles.html",
+    "web/public/hmrc/vat/submitVat.html",
+    "web/public/hmrc/vat/viewVatReturn.html"
+  ],
+  "hmrcServices": ["mtd-vat", "mtd-income-tax"],
+  "environments": ["ci"],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 2,
+  "fps": 30,
+  "pacing": {
+    "perCharMs": 80,
+    "betweenActionsMs": 500,
+    "aroundMotionMs": 500,
+    "minResidualMs": 120,
+    "timerThresholdMs": 250,
+    "timerFullScaleMs": 5000,
+    "waitCompressionAfterMs": 6000,
+    "waitCompressionFactor": 8
+  },
+  "captions": {
+    "fontPx": 40,
+    "lineHeightPx": 56,
+    "maxLines": 2,
+    "maxCharsPerLine": 46,
+    "charsPerSecond": 16,
+    "minMs": 1200,
+    "fadeMs": 200,
+    "safeArea": {
+      "topPct": 5,
+      "bottomPct": 5,
+      "sidePct": 12.5
+    }
+  },
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
+  "finalHoldMs": 2500,
+  "scenes": [
+    {
+      "id": "home",
+      "chapter": "Home",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/",
+          "waitFor": "#mainContent",
+          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
+          "headline": "A sandbox preview",
+          "keyWord": "sandbox"
+        },
+        {
+          "action": "point",
+          "target": "#dynamicActivities",
+          "dwellMs": 300
+        },
+        {
+          "action": "hold",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "id": "sign-in",
+      "chapter": "Sign in",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": "a.login-link",
+          "caption": "Sign in with the account you already use.",
+          "headline": "Sign in first",
+          "keyWord": "Sign"
+        },
+        {
+          "action": "login",
+          "caption": "Your account keeps your submissions in one place.",
+          "headline": "Confirm your identity",
+          "keyWord": "identity"
+        },
+        {
+          "action": "consent"
+        },
+        {
+          "action": "hold",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "id": "day-pass",
+      "chapter": "Day pass",
+      "still": true,
+      "fastForward": true,
+      "steps": [
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Bundles"
+          },
+          "caption": "Bundles decide which activities you can run.",
+          "headline": "Open your bundles",
+          "keyWord": "bundles"
+        },
+        {
+          "action": "ensureBundle",
+          "bundle": "Day pass",
+          "testPass": true,
+          "caption": "A day pass opens the VAT activities for a day.",
+          "headline": "Get a day pass",
+          "keyWord": "pass"
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "vat-form",
+      "chapter": "Choose the period",
+      "still": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/hmrc/vat/submitVat.html",
+          "waitFor": "#vatSubmissionForm",
+          "caption": "This is the form a VAT return is filed on.",
+          "headline": "The VAT return form",
+          "keyWord": "VAT"
+        },
+        { "action": "callToAction" },
+        {
+          "action": "type",
+          "target": "#vatNumber",
+          "text": "{{hmrcVatNumber}}",
+          "clear": true,
+          "caption": "Type the VAT registration number.",
+          "headline": "Enter your VAT number",
+          "keyWord": "number"
+        },
+        {
+          "action": "fill",
+          "target": "#periodEnd",
+          "value": "2025-09-30",
+          "caption": "Choose the period the return covers.",
+          "headline": "Choose the period",
+          "keyWord": "period",
+          "instruction": "Enter your VAT registration number, then enter the Period end date of the return."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "import-book",
+      "chapter": "Fill from a DIYA-GL book",
+      "still": true,
+      "steps": [
+        {
+          "action": "dropFile",
+          "target": "#booksImportDrop",
+          "file": "videos/books/brickwork-pro-ltd-vat.json",
+          "vatNumber": "{{hmrcVatNumber}}",
+          "caption": "Drop your DIYA-GL book on the form.",
+          "headline": "Drop your book",
+          "keyWord": "book",
+          "instruction": "Drop your DIYA-GL book, one business's sales, purchases and bank lines, on the box that says Drop a file here."
+        },
+        {
+          "action": "await",
+          "until": "#vatLoadedLine:not(:empty)",
+          "label": "Reading the book",
+          "timeoutMs": 30000,
+          "caption": "The nine boxes fill from the book's own figures. They cannot be typed in.",
+          "headline": "The boxes fill",
+          "keyWord": "fill",
+          "instruction": "Read the status line that says the nine boxes are filled from the book."
+        },
+        {
+          "action": "scroll",
+          "target": "#vatDueSales"
+        },
+        {
+          "action": "hold",
+          "ms": 600
+        },
+        {
+          "action": "point",
+          "target": "#vatDueSales",
+          "dwellMs": 500,
+          "caption": "Box 1 is the VAT due on the period's sales.",
+          "headline": "Box 1 from the book",
+          "keyWord": "1",
+          "instruction": "Check box 1, the VAT due on sales, against your book."
+        },
+        {
+          "action": "point",
+          "target": "#vatReclaimedCurrPeriod",
+          "dwellMs": 500,
+          "caption": "Box 4 is the VAT reclaimed on purchases.",
+          "headline": "Box 4 from the book",
+          "keyWord": "4",
+          "instruction": "Check box 4, the VAT you reclaim on purchases, against your book."
+        },
+        {
+          "action": "point",
+          "target": "#totalValueSalesExVAT",
+          "dwellMs": 500,
+          "caption": "Boxes 6 and 7 total sales and purchases.",
+          "headline": "Boxes 6 and 7",
+          "keyWord": "Boxes",
+          "instruction": "Check box 6, total sales, and box 7, total purchases, both excluding VAT."
+        },
+        {
+          "action": "point",
+          "target": "#totalValuePurchasesExVAT",
+          "dwellMs": 500,
+          "caption": "Check every figure before you submit.",
+          "headline": "Check the figures",
+          "keyWord": "Check",
+          "instruction": "Check every figure against your records before you submit."
+        },
+        {
+          "action": "point",
+          "target": "#vatFillSourceLine",
+          "dwellMs": 800,
+          "caption": "The boxes come from your records and cannot be typed (HMRC VAT Notice 700/22, section 3.2.1).",
+          "headline": "From your DIYA-GL book",
+          "keyWord": "book",
+          "instruction": "Check the line under the boxes: it names the DIYA-GL book they came from. The boxes are read-only; to change a figure, follow the link under that line to your DIYA-GL book."
+        },
+        {
+          "action": "hold",
+          "ms": 800
+        },
+        {
+          "action": "still",
+          "name": "vat-from-books-filled"
+        },
+        {
+          "action": "click",
+          "target": "#declaration",
+          "caption": "Tick the declaration to confirm the return is accurate.",
+          "headline": "Confirm the declaration",
+          "keyWord": "declaration",
+          "instruction": "Tick the declaration that the information is true and complete."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "chapter": "Submit to HMRC",
+      "still": true,
+      "steps": [
+        {
+          "action": "checkHidden",
+          "target": "#allowSyntheticObligations"
+        },
+        {
+          "action": "click",
+          "target": "#submitBtn",
+          "expectsNavigation": true,
+          "caption": "Submitting sends you to HMRC to grant access.",
+          "headline": "Submit the return",
+          "keyWord": "Submit"
+        },
+        {
+          "action": "hmrcAuthorise",
+          "timeoutMs": 60000,
+          "caption": "Sign in to HMRC and say yes.",
+          "headline": "Grant HMRC access",
+          "keyWord": "HMRC",
+          "instruction": "Choose Submit VAT return, then sign in to HMRC and give permission."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "receipt",
+      "chapter": "Submitted",
+      "still": true,
+      "steps": [
+        {
+          "action": "await",
+          "until": "#receiptDisplay",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 60000,
+          "caption": "HMRC confirms the return is filed.",
+          "headline": "HMRC confirms it's filed",
+          "keyWord": "filed"
+        },
+        {
+          "action": "scroll",
+          "target": "#receiptDisplay"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        {
+          "action": "point",
+          "target": "#filedPeriodItem",
+          "dwellMs": 600,
+          "caption": "Period: the quarter this return covers.",
+          "headline": "The period",
+          "keyWord": "period"
+        },
+        { "action": "rest" },
+        { "action": "hold", "ms": 2500 },
+        {
+          "action": "point",
+          "target": ".receipt-item:has(#formBundleNumber)",
+          "dwellMs": 600,
+          "caption": "Form bundle number: HMRC's reference for this return.",
+          "headline": "HMRC's reference",
+          "keyWord": "reference",
+          "instruction": "Check the period and note the form bundle number on the receipt."
+        },
+        { "action": "rest" },
+        { "action": "hold", "ms": 2500 },
+        {
+          "action": "still",
+          "name": "vat-from-books-receipt"
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "chapter": "Your record",
+      "still": true,
+      "steps": [
+        {
+          "action": "notePeriod"
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Activities"
+          },
+          "caption": "Back to the activities, to read the return you filed.",
+          "headline": "Read back what you filed",
+          "keyWord": "filed",
+          "instruction": "Choose Activities to go back to the list of what you can do."
+        },
+        {
+          "action": "await",
+          "until": "button:has-text('View VAT Return (HMRC)')",
+          "label": "Opening the activities"
+        },
+        {
+          "action": "click",
+          "target": "button:has-text('View VAT Return (HMRC)')",
+          "caption": "Open the return you have just sent.",
+          "headline": "Open View VAT Return",
+          "keyWord": "View",
+          "instruction": "Choose View VAT Return (HMRC)."
+        },
+        {
+          "action": "await",
+          "until": "#vatReturnForm",
+          "label": "Opening the return form"
+        },
+        {
+          "action": "fill",
+          "target": "#periodStart",
+          "value": "{{submittedPeriodStart}}",
+          "caption": "Then the period you filed.",
+          "headline": "Choose the period",
+          "keyWord": "period",
+          "instruction": "Enter the Period start and Period end of the period you filed."
+        },
+        {
+          "action": "fill",
+          "target": "#periodEnd",
+          "value": "{{submittedPeriodEnd}}"
+        },
+        {
+          "action": "hold",
+          "ms": 700
+        },
+        {
+          "action": "click",
+          "target": "#retrieveBtn",
+          "caption": "Ask HMRC for the return on file.",
+          "headline": "Ask HMRC for the record",
+          "keyWord": "record",
+          "instruction": "Choose View return to ask HMRC for the return on file."
+        },
+        {
+          "action": "await",
+          "until": "#returnResults",
+          "label": "Waiting for HMRC",
+          "timeoutMs": 450000,
+          "caption": "HMRC sends back the return as it holds it.",
+          "headline": "HMRC sends the record",
+          "keyWord": "record",
+          "instruction": "Wait for HMRC to send back the return it holds."
+        },
+        {
+          "action": "scroll",
+          "target": ".customer-copy-section:nth-of-type(2)"
+        },
+        {
+          "action": "hold",
+          "ms": 2500
+        },
+        {
+          "scrollTo": ".customer-copy-section:nth-of-type(2)",
+          "action": "point",
+          "target": ".customer-copy-section:last-of-type .approval",
+          "caption": "This is your record: the totals and the declaration, as submitted.",
+          "headline": "Your record, as submitted",
+          "keyWord": "record",
+          "dwellMs": 600,
+          "instruction": "Check the totals and the declaration in your copy against what you submitted."
+        },
+        {
+          "action": "still",
+          "name": "submission-record"
+        },
+        {
+          "action": "hold",
+          "ms": 4000
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        },
+        { "action": "nextVideo" },
+        { "action": "subscribeAsk" },
+        { "action": "endCard" }
+      ]
+    }
+  ]
+}
