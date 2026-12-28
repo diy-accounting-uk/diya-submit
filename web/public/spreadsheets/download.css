@@ -11,6 +11,10 @@
   list-style: none;
 }
 
+#company-search-btn {
+  margin-top: var(--space-3);
+}
+
 /* A year end with its marks: the marks that do not fit beside it go under it whole. */
 #company-lookup .company-choice {
   flex-wrap: wrap;

@@ -271,6 +271,9 @@ test.describe("Download spreadsheets", () => {
       for (const button of [yearEnds.nth(0), yearEnds.nth(1), again]) await expect.poll(() => lookOf(button), `at ${width}`).toEqual(look);
       const [first, second] = await yearEnds.evaluateAll((buttons) => buttons.map((button) => button.getBoundingClientRect()));
       expect(second.top - first.bottom, `between the year ends at ${width}`).toBeGreaterThan(7);
+      const field = await page.locator("#company-query").boundingBox();
+      const find = await page.locator("#company-search-btn").boundingBox();
+      expect(find.y - (field.y + field.height), `between the field and Find company at ${width}`).toBeGreaterThan(7);
       const words = await yearEnds.first().evaluate((button) => [...button.children].map((part) => part.getBoundingClientRect()));
       for (const [index, part] of words.slice(1).entries()) {
         const before = words[index];
