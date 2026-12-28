@@ -432,12 +432,11 @@
         },
         {
           "action": "sheetPoint",
-          "cell": "Mar!B12",
+          "cell": "Mar!A4",
           "caption": "The difference is 0.00: the workbook matches the bank statement.",
           "headline": "The difference is 0.00",
           "keyWord": "difference",
           "instruction": "Read the line under the balance: the difference between the workbook and the statement is 0.00.",
-          "note": "The pointer waits on an empty row, so the headline does not cover the line it names.",
           "crop": {
             "cells": "Mar!A1:F8"
           }
@@ -510,15 +509,22 @@
           },
           "caption": "Signed in, as our sign-in video shows. Bundles decide which activities you can run.",
           "headline": "Open your bundles",
-          "keyWord": "bundles"
+          "keyWord": "bundles",
+          "waitFor": ".service-item:has(button[data-bundle-id='resident-ltd'])"
+        },
+        {
+          "action": "point",
+          "target": ".service-item:has(button[data-bundle-id='resident-ltd'])",
+          "dwellMs": 600,
+          "caption": "Resident Ltd opens the Company Tax Return filing.",
+          "headline": "Unlock the tax return",
+          "keyWord": "tax"
         },
         {
           "action": "ensureBundle",
           "bundle": "Resident Ltd",
           "testPass": true,
-          "caption": "Resident Ltd opens the Company Tax Return filing.",
-          "headline": "Unlock the tax return",
-          "keyWord": "tax"
+          "label": "Unlocking Resident Ltd"
         },
         {
           "action": "hold",
@@ -701,7 +707,7 @@
         },
         {
           "action": "point",
-          "target": "#workedTax",
+          "target": "#workedTaxHeading",
           "scrollTo": "#workedTax",
           "dwellMs": 700,
           "caption": "The tax is worked out below your answers.",
@@ -824,7 +830,18 @@
         },
         {
           "action": "click",
-          "target": "#statementSection477Exemption"
+          "target": "#statementSection477Exemption",
+          "caption": "Accept the four statutory statements.",
+          "headline": "Accept the statements",
+          "keyWord": "statements",
+          "instruction": "Tick each of the four statements under Statements.",
+          "scrollTo": {
+            "role": "heading",
+            "name": "Statements"
+          },
+          "frame": {
+            "step": 6
+          }
         },
         {
           "action": "click",
@@ -836,15 +853,7 @@
         },
         {
           "action": "click",
-          "target": "#statementMicroEntityProvisions",
-          "caption": "Accept the four statutory statements.",
-          "headline": "Accept the statements",
-          "keyWord": "statements",
-          "scrollTo": {
-            "role": "heading",
-            "name": "Statements"
-          },
-          "instruction": "Tick each of the four statements under Statements."
+          "target": "#statementMicroEntityProvisions"
         },
         {
           "action": "click",

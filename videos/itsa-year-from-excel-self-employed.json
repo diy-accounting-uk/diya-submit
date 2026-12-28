@@ -560,12 +560,11 @@
         },
         {
           "action": "sheetPoint",
-          "cell": "Mar!B12",
+          "cell": "Mar!B4",
           "caption": "The sheet now says that the bank balances with the statement.",
           "headline": "The bank balances",
           "keyWord": "balances",
           "instruction": "Read the line under the balance: Bank Balances with Statement.",
-          "note": "The pointer waits on an empty row, so the headline does not cover the line it names.",
           "crop": {
             "cells": "Mar!A1:F8"
           }

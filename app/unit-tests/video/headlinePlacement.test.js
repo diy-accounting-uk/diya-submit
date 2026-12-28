@@ -125,6 +125,52 @@ describe("placeHeadline to the right of a toolbar button", () => {
   });
 });
 
+describe("placeHeadline on a spreadsheet", () => {
+  const viewport = { width: 1920, height: 1080 };
+  const config = { ...DEFAULT_HEADLINE_CONFIG, width: 380 };
+  const headingsBottom = 250;
+  const rowHeight = 20;
+  // Heading rows and two rows of data from the grid's top, and nothing below them.
+  const dataBottom = headingsBottom + 2 * rowHeight;
+  const grid = { top: 126, bottom: 1000 };
+  const sheet = { ...grid, inkRows: Array.from({ length: grid.bottom - grid.top }, (_, row) => (grid.top + row < dataBottom ? 40 : 0)) };
+
+  test.each([
+    ["at the left edge", 49],
+    ["in the middle", 900],
+    ["at the right edge", 1840],
+  ])("the tag for a cell %s covers no heading row, no data and not the cell's row", (_where, left) => {
+    const cell = { left, top: headingsBottom, width: 70, height: rowHeight };
+    const placement = placeHeadline(cell, viewport, config, [], { sheet });
+    expect(placement.top).toBe(dataBottom + config.gapPx);
+    expect(placement.top).toBeGreaterThan(cell.top + cell.height);
+    expect(placement.top + placement.height).toBeLessThanOrEqual(grid.bottom);
+    const tagLeft = placement.centerX - config.width / 2;
+    expect(tagLeft).toBeGreaterThanOrEqual(config.marginPx);
+    expect(tagLeft + config.width).toBeLessThanOrEqual(viewport.width - config.marginPx);
+    expect(Math.abs(placement.centerX - (left + cell.width / 2))).toBeLessThanOrEqual(config.width / 2);
+  });
+
+  test("a cell below the data has the tag under its own row", () => {
+    const cell = { left: 900, top: 700, width: 70, height: rowHeight };
+    expect(placeHeadline(cell, viewport, config, [], { sheet }).top).toBe(cell.top + cell.height + config.gapPx);
+  });
+
+  test("a sheet full to its foot has the tag under the cell, where it hides least", () => {
+    const inkRows = Array.from({ length: grid.bottom - grid.top }, (_, row) => (grid.top + row >= 600 && grid.top + row < 700 ? 0 : 40));
+    const cell = { left: 900, top: 300, width: 70, height: rowHeight };
+    const placement = placeHeadline(cell, viewport, config, [], { sheet: { ...grid, inkRows } });
+    expect(placement.top).toBeGreaterThanOrEqual(600);
+    expect(placement.top + placement.height).toBeLessThanOrEqual(700);
+  });
+
+  test("a cell at the foot of the grid has the tag above its row", () => {
+    const cell = { left: 900, top: 975, width: 70, height: rowHeight };
+    const placement = placeHeadline(cell, viewport, config, [], { sheet });
+    expect(placement.top + placement.height).toBeLessThan(cell.top);
+  });
+});
+
 describe("placeHeadline keeps off page content", () => {
   const viewport = { width: 1920, height: 1080 };
   const config = { ...DEFAULT_HEADLINE_CONFIG, width: 400 };

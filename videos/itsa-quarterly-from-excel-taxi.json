@@ -484,9 +484,6 @@
       "still": true,
       "steps": [
         {
-          "action": "nextVideo"
-        },
-        {
           "action": "point",
           "target": "#submitBtn",
           "dwellMs": 600,
@@ -583,6 +580,9 @@
         {
           "action": "hold",
           "ms": 1500
+        },
+        {
+          "action": "nextVideo"
         },
         {
           "action": "subscribeAsk"

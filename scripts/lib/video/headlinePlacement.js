@@ -42,6 +42,25 @@ function overlapArea(a, b) {
   return width > 0 && height > 0 ? width * height : 0;
 }
 
+// The tag for a spreadsheet cell stands under the rows that hold data, near the cell's column, so it
+// covers neither the sheet's headings nor the cell's row. sheet: {top, bottom, inkRows} in CSS px,
+// inkRows holding for each pixel row from top how much is drawn on it. A sheet with data down to its
+// foot has the tag under the cell, where it hides least.
+function placeOnSheet(cell, viewport, { width, height, gapPx, marginPx }, { top: gridTop, bottom: gridBottom, inkRows }) {
+  const half = width / 2;
+  const centerX = Math.min(Math.max(cell.left + cell.width / 2, marginPx + half), viewport.width - marginPx - half);
+  const at = (top) => ({ anchor: "sheet", centerX, top, maxWidth: width, height });
+  const underCell = cell.top + cell.height + gapPx;
+  const lowest = Math.min(gridBottom, viewport.height - marginPx) - height;
+  const underData = gridTop + inkRows.findLastIndex((ink) => ink > 0) + 1 + gapPx;
+  if (Math.max(underCell, underData) <= lowest) return at(Math.max(underCell, underData));
+  if (underCell > lowest) return at(cell.top - gapPx - height);
+  const inkUnder = (top) => inkRows.slice(Math.round(top - gridTop), Math.round(top - gridTop + height)).reduce((sum, ink) => sum + ink, 0);
+  let best = underCell;
+  for (let top = underCell + 1; top <= lowest; top++) if (inkUnder(top) < inkUnder(best)) best = top;
+  return at(best);
+}
+
 // rect: {left, top, width, height} in CSS px, or null for a step with no target (e.g. login,
 // consent, a bare caption step). viewport: {width, height} in CSS px, from the script's own
 // "viewport" field. obstacles: boxes of page content a tag would hide, each
@@ -55,6 +74,8 @@ function overlapArea(a, b) {
 // The margin left of the page's content, level with the target, is the last place tried that hides none.
 // toTheRight: the tag goes right of the target, level with it, for a toolbar button at the frame's
 // left edge, where a tag above has no room and a tag below would cover the sheet.
+// sheet: the target is a spreadsheet cell, whose headings and data are drawn on a canvas where no
+// obstacle shows them; {top, bottom, inkRows} of the grid places the tag by placeOnSheet.
 // With no target the tag takes the band below the chapter label, or, when obstacles lie in that
 // band, the margin left of them, or the first height below that hides least.
 export function placeHeadline(
@@ -62,7 +83,7 @@ export function placeHeadline(
   viewport,
   config = DEFAULT_HEADLINE_CONFIG,
   obstacles = [],
-  { beside = false, toTheRight = false } = {},
+  { beside = false, toTheRight = false, sheet = null } = {},
 ) {
   const { height, gapPx, marginPx, defaultTop } = config;
   // A narrow frame (a portrait Short) is less wide than the tag's own limit.
@@ -105,6 +126,8 @@ export function placeHeadline(
     const centerX = rect.left + rect.width + gapPx + besideWidth / 2;
     return { anchor: "right", centerX, top: clampTop(rect.top + rect.height / 2 - height / 2), maxWidth: besideWidth, height };
   }
+
+  if (sheet) return placeOnSheet(rect, viewport, { ...config, width: besideWidth }, sheet);
 
   const besideFits = rect.left - gapPx - marginPx >= besideWidth;
   const besidePlacement = () => {

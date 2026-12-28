@@ -453,12 +453,11 @@
         },
         {
           "action": "sheetPoint",
-          "cell": "Jul!B12",
+          "cell": "Jul!A4",
           "caption": "The difference is 0.00: the workbook matches the bank statement.",
           "headline": "The difference is 0.00",
           "keyWord": "difference",
           "instruction": "Read the line under the balance: the difference between the workbook and the statement is 0.00.",
-          "note": "The pointer waits on an empty row, so the headline does not cover the line it names.",
           "crop": {
             "cells": "Jul!A1:F8"
           }
@@ -583,6 +582,7 @@
           "keyWord": "number",
           "instruction": "Enter your VAT registration number."
         },
+        { "action": "fill", "target": "#periodStart", "value": "2025-07-01" },
         {
           "action": "fill",
           "target": "#periodEnd",
@@ -590,7 +590,7 @@
           "caption": "Choose the quarter: July to September.",
           "headline": "Choose the quarter",
           "keyWord": "quarter",
-          "instruction": "Enter the Period end date of the quarter you are filing."
+          "instruction": "Enter the Period start and Period end dates of the quarter you are filing."
         },
         {
           "action": "hold",
@@ -735,9 +735,6 @@
       "still": true,
       "steps": [
         {
-          "action": "nextVideo"
-        },
-        {
           "action": "await",
           "until": "#receiptDisplay",
           "label": "Waiting for HMRC",
@@ -792,6 +789,9 @@
         {
           "action": "hold",
           "ms": 1500
+        },
+        {
+          "action": "nextVideo"
         },
         {
           "action": "subscribeAsk"

@@ -36,6 +36,7 @@ import {
   pressKeyToNextCell,
   saveWorkbook,
   SAVE_BUTTON_SELECTOR,
+  sheetInk,
 } from "./collabora.js";
 
 // How far from the viewport's right edge a resting pointer sits: well outside the content column.
@@ -963,7 +964,7 @@ async function currentCellRect(page) {
 
 async function pointAtCellRect(page, rect, onRect) {
   await overlay.pointTo(page, rect.left + rect.width / 2, rect.top + rect.height / 2);
-  if (onRect) await onRect(rect);
+  if (onRect) await onRect(rect, { sheet: await sheetInk(page) });
 }
 
 // Off camera, once per load: waits for the workbook, then clears the welcome panel, recalculates
