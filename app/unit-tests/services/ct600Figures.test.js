@@ -637,6 +637,8 @@ const LOSS = {
   annualInvestmentAllowance: 0,
   mainPoolAllowances: 0,
   priorPeriodStart: "2024-04-01",
+  priorPeriodTradeCarriedOn: true,
+  priorPeriodTradeInUk: true,
   priorPeriodAssociatedCompanies: 0,
 };
 
@@ -1003,6 +1005,29 @@ describe("a trading loss from the computation", () => {
         expect.objectContaining({ field: "priorPeriodAssociatedCompanies", refusal: false }),
       );
     }
+  });
+
+  // Section 37(6): the loss of 50,000 goes back to the 80,000 of profits only by the trade of the period that made them. Where
+  // it does not, the whole 50,000 goes forward.
+  test.each([
+    ["in which the company did not carry on the trade", { priorPeriodTradeCarriedOn: false }, "priorPeriodTradeCarriedOn", /37\(6\)\(a\)/],
+    ["in which the trade was wholly outside the UK", { priorPeriodTradeInUk: false }, "priorPeriodTradeInUk", /37\(6\)\(b\)/],
+    [
+      "with no answer on the trade",
+      { priorPeriodTradeCarriedOn: undefined },
+      "priorPeriodTradeCarriedOn",
+      /answer to priorPeriodTradeCarriedOn/,
+    ],
+    ["with no answer on the UK", { priorPeriodTradeInUk: undefined }, "priorPeriodTradeInUk", /answer to priorPeriodTradeInUk/],
+  ])("refuses a carry-back to a period %s", (_label, answer, field, message) => {
+    const figures = { ...LOSS, lossCarriedBack: 50000, priorPeriodProfitsBeforeDonations: 80000 };
+    expect(derive(figures).boxes[45]).toBe("yes");
+    const refusal = catchError(() => derive({ ...figures, ...answer }));
+    expect(refusal).toBeInstanceOf(Ct600RefusedError);
+    expect(refusal).toMatchObject({ field, message: expect.stringMatching(message) });
+    const { boxes, losses } = derive({ ...figures, ...answer, lossCarriedBack: 0 });
+    expect(boxes[45]).toBeUndefined();
+    expect(losses).toMatchObject({ carriedBack: 0, totalCarriedForward: 50000 });
   });
 
   test("the first day of the previous period is checked as a date with no claim", () => {

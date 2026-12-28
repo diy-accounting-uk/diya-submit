@@ -1857,6 +1857,8 @@ window.WELSH_TEXT = {
     "Mae “Trade Creditors” y daenlen hefyd yn cynnwys cyflogau net, didyniadau o gyflogau a difidendau dyledus. Mae llenwi o’ch cofnodion yn eu gadael yma eleni; symudwch y symiau hynny i’r credydwyr eraill os yw’r cwmni’n eu dangos ar wahân.",
   "ch.ct600.carry-back-needs-profits":
     "Rhowch elw’r cyfnod blaenorol cyn cyfraniadau cymhwysol, o flwch 300 ei Ffurflen. Heb elw, nid oes dim i osod y golled yn ei erbyn, felly tynnwch y tic o’r hawliad i’w chario’n ôl",
+  "ch.ct600.carry-back-needs-profits-or-earlier-period":
+    "Rhowch elw’r cyfnod blaenorol cyn cyfraniadau cymhwysol, o flwch 300 ei Ffurflen. Heb elw, gall y golled fynd yn ôl o hyd: mae’r cyfnod hwnnw’n fyrrach na 12 mis, felly gall y rhan o’r 12 mis cyn y cyfnod hwnnw gymryd y golled. Tynnwch y tic o’r hawliad yma, a hawliwch y golled mewn Ffurflen ddiwygiedig ar gyfer y cyfnod cynharach hwnnw",
   "ch.ct600.claim-loss-against-total-profits": "Hawlio colled fasnachu’r cyfnod hwn yn erbyn ei elw arall",
   "ch.ct600.claim-loss-against-total-profits-hint":
     "Mae llog banc yn un o’r elw arall. Mae’r hawliad yn cymryd cymaint o’r golled ag y mae’r elw hwnnw’n ei ganiatáu, ac nid yw’r gyfraith yn gadael i gwmni hawlio rhan ohoni (Deddf Treth Gorfforaeth 2010, adran 37). Gadewch y blwch heb ei dicio i gario’r golled gyfan ymlaen.",
@@ -2079,7 +2081,15 @@ window.WELSH_TEXT = {
     "Blwch 300 ar Ffurflen y cyfnod hwnnw. Mae’r golled yn cael ei gosod yn erbyn yr elw hwn, ac yna mae’r cyfraniadau yn cymryd yr elw sydd ar ôl (Deddf Treth Gorfforaeth 2010, adrannau 37 a 189).",
   "ch.ct600.prior-period-start": "Diwrnod cyntaf y cyfnod blaenorol",
   "ch.ct600.prior-period-start-hint":
-    "Dim ond i gario colled yn ôl y mae angen hwn. Mae Submit yn llenwi’r diwrnod 12 mis cyn i’r cyfnod hwn ddechrau. Newidiwch ef pan oedd y Ffurflen ddiwethaf yn cwmpasu llai na 12 mis. Pan fyddwch yn ffeilio dwy Ffurflen, mae hwn a’r pedwar blwch nesaf ar gyfer Ffurflen 1 yn unig, oherwydd bod colled Ffurflen 2 yn mynd yn ôl i Ffurflen 1.",
+    "Dim ond i gario colled yn ôl y mae angen hwn. Mae Submit yn llenwi’r diwrnod 12 mis cyn i’r cyfnod hwn ddechrau. Newidiwch ef pan oedd y Ffurflen ddiwethaf yn cwmpasu llai na 12 mis. Pan fyddwch yn ffeilio dwy Ffurflen, mae hwn a’r chwe ateb nesaf ar gyfer Ffurflen 1 yn unig, oherwydd bod colled Ffurflen 2 yn mynd yn ôl i Ffurflen 1.",
+  "ch.ct600.prior-period-trade-carried-on": "A oedd y cwmni’n cynnal yr un fasnach yn y cyfnod blaenorol?",
+  "ch.ct600.prior-period-trade-carried-on-hint":
+    "Dim ond i gyfnod pan oedd y cwmni’n cynnal y fasnach a wnaeth y golled y mae colled yn mynd yn ôl (Deddf Treth Gorfforaeth 2010, adran 37(6)).",
+  "ch.ct600.prior-period-trade-carried-on-needed": "Dywedwch a oedd y cwmni’n cynnal y fasnach yn y cyfnod blaenorol",
+  "ch.ct600.prior-period-trade-in-uk": "A oedd unrhyw ran o’r fasnach yn cael ei chynnal yn y DU yn y cyfnod blaenorol?",
+  "ch.ct600.prior-period-trade-in-uk-hint":
+    "Atebwch Na dim ond pan oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod hwnnw. Nid yw colled yn mynd yn ôl i gyfnod o’r fath (Deddf Treth Gorfforaeth 2010, adran 37(6)).",
+  "ch.ct600.prior-period-trade-in-uk-needed": "Dywedwch a oedd unrhyw ran o’r fasnach yn cael ei chynnal yn y DU yn y cyfnod blaenorol",
   "ch.ct600.problem-advance-micro-below-nothing":
     "Mae’r swm dyledus ar y dechrau {start} adio’r swm a roddwyd ymlaen llaw {advanced} llai’r swm a ad-dalwyd {repaid} yn gadael llai na dim yn ddyledus ar y diwedd",
   "ch.ct600.problem-advance-micro-signer":
@@ -2124,6 +2134,78 @@ window.WELSH_TEXT = {
     "Nid yw mantolen y flwyddyn gyfredol yn mantoli: asedau net {net}, cyfalaf cyfranddaliadau adio cronfa wrth gefn y cyfrif elw a cholled {reserves}",
   "ch.ct600.problem-unbalanced-prior":
     "Nid yw mantolen y flwyddyn flaenorol yn mantoli: asedau net {net}, cyfalaf cyfranddaliadau adio cronfa wrth gefn y cyfrif elw a cholled {reserves}",
+  "ch.ct600.refusal-annual-investment-allowance": "{most} yw’r lwfans buddsoddi blynyddol mwyaf ar gyfer cyfnod o {days} o ddiwrnodau.",
+  "ch.ct600.refusal-book-loan-relationship-debits":
+    "Mae gan y llyfr ddebydau net perthynas fenthyca anfasnachol; nid oes cell diya-gl ar gyfer y blychau hynny eto",
+  "ch.ct600.refusal-book-without-ct600": "Nid oes taflen CT600 yn y llyfr; dim ond llyfr Cwmni (ltd) sy’n ffeilio Ffurflen Dreth y Cwmni",
+  "ch.ct600.refusal-brought-forward-above-pool":
+    "Mae’r colledion a ddygwyd ymlaen a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy na’r {unused} y mae’r elw masnachu yn ei adael heb ei ddefnyddio",
+  "ch.ct600.refusal-carry-back-above-loss-left":
+    "Mae’r golled a gariwyd yn ôl, {carried}, yn fwy na’r golled fasnachu sydd ar ôl wedi’r hawliad yn erbyn cyfanswm yr elw, {left}",
+  "ch.ct600.refusal-carry-back-above-previous-profits":
+    "Mae’r golled a gariwyd yn ôl, {carried}, yn fwy nag elw’r cyfnod blaenorol, {profits}",
+  "ch.ct600.refusal-carry-back-in-part":
+    "Mae cario’n ôl yn cymryd cymaint o’r golled fasnachu ag y mae elw’r cyfnod blaenorol yn ei ganiatáu, {allowed}, ac nid rhan ohono, {carried} (Deddf Treth Gorfforaeth 2010, adran 37)",
+  "ch.ct600.refusal-company-type":
+    "Nid yw math cwmni {type} yn cael ei ffeilio yma; dim ond math 0 (dim un o’r mathau a restrir) sy’n cael ei ffeilio",
+  "ch.ct600.refusal-income-tax-above-charge":
+    "Mae’r Dreth Incwm a ddidynnwyd, {deducted}, yn fwy na’r Dreth Gorfforaeth a godwyd, {charged}; nid yw’r blychau ad-dalu (manylion banc, 920 ymlaen) yn cael eu ffeilio yma",
+  "ch.ct600.refusal-later-loss-above-profits":
+    "Mae’r golled a gariwyd yn ôl o’r cyfnod cyfrifyddu nesaf, {carried}, yn fwy na’r elw y mae hawliadau eraill y cyfnod hwn yn ei adael",
+  "ch.ct600.refusal-loan-relief-not-due":
+    "Mae rhyddhad ar ad-daliad {date} yn ddyledus ar {due}. Hawliwch ef gan CThEF ar ôl y dyddiad hwnnw.",
+  "ch.ct600.refusal-loan-repaid-after-today": "Mae’r ad-daliad ar {date} ar ôl heddiw",
+  "ch.ct600.refusal-loan-repaid-in-period": "Mae’r ad-daliad ar {date} ar neu cyn diwedd y cyfnod; mae llyfr y cyfnod ei hun yn ei gofnodi",
+  "ch.ct600.refusal-loss-before-april-2017":
+    "Mae colled o gyfnod a ddechreuodd cyn 1 Ebrill 2017 yn mynd yn erbyn elw’r un fasnach yn unig, ac nid ym mlwch 285 yn erbyn cyfanswm yr elw (Deddf Treth Gorfforaeth 2010, adrannau 45 a 45A(1))",
+  "ch.ct600.refusal-loss-brought-forward-outside-uk":
+    "Mae colled o gyfnod pan oedd y fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig yn mynd yn erbyn elw’r fasnach honno’n unig, ac nid ym mlwch 285 yn erbyn cyfanswm yr elw (Deddf Treth Gorfforaeth 2010, adrannau 45A(3) a 45B)",
+  "ch.ct600.refusal-loss-claim-above-loss":
+    "Mae’r golled a osodir yn erbyn cyfanswm elw’r cyfnod hwn, {claimed}, yn fwy na cholled fasnachu’r cyfnod, {loss}",
+  "ch.ct600.refusal-loss-claim-above-profits":
+    "Mae’r golled a osodir yn erbyn cyfanswm elw’r cyfnod hwn, {claimed}, yn fwy nag elw’r cyfnod, {profits}",
+  "ch.ct600.refusal-loss-claim-before-carry-back":
+    "Mae colled fasnachu yn cael ei gosod yn erbyn cyfanswm elw’r cyfnod hwn, {allowed}, cyn i unrhyw ran ohoni gael ei chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37)",
+  "ch.ct600.refusal-loss-claim-in-part":
+    "Mae hawliad yn erbyn cyfanswm elw’r cyfnod hwn yn cymryd cymaint o’r golled fasnachu ag y mae’r elw hwnnw’n ei ganiatáu, {allowed}, ac nid rhan ohono, {claimed} (Deddf Treth Gorfforaeth 2010, adran 37)",
+  "ch.ct600.refusal-loss-claim-outside-uk":
+    "Ni all cwmni y mae ei fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig hawlio ei golled fasnachu yn erbyn cyfanswm elw’r cyfnod hwn nac un cynharach (Deddf Treth Gorfforaeth 2010, adran 37(5))",
+  "ch.ct600.refusal-loss-claims-above-profits":
+    "Mae’r colledion a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy nag elw’r cyfnod, {profits}",
+  "ch.ct600.refusal-loss-differs-from-book":
+    "Nid yw colled fasnachu’r cyfrifiant, {computed}, yn cytuno â’r golled fasnachu yn y llyfr, {book}",
+  "ch.ct600.refusal-negative-turnover": "Mae’r trosiant yn negyddol",
+  "ch.ct600.refusal-no-section-455-rate": "Nid oes cyfradd adran 455 ar gael ar gyfer y flwyddyn dreth sy’n dechrau ar 6 Ebrill {year}",
+  "ch.ct600.refusal-no-tax-data": "Nid oes data treth ar gael ar gyfer y flwyddyn ariannol {year}",
+  "ch.ct600.refusal-other-pages":
+    "Nid yw tudalen atodol heblaw CT600A, na hawliad, etholiad neu ddatganiad a anfonir fel PDF, yn cael ei ffeilio yma",
+  "ch.ct600.refusal-own-tax-differs": "Nid yw Treth Gorfforaeth y Ffurflen, {worked}, yn cytuno â’ch cyfrifiad eich hun, {own}",
+  "ch.ct600.refusal-period-before-version-3":
+    "Mae cyfnod y Ffurflen yn dechrau ar {start}; mae CT600 Fersiwn 3 yn cwmpasu cyfnodau sy’n dechrau ar neu ar ôl {earliest}",
+  "ch.ct600.refusal-period-ends-before-start": "Ni all y cyfnod ddod i ben cyn iddo ddechrau",
+  "ch.ct600.refusal-period-not-dates": "Rhaid i ddechrau a diwedd y cyfnod fod yn ddyddiadau (BBBB-MM-DD)",
+  "ch.ct600.refusal-period-over-12-months":
+    "Mae cyfnod y Ffurflen, {start} i {end}, yn hirach na 12 mis; mae cyfnod cyfrifon hir yn ffeilio dwy Ffurflen",
+  "ch.ct600.refusal-period-over-18-months": "Gall cyfnod cyfrifon fod yn 18 mis ar y mwyaf (Deddf Cwmnïau 2006 a392).",
+  "ch.ct600.refusal-previous-associated-companies-needed":
+    "Mae angen nifer y cwmnïau cysylltiedig yn y cyfnod blaenorol, blwch 326 ei Ffurflen, i gario colled yn ôl",
+  "ch.ct600.refusal-previous-donations-above-profits":
+    "Mae cyfraniadau cymhwysol y cyfnod blaenorol, {donations}, yn fwy na’i elw cyn cyfraniadau cymhwysol, {profits}",
+  "ch.ct600.refusal-previous-period-rates":
+    "Nid oes gan Submit gyfraddau Treth Gorfforaeth y flwyddyn ariannol {year}, 1 Ebrill {from} i 31 Mawrth {to}, felly ni all gyfrifo’r ad-daliad ar gyfer y cyfnod blaenorol. Tynnwch y tic o’r hawliad i gario’r golled yn ôl, ffeiliwch y Ffurflen hon, a gwnewch yr hawliad hwnnw mewn llythyr at CThEF",
+  "ch.ct600.refusal-previous-period-start-early":
+    "Ni all y cyfnod blaenorol ddechrau cyn {earliest}, oherwydd mae Ffurflen Dreth y Cwmni yn cwmpasu 12 mis ar y mwyaf. Rhowch ddiwrnod cyntaf y Ffurflen olaf cyn yr un hon",
+  "ch.ct600.refusal-previous-period-start-late": "Mae’r cyfnod blaenorol yn dechrau ar {start}, ar ôl ei ddiwrnod olaf, {end}",
+  "ch.ct600.refusal-previous-period-start-needed":
+    "Mae angen diwrnod cyntaf y cyfnod blaenorol, blwch 30 ei Ffurflen, i gario colled yn ôl",
+  "ch.ct600.refusal-previous-period-trade-outside-uk":
+    "Nid yw colled fasnachu’n mynd yn ôl i gyfnod pan oedd y fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig (Deddf Treth Gorfforaeth 2010, adran 37(6)(b)). Tynnwch y tic o’r hawliad i’w chario’n ôl",
+  "ch.ct600.refusal-previous-period-without-trade":
+    "Dim ond i gyfnod pan oedd y cwmni’n cynnal yr un fasnach y mae colled fasnachu’n mynd yn ôl (Deddf Treth Gorfforaeth 2010, adran 37(6)(a)). Tynnwch y tic o’r hawliad i’w chario’n ôl",
+  "ch.ct600.refusal-profit-differs-from-book":
+    "Nid yw elw masnachu wedi’i addasu’r cyfrifiant, {computed}, yn cytuno â {book} y daflen waith",
+  "ch.ct600.refusal-tax-paid-above-charge":
+    "Talwyd mwy o dreth nag y mae’r Ffurflen yn ei godi; nid yw’r blychau ad-dalu (manylion banc, 920 ymlaen) yn cael eu ffeilio yma",
   "ch.ct600.regime-micro": "Cyfrifon micro-endid (FRS 105)",
   "ch.ct600.regime-micro-hint": "Y cyfrifon byrraf, ar gyfer cwmni sydd o fewn dau o dri therfyn micro-endid.",
   "ch.ct600.regime-small": "Cyfrifon cwmni bach (FRS 102 adran 1A)",

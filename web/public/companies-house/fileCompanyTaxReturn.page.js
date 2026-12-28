@@ -27,7 +27,7 @@ import {
   SEND_TO_HMRC_ONLY_HINT,
   SECTIONS,
   accountsFromValues,
-  asksLossPeriod,
+  asksLossQuestion,
   PER_PERIOD_FIELD_IDS,
   LONG_PERIOD_DONATIONS_LABEL,
   boxChangeTarget,
@@ -74,7 +74,13 @@ import {
 } from "../lib/company-accounts-fields.js";
 import { fold, updateFolds as updateFoldsUnder } from "../lib/form-folds.js";
 import { BOOK_TAX_ANSWERS, followBookTax } from "../lib/company-tax-follow.js";
-import { LOSS_PERIOD_QUESTIONS, computationLineLabel, filedLossRows, lossRows } from "../lib/company-tax-loss-fields.js";
+import {
+  LOSS_PERIOD_QUESTIONS,
+  PREVIOUS_PERIOD_TRADE_QUESTIONS,
+  computationLineLabel,
+  filedLossRows,
+  lossRows,
+} from "../lib/company-tax-loss-fields.js";
 import { LOSS_CLAIM_IDS, TRADING_LOSS_IDS, lossesOfReturns, restoreLossClaims, workLossClaims } from "../lib/company-tax-loss-claims.js";
 import "../lib/guard-once.js";
 import { applyComparativesRule, companyFromProfile } from "../lib/first-accounts.js";
@@ -1689,6 +1695,8 @@ function taxDataByYear() {
 
 const modelProblem = (problem, part) => modelProblemOnForm(problem, state.targets, part);
 
+const refusalProblem = ({ field, message, code, values }) => ({ field, message, refusal: true, code, values });
+
 // A long period of account is checked as the two returns it files: each accounting period's own figures,
 // then the tax of both worked together, because return 2's loss can reach return 1.
 function longPeriodModelProblems(figures) {
@@ -1698,9 +1706,9 @@ function longPeriodModelProblems(figures) {
     split = state.bundle.splitLongPeriodFigures(figures);
   } catch (error) {
     if (error.field === undefined) throw error;
-    return [modelProblem({ field: error.field, message: error.message, refusal: true }, 1)];
+    return [modelProblem(refusalProblem(error), 1)];
   }
-  const [first, second] = split;
+  const [{ ownCorporationTax: _comparedWithTheClaimIn, ...first }, second] = split;
   const problems = [
     ...state.bundle.validateCt600Figures(first, options).map((problem) => modelProblem(problem, 1)),
     ...state.bundle.validateCt600Figures(second, { today: options.today }).map((problem) => modelProblem(problem, 2)),
@@ -1710,13 +1718,7 @@ function longPeriodModelProblems(figures) {
     state.bundle.deriveLongPeriodReturns(figures, options.taxDataByYear, { today: options.today });
   } catch (error) {
     if (error.field === undefined) throw error;
-    let part = 2;
-    try {
-      state.bundle.deriveCt600FromFigures(first, options.taxDataByYear, { today: options.today });
-    } catch {
-      part = 1;
-    }
-    problems.push(modelProblem({ field: error.field, message: error.message, refusal: true }, part));
+    problems.push(modelProblem(refusalProblem(error), error.part));
   }
   return problems;
 }
@@ -2279,11 +2281,11 @@ function updateLongPeriod(values) {
   }
 }
 
-// Box 285's questions about the period that made its loss show for each return that has a figure in the box.
-function showLossPeriodQuestions(values) {
-  for (const id of LOSS_PERIOD_QUESTIONS) {
-    for (const part of PARTS) element(periodFieldId(id, part)).closest(".form-group").hidden = !asksLossPeriod(values, part);
-  }
+// Each question about a loss shows only while a claim rests on its answer.
+function showLossQuestions(values) {
+  const show = (id, part) => (element(periodFieldId(id, part)).closest(".form-group").hidden = !asksLossQuestion(id, values, part));
+  for (const id of LOSS_PERIOD_QUESTIONS) for (const part of PARTS) show(id, part);
+  for (const id of PREVIOUS_PERIOD_TRADE_QUESTIONS) show(id, 1);
 }
 
 function lossesWith(values) {
@@ -2300,7 +2302,7 @@ function refresh() {
   workLossClaims({ readValues, lossesWith });
   const values = readValues();
   updateLongPeriod(values);
-  showLossPeriodQuestions(values);
+  showLossQuestions(values);
   showLoanDetail(values);
   state.problems = evaluate(values);
   showOtherPagesRefusal(values);

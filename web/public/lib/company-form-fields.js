@@ -73,6 +73,7 @@ const COMPANY_TAX_RETURN = {
     ),
   ],
   person: [
+    ...idsOf("priorPeriodTradeCarriedOnNo priorPeriodTradeCarriedOnYes priorPeriodTradeInUkNo priorPeriodTradeInUkYes"),
     ...idsOf(
       "lossBroughtForwardSinceApril2017No lossBroughtForwardSinceApril2017Yes lossBroughtForwardOutsideUkNo lossBroughtForwardOutsideUkYes",
     ),

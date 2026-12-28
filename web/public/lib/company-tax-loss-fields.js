@@ -18,6 +18,12 @@ export const CARRY_BACK_NEEDS_PROFITS = siteText(
   "Enter the previous period's profits before donations, from box 300 of its return. With none, there is nothing to set the loss against, so untick the claim to carry it back",
 );
 
+/** What the form asks for in its place when the previous period is under 12 months, so that an earlier one can take the loss. */
+export const CARRY_BACK_NEEDS_PROFITS_OR_EARLIER_PERIOD = siteText(
+  "ch.ct600.carry-back-needs-profits-or-earlier-period",
+  "Enter the previous period's profits before donations, from box 300 of its return. With none, the loss can still go back: that period is shorter than 12 months, so the part of the 12 months before it can take the loss. Untick the claim here, and claim the loss in an amended return for that earlier period",
+);
+
 /**
  * How much of the loss goes back, to which period, and how the claim reaches HMRC. Return 2 of a long period of account goes
  * back to return 1, which Submit sends with the claim in it. An earlier return is not in this filing.
@@ -133,8 +139,19 @@ export const EARLIER_PERIOD_BOX = {
 /** The questions about the period that made the loss in box 285, which the form asks when that box has a figure. */
 export const LOSS_PERIOD_QUESTIONS = ["lossBroughtForwardSinceApril2017", "lossBroughtForwardOutsideUk"];
 
-/** What the form asks for when box 285 has a figure and a question about it has no answer. */
-export const LOSS_PERIOD_NEEDS_ANSWER = {
+/** The questions about the trade in the previous period, which the form asks when a loss is carried back to it. */
+export const PREVIOUS_PERIOD_TRADE_QUESTIONS = ["priorPeriodTradeCarriedOn", "priorPeriodTradeInUk"];
+
+/** What the form asks for when it shows a question about a loss and the question has no answer. */
+export const LOSS_QUESTION_NEEDS_ANSWER = {
+  priorPeriodTradeCarriedOn: siteText(
+    "ch.ct600.prior-period-trade-carried-on-needed",
+    "Say whether the company carried on the trade in the previous period",
+  ),
+  priorPeriodTradeInUk: siteText(
+    "ch.ct600.prior-period-trade-in-uk-needed",
+    "Say whether any of the trade was carried on in the UK in the previous period",
+  ),
   lossBroughtForwardSinceApril2017: siteText(
     "ch.ct600.loss-since-april-2017-needed",
     "Say whether the period that made the loss in box 285 began on or after 1 April 2017",
@@ -248,10 +265,38 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       label: siteText("ch.ct600.prior-period-start", "First day of the previous period"),
       hint: siteText(
         "ch.ct600.prior-period-start-hint",
-        "Needed only to carry a loss back. Submit fills in the day 12 months before this period starts. Change it when the last return covered less than 12 months. When you file two returns, this and the next four boxes are for return 1 alone, because return 2's loss goes back to return 1.",
+        "Needed only to carry a loss back. Submit fills in the day 12 months before this period starts. Change it when the last return covered less than 12 months. When you file two returns, this and the next six answers are for return 1 alone, because return 2's loss goes back to return 1.",
       ),
       reference: "Box 30 of the previous return",
       termSource: guideUrl("and-35-period-of-the-return"),
+    },
+    {
+      id: "priorPeriodTradeCarriedOn",
+      section: "reliefs",
+      figure: "priorPeriodTradeCarriedOn",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText("ch.ct600.prior-period-trade-carried-on", "Did the company carry on the same trade in the previous period?"),
+      hint: siteText(
+        "ch.ct600.prior-period-trade-carried-on-hint",
+        "A loss goes back only to a period in which the company carried on the trade that made it (Corporation Tax Act 2010, section 37(6)).",
+      ),
+      reference: "Boxes 275 and 280 of the previous period's return",
+      termSource: guideUrl("amounts-carried-back-from-later-accounting-periods"),
+    },
+    {
+      id: "priorPeriodTradeInUk",
+      section: "reliefs",
+      figure: "priorPeriodTradeInUk",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText("ch.ct600.prior-period-trade-in-uk", "Was any of the trade carried on in the UK in the previous period?"),
+      hint: siteText(
+        "ch.ct600.prior-period-trade-in-uk-hint",
+        "Answer No only when the whole trade was carried on outside the UK in that period. A loss does not go back to such a period (Corporation Tax Act 2010, section 37(6)).",
+      ),
+      reference: "Boxes 275 and 280 of the previous period's return",
+      termSource: guideUrl("amounts-carried-back-from-later-accounting-periods"),
     },
     {
       id: "priorPeriodProfitsBeforeDonations",

@@ -19,7 +19,7 @@ import {
   dropBook,
   completeTheAnswersTheBookLeaves,
 } from "./companyTaxReturnForm.js";
-import { reachReview, workedBoxPounds } from "./companyTaxReturnSteps.js";
+import { answerTradeOfPreviousPeriod, reachReview, workedBoxPounds } from "./companyTaxReturnSteps.js";
 
 test.describe("File Company Tax Return entry form", () => {
   // A loss of £9,000 beside interest of £3,600. The interest takes the first part of the claim, the previous period's profits of
@@ -39,6 +39,7 @@ test.describe("File Company Tax Return entry form", () => {
     await completeTheAnswersTheBookLeaves(page);
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("3000");
     await expect(page.locator("#lossCarriedBack")).toHaveValue("3000");
     await page.locator("#previewBtn").click();

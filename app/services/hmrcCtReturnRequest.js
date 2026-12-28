@@ -55,6 +55,8 @@ const FIGURES_FIELDS = [
   "lossBroughtForwardOutsideUk",
   "lossCarriedBack",
   "priorPeriodStart",
+  "priorPeriodTradeCarriedOn",
+  "priorPeriodTradeInUk",
   "priorPeriodProfitsBeforeDonations",
   "priorPeriodDonations",
   "priorPeriodAssociatedCompanies",

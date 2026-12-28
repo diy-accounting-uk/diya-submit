@@ -135,6 +135,8 @@ describe("splitLongPeriodFigures", () => {
       longFigures({
         lossesBroughtForward: 700,
         priorPeriodStart: "2024-01-01",
+        priorPeriodTradeCarriedOn: true,
+        priorPeriodTradeInUk: true,
         priorPeriodProfitsBeforeDonations: 3000,
         priorPeriodDonations: 100,
         priorPeriodAssociatedCompanies: 3,
@@ -144,6 +146,8 @@ describe("splitLongPeriodFigures", () => {
     expect(first).toMatchObject({
       lossesBroughtForward: 700,
       priorPeriodStart: "2024-01-01",
+      priorPeriodTradeCarriedOn: true,
+      priorPeriodTradeInUk: true,
       priorPeriodProfitsBeforeDonations: 3000,
       priorPeriodDonations: 100,
       priorPeriodAssociatedCompanies: 3,
@@ -152,6 +156,8 @@ describe("splitLongPeriodFigures", () => {
     expect(second.lossesBroughtForward).toBeUndefined();
     for (const field of [
       "priorPeriodStart",
+      "priorPeriodTradeCarriedOn",
+      "priorPeriodTradeInUk",
       "priorPeriodProfitsBeforeDonations",
       "priorPeriodDonations",
       "priorPeriodAssociatedCompanies",
@@ -396,6 +402,27 @@ describe("deriveLongPeriodReturns, losses between the two returns", () => {
     expect(first.boxes[440]).toBe(15383);
     expect(withoutClaim.boxes[440] - first.boxes[440]).toBeCloseTo(3890.46, 2);
     expect(second.carryBack.taxRepayable).toBe(3890.46);
+  });
+
+  test("the own working of return 1's tax is compared with the claim in, and not with the tax before it", () => {
+    const withOwn = (own) => {
+      const figures = lossInSecondReturn(14681);
+      figures.accountingPeriods[0] = { ...figures.accountingPeriods[0], ownCorporationTax: own };
+      return figures;
+    };
+    expect(deriveBoth(withOwn(15383))[0].boxes[440]).toBe(15383);
+    const error = refusal(() => deriveBoth(withOwn(19273.46)));
+    expect(error.message).toBe("The return's Corporation Tax 15383.00 disagrees with your own working's 19273.46");
+    expect(error).toMatchObject({ field: "ownCorporationTax", part: 1 });
+  });
+
+  test("the own working of return 1's tax is compared when no loss is carried back, and a refusal names its return", () => {
+    const figures = longFigures();
+    figures.accountingPeriods[0].ownCorporationTax = 1;
+    expect(refusal(() => deriveBoth(figures))).toMatchObject({ field: "ownCorporationTax", part: 1 });
+    figures.accountingPeriods[0].ownCorporationTax = 19273.46;
+    figures.accountingPeriods[1].ownCorporationTax = 1;
+    expect(refusal(() => deriveBoth(figures))).toMatchObject({ field: "ownCorporationTax", part: 2 });
   });
 
   // Return 1's profits are 73,000 and return 2's loss of 50,000 leaves 23,000, which is taxed 4,370 at 19%.

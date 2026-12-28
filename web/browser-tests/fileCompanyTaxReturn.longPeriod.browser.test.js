@@ -17,6 +17,7 @@ import {
   longSubmission,
   reachLongReview,
   sendBoth,
+  workedBoxPounds,
 } from "./companyTaxReturnSteps.js";
 
 test.describe("File Company Tax Return entry form", () => {
@@ -193,6 +194,31 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#review-return-1 #reviewCarryBack")).toHaveCount(0);
     await expect(page.locator("#review-return-2 #reviewCarryBackAp2")).toContainText("takes off return 1");
     await expect(page.locator("#review-return-2 #review-line-adjustedProfitAp2")).toContainText("Adjusted trading loss (box 780)");
+  });
+
+  test("an own working of return 1's tax that agrees with the claim in it is not refused, and one from before the claim is", async ({
+    page,
+  }) => {
+    await openForm(page);
+    await typeLongForm(page);
+    const beforeClaim = await workedBoxPounds(page, 440);
+    await openFoldsAround(page, "annualInvestmentAllowanceAp2");
+    await page.locator("#annualInvestmentAllowanceAp2").fill("40000");
+    await openFoldsAround(page, "claimLossCarriedBackAp2");
+    await page.locator("#claimLossCarriedBackAp2").check();
+    await expect.poll(() => workedBoxPounds(page, 440)).toBeLessThan(beforeClaim);
+    const withClaim = await workedBoxPounds(page, 440);
+    const own = page.locator("#ownCorporationTax");
+    const refusal = page.locator("#ownCorporationTax-error");
+    await openFoldsAround(page, "ownCorporationTax");
+    await own.fill(String(beforeClaim));
+    await own.blur();
+    await expect(refusal).toContainText("disagrees with your own working");
+    await own.fill(String(withClaim));
+    await own.blur();
+    await expect(refusal).toHaveCount(0);
+    await page.locator("#previewBtn").click();
+    await expect(page.locator("#previewView")).toBeVisible();
   });
 
   test("a box that holds no amount shows its answer in the worked tax, and never as pounds", async ({ page }) => {

@@ -29,6 +29,8 @@ export const LOCKED_LONG_FIELDS = [
   "lossOutsideUk",
   "lossesBroughtForward",
   "priorPeriodStart",
+  "priorPeriodTradeCarriedOn",
+  "priorPeriodTradeInUk",
   "priorPeriodProfitsBeforeDonations",
   "priorPeriodDonations",
   "priorPeriodAssociatedCompanies",
