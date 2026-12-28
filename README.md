@@ -131,7 +131,7 @@ Your HMRC Government Gateway credentials are never stored by this application. A
 ## npm scripts
 
 <!-- scripts-table:start -->
-416 scripts in package.json. A group is the text before the first colon; a name below follows it.
+417 scripts in package.json. A group is the text before the first colon; a name below follows it.
 
 | Group | Scripts | Names |
 |-------|---------|-------|
@@ -155,6 +155,7 @@ Your HMRC Government Gateway credentials are never stored by this application. A
 | `npm run filing-descriptions:` | 2 | `refresh` `check` |
 | `npm run ga4:` | 2 | `sync` `bigquery-sync` |
 | `npm run google:` | 2 | `reconsent` `inventory` |
+| `npm run marketing:` | 2 | `build` `earnings-screenshot` |
 | `npm run mcp:` | 2 | `vat-sandbox-proof` `accounts-test-service-proof` |
 | `npm run searchconsole:` | 2 | `sync` `report` |
 | `npm run server:` | 2 | `server` `simulator` |
@@ -173,7 +174,6 @@ Your HMRC Government Gateway credentials are never stored by this application. A
 | `npm run lint:` | 1 | `workflows` |
 | `npm run linting:` | 1 | `linting` |
 | `npm run linting-fix:` | 1 | `linting-fix` |
-| `npm run marketing:` | 1 | `build` |
 | `npm run playwright:` | 1 | `install` |
 | `npm run prepare:` | 1 | `prepare` |
 | `npm run pretest:` | 1 | `pretest` |
