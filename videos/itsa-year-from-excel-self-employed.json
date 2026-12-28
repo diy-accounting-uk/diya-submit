@@ -86,8 +86,8 @@
           "action": "sheetCell",
           "cell": "Mar!A5",
           "caption": "Recorded on a local simulator of HMRC. The Sales workbook has one sheet a month.",
-          "headline": "The year's last month",
-          "keyWord": "month",
+          "headline": "The last monthly sheet",
+          "keyWord": "sheet",
           "instruction": "Open Sales.xlsx from the Self Employed package and choose the Mar sheet.",
           "crop": {
             "cells": "Mar!A1:G8"
@@ -97,7 +97,7 @@
           "action": "sheetType",
           "text": "15/03/2026",
           "then": "Tab",
-          "caption": "March is the year's last month. Enter the year's last sale: the date,",
+          "caption": "Mar is the last monthly sheet. Enter the last sale: the date,",
           "headline": "Date of the sale",
           "keyWord": "date",
           "instruction": "Enter the date of the sale in the first empty row of the month's sheet.",
@@ -601,7 +601,13 @@
         {
           "action": "sheetZoom",
           "percent": 120
-        }
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Schedule!B120",
+          "note": "A cell far below, so that the next move scrolls up and leaves row 59 at the top."
+        },
+        { "action": "sheetCell", "cell": "Schedule!B59" }
       ]
     },
     {
@@ -664,10 +670,10 @@
         {
           "action": "sheetPoint",
           "cell": "Schedule!Q67",
-          "caption": "The Annual Investment Allowance claims the whole £375 this year.",
+          "caption": "Annual Invest Allow shows 100%, so First Year Allowance is the whole £375.",
           "headline": "Allowance: £375",
           "keyWord": "Allowance",
-          "instruction": "Read the Annual Investment Allowance column for the equipment.",
+          "instruction": "Read the Annual Invest Allow column, 100%, then the First Year Allowance column, £375.",
           "crop": {
             "cells": "Schedule!A59:Q72"
           }
@@ -698,7 +704,15 @@
         {
           "action": "sheetZoom",
           "percent": 120
-        }
+        },
+        {
+          "action": "sheetCell",
+          "cell": "SE Full!C136",
+          "dwellMs": 1500,
+          "note": "To box 49, far below it, then back to its heading, which leaves box 49 near the top. A move down can stop short of the cell."
+        },
+        { "action": "sheetCell", "cell": "SE Full!C190", "dwellMs": 1500 },
+        { "action": "sheetCell", "cell": "SE Full!A131", "dwellMs": 1500 }
       ]
     },
     {
@@ -847,7 +861,7 @@
         },
         {
           "action": "await",
-          "until": "#businessPickerResults",
+          "until": "#yearToDateRows tr",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
           "caption": "The simulator of HMRC answers with the businesses behind this Self Assessment.",
@@ -1120,9 +1134,9 @@
           "action": "point",
           "target": "#checkPage .review-table",
           "dwellMs": 900,
-          "caption": "The year's figures, and where in your records each came from.",
-          "headline": "The year's figures",
-          "keyWord": "figures",
+          "caption": "The year's allowance, and where in your records it came from.",
+          "headline": "Your £375 allowance",
+          "keyWord": "allowance",
           "instruction": "Check each figure and each claim."
         },
         {
@@ -1318,10 +1332,10 @@
           "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The same disclaimer, and the business the simulator counted.",
+          "caption": "The same disclaimer.",
           "headline": "Same disclaimer",
           "keyWord": "disclaimer",
-          "instruction": "Read the disclaimer again and the businesses HMRC counted in the calculation."
+          "instruction": "Read the disclaimer again."
         },
         {
           "action": "scroll",
@@ -1330,7 +1344,11 @@
         {
           "action": "point",
           "target": "#businessesList",
-          "dwellMs": 600
+          "dwellMs": 600,
+          "caption": "And the business the simulator counted.",
+          "headline": "The business counted",
+          "keyWord": "business",
+          "instruction": "Read the businesses HMRC counted in the calculation."
         },
         {
           "action": "click",
