@@ -2,12 +2,12 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 // web/browser-tests/formPagesAtEachWidth.browser.test.js
-// Six pages as a reader meets them, in English and Welsh, from a wide screen to a narrow phone: a check box beside
+// Seven pages as a reader meets them, in English and Welsh, from a wide screen to a narrow phone: a check box beside
 // its words, a refusal in words, the whole name of a filing, one style for a copy's side headings, and no label alone.
 
 import { test, expect } from "@playwright/test";
 import path from "path";
-import { registerCompany } from "@app/http-simulator/fixtures/register.js";
+import { registerCompany, TEST_EMAIL_DOMAIN } from "@app/http-simulator/fixtures/register.js";
 import { HMRC_SCOPE } from "./itsaSentRequests.js";
 import { serveRealSite, SITE_ORIGIN } from "./serveRealSite.js";
 import { recordScreenshotPath, pageScrollsSideways } from "./submissionRecordAssets.js";
@@ -16,6 +16,7 @@ const AXE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const WIDTHS = [1440, 1280, 390, 320];
 const COMPANY = registerCompany("00000001");
+const LONG_EMAIL = `company.secretary.and.accounts@${TEST_EMAIL_DOMAIN}`;
 const GRANT_ID = "0a1b2c3d-0a1b-4a1b-8a1b-0a1b2c3d4e5f";
 const CALCULATION_ID = "4557ecb5-fd32-48cc-81f5-e6acd1099f3c";
 const PASS = { bundleId: "resident-pro", allocated: true, tokensGranted: 100, tokensRemaining: 100 };
@@ -63,6 +64,9 @@ const ANSWERS = {
     jurisdiction: "england-wales",
   },
   [`/api/v1/companies-house/company/${COMPANY.number}/registered-office-address`]: ADDRESS,
+  [`/api/v1/companies-house/company/${COMPANY.number}/registered-email-address/eligibility`]: {
+    eligibilityStatusCode: "COMPANY_VALID_FOR_SERVICE",
+  },
   "/api/v1/companies-house/transaction": { transactionId: "transaction-1", status: "open" },
   "/api/v1/hmrc/itsa/calculation": CALCULATION,
   "/api/v1/hmrc/itsa/final-declaration": { receiptId: "2026-10-24T13:20:05.123Z-receipt", correlationId: "corr-1" },
@@ -118,6 +122,9 @@ const WORDS = {
     postcode: "Postcode: Companies House does not take LS12 3A as a postcode. Check it, then start a new filing.",
     changed: "The current address you looked up: the address on the register changed after you looked it up. Start a new filing to see it.",
     unknown: "Premises: premises-not-served",
+    email: `New registered email address: Companies House does not take ${LONG_EMAIL} as the registered email address. Check it, then start a new filing.`,
+    statement:
+      "The appropriate email address statement: Companies House does not take the statement. Start a new filing and confirm it again.",
     refused: "Companies House refused an answer. The result below names it.",
     filings: [
       "Accounts filed at Companies House, 1 April 2025 to 31 March 2026, filed 26 December 2026",
@@ -129,6 +136,9 @@ const WORDS = {
     postcode: "Cod post: nid yw Tŷ’r Cwmnïau yn derbyn LS12 3A fel cod post. Gwiriwch ef, yna dechreuwch ffeilio newydd.",
     changed: /newidiodd y cyfeiriad ar y gofrestr ar ôl i chi chwilio amdano\. Dechreuwch ffeilio newydd i’w weld\.$/,
     unknown: /: premises-not-served$/,
+    email: `Cyfeiriad e-bost cofrestredig newydd: nid yw Tŷ’r Cwmnïau yn derbyn ${LONG_EMAIL} fel y cyfeiriad e-bost cofrestredig. Gwiriwch ef, yna dechreuwch ffeilio newydd.`,
+    statement:
+      "Y datganiad cyfeiriad e-bost priodol: nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.",
     refused: "Gwrthododd Tŷ’r Cwmnïau un o’ch atebion. Mae’r canlyniad isod yn ei enwi.",
     filings: [/1 Ebrill 2025.*31 Mawrth 2026.*26 Rhagfyr 2026/, /1 Ebrill 2024.*31 Mawrth 2025.*30 Tachwedd 2025/],
     declared: null,
@@ -206,6 +216,44 @@ for (const language of ["en", "cy"]) {
     await expect(page.locator("#failureDetail")).toContainText(words.refused);
     await atEachWidth(page, `office-refused-${language}`, page.locator("#resultView"), async () => {
       await expect(page.locator("#validationErrors")).toBeInViewport();
+    });
+  });
+
+  test(`a refused registered email address says why in words, ${language}`, async ({ page }) => {
+    await openPage(page, "companies-house/changeRegisteredEmail.html", language);
+    await page.route("**/api/v1/companies-house/transaction/transaction-1", (route) =>
+      route.fulfill({
+        status: 422,
+        json: {
+          isValid: false,
+          errors: [
+            { type: "ch:validation", error: "a-code-of-companies-house", location: "$.registered_email_address" },
+            { type: "ch:validation", error: "another_code", location: "$.accept_appropriate_email_address_statement" },
+            { type: "ch:service", error: "a-code-about-no-field" },
+          ],
+        },
+      }),
+    );
+    await page.evaluate(
+      ([number, grantId]) => {
+        sessionStorage.setItem("companiesHouseGrantId", grantId);
+        sessionStorage.setItem("companiesHouseTokenExpiresAt", String(Date.now() + 3_600_000));
+        sessionStorage.setItem("companiesHouseTokenScope", window.companiesHouseScope(number, "registered-email-address"));
+      },
+      [COMPANY.number, GRANT_ID],
+    );
+    await page.locator("#companyNumber").fill(COMPANY.number);
+    await page.locator("#companyLookupBtn").click();
+    await page.locator("#registeredEmailAddress").fill(LONG_EMAIL);
+    await page.locator("#acceptEmailStatement").check();
+    await page.locator("#continueBtn").click();
+    await page.locator("#submitFilingBtn").click();
+    await expect(page.locator("#validationErrors p")).toHaveText([words.email, words.statement, "a-code-about-no-field"]);
+    await expect(page.locator("#failureDetail")).toContainText(words.refused);
+    await atEachWidth(page, `email-refused-${language}`, page.locator("#resultView"), async (width) => {
+      const reasons = page.locator("#validationErrors");
+      await expect(reasons).toBeInViewport();
+      expect(await reasons.evaluate((node) => node.scrollWidth - node.clientWidth), `the reasons fit at ${width}`).toBe(0);
     });
   });
 

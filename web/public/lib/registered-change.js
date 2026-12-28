@@ -119,15 +119,49 @@ function fieldLabels(form) {
   };
 }
 
+const OFFICE_REFUSALS = {
+  "postal-code-invalid": ({ postalCode }) =>
+    siteText("ch.office.refused-postcode", "Companies House does not take {postcode} as a postcode. Check it, then start a new filing.", {
+      postcode: postalCode,
+    }),
+  "etag-mismatch": () =>
+    siteText(
+      "ch.office.refused-address-changed",
+      "the address on the register changed after you looked it up. Start a new filing to see it.",
+    ),
+};
+
+// Companies House's reference for this filing lists no codes, so the field that a code is about gives the words.
+const EMAIL_REFUSALS = {
+  registered_email_address: ({ registeredEmailAddress }) =>
+    siteText(
+      "ch.email.refused-address",
+      "Companies House does not take {email} as the registered email address. Check it, then start a new filing.",
+      { email: registeredEmailAddress },
+    ),
+  accept_appropriate_email_address_statement: () =>
+    siteText("ch.email.refused-statement", "Companies House does not take the statement. Start a new filing and confirm it again."),
+};
+
+// A code is one word, such as "postal-code-invalid"; a sentence has spaces.
+const isCode = (error) => !/\s/.test(error);
+
+// The words for a code that Companies House gave as its reason. A reason with no words here shows as it came.
+function refusalReason(form, error, field, filing) {
+  const words = form === "office" ? OFFICE_REFUSALS[error] : isCode(error) && EMAIL_REFUSALS[field];
+  return words ? words(filing) : error;
+}
+
 /**
- * One line of a validation error Companies House answered: the field's label and the error. The
- * location is a JSON path ("$.postal_code"); a field the page has no label for shows the error alone.
+ * One line of a validation error Companies House answered: the field's label and the reason in words. The
+ * location is a JSON path ("$.postal_code"); a field the page has no label for shows the reason alone.
  * @param {"office"|"email"} form
  * @param {{error?: string, location?: string}} entry
+ * @param {{postalCode?: string, registeredEmailAddress?: string}} filing - the answers that were sent
  */
-export function validationErrorText(form, entry) {
-  const error = entry.error || siteText("ch.change.invalid-value", "invalid value");
+export function validationErrorText(form, entry, filing) {
   const key = String(entry.location ?? "").replace(/^\$\./, "");
+  const error = entry.error ? refusalReason(form, entry.error, key, filing) : siteText("ch.change.invalid-value", "invalid value");
   const label = fieldLabels(form)[key];
   return label ? siteText("ch.change.field-error", "{label}: {error}", { label, error }) : error;
 }

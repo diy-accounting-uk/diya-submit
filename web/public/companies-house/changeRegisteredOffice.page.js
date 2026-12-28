@@ -284,30 +284,10 @@ async function renderFilingRecord(transaction) {
   document.getElementById("filingRecord").replaceChildren(...parsed.body.childNodes);
 }
 
-// Companies House names a reason by a code. A code with no words here shows as Companies House gave it.
-function refusalReason(code) {
-  if (code === "postal-code-invalid") {
-    return window.siteText(
-      "ch.office.refused-postcode",
-      "Companies House does not take {postcode} as a postcode. Check it, then start a new filing.",
-      { postcode: filing.postalCode },
-    );
-  }
-  if (code === "etag-mismatch") {
-    return window.siteText(
-      "ch.office.refused-address-changed",
-      "the address on the register changed after you looked it up. Start a new filing to see it.",
-    );
-  }
-  return code;
-}
-
 function renderValidationErrors(errors, validationErrorText) {
   const container = document.getElementById("validationErrors");
   container.style.display = "block";
-  container.replaceChildren(
-    ...(errors || []).map((entry) => paragraph(validationErrorText("office", { ...entry, error: refusalReason(entry.error) }))),
-  );
+  container.replaceChildren(...(errors || []).map((entry) => paragraph(validationErrorText("office", entry, filing))));
 }
 
 function redirectToAuthorise(scope) {

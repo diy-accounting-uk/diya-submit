@@ -2378,6 +2378,9 @@ window.WELSH_TEXT = {
   "ch.email.not-on-register": "Nid yw rhif y cwmni hwnnw ar y gofrestr.",
   "ch.email.record-new-address": "Cyfeiriad e-bost cofrestredig newydd",
   "ch.email.record-title": "Newid cyfeiriad e-bost cofrestredig",
+  "ch.email.refused-address":
+    "nid yw Tŷ’r Cwmnïau yn derbyn {email} fel y cyfeiriad e-bost cofrestredig. Gwiriwch ef, yna dechreuwch ffeilio newydd.",
+  "ch.email.refused-statement": "nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.",
   "ch.email.statement-field": "Y datganiad cyfeiriad e-bost priodol",
   "ch.email.statement-hint":
     "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni.",

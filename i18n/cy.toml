@@ -41478,3 +41478,11 @@ cy = '''Cyfeirnod y tâl {reference} yw rhif CThEF ar gyfer y swm y mae’r Ffur
 [strings."ch.failure-company-kind"]
 hash = "787b15ffc688"
 cy = '''Nid yw Tŷ’r Cwmnïau yn derbyn y ffeilio hwn gan feddalwedd ar gyfer y math o gwmni yw {number}. Ni anfonwyd dim, ac ni ddefnyddiwyd credyd.'''
+
+[strings."ch.email.refused-address"]
+hash = "ddd091c869cd"
+cy = '''nid yw Tŷ’r Cwmnïau yn derbyn {email} fel y cyfeiriad e-bost cofrestredig. Gwiriwch ef, yna dechreuwch ffeilio newydd.'''
+
+[strings."ch.email.refused-statement"]
+hash = "f1875bd48198"
+cy = '''nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.'''
