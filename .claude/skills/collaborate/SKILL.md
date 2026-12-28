@@ -41,8 +41,8 @@ each message needs the operator's approval (operator, 2026-11-17).
 Run the checks in one Bash call from the repository root:
 
 ```bash
-node --version; java -version 2>&1 | head -1; test -d node_modules && echo node_modules ok
-ls -d ~/.cache/ms-playwright/chromium-* 2>/dev/null || echo "no playwright chromium"; echo "CHROME_PATH=${CHROME_PATH:-}"
+node --version; java -version 2>&1 | grep " version "; test -d node_modules && echo node_modules ok
+ls -d "${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"/chromium-* 2>/dev/null || echo "no playwright chromium"; echo "CHROME_PATH=${CHROME_PATH:-}"
 echo "BASH_DEFAULT_TIMEOUT_MS=${BASH_DEFAULT_TIMEOUT_MS:-unset} BASH_MAX_TIMEOUT_MS=${BASH_MAX_TIMEOUT_MS:-unset}"
 git remote get-url origin; git log -1 --oneline origin/main
 age --version; aws --version
