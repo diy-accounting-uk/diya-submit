@@ -8587,363 +8587,718 @@
           "step": 0,
           "headline": "File a property quarter",
           "caption": "File a landlord's quarterly update on this form.",
-          "instruction": "Choose Go to file a UK property update on the Self Assessment dashboard."
+          "instruction": "Choose Go to file a UK property update on the Self Assessment dashboard.",
+          "startSeconds": 21,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-0-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 2,
           "headline": "Your NI number",
           "caption": "Your National Insurance number.",
-          "instruction": "Enter your National Insurance number."
+          "instruction": "Enter your National Insurance number.",
+          "startSeconds": 33,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-2-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 3,
           "headline": "The property ID",
           "caption": "The property business's ID.",
-          "instruction": "Enter the property business ID in Business ID."
+          "instruction": "Enter the property business ID in Business ID.",
+          "startSeconds": 39,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-3-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 4,
           "headline": "The year and quarter",
           "caption": "Then the tax year and the quarter's dates.",
-          "instruction": "Choose the tax year, then enter the period start and end dates."
+          "instruction": "Choose the tax year, then enter the period start and end dates.",
+          "startSeconds": 44,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-4-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 7,
           "headline": "Load your records",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
-          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here.",
+          "startSeconds": 53,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-7-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 9,
           "headline": "Filled from your records",
           "caption": "The rent and the expenses fill from the book.",
-          "instruction": "Read the status line that says the figures are filled from your book."
+          "instruction": "Read the status line that says the figures are filled from your book.",
+          "startSeconds": 64,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-9-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 10,
           "headline": "Rent from the book",
           "caption": "The rent for the year so far. You type no figure here.",
-          "instruction": "Check the rental income against your records."
+          "instruction": "Check the rental income against your records.",
+          "startSeconds": 70,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-10-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 516,
+          "fullWidth": 1000,
+          "fullHeight": 1078
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 11,
           "headline": "Expenses from the book",
           "caption": "Repairs and the agent's fees come from the same book.",
-          "instruction": "Check each expense against your records."
+          "instruction": "Check each expense against your records.",
+          "startSeconds": 78,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-11-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-11.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 13,
           "headline": "Check before you file",
           "caption": "Press File quarterly update to check it first.",
-          "instruction": "Choose File quarterly update. The check page opens."
+          "instruction": "Choose File quarterly update. The check page opens.",
+          "startSeconds": 86,
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-11.webp",
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 16,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it."
+          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
+          "startSeconds": 96,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-16-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 17,
           "headline": "Where each figure came from",
           "caption": "Each figure names the account it came from.",
-          "instruction": "Check each figure and the account that it came from."
+          "instruction": "Check each figure and the account that it came from.",
+          "startSeconds": 103,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-17-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-17.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 18,
           "headline": "Confirm the figures",
           "caption": "Confirm that the figures match your records.",
-          "instruction": "Tick the box to confirm that the figures match your records."
+          "instruction": "Tick the box to confirm that the figures match your records.",
+          "startSeconds": 110,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-18-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 19,
           "headline": "File the quarter",
           "caption": "File it. The first time, HMRC asks you to give permission.",
-          "instruction": "Choose File quarterly update. The first filing sends you to HMRC to give permission."
+          "instruction": "Choose File quarterly update. The first filing sends you to HMRC to give permission.",
+          "startSeconds": 117,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-19-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-19.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 216,
+          "fullWidth": 1600,
+          "fullHeight": 722
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 21,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the quarterly update.",
-          "instruction": "Read the result to check that HMRC accepted the quarterly update."
+          "instruction": "Read the result to check that HMRC accepted the quarterly update.",
+          "startSeconds": 153,
+          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-21-thumb.webp",
+          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-21.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "list-quarters",
           "step": 0,
           "headline": "What's filed so far",
           "caption": "Check what you've already told HMRC for this property.",
-          "instruction": "Choose Go to period summaries to list what is filed for a property."
+          "instruction": "Choose Go to period summaries to list what is filed for a property.",
+          "startSeconds": 164,
+          "thumb": "videos/itsa-uk-property-year/list-quarters-0-thumb.webp",
+          "full": "videos/itsa-uk-property-year/list-quarters-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 476,
+          "fullWidth": 1000,
+          "fullHeight": 990
         },
         {
           "scene": "list-quarters",
           "step": 3,
           "headline": "One running total",
           "caption": "This tax year reports one running total, not a list of quarters.",
-          "instruction": "Read the hint that this tax year has one running total, not a list of quarters."
+          "instruction": "Read the hint that this tax year has one running total, not a list of quarters.",
+          "startSeconds": 176,
+          "thumb": "videos/itsa-uk-property-year/list-quarters-3-thumb.webp",
+          "full": "videos/itsa-uk-property-year/list-quarters-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 476,
+          "fullWidth": 1000,
+          "fullHeight": 990
         },
         {
           "scene": "list-quarters",
           "step": 5,
           "headline": "Ask HMRC for the total",
           "caption": "Ask HMRC for the current total.",
-          "instruction": "Choose List period summaries to ask HMRC for the total it holds this year."
+          "instruction": "Choose List period summaries to ask HMRC for the total it holds this year.",
+          "startSeconds": 184,
+          "thumb": "videos/itsa-uk-property-year/list-quarters-5-thumb.webp",
+          "full": "videos/itsa-uk-property-year/list-quarters-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 508,
+          "fullWidth": 1000,
+          "fullHeight": 1058
         },
         {
           "scene": "list-quarters",
           "step": 7,
           "headline": "The sandbox's sample figures",
           "caption": "HMRC's sandbox answers with sample figures, not the ones just filed.",
-          "instruction": "Read the year-to-date total in the results table."
+          "instruction": "Read the year-to-date total in the results table.",
+          "startSeconds": 196,
+          "thumb": "videos/itsa-uk-property-year/list-quarters-7-thumb.webp",
+          "full": "videos/itsa-uk-property-year/list-quarters-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "view-quarter",
           "headline": "Open it",
           "caption": "Retrieve it from HMRC. The same sample in full: the income, then the expenses.",
-          "instruction": "Choose Retrieve period summary, then read the rental income, other income and repairs for the year to date."
+          "instruction": "Choose Retrieve period summary, then read the rental income, other income and repairs for the year to date.",
+          "startSeconds": 207,
+          "thumb": "videos/itsa-uk-property-year/view-quarter-thumb.webp",
+          "full": "videos/itsa-uk-property-year/view-quarter.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "amend-quarter",
           "step": 0,
           "headline": "Correct your records first",
           "caption": "A repair was left out. Correct the book first, then send the update again.",
-          "instruction": "Add the missing cost to your DIYA-GL book, then choose Go to amend a period summary."
+          "instruction": "Add the missing cost to your DIYA-GL book, then choose Go to amend a period summary.",
+          "startSeconds": 237,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-0-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1046
         },
         {
           "scene": "amend-quarter",
           "step": 4,
           "headline": "See what HMRC holds",
           "caption": "Load what HMRC holds now. In the sandbox it is the same sample.",
-          "instruction": "Choose Load current total from HMRC."
+          "instruction": "Choose Load current total from HMRC.",
+          "startSeconds": 252,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-4-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 486,
+          "fullWidth": 1000,
+          "fullHeight": 1012
         },
         {
           "scene": "amend-quarter",
           "step": 6,
           "headline": "Clear the sample's two boxes",
           "caption": "The sample fills two boxes that this landlord does not use. Clear both.",
-          "instruction": "Clear any amount in the two boxes that you type and that is not your own claim."
+          "instruction": "Clear any amount in the two boxes that you type and that is not your own claim.",
+          "startSeconds": 264,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-6-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 388,
+          "fullWidth": 1600,
+          "fullHeight": 1294
         },
         {
           "scene": "amend-quarter",
           "step": 10,
           "headline": "Load the corrected book",
           "caption": "Drop the corrected book on the form.",
-          "instruction": "Drop the corrected DIYA-GL book on the box that says Drop a file here."
+          "instruction": "Drop the corrected DIYA-GL book on the box that says Drop a file here.",
+          "startSeconds": 279,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-10-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         },
         {
           "scene": "amend-quarter",
           "step": 12,
           "headline": "The repair is in",
           "caption": "Repairs now hold the £85 gutter repair, £535.25 for the year so far.",
-          "instruction": "Check that the figure you corrected is right for the year so far."
+          "instruction": "Check that the figure you corrected is right for the year so far.",
+          "startSeconds": 287,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-12-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-12.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 384,
+          "fullWidth": 1000,
+          "fullHeight": 800
         },
         {
           "scene": "amend-quarter",
           "step": 13,
           "headline": "Check the change",
           "caption": "Press Amend period summary to check the change.",
-          "instruction": "Choose Amend period summary. The check page opens."
+          "instruction": "Choose Amend period summary. The check page opens.",
+          "startSeconds": 299,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-13-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-13.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1000,
+          "fullHeight": 830
         },
         {
           "scene": "amend-quarter",
           "step": 16,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it."
+          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
+          "startSeconds": 309,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-16-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "amend-quarter",
           "step": 17,
           "headline": "The corrected figures",
           "caption": "The corrected figures, with the account behind each.",
-          "instruction": "Check each corrected figure."
+          "instruction": "Check each corrected figure.",
+          "startSeconds": 316,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-17-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-17.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "amend-quarter",
           "step": 18,
           "headline": "Confirm the change",
           "caption": "Confirm that these replace the figures you sent before.",
-          "instruction": "Tick the box to confirm that the corrected figures replace the ones you sent before."
+          "instruction": "Tick the box to confirm that the corrected figures replace the ones you sent before.",
+          "startSeconds": 324,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-18-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "amend-quarter",
           "step": 19,
           "headline": "Send the correction",
           "caption": "Send the correction to HMRC.",
-          "instruction": "Choose File amendment."
+          "instruction": "Choose File amendment.",
+          "startSeconds": 331,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-19-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-19.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 378,
+          "fullWidth": 1600,
+          "fullHeight": 1264
         },
         {
           "scene": "amend-quarter",
           "step": 21,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the amendment.",
-          "instruction": "Read the result to check that HMRC accepted the amendment."
+          "instruction": "Read the result to check that HMRC accepted the amendment.",
+          "startSeconds": 343,
+          "thumb": "videos/itsa-uk-property-year/amend-quarter-21-thumb.webp",
+          "full": "videos/itsa-uk-property-year/amend-quarter-21.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 504,
+          "fullWidth": 1000,
+          "fullHeight": 1048
         },
         {
           "scene": "annual-submission",
           "step": 0,
           "headline": "The annual submission",
           "caption": "Year end starts with the annual submission: the year's adjustments and allowances.",
-          "instruction": "Choose Go to annual submission on the Self Assessment dashboard."
+          "instruction": "Choose Go to annual submission on the Self Assessment dashboard.",
+          "startSeconds": 351,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-0-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 442,
+          "fullWidth": 1000,
+          "fullHeight": 922
         },
         {
           "scene": "annual-submission",
           "step": 5,
           "headline": "Load the year so far",
           "caption": "Load what HMRC holds. It holds nothing yet for this year.",
-          "instruction": "Choose Load annual submission."
+          "instruction": "Choose Load annual submission.",
+          "startSeconds": 365,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-5-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 442,
+          "fullWidth": 1000,
+          "fullHeight": 922
         },
         {
           "scene": "annual-submission",
           "step": 8,
           "headline": "Allowances from your records",
           "caption": "The adjustments and allowances fill from the same book.",
-          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here.",
+          "startSeconds": 380,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-8-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "annual-submission",
           "step": 10,
           "headline": "The shop boiler's allowance",
           "caption": "The shop's boiler is claimed as an annual investment allowance. One in a home is not.",
-          "instruction": "Check the allowances against your records."
+          "instruction": "Check the allowances against your records.",
+          "startSeconds": 389,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-10-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "annual-submission",
           "step": 11,
           "headline": "Check the year",
           "caption": "Save it, and the check page opens.",
-          "instruction": "Choose Save annual submission. The check page opens."
+          "instruction": "Choose Save annual submission. The check page opens.",
+          "startSeconds": 399,
+          "full": "videos/itsa-uk-property-year/annual-submission-10.webp",
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "annual-submission",
           "step": 14,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it."
+          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
+          "startSeconds": 410,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-14-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-14.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 512,
+          "fullWidth": 1000,
+          "fullHeight": 1068
         },
         {
           "scene": "annual-submission",
           "step": 15,
           "headline": "The year's figures",
           "caption": "Each figure names its account. The two answers are the landlord's own.",
-          "instruction": "Check each adjustment and allowance, and the two answers that you gave."
+          "instruction": "Check each adjustment and allowance, and the two answers that you gave.",
+          "startSeconds": 417,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-15-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-15.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1048
         },
         {
           "scene": "annual-submission",
           "step": 16,
           "headline": "Confirm your claims",
           "caption": "Confirm the adjustments and claims you want to make.",
-          "instruction": "Tick the box to confirm your adjustments and claims."
+          "instruction": "Tick the box to confirm your adjustments and claims.",
+          "startSeconds": 426,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-16-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1048
         },
         {
           "scene": "annual-submission",
           "step": 17,
           "headline": "File the annual submission",
           "caption": "File the annual submission.",
-          "instruction": "Choose File annual submission."
+          "instruction": "Choose File annual submission.",
+          "startSeconds": 433,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-17-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-17.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1048
         },
         {
           "scene": "annual-submission",
           "step": 18,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the annual submission.",
-          "instruction": "Read the result to check that HMRC accepted the annual submission."
+          "instruction": "Read the result to check that HMRC accepted the annual submission.",
+          "startSeconds": 438,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-18-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "annual-submission",
           "step": 19,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date."
+          "instruction": "Read the record for its reference, its status and the date.",
+          "startSeconds": 451,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-19-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-19.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "annual-submission",
           "step": 21,
           "headline": "Keep this copy",
           "caption": "Every figure you claimed is on the record, ready to keep.",
-          "instruction": "Check every figure you claimed in the record and keep your copy."
+          "instruction": "Check every figure you claimed in the record and keep your copy.",
+          "startSeconds": 464,
+          "thumb": "videos/itsa-uk-property-year/annual-submission-21-thumb.webp",
+          "full": "videos/itsa-uk-property-year/annual-submission-21.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "adjustments",
           "step": 0,
           "headline": "The adjustment comes last",
           "caption": "Then HMRC's year-end summary. Adjust last: a later submission cancels it.",
-          "instruction": "Choose Go to year-end adjustments on the dashboard, then ask HMRC for a year-end summary of the quarters you filed."
+          "instruction": "Choose Go to year-end adjustments on the dashboard, then ask HMRC for a year-end summary of the quarters you filed.",
+          "startSeconds": 476,
+          "thumb": "videos/itsa-uk-property-year/adjustments-0-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 504,
+          "fullWidth": 1000,
+          "fullHeight": 1052
         },
         {
           "scene": "adjustments",
           "step": 7,
           "headline": "Ask for the summary",
           "caption": "Ask for the summary. HMRC's sandbox answers with a sample.",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated.",
+          "startSeconds": 500,
+          "thumb": "videos/itsa-uk-property-year/adjustments-7-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 474,
+          "fullWidth": 1000,
+          "fullHeight": 988
         },
         {
           "scene": "adjustments",
           "step": 9,
           "headline": "HMRC's sample figures",
           "caption": "These are HMRC's sample figures. Yours come from the quarters you filed.",
-          "instruction": "Read the rental income, expenses and net profit in HMRC's summary."
+          "instruction": "Read the rental income, expenses and net profit in HMRC's summary.",
+          "startSeconds": 528,
+          "thumb": "videos/itsa-uk-property-year/adjustments-9-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 502,
+          "fullWidth": 1000,
+          "fullHeight": 1046
         },
         {
           "scene": "adjustments",
           "step": 10,
           "headline": "Correct it in the book",
           "caption": "If HMRC's figure is wrong, correct it with a journal in your book, then drop the book here.",
-          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form."
+          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form.",
+          "startSeconds": 537,
+          "thumb": "videos/itsa-uk-property-year/adjustments-10-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "adjustments",
           "step": 12,
           "headline": "The change to HMRC's figure",
           "caption": "A deposit was counted as rent, so the change takes £200 off. The new figure is under it.",
-          "instruction": "Read the change and the new figure under it."
+          "instruction": "Read the change and the new figure under it.",
+          "startSeconds": 548,
+          "thumb": "videos/itsa-uk-property-year/adjustments-12-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-12.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "adjustments",
           "step": 13,
           "headline": "Check the adjustment",
           "caption": "Press Submit adjustment to check it first.",
-          "instruction": "Choose Submit adjustment. The check page opens."
+          "instruction": "Choose Submit adjustment. The check page opens.",
+          "startSeconds": 560,
+          "full": "videos/itsa-uk-property-year/adjustments-12.webp",
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "adjustments",
           "step": 16,
           "headline": "The change, once more",
           "caption": "The change to HMRC's figure, from the journal in your book.",
-          "instruction": "Check the change that HMRC adds to its figure."
+          "instruction": "Check the change that HMRC adds to its figure.",
+          "startSeconds": 570,
+          "thumb": "videos/itsa-uk-property-year/adjustments-16-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 394,
+          "fullWidth": 1000,
+          "fullHeight": 822
         },
         {
           "scene": "adjustments",
           "step": 17,
           "headline": "Confirm the change",
           "caption": "Confirm that the change matches your journals.",
-          "instruction": "Tick the box to confirm that the changes match the journals in your records."
+          "instruction": "Tick the box to confirm that the changes match the journals in your records.",
+          "startSeconds": 579,
+          "thumb": "videos/itsa-uk-property-year/adjustments-17-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-17.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 394,
+          "fullWidth": 1000,
+          "fullHeight": 822
         },
         {
           "scene": "adjustments",
           "step": 18,
           "headline": "File the adjustment",
           "caption": "File it. HMRC takes one adjustment to each summary.",
-          "instruction": "Choose File adjustment. HMRC takes one adjustment to each summary."
+          "instruction": "Choose File adjustment. HMRC takes one adjustment to each summary.",
+          "startSeconds": 586,
+          "thumb": "videos/itsa-uk-property-year/adjustments-18-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 296,
+          "fullWidth": 1600,
+          "fullHeight": 984
         },
         {
           "scene": "adjustments",
           "step": 20,
           "headline": "The return is still to make",
           "caption": "The year is not finished: the final declaration still files the tax return.",
-          "instruction": "Read what is left to do for your tax return."
+          "instruction": "Read what is left to do for your tax return.",
+          "startSeconds": 600,
+          "thumb": "videos/itsa-uk-property-year/adjustments-20-thumb.webp",
+          "full": "videos/itsa-uk-property-year/adjustments-20.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         }
       ],
       "chapters": [
@@ -10748,92 +11103,194 @@
           "scene": "adjustments",
           "step": 0,
           "headline": "The second half",
-          "caption": "This is the second half of a carry-back claim.",
-          "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard."
+          "caption": "This is the second half of a carry-back claim. The first half recorded a loss of £5,000.",
+          "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard.",
+          "startSeconds": 63,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-0-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 394,
+          "fullWidth": 1000,
+          "fullHeight": 822
         },
         {
           "scene": "adjustments",
           "step": 3,
           "headline": "The earlier tax year",
-          "caption": "The earlier tax year the claim decreases.",
-          "instruction": "Choose the earlier tax year in the Tax year the claim decreases list."
+          "caption": "Choose the earlier tax year, which the loss goes back to.",
+          "instruction": "Choose the earlier tax year in the Tax year the claim decreases list.",
+          "startSeconds": 79,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-3-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 394,
+          "fullWidth": 1000,
+          "fullHeight": 822
         },
         {
           "scene": "adjustments",
           "step": 5,
           "headline": "Load the earlier year",
           "caption": "Load what HMRC already holds for that year.",
-          "instruction": "Choose Load tax liability adjustments."
+          "instruction": "Choose Load tax liability adjustments.",
+          "startSeconds": 85,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-5-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 394,
+          "fullWidth": 1000,
+          "fullHeight": 822
         },
         {
           "scene": "adjustments",
           "step": 8,
-          "headline": "HMRC's own figure",
-          "caption": "Retrieve HMRC's own calculation for that year.",
-          "instruction": "Choose Show that year's calculated liability."
+          "headline": "That year's calculation",
+          "caption": "Retrieve the sandbox's calculation for that year.",
+          "instruction": "Choose Show that year's calculated liability.",
+          "startSeconds": 98,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-8-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "adjustments",
           "step": 9,
           "headline": "Before this claim",
           "caption": "The total Income Tax and National Insurance due, before this claim.",
-          "instruction": "Read the total Income Tax and National Insurance due before this claim."
+          "instruction": "Read the total Income Tax and National Insurance due before this claim.",
+          "startSeconds": 104,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-9-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 508,
+          "fullWidth": 1000,
+          "fullHeight": 1060
         },
         {
           "scene": "adjustments",
           "step": 11,
           "headline": "What the claim saves",
-          "caption": "Enter what the carry-back claim saves in Income Tax.",
-          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease."
+          "caption": "At 45%, the £5,000 loss saves £2,250 of Income Tax.",
+          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease. A £5,000 loss saves £2,250 at 45%.",
+          "startSeconds": 123,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-11-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-11.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 508,
+          "fullWidth": 1000,
+          "fullHeight": 1060
+        },
+        {
+          "scene": "adjustments",
+          "step": 12,
+          "headline": "Class 4 as well",
+          "caption": "At 2%, it saves £100 of Class 4 National Insurance.",
+          "instruction": "Enter the Class 4 National Insurance that the claim saves. A £5,000 loss saves £100 at 2%.",
+          "startSeconds": 133,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-12-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-12.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 420,
+          "fullWidth": 1000,
+          "fullHeight": 876
         },
         {
           "scene": "adjustments",
           "step": 15,
           "headline": "Check before you file",
           "caption": "Press Save tax liability adjustments to check them first.",
-          "instruction": "Choose Save tax liability adjustments. The check page opens."
+          "instruction": "Choose Save tax liability adjustments. The check page opens.",
+          "startSeconds": 144,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-15-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-15.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 420,
+          "fullWidth": 1000,
+          "fullHeight": 876
         },
         {
           "scene": "adjustments",
           "step": 18,
-          "headline": "What the claim takes off",
-          "caption": "What the claim takes off the earlier year. Nothing has gone to HMRC yet.",
-          "instruction": "Check each decrease. HMRC gets nothing until you file from this page."
+          "headline": "What the claim saves",
+          "caption": "What the claim saves, worked out from the earlier year. Nothing has gone to HMRC yet.",
+          "instruction": "Check each decrease. HMRC gets nothing until you file from this page.",
+          "startSeconds": 154,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-18-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 392,
+          "fullWidth": 1000,
+          "fullHeight": 816
         },
         {
           "scene": "adjustments",
           "step": 19,
           "headline": "Confirm what it saves",
           "caption": "Confirm that these are the amounts your claim saves.",
-          "instruction": "Tick the box to confirm what your claim saves for the year."
+          "instruction": "Tick the box to confirm what your claim saves for the year.",
+          "startSeconds": 164,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-19-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-19.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 392,
+          "fullWidth": 1000,
+          "fullHeight": 816
         },
         {
           "scene": "adjustments",
           "step": 20,
           "headline": "File the adjustments",
           "caption": "File the adjustments.",
-          "instruction": "Choose File tax liability adjustments."
+          "instruction": "Choose File tax liability adjustments.",
+          "startSeconds": 171,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-20-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-20.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1000,
+          "fullHeight": 830
         },
         {
           "scene": "adjustments",
           "step": 21,
-          "headline": "Liability now credited",
-          "caption": "HMRC's sandbox accepts the adjustment and credits this year's liability.",
-          "instruction": "Read the result to check that the sandbox accepted the adjustment and credited the year."
+          "headline": "Adjustment accepted",
+          "caption": "HMRC's sandbox accepts the adjustment.",
+          "instruction": "Read the result to check that the sandbox accepted the adjustment.",
+          "startSeconds": 175,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-21-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-21.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 500,
+          "fullWidth": 1000,
+          "fullHeight": 1040
         },
         {
           "scene": "adjustments",
           "step": 22,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date."
+          "instruction": "Read the record for its reference, its status and the date.",
+          "startSeconds": 187,
+          "thumb": "videos/itsa-carry-back-adjustments/adjustments-22-thumb.webp",
+          "full": "videos/itsa-carry-back-adjustments/adjustments-22.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "adjustments",
           "step": 24,
           "headline": "Keep this copy",
           "caption": "Each decrease you claimed is on the record, ready to keep.",
-          "instruction": "Check each decrease in the record and keep your copy."
+          "instruction": "Check each decrease in the record and keep your copy.",
+          "startSeconds": 199,
+          "full": "videos/itsa-carry-back-adjustments/adjustments-22.webp",
+          "fullWidth": 1000,
+          "fullHeight": 1080
         }
       ],
       "chapters": [
@@ -22379,852 +22836,1796 @@
           "scene": "unit",
           "step": 0,
           "headline": "Preparing Financial Statements",
-          "caption": "AAT unit R/618/3580, Financial Accounting: Preparing Financial Statements."
+          "caption": "AAT unit R/618/3580, Financial Accounting: Preparing Financial Statements.",
+          "startSeconds": 0,
+          "thumb": "videos/course-r-618-3580/unit-0-thumb.webp",
+          "full": "videos/course-r-618-3580/unit-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "unit",
           "step": 1,
           "headline": "One lesson for each outcome",
-          "caption": "Each lesson takes one learning outcome, on the records of one cheese shop."
+          "caption": "Each lesson takes one learning outcome, on the records of one cheese shop.",
+          "startSeconds": 12,
+          "thumb": "videos/course-r-618-3580/unit-1-thumb.webp",
+          "full": "videos/course-r-618-3580/unit-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "unit",
           "step": 2,
           "headline": "One shop at five stages",
-          "caption": "The shop grows through five stages. Each stage is dated as the same year."
+          "caption": "The shop grows through five stages. Each stage is dated as the same year.",
+          "startSeconds": 21,
+          "thumb": "videos/course-r-618-3580/unit-2-thumb.webp",
+          "full": "videos/course-r-618-3580/unit-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "unit",
           "step": 3,
           "headline": "Sales change with the stage",
-          "caption": "So the sales differ between lessons. Each lesson starts with the stage that it shows."
+          "caption": "So the sales differ between lessons. Each lesson starts with the stage that it shows.",
+          "startSeconds": 31,
+          "thumb": "videos/course-r-618-3580/unit-3-thumb.webp",
+          "full": "videos/course-r-618-3580/unit-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "unit",
           "step": 4,
           "headline": "Mapped to AAT outcomes",
-          "caption": "AAT has not written or approved this course. You take AAT's assessments through AAT."
+          "caption": "AAT has not written or approved this course. You take AAT's assessments through AAT.",
+          "startSeconds": 41,
+          "thumb": "videos/course-r-618-3580/unit-4-thumb.webp",
+          "full": "videos/course-r-618-3580/unit-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "principles",
           "step": 0,
           "headline": "The company's first year",
-          "caption": "This is Curdwell Cheese Ltd in its first year as a company, to 31 March."
+          "caption": "This is Curdwell Cheese Ltd in its first year as a company, to 31 March.",
+          "startSeconds": 51,
+          "thumb": "videos/course-r-618-3580/principles-0-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "principles",
           "step": 1,
           "headline": "The accruals principle",
-          "caption": "The accruals principle puts income in its own period, whenever the money moves."
+          "caption": "The accruals principle puts income in its own period, whenever the money moves.",
+          "startSeconds": 61,
+          "full": "videos/course-r-618-3580/principles-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "principles",
           "step": 2,
           "headline": "The first week's sales",
           "caption": "The company's first week of the year ends on 4 April.",
-          "instruction": "Enter the week's sales on the first row of the Apr sheet in Sales.xlsx."
+          "instruction": "Enter the week's sales on the first row of the Apr sheet in Sales.xlsx.",
+          "startSeconds": 69,
+          "thumb": "videos/course-r-618-3580/principles-2-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "principles",
           "step": 6,
           "headline": "Letter A: cheese",
-          "caption": "The letter A is the code for cheese sales."
+          "caption": "The letter A is the code for cheese sales.",
+          "startSeconds": 84,
+          "thumb": "videos/course-r-618-3580/principles-6-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "principles",
           "step": 7,
           "headline": "Sales of £1,330",
-          "caption": "The week's cheese sales come to £1,330."
+          "caption": "The week's cheese sales come to £1,330.",
+          "startSeconds": 90,
+          "thumb": "videos/course-r-618-3580/principles-7-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "principles",
           "step": 9,
           "headline": "The amount received",
-          "caption": "The customers paid at the till. Enter £1,330 as the amount received."
+          "caption": "The customers paid at the till. Enter £1,330 as the amount received.",
+          "startSeconds": 100,
+          "thumb": "videos/course-r-618-3580/principles-9-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 202,
+          "fullWidth": 1446,
+          "fullHeight": 610
         },
         {
           "scene": "principles",
           "step": 10,
           "headline": "April's sales",
-          "caption": "This makes April's sales £6,270, whenever the cash is banked."
+          "caption": "This makes April's sales £6,270, whenever the cash is banked.",
+          "startSeconds": 110,
+          "thumb": "videos/course-r-618-3580/principles-10-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 176,
+          "fullWidth": 1600,
+          "fullHeight": 590
         },
         {
           "scene": "principles-bank",
           "headline": "Lesson 1: Accounting principles",
-          "caption": "The bank shows card takings on 28 April, in one amount. That is when the money moves. The till's cash reaches the bank the same day: £2,770."
+          "caption": "The bank shows card takings on 28 April, in one amount. That is when the money moves. The till's cash reaches the bank the same day: £2,770.",
+          "startSeconds": 121,
+          "thumb": "videos/course-r-618-3580/principles-bank-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-bank.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "principles-accounts",
           "headline": "Lesson 1: Accounting principles",
-          "caption": "Prudence keeps assets from being overstated. Stock of £6,200 is an asset. Value stock at its cost, or at what it will sell for when that is less."
+          "caption": "Prudence keeps assets from being overstated. Stock of £6,200 is an asset. Value stock at its cost, or at what it will sell for when that is less.",
+          "startSeconds": 141,
+          "thumb": "videos/course-r-618-3580/principles-accounts-thumb.webp",
+          "full": "videos/course-r-618-3580/principles-accounts.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 236,
+          "fullWidth": 1600,
+          "fullHeight": 788
         },
         {
           "scene": "loan",
           "step": 0,
           "headline": "The company at its largest",
-          "caption": "This is Curdwell Cheese Ltd at its largest, with two directors. Its year ends on 31 March."
+          "caption": "This is Curdwell Cheese Ltd at its largest, with two directors. Its year ends on 31 March.",
+          "startSeconds": 162,
+          "thumb": "videos/course-r-618-3580/loan-0-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1532,
+          "fullHeight": 664
         },
         {
           "scene": "loan",
           "step": 1,
           "headline": "A loan to the director",
-          "caption": "Money a director draws from the company is not pay or a dividend. It is a loan."
+          "caption": "Money a director draws from the company is not pay or a dividend. It is a loan.",
+          "startSeconds": 173,
+          "full": "videos/course-r-618-3580/loan-0.webp",
+          "fullWidth": 1532,
+          "fullHeight": 664
         },
         {
           "scene": "loan",
           "step": 2,
           "headline": "The director draws money",
           "caption": "On 26 April one of the directors draws money.",
-          "instruction": "Enter the payment on the right of the Apr sheet in Currentaccount.xlsx."
+          "instruction": "Enter the payment on the right of the Apr sheet in Currentaccount.xlsx.",
+          "startSeconds": 182,
+          "thumb": "videos/course-r-618-3580/loan-2-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1532,
+          "fullHeight": 664
         },
         {
           "scene": "loan",
           "step": 3,
           "headline": "Paid to Rosa Curdwell",
-          "caption": "The director is Rosa Curdwell."
+          "caption": "The director is Rosa Curdwell.",
+          "startSeconds": 190,
+          "thumb": "videos/course-r-618-3580/loan-3-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1532,
+          "fullHeight": 664
         },
         {
           "scene": "loan",
           "step": 6,
           "headline": "Code DL: director's loan",
-          "caption": "The code DL is for the director's loan account."
+          "caption": "The code DL is for the director's loan account.",
+          "startSeconds": 202,
+          "thumb": "videos/course-r-618-3580/loan-6-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1532,
+          "fullHeight": 664
         },
         {
           "scene": "loan",
           "step": 7,
           "headline": "£300 drawn",
-          "caption": "Rosa Curdwell draws £300."
+          "caption": "Rosa Curdwell draws £300.",
+          "startSeconds": 209,
+          "thumb": "videos/course-r-618-3580/loan-7-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1532,
+          "fullHeight": 664
         },
         {
           "scene": "loan-ledger",
           "step": 0,
           "headline": "The loan account goes up",
           "caption": "Double entry puts it in two accounts. The loan account goes up by £300.",
-          "instruction": "Open the TrialBalance sheet of Financialaccounts.xlsx."
+          "instruction": "Open the TrialBalance sheet of Financialaccounts.xlsx.",
+          "startSeconds": 216,
+          "thumb": "videos/course-r-618-3580/loan-ledger-0-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-ledger-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 310,
+          "fullWidth": 1600,
+          "fullHeight": 1032
         },
         {
           "scene": "loan-ledger",
           "step": 1,
           "headline": "The bank account goes down",
-          "caption": "The bank account goes down by the same amount, with April's other payments."
+          "caption": "The bank account goes down by the same amount, with April's other payments.",
+          "startSeconds": 225,
+          "thumb": "videos/course-r-618-3580/loan-ledger-1-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-ledger-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 310,
+          "fullWidth": 1600,
+          "fullHeight": 1032
         },
         {
           "scene": "loan-ledger",
           "step": 3,
           "headline": "The loan at the year end",
-          "caption": "The director draws each month, and at the year end owes the company £3,600."
+          "caption": "The director draws each month, and at the year end owes the company £3,600.",
+          "startSeconds": 237,
+          "thumb": "videos/course-r-618-3580/loan-ledger-3-thumb.webp",
+          "full": "videos/course-r-618-3580/loan-ledger-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 270,
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "loan-ledger",
           "step": 4,
           "headline": "Repay it in nine months",
-          "caption": "If the loan is still owed nine months after the year end, it costs the company tax."
+          "caption": "If the loan is still owed nine months after the year end, it costs the company tax.",
+          "startSeconds": 246,
+          "full": "videos/course-r-618-3580/loan-ledger-3.webp",
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "van",
           "step": 0,
           "headline": "The company replaces its van",
-          "caption": "Curdwell Cheese Ltd, at its largest stage, replaces its van. Its year ends on 31 March."
+          "caption": "Curdwell Cheese Ltd, at its largest stage, replaces its van. Its year ends on 31 March.",
+          "startSeconds": 256,
+          "thumb": "videos/course-r-618-3580/van-0-thumb.webp",
+          "full": "videos/course-r-618-3580/van-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 1,
           "headline": "An asset, or a cost",
-          "caption": "A van is an asset. Its insurance is a running cost."
+          "caption": "A van is an asset. Its insurance is a running cost.",
+          "startSeconds": 268,
+          "full": "videos/course-r-618-3580/van-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 2,
           "headline": "The van's insurance",
           "caption": "The insurance starts on 1 October.",
-          "instruction": "Enter both purchases on the Oct sheet in Purchases.xlsx."
+          "instruction": "Enter both purchases on the Oct sheet in Purchases.xlsx.",
+          "startSeconds": 275,
+          "thumb": "videos/course-r-618-3580/van-2-thumb.webp",
+          "full": "videos/course-r-618-3580/van-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 6,
           "headline": "Letter N: insurance",
-          "caption": "The letter N is insurance. It goes to the profit and loss account."
+          "caption": "The letter N is insurance. It goes to the profit and loss account.",
+          "startSeconds": 289,
+          "thumb": "videos/course-r-618-3580/van-6-thumb.webp",
+          "full": "videos/course-r-618-3580/van-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 7,
           "headline": "Insurance of £1,080",
-          "caption": "The insurance costs £1,080 for a year."
+          "caption": "The insurance costs £1,080 for a year.",
+          "startSeconds": 298,
+          "thumb": "videos/course-r-618-3580/van-7-thumb.webp",
+          "full": "videos/course-r-618-3580/van-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 9,
           "headline": "The amount paid",
-          "caption": "The company pays the insurance in October. Enter £1,080 as the amount paid."
+          "caption": "The company pays the insurance in October. Enter £1,080 as the amount paid.",
+          "startSeconds": 306,
+          "thumb": "videos/course-r-618-3580/van-9-thumb.webp",
+          "full": "videos/course-r-618-3580/van-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1516,
+          "fullHeight": 608
         },
         {
           "scene": "van",
           "step": 11,
           "headline": "The van",
-          "caption": "The same day, the company buys the van."
+          "caption": "The same day, the company buys the van.",
+          "startSeconds": 318,
+          "thumb": "videos/course-r-618-3580/van-11-thumb.webp",
+          "full": "videos/course-r-618-3580/van-11.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 15,
           "headline": "Code FA: a fixed asset",
-          "caption": "The code FA is for fixed assets. It keeps the van out of the year's costs."
+          "caption": "The code FA is for fixed assets. It keeps the van out of the year's costs.",
+          "startSeconds": 333,
+          "thumb": "videos/course-r-618-3580/van-15-thumb.webp",
+          "full": "videos/course-r-618-3580/van-15.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 16,
           "headline": "A van for £9,000",
-          "caption": "The van costs £9,000 with VAT."
+          "caption": "The van costs £9,000 with VAT.",
+          "startSeconds": 343,
+          "thumb": "videos/course-r-618-3580/van-16-thumb.webp",
+          "full": "videos/course-r-618-3580/van-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van",
           "step": 18,
           "headline": "The van is paid for",
-          "caption": "It pays for the van in October too. Enter £9,000 as the amount paid."
+          "caption": "It pays for the van in October too. Enter £9,000 as the amount paid.",
+          "startSeconds": 351,
+          "thumb": "videos/course-r-618-3580/van-18-thumb.webp",
+          "full": "videos/course-r-618-3580/van-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1516,
+          "fullHeight": 608
         },
         {
           "scene": "van",
           "step": 19,
           "headline": "Cost without VAT: £7,500",
-          "caption": "The company claims the VAT back, so the asset's cost is £7,500."
+          "caption": "The company claims the VAT back, so the asset's cost is £7,500.",
+          "startSeconds": 360,
+          "thumb": "videos/course-r-618-3580/van-19-thumb.webp",
+          "full": "videos/course-r-618-3580/van-19.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 144,
+          "fullWidth": 1600,
+          "fullHeight": 476
         },
         {
           "scene": "van-sold",
           "step": 0,
           "headline": "The old van is sold",
           "caption": "The old van goes in part exchange. That is a sale of an asset, not of stock.",
-          "instruction": "Enter the sale on the Oct sheet in Sales.xlsx."
+          "instruction": "Enter the sale on the Oct sheet in Sales.xlsx.",
+          "startSeconds": 370,
+          "thumb": "videos/course-r-618-3580/van-sold-0-thumb.webp",
+          "full": "videos/course-r-618-3580/van-sold-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "van-sold",
           "step": 5,
           "headline": "Code FS: an asset sold",
-          "caption": "The code FS is for a fixed asset sold."
+          "caption": "The code FS is for a fixed asset sold.",
+          "startSeconds": 389,
+          "thumb": "videos/course-r-618-3580/van-sold-5-thumb.webp",
+          "full": "videos/course-r-618-3580/van-sold-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "van-sold",
           "step": 6,
           "headline": "£1,800 in part exchange",
-          "caption": "The garage allows £1,800 for it, with VAT."
+          "caption": "The garage allows £1,800 for it, with VAT.",
+          "startSeconds": 396,
+          "thumb": "videos/course-r-618-3580/van-sold-6-thumb.webp",
+          "full": "videos/course-r-618-3580/van-sold-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 492
         },
         {
           "scene": "van-sold",
           "step": 8,
           "headline": "The amount received",
-          "caption": "The part exchange settles the sale. Enter £1,800 as the amount received."
+          "caption": "The part exchange settles the sale. Enter £1,800 as the amount received.",
+          "startSeconds": 406,
+          "thumb": "videos/course-r-618-3580/van-sold-8-thumb.webp",
+          "full": "videos/course-r-618-3580/van-sold-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 202,
+          "fullWidth": 1446,
+          "fullHeight": 610
         },
         {
           "scene": "van-register",
           "headline": "Lesson 3: Acquisition and disposal of non-current assets",
-          "caption": "The Schedule sheet is the fixed assets register. The old van cost £7,500. All of its cost is already written off, so its value here is nil."
+          "caption": "The Schedule sheet is the fixed assets register. The old van cost £7,500. All of its cost is already written off, so its value here is nil.",
+          "startSeconds": 416,
+          "thumb": "videos/course-r-618-3580/van-register-thumb.webp",
+          "full": "videos/course-r-618-3580/van-register.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1600,
+          "fullHeight": 1324
         },
         {
           "scene": "van-disposal",
           "headline": "Lesson 3: Acquisition and disposal of non-current assets",
-          "caption": "It sells for £1,500 without VAT. Its value was nil, so all of that is profit on disposal. The new van joins the register at £7,500."
+          "caption": "It sells for £1,500 without VAT. Its value was nil, so all of that is profit on disposal. The new van joins the register at £7,500.",
+          "startSeconds": 437,
+          "thumb": "videos/course-r-618-3580/van-disposal-thumb.webp",
+          "full": "videos/course-r-618-3580/van-disposal.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 512,
+          "fullWidth": 1600,
+          "fullHeight": 1706
         },
         {
           "scene": "depreciation",
           "step": 0,
           "headline": "The company at its largest",
-          "caption": "This is Curdwell Cheese Ltd at its largest stage. Its year ends on 31 March."
+          "caption": "This is Curdwell Cheese Ltd at its largest stage. Its year ends on 31 March.",
+          "startSeconds": 458,
+          "thumb": "videos/course-r-618-3580/depreciation-0-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 164,
+          "fullWidth": 1600,
+          "fullHeight": 550
         },
         {
           "scene": "depreciation",
           "step": 1,
           "headline": "Spread the cost",
-          "caption": "Depreciation spreads an asset's cost over the years that the business uses it."
+          "caption": "Depreciation spreads an asset's cost over the years that the business uses it.",
+          "startSeconds": 468,
+          "full": "videos/course-r-618-3580/depreciation-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 550
         },
         {
           "scene": "depreciation",
           "step": 2,
           "headline": "A refrigerated counter",
           "caption": "On 12 May the company buys a refrigerated counter and a cold room.",
-          "instruction": "Enter the purchase on the May sheet in Purchases.xlsx."
+          "instruction": "Enter the purchase on the May sheet in Purchases.xlsx.",
+          "startSeconds": 476,
+          "thumb": "videos/course-r-618-3580/depreciation-2-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 164,
+          "fullWidth": 1600,
+          "fullHeight": 550
         },
         {
           "scene": "depreciation",
           "step": 6,
           "headline": "Code FA: a fixed asset",
-          "caption": "The code FA makes it a fixed asset."
+          "caption": "The code FA makes it a fixed asset.",
+          "startSeconds": 493,
+          "thumb": "videos/course-r-618-3580/depreciation-6-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 164,
+          "fullWidth": 1600,
+          "fullHeight": 550
         },
         {
           "scene": "depreciation",
           "step": 7,
           "headline": "Invoice for £5,040",
-          "caption": "The invoice is £5,040 with VAT."
+          "caption": "The invoice is £5,040 with VAT.",
+          "startSeconds": 500,
+          "thumb": "videos/course-r-618-3580/depreciation-7-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 164,
+          "fullWidth": 1600,
+          "fullHeight": 550
         },
         {
           "scene": "depreciation",
           "step": 9,
           "headline": "The amount paid",
-          "caption": "The shop pays it in May. Enter £5,040 as the amount paid."
+          "caption": "The shop pays it in May. Enter £5,040 as the amount paid.",
+          "startSeconds": 508,
+          "thumb": "videos/course-r-618-3580/depreciation-9-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 222,
+          "fullWidth": 1514,
+          "fullHeight": 700
         },
         {
           "scene": "depreciation",
           "step": 10,
           "headline": "A cost of £4,200",
-          "caption": "The cost to spread is £4,200, the price without VAT."
+          "caption": "The cost to spread is £4,200, the price without VAT.",
+          "startSeconds": 517,
+          "thumb": "videos/course-r-618-3580/depreciation-10-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 164,
+          "fullWidth": 1600,
+          "fullHeight": 550
         },
         {
           "scene": "depreciation-schedule",
           "step": 0,
           "headline": "The counter on the Schedule",
           "caption": "The counter is on the Schedule sheet, under plant and machinery, at £4,200.",
-          "instruction": "Open the Schedule sheet of Fixedassets.xlsx."
+          "instruction": "Open the Schedule sheet of Fixedassets.xlsx.",
+          "startSeconds": 526,
+          "thumb": "videos/course-r-618-3580/depreciation-schedule-0-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-schedule-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1600,
+          "fullHeight": 1324
         },
         {
           "scene": "depreciation-schedule",
           "step": 1,
           "headline": "The depreciation rate",
-          "caption": "This column holds the company's policy: the rate for each kind of asset."
+          "caption": "This column holds the company's policy: the rate for each kind of asset.",
+          "startSeconds": 537,
+          "thumb": "videos/course-r-618-3580/depreciation-schedule-1-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-schedule-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1600,
+          "fullHeight": 1324
         },
         {
           "scene": "depreciation-schedule",
           "step": 2,
           "headline": "A charge of £420",
-          "caption": "The rate times the cost gives this year's charge: £420."
+          "caption": "The rate times the cost gives this year's charge: £420.",
+          "startSeconds": 546,
+          "thumb": "videos/course-r-618-3580/depreciation-schedule-2-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-schedule-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1600,
+          "fullHeight": 1324
         },
         {
           "scene": "depreciation-schedule",
           "step": 3,
           "headline": "The value at the year end",
-          "caption": "The cost less the charge leaves a value of £3,780 at the year end."
+          "caption": "The cost less the charge leaves a value of £3,780 at the year end.",
+          "startSeconds": 555,
+          "thumb": "videos/course-r-618-3580/depreciation-schedule-3-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-schedule-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 398,
+          "fullWidth": 1600,
+          "fullHeight": 1324
         },
         {
           "scene": "depreciation-accounts",
           "headline": "Lesson 4: Depreciation",
-          "caption": "The charges for every asset come to £5,390, a cost in the profit and loss account."
+          "caption": "The charges for every asset come to £5,390, a cost in the profit and loss account.",
+          "startSeconds": 566,
+          "thumb": "videos/course-r-618-3580/depreciation-accounts-thumb.webp",
+          "full": "videos/course-r-618-3580/depreciation-accounts.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 236,
+          "fullWidth": 1600,
+          "fullHeight": 788
         },
         {
           "scene": "journals",
           "step": 0,
           "headline": "The company at its largest",
-          "caption": "This is Curdwell Cheese Ltd at its largest stage. Its year ends on 31 March."
+          "caption": "This is Curdwell Cheese Ltd at its largest stage. Its year ends on 31 March.",
+          "startSeconds": 577,
+          "thumb": "videos/course-r-618-3580/journals-0-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 1,
           "headline": "Journals at the year end",
           "caption": "The year end needs journals. Each one is a debit and an equal credit.",
-          "instruction": "Open the Journals sheet of Financialaccounts.xlsx."
+          "instruction": "Open the Journals sheet of Financialaccounts.xlsx.",
+          "startSeconds": 588,
+          "full": "videos/course-r-618-3580/journals-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 2,
           "headline": "The last day of the year",
-          "caption": "Date each one 31 March, the last day of the year."
+          "caption": "Date each one 31 March, the last day of the year.",
+          "startSeconds": 596,
+          "thumb": "videos/course-r-618-3580/journals-2-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 4,
           "headline": "Insurance paid ahead",
-          "caption": "The van's insurance was paid for a year, but half of that year is still to come."
+          "caption": "The van's insurance was paid for a year, but half of that year is still to come.",
+          "startSeconds": 606,
+          "thumb": "videos/course-r-618-3580/journals-4-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 5,
           "headline": "Prepayment of £540",
-          "caption": "Debit £540 to prepayments: a cost paid for next year."
+          "caption": "Debit £540 to prepayments: a cost paid for next year.",
+          "startSeconds": 615,
+          "thumb": "videos/course-r-618-3580/journals-5-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 8,
           "headline": "It reverses next year",
-          "caption": "On this date the entry reverses, because the cost belongs to the new year."
+          "caption": "On this date the entry reverses, because the cost belongs to the new year.",
+          "startSeconds": 629,
+          "thumb": "videos/course-r-618-3580/journals-8-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 10,
           "headline": "The other side",
-          "caption": "The other side takes the same amount out of this year's insurance."
+          "caption": "The other side takes the same amount out of this year's insurance.",
+          "startSeconds": 639,
+          "thumb": "videos/course-r-618-3580/journals-10-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 14,
           "headline": "Credit insurance £540",
-          "caption": "Credit £540 to insurance."
+          "caption": "Credit £540 to insurance.",
+          "startSeconds": 652,
+          "thumb": "videos/course-r-618-3580/journals-14-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-14.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 18,
           "headline": "An accrual",
-          "caption": "An accrual adds a cost that is owed but not yet invoiced: here, the accountant's fee."
+          "caption": "An accrual adds a cost that is owed but not yet invoiced: here, the accountant's fee.",
+          "startSeconds": 667,
+          "thumb": "videos/course-r-618-3580/journals-18-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-18.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 22,
           "headline": "Accrual of £1,500",
-          "caption": "Credit £1,500 to accruals: the company owes it."
+          "caption": "Credit £1,500 to accruals: the company owes it.",
+          "startSeconds": 681,
+          "thumb": "videos/course-r-618-3580/journals-22-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-22.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 29,
           "headline": "Debit fees £1,500",
-          "caption": "Debit £1,500 to legal and professional fees."
+          "caption": "Debit £1,500 to legal and professional fees.",
+          "startSeconds": 703,
+          "thumb": "videos/course-r-618-3580/journals-29-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-29.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 34,
           "headline": "National Insurance owed",
-          "caption": "National Insurance on the directors' car and van is owed at the year end too."
+          "caption": "National Insurance on the directors' car and van is owed at the year end too.",
+          "startSeconds": 721,
+          "thumb": "videos/course-r-618-3580/journals-34-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-34.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 38,
           "headline": "Accrual of £354",
-          "caption": "Credit £354 to accruals."
+          "caption": "Credit £354 to accruals.",
+          "startSeconds": 735,
+          "thumb": "videos/course-r-618-3580/journals-38-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-38.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 45,
           "headline": "Debits equal credits",
-          "caption": "Debit £354 to directors' wages. The debits now equal the credits."
+          "caption": "Debit £354 to directors' wages. The debits now equal the credits.",
+          "startSeconds": 755,
+          "thumb": "videos/course-r-618-3580/journals-45-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-45.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 136,
+          "fullWidth": 1600,
+          "fullHeight": 456
         },
         {
           "scene": "journals",
           "step": 50,
           "headline": "The closing stock count",
-          "caption": "The stock count adjusts too. £9,400 of closing stock comes out of the cost of sales."
+          "caption": "The stock count adjusts too. £9,400 of closing stock comes out of the cost of sales.",
+          "startSeconds": 774,
+          "thumb": "videos/course-r-618-3580/journals-50-thumb.webp",
+          "full": "videos/course-r-618-3580/journals-50.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "month-end-bank",
           "step": 0,
           "headline": "The company at its largest",
-          "caption": "This is Curdwell Cheese Ltd at its largest stage. Its year ends on 31 March."
+          "caption": "This is Curdwell Cheese Ltd at its largest stage. Its year ends on 31 March.",
+          "startSeconds": 785,
+          "thumb": "videos/course-r-618-3580/month-end-bank-0-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "month-end-bank",
           "step": 1,
           "headline": "The last month's lines",
-          "caption": "Enter the year's last month first. Then read the trial balance and the accounts."
+          "caption": "Enter the year's last month first. Then read the trial balance and the accounts.",
+          "startSeconds": 796,
+          "full": "videos/course-r-618-3580/month-end-bank-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "month-end-bank",
           "step": 2,
           "headline": "Customers' payments",
           "caption": "On 28 March the customers' payments come in.",
-          "instruction": "Enter the month's receipts on the left of the Mar sheet in Currentaccount.xlsx."
+          "instruction": "Enter the month's receipts on the left of the Mar sheet in Currentaccount.xlsx.",
+          "startSeconds": 804,
+          "thumb": "videos/course-r-618-3580/month-end-bank-2-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "month-end-bank",
           "step": 7,
           "headline": "Customers pay £7,630",
-          "caption": "Customers pay £7,630, code DR."
+          "caption": "Customers pay £7,630, code DR.",
+          "startSeconds": 821,
+          "thumb": "videos/course-r-618-3580/month-end-bank-7-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "month-end-bank",
           "step": 14,
           "headline": "Cash paid in: £5,760",
-          "caption": "The till's cash is £5,760. Code BC marks a transfer from the cash account."
+          "caption": "The till's cash is £5,760. Code BC marks a transfer from the cash account.",
+          "startSeconds": 841,
+          "thumb": "videos/course-r-618-3580/month-end-bank-14-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-14.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 148,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "month-end-bank",
           "step": 16,
           "headline": "Payments",
           "caption": "Payments go on the right.",
-          "instruction": "Enter the month's payments on the right of the sheet."
+          "instruction": "Enter the month's payments on the right of the sheet.",
+          "startSeconds": 854,
+          "thumb": "videos/course-r-618-3580/month-end-bank-16-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 224,
+          "fullWidth": 1530,
+          "fullHeight": 712
         },
         {
           "scene": "month-end-bank",
           "step": 22,
           "headline": "Suppliers paid £2,569.60",
-          "caption": "Suppliers are paid £2,569.60, code CR."
+          "caption": "Suppliers are paid £2,569.60, code CR.",
+          "startSeconds": 869,
+          "thumb": "videos/course-r-618-3580/month-end-bank-22-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-22.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 224,
+          "fullWidth": 1530,
+          "fullHeight": 712
         },
         {
           "scene": "month-end-bank",
           "step": 25,
           "headline": "The net wages",
-          "caption": "Then the net wages, code W, one line for each person."
+          "caption": "Then the net wages, code W, one line for each person.",
+          "startSeconds": 882,
+          "thumb": "videos/course-r-618-3580/month-end-bank-25-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-25.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 224,
+          "fullWidth": 1530,
+          "fullHeight": 712
         },
         {
           "scene": "month-end-bank",
           "step": 29,
           "headline": "Rosa Curdwell: £1,048",
-          "caption": "Rosa Curdwell is paid £1,048."
+          "caption": "Rosa Curdwell is paid £1,048.",
+          "startSeconds": 896,
+          "thumb": "videos/course-r-618-3580/month-end-bank-29-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-29.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 224,
+          "fullWidth": 1530,
+          "fullHeight": 712
         },
         {
           "scene": "month-end-bank",
           "step": 36,
           "headline": "Owen Garsdale: £3,208.12",
-          "caption": "Owen Garsdale is paid £3,208.12."
+          "caption": "Owen Garsdale is paid £3,208.12.",
+          "startSeconds": 915,
+          "thumb": "videos/course-r-618-3580/month-end-bank-36-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-36.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 224,
+          "fullWidth": 1530,
+          "fullHeight": 712
         },
         {
           "scene": "month-end-bank",
           "step": 43,
           "headline": "Megan Lowther: £1,337.64",
-          "caption": "Megan Lowther is paid £1,337.64."
+          "caption": "Megan Lowther is paid £1,337.64.",
+          "startSeconds": 935,
+          "thumb": "videos/course-r-618-3580/month-end-bank-43-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-bank-43.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 224,
+          "fullWidth": 1530,
+          "fullHeight": 712
         },
         {
           "scene": "month-end-cash",
           "headline": "Lesson 6: Produce and extend the trial balance",
-          "caption": "The till took £5,760 in cash in the month. The same £5,760 goes out to the bank, code BB."
+          "caption": "The till took £5,760 in cash in the month. The same £5,760 goes out to the bank, code BB.",
+          "startSeconds": 945,
+          "thumb": "videos/course-r-618-3580/month-end-cash-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-cash.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 186,
+          "fullWidth": 1600,
+          "fullHeight": 620
         },
         {
           "scene": "month-end-payroll",
           "step": 0,
           "headline": "Gross pay",
           "caption": "Payroll holds the gross pay: what each person earns before tax.",
-          "instruction": "Enter each person's gross pay in the monthly payroll on the Mar sheet in Payslips.xlsx."
+          "instruction": "Enter each person's gross pay in the monthly payroll on the Mar sheet in Payslips.xlsx.",
+          "startSeconds": 993,
+          "thumb": "videos/course-r-618-3580/month-end-payroll-0-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-payroll-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 112,
+          "fullWidth": 1600,
+          "fullHeight": 370
         },
         {
           "scene": "month-end-payroll",
           "step": 1,
           "headline": "Rosa Curdwell: £1,048",
-          "caption": "Rosa Curdwell earns £1,048, a director's wage."
+          "caption": "Rosa Curdwell earns £1,048, a director's wage.",
+          "startSeconds": 1001,
+          "thumb": "videos/course-r-618-3580/month-end-payroll-1-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-payroll-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 112,
+          "fullWidth": 1600,
+          "fullHeight": 370
         },
         {
           "scene": "month-end-payroll",
           "step": 2,
           "headline": "Owen Garsdale: £4,048",
-          "caption": "Owen Garsdale earns £4,048, a director's wage with a bonus."
+          "caption": "Owen Garsdale earns £4,048, a director's wage with a bonus.",
+          "startSeconds": 1010,
+          "thumb": "videos/course-r-618-3580/month-end-payroll-2-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-payroll-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 112,
+          "fullWidth": 1600,
+          "fullHeight": 370
         },
         {
           "scene": "month-end-payroll",
           "step": 3,
           "headline": "Megan Lowther: £1,450",
-          "caption": "Megan Lowther earns £1,450, a wage in wages and salaries."
+          "caption": "Megan Lowther earns £1,450, a wage in wages and salaries.",
+          "startSeconds": 1019,
+          "thumb": "videos/course-r-618-3580/month-end-payroll-3-thumb.webp",
+          "full": "videos/course-r-618-3580/month-end-payroll-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 112,
+          "fullWidth": 1600,
+          "fullHeight": 370
         },
         {
           "scene": "trial-balance",
           "step": 1,
           "headline": "The final balances",
           "caption": "The last column is the trial balance at the year end, one row for each account.",
-          "instruction": "Open the TrialBalance sheet of Financialaccounts.xlsx and go to its last column."
+          "instruction": "Open the TrialBalance sheet of Financialaccounts.xlsx and go to its last column.",
+          "startSeconds": 1031,
+          "thumb": "videos/course-r-618-3580/trial-balance-1-thumb.webp",
+          "full": "videos/course-r-618-3580/trial-balance-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 270,
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "trial-balance",
           "step": 2,
           "headline": "To the balance sheet",
-          "caption": "An asset or a debt goes to the balance sheet. The bank account holds £7,681.80."
+          "caption": "An asset or a debt goes to the balance sheet. The bank account holds £7,681.80.",
+          "startSeconds": 1039,
+          "full": "videos/course-r-618-3580/trial-balance-1.webp",
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "trial-balance",
           "step": 4,
           "headline": "To profit and loss",
-          "caption": "Income and costs go to the profit and loss account. Cheese sales are £161,150."
+          "caption": "Income and costs go to the profit and loss account. Cheese sales are £161,150.",
+          "startSeconds": 1052,
+          "thumb": "videos/course-r-618-3580/trial-balance-4-thumb.webp",
+          "full": "videos/course-r-618-3580/trial-balance-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 270,
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "trial-balance",
           "step": 8,
           "headline": "The profit and loss account",
-          "caption": "The profit and loss account adds up the sales: £179,500."
+          "caption": "The profit and loss account adds up the sales: £179,500.",
+          "startSeconds": 1067,
+          "thumb": "videos/course-r-618-3580/trial-balance-8-thumb.webp",
+          "full": "videos/course-r-618-3580/trial-balance-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "trial-balance",
           "step": 9,
           "headline": "Gross profit of £81,050",
-          "caption": "Less the cost of sales, the gross profit is £81,050."
+          "caption": "Less the cost of sales, the gross profit is £81,050.",
+          "startSeconds": 1077,
+          "thumb": "videos/course-r-618-3580/trial-balance-9-thumb.webp",
+          "full": "videos/course-r-618-3580/trial-balance-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "trial-balance",
           "step": 12,
           "headline": "The balance sheet",
-          "caption": "The balance sheet takes the bank and the cash together, to the nearest pound."
+          "caption": "The balance sheet takes the bank and the cash together, to the nearest pound.",
+          "startSeconds": 1088,
+          "thumb": "videos/course-r-618-3580/trial-balance-12-thumb.webp",
+          "full": "videos/course-r-618-3580/trial-balance-12.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 236,
+          "fullWidth": 1600,
+          "fullHeight": 788
         },
         {
           "scene": "trader-bank",
           "step": 0,
           "headline": "The shop before the company",
-          "caption": "This is Curdwell Cheese Shop before it is a company. Its tax year ends on 5 April."
+          "caption": "This is Curdwell Cheese Shop before it is a company. Its tax year ends on 5 April.",
+          "startSeconds": 1096,
+          "thumb": "videos/course-r-618-3580/trader-bank-0-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 178,
+          "fullWidth": 1600,
+          "fullHeight": 590
         },
         {
           "scene": "trader-bank",
           "step": 1,
           "headline": "One owner, or partners",
-          "caption": "A sole trader and a partnership keep the same records. They differ in who takes the profit."
+          "caption": "A sole trader and a partnership keep the same records. They differ in who takes the profit.",
+          "startSeconds": 1106,
+          "full": "videos/course-r-618-3580/trader-bank-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 590
         },
         {
           "scene": "trader-bank",
           "step": 2,
           "headline": "The month's receipts",
           "caption": "The sole trader's receipts for the month go in first.",
-          "instruction": "Enter the receipts on the left of the Apr sheet in Bank.xlsx."
+          "instruction": "Enter the receipts on the left of the Apr sheet in Bank.xlsx.",
+          "startSeconds": 1115,
+          "thumb": "videos/course-r-618-3580/trader-bank-2-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 178,
+          "fullWidth": 1600,
+          "fullHeight": 590
         },
         {
           "scene": "trader-bank",
           "step": 7,
           "headline": "Customers paid £3,500",
-          "caption": "Customers paid £3,500."
+          "caption": "Customers paid £3,500.",
+          "startSeconds": 1132,
+          "thumb": "videos/course-r-618-3580/trader-bank-7-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 178,
+          "fullWidth": 1600,
+          "fullHeight": 590
         },
         {
           "scene": "trader-bank",
           "step": 14,
           "headline": "Cash paid in: £2,770",
-          "caption": "The till's cash is £2,770. The code BC is for cash paid into the bank."
+          "caption": "The till's cash is £2,770. The code BC is for cash paid into the bank.",
+          "startSeconds": 1150,
+          "thumb": "videos/course-r-618-3580/trader-bank-14-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-14.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 178,
+          "fullWidth": 1600,
+          "fullHeight": 590
         },
         {
           "scene": "trader-bank",
           "step": 16,
           "headline": "The month's payments",
           "caption": "The payments go on the right.",
-          "instruction": "Enter the payments on the right of the sheet."
+          "instruction": "Enter the payments on the right of the sheet.",
+          "startSeconds": 1163,
+          "thumb": "videos/course-r-618-3580/trader-bank-16-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 206,
+          "fullWidth": 1544,
+          "fullHeight": 664
         },
         {
           "scene": "trader-bank",
           "step": 22,
           "headline": "Suppliers paid £5,123",
-          "caption": "Suppliers are paid £5,123."
+          "caption": "Suppliers are paid £5,123.",
+          "startSeconds": 1178,
+          "thumb": "videos/course-r-618-3580/trader-bank-22-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-22.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 206,
+          "fullWidth": 1544,
+          "fullHeight": 664
         },
         {
           "scene": "trader-bank",
           "step": 25,
           "headline": "Name who drew it",
-          "caption": "A drawings line names the person who takes the money. In a partnership, that is one partner."
+          "caption": "A drawings line names the person who takes the money. In a partnership, that is one partner.",
+          "startSeconds": 1190,
+          "thumb": "videos/course-r-618-3580/trader-bank-25-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-25.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 206,
+          "fullWidth": 1544,
+          "fullHeight": 664
         },
         {
           "scene": "trader-bank",
           "step": 28,
           "headline": "Code DL: drawings",
-          "caption": "The code DL is for drawings: money that the owner takes out. It is not a cost."
+          "caption": "The code DL is for drawings: money that the owner takes out. It is not a cost.",
+          "startSeconds": 1204,
+          "thumb": "videos/course-r-618-3580/trader-bank-28-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-28.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 206,
+          "fullWidth": 1544,
+          "fullHeight": 664
         },
         {
           "scene": "trader-bank",
           "step": 29,
           "headline": "Drawings of £1,100",
-          "caption": "Rosa Curdwell draws £1,100."
+          "caption": "Rosa Curdwell draws £1,100.",
+          "startSeconds": 1213,
+          "thumb": "videos/course-r-618-3580/trader-bank-29-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-bank-29.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 206,
+          "fullWidth": 1544,
+          "fullHeight": 664
         },
         {
           "scene": "trader-cash",
           "headline": "Lesson 7: Financial statements for sole traders and partnerships",
-          "caption": "The till took £2,770 in cash. All £2,770 of it goes to the bank."
+          "caption": "The till took £2,770 in cash. All £2,770 of it goes to the bank.",
+          "startSeconds": 1221,
+          "thumb": "videos/course-r-618-3580/trader-cash-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-cash.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 186,
+          "fullWidth": 1600,
+          "fullHeight": 620
         },
         {
           "scene": "trader-accounts",
           "step": 1,
           "headline": "The year's gross profit",
           "caption": "The profit and loss account covers the year. The gross profit is £42,700.",
-          "instruction": "Open the Profit & Loss Account sheet of Financialaccounts.xlsx."
+          "instruction": "Open the Profit & Loss Account sheet of Financialaccounts.xlsx.",
+          "startSeconds": 1266,
+          "thumb": "videos/course-r-618-3580/trader-accounts-1-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 534,
+          "fullWidth": 1596,
+          "fullHeight": 1774
         },
         {
           "scene": "trader-accounts",
           "step": 3,
           "headline": "Profit of £27,919",
-          "caption": "Less the running costs, the profit is £27,919."
+          "caption": "Less the running costs, the profit is £27,919.",
+          "startSeconds": 1278,
+          "thumb": "videos/course-r-618-3580/trader-accounts-3-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 372,
+          "fullWidth": 1596,
+          "fullHeight": 1238
         },
         {
           "scene": "trader-accounts",
           "step": 4,
           "headline": "Drawings are not a cost",
-          "caption": "Drawings of £13,200 come below the profit. They do not change it."
+          "caption": "Drawings of £13,200 come below the profit. They do not change it.",
+          "startSeconds": 1287,
+          "thumb": "videos/course-r-618-3580/trader-accounts-4-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 372,
+          "fullWidth": 1596,
+          "fullHeight": 1238
         },
         {
           "scene": "trader-accounts",
           "step": 5,
           "headline": "Partners share the profit",
-          "caption": "One owner takes all of this profit. Partners divide it in the shares they have agreed."
+          "caption": "One owner takes all of this profit. Partners divide it in the shares they have agreed.",
+          "startSeconds": 1297,
+          "thumb": "videos/course-r-618-3580/trader-accounts-5-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 372,
+          "fullWidth": 1596,
+          "fullHeight": 1238
         },
         {
           "scene": "trader-accounts",
           "step": 9,
           "headline": "Depreciation is added back",
-          "caption": "The tax return adds back the depreciation of £2,085. Its profit is £30,004."
+          "caption": "The tax return adds back the depreciation of £2,085. Its profit is £30,004.",
+          "startSeconds": 1310,
+          "thumb": "videos/course-r-618-3580/trader-accounts-9-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 202,
+          "fullWidth": 1600,
+          "fullHeight": 670
         },
         {
           "scene": "trader-accounts",
           "step": 10,
           "headline": "The allowance is taken off",
-          "caption": "It takes off a tax allowance of £2,100 for the shop's new equipment."
+          "caption": "It takes off a tax allowance of £2,100 for the shop's new equipment.",
+          "startSeconds": 1323,
+          "thumb": "videos/course-r-618-3580/trader-accounts-10-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 202,
+          "fullWidth": 1600,
+          "fullHeight": 670
         },
         {
           "scene": "trader-accounts",
           "step": 12,
           "headline": "The taxable profit",
-          "caption": "That leaves a taxable profit of £27,904."
+          "caption": "That leaves a taxable profit of £27,904.",
+          "startSeconds": 1335,
+          "thumb": "videos/course-r-618-3580/trader-accounts-12-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-12.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1600,
+          "fullHeight": 690
         },
         {
           "scene": "trader-accounts",
           "step": 13,
           "headline": "A share on each return",
-          "caption": "In a partnership, each partner puts their own share on their own tax return."
+          "caption": "In a partnership, each partner puts their own share on their own tax return.",
+          "startSeconds": 1344,
+          "thumb": "videos/course-r-618-3580/trader-accounts-13-thumb.webp",
+          "full": "videos/course-r-618-3580/trader-accounts-13.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 208,
+          "fullWidth": 1600,
+          "fullHeight": 690
         },
         {
           "scene": "ratios",
           "step": 0,
           "headline": "Now registered for VAT",
-          "caption": "This is Curdwell Cheese Ltd once it is registered for VAT. Its year ends on 31 March."
+          "caption": "This is Curdwell Cheese Ltd once it is registered for VAT. Its year ends on 31 March.",
+          "startSeconds": 1353,
+          "thumb": "videos/course-r-618-3580/ratios-0-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 1,
           "headline": "Profit as a share of sales",
-          "caption": "Margins measure profit as a share of sales. Enter the last week's sales first."
+          "caption": "Margins measure profit as a share of sales. Enter the last week's sales first.",
+          "startSeconds": 1363,
+          "full": "videos/course-r-618-3580/ratios-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 2,
           "headline": "The week's sales",
           "caption": "The week ends on 25 April.",
-          "instruction": "Enter the sales on the Apr sheet in Sales.xlsx."
+          "instruction": "Enter the sales on the Apr sheet in Sales.xlsx.",
+          "startSeconds": 1373,
+          "thumb": "videos/course-r-618-3580/ratios-2-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 7,
           "headline": "Cheese sales of £1,550",
-          "caption": "Cheese over the counter comes to £1,550."
+          "caption": "Cheese over the counter comes to £1,550.",
+          "startSeconds": 1388,
+          "thumb": "videos/course-r-618-3580/ratios-7-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 9,
           "headline": "The amount received",
-          "caption": "It was paid at the till. Enter £1,550 as the amount received."
+          "caption": "It was paid at the till. Enter £1,550 as the amount received.",
+          "startSeconds": 1398,
+          "thumb": "videos/course-r-618-3580/ratios-9-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 264,
+          "fullWidth": 1446,
+          "fullHeight": 794
         },
         {
           "scene": "ratios",
           "step": 12,
           "headline": "An invoice for a cafe",
-          "caption": "The Lantern Tea Room gets an invoice for the month."
+          "caption": "The Lantern Tea Room gets an invoice for the month.",
+          "startSeconds": 1411,
+          "thumb": "videos/course-r-618-3580/ratios-12-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-12.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 16,
           "headline": "An invoice for £720",
-          "caption": "Its cheese comes to £720."
+          "caption": "Its cheese comes to £720.",
+          "startSeconds": 1425,
+          "thumb": "videos/course-r-618-3580/ratios-16-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 17,
           "headline": "Not yet received",
-          "caption": "The cafe has not paid yet. The £720 stays in red until it does."
+          "caption": "The cafe has not paid yet. The £720 stays in red until it does.",
+          "startSeconds": 1432,
+          "thumb": "videos/course-r-618-3580/ratios-17-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-17.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 264,
+          "fullWidth": 1446,
+          "fullHeight": 794
         },
         {
           "scene": "ratios",
           "step": 23,
           "headline": "Letter B: wine",
-          "caption": "Wine has its own code, B, and it carries VAT."
+          "caption": "Wine has its own code, B, and it carries VAT.",
+          "startSeconds": 1453,
+          "thumb": "videos/course-r-618-3580/ratios-23-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-23.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 24,
           "headline": "Wine sales of £330",
-          "caption": "The wine comes to £330 with VAT."
+          "caption": "The wine comes to £330 with VAT.",
+          "startSeconds": 1460,
+          "thumb": "videos/course-r-618-3580/ratios-24-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-24.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios",
           "step": 26,
           "headline": "The amount received",
-          "caption": "The wine was paid for at the till. Enter £330 as the amount received."
+          "caption": "The wine was paid for at the till. Enter £330 as the amount received.",
+          "startSeconds": 1468,
+          "thumb": "videos/course-r-618-3580/ratios-26-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-26.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 264,
+          "fullWidth": 1446,
+          "fullHeight": 794
         },
         {
           "scene": "ratios",
           "step": 27,
           "headline": "Sales without VAT",
-          "caption": "Only £275 of that is a sale. The rest is VAT, so it stays out of the margin."
+          "caption": "Only £275 of that is a sale. The rest is VAT, so it stays out of the margin.",
+          "startSeconds": 1478,
+          "thumb": "videos/course-r-618-3580/ratios-27-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-27.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 192,
+          "fullWidth": 1600,
+          "fullHeight": 640
         },
         {
           "scene": "ratios-accounts",
           "headline": "Lesson 8: Profitability ratios",
           "caption": "For the year, sales are £117,140. Gross profit is £50,900: sales less the cost of sales.",
-          "instruction": "Open the PubP&L sheet of Financialaccounts.xlsx."
+          "instruction": "Open the PubP&L sheet of Financialaccounts.xlsx.",
+          "startSeconds": 1490,
+          "thumb": "videos/course-r-618-3580/ratios-accounts-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-accounts.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 212,
+          "fullWidth": 1600,
+          "fullHeight": 710
         },
         {
           "scene": "ratios-report",
           "step": 0,
           "headline": "The gross margin",
-          "caption": "Divide the two for the gross margin: forty-three point five pence in the pound."
+          "caption": "Divide the two for the gross margin: forty-three point five pence in the pound.",
+          "startSeconds": 1510,
+          "thumb": "videos/course-r-618-3580/ratios-report-0-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-report-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 38,
+          "fullWidth": 1600,
+          "fullHeight": 124
         },
         {
           "scene": "ratios-report",
           "step": 1,
           "headline": "Compare the two years",
-          "caption": "Last year it was forty-five point one pence. Compare the years, then look for the reason."
+          "caption": "Last year it was forty-five point one pence. Compare the years, then look for the reason.",
+          "startSeconds": 1518,
+          "thumb": "videos/course-r-618-3580/ratios-report-1-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-report-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 38,
+          "fullWidth": 1600,
+          "fullHeight": 124
         },
         {
           "scene": "ratios-report",
           "step": 5,
           "headline": "The net profit",
-          "caption": "Take off the running costs. This is the profit before tax, to the nearest pound."
+          "caption": "Take off the running costs. This is the profit before tax, to the nearest pound.",
+          "startSeconds": 1531,
+          "thumb": "videos/course-r-618-3580/ratios-report-5-thumb.webp",
+          "full": "videos/course-r-618-3580/ratios-report-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 270,
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "ratios-report",
           "step": 6,
           "headline": "The net margin",
-          "caption": "Divide that by the same sales. The net margin is twenty point eight pence in the pound."
+          "caption": "Divide that by the same sales. The net margin is twenty point eight pence in the pound.",
+          "startSeconds": 1540,
+          "full": "videos/course-r-618-3580/ratios-report-5.webp",
+          "fullWidth": 1600,
+          "fullHeight": 900
         },
         {
           "scene": "incomplete",
           "step": 0,
           "headline": "The shop's first year",
-          "caption": "This is Curdwell Cheese Shop in its first year. Its tax year ends on 5 April."
+          "caption": "This is Curdwell Cheese Shop in its first year. Its tax year ends on 5 April.",
+          "startSeconds": 1550,
+          "thumb": "videos/course-r-618-3580/incomplete-0-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 1,
           "headline": "Rebuild the year",
-          "caption": "With incomplete records, the sole trader rebuilds the year from what there is."
+          "caption": "With incomplete records, the sole trader rebuilds the year from what there is.",
+          "startSeconds": 1559,
+          "full": "videos/course-r-618-3580/incomplete-0.webp",
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 2,
           "headline": "A cost paid from the bank",
           "caption": "Enter each business cost that the bank paid as a purchase. This one is on 10 April.",
-          "instruction": "Enter each business cost that the bank paid as a purchase on the PurchasesApr sheet."
+          "instruction": "Enter each business cost that the bank paid as a purchase on the PurchasesApr sheet.",
+          "startSeconds": 1567,
+          "thumb": "videos/course-r-618-3580/incomplete-2-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 3,
           "headline": "Who was paid",
-          "caption": "It went to Market Traders Mutual."
+          "caption": "It went to Market Traders Mutual.",
+          "startSeconds": 1578,
+          "thumb": "videos/course-r-618-3580/incomplete-3-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 6,
           "headline": "Letter P: premises costs",
-          "caption": "It is the shop's insurance. The code P is premises costs, like the rent."
+          "caption": "It is the shop's insurance. The code P is premises costs, like the rent.",
+          "startSeconds": 1588,
+          "thumb": "videos/course-r-618-3580/incomplete-6-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 8,
           "headline": "Insurance of £420",
-          "caption": "The payment is £420."
+          "caption": "The payment is £420.",
+          "startSeconds": 1599,
+          "thumb": "videos/course-r-618-3580/incomplete-8-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 10,
           "headline": "Diesel for the van",
-          "caption": "On 14 April there is a payment for diesel."
+          "caption": "On 14 April there is a payment for diesel.",
+          "startSeconds": 1607,
+          "thumb": "videos/course-r-618-3580/incomplete-10-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 16,
           "headline": "Fuel of £95",
-          "caption": "That is £95 of motor expenses, code M."
+          "caption": "That is £95 of motor expenses, code M.",
+          "startSeconds": 1621,
+          "thumb": "videos/course-r-618-3580/incomplete-16-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-16.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 146,
+          "fullWidth": 1600,
+          "fullHeight": 490
         },
         {
           "scene": "incomplete",
           "step": 19,
           "headline": "The takings",
           "caption": "Enter the takings next, one line for each week.",
-          "instruction": "Enter the takings on the SalesApr sheet."
+          "instruction": "Enter the takings on the SalesApr sheet.",
+          "startSeconds": 1630,
+          "thumb": "videos/course-r-618-3580/incomplete-19-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-19.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 188,
+          "fullWidth": 1498,
+          "fullHeight": 586
         },
         {
           "scene": "incomplete",
           "step": 25,
           "headline": "Takings of £1,060",
-          "caption": "The week to 11 April took £1,060."
+          "caption": "The week to 11 April took £1,060.",
+          "startSeconds": 1645,
+          "thumb": "videos/course-r-618-3580/incomplete-25-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-25.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 188,
+          "fullWidth": 1498,
+          "fullHeight": 586
         },
         {
           "scene": "incomplete",
           "step": 28,
           "headline": "Count the stock",
           "caption": "Money in and out does not show the stock. The closing count gives £5,200.",
-          "instruction": "Enter the stock count on the PurchasesStock sheet."
+          "instruction": "Enter the stock count on the PurchasesStock sheet.",
+          "startSeconds": 1655,
+          "thumb": "videos/course-r-618-3580/incomplete-28-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-28.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 818,
+          "fullWidth": 838,
+          "fullHeight": 1428
         },
         {
           "scene": "incomplete",
           "step": 31,
           "headline": "The cost of sales",
-          "caption": "Purchases, adjusted for that count, make the cost of sales: £24,130."
+          "caption": "Purchases, adjusted for that count, make the cost of sales: £24,130.",
+          "startSeconds": 1667,
+          "thumb": "videos/course-r-618-3580/incomplete-31-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-31.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 322,
+          "fullWidth": 1600,
+          "fullHeight": 1074
         },
         {
           "scene": "incomplete",
           "step": 32,
           "headline": "Net profit of £26,097",
-          "caption": "With the rest of the year entered, the net profit is £26,097."
+          "caption": "With the rest of the year entered, the net profit is £26,097.",
+          "startSeconds": 1677,
+          "thumb": "videos/course-r-618-3580/incomplete-32-thumb.webp",
+          "full": "videos/course-r-618-3580/incomplete-32.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 322,
+          "fullWidth": 1600,
+          "fullHeight": 1074
         },
         {
           "scene": "next-unit",
           "headline": "Practise the lessons",
-          "caption": "Make these entries yourself on the course page. The link is below."
+          "caption": "Make these entries yourself on the course page. The link is below.",
+          "startSeconds": 1687,
+          "thumb": "videos/course-r-618-3580/next-unit-thumb.webp",
+          "full": "videos/course-r-618-3580/next-unit.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 322,
+          "fullWidth": 1600,
+          "fullHeight": 1074
         }
       ]
     },
