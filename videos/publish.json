@@ -16998,7 +16998,7 @@
       "group": "itsa",
       "publish": true,
       "pipelineVersion": 13,
-      "sourceRun": 51928681398,
+      "sourceRun": 52363253879,
       "sourceArtifact": "video-itsa-quarterly-from-excel-sole-trader-simulator",
       "videoFile": "target/videos/video-itsa-quarterly-from-excel-sole-trader-simulator/itsa-quarterly-from-excel-sole-trader.mp4",
       "captionFile": "target/videos/video-itsa-quarterly-from-excel-sole-trader-simulator/itsa-quarterly-from-excel-sole-trader.vtt",
@@ -17400,19 +17400,19 @@
           "label": "April"
         },
         {
-          "startSeconds": 64,
+          "startSeconds": 65,
           "label": "May"
         },
         {
-          "startSeconds": 107,
+          "startSeconds": 110,
           "label": "Home"
         },
         {
-          "startSeconds": 119,
+          "startSeconds": 121,
           "label": "Choose the quarter"
         },
         {
-          "startSeconds": 157,
+          "startSeconds": 161,
           "label": "Fill from your spreadsheet"
         },
         {
@@ -17420,9 +17420,9 @@
           "label": "Submit to HMRC"
         }
       ],
-      "videoId": "SqIn-I8Kgrw",
+      "videoId": "pNGLZUZy8vs",
       "sections": {
-        "recordsFigures": 157
+        "recordsFigures": 167
       }
     },
     {
