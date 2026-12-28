@@ -22267,7 +22267,7 @@
       "group": "accounting",
       "publish": true,
       "pipelineVersion": 13,
-      "sourceRun": 51915978239,
+      "sourceRun": 52392536091,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/course-r-618-3580.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/course-r-618-3580.vtt",
@@ -22310,50 +22310,50 @@
         "extended trial balance"
       ],
       "categoryId": "27",
-      "videoId": "Oa_e4KiN5tg",
+      "videoId": "Fj_mK8UVlk8",
       "chapters": [
         {
           "startSeconds": 0,
           "label": "Preparing Financial Statements"
         },
         {
-          "startSeconds": 30,
+          "startSeconds": 61,
           "label": "Lesson 1: Accounting principles"
         },
         {
-          "startSeconds": 129,
+          "startSeconds": 173,
           "label": "Lesson 2: Advanced double-entry"
         },
         {
-          "startSeconds": 210,
+          "startSeconds": 268,
           "label": "Lesson 3: Acquisition and disposal of non-current assets"
         },
         {
-          "startSeconds": 401,
+          "startSeconds": 468,
           "label": "Lesson 4: Depreciation"
         },
         {
-          "startSeconds": 507,
+          "startSeconds": 588,
           "label": "Lesson 5: Period end adjustments"
         },
         {
-          "startSeconds": 703,
+          "startSeconds": 796,
           "label": "Lesson 6: Produce and extend the trial balance"
         },
         {
-          "startSeconds": 1001,
+          "startSeconds": 1106,
           "label": "Lesson 7: Financial statements for sole traders and partnerships"
         },
         {
-          "startSeconds": 1216,
+          "startSeconds": 1363,
           "label": "Lesson 8: Profitability ratios"
         },
         {
-          "startSeconds": 1400,
+          "startSeconds": 1559,
           "label": "Lesson 9: Incomplete records"
         },
         {
-          "startSeconds": 1524,
+          "startSeconds": 1689,
           "label": "Practise the lessons"
         }
       ],
@@ -23209,8 +23209,7 @@
           "headline": "Practise the lessons",
           "caption": "Make these entries yourself on the course page. The link is below."
         }
-      ],
-      "awaitingRecording": true
+      ]
     },
     {
       "id": "course-y-618-3581",
