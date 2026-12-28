@@ -1,5 +1,5 @@
 {
-  "app": "npx ts-node --transpile-only bin/cross-account-backup-vault.ts",
+  "app": "node dist/bin/cross-account-backup-vault.js",
   "output": "cdk.out",
   "context": {
     "@aws-cdk/core:newStyleStackSynthesis": true,

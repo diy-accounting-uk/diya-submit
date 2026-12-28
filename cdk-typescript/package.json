@@ -6,14 +6,13 @@
   "description": "Backlog 33a spike: one leaf CDK stack (CrossAccountBackupVaultStack) rewritten in TypeScript, for a template diff against the Java synth.",
   "scripts": {
     "build": "tsc",
-    "synth": "cdk synth --app \"npx ts-node --transpile-only bin/cross-account-backup-vault.ts\" --output cdk.out",
+    "synth": "npm run build && cdk synth --output cdk.out",
     "diff": "node scripts/diff-templates.mjs"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "aws-cdk": "2.1149.0",
-    "ts-node": "10.9.2",
-    "typescript": "6.0.3"
+    "@types/node": "26.6.12",
+    "aws-cdk": "2.1152.0",
+    "typescript": "7.1.2"
   },
   "dependencies": {
     "aws-cdk-lib": "2.279.0",
