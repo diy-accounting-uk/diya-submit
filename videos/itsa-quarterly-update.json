@@ -472,10 +472,10 @@
           "until": "#selfEmploymentPeriodResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC accepts the quarterly update.",
-          "headline": "HMRC accepts the quarter",
+          "caption": "The simulator accepts the quarterly update. Nothing real is filed.",
+          "headline": "The simulator accepts it",
           "keyWord": "accepts",
-          "instruction": "Read the result to check that HMRC accepted the quarterly update."
+          "instruction": "Read the result to check that the quarterly update was accepted."
         },
         {
           "action": "scroll",
@@ -488,8 +488,8 @@
         {
           "action": "point",
           "target": "#selfEmploymentPeriodResults .receipt-item strong:text-is(\"Period\")",
-          "caption": "The result shows the period and the HMRC reference.",
-          "headline": "The period and HMRC's reference",
+          "caption": "The result shows the period and an example reference.",
+          "headline": "The period and the reference",
           "keyWord": "period",
           "dwellMs": 600,
           "instruction": "Check the period and note the HMRC reference on the result."
@@ -581,8 +581,8 @@
           "action": "point",
           "scrollTo": "#periodDetails .customer-copy-section",
           "target": "#periodDetails .customer-copy-section",
-          "caption": "Below it, the income and expenses HMRC holds for the quarter.",
-          "headline": "The totals HMRC holds",
+          "caption": "Below it, the income and expenses the simulator holds for the quarter.",
+          "headline": "The totals it holds",
           "keyWord": "totals",
           "dwellMs": 600,
           "instruction": "Check the quarter's income and expenses in the record below its heading."

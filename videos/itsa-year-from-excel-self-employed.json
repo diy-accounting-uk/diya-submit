@@ -180,11 +180,19 @@
           "then": "Enter"
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Mar!B12",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Sales.xlsx in the folder of your package."
+          "instruction": "Save Sales.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Mar!A1:G8"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -371,11 +379,19 @@
           "then": "Enter"
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Mar!B12",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Purchases.xlsx in the folder of your package."
+          "instruction": "Save Purchases.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Mar!A1:G8"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -569,11 +585,19 @@
           }
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Mar!B12",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Bank.xlsx in the folder of your package."
+          "instruction": "Save Bank.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Mar!A1:F8"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -671,11 +695,19 @@
           }
         },
         {
-          "action": "sheetSave",
+          "action": "sheetPoint",
+          "cell": "Schedule!C46",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
-          "instruction": "Save Fixedassets.xlsx in the folder of your package."
+          "instruction": "Save Fixedassets.xlsx in the folder of your package.",
+          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
+          "crop": {
+            "cells": "Schedule!A59:Q72"
+          }
+        },
+        {
+          "action": "sheetSave"
         }
       ]
     },
@@ -847,15 +879,15 @@
           "until": "#businessPickerResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC answers with the businesses behind this Self Assessment.",
-          "headline": "HMRC lists your businesses",
+          "caption": "The simulator of HMRC answers with the businesses behind this Self Assessment.",
+          "headline": "The simulator lists your businesses",
           "keyWord": "businesses",
           "instruction": "Read the businesses that HMRC lists."
         },
         {
           "action": "point",
           "target": "#businessPickerList",
-          "caption": "HMRC lists the business with its ID. Submit carries the ID to the next forms.",
+          "caption": "The simulator lists the business with its ID. Submit carries the ID to the next forms.",
           "headline": "Your business and its ID",
           "keyWord": "ID",
           "dwellMs": 500,
@@ -1210,9 +1242,9 @@
           "action": "goto",
           "url": "/hmrc/itsa/taxCalculation.html",
           "waitFor": "#itsaCalculationTriggerForm",
-          "caption": "With the year-end figures in, HMRC can calculate.",
-          "headline": "HMRC can now calculate",
-          "keyWord": "calculate",
+          "caption": "With the year-end figures in, the simulator of HMRC can calculate.",
+          "headline": "The tax calculation comes next",
+          "keyWord": "calculation",
           "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
         },
         {
@@ -1245,8 +1277,8 @@
           "until": "#calculationResults",
           "label": "Calculating",
           "timeoutMs": 60000,
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "headline": "HMRC's disclaimer first",
+          "caption": "This disclaimer comes before any figure.",
+          "headline": "The disclaimer first",
           "keyWord": "disclaimer",
           "instruction": "Read the disclaimer that HMRC shows before the figures."
         },
@@ -1312,10 +1344,10 @@
         },
         {
           "action": "await",
-          "until": "#declarationContainer",
+          "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The same disclaimer, and the business HMRC counted.",
+          "caption": "The same disclaimer, and the business the simulator counted.",
           "headline": "Same disclaimer",
           "keyWord": "disclaimer",
           "instruction": "Read the disclaimer again and the businesses HMRC counted in the calculation."

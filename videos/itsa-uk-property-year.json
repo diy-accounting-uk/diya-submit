@@ -967,13 +967,52 @@
           "instruction": "Read the change and the new figure under it."
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#submitAdjustmentBtn",
-          "caption": "Submit the adjustment. HMRC takes one for each summary.",
-          "headline": "Submit the adjustment",
+          "dwellMs": 600,
+          "caption": "Press Submit adjustment to check it first.",
+          "headline": "Check the adjustment",
           "keyWord": "adjustment",
-          "instruction": "Choose Submit adjustment. HMRC takes one adjustment to each summary.",
+          "instruction": "Choose Submit adjustment. The check page opens.",
           "headlineBeside": true
+        },
+        {
+          "action": "click",
+          "target": "#submitAdjustmentBtn"
+        },
+        {
+          "scrollTo": "h1",
+          "action": "await",
+          "until": "#itsaCheckHeading",
+          "label": "Opening the check page"
+        },
+        {
+          "scrollTo": "#checkPage .review-table",
+          "action": "point",
+          "target": "#checkPage .review-table",
+          "dwellMs": 900,
+          "caption": "The change to HMRC's figure, from the journal in your book.",
+          "headline": "The change, once more",
+          "keyWord": "change",
+          "instruction": "Check the change that HMRC adds to its figure.",
+          "headlineBeside": true
+        },
+        {
+          "scrollTo": "#checkPage .send-step",
+          "action": "click",
+          "target": "#itsaCheckConfirmation",
+          "caption": "Confirm that the change matches your journals.",
+          "headline": "Confirm the change",
+          "keyWord": "Confirm",
+          "instruction": "Tick the box to confirm that the changes match the journals in your records."
+        },
+        {
+          "action": "click",
+          "target": "#itsaCheckFileBtn",
+          "caption": "File it. HMRC takes one adjustment to each summary.",
+          "headline": "File the adjustment",
+          "keyWord": "adjustment",
+          "instruction": "Choose File adjustment. HMRC takes one adjustment to each summary."
         },
         {
           "action": "await",

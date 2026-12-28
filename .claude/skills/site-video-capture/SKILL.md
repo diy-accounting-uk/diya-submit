@@ -59,8 +59,14 @@ and positioned so it reads as a label, not a subtitle.
   (`click`, `point`, `type`, `fill`, `select`, `highlight`), the tag places itself above or below
   that target's box — never over it — once the pointer has actually arrived there
   (`scripts/lib/video/headlinePlacement.js`, unit-tested). Every other step's headline (`goto`,
-  `await`, `login`, `hmrcAuthorise`, a bare `caption` step, …) shows against no target, in a
-  fixed band below the chapter label.
+  `login`, a bare `caption` step, …) shows against no target, below the chapter label. A tag that
+  would hide text goes to the empty margin left of the page.
+- **When it goes up and comes down is automatic too**, so a script needs no extra step for it. A
+  `click` or a `dropFile` reads its caption and headline out and takes them down before it presses or
+  drops, because either can put another page or result under the words. An `await` or a `companiesHouseAskAgain` shows and speaks its
+  words once the answer is on the page. `hmrcAuthorise` and `companiesHouseAuthorise` speak their
+  caption and draw no headline over the permission pages; the headline still titles the step in
+  the guide.
 - **Style**: a compact dark tag left-accented in the
   overlay's own blue, bold white text with the key word in the timer pill's amber — reusing the
   two colours already in the overlay rather than adding a third. Static once shown: the only

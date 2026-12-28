@@ -253,6 +253,44 @@ describe("overlay-runtime.js", () => {
     expect(word.style.color).toBe("#ffd166");
   });
 
+  test("headlineWidth() measures a text and leaves the tag on show as it is", () => {
+    const createElement = globalThis.document.createElement;
+    globalThis.document.createElement = (tag) => {
+      const node = createElement(tag);
+      node.getBoundingClientRect = () => ({ width: 291.4 });
+      return node;
+    };
+    const svc = loadRuntime();
+    svc.headline("Save", "Save", { centerX: 960, top: 200, maxWidth: 400 });
+
+    expect(svc.headlineWidth("Nothing is sent yet")).toBe(294);
+    expect(findByText(globalThis.document.documentElement, "Nothing")).toBeNull();
+    expect(findByText(globalThis.document.documentElement, "Save")).not.toBeNull();
+  });
+
+  test("draws over a modal dialog, once for each dialog that opens", () => {
+    const shown = [];
+    const createElement = globalThis.document.createElement;
+    globalThis.document.createElement = (tag) =>
+      Object.assign(createElement(tag), { matches: () => shown.length > 0, showPopover: () => shown.push("show"), hidePopover() {} });
+    let open = [];
+    globalThis.document.querySelectorAll = (selector) => (selector === "dialog:modal" ? open : []);
+    const svc = loadRuntime();
+    svc.chapter("File from your DIYA-GL book");
+    expect(shown).toEqual([]);
+
+    open = [{}];
+    svc.headline("Choose the period", "period", { centerX: 300, top: 500, maxWidth: 400 });
+    svc.headline(null);
+    expect(shown).toEqual(["show"]);
+
+    open = [];
+    svc.headline("Open the form", "form", { centerX: 300, top: 500, maxWidth: 400 });
+    open = [{}];
+    svc.headline(null);
+    expect(shown).toEqual(["show", "show"]);
+  });
+
   test("banner() puts the label on its own line, lets the address wrap only after a slash, and hides on an empty text", () => {
     const svc = loadRuntime();
     svc.banner("Do this now: submit.diyaccounting.co.uk/go/file-company-tax-return-with-accounts");

@@ -27,6 +27,15 @@ const PORTRAIT_SCAN_STEP_PX = 4;
 // overlay-runtime.js draws the chapter label 24px from the top, about 40px tall.
 const CHAPTER_LABEL_BOTTOM = 64;
 
+// The least room kept on each side of a tag that nearly fills the margin left of the page.
+const TIGHT_MARGIN_GAP_PX = 12;
+
+// Where a tag of this width is centred in the margin that ends at contentLeft, or null when it does not fit.
+function marginCenterX(contentLeft, tagWidth, { gapPx, marginPx }) {
+  if (contentLeft - gapPx - marginPx >= tagWidth) return contentLeft - gapPx - tagWidth / 2;
+  return contentLeft - 2 * TIGHT_MARGIN_GAP_PX >= tagWidth ? contentLeft / 2 : null;
+}
+
 function overlapArea(a, b) {
   const width = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left);
   const height = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
@@ -39,12 +48,13 @@ function overlapArea(a, b) {
 // {left, top, width, height, weight}; of the two sides that clear the target, the tag takes the
 // one that hides less weighted area. config.width is the tag's expected width, used only to
 // score overlap. Returns {anchor, centerX, top, maxWidth, height}: anchor is "above", "below",
-// "beside" or "default"; centerX/top are where the runtime centers and positions the tag.
+// "beside", "margin" or "default"; centerX/top are where the runtime centers and positions the tag.
 // beside: always place the tag in the margin left of the target, level with it, when the margin
-// is wide enough. Without it the tag still goes there when above or below would hide page
-// content and the margin hides none.
-// With no target the tag takes the band below the chapter label, or, when obstacles (the page's
-// h1) lie in that band, the margin left of them or the space below them.
+// is wide enough, or in the margin left of the page when that place hides content. Without it the
+// tag still goes there when above or below would hide page content and the margin hides none.
+// The margin left of the page's content, level with the target, is the last place tried that hides none.
+// With no target the tag takes the band below the chapter label, or, when obstacles lie in that
+// band, the margin left of them, or the first height below that hides least.
 export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, obstacles = [], { beside = false } = {}) {
   const { height, gapPx, marginPx, defaultTop } = config;
   // A narrow frame (a portrait Short) is less wide than the tag's own limit.
@@ -64,12 +74,23 @@ export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, 
     const bandBox = { left: band.centerX - tagWidth / 2, top: band.top, width: tagWidth, height };
     const inBand = obstacles.filter((obstacle) => overlapArea(bandBox, obstacle) > 0);
     if (inBand.length === 0) return band;
-    const contentLeft = Math.min(...inBand.map((obstacle) => obstacle.left));
-    if (contentLeft - gapPx - marginPx >= besideWidth) {
-      return { anchor: "default", centerX: contentLeft - gapPx - besideWidth / 2, top: band.top, maxWidth: besideWidth, height };
+    // Everything level with the band counts, and what stands just above and below it: the line
+    // beside a tall button is shorter than the button.
+    const levelWithBand = obstacles.filter((box) => box.top < band.top + height + gapPx && box.top + box.height > band.top - gapPx);
+    const contentLeft = Math.min(...levelWithBand.map((box) => box.left));
+    const inMargin = marginCenterX(contentLeft, besideWidth, config);
+    if (inMargin !== null) return { anchor: "default", centerX: inMargin, top: band.top, maxWidth: besideWidth, height };
+    // The gap above the tag counts too, so a tag below a heading does not touch it, but text under
+    // the tag itself counts for more than text in that gap.
+    const hiddenAt = (top) =>
+      weightHidden({ left: bandBox.left, top, width: tagWidth, height }) * viewport.height +
+      weightHidden({ left: bandBox.left, top: top - gapPx, width: tagWidth, height: gapPx });
+    let below = { top: band.top, weight: hiddenAt(band.top) };
+    for (let top = band.top; top <= viewport.height - marginPx - height && below.weight > 0; top += 1) {
+      const weight = hiddenAt(top);
+      if (weight < below.weight) below = { top, weight };
     }
-    const below = Math.max(...inBand.map((obstacle) => obstacle.top + obstacle.height)) + gapPx;
-    return { ...band, top: clampTop(below) };
+    return { ...band, top: below.top };
   }
 
   const besideFits = rect.left - gapPx - marginPx >= besideWidth;
@@ -77,7 +98,18 @@ export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, 
     const top = clampTop(rect.top + rect.height / 2 - height / 2);
     return { anchor: "beside", centerX: rect.left - gapPx - besideWidth / 2, top, maxWidth: besideWidth, height };
   };
-  if (beside && besideFits) return besidePlacement();
+  const hidesNothing = (place) => weightHidden({ left: place.centerX - besideWidth / 2, top: place.top, width: besideWidth, height }) === 0;
+  // Below the chapter label, which holds the top of that margin.
+  const marginPlacement = () => {
+    const levelTop = Math.max(clampTop(rect.top + rect.height / 2 - height / 2), CHAPTER_LABEL_BOTTOM + gapPx);
+    const levelWithTag = [...obstacles, rect].filter((box) => box.top < levelTop + height && box.top + box.height > levelTop);
+    const inMargin = marginCenterX(Math.min(...levelWithTag.map((box) => box.left)), besideWidth, config);
+    return inMargin === null ? null : { anchor: "margin", centerX: inMargin, top: levelTop, maxWidth: besideWidth, height };
+  };
+  if (beside && besideFits) {
+    const level = besidePlacement();
+    return hidesNothing(level) ? level : (marginPlacement() ?? level);
+  }
 
   const centerX = clampCenterX(rect.left + rect.width / 2);
   const spaceAbove = rect.top - gapPx - marginPx;
@@ -130,8 +162,8 @@ export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, 
     const alt = besidePlacement();
     // The chapter label holds the top-left corner, so a tag beside a target near the top stays put.
     const clearOfChapterLabel = alt.top >= CHAPTER_LABEL_BOTTOM + gapPx;
-    if (clearOfChapterLabel && weightHidden({ left: alt.centerX - besideWidth / 2, top: alt.top, width: besideWidth, height }) === 0)
-      return alt;
+    if (clearOfChapterLabel && hidesNothing(alt)) return alt;
   }
+  if (hiddenWeight(placed.top) > 0) return marginPlacement() ?? placed;
   return placed;
 }

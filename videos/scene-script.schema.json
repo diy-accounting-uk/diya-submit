@@ -146,6 +146,11 @@
       "default": ["mtd-vat"],
       "description": "HMRC sandbox services the run's minted test user needs, passed to the Create Test User API. Defaults to [\"mtd-vat\"]. A script whose journey needs the user's National Insurance number (the {{hmrcNino}} placeholder) declares [\"mtd-vat\", \"mtd-income-tax\"]. Ignored when TEST_HMRC_USERNAME supplies a real test user instead of minting one."
     },
+    "vatTestScenario": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$",
+      "description": "The simulator scenario the VAT form opens with, on every visit and in every tab, so the form names the period of the video from its first frame. A testScenario step chooses a scenario only once the page is on show."
+    },
     "companiesHouseTestCompany": {
       "type": "boolean",
       "default": false,

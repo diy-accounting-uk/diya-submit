@@ -1190,7 +1190,7 @@
         },
         {
           "action": "await",
-          "until": "#declarationContainer",
+          "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
           "caption": "The same disclaimer, over the same sample figures.",

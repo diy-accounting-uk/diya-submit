@@ -420,6 +420,10 @@ export function validateScript(script) {
     }
   }
 
+  if ("vatTestScenario" in script && !/^[A-Z0-9_]+$/.test(String(script.vatTestScenario))) {
+    fail("vatTestScenario", "must be the value of a test scenario of the VAT form");
+  }
+
   if ("fullWidthFrames" in script && typeof script.fullWidthFrames !== "boolean") {
     fail("fullWidthFrames", "must be true or false");
   }

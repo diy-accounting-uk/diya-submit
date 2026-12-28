@@ -46,6 +46,13 @@ describe("testScenario action", () => {
     expect(result).toEqual({ waitMs: 0, rect: null });
   });
 
+  test("leaves a scenario that already stands alone, so the page does not read its answer again", async () => {
+    const select = fakeSelect(["", "SINGLE_PAYMENT"]);
+    select.value = "SINGLE_PAYMENT";
+    await executeAction(pageWithSelect(select), { action: "testScenario", value: "SINGLE_PAYMENT" }, ctx);
+    expect(select.dispatched).toEqual([]);
+  });
+
   test("chooses nothing for an empty value when the page has no empty option", async () => {
     const select = fakeSelect(["UK_PROPERTY", "NOT_FOUND"]);
     select.selectedIndex = 0;

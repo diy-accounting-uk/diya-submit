@@ -16,6 +16,15 @@ describe("when a step's headline goes up", () => {
   test("a goto waits for the new document, and a step with no target shows its headline first", () => {
     expect(headlineMoment("goto")).toBe("navigation");
     expect(headlineMoment("hold")).toBe("before");
-    expect(headlineMoment("await")).toBe("before");
+  });
+
+  test("a step that waits for an answer shows its headline on the answer", () => {
+    expect(headlineMoment("await")).toBe("after");
+    expect(headlineMoment("companiesHouseAskAgain")).toBe("after");
+  });
+
+  test("a step on the pages that ask for permission shows none over them", () => {
+    expect(headlineMoment("hmrcAuthorise")).toBe("never");
+    expect(headlineMoment("companiesHouseAuthorise")).toBe("never");
   });
 });

@@ -393,22 +393,62 @@
           "ms": 400
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#saveBtn",
-          "caption": "Save the adjustment.",
-          "headline": "Save the adjustment",
-          "keyWord": "Save",
-          "instruction": "Choose Save tax liability adjustments."
+          "dwellMs": 600,
+          "caption": "Press Save tax liability adjustments to check them first.",
+          "headline": "Check before you file",
+          "keyWord": "Check",
+          "instruction": "Choose Save tax liability adjustments. The check page opens.",
+          "headlineBeside": true
+        },
+        {
+          "action": "click",
+          "target": "#saveBtn"
+        },
+        {
+          "scrollTo": "h1",
+          "action": "await",
+          "until": "#itsaCheckHeading",
+          "label": "Opening the check page"
+        },
+        {
+          "scrollTo": "#checkPage .review-table",
+          "action": "point",
+          "target": "#checkPage .review-table",
+          "dwellMs": 900,
+          "caption": "What the claim takes off the earlier year. Nothing has gone to HMRC yet.",
+          "headline": "What the claim takes off",
+          "keyWord": "claim",
+          "instruction": "Check each decrease. HMRC gets nothing until you file from this page.",
+          "headlineBeside": true
+        },
+        {
+          "scrollTo": "#checkPage .send-step",
+          "action": "click",
+          "target": "#itsaCheckConfirmation",
+          "caption": "Confirm that these are the amounts your claim saves.",
+          "headline": "Confirm what it saves",
+          "keyWord": "Confirm",
+          "instruction": "Tick the box to confirm what your claim saves for the year."
+        },
+        {
+          "action": "click",
+          "target": "#itsaCheckFileBtn",
+          "caption": "File the adjustments.",
+          "headline": "File the adjustments",
+          "keyWord": "File",
+          "instruction": "Choose File tax liability adjustments."
         },
         {
           "action": "await",
           "until": "#adjustmentsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC accepts the adjustment. This year's liability is credited.",
+          "caption": "HMRC's sandbox accepts the adjustment and credits this year's liability.",
           "headline": "Liability now credited",
           "keyWord": "credited",
-          "instruction": "Read the result to check that HMRC accepted the adjustment and credited the year."
+          "instruction": "Read the result to check that the sandbox accepted the adjustment and credited the year."
         },
         {
           "action": "point",

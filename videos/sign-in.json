@@ -116,14 +116,20 @@
           "keyWord": "bundles"
         },
         {
-          "action": "ensureBundle",
-          "bundle": "Day pass",
-          "testPass": true,
-          "caption": "A day pass opens the VAT activities for a day, no subscription needed.",
+          "action": "await",
+          "until": "button[data-bundle-id='day-guest']",
+          "label": "Your bundles"
+        },
+        {
+          "action": "point",
+          "target": { "role": "button", "name": "Request Day pass" },
+          "dwellMs": 600,
+          "caption": "Request the free day pass. It opens the VAT activities for a day, no subscription needed.",
           "headline": "Get a day pass",
           "keyWord": "pass",
-          "instruction": "Choose Bundles, then request a day pass on the Bundles page."
+          "instruction": "Choose Request Day pass on the Bundles page."
         },
+        { "action": "ensureBundle", "bundle": "Day pass", "testPass": true },
         {
           "action": "hold",
           "ms": 700

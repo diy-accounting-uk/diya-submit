@@ -26,10 +26,7 @@ import { DEFAULT_HEADLINE_CONFIG, placeHeadline } from "./headlinePlacement.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const runtimeSource = fs.readFileSync(path.join(__dirname, "overlay-runtime.js"), "utf8");
 
-const HEADLINE_PADDING_WIDTH = 44;
-const HEADLINE_CHAR_WIDTH = 17;
 const HEADLINE_CONTROL_SELECTOR = "input, select, textarea, button, a[href]";
-const HEADLINE_TEXT_SELECTOR = "label, legend, h1, h2, h3, h4, th, td, p, li";
 const HEADLINE_GROUP_SELECTOR = ".form-group, fieldset";
 
 /**
@@ -84,13 +81,19 @@ export async function typeChar(page, rect) {
 // own {width, height}. The placement — clear of rect, above or below it, inside the frame — is
 // computed here in Node (headlinePlacement.js, unit-tested) rather than in overlay-runtime.js,
 // which is a self-contained browser-side IIFE with no imports and so cannot be tested directly.
-export async function headline(page, text, keyWord, rect, viewport, { beside = false, clearOfText = false } = {}) {
+export async function headline(page, text, keyWord, rect, viewport, { beside = false } = {}) {
   if (!text) return svcCall(page, "headline", null, null, null);
-  const width = Math.min(DEFAULT_HEADLINE_CONFIG.maxWidth, HEADLINE_PADDING_WIDTH + text.length * HEADLINE_CHAR_WIDTH);
+  // A page that a step has just opened can have no body yet, and no text to keep off.
+  await page.waitForLoadState("domcontentloaded");
+  const width = Math.min(
+    DEFAULT_HEADLINE_CONFIG.maxWidth,
+    (await svcCall(page, "headlineWidth", text)) ?? DEFAULT_HEADLINE_CONFIG.maxWidth,
+  );
   if (!rect) {
+    await pageStill(page);
     // Only a landscape frame has a margin for the tag to move to. In a portrait one, clear of the text
     // in its band means lower down, over the page's heading.
-    const pageContent = await probePageContent(page, clearOfText && viewport.width > viewport.height);
+    const pageContent = await probePageContent(page, viewport.width > viewport.height);
     return svcCall(
       page,
       "headline",
@@ -104,22 +107,51 @@ export async function headline(page, text, keyWord, rect, viewport, { beside = f
   return svcCall(page, "headline", text, keyWord || null, placement);
 }
 
-// The boxes that a tag with no target keeps off: the page's h1, or all its text for a tag that
-// stays up on a page the viewer reads.
+// How long a page stands in one place before a tag is placed on it, and how long the wait for that lasts.
+const STILL_FOR_MS = 200;
+const STILL_TIMEOUT_MS = 2000;
+
+/** Waits until the page has stopped scrolling and changing height, or for STILL_TIMEOUT_MS. */
+export async function pageStill(page) {
+  const probe = ([stillForMs, timeoutMs]) =>
+    new Promise((resolve) => {
+      const place = () => `${window.scrollX},${window.scrollY},${document.documentElement.scrollHeight}`;
+      const startedAt = performance.now();
+      let last = place();
+      let stillSince = startedAt;
+      const look = () => {
+        const now = performance.now();
+        const current = place();
+        if (current !== last) {
+          last = current;
+          stillSince = now;
+        }
+        if (now - stillSince >= stillForMs || now - startedAt >= timeoutMs) resolve();
+        else setTimeout(look, 25);
+      };
+      look();
+    });
+  try {
+    await page.evaluate(probe, [STILL_FOR_MS, STILL_TIMEOUT_MS]);
+  } catch (err) {
+    if (!isExecutionContextDestroyed(err)) throw err;
+    await page.waitForLoadState("domcontentloaded");
+  }
+}
+
+// The boxes that a tag with no target keeps off: all the page's text, or its h1 alone.
 async function probePageContent(page, allText) {
   const probe = (wantsAllText) => {
     const overlayRoot = document.getElementById("svc-overlay");
     const holdsText = (el) => [...el.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim() !== "");
     const content = wantsAllText
-      ? [...document.body.querySelectorAll("*")].filter((el) => holdsText(el) && !overlayRoot?.contains(el))
+      ? [...document.body.querySelectorAll("*")].filter((el) => (holdsText(el) || el.matches("svg, img")) && !overlayRoot?.contains(el))
       : [...document.querySelectorAll("h1")];
     return content
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < window.innerHeight)
       .map((r) => ({ left: r.left, top: r.top, width: r.width, height: r.height, weight: 1 }));
   };
-  // A page that a click has just opened can have no body yet, and no text to keep off.
-  if (allText) await page.waitForLoadState("domcontentloaded");
   try {
     return await page.evaluate(probe, allText);
   } catch (err) {
@@ -133,7 +165,7 @@ async function probePageContent(page, allText) {
 // control), and the page content near it, each box weighted by how much hiding it costs.
 // Controls count more than text.
 async function probeAroundTarget(page, rect) {
-  const probe = ([box, controlSelector, textSelector, groupSelector]) => {
+  const probe = ([box, controlSelector, groupSelector]) => {
     const overlayRoot = document.getElementById("svc-overlay");
     const seen = (el) => !overlayRoot.contains(el);
     const boxOf = (el) => {
@@ -155,19 +187,24 @@ async function probeAroundTarget(page, rect) {
       };
     }
     const obstacles = [];
-    const collect = (selector, weight) => {
-      for (const el of document.querySelectorAll(selector)) {
+    const holdsText = (el) => [...el.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim() !== "");
+    const collect = (elements, weight) => {
+      for (const el of elements) {
         if (!seen(el) || (group && group.contains(el))) continue;
         const b = boxOf(el);
         if (b.width === 0 || b.height === 0 || b.top > window.innerHeight || b.top + b.height < 0) continue;
         obstacles.push({ ...b, weight });
       }
     };
-    collect(textSelector, 1);
-    collect(controlSelector, 4);
+    const controls = [...document.querySelectorAll(controlSelector)];
+    collect(
+      [...document.body.querySelectorAll("*")].filter((el) => (holdsText(el) || el.matches("svg, img")) && !el.matches(controlSelector)),
+      1,
+    );
+    collect(controls, 4);
     return { subject, obstacles };
   };
-  const args = [rect, HEADLINE_CONTROL_SELECTOR, HEADLINE_TEXT_SELECTOR, HEADLINE_GROUP_SELECTOR];
+  const args = [rect, HEADLINE_CONTROL_SELECTOR, HEADLINE_GROUP_SELECTOR];
   try {
     return await page.evaluate(probe, args);
   } catch (err) {

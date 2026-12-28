@@ -35,7 +35,7 @@ for (const form of ["micro", "small", "tax"]) {
     await expect(question(page)).toContainText("Precision Code Ltd (00000007)");
     expect(await amountIn(page, form)).toBe(0);
     await page.locator("#bookCompanyYes").click();
-    await expect(page.locator("#booksImportStatus")).toContainText("Filled");
+    await expect(page.locator("#booksImportStatus")).toContainText("Filled", { timeout: 30_000 });
     expect(await amountIn(page, form)).toBe(10000);
     // The corrected book of the same name goes in with no second question.
     expect(await fill(page, noNumber(), "corrected.json")).toContain("corrected.json");

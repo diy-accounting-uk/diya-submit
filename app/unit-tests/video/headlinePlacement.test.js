@@ -127,6 +127,22 @@ describe("placeHeadline keeps off page content", () => {
     expect(placeHeadline(rect, viewport, config, []).anchor).toBe("above");
   });
 
+  test("a tag that would hide text on every side of its target takes the margin left of the page, level with the target", () => {
+    const narrow = { ...config, width: 380 };
+    const rect = { left: 1200, top: 500, width: 100, height: 40 };
+    const page = { left: 576, top: 200, width: 768, height: 700, weight: 1 };
+    const placement = placeHeadline(rect, viewport, narrow, [page]);
+    expect(placement.anchor).toBe("margin");
+    expect(placement.centerX + 380 / 2).toBeLessThanOrEqual(page.left - config.gapPx);
+    expect(placement.top + config.height / 2).toBe(rect.top + rect.height / 2);
+  });
+
+  test("a tag with no target passes over lines of text to the first height that hides none", () => {
+    const wide = { ...config, width: 600 };
+    const lines = [120, 180, 240].map((top) => ({ left: 100, top, width: 1700, height: 40, weight: 1 }));
+    expect(placeHeadline(null, viewport, wide, lines).top).toBe(280 + config.gapPx);
+  });
+
   test("a tag with no target takes the band when no h1 is in it", () => {
     const placement = placeHeadline(null, viewport, config, []);
     expect(placement.top).toBe(DEFAULT_HEADLINE_CONFIG.defaultTop);
@@ -144,6 +160,40 @@ describe("placeHeadline keeps off page content", () => {
     const h1 = { left: 100, top: 130, width: 1000, height: 50, weight: 1 };
     const placement = placeHeadline(null, narrow, config, [h1]);
     expect(placement.top).toBeGreaterThanOrEqual(h1.top + h1.height);
+  });
+});
+
+describe("placeHeadline in a margin that the tag nearly fills", () => {
+  const viewport = { width: 1920, height: 1080 };
+  const page = { left: 576, top: 60, width: 768, height: 900, weight: 1 };
+
+  test("a tag with no target is centred in the margin when it leaves a little room on each side", () => {
+    const placement = placeHeadline(null, viewport, { ...DEFAULT_HEADLINE_CONFIG, width: 540 }, [page]);
+    expect(placement.top).toBe(DEFAULT_HEADLINE_CONFIG.defaultTop);
+    expect(placement.centerX - 540 / 2).toBe(18);
+    expect(placement.centerX + 540 / 2).toBe(page.left - 18);
+  });
+
+  test("a tag with no target keeps off a line that starts just above the band", () => {
+    const button = { left: 700, top: 130, width: 200, height: 40, weight: 1 };
+    const label = { left: 590, top: 100, width: 90, height: 20, weight: 1 };
+    const placement = placeHeadline(null, viewport, { ...DEFAULT_HEADLINE_CONFIG, width: 300 }, [button, label]);
+    expect(placement.centerX + 300 / 2).toBeLessThanOrEqual(label.left);
+  });
+
+  test("a tag too wide for the margin covers no text when a gap holds the tag without its clearance", () => {
+    const above = { left: 100, top: 100, width: 1700, height: 200, weight: 1 };
+    const below = { left: 100, top: 300 + DEFAULT_HEADLINE_CONFIG.height, width: 1700, height: 700, weight: 1 };
+    const placement = placeHeadline(null, viewport, { ...DEFAULT_HEADLINE_CONFIG, width: 600 }, [above, below]);
+    expect(placement.top).toBe(300);
+  });
+
+  test("a tag set beside its target takes the page's margin when the place beside it hides a column", () => {
+    const cell = { left: 900, top: 380, width: 340, height: 100 };
+    const column = { left: 600, top: 380, width: 120, height: 100, weight: 1 };
+    const placement = placeHeadline(cell, viewport, { ...DEFAULT_HEADLINE_CONFIG, width: 380 }, [column], { beside: true });
+    expect(placement.anchor).toBe("margin");
+    expect(placement.centerX + 380 / 2).toBeLessThanOrEqual(column.left);
   });
 });
 

@@ -55,7 +55,10 @@
   function buildDom() {
     root = document.createElement("div");
     root.id = NS;
-    root.style.cssText = "position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden;";
+    // The margin, border, padding, size and background undo what a browser gives a popover (aboveDialog()).
+    root.style.cssText =
+      "position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden;" +
+      "margin:0;border:0;padding:0;width:auto;height:auto;background:none;";
 
     trailCanvas = document.createElement("canvas");
     trailCanvas.setAttribute("data-svc-pointer", "");
@@ -94,7 +97,7 @@
     headlineBox = document.createElement("div");
     headlineBox.setAttribute("data-svc-headline", "");
     headlineBox.style.cssText =
-      "position:absolute;transform:translateX(-50%);max-width:680px;padding:min(12px,2.4vw) min(20px,3.4vw);border-radius:8px;" +
+      "position:absolute;transform:translateX(-50%);width:max-content;max-width:680px;padding:min(12px,2.4vw) min(20px,3.4vw);border-radius:8px;" +
       `background:rgba(12,14,18,0.82);border:1px solid rgba(255,255,255,0.25);border-left:3px solid ${ACCENT};` +
       "font:700 min(30px,5vw)/1.27 -apple-system,Segoe UI,Roboto,sans-serif;color:#fff;text-align:center;" +
       "opacity:0;transition:opacity 220ms ease;white-space:normal;";
@@ -364,6 +367,17 @@
     log("typeChar", { x: cx, y: cy });
   }
 
+  function appendWords(box, text, style) {
+    const words = text.split(/\s+/).filter(Boolean);
+    words.forEach((word, i) => {
+      const span = document.createElement("span");
+      span.textContent = word;
+      style(span, word);
+      box.appendChild(span);
+      if (i < words.length - 1) box.appendChild(document.createTextNode(" "));
+    });
+  }
+
   // placement: {centerX, top, maxWidth} in CSS px, computed in Node by headlinePlacement.js
   // (clear of the step's target, inside the frame) — this only ever renders what it is given.
   // keyWord is matched word by word against the headline's own words (case-insensitive, with
@@ -378,17 +392,12 @@
     }
     headlineBox.textContent = "";
     const keyLower = keyWord ? keyWord.toLowerCase() : null;
-    const words = text.split(/\s+/).filter(Boolean);
-    words.forEach((word, i) => {
+    appendWords(headlineBox, text, (span, word) => {
       const bare = word.replace(/^[^0-9a-z]+|[^0-9a-z]+$/gi, "").toLowerCase();
-      const span = document.createElement("span");
-      span.textContent = word;
       if (keyLower && bare === keyLower) {
         span.style.color = "#ffd166";
         span.style.fontWeight = "800";
       }
-      headlineBox.appendChild(span);
-      if (i < words.length - 1) headlineBox.appendChild(document.createTextNode(" "));
     });
     if (placement) {
       headlineBox.style.left = `${placement.centerX}px`;
@@ -397,6 +406,23 @@
     }
     headlineBox.style.opacity = "1";
     log("headline", { text, keyWord: keyLower, placement });
+  }
+
+  // How wide the tag is with its text on one line, so its place is chosen for the size it has on this machine's fonts.
+  function headlineWidth(text) {
+    ensureDom();
+    if (!root) return null;
+    const ruler = document.createElement("div");
+    ruler.style.cssText =
+      headlineBox.style.cssText + ";left:0;top:0;transform:none;width:max-content;max-width:none;white-space:nowrap;visibility:hidden;";
+    // The key word is drawn heavier than the rest, so every word is measured at that weight.
+    ruler.style.fontWeight = "800";
+    appendWords(ruler, text, () => {});
+    root.appendChild(ruler);
+    const { width } = ruler.getBoundingClientRect();
+    ruler.remove();
+    // A tag exactly as wide as its text can still wrap by a fraction of a pixel.
+    return Math.ceil(width) + 2;
   }
 
   // An empty text hides the banner. A text "<label>: <web address>" shows the label on its own line
@@ -717,10 +743,26 @@
   // script starts, before the parser has produced an <html> element) is left for the next call:
   // every __svc method's own not-ready guard covers that no-op.
   function ensureDom() {
-    if (root && root.isConnected) return;
+    if (root && root.isConnected) return aboveDialog();
     if (root && root.parentNode) root.parentNode.removeChild(root);
     if (!document.documentElement) return;
     buildDom();
+    dialogBelow = null;
+    aboveDialog();
+  }
+
+  // A modal dialog lies in the browser's top layer, over every z-index, and its backdrop dims what is
+  // under it. The overlay joins the same layer as a popover, after the dialog, so it is drawn above it.
+  let dialogBelow = null;
+  function aboveDialog() {
+    if (!root || !root.showPopover) return;
+    const dialog = [...document.querySelectorAll("dialog:modal")].pop() || null;
+    if (dialog === dialogBelow) return;
+    dialogBelow = dialog;
+    if (!dialog) return;
+    root.setAttribute("popover", "manual");
+    if (root.matches(":popover-open")) root.hidePopover();
+    root.showPopover();
   }
 
   // The capture's own configuration (overlay.js writes window.__svcConfig before this script runs):
@@ -790,6 +832,7 @@
     typeChar,
     highlight,
     headline,
+    headlineWidth,
     banner,
     picture,
     endCard,
