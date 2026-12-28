@@ -6262,6 +6262,7 @@ window.WELSH_TEXT = {
   "vat.statement-loaded-file": "Mae’r blychau wedi’u llenwi o {file}.",
   "vat.statement-loaded-link": "Mae’r blychau wedi’u llenwi o ddolen eich cynorthwyydd.",
   "vat.statement-loaded-totals": "Mae’r blychau wedi’u llenwi o’r cyfansymiau a roesoch ar gyfer y chwarter.",
+  "vat.statement-loaded-unnamed-book": "Mae’r blychau wedi’u llenwi o’ch llyfr DIYA-GL.",
   "vat.statement-nil":
     "Mae pob un o’r naw blwch yn ddim. Anfonwch y Ffurflen hon dim ond os nad oedd gennych ddim i’w ddatgan ar gyfer {period}. Os oedd gennych, llwythwch y cofnodion sy’n ei ddal.",
   "vat.statement-nothing-due": "Dim i’w dalu na’i adhawlio",

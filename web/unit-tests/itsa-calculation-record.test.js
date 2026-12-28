@@ -38,7 +38,7 @@ describe("formatTimestamp", () => {
 
 describe("labels", () => {
   test("a National Insurance number prints in groups, or as given, or not at all", () => {
-    expect(formatNino("ab123456c")).toBe("AB 12 34 56 C");
+    expect(formatNino("ab123456c")).toBe("AB\u00a012\u00a034\u00a056\u00a0C");
     expect(formatNino("QQ ODD")).toBe("QQ ODD");
     expect(formatNino("")).toBeNull();
     expect(formatNino(undefined)).toBeNull();
@@ -85,7 +85,7 @@ describe("calculationCopyHtml", () => {
     expect(html).toContain("abc-123");
     expect(html).toContain("6 April 2025 to 5 April 2026");
     expect(html).toContain("24 October 2026 at 14:03");
-    expect(html).toContain("AB 12 34 56 C");
+    expect(html).toContain("AB\u00a012\u00a034\u00a056\u00a0C");
     expect(html).toContain("Estimate calculated by HMRC");
     expect(html).not.toMatch(NEVER_PRINTED);
   });
@@ -141,7 +141,7 @@ describe("declarationCopyHtml", () => {
       breakdownRows: [{ field: "a", label: "Income Tax", value: 90, kind: "money" }],
     });
     expect(html).toContain("Accepted by HMRC");
-    expect(html).toContain("calc-1");
+    expect(html.match(/calc-1/g)).toHaveLength(1);
     expect(html).toContain("24 October 2026 at 14:20");
     expect(html).toContain("Based on the calculation HMRC made on 24 October 2026 at 14:03");
     expect(html).toContain('<span id="declaredTotalDue">100.00</span>');

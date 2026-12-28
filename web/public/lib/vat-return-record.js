@@ -176,7 +176,7 @@ function receiptLine(label, value) {
 }
 
 // A DIYA-GL book that nobody named is kept under the name "book", which says nothing after "DIYA-GL book".
-function isUnnamedBook(file) {
+export function isUnnamedBook(file) {
   return /^book$/i.test(file.trim());
 }
 

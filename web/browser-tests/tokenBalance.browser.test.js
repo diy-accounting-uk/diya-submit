@@ -93,6 +93,81 @@ test.describe("token balance", () => {
     await expect(page.locator(".token-balance .token-count")).toHaveText("100 tokens", { timeout: 10_000 });
   });
 
+  const PAID_BUNDLE = { bundleId: "resident-pro", allocated: true, tokensGranted: 100, tokensConsumed: 0, tokensRemaining: 100 };
+
+  // Bundles after a checkout, on a clock that the test moves. The answer to each read is the list as it is then.
+  async function openAfterPayment(page) {
+    const account = { bundles: [], reads: 0 };
+    await page.clock.install();
+    await serveRealSite(page, {
+      signedIn: true,
+      apiHandler: (url) => {
+        if (url.pathname !== "/api/v1/bundle") return undefined;
+        account.reads += 1;
+        return { bundles: account.bundles, tokensRemaining: totalOf(account.bundles) };
+      },
+    });
+    await page.goto(`${SITE_ORIGIN}/bundles.html?checkout=success`, { waitUntil: "load" });
+    await expect.poll(() => account.reads).toBeGreaterThan(0);
+    await page.waitForLoadState("networkidle");
+    return account;
+  }
+
+  async function passTime(page, seconds) {
+    for (let passed = 0; passed < seconds; passed += 3) {
+      await page.clock.runFor(3000);
+      await page.waitForTimeout(20);
+    }
+  }
+
+  test("the header shows the new balance when the bundle comes long after the payment, and the page stops looking", async ({ page }) => {
+    const account = await openAfterPayment(page);
+    await passTime(page, 60);
+    await expect(page.locator(".token-balance")).toBeHidden();
+    account.bundles = [PAID_BUNDLE];
+    await passTime(page, 60);
+    await expect(page.locator(".token-balance .token-count")).toHaveText("100 tokens");
+    await expect(page.locator("#currentBundles")).toContainText("Resident Pro");
+    const readsAtRest = account.reads;
+    await passTime(page, 300);
+    expect(account.reads).toBe(readsAtRest);
+  });
+
+  test("the page stops looking for a paid bundle that does not come", async ({ page }) => {
+    const account = await openAfterPayment(page);
+    const readsAtFirst = account.reads;
+    await passTime(page, 190);
+    const readsAtRest = account.reads;
+    expect(readsAtRest).toBeGreaterThan(readsAtFirst);
+    await passTime(page, 600);
+    expect(account.reads).toBe(readsAtRest);
+  });
+
+  test("one change of the bundles reads the balance once", async ({ page }) => {
+    let reads = 0;
+    let bundles = [{ ...PAID_BUNDLE, tokensConsumed: 1, tokensRemaining: 99 }];
+    await serveRealSite(page, {
+      signedIn: true,
+      apiHandler: (url) => {
+        if (url.pathname !== "/api/v1/bundle") return undefined;
+        reads += 1;
+        return { bundles, tokensRemaining: totalOf(bundles) };
+      },
+    });
+    // This script reads the bundles for the account's HMRC side, which is not the balance.
+    await page.route("**/developer-mode.js", (route) => route.fulfill({ contentType: "application/javascript", body: "" }));
+    await page.goto(`${SITE_ORIGIN}/tools.html`, { waitUntil: "load" });
+    const count = page.locator(".token-balance .token-count");
+    await expect(count).toHaveText("99 tokens");
+    await page.waitForLoadState("networkidle");
+    reads = 0;
+    bundles = [{ ...PAID_BUNDLE, tokensConsumed: 2, tokensRemaining: 98 }];
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("bundle-changed")));
+    await expect(count).toHaveText("98 tokens");
+    await page.waitForLoadState("networkidle");
+    expect(reads).toBe(1);
+  });
+
   test("the header's activity line follows a bundle that comes after the page has loaded", async ({ page }) => {
     let bundles = [];
     await serveRealSite(page, {

@@ -1931,6 +1931,34 @@ async function refreshBundles() {
   window.dispatchEvent(new CustomEvent("bundle-changed"));
 }
 
+// What the account holds in a list of bundles, as one text to compare with a later list.
+function holdingsText(bundles) {
+  return JSON.stringify(
+    bundles
+      .filter((b) => b.allocated && b.bundleId !== "operator" && !isEndedSubscription(b))
+      .map((b) => [b.bundleId, b.tokensGranted, b.tokensRemaining, b.expiry]),
+  );
+}
+
+// Stripe's notice of a payment can come after the page has read the bundles. The page looks again after each of these
+// waits, three minutes in all, and stops when what the account holds has changed. A failed read says nothing.
+const PAID_BUNDLE_WAITS_MS = [3000, 3000, 6000, 12000, 24000, 48000, 84000];
+
+async function lookForPaidBundle([wait, ...laterWaits] = PAID_BUNDLE_WAITS_MS) {
+  if (wait === undefined) return;
+  await new Promise((resolve) => setTimeout(resolve, wait));
+  try {
+    const response = await window.fetchWithIdToken("/api/v1/bundle", {});
+    if (response.ok && holdingsText((await response.json()).bundles || []) !== holdingsText(__fullBundleData)) {
+      await refreshBundles();
+      return;
+    }
+  } catch (err) {
+    console.warn("Could not look for the paid bundle:", err);
+  }
+  await lookForPaidBundle(laterWaits);
+}
+
 // --- page init
 try {
   sessionStorage.removeItem("currentActivity");
@@ -1978,8 +2006,7 @@ function initPage() {
       })();
     }
 
-    // First attempt immediately, then retry after 3s if bundle not yet granted by webhook
-    refreshBundles().then(() => setTimeout(refreshBundles, 3000));
+    refreshBundles().then(() => lookForPaidBundle());
   } else if (checkoutResult === "canceled") {
     showStatus(
       siteText("bundles.checkout-canceled", "The checkout was cancelled, and nothing was charged. You can try again when you're ready."),

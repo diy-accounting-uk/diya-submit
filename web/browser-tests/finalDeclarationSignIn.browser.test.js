@@ -32,11 +32,11 @@ function heldBack() {
 }
 
 // The site with HMRC's answers set by the test: each may be an object, or a function that answers the route itself.
-async function serve(page, { calculation, declaration, losses, adjustments, token } = {}) {
+async function serve(page, { calculation, declaration, losses, adjustments, token, bundles = () => [PASS] } = {}) {
   await serveRealSite(page, {
     signedIn: true,
     apiHandler: (url) => {
-      if (url.pathname === "/api/v1/bundle") return { bundles: [PASS] };
+      if (url.pathname === "/api/v1/bundle") return { bundles: bundles() };
       if (url.pathname === "/api/v1/hmrc/token") return { hmrcGrantId: GRANT_ID, scope: HMRC_SCOPE };
       return undefined;
     },
@@ -234,6 +234,52 @@ for (const [arrival, permitted] of [
     });
   });
 }
+
+test("the tick turns Submit on only while the account has a token, and a token turns it on only with the tick", async ({ page }) => {
+  let tokensRemaining = 0;
+  await serve(page, { bundles: () => [{ ...PASS, tokensRemaining }] });
+  await openPage(page);
+  await retrieve(page, FIRST);
+  const submit = page.locator("#submitDeclarationBtn");
+  const cost = page.locator("#submissionCost");
+  const readTokens = (count) => {
+    tokensRemaining = count;
+    return page.evaluate(() => window.dispatchEvent(new CustomEvent("bundle-changed")));
+  };
+  await expect(page.locator("#declarationSection")).toBeVisible();
+  await expect(cost).toContainText("You have no tokens left.");
+  await page.check("#declarationTick");
+  await expect(submit).toBeDisabled();
+
+  await readTokens(2);
+  await expect(cost).toContainText("You have 2 left.");
+  await expect(submit).toBeEnabled();
+
+  await page.uncheck("#declarationTick");
+  await readTokens(0);
+  await expect(cost).toContainText("You have no tokens left.");
+  await readTokens(2);
+  await expect(cost).toContainText("You have 2 left.");
+  await expect(submit).toBeDisabled();
+});
+
+test("a declaration refused for want of a token leaves Submit off", async ({ page }) => {
+  let tokensRemaining = 1;
+  await serve(page, {
+    bundles: () => [{ ...PASS, tokensRemaining }],
+    declaration: (route) => {
+      tokensRemaining = 0;
+      return route.fulfill({ status: 403, json: { reason: "tokens_exhausted", message: "No tokens left" } });
+    },
+  });
+  await openPage(page);
+  await retrieve(page, FIRST);
+  await page.check("#declarationTick");
+  await page.waitForTimeout(5100);
+  await page.locator("#submitDeclarationBtn").click();
+  await expect(page.locator("#submissionCost")).toContainText("You have no tokens left.");
+  await expect(page.locator("#submitDeclarationBtn")).toBeDisabled();
+});
 
 test("the spinner of a declaration stays when the loss positions load during it", async ({ page }) => {
   const lossesHeld = heldBack();

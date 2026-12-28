@@ -318,6 +318,7 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
     for (const [width, height] of [
       [1280, 1100],
       [390, 900],
+      [320, 900],
     ]) {
       await page.setViewportSize({ width, height });
       await page.evaluate(async (figures) => {
@@ -344,6 +345,15 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
       await expect(copy.locator(".customer-copy-status")).toHaveText("Accepted by HMRC");
       await expect(copy.locator(".customer-copy-submission")).toContainText("24 October 2026 at 14:20");
       await expect(copy.locator(".customer-copy-submission")).toContainText("calc-done");
+      expect((await copy.innerText()).match(/calc-done/g)).toHaveLength(1);
+      const linesOfNumber = await copy.locator(".reference", { hasText: "National Insurance number" }).evaluate((line) => {
+        const text = line.firstChild;
+        const range = document.createRange();
+        range.setStart(text, text.data.indexOf("AB"));
+        range.setEnd(text, text.data.length);
+        return range.getClientRects().length;
+      });
+      expect(linesOfNumber).toBe(1);
       await expect(copy.locator("#declaredTotalDue")).toHaveText("7,654.32");
       await expect(copy).toContainText(
         "I declare that the information and tax return I have submitted are (taken together) correct and complete",

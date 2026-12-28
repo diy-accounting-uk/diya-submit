@@ -54,15 +54,23 @@ function initializePage() {
   linkedCalculation = { calculationId: params.get("calculationId"), calculationType: requestedCalculationType };
 
   document.getElementById("declarationTick").addEventListener("change", updateSubmitEnabled);
+  // submission-cost.js marks the button when the account has too few tokens, and turns it on again itself when it has enough.
+  new MutationObserver(updateSubmitEnabled).observe(document.getElementById("submitDeclarationBtn"), {
+    attributeFilter: ["data-submission-cost-blocked"],
+  });
 }
 
-// The submit button stays disabled until the declaration is ticked - what the customer
-// agreed to on screen and what gets sent to HMRC must be the same thing.
+let isDeclaring = false;
+
+// The one place that turns the submit button on. It stays disabled until the declaration is ticked - what the customer
+// agreed to on screen and what gets sent to HMRC must be the same thing - and while the account has too few tokens.
 function updateSubmitEnabled() {
   const ticked = document.getElementById("declarationTick").checked;
   const hasTotal = isAmount(retrievedCalculation?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue);
   const isFinaliseType = (requestedCalculationType || retrievedCalculation?.metadata?.calculationType) === "intent-to-finalise";
-  document.getElementById("submitDeclarationBtn").disabled = !(ticked && isFinaliseType && hasTotal);
+  const button = document.getElementById("submitDeclarationBtn");
+  const hasTokens = button.dataset.submissionCostBlocked !== "true";
+  button.disabled = isDeclaring || !(ticked && isFinaliseType && hasTotal && hasTokens);
 }
 
 async function runRetrieveCalculation(nino, taxYear, calculationId, testScenario, runFraudPreventionHeaderValidation, hmrcGrantId) {
@@ -511,7 +519,19 @@ async function fileFinalDeclaration() {
 }
 
 // One filing at a time: a second press while one is in flight does nothing, and the button is disabled until it settles.
-const handleSubmitDeclaration = window.guardOnce(fileFinalDeclaration, "submitDeclarationBtn");
+const declareOnce = window.guardOnce(async () => {
+  isDeclaring = true;
+  try {
+    await fileFinalDeclaration();
+  } finally {
+    isDeclaring = false;
+  }
+}, "submitDeclarationBtn");
+
+async function handleSubmitDeclaration() {
+  await declareOnce();
+  updateSubmitEnabled();
+}
 
 function forgetSignIn() {
   sessionStorage.removeItem("currentActivity");

@@ -41730,3 +41730,7 @@ cy = '''Ni all y cyfnod ddod i ben cyn iddo ddechrau'''
 [strings."ch.ct600.refusal-period-over-18-months"]
 hash = "6c5abcf85cfb"
 cy = '''Gall cyfnod cyfrifon fod yn 18 mis ar y mwyaf (Deddf Cwmnïau 2006 a392).'''
+
+[strings."vat.statement-loaded-unnamed-book"]
+hash = "8a75122c8500"
+cy = '''Mae’r blychau wedi’u llenwi o’ch llyfr DIYA-GL.'''

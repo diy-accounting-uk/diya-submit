@@ -35,6 +35,9 @@ const ROUTES = [
   ["own-spreadsheet", "my-vat.xlsx", "The boxes are filled from my-vat.xlsx."],
   ["diya-gl-book", "harbour-cafe.diya-gl.zip", "The boxes are filled from harbour-cafe.diya-gl.zip."],
   ["mcp-link", "harbour-cafe.diya-gl.zip", "The boxes are filled from harbour-cafe.diya-gl.zip."],
+  ["diya-gl-book", "book", "The boxes are filled from your DIYA-GL book."],
+  ["mcp-link", "book", "The boxes are filled from your DIYA-GL book."],
+  ["own-spreadsheet", "book", "The boxes are filled from book."],
   ["summary-entry", "Harbour Cafe", "The boxes are filled from the quarter's totals you entered."],
 ];
 
@@ -107,7 +110,7 @@ test.describe("the VAT form's load cards", () => {
   });
 
   for (const [route, fileName, line] of ROUTES) {
-    test(`a ${route} fill closes the cards to one line, and the button opens and closes them`, async ({ page }) => {
+    test(`a ${route} fill from ${fileName} closes the cards to one line, and the button opens and closes them`, async ({ page }) => {
       await openVatPage(page);
       await fillAs(page, route, fileName);
       const button = page.getByRole("button", { name: "Change the source" });
