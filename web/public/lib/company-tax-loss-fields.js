@@ -106,13 +106,22 @@ export function filedLossRows(derived, dayText) {
   return [...(carryBack ? [{ label, amount: carryBack.amount }] : []), ...lossRows(derived, dayText, { isFiled: true })];
 }
 
+const ADJUSTED_LOSS_LABELS = {
+  adjustedProfitBeforeAccountingPeriodAdjustments: siteText(
+    "ch.ct.line-loss-before-apportionment",
+    "Adjusted loss before the time apportionment",
+  ),
+  adjustedProfitBeforeCapitalAllowances: siteText("ch.ct.line-loss-before-allowances", "Adjusted loss before capital allowances"),
+};
+
 /**
- * The label of a computation line. The last line of a computation that ends in a loss is the loss, in the box that holds it.
+ * The label of a computation line. A line below zero is a loss, and the last one names the box that holds the loss.
  * @param {{field: string, meaning: string}} line - one of COMPUTATION_LINES
  * @param {{computationLines: object, boxes: object}} derived
  * @returns {string}
  */
 export function computationLineLabel({ field, meaning }, { computationLines, boxes }) {
+  if (field in ADJUSTED_LOSS_LABELS && computationLines[field] < 0) return ADJUSTED_LOSS_LABELS[field];
   if (field !== "adjustedProfit" || computationLines.adjustedProfit >= 0) return meaning;
   return siteText("ch.ct.line-adjusted-loss", "Adjusted trading loss (box {box})", { box: boxes[790] === undefined ? 780 : 790 });
 }

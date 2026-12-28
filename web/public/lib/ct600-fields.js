@@ -1278,6 +1278,7 @@ export const CT600_FORM_FIELDS = [
     figure: "ownCorporationTax",
     type: "pounds-and-pence",
     label: siteText("ch.ct600.own-corporation-tax", "Corporation Tax chargeable"),
+    reviewLabel: siteText("ch.ct600.own-corporation-tax-review", "Your own working of Corporation Tax chargeable (optional)"),
     hint: siteText(
       "ch.ct600.own-corporation-tax-hint",
       "Your own working of this figure, as a check only. If it differs from box 440 by more than £5, the review stops and names both figures.",
@@ -3055,6 +3056,7 @@ function accountsRows(values) {
  */
 // A review row names its box in a column of its own, so its label is the box row's term alone.
 function reviewLabel(field) {
+  if (field.reviewLabel) return field.reviewLabel;
   if (field.box === undefined) return field.label;
   const suffix = siteText("ch.ct600.box-label", "{label} (box {box})", { box: field.box, label: "" });
   return field.label.endsWith(suffix) ? field.label.slice(0, -suffix.length) : field.label;

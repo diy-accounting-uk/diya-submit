@@ -177,6 +177,28 @@ export const IRMARK_MISMATCH_WARNING = siteText(
   "HMRC accepted the return, but the IRmark on HMRC's receipt is different from the one we calculated. Keep the receipt. Contact support if you need the difference explained.",
 );
 
+const lossFigures = (losses) => losses.map(({ label, amount }) => ({ label, cells: [figureCell(amount)] }));
+
+// What the figures of the filed return are, by whether its period made a trading loss, or only uses or carries one.
+function figuresExplanation(boxes, hasLosses) {
+  if (boxes[780] !== undefined || boxes[790] !== undefined) {
+    return siteText(
+      "ch.ct.record-result-explanation-loss",
+      "These are the figures HMRC received: the return period, the tax computation that works out the trading loss, the claims for the loss, and the tax due. Check them against your records.",
+    );
+  }
+  if (hasLosses) {
+    return siteText(
+      "ch.ct.record-result-explanation-losses-used",
+      "These are the figures HMRC received: the return period, the tax computation that works out the profit, the trading losses, and the tax due. Check them against your records.",
+    );
+  }
+  return siteText(
+    "ch.ct.record-result-explanation",
+    "These are the figures HMRC received: the return period, the tax computation that works out the profit, and the tax due. Check them against your records.",
+  );
+}
+
 /**
  * The customer copy of an accepted Company Tax Return as filed.
  * @param {object} filed
@@ -184,7 +206,8 @@ export const IRMARK_MISMATCH_WARNING = siteText(
  * @param {string} filed.utr
  * @param {object} filed.boxes - the reviewed CT600 boxes
  * @param {{label: string, value: number, deduction?: boolean, style?: string}[]} filed.computation - the tax computation lines
- * @param {{label: string, amount: number, rule?: string}[]} filed.losses - what the trading losses come to, with how a claim is made
+ * @param {{id?: string, label: string, amount: number, rule?: string}[]} filed.losses - what the trading losses come to, with how a
+ *   claim is made; the row with the id CarryBack is the tax that the claim gives back, which is no loss
  * @param {object} filed.outcome - HMRC's accepted answer: correlationId, irmark, irmarkReceipt, receiptId, gatewayTest
  * @param {string} filed.dateText
  * @param {{part: number, parts: number}} [filed.longPeriod] - set when the return is one of the two of a period of account over 12 months
@@ -223,7 +246,8 @@ export function ctResultCopyHtml({ company, utr, boxes, computation, losses, out
     ...row,
     style: box === TAX_BOXES.findLast((candidate) => boxes[candidate] !== undefined) ? "total" : undefined,
   }));
-  const lossRows = [...boxRowsOf(LOSS_CLAIM_BOXES), ...losses.map(({ label, amount }) => ({ label, cells: [figureCell(amount)] }))];
+  const lossRows = [...boxRowsOf(LOSS_CLAIM_BOXES), ...lossFigures(losses.filter(({ id }) => id !== "CarryBack"))];
+  const claimRows = lossFigures(losses.filter(({ id }) => id === "CarryBack"));
   const table = recordTable({
     columns: [periodEnd.slice(0, 4) || siteText("ch.ct.record-period-column", "Period")],
     referenceHeading: siteText("ch.ct.column-box", "Box"),
@@ -238,6 +262,8 @@ export function ctResultCopyHtml({ company, utr, boxes, computation, losses, out
       ...lossRows,
       { label: siteText("ch.ct.tax-due", "Tax due"), style: "heading" },
       ...taxRows,
+      ...(claimRows.length > 0 ? [{ label: siteText("ch.ct.carry-back-claim", "Carry-back claim"), style: "heading" }] : []),
+      ...claimRows,
     ],
   });
   const lossNotes = losses
@@ -252,10 +278,7 @@ export function ctResultCopyHtml({ company, utr, boxes, computation, losses, out
     sections: [
       {
         heading: siteText("ch.ct.record-as-filed", "The return as filed"),
-        explanation: siteText(
-          "ch.ct.record-result-explanation",
-          "These are the figures HMRC received: the return period, the tax computation that works out the profit, and the tax due. Check them against your records.",
-        ),
+        explanation: figuresExplanation(boxes, lossRows.length > 0),
         recordHtml: page(heading + table + lossNotes),
       },
       {

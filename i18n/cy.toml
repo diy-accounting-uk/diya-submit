@@ -41734,3 +41734,39 @@ cy = '''Gall cyfnod cyfrifon fod yn 18 mis ar y mwyaf (Deddf Cwmnïau 2006 a392)
 [strings."vat.statement-loaded-unnamed-book"]
 hash = "8a75122c8500"
 cy = '''Mae’r blychau wedi’u llenwi o’ch llyfr DIYA-GL.'''
+
+[strings."ch.ct.no-tax-due"]
+hash = "d49ce2d477d8"
+cy = '''Nid oes treth yn ddyledus.'''
+
+[strings."ch.ct.return-due-on"]
+hash = "ef02b4ded05f"
+cy = '''Mae’r Ffurflen yn ddyledus ar {return}.'''
+
+[strings."ch.ct.line-long-adjusted-loss"]
+hash = "4d295e162d20"
+cy = '''Colled wedi’i haddasu ar gyfer {days} diwrnod y cyfnod cyfrifon'''
+
+[strings."ch.ct.line-loss-before-apportionment"]
+hash = "0edb61cccd1d"
+cy = '''Colled wedi’i haddasu cyn dosrannu amser'''
+
+[strings."ch.ct.line-loss-before-allowances"]
+hash = "97aa67c14700"
+cy = '''Colled wedi’i haddasu cyn lwfansau cyfalaf'''
+
+[strings."ch.ct.carry-back-claim"]
+hash = "47ad8b73dec1"
+cy = '''Hawliad i gario’n ôl'''
+
+[strings."ch.ct600.own-corporation-tax-review"]
+hash = "12eff0c05683"
+cy = '''Eich cyfrifiad eich hun o’r Dreth Gorfforaeth sy’n daladwy (dewisol)'''
+
+[strings."ch.ct.record-result-explanation-loss"]
+hash = "7f163660e2f7"
+cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r golled fasnachu, yr hawliadau am y golled, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.'''
+
+[strings."ch.ct.record-result-explanation-losses-used"]
+hash = "7cbef8731b48"
+cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r elw, y colledion masnachu, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.'''

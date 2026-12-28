@@ -36,6 +36,24 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(wait).not.toContainText("You can close this page");
   });
 
+  test("while return 2 of 2 waits, the box still says that HMRC accepted return 1", async ({ page }) => {
+    const submission = longSubmission();
+    const settled = submission.poll;
+    let checksOfReturn2 = 0;
+    submission.poll = (correlationId) => {
+      if (correlationId !== "CORR0002") return settled(correlationId);
+      checksOfReturn2 += 1;
+      return { statusCode: "PENDING", correlationId, pollIntervalSeconds: 1 };
+    };
+    await reachLongReview(page, submission);
+    await sendBoth(page);
+    const result = page.locator("#returnResult");
+    await expect(page.locator("#returnWait")).toContainText("HMRC has return 2 of 2. Do not send it again.", { timeout: 30_000 });
+    await expect.poll(() => checksOfReturn2, { timeout: 30_000 }).toBeGreaterThan(1);
+    await expect(result).toContainText("Return 2 of 2 CORR0002 is waiting to be checked. Checking again...");
+    await expect(result.locator("h3")).toHaveText(["HMRC accepted the Company Tax Return 1 of 2"]);
+  });
+
   test("return 1 of 2 that the page stopped checking is not said to be checked again, and its review sends nothing", async ({ page }) => {
     await page.addInitScript(() => {
       const setTimeoutAsAsked = window.setTimeout;
@@ -143,6 +161,13 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#annualInvestmentAllowanceAp2")).toBeVisible();
     await expect(page.locator('label[for="annualInvestmentAllowanceAp2"]')).toContainText("(return 2)");
     await expect(page.locator('label[for="annualInvestmentAllowance"]')).toContainText("(return 1)");
+    for (const id of ["annualInvestmentAllowance", "lossAgainstTotalProfits", "claimLossCarriedBack", "associatedCompanies"]) {
+      const [first, second] = await Promise.all([id, `${id}Ap2`].map((control) => page.locator(`label[for="${control}"]`).textContent()));
+      expect(first, "each return is named last, after the box").toMatch(/ \(return 1\)$/);
+      expect(second).toBe(first.replace(/\(return 1\)$/, "(return 2)"));
+    }
+    const [loansOfFirst, loansOfSecond] = [page.locator("#loansMade"), page.locator("#loansMadeAp2")];
+    expect(await loansOfSecond.textContent()).toBe((await loansOfFirst.textContent()).replace(/\(return 1\)$/, "(return 2)"));
     await expect(page.locator("#annualInvestmentAllowance-hint")).toContainText(
       "The most for 1 January 2025 to 31 December 2025 is £1,000,000",
     );

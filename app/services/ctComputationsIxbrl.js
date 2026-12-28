@@ -97,6 +97,8 @@ function monetaryCell(concept, contextRef, value, options) {
   return recordFigure(monetaryFact(concept, contextRef, value), value, options);
 }
 
+const adjustedLabel = (amount, what) => `Adjusted ${amount < 0 ? "loss" : "profit"} before ${what}`;
+
 function adjustedResultRow(adjustedProfit) {
   if (adjustedProfit >= 0) {
     return {
@@ -243,7 +245,7 @@ export function buildCtComputations({
   const beforeAllowancesRows = periodOfAccount
     ? [
         {
-          label: "Adjusted profit before accounting period adjustments",
+          label: adjustedLabel(lines.adjustedProfitBeforeAccountingPeriodAdjustments, "accounting period adjustments"),
           style: "subtotal",
           cells: [
             monetaryCell(
@@ -258,14 +260,14 @@ export function buildCtComputations({
           cells: [recordAmount(lines.timeApportionment)],
         },
         {
-          label: "Adjusted profit before capital allowances",
+          label: adjustedLabel(lines.adjustedProfitBeforeCapitalAllowances, "capital allowances"),
           style: "subtotal",
           cells: [recordAmount(lines.adjustedProfitBeforeCapitalAllowances)],
         },
       ]
     : [
         {
-          label: "Adjusted profit before capital allowances",
+          label: adjustedLabel(lines.adjustedProfitBeforeCapitalAllowances, "capital allowances"),
           style: "subtotal",
           cells: [
             monetaryCell(

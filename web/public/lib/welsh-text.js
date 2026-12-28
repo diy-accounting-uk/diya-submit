@@ -1166,6 +1166,7 @@ window.WELSH_TEXT = {
   "ch.ct.button-hmrc": "Cyflwyno i CThEF",
   "ch.ct.button-revised": "Anfon y cyfrifon diwygiedig, yna’r Ffurflen ddiwygiedig",
   "ch.ct.carry-back": "Treth Gorfforaeth i’w had-dalu ar yr hawliad i gario’n ôl",
+  "ch.ct.carry-back-claim": "Hawliad i gario’n ôl",
   "ch.ct.carry-back-loss-left":
     "Mae £{left} o’r golled ar ôl. Mae’r cyfnod hwnnw’n fyrrach na 12 mis, felly gall y rhan o’r 12 mis cyn y cyfnod hwnnw gymryd rhagor: hawliwch hynny mewn llythyr at CThEF. Nid yw’r hawliad hwnnw wedi’i dynnu oddi ar y colledion a gariwyd ymlaen a ddangosir yma.",
   "ch.ct.carry-back-off-return-1": "Treth Gorfforaeth y mae’r hawliad i gario’n ôl yn ei thynnu oddi ar Ffurflen 1",
@@ -1340,7 +1341,10 @@ window.WELSH_TEXT = {
   "ch.ct.line-entertaining": "Addasiadau, adloniant",
   "ch.ct.line-loan-credits": "Addasiadau, credydau perthnasoedd benthyciadau nad ydynt yn ymwneud â masnachu yn ôl y cyfrifon",
   "ch.ct.line-long-adjusted": "Elw wedi’i addasu ar gyfer {days} diwrnod y cyfnod cyfrifon",
+  "ch.ct.line-long-adjusted-loss": "Colled wedi’i haddasu ar gyfer {days} diwrnod y cyfnod cyfrifon",
   "ch.ct.line-long-apportionment": "Dosrannu amser: {days} o {whole} diwrnod",
+  "ch.ct.line-loss-before-allowances": "Colled wedi’i haddasu cyn lwfansau cyfalaf",
+  "ch.ct.line-loss-before-apportionment": "Colled wedi’i haddasu cyn dosrannu amser",
   "ch.ct.line-loss-on-assets-sold": "Addasiadau, colled neu elw ar werthiant",
   "ch.ct.line-profit-per-accounts": "Elw neu golled cyn treth yn ôl y cyfrifon",
   "ch.ct.line-time-apportionment": "Dosrannu amser",
@@ -1389,6 +1393,7 @@ window.WELSH_TEXT = {
   "ch.ct.no": "Na",
   "ch.ct.no-answer-part":
     "Ni roddodd CThEF ateb terfynol i Ffurflen {part} o 2, ag ID cydberthyniad {id}, yn ystod y 30 diwrnod ar ôl ei hanfon, felly mae Submit wedi rhoi’r gorau i ofyn. Cyn i chi ei hanfon eto, gofynnwch i Ddesg Gymorth Gwasanaethau Ar-lein CThEF a yw’r Ffurflen ganddi.",
+  "ch.ct.no-tax-due": "Nid oes treth yn ddyledus.",
   "ch.ct.no-tokens-hmrc":
     "Dim credydau (tokens) ar ôl. Mae eich lwfans credydau wedi’i ddefnyddio, felly ni anfonwyd dim at CThEF. Mae credydau’n adnewyddu ar ddechrau’r cyfnod nesaf. Ewch i’r dudalen Bundles am fwy o ddewisiadau.",
   "ch.ct.no-tokens-none":
@@ -1454,6 +1459,10 @@ window.WELSH_TEXT = {
   "ch.ct.record-receipt-title": "Derbynneb gan CThEF",
   "ch.ct.record-result-explanation":
     "Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r elw, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.",
+  "ch.ct.record-result-explanation-loss":
+    "Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r golled fasnachu, yr hawliadau am y golled, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.",
+  "ch.ct.record-result-explanation-losses-used":
+    "Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r elw, y colledion masnachu, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.",
   "ch.ct.record-result-receipt-explanation":
     "Mae’r dderbynneb IRmark yn dangos bod CThEF wedi cael y Ffurflen heb newid. Yr ID cydberthynas yw’r cyfeirnod i’w ddyfynnu os byddwch yn holi CThEF am y ffeilio hwn.",
   "ch.ct.record-see-full": "Gweld y copi llawn a ffeiliwyd",
@@ -1485,6 +1494,7 @@ window.WELSH_TEXT = {
   "ch.ct.return-1-of-2": "Ffurflen 1 o 2: ",
   "ch.ct.return-2-of-2": "Ffurflen 2 o 2: ",
   "ch.ct.return-due": "Ffurflen yn ddyledus",
+  "ch.ct.return-due-on": "Mae’r Ffurflen yn ddyledus ar {return}.",
   "ch.ct.return-due-rule": "Mae’r ddwy Ffurflen yn ddyledus 12 mis ar ôl i’r cyfnod cyfrifon ddod i ben",
   "ch.ct.return-due-single-rule": "12 mis ar ôl diwedd y cyfnod cyfrifyddu",
   "ch.ct.return-lower": "Ffurflen",
@@ -2034,6 +2044,7 @@ window.WELSH_TEXT = {
   "ch.ct600.own-corporation-tax": "Treth Gorfforaeth sy’n daladwy",
   "ch.ct600.own-corporation-tax-hint":
     "Eich cyfrifiad eich hun o’r ffigur hwn, fel gwiriad yn unig. Os yw’n wahanol i flwch 440 o fwy na £5, mae’r adolygiad yn stopio ac yn enwi’r ddau ffigur.",
+  "ch.ct600.own-corporation-tax-review": "Eich cyfrifiad eich hun o’r Dreth Gorfforaeth sy’n daladwy (dewisol)",
   "ch.ct600.own-corporation-tax-source":
     "Cyfrifiad y daenlen ei hun o’r dreth yw “Corporation Tax chargeable” yn CorporationTax!K35. Mae llenwi o’ch cofnodion yn gadael y maes hwn yn wag; teipiwch K35 yma i wirio blwch 440 Submit.",
   "ch.ct600.period": "Y cyfnod y mae’r Ffurflen Dreth yn ei gwmpasu",

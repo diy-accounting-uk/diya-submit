@@ -476,7 +476,9 @@ function periodPair(field, firstGroup, secondGroup) {
 }
 
 function pairedFieldGroup(field) {
-  return periodPair(field, fieldGroup(field), fieldGroup(secondPeriodField(field)));
+  const second = fieldGroup({ ...secondPeriodField(field), label: field.label });
+  returnTag(second, 2);
+  return periodPair(field, fieldGroup(field), second);
 }
 
 // A ledger: one row per line of the accounts, one column per year or movement. Every input
@@ -1095,7 +1097,10 @@ function loansPartBody(part, questions) {
 function loansSection(fields) {
   const first = fields.map(fieldGroup);
   for (const group of first) returnTag(group, 1);
-  const second = fields.map((field) => fieldGroup({ ...secondPeriodField(field), focus: `${periodFieldId(field.id, 2)}No` }));
+  const second = fields.map((field) =>
+    fieldGroup({ ...secondPeriodField(field), label: field.label, focus: `${periodFieldId(field.id, 2)}No` }),
+  );
+  for (const group of second) returnTag(group, 2);
   return [
     ...loansPartBody(1, first),
     create(
@@ -1982,11 +1987,7 @@ function longPeriodWorkedTax(values, derivedReturns, periods) {
         ),
         ...workedItems(derived),
         ...limits,
-        workedRow(
-          siteText("ch.ct.tax-due", "Tax due"),
-          longDateText(taxDueDate(period.periodEnd)),
-          siteText("ch.ct.tax-due-rule", "The day after nine months from the end of this accounting period"),
-        ),
+        taxDueRow(derived.boxes, period.periodEnd),
         workedRow(
           siteText("ch.ct.return-due", "Return due"),
           longDateText(returnDueDate(periods.periods[1].periodEnd)),
@@ -2011,15 +2012,36 @@ function withoutOwnWorking(figures) {
   };
 }
 
+// Box 528 is the tax that the return leaves to pay.
+const hasNoTaxToPay = (boxes) => boxes[528] === 0;
+
+const NO_TAX_DUE = siteText("ch.ct.no-tax-due", "No tax is due.");
+
+function taxDueRow(boxes, periodEnd) {
+  return hasNoTaxToPay(boxes)
+    ? workedRow(siteText("ch.ct.tax-due", "Tax due"), NO_TAX_DUE)
+    : workedRow(
+        siteText("ch.ct.tax-due", "Tax due"),
+        longDateText(taxDueDate(periodEnd)),
+        siteText("ch.ct.tax-due-rule", "The day after nine months from the end of this accounting period"),
+      );
+}
+
+function dueText(boxes, taxDue, returnDue) {
+  if (!hasNoTaxToPay(boxes)) {
+    return siteText("ch.ct.long-due", "Tax is due on {tax}. The return is due on {return}.", {
+      tax: longDateText(taxDue),
+      return: longDateText(returnDue),
+    });
+  }
+  return `${NO_TAX_DUE} ${siteText("ch.ct.return-due-on", "The return is due on {return}.", { return: longDateText(returnDue) })}`;
+}
+
 // The dates tax and the return fall due for a return of 12 months or less.
-function singleDueRows(periodEnd) {
+function singleDueRows(boxes, periodEnd) {
   if (!isIsoDate(periodEnd)) return [];
   return [
-    workedRow(
-      siteText("ch.ct.tax-due", "Tax due"),
-      longDateText(taxDueDate(periodEnd)),
-      siteText("ch.ct.tax-due-rule", "The day after nine months from the end of this accounting period"),
-    ),
+    taxDueRow(boxes, periodEnd),
     workedRow(
       siteText("ch.ct.return-due", "Return due"),
       longDateText(returnDueDate(periodEnd)),
@@ -2060,7 +2082,7 @@ function renderWorkedTax(values) {
     return;
   }
   const { key, details } = workedSteps(workedItems(derived), "single");
-  rows.replaceChildren(...key, ...singleDueRows(values.periodEnd));
+  rows.replaceChildren(...key, ...singleDueRows(derived.boxes, values.periodEnd));
   if (details.parentElement !== element("workedTaxSteps")) element("workedTaxSteps").replaceChildren(details);
 }
 
@@ -2777,11 +2799,17 @@ function ct600ReviewRecord(boxes, values, part, idSuffix, tableId) {
 // The losses of a return under its computation, as the worked tax panel shows them.
 function lossesReview(derived, idSuffix = "") {
   const rows = workedLossRows(derived, "review", idSuffix);
+  const isTaxOfClaim = ({ id }) => id === `reviewCarryBack${idSuffix}`;
+  const part = (title, partRows) =>
+    partRows.length > 0 ? [create("h4", {}, title), create("dl", { class: "worked-tax__list" }, ...partRows)] : [];
   return create(
     "section",
     { id: `reviewLosses${idSuffix}`, ...(rows.length > 0 ? {} : { hidden: "" }) },
-    create("h4", {}, siteText("ch.ct.fold-trading-losses", "Trading losses")),
-    create("dl", { class: "worked-tax__list" }, ...rows),
+    ...part(
+      siteText("ch.ct.fold-trading-losses", "Trading losses"),
+      rows.filter((row) => !isTaxOfClaim(row)),
+    ),
+    ...part(siteText("ch.ct.carry-back-claim", "Carry-back claim"), rows.filter(isTaxOfClaim)),
   );
 }
 
@@ -2808,12 +2836,7 @@ function renderReview(preview) {
   element("longReviews").replaceChildren();
   const due = element("singleReviewDue");
   due.hidden = long || !isIsoDate(values.periodEnd);
-  due.textContent = due.hidden
-    ? ""
-    : siteText("ch.ct.long-due", "Tax is due on {tax}. The return is due on {return}.", {
-        tax: longDateText(taxDueDate(values.periodEnd)),
-        return: longDateText(returnDueDate(values.periodEnd)),
-      });
+  due.textContent = due.hidden ? "" : dueText(preview.boxes, taxDueDate(values.periodEnd), returnDueDate(values.periodEnd));
   if (long) {
     renderLongReviews(preview, values);
     element("previewIxbrl").textContent = preview.returns.map((part) => part.computationsIxbrl).join("\n");
@@ -2868,11 +2891,10 @@ function renderLongReviews(preview, values) {
     boxes.firstChild.replaceChildren(...recordNodes(ct600ReviewRecord(part.boxes, values, part.part, suffix, `ct600Table${part.part}`)));
     computations.querySelector("tbody").replaceChildren(
       ...computationTableRows(part, values, part.part, suffix, {
-        adjustedProfitBeforeAccountingPeriodAdjustments: siteText(
-          "ch.ct.line-long-adjusted",
-          "Adjusted profit for the {days} days of the period of account",
-          { days: periodDays },
-        ),
+        adjustedProfitBeforeAccountingPeriodAdjustments:
+          part.computationLines.adjustedProfitBeforeAccountingPeriodAdjustments < 0
+            ? siteText("ch.ct.line-long-adjusted-loss", "Adjusted loss for the {days} days of the period of account", { days: periodDays })
+            : siteText("ch.ct.line-long-adjusted", "Adjusted profit for the {days} days of the period of account", { days: periodDays }),
         timeApportionment: siteText("ch.ct.line-long-apportionment", "Time apportionment: {days} of {whole} days", {
           days,
           whole: periodDays,
@@ -2887,14 +2909,7 @@ function renderLongReviews(preview, values) {
         { id: `reviewReturn${part.part}Heading` },
         siteText("ch.ct.return-of-2-range", "Return {part} of 2: {range}", { part: part.part, range: periodRangeText(part) }),
       ),
-      create(
-        "p",
-        { class: "review-due" },
-        siteText("ch.ct.long-due", "Tax is due on {tax}. The return is due on {return}.", {
-          tax: longDateText(part.taxDueDate),
-          return: longDateText(part.returnDueDate),
-        }),
-      ),
+      create("p", { class: "review-due" }, dueText(part.boxes, part.taxDueDate, part.returnDueDate)),
       create("h4", {}, siteText("ch.ct.boxes-return", "CT600 boxes, return {part}", { part: part.part })),
       boxes,
       create("h4", {}, siteText("ch.ct.computations-return", "Computations, return {part}", { part: part.part })),
@@ -3059,6 +3074,7 @@ async function checkUntilSettled(correlationId, firstWaitSeconds, extraHeaders) 
     if (isSettled(result)) return result;
     const part = partOf(correlationId);
     element("returnResult").replaceChildren(
+      ...acceptedReturnTitles(),
       paragraph(
         part ? siteText("ch.ct.return-part-word", "Return {part} of 2 ", { part }) : siteText("ch.ct.return-word", "Return "),
         { strong: correlationId },
@@ -4075,6 +4091,18 @@ function returnTitle(part) {
   return siteText("ch.ct.return-title", "Company Tax Return {part} of 2", { part });
 }
 
+const acceptedReturnTitle = (part) =>
+  outcomeTitle(
+    sending.amendment
+      ? siteText("ch.ct.hmrc-accepted-amended-part", "HMRC accepted the amended {title}", { title: returnTitle(part) })
+      : siteText("ch.ct.hmrc-accepted-part", "HMRC accepted the {title}", { title: returnTitle(part) }),
+    { accepted: true },
+  );
+
+// The returns of a long period that HMRC accepted, which stay named while it checks the other one.
+const acceptedReturnTitles = () =>
+  [1, 2].filter((part) => sending.longPeriod?.parts[part - 1]?.statusCode === "ACCEPT").map(acceptedReturnTitle);
+
 function renderLongOutcome() {
   const parts = sending.longPeriod.parts;
   element("returnErrors").replaceChildren();
@@ -4086,14 +4114,7 @@ function renderLongOutcome() {
     const entry = parts[part - 1];
     if (!entry) continue;
     if (entry.statusCode === "ACCEPT") {
-      blocks.push(
-        outcomeTitle(
-          sending.amendment
-            ? siteText("ch.ct.hmrc-accepted-amended-part", "HMRC accepted the amended {title}", { title: returnTitle(part) })
-            : siteText("ch.ct.hmrc-accepted-part", "HMRC accepted the {title}", { title: returnTitle(part) }),
-          { accepted: true },
-        ),
-      );
+      blocks.push(acceptedReturnTitle(part));
       irmarks.push(
         create("p", {}, siteText("ch.ct.irmark-part", "Return {part} of 2 IRmark: ", { part }), create("code", {}, entry.irmark)),
       );
