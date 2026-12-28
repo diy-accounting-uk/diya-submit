@@ -111,6 +111,20 @@ describe("placeHeadline beside the target", () => {
   });
 });
 
+describe("placeHeadline to the right of a toolbar button", () => {
+  const viewport = { width: 1920, height: 1080 };
+  const saveButton = { left: 8, top: 37, width: 28, height: 28 };
+  const config = { ...DEFAULT_HEADLINE_CONFIG, width: 160 };
+
+  test("the tag starts a gap right of the button and ends above the sheet's column headers", () => {
+    const placement = placeHeadline(saveButton, viewport, config, [], { toTheRight: true });
+    expect(placement.anchor).toBe("right");
+    expect(placement.centerX - config.width / 2).toBe(saveButton.left + saveButton.width + config.gapPx);
+    expect(placement.top).toBe(config.marginPx);
+    expect(placement.top + placement.height).toBeLessThan(106);
+  });
+});
+
 describe("placeHeadline keeps off page content", () => {
   const viewport = { width: 1920, height: 1080 };
   const config = { ...DEFAULT_HEADLINE_CONFIG, width: 400 };

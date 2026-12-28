@@ -48,14 +48,16 @@ function overlapArea(a, b) {
 // {left, top, width, height, weight}; of the two sides that clear the target, the tag takes the
 // one that hides less weighted area. config.width is the tag's expected width, used only to
 // score overlap. Returns {anchor, centerX, top, maxWidth, height}: anchor is "above", "below",
-// "beside", "margin" or "default"; centerX/top are where the runtime centers and positions the tag.
+// "beside", "margin", "right" or "default"; centerX/top are where the runtime centers and positions the tag.
 // beside: always place the tag in the margin left of the target, level with it, when the margin
 // is wide enough, or in the margin left of the page when that place hides content. Without it the
 // tag still goes there when above or below would hide page content and the margin hides none.
 // The margin left of the page's content, level with the target, is the last place tried that hides none.
+// toTheRight: the tag goes right of the target, level with it, for a toolbar button at the frame's
+// left edge, where a tag above has no room and a tag below would cover the sheet.
 // With no target the tag takes the band below the chapter label, or, when obstacles lie in that
 // band, the margin left of them, or the first height below that hides least.
-export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, obstacles = [], { beside = false } = {}) {
+export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, obstacles = [], { beside = false, toTheRight = false } = {}) {
   const { height, gapPx, marginPx, defaultTop } = config;
   // A narrow frame (a portrait Short) is less wide than the tag's own limit.
   const maxWidth = Math.min(config.maxWidth, viewport.width - 2 * marginPx);
@@ -91,6 +93,11 @@ export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, 
       if (weight < below.weight) below = { top, weight };
     }
     return { ...band, top: below.top };
+  }
+
+  if (toTheRight) {
+    const centerX = rect.left + rect.width + gapPx + besideWidth / 2;
+    return { anchor: "right", centerX, top: clampTop(rect.top + rect.height / 2 - height / 2), maxWidth: besideWidth, height };
   }
 
   const besideFits = rect.left - gapPx - marginPx >= besideWidth;

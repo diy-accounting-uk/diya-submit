@@ -13,6 +13,10 @@ describe("when a step's headline goes up", () => {
     for (const action of ["click", "point", "type", "fill", "select", "highlight"]) expect(headlineMoment(action)).toBe("target");
   });
 
+  test("a save waits for the Save button's box", () => {
+    expect(headlineMoment("sheetSave")).toBe("target");
+  });
+
   test("a goto waits for the new document, and a step with no target shows its headline first", () => {
     expect(headlineMoment("goto")).toBe("navigation");
     expect(headlineMoment("hold")).toBe("before");

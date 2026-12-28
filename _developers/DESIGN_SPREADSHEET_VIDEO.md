@@ -224,8 +224,8 @@ Submit page. The host serves this shape:
 
 - `--package <name>` or `--file <zip>` reads every entry of the package. `/` opens the first
   workbook and `/?workbook=Sales.xlsx` opens that one, each a fresh copy of the download per load.
-- `sheetSave` calls Collabora's own `map.save` (File > Save sends a `save` socket message; `.uno:Save`
-  through `sendUnoCommand` does not save) and waits for Collabora's save result. The host keeps the saved
+- `sheetSave` points at the toolbar's Save button, puts the headline to its right and presses it. It waits for
+  Collabora's save result (`.uno:Save` through `sendUnoCommand` does not save). The host keeps the saved
   workbook and writes the package, with every saved workbook in place, to `--saved-package <path>`
   before it answers the save. A later `dropFile` step names that path.
 - Collabora's idle save (30 seconds) and autosave (5 minutes) are off, so a workbook reaches the

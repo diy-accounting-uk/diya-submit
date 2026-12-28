@@ -81,7 +81,7 @@ export async function typeChar(page, rect) {
 // own {width, height}. The placement — clear of rect, above or below it, inside the frame — is
 // computed here in Node (headlinePlacement.js, unit-tested) rather than in overlay-runtime.js,
 // which is a self-contained browser-side IIFE with no imports and so cannot be tested directly.
-export async function headline(page, text, keyWord, rect, viewport, { beside = false } = {}) {
+export async function headline(page, text, keyWord, rect, viewport, { beside = false, toTheRight = false } = {}) {
   if (!text) return svcCall(page, "headline", null, null, null);
   // A page that a step has just opened can have no body yet, and no text to keep off.
   await page.waitForLoadState("domcontentloaded");
@@ -103,7 +103,7 @@ export async function headline(page, text, keyWord, rect, viewport, { beside = f
     );
   }
   const { subject, obstacles } = await probeAroundTarget(page, rect);
-  const placement = placeHeadline(subject, viewport, { ...DEFAULT_HEADLINE_CONFIG, width }, obstacles, { beside });
+  const placement = placeHeadline(subject, viewport, { ...DEFAULT_HEADLINE_CONFIG, width }, obstacles, { beside, toTheRight });
   return svcCall(page, "headline", text, keyWord || null, placement);
 }
 

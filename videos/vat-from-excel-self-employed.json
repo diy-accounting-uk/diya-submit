@@ -212,19 +212,12 @@
           "then": "Enter"
         },
         {
-          "action": "sheetPoint",
-          "cell": "Aug!B12",
+          "action": "sheetSave",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
           "instruction": "Save Sales.xlsx in the folder of your package.",
-          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
-          "crop": {
-            "cells": "Aug!A1:G8"
-          }
-        },
-        {
-          "action": "sheetSave"
+          "crop": { "cells": "Aug!A1:G8" }
         }
       ]
     },
@@ -313,19 +306,12 @@
           }
         },
         {
-          "action": "sheetPoint",
-          "cell": "Jul!B12",
+          "action": "sheetSave",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
           "instruction": "Save Purchases.xlsx in the folder of your package.",
-          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
-          "crop": {
-            "cells": "Jul!A1:H8"
-          }
-        },
-        {
-          "action": "sheetSave"
+          "crop": { "cells": "Jul!A1:H8" }
         }
       ]
     },
@@ -478,19 +464,12 @@
           }
         },
         {
-          "action": "sheetPoint",
-          "cell": "Jul!B12",
+          "action": "sheetSave",
           "caption": "Save. Your records are ready for the VAT return.",
           "headline": "Your records are ready",
           "keyWord": "ready",
           "instruction": "Save the workbook.",
-          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
-          "crop": {
-            "cells": "Jul!A1:F8"
-          }
-        },
-        {
-          "action": "sheetSave"
+          "crop": { "cells": "Jul!A1:F8" }
         }
       ]
     },
@@ -627,10 +606,10 @@
           "action": "point",
           "target": "#vatWorkbookPicture",
           "dwellMs": 800,
-          "caption": "This example is from the VATQtr1 tab of Vat.xlsx, which works out the boxes.",
-          "headline": "Your VATQtr1 tab",
-          "keyWord": "VATQtr1",
-          "instruction": "Look at the picture beside the load button: an example from the VATQtr1 tab of Vat.xlsx in the Self Employed package, with the box numbers."
+          "caption": "This example is from the VATQtr2 tab of Vat.xlsx, which works out the boxes.",
+          "headline": "Your VATQtr2 tab",
+          "keyWord": "VATQtr2",
+          "instruction": "Look at the picture beside the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers."
         },
         {
           "action": "dropFile",

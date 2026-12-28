@@ -268,19 +268,12 @@
           }
         },
         {
-          "action": "sheetPoint",
-          "cell": "PurchasesApr!B12",
+          "action": "sheetSave",
           "caption": "Save the workbook.",
           "headline": "Save",
           "keyWord": "Save",
           "instruction": "Save the workbook.",
-          "note": "The pointer waits on an empty row, so the headline and the save timer cover no total.",
-          "crop": {
-            "cells": "PurchasesApr!A1:J8"
-          }
-        },
-        {
-          "action": "sheetSave"
+          "crop": { "cells": "PurchasesApr!A1:J8" }
         }
       ]
     },

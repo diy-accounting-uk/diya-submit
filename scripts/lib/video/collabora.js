@@ -265,12 +265,16 @@ export async function readNumber(page, ref) {
   return match ? Number(match[1].replace(/,/g, "")) : null;
 }
 
-// Saves the workbook back to the host the way File > Save does (map.save, which Collabora sends as
-// its own save message, not a .uno command), and waits until Collabora reports the save done. It
-// saves a document with no change too, so a result always comes back. The host has written the
-// saved package before it answers Collabora's save, so a later step can hand that file to a page.
-export async function saveWorkbook(page, { timeoutMs = 60000 } = {}) {
-  await page.evaluate(
+// The toolbar's Save button. Collabora draws it as HTML above the canvas.
+export const SAVE_BUTTON_SELECTOR = "#save-button";
+
+// Saves the workbook back to the host by pressing the Save button, and waits until Collabora reports
+// the save done. The button saves a document with no change too, so a result always comes back. The
+// host has written the saved package before it answers Collabora's save, so a later step can hand
+// that file to a page.
+export async function saveWorkbook(page, saveButton, { timeoutMs = 60000 } = {}) {
+  // The listener goes on before the press, so a quick save cannot answer unheard.
+  const saved = page.evaluate(
     (ms) =>
       new Promise((resolve, reject) => {
         const map = window.app.map;
@@ -286,8 +290,8 @@ export async function saveWorkbook(page, { timeoutMs = 60000 } = {}) {
           else reject(new Error(`Collabora refused the save: ${JSON.stringify(event.result ?? null)}`));
         }
         map.on("commandresult", onResult);
-        map.save(true, false);
       }),
     timeoutMs,
   );
+  await Promise.all([saved, saveButton.click()]);
 }

@@ -16,6 +16,7 @@ export const TARGET_RECT_ACTIONS = new Set([
   "sheetCell",
   "sheetType",
   "sheetPoint",
+  "sheetSave",
 ]);
 
 // Actions that wait for an answer. Their caption and headline describe the answer.
