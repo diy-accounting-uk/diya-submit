@@ -5260,11 +5260,11 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### DATA-24 Load GA4 analytics on site pages
 
 - **Use when:** a site page must load gtag.js with the correct measurement id, consent state and cross-domain linking.
-- **Does:** web/public/lib/analytics.js loads gtag.js with the environment's measurement id read from /submit.env. It defaults consent to denied and reapplies a returning visitor's saved localStorage consent. It links the three diyaccounting.co.uk hosts as one cross-domain session and sets a visitor_kind property.
+- **Does:** web/public/lib/analytics.js loads gtag.js with the environment's measurement id read from /submit.env. It defaults consent to denied and reapplies a returning visitor's saved localStorage consent. It links the three diyaccounting.co.uk hosts as one cross-domain session and sets a visitor_kind property. isLiveVisit answers whether a live host serves the page to a session that is not synthetic: the live measurement id and the Microsoft Advertising UET tag load only then, and the ci measurement id loads on any host.
 - **Run:** no command; see Does and Entry
 - **Entry:** `web/public/lib/analytics.js:startGa4`
 - **Files:** web/public/lib/analytics.js, web/unit-tests/analytics.test.js
-- **Keywords:** gtag.js, ga4 measurement id, consent denied default, cross-domain session, visitor_kind property, submit.env
+- **Keywords:** gtag.js, isLiveVisit, live host, synthetic session, uet, ga4 measurement id, consent denied default, cross-domain session, visitor_kind property, submit.env
 - **Related:** DATA-23, SS-31
 
 #### DATA-25 Configure and gate CloudWatch RUM
@@ -9113,6 +9113,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - irmark: [CH-15](#ch-15-file-a-company-tax-return-with-hmrc), [CH-19](#ch-19-file-a-corporation-tax-test-scenario-to-tpvs-or-ets)
 - isa: [HMRC-46](#hmrc-46-manage-a-persons-dividends-savings-employment-and-pensions-income-for-income-tax)
 - isdiyaglpackage: [BILL-17](#bill-17-upload-a-diya-gl-book)
+- islivevisit: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - iso 25010: [DEV-56](#dev-56-audit-the-workspaces-technical-debt)
 - iso 8601 duration: [BILL-42](#bill-42-parse-iso-8601-durations-for-expiry)
 - issue chooser: [OPS-56](#ops-56-structure-github-issues-prs-and-funding-links)
@@ -9251,6 +9252,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - listing register: [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly)
 - listings check: [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly)
 - listings-check.yml: [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly)
+- live host: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - live image missing: [OPS-220](#ops-220-alarm-when-the-image-of-the-live-deployment-is-gone)
 - live mode: [BILL-25](#bill-25-retrieve-a-stripe-checkout-sessions-status)
 - live transaction engine: [CH-27](#ch-27-send-a-companys-own-company-tax-return-to-hmrc-as-a-test-in-live)
@@ -10454,6 +10456,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - synthetic items: [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds)
 - synthetic period key: [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations)
 - synthetic request: [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
+- synthetic session: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - synthetic user: [OPS-12](#ops-12-clean-up-expired-test-users), [DEV-16](#dev-16-manage-the-durable-cognito-test-user-lifecycle)
 - synthetics runtime: [OPS-130](#ops-130-track-runtime-and-dependency-lifecycle)
 - system test: [DEV-01](#dev-01-run-the-http-simulator-server)
@@ -10590,6 +10593,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - typeahead: [CH-03](#ch-03-search-the-companies-house-register)
 - typeofbusiness: [HMRC-16](#hmrc-16-trigger-and-adjust-the-business-source-adjustable-summary)
 - typing cadence: [OPS-91](#ops-91-validate-video-scene-scripts-and-timing)
+- uet: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - uet tag: [DATA-62](#data-62-read-and-forecast-the-microsoft-advertising-account)
 - ui resource: [MCP-25](#mcp-25-show-a-vat-return-as-a-card-inside-the-assistant)
 - ui://: [MCP-25](#mcp-25-show-a-vat-return-as-a-card-inside-the-assistant)

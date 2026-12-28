@@ -12,7 +12,8 @@ import fs from "fs";
 import path from "path";
 
 const PUBLIC_ROOT = path.join(process.cwd(), "web/public");
-const SITE = "http://localhost:3000";
+// bat.js loads only on a live host. Every request of the page is answered from disk or by a stand-in.
+const SITE = "https://submit.diyaccounting.co.uk";
 const CONTENT_TYPES = {
   ".html": "text/html",
   ".js": "application/javascript",
@@ -84,7 +85,7 @@ async function serveSiteAndRecordSenders(page) {
     if (url.pathname === "/gtag/js") return script(GTAG_STUB);
     if (url.href === "https://bat.bing.com/bat.js") return script(UET_STUB);
     if (url.pathname.endsWith("/cwr.js")) return script(RUM_STUB);
-    if (url.hostname !== "localhost") {
+    if (url.origin !== SITE) {
       if (SENDER_HOSTS.test(url.hostname))
         sent.push({ host: url.hostname, params: url.searchParams, text: decodeURIComponent(request.url()) + (request.postData() ?? "") });
       return route.fulfill({ status: 200, contentType: "text/html", body: "" });
