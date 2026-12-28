@@ -2273,8 +2273,11 @@ function lossesWith(values) {
   return lossesOfReturns(state.bundle, { ...figures, ...placeholdersFor(figures) }, taxDataByYear(), today());
 }
 
+// A file's entries apply in one go, and one refresh after the last of them works the form out for all of them.
+let areEntriesApplying = false;
+
 function refresh() {
-  if (!element("formSections").firstChild) return;
+  if (areEntriesApplying || !element("formSections").firstChild) return;
   workLossClaims({ readValues, lossesWith });
   const values = readValues();
   updateLongPeriod(values);
@@ -4580,7 +4583,14 @@ window.addEventListener("developer-mode-changed", updateGovTestScenarioVisibilit
 const returnForm = element("returnForm");
 returnForm.addEventListener("input", handleFormInput);
 returnForm.addEventListener("click", handleLoanButton);
-returnForm.addEventListener("entriesapplying", (event) => growRowsFor(event.detail.entries));
+returnForm.addEventListener("entriesapplying", (event) => {
+  growRowsFor(event.detail.entries);
+  areEntriesApplying = true;
+});
+returnForm.addEventListener("entriesapplied", () => {
+  areEntriesApplying = false;
+  refresh();
+});
 returnForm.addEventListener("change", handleFormChange);
 returnForm.addEventListener("focusout", handleFormLeave);
 element("companyForm").addEventListener("submit", handleCompanySubmit);

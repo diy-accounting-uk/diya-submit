@@ -2634,7 +2634,8 @@ export function formEntriesFromFiledBoxes(boxes) {
 
 /**
  * Set the form's elements from [element id, value] pairs: text for a box, true or false for a
- * checkbox. Each element hears an input and a change event, so the page checks what it holds.
+ * checkbox. Each element hears an input and a change event. The form hears entriesapplying before the first
+ * and entriesapplied after the last, so the page checks what it holds once.
  * Returns how many elements took a non-empty value.
  * @param {Array<[string, string|boolean]>} entries
  */
@@ -2658,6 +2659,7 @@ export function applyFormEntries(entries) {
     element.dispatchEvent(new Event("change", { bubbles: true }));
     if (value !== "" && value !== false) filled.add(id);
   }
+  document.getElementById("returnForm")?.dispatchEvent(new CustomEvent("entriesapplied"));
   return filled.size;
 }
 
