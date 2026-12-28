@@ -37,6 +37,7 @@ jobs:
   verify:
     name: Check commit signatures
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Report verification status of each commit
         env:

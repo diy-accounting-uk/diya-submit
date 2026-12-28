@@ -46,6 +46,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
         run: ":"
@@ -76,6 +77,7 @@ jobs:
     needs:
       params
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -134,6 +136,8 @@ jobs:
       - params
       - names
     runs-on: ubuntu-24.04
+    # The job checks 30 stacks one at a time and waits up to 5 minutes for each.
+    timeout-minutes: 180
     environment: ${{ needs.params.outputs.github-environment }}
     env:
       ENV_NAME: ${{ needs.names.outputs.environment-name }}

@@ -59,6 +59,7 @@ jobs:
 
   playwright-version:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.v.outputs.version }}
     steps:
@@ -72,6 +73,7 @@ jobs:
     if: ${{ inputs.code == 'true' && inputs.build == 'true' }}
     name: 'simulator suites'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       include: ${{ steps.filter.outputs.include }}
     steps:
@@ -91,6 +93,7 @@ jobs:
     if: ${{ needs.simulator-suites.result == 'success' && needs.simulator-suites.outputs.include != '[]' }}
     name: 'simulator - ${{ matrix.suite }}'
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     container:
       image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-jammy
     needs:
@@ -133,6 +136,7 @@ jobs:
     if: ${{ inputs.code == 'true' && !cancelled() && inputs.run-proxy-behaviour-tests == 'true' }}
     name: 'proxy - submitVatBehaviour'
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     # Always ci: the job tests a local server with the cert and HMRC sandbox
     # secrets held in submit-ci, regardless of which branch dispatched it.
     environment: ci

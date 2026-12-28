@@ -49,6 +49,7 @@ jobs:
     if: ${{ inputs.code == 'true' && inputs.build == 'true' }}
     name: 'npm test cdk-ci'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ci
     permissions:
       contents: read
@@ -124,6 +125,7 @@ jobs:
     if: ${{ inputs.code == 'true' && inputs.build == 'true' }}
     name: 'npm test cdk prod'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ci
     permissions:
       contents: read

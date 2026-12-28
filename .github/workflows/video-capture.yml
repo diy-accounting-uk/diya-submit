@@ -139,6 +139,7 @@ jobs:
 
   playwright-version:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       version: ${{ steps.v.outputs.version }}
     steps:
@@ -148,6 +149,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -178,6 +180,7 @@ jobs:
     # A localApp beside the site ("besideSite") still records the site, so it counts as no local app here.
     needs: params
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -199,6 +202,7 @@ jobs:
       - script-meta
     if: ${{ needs.script-meta.outputs.has-local-app != 'true' && needs.params.outputs.environment-name != 'simulator' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -266,6 +270,9 @@ jobs:
     # names is skipped for a localApp script and for the simulator; the default success() would skip this job with it.
     if: ${{ !cancelled() && needs.script-meta.result == 'success' && (needs.names.result == 'success' || needs.names.result == 'skipped') && needs.params.outputs.script != 'mcp-docker' }}
     runs-on: ubuntu-24.04
+    # wait-for-ci-deploys gives up by itself after 90 minutes. The AWS session that the recording
+    # uses ends after 60.
+    timeout-minutes: 160
     container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-jammy
     environment: ${{ needs.params.outputs.github-environment }}
     # Collabora Online (the workbook videos' spreadsheet editor) starts only for a script whose local
@@ -443,6 +450,8 @@ jobs:
       - names
     if: ${{ !cancelled() && needs.script-meta.result == 'success' && (needs.names.result == 'success' || needs.names.result == 'skipped') && needs.params.outputs.script == 'mcp-docker' }}
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so the recording never outlives this limit.
+    timeout-minutes: 75
     environment: ${{ needs.params.outputs.github-environment }}
     # Shares the capture job's group, so it too records one capture per environment at a time.
     concurrency:

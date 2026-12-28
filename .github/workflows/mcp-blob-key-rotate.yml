@@ -53,6 +53,7 @@ jobs:
   rotate:
     name: ${{ matrix.environment }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     environment: ${{ matrix.environment }}
     strategy:
       fail-fast: false

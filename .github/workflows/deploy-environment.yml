@@ -147,6 +147,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions: {}
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
@@ -178,6 +179,7 @@ jobs:
     needs:
       - params
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ needs.params.outputs.github-environment }}
     permissions:
       contents: read
@@ -383,6 +385,8 @@ jobs:
     needs:
       - names
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     environment: ${{ needs.names.outputs.environment-name }}
     permissions:
       id-token: write
@@ -636,6 +640,7 @@ jobs:
       - names
       - create-secrets
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ needs.names.outputs.environment-name }}
     permissions:
       id-token: write
@@ -698,6 +703,8 @@ jobs:
       - create-secrets
       - verify-certificate
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     environment: ${{ needs.names.outputs.environment-name }}
     permissions:
       id-token: write
@@ -806,6 +813,8 @@ jobs:
     # nothing gained, so it rides the prod pipeline only.
     if: ${{ needs.names.outputs.environment-name == 'prod' }}
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     permissions:
       id-token: write
       contents: read

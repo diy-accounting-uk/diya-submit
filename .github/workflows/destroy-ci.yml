@@ -87,6 +87,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
         run: ":"
@@ -135,6 +136,7 @@ jobs:
     if: ${{ needs.params.outputs.isSweeping == 'true' }}
     name: 'sweep for ci stacks'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: ci
     steps:
 
@@ -557,6 +559,7 @@ jobs:
       - params
       - sweep-for-stacks
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ci
     steps:
       - name: Checkout
@@ -635,6 +638,9 @@ jobs:
       - names
       - sweep-for-stacks
     runs-on: ubuntu-latest
+    # wait-for-ci-deploys gives up by itself after 90 minutes. The chained AWS session that then
+    # deletes the stacks ends after 60, and no later call can delete anything.
+    timeout-minutes: 270
     environment: ci
     steps:
       - name: Checkout default branch

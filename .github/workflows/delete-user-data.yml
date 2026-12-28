@@ -46,6 +46,8 @@ env:
 jobs:
   delete-data:
     runs-on: ubuntu-24.04
+    # The backup wait and the copy wait of the erasure record can take 30 minutes each.
+    timeout-minutes: 90
     environment: ${{ inputs.environment-name }}
     steps:
       - name: Checkout

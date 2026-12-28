@@ -28,6 +28,8 @@ jobs:
   ets-ct600:
     name: "CT600 through ETS: ${{ matrix.name }}"
     runs-on: ubuntu-24.04
+    # One case polls HMRC for at most 10 minutes.
+    timeout-minutes: 25
     environment: ci
     strategy:
       fail-fast: false

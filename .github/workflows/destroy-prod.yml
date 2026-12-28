@@ -56,6 +56,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
         run: ":"
@@ -101,6 +102,7 @@ jobs:
       - params
     name: 'check for a running prod deploy'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Skip the scheduled sweep while a prod deploy runs
         id: check
@@ -143,6 +145,8 @@ jobs:
     if: ${{ !cancelled() && needs.prod-deploy-check.result == 'success' && needs.prod-deploy-check.outputs.deploy-running != 'true' }}
     name: 'wait for a running prod deploy'
     runs-on: ubuntu-24.04
+    # wait-for-ci-deploys gives up by itself after 90 minutes.
+    timeout-minutes: 100
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -161,6 +165,7 @@ jobs:
     if: ${{ needs.params.outputs.isSweeping == 'true' && needs.prod-deploy-check.outputs.deploy-running != 'true' }}
     name: 'sweep for prod stacks'
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: prod
     steps:
       - name: Checkout the actions
@@ -562,6 +567,7 @@ jobs:
       - prod-deploy-check
       - sweep-for-stacks
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: prod
     steps:
       - name: Checkout
@@ -597,6 +603,9 @@ jobs:
       - sweep-for-stacks
       - wait-for-deploy
     runs-on: ubuntu-latest
+    # The chained AWS session that deletes the stacks ends after 60 minutes, and no later call can
+    # delete anything.
+    timeout-minutes: 180
     environment: prod
     # A job-level group, not a workflow-level one: only the jobs that actually mutate AWS state
     # need to queue behind each other, so this destroying job carries the group alone, and

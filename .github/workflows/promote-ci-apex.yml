@@ -43,6 +43,8 @@ jobs:
   promote:
     name: 'promote the ci apex to ${{ inputs.deployment-name }}'
     runs-on: ubuntu-24.04
+    # The Route 53 waiter can take 30 minutes and the CloudFront waiter 35.
+    timeout-minutes: 85
     environment: ci
     steps:
       - name: Checkout

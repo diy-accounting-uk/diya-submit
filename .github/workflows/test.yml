@@ -124,6 +124,7 @@ jobs:
   changes:
     name: 'changes'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       code: ${{ steps.check.outputs.code }}
       build: ${{ steps.check.outputs.build }}
@@ -167,6 +168,7 @@ jobs:
     if: ${{ needs.changes.outputs.code == 'true' && needs.changes.outputs.build == 'true' }}
     name: 'validate workflow syntax'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     needs:
       - changes
     env:
@@ -222,6 +224,7 @@ jobs:
   capabilities:
     name: 'capabilities report is current'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -238,6 +241,7 @@ jobs:
     if: ${{ needs.changes.outputs.code == 'true' }}
     name: 'eslint'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     needs:
       - changes
     # Gates JavaScript files this change ADDS, and reports the repository total without failing on
@@ -363,6 +367,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
         run: ":"
@@ -399,6 +404,7 @@ jobs:
     needs:
       - params
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -423,6 +429,7 @@ jobs:
     if: ${{ needs.changes.outputs.code == 'true' }}
     name: 'npm test'
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     needs:
       - changes
       - names
@@ -462,6 +469,7 @@ jobs:
     if: ${{ needs.changes.outputs.code == 'true' && needs.changes.outputs.build == 'true' }}
     name: 'maven test'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs:
       - changes
       - names

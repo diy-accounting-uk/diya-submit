@@ -47,6 +47,7 @@ jobs:
   create-test-user:
     name: 'Create HMRC Sandbox Test User'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ci
     steps:
       - name: Checkout

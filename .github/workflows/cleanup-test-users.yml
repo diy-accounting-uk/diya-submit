@@ -43,6 +43,8 @@ env:
 jobs:
   cleanup:
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so the sweep never outlives this limit.
+    timeout-minutes: 75
     environment: ${{ inputs.environment-name || 'ci' }}
     steps:
       - name: Checkout

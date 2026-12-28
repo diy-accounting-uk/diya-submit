@@ -60,6 +60,8 @@ jobs:
   setup:
     name: 'Setup backup account'
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     permissions:
       id-token: write
       contents: read

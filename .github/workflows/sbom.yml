@@ -46,6 +46,7 @@ jobs:
   sbom:
     name: SBOM generation
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: prod
     steps:
       - name: Checkout
