@@ -188,7 +188,9 @@ function displayCalculation(calculation) {
 async function fetchClaims(nino, businessId, taxYear, hmrcGrantId) {
   try {
     const govClientHeaders = await getGovClientHeaders();
-    const result = await getLossesAndClaims(nino, businessId, taxYear, hmrcGrantId, govClientHeaders, false, null);
+    const result = await getLossesAndClaims(nino, businessId, taxYear, hmrcGrantId, govClientHeaders, false, null, {
+      pollInBackground: true,
+    });
     return result?.claims || null;
   } catch (error) {
     return null;
@@ -198,7 +200,9 @@ async function fetchClaims(nino, businessId, taxYear, hmrcGrantId) {
 async function fetchTaxLiabilityAdjustments(nino, taxYear, hmrcGrantId) {
   try {
     const govClientHeaders = await getGovClientHeaders();
-    const result = await getTaxLiabilityAdjustments(nino, taxYear, hmrcGrantId, govClientHeaders, false, null);
+    const result = await getTaxLiabilityAdjustments(nino, taxYear, hmrcGrantId, govClientHeaders, false, null, {
+      pollInBackground: true,
+    });
     return result?.carryBackLossesDecrease ? result : null;
   } catch (error) {
     return null;
@@ -235,6 +239,10 @@ async function displayBusinessesAndLossPositions(calculation, nino, taxYear, hmr
   }
 
   container.replaceChildren(el("p", "hint", siteText("itsa-final.loading-losses", "Loading the loss position for each business...")));
+  document.getElementById("taxLiabilityAdjustmentLine").textContent = siteText(
+    "itsa-final.tla-loading",
+    "Checking for a tax liability adjustment...",
+  );
 
   const profitAndLossByBusiness = {};
   (calculation?.calculation?.businessProfitAndLoss || []).forEach((entry) => {
@@ -417,16 +425,17 @@ async function retrieveFromForm(event) {
         document.getElementById("retrieveForm").style.display = "none";
         document.getElementById("declarationContainer").style.display = "block";
         hideStatus();
+        // The person can declare while the loss positions load, so the spinner is the declaration's from here on.
+        hideLoading();
         await displayBusinessesAndLossPositions(calculation, nino, taxYear, hmrcGrantId);
       } catch (error) {
+        hideLoading();
         if (window.EntitlementStatus?.isBundleRefusal(error)) window.EntitlementStatus.showPassNeeded("hmrc");
         else
           showStatus(
             siteText("itsa-final.retrieve-failed", "Failed to retrieve the calculation: {reason}", { reason: error.message }),
             "error",
           );
-      } finally {
-        hideLoading();
       }
     },
   );
@@ -505,6 +514,11 @@ async function fileFinalDeclaration() {
 // One filing at a time: a second press while one is in flight does nothing, and the button is disabled until it settles.
 const handleSubmitDeclaration = window.guardOnce(fileFinalDeclaration, "submitDeclarationBtn");
 
+function forgetSignIn() {
+  sessionStorage.removeItem("currentActivity");
+  sessionStorage.removeItem("oauth_state");
+}
+
 async function continueAfterOAuth() {
   const pendingRetrieve = JSON.parse(sessionStorage.getItem("pendingFinalDeclarationRetrieveRequest") || "null");
   const pendingSubmit = JSON.parse(sessionStorage.getItem("pendingFinalDeclarationSubmitRequest") || "null");
@@ -548,6 +562,8 @@ async function continueAfterOAuth() {
       displayCalculation(calculation);
       document.getElementById("declarationContainer").style.display = "block";
       hideStatus();
+      hideLoading();
+      forgetSignIn();
       await displayBusinessesAndLossPositions(calculation, pendingRetrieve.nino, pendingRetrieve.taxYear, hmrcGrantId);
     } else {
       showLoading();
@@ -564,11 +580,12 @@ async function continueAfterOAuth() {
       document.getElementById("declarationContainer").style.display = "none";
       document.getElementById("finalDeclarationResults").style.display = "block";
       hideStatus();
+      hideLoading();
       window.dispatchEvent(new CustomEvent("bundle-changed"));
+      forgetSignIn();
     }
-    sessionStorage.removeItem("currentActivity");
-    sessionStorage.removeItem("oauth_state");
   } catch (error) {
+    hideLoading();
     document.getElementById("retrieveForm").style.display = "block";
     const refusedForNoPass = window.EntitlementStatus?.isBundleRefusal(error);
     if (pendingSubmit) {
@@ -584,10 +601,7 @@ async function continueAfterOAuth() {
       window.hmrcScopeCheck.clearHmrcToken();
       sessionStorage.removeItem("hmrcTokenScope");
     }
-    sessionStorage.removeItem("oauth_state");
-    sessionStorage.removeItem("currentActivity");
-  } finally {
-    hideLoading();
+    forgetSignIn();
   }
 }
 

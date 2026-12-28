@@ -41486,3 +41486,7 @@ cy = '''nid yw Tŷ’r Cwmnïau yn derbyn {email} fel y cyfeiriad e-bost cofrest
 [strings."ch.email.refused-statement"]
 hash = "f1875bd48198"
 cy = '''nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.'''
+
+[strings."itsa-final.tla-loading"]
+hash = "f0dab6d9e8e1"
+cy = '''Wrthi’n gwirio a oes addasiad i’r rhwymedigaeth dreth...'''

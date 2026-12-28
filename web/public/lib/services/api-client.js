@@ -187,6 +187,8 @@ export async function executeAsyncRequestPolling(res, input, init, currentHeader
   // The "Still processing" banner belongs to this request: it goes when the request ends, however it ends.
   // A poll that is a stage of a submission (init.pollStage) shows its message as that stage, which the
   // submission ends itself.
+  // A request the person does not wait for (init.pollInBackground) shows none.
+  const showsPending = typeof window !== "undefined" && !init.pollInBackground;
   const dismissPendingStatus = () => {
     if (init.pollStage) return;
     if (pollCount > 0 && typeof window !== "undefined" && window.dismissStatus) window.dismissStatus(statusRequestId);
@@ -213,9 +215,9 @@ export async function executeAsyncRequestPolling(res, input, init, currentHeader
     const delay = urlPath.includes("/hmrc/") ? Math.min(Math.pow(2, pollCount - 1) * 1000, 4000) : 1000;
 
     const pendingMessage = init.pollPendingMessage || siteText("widget.still-processing", "Still processing...");
-    if (init.pollStage && typeof window !== "undefined" && window.narrateStage) {
+    if (showsPending && init.pollStage && window.narrateStage) {
       window.narrateStage(pendingMessage);
-    } else if (typeof window !== "undefined" && window.showStatus) {
+    } else if (showsPending && window.showStatus) {
       window.showStatus(pendingMessage, "info", { requestId: statusRequestId });
     }
 

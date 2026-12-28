@@ -513,6 +513,19 @@ test.describe("HMRC Assist check on the VAT return", () => {
     expect(acknowledgeRequests).toHaveLength(2);
   });
 
+  test("shows no message of a wait beside HMRC's feedback while the acknowledgement is still on its way", async ({ page }) => {
+    const { acknowledgeRequests } = await openForm(page, { acknowledge: () => ({ status: 202 }) });
+    await page.evaluate(() => import("/lib/services/api-client.js"));
+    await fillBoxes(page);
+    await page.locator("#hmrcAssistCheckBtn").click();
+    await expect(page.locator("#hmrcAssistMessages > li")).toHaveCount(2);
+    await scrollToLastMessage(page);
+
+    await expect.poll(() => acknowledgeRequests.length, { timeout: 8000 }).toBeGreaterThanOrEqual(2);
+    await expect(page.locator("#hmrcAssistFeedback")).toBeVisible();
+    await expect(page.locator("#statusMessagesContainer .status-message")).toHaveCount(0);
+  });
+
   test("holds the submit button and shows the countdown from the moment the check is pressed", async ({ page }) => {
     await page.clock.install();
     await openForm(page);

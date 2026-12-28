@@ -4155,6 +4155,7 @@ window.WELSH_TEXT = {
   "itsa-final.sign-in-not-started":
     "Ni allai Submit ddechrau’r broses o fewngofnodi i CThEF, felly nid oes dim wedi’i anfon at CThEF. Pwyswch y botwm eto, neu agorwch y dudalen hon mewn tab newydd.",
   "itsa-final.submit-failed": "Methwyd â chyflwyno’r datganiad terfynol: {reason}",
+  "itsa-final.tla-loading": "Wrthi’n gwirio a oes addasiad i’r rhwymedigaeth dreth...",
   "itsa-final.tla-none": "Nid oes addasiad i’r rhwymedigaeth dreth wedi’i gofnodi ar gyfer y flwyddyn dreth hon.",
   "itsa-final.tla-recorded": "Mae addasiad i’r rhwymedigaeth dreth wedi’i gofnodi ar gyfer y flwyddyn dreth hon.",
   "itsa-final.your-receipts": "Eich derbynebau",
