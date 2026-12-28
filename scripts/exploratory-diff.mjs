@@ -139,7 +139,7 @@ export function compareScreenshots(beforeBuffer, afterBuffer, threshold = DEFAUL
     sizeChanged,
     beforeSize,
     afterSize,
-    diff: result.diff ?? null,
+    diff: result.diff(),
   };
 }
 
