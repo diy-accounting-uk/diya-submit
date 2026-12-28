@@ -636,7 +636,7 @@
         {
           "action": "sheetCell",
           "cell": "Oct!A5",
-          "caption": "A van is an asset. Its insurance is a cost of the year.",
+          "caption": "A van is an asset. Its insurance is a running cost.",
           "headline": "An asset, or a cost",
           "keyWord": "asset",
           "crop": {
@@ -3274,10 +3274,10 @@
           "action": "sheetType",
           "text": "{{date:L1!PurchasesApr!A7}}",
           "then": "Tab",
-          "caption": "Enter each payment that left the bank as a purchase. This one is on {{day:L1!PurchasesApr!A7}}.",
-          "headline": "A payment from the bank",
-          "keyWord": "payment",
-          "instruction": "Enter each payment from the bank as a purchase on the PurchasesApr sheet.",
+          "caption": "Enter each business cost that the bank paid as a purchase. This one is on {{day:L1!PurchasesApr!A7}}.",
+          "headline": "A cost paid from the bank",
+          "keyWord": "cost",
+          "instruction": "Enter each business cost that the bank paid as a purchase on the PurchasesApr sheet.",
           "crop": {
             "cells": "PurchasesApr!A1:G12"
           }

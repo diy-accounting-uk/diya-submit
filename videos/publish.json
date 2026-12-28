@@ -22536,7 +22536,7 @@
           "scene": "van",
           "step": 1,
           "headline": "An asset, or a cost",
-          "caption": "A van is an asset. Its insurance is a cost of the year."
+          "caption": "A van is an asset. Its insurance is a running cost."
         },
         {
           "scene": "van",
@@ -23161,9 +23161,9 @@
         {
           "scene": "incomplete",
           "step": 2,
-          "headline": "A payment from the bank",
-          "caption": "Enter each payment that left the bank as a purchase. This one is on 10 April.",
-          "instruction": "Enter each payment from the bank as a purchase on the PurchasesApr sheet."
+          "headline": "A cost paid from the bank",
+          "caption": "Enter each business cost that the bank paid as a purchase. This one is on 10 April.",
+          "instruction": "Enter each business cost that the bank paid as a purchase on the PurchasesApr sheet."
         },
         {
           "scene": "incomplete",
