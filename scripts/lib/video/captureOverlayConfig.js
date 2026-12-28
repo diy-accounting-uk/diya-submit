@@ -22,6 +22,9 @@ export const TEST_EQUIPMENT_SELECTORS = [".developer-mode-toggle", "#mock-auth-c
 // That is untrue of a recording made on the simulator, so the line is hidden until the page states another status.
 export const LIVE_STATUS_SELECTOR = "p.hint[data-feature-status='production']";
 
+// The cookie banner of HMRC's and Companies House's own pages, which the recorder answers and a frame never shows.
+export const COOKIE_BANNER_SELECTORS = [".govuk-cookie-banner", ".cbanner-govuk-cookie-banner"];
+
 /** One selector for each navigation tab whose activity the production catalogue does not list. */
 export function unlistedNavTabSelectors(activities) {
   return (activities || [])
@@ -37,7 +40,12 @@ export function unlistedNavTabSelectors(activities) {
  */
 export function captureOverlayConfig(script, catalog, authUsername, { onSimulator = false } = {}) {
   const config = {
-    suppress: [...(script.suppress || []), ...unlistedNavTabSelectors(catalog?.activities), ...(onSimulator ? [LIVE_STATUS_SELECTOR] : [])],
+    suppress: [
+      ...(script.suppress || []),
+      ...COOKIE_BANNER_SELECTORS,
+      ...unlistedNavTabSelectors(catalog?.activities),
+      ...(onSimulator ? [LIVE_STATUS_SELECTOR] : []),
+    ],
     conceal: TEST_EQUIPMENT_SELECTORS,
   };
   if (authUsername) config.replaceText = { from: authUsername, to: SHOWN_SIGN_IN_ADDRESS };

@@ -18,15 +18,25 @@ export const TARGET_RECT_ACTIONS = new Set([
   "sheetPoint",
 ]);
 
+// Actions that wait for an answer. Their caption and headline describe the answer.
+export const ANSWER_ACTIONS = new Set(["await", "companiesHouseAskAgain"]);
+
+// Actions that walk the pages on which another site asks for permission.
+export const AUTHORISE_ACTIONS = new Set(["hmrcAuthorise", "companiesHouseAuthorise"]);
+
 // When a step's headline goes up:
 // - "target": once the action's target box is known (TARGET_RECT_ACTIONS);
 // - "after": once the action is done, against no target. A scroll moves the page under the tag,
-//   so a tag placed before it lands on whatever the scroll brings up;
+//   so a tag placed before it lands on whatever the scroll brings up, and an answer is not named
+//   before it is on the page;
+// - "never": an authorisation runs on another site's pages, which the tag would cover. Its headline
+//   titles the step in the guide, and its caption says it in the video;
 // - "navigation": a goto's headline waits for the new document;
 // - "before": every other action, against no target.
 export function headlineMoment(action) {
   if (TARGET_RECT_ACTIONS.has(action)) return "target";
-  if (action === "scroll") return "after";
+  if (AUTHORISE_ACTIONS.has(action)) return "never";
+  if (action === "scroll" || ANSWER_ACTIONS.has(action)) return "after";
   if (action === "goto") return "navigation";
   return "before";
 }

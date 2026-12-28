@@ -50,6 +50,7 @@
     "[data-action='retry-list']"
   ],
   "finalHoldMs": 3000,
+  "vatTestScenario": "QUARTERLY_2026_Q3_OPEN",
   "scenes": [
     {
       "id": "home",
@@ -257,7 +258,7 @@
         {
           "action": "point",
           "target": "#obligationChoice",
-          "caption": "HMRC supplies the open period to file for.",
+          "caption": "The simulator of HMRC supplies the open period to file for.",
           "headline": "The open period",
           "keyWord": "period",
           "dwellMs": 500,
@@ -478,9 +479,9 @@
           "action": "point",
           "target": "#hmrcAssistMessages",
           "crop": { "from": "#vatFillSourceDetail", "to": "#submitBtn" },
-          "caption": "HMRC Assist answers with messages about the figures, in HMRC's own words.",
-          "headline": "HMRC's messages",
-          "keyWord": "messages",
+          "caption": "The simulator of HMRC Assist answers with example messages about the figures.",
+          "headline": "Messages about the figures",
+          "keyWord": "figures",
           "dwellMs": 600,
           "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
         },

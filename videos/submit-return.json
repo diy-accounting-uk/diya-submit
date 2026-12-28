@@ -43,6 +43,7 @@
 
   "finalHoldMs": 3000,
 
+  "vatTestScenario": "QUARTERLY_2026_Q3_OPEN",
   "scenes": [
     {
       "id": "home",
@@ -211,8 +212,8 @@
           "until": "#obligationsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "HMRC answers with every period it holds.",
-          "headline": "HMRC sends the answer",
+          "caption": "The simulator of HMRC answers with every period it holds.",
+          "headline": "The simulator's answer",
           "keyWord": "answer"
         },
         { "action": "scroll", "target": "#obligationsTable" },

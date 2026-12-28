@@ -433,22 +433,12 @@
           "instruction": "Tick the box to confirm what your claim saves for the year."
         },
         {
-          "action": "point",
+          "action": "click",
           "target": "#itsaCheckFileBtn",
           "caption": "File the adjustments.",
           "headline": "File the adjustments",
           "keyWord": "File",
           "instruction": "Choose File tax liability adjustments."
-        },
-        {
-          "action": "click",
-          "target": "#itsaCheckFileBtn"
-        },
-        {
-          "action": "await",
-          "until": "#adjustmentsResults",
-          "label": "Waiting for HMRC",
-          "timeoutMs": 60000
         },
         {
           "action": "await",

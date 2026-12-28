@@ -787,7 +787,7 @@
           "action": "point",
           "target": ".receipt-item:has(#formBundleNumber)",
           "dwellMs": 600,
-          "caption": "Form bundle number: HMRC's reference for this return.",
+          "caption": "Form bundle number: the reference HMRC gives a return. This one is an example.",
           "headline": "HMRC's reference",
           "keyWord": "reference",
           "instruction": "Check the period and note the form bundle number on the receipt."

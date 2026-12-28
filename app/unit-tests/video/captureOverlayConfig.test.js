@@ -5,6 +5,7 @@ import fs from "node:fs";
 import TOML from "@iarna/toml";
 import { describe, it, expect } from "vitest";
 import {
+  COOKIE_BANNER_SELECTORS,
   captureOverlayConfig,
   unlistedNavTabSelectors,
   LIVE_STATUS_SELECTOR,
@@ -25,13 +26,20 @@ describe("captureOverlayConfig", () => {
 
   it("keeps the scene file's own suppress list and adds the tabs", () => {
     const config = captureOverlayConfig({ suppress: ["#syntheticIndicator"] }, { activities }, null);
-    expect(config.suppress).toEqual(["#syntheticIndicator", '.main-nav a[data-activity="practice"]']);
+    expect(config.suppress).toEqual(["#syntheticIndicator", ...COOKIE_BANNER_SELECTORS, '.main-nav a[data-activity="practice"]']);
     expect(config.replaceText).toBeUndefined();
   });
 
   it("hides a live status on the simulator, and keeps it in a recording of a deployment", () => {
     expect(captureOverlayConfig({}, { activities }, null, { onSimulator: true }).suppress).toContain(LIVE_STATUS_SELECTOR);
     expect(captureOverlayConfig({}, { activities }, null).suppress).not.toContain(LIVE_STATUS_SELECTOR);
+  });
+
+  it("hides the cookie banner of HMRC's and Companies House's pages in every recording", () => {
+    for (const selector of COOKIE_BANNER_SELECTORS) {
+      expect(captureOverlayConfig({}, { activities }, null).suppress).toContain(selector);
+      expect(captureOverlayConfig({}, { activities }, null, { onSimulator: true }).suppress).toContain(selector);
+    }
   });
 
   it("carries the script's chapter position", () => {

@@ -14,7 +14,7 @@ const { order, step } = vi.hoisted(() => {
 });
 
 vi.mock("../../../scripts/lib/video/behaviourSteps.js", () => ({
-  acceptCookiesHmrc: step("cookies"),
+  refuseCookiesHmrc: step("cookies refused"),
   goToHmrcAuth: step("continue"),
   initHmrcAuth: step("sign-in choice"),
   fillInHmrcAuth: step("credentials"),
@@ -51,7 +51,17 @@ describe("readBeforeLeaving", () => {
 
   test("runs on HMRC's grant page, before the grant returns to the app", async () => {
     await executeAction(page, { action: "hmrcAuthorise" }, context(step("read")));
-    expect(order).toEqual(["cookies", "continue", "sign-in choice", "credentials", "sign in", "read", "grant"]);
+    expect(order).toEqual([
+      "recording stops",
+      "cookies refused",
+      "recording runs",
+      "continue",
+      "sign-in choice",
+      "credentials",
+      "sign in",
+      "read",
+      "grant",
+    ]);
   });
 
   test("runs before Companies House's pages are walked and before a sign-in", async () => {
@@ -71,6 +81,35 @@ describe("readBeforeLeaving", () => {
     expect(order).toEqual(["login", "logged in"]);
   });
 
+  const pageWithTarget = () => {
+    const locator = {
+      count: async () => 1,
+      isVisible: async () => true,
+      first: () => locator,
+      waitFor: async () => {},
+      scrollIntoViewIfNeeded: async () => {},
+      boundingBox: async () => ({ x: 900, y: 500, width: 200, height: 40 }),
+      evaluate: async () => ({ left: 900, top: 500, width: 200, height: 40 }),
+      click: step("press"),
+      setInputFiles: step("drop"),
+    };
+    return {
+      url: () => "http://localhost:3000/",
+      locator: () => locator,
+      evaluate: async () => null,
+      viewportSize: () => ({ width: 1920, height: 1080 }),
+      mouse: { move: async () => {} },
+    };
+  };
+
+  test.each([
+    [{ action: "click", target: "#fileBtn" }, "press"],
+    [{ action: "dropFile", target: "#drop", file: "package.json" }, "drop"],
+  ])("runs before the page changes under the headline: %o", async (sceneStep, change) => {
+    await executeAction(pageWithTarget(), sceneStep, { ...context(step("read")), pacing: {}, onTargetRect: step("headline") });
+    expect(order).toEqual(["headline", "read", change]);
+  });
+
   test("an off-camera step has nothing to read", async () => {
     await executeAction(page, { action: "hmrcAuthorise" }, context(null));
     expect(order.at(-1)).toBe("grant");
@@ -78,34 +117,26 @@ describe("readBeforeLeaving", () => {
 });
 
 describe("a headline with no target", () => {
-  const placed = async (options, viewport = { width: 1920, height: 1080 }) => {
+  const readsAllText = async (viewport) => {
     order.splice(0);
     const evaluate = vi.fn().mockImplementation(async (fn, args) => {
       order.push("evaluate");
       return typeof args === "boolean" ? [] : args;
     });
-    await headline(
-      { evaluate, waitForLoadState: async (state) => void order.push(state) },
-      "Grant HMRC access",
-      null,
-      null,
-      viewport,
-      options,
-    );
-    return evaluate.mock.calls[0][1];
+    await headline({ evaluate, waitForLoadState: async (state) => void order.push(state) }, "Grant HMRC access", null, null, viewport);
+    return evaluate.mock.calls.map(([, args]) => args).find((args) => typeof args === "boolean");
   };
 
-  test("keeps off the page's h1 alone, or off all its text when it is asked to", async () => {
-    expect(await placed()).toBe(false);
-    expect(await placed({ clearOfText: true })).toBe(true);
+  test("keeps off all the page's text in a landscape frame", async () => {
+    expect(await readsAllText({ width: 1920, height: 1080 })).toBe(true);
   });
 
   test("keeps off the h1 alone in a portrait frame, which has no margin beside the text", async () => {
-    expect(await placed({ clearOfText: true }, { width: 360, height: 640 })).toBe(false);
+    expect(await readsAllText({ width: 360, height: 640 })).toBe(false);
   });
 
   test("reads the text of a page only once the page is parsed", async () => {
-    await placed({ clearOfText: true });
+    await readsAllText({ width: 1920, height: 1080 });
     expect(order[0]).toBe("domcontentloaded");
   });
 });

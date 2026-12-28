@@ -13,6 +13,7 @@ vi.mock("../../../scripts/lib/video/overlay.js", () => ({
   rectOf: vi.fn().mockResolvedValue({ left: 0, top: 0, width: 10, height: 10 }),
   pointTo: vi.fn().mockResolvedValue(undefined),
   highlight: vi.fn().mockResolvedValue(undefined),
+  pageStill: vi.fn().mockResolvedValue(undefined),
 }));
 
 import { executeAction, SceneStepError } from "../../../scripts/lib/video/actions.js";

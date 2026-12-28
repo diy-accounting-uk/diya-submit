@@ -623,7 +623,7 @@
         {
           "action": "point",
           "target": "#formCompanyName",
-          "caption": "Companies House confirms the company name.",
+          "caption": "The simulator of Companies House gives the company name.",
           "headline": "Confirm the company name",
           "keyWord": "name",
           "dwellMs": 400,

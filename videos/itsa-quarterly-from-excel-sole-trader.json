@@ -591,12 +591,6 @@
           "action": "await",
           "until": "#selfEmploymentPeriodResults",
           "label": "Filing the quarter",
-          "timeoutMs": 60000
-        },
-        {
-          "action": "await",
-          "until": "#selfEmploymentPeriodResults",
-          "label": "Filing the quarter",
           "timeoutMs": 60000,
           "caption": "The simulator accepts the quarterly update.",
           "headline": "The simulator accepts it",
@@ -615,8 +609,8 @@
           "action": "point",
           "target": "#selfEmploymentPeriodResults .receipt-item strong:text-is(\"Period\")",
           "dwellMs": 600,
-          "caption": "The result shows the period and the HMRC reference.",
-          "headline": "The period and HMRC's reference",
+          "caption": "The result shows the period and an example reference.",
+          "headline": "The period and the reference",
           "keyWord": "period",
           "instruction": "Check the period and note the HMRC reference on the result."
         },

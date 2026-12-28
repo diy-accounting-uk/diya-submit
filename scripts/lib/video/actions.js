@@ -152,6 +152,21 @@ async function pointAndReturnRect(page, locator, onRect) {
   return rect;
 }
 
+// A value can open or close parts of the page above its field, so the headline goes up once the
+// value is in, against the field's box as it then stands, and the pointer follows the field.
+async function showHeadlineOnFilledField(page, locator, rect, onRect) {
+  if (!(await locator.isVisible())) {
+    if (onRect) await onRect(rect);
+    return;
+  }
+  await overlay.pageStill(page);
+  const filled = await overlay.rectOf(locator);
+  if (Math.abs(filled.top - rect.top) > 1 || Math.abs(filled.left - rect.left) > 1) {
+    await overlay.pointTo(page, filled.left + filled.width / 2, filled.top + filled.height / 2);
+  }
+  if (onRect) await onRect(filled);
+}
+
 async function doGoto(page, step, ctx) {
   const url = new URL(step.url, ctx.baseUrl).toString();
   if (step.delayRoutePattern) {
@@ -181,6 +196,9 @@ async function doGoto(page, step, ctx) {
 async function doClick(page, step, ctx) {
   const locator = await requireLocator(page, step, ctx);
   const rect = await pointAndReturnRect(page, locator, ctx.onTargetRect);
+  // The press can open another page or file, and no script says which, so the step's words are read
+  // and taken down before every press.
+  if (ctx.readBeforeLeaving) await ctx.readBeforeLeaving();
   await overlay.click(page, rect);
   // The pointer animation and the ripple above already took at least 450ms of on-screen motion;
   // the wait phase brackets only the click itself, or the pill would arm during that motion
@@ -254,11 +272,12 @@ async function doType(page, step, ctx) {
 // filling the form in.
 async function doFill(page, step, ctx) {
   const locator = await requireLocator(page, step, ctx);
-  const rect = await pointAndReturnRect(page, locator, ctx.onTargetRect);
+  const rect = await pointAndReturnRect(page, locator, null);
   const value = substituteValues(step.value, ctx.values, ctx.now);
   const holdMs = step.holdMs ?? 600;
   await overlay.highlight(page, rect, holdMs);
   await locator.fill(value);
+  await showHeadlineOnFilledField(page, locator, rect, ctx.onTargetRect);
   await new Promise((resolve) => setTimeout(resolve, holdMs));
   return { waitMs: 0, rect };
 }
@@ -289,7 +308,7 @@ async function optionValueNamed(locator, name) {
 
 async function doSelect(page, step, ctx) {
   const locator = await requireLocator(page, step, ctx);
-  const rect = await pointAndReturnRect(page, locator, ctx.onTargetRect);
+  const rect = await pointAndReturnRect(page, locator, null);
   await overlay.highlight(page, rect, 400);
   const value = "option" in step ? await optionValueNamed(locator, step.option) : step.value;
   if (value === null) {
@@ -302,6 +321,7 @@ async function doSelect(page, step, ctx) {
   const listed = await locator.evaluate((el, wanted) => Array.from(el.options).some((option) => option.value === wanted), value);
   if (listed) {
     await locator.selectOption(value);
+    await showHeadlineOnFilledField(page, locator, rect, ctx.onTargetRect);
     return { waitMs: 0, rect };
   }
   // A page that accepts an unlisted value through the element's own value property (the tax-year
@@ -319,6 +339,7 @@ async function doSelect(page, step, ctx) {
       { sceneId: ctx.sceneId, stepIndex: ctx.stepIndex, target: step.target },
     );
   }
+  await showHeadlineOnFilledField(page, locator, rect, ctx.onTargetRect);
   return { waitMs: 0, rect };
 }
 
@@ -362,6 +383,8 @@ async function doDropFile(page, step, ctx) {
   const locator = await requireLocator(page, step, ctx);
   const rect = await pointAndReturnRect(page, locator, ctx.onTargetRect);
   await overlay.highlight(page, rect, 400);
+  // The page that reads the file can put its result where the drop area stood, under the step's headline.
+  if (ctx.readBeforeLeaving) await ctx.readBeforeLeaving();
   const input = await fileInputFor(page, locator);
   if (input) {
     await input.setInputFiles({ name, mimeType, buffer });
@@ -396,6 +419,8 @@ async function doTestScenario(page, step, ctx) {
     ({ selector, value }) => {
       const select = document.querySelector(selector);
       if (!select) return "missing";
+      // A choice that already stands is not made again: the page would read its answer again on camera.
+      if (value !== "" && select.value === value) return "set";
       if ([...select.options].some((option) => option.value === value)) select.value = value;
       else if (value === "") select.selectedIndex = -1;
       else return "no-option";
@@ -792,7 +817,7 @@ async function signInAtHmrcToGrantPage(page, step, ctx, journey, actionName, tok
       { sceneId: ctx.sceneId, stepIndex: ctx.stepIndex, target: null },
     );
   }
-  await steps.acceptCookiesHmrc(capturePage, ctx.stepScreenshotDir);
+  await ctx.cutFromRecording(() => steps.refuseCookiesHmrc(capturePage));
   await steps.goToHmrcAuth(capturePage, ctx.stepScreenshotDir);
   await steps.initHmrcAuth(capturePage, ctx.stepScreenshotDir);
   await steps.fillInHmrcAuth(capturePage, journey.hmrcUser.username, journey.hmrcUser.password, ctx.stepScreenshotDir);

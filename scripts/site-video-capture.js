@@ -57,7 +57,7 @@ import { expandEngagementSteps, needsPath } from "./lib/video/engagement.js";
 import { loadNextOnPath } from "./lib/video/paths.js";
 import { createWaitPhase, WAIT_CAPABLE_ACTIONS } from "./lib/video/waitPhase.js";
 import { isFastForward } from "./lib/video/fastForward.js";
-import { headlineMoment } from "./lib/video/headlineMoment.js";
+import { ANSWER_ACTIONS, headlineMoment } from "./lib/video/headlineMoment.js";
 import { createCapture } from "./lib/video/capture.js";
 import { holdFramesUntilSettled, paintOnce } from "./lib/video/settledPage.js";
 import { clickOpeningTab, openFollowedTab, returnFromTab } from "./lib/video/newTab.js";
@@ -435,6 +435,15 @@ async function main() {
       }
     }, consentAnswer);
   }
+  if (script.vatTestScenario) {
+    await context.addInitScript((scenario) => {
+      try {
+        sessionStorage.setItem("vat_test_scenario", scenario);
+      } catch {
+        // A document that denies storage is not the VAT form.
+      }
+    }, script.vatTestScenario);
+  }
   await context.route("**/*", (route) => {
     const url = route.request().url();
     if (ANALYTICS_URL_FRAGMENTS.some((fragment) => url.includes(fragment))) {
@@ -487,7 +496,12 @@ async function main() {
         maxHeight: frameHeight,
       })
     : null;
-  if (capture) await capture.start();
+  // The browser opens on a blank page. The recording and its clock start when the first page is on show.
+  if (capture) {
+    await capture.start();
+    capture.pause();
+  }
+  let isFirstPageShown = false;
   // One for each page the steps act on: a followed tab and the workbook page settle on their own.
   const settledPages = new Map();
   const settledPageOf = (shown) => {
@@ -636,23 +650,27 @@ async function main() {
         const group = groupFor(step.action);
         // A step's caption is never burned into the frame: the uploaded .vtt track carries the
         // words. Its hold and narration still run here. A goto's caption describes the page it
-        // lands on, so its hold starts after navigation (see the doGoto branch below).
+        // lands on, so its hold starts after navigation (see the doGoto branch below), and the caption
+        // of a wait describes the answer, so its hold starts when the answer is on the page.
         // An off-camera scene has no caption at all — nothing here reaches a viewer.
-        const showCaptionBeforeAction = !offCamera && step.caption && step.action !== "goto";
+        const showCaptionBeforeAction = !offCamera && step.caption && step.action !== "goto" && !ANSWER_ACTIONS.has(step.action);
 
         let captionHideAt = null;
-        if (showCaptionBeforeAction) {
+        const holdCaption = async (fromMs) => {
           const hold = fastForward ? { minMs: 0, audioPath: null } : await resolveCaptionHold(step.caption, scene.id);
-          if (hold.audioPath) narrationClips.push({ path: hold.audioPath, startMs });
+          if (hold.audioPath) narrationClips.push({ path: hold.audioPath, startMs: fromMs });
           const minMs = hold.minMs;
           captionHideAt = () => elapsed() + minMs;
           captionEvents.push({
-            startMs,
+            startMs: fromMs,
             text: step.caption,
             maxCharsPerLine: script.captions.maxCharsPerLine,
             maxLines: script.captions.maxLines,
             _minMs: minMs,
           });
+        };
+        if (showCaptionBeforeAction) {
+          await holdCaption(startMs);
         }
 
         // A step with no headline shows no burned-in line — never a fallback to the caption
@@ -662,10 +680,14 @@ async function main() {
         // Every other step's headline (if it has one) shows immediately against no target at
         // all, the same as goto's own caption does after its navigation lands.
         let headlineHideAt = null;
-        const holdHeadline = (text, keyWord, rect, { clearOfText = false } = {}) => {
+        let headlineFromMs = null;
+        let headlineToMs = null;
+        let pressedMs = null;
+        const holdHeadline = (text, keyWord, rect) => {
           const minMs = fastForward ? 0 : captionMinMs(text, script.captions);
           headlineHideAt = () => elapsed() + minMs;
-          return overlayHeadline(page, text, keyWord, rect, currentViewport, { beside: step.headlineBeside === true, clearOfText });
+          headlineFromMs ??= elapsed();
+          return overlayHeadline(page, text, keyWord, rect, currentViewport, { beside: step.headlineBeside === true });
         };
         // Holds the caption and the headline until they are read, then takes the headline down.
         const holdUntilRead = async () => {
@@ -681,27 +703,31 @@ async function main() {
             if (remaining > 0) await new Promise((resolve) => setTimeout(resolve, remaining));
             await overlayHeadline(page, null, null, null, currentViewport);
             headlineHideAt = null;
+            headlineToMs = elapsed();
           }
         };
         // The still is the page as the action left it, before the pause and the headline's hold, in which a request
         // the action started can answer and show the next step's result.
         const takeStepStill = async () => {
-          if (!headlineHideAt || fastForward) return;
+          if (offCamera || !step.headline || fastForward) return;
           const clip = step.crop ? await stillClip(page, step.crop, currentViewport) : null;
           await writeCardFreeStill(page, stillsDir, scene.id, stepIndex, clip);
         };
-        // An authorisation or a sign-in ends on a page that its caption and headline do not describe, so
-        // its action has them read out on its own pages and the page it ends on shows neither.
+        const moment = !offCamera && step.headline ? headlineMoment(step.action) : null;
+        // A click, a dropped file, an authorisation or a sign-in can end on a page that its caption and headline do not
+        // describe, so its action has them read out before it leaves and the page it ends on shows neither.
+        // The still of a click or a drop is the page as that action leaves it.
+        const pressesThePage = step.action === "click" || step.action === "dropFile";
         let readOut = false;
         if (!offCamera) {
           ctx.readBeforeLeaving = async () => {
-            if (step.headline) await holdHeadline(step.headline, step.keyWord, null, { clearOfText: true });
-            await takeStepStill();
+            if (moment === "before") await holdHeadline(step.headline, step.keyWord, null);
+            if (!pressesThePage) await takeStepStill();
             await holdUntilRead();
             readOut = true;
+            if (pressesThePage) pressedMs = elapsed();
           };
         }
-        const moment = !offCamera && step.headline ? headlineMoment(step.action) : null;
         if (moment === "before") {
           await holdHeadline(step.headline, step.keyWord, null);
         } else if (moment === "target") {
@@ -772,6 +798,13 @@ async function main() {
           }
           // The caption and the headline of the page the step lands on count from when it is on show.
           if (!offCamera) await settledPageOf(page).ready();
+          if (!offCamera && !isFirstPageShown) {
+            isFirstPageShown = true;
+            if (capture) capture.resume();
+            pausedMs = Date.now() - wallStart;
+            await page.evaluate(paintOnce);
+          }
+          if (!offCamera && step.caption && ANSWER_ACTIONS.has(step.action)) await holdCaption(elapsed());
           if (moment === "after") await holdHeadline(step.headline, step.keyWord, null);
           waitMs = result.waitMs;
           timerShown = waitPhaseCtl.shown;
@@ -789,32 +822,19 @@ async function main() {
             if (!offCamera) {
               await overlayChapter(page, scene.chapter);
               await overlaySuppress(page, overlayConfig.suppress);
-              if (step.caption && !readOut) {
-                if (!captionHideAt) {
-                  const hold = fastForward ? { minMs: 0, audioPath: null } : await resolveCaptionHold(step.caption, scene.id);
-                  if (hold.audioPath) narrationClips.push({ path: hold.audioPath, startMs });
-                  const minMs = hold.minMs;
-                  captionHideAt = () => elapsed() + minMs;
-                  captionEvents.push({
-                    startMs,
-                    text: step.caption,
-                    maxCharsPerLine: script.captions.maxCharsPerLine,
-                    maxLines: script.captions.maxLines,
-                    _minMs: minMs,
-                  });
-                }
-              }
+              if (step.caption && !readOut && !captionHideAt) await holdCaption(startMs);
               // A real navigation replaces the whole document, so even a headline already shown
               // by onTargetRect before the navigation started (a click that also navigates) is
               // gone from the fresh one and has to be put back, the same as the chapter label
               // above. Against no target: whatever box a locator resolved to on
               // the old page means nothing on the new one.
-              if (step.headline && !readOut) await holdHeadline(step.headline, step.keyWord, null, { clearOfText: true });
+              if (step.headline && !readOut && moment !== "after" && moment !== "never")
+                await holdHeadline(step.headline, step.keyWord, null);
             }
           }
         }
 
-        await takeStepStill();
+        if (!readOut || pressesThePage) await takeStepStill();
 
         let residualMs = null;
         if (group === 2 || group === 3) {
@@ -862,6 +882,8 @@ async function main() {
           endMs,
           frameStart,
           frameEnd,
+          ...(headlineFromMs === null ? {} : { headlineFromMs, headlineToMs }),
+          ...(pressedMs === null ? {} : { pressedMs }),
           ...(section ? { section } : {}),
         });
 
@@ -882,7 +904,10 @@ async function main() {
         // next on-camera scene may start on that document with no navigation of its own.
         await overlaySuppress(page, overlayConfig.suppress);
         await settledPageOf(page).ready();
+        // The timer of a wait off camera fades out before the recording runs again.
+        await new Promise((resolve) => setTimeout(resolve, 300));
         if (capture) capture.resume();
+        isFirstPageShown = true;
         pausedMs += Date.now() - offCameraStartedAt;
       }
     }

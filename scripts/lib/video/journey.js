@@ -20,6 +20,7 @@ import {
   runLocalHttpServer,
   runLocalOAuth2Server,
 } from "./behaviourSteps.js";
+import { runLocalDiyaGlBucket } from "../../../behaviour-tests/helpers/localDiyaGlBucket.js";
 import { mockIdentityEmail } from "../../../behaviour-tests/helpers/mockIdentity.js";
 
 // Cognito's one-time code field, by every name its Hosted UI gives it. Masked on camera so a
@@ -62,6 +63,8 @@ export async function startLocalServices(env) {
     env.HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME,
     env.RECEIPTS_DYNAMODB_TABLE_NAME,
   );
+  // Accounting reads the account's DIYA-GL books on every visit, as it does on a deployed site.
+  const diyaGlBucket = await runLocalDiyaGlBucket(env.TEST_SERVER_HTTP);
   const auth = await runLocalOAuth2Server(env.TEST_MOCK_OAUTH2);
   const server = await runLocalHttpServer(env.TEST_SERVER_HTTP, env.TEST_SERVER_HTTP_PORT);
 
@@ -69,6 +72,7 @@ export async function startLocalServices(env) {
     stop: async () => {
       server?.kill?.();
       auth?.kill?.();
+      await diyaGlBucket.stop();
       await dynamo?.stop?.();
     },
   };

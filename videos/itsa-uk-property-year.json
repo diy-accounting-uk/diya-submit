@@ -644,16 +644,12 @@
           "instruction": "Tick the box to confirm that the corrected figures replace the ones you sent before."
         },
         {
-          "action": "point",
+          "action": "click",
           "target": "#itsaCheckFileBtn",
           "caption": "Send the correction to HMRC.",
           "headline": "Send the correction",
           "keyWord": "correction",
           "instruction": "Choose File amendment."
-        },
-        {
-          "action": "click",
-          "target": "#itsaCheckFileBtn"
         },
         {
           "scrollTo": "#periodAmendResults",
@@ -816,22 +812,12 @@
           "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
-          "action": "point",
+          "action": "click",
           "target": "#itsaCheckFileBtn",
           "caption": "File the annual submission.",
           "headline": "File the annual submission",
           "keyWord": "annual",
           "instruction": "Choose File annual submission."
-        },
-        {
-          "action": "click",
-          "target": "#itsaCheckFileBtn"
-        },
-        {
-          "action": "await",
-          "until": "#annualSubmissionResults",
-          "label": "Waiting for HMRC",
-          "timeoutMs": 60000
         },
         {
           "action": "await",
@@ -1021,16 +1007,12 @@
           "instruction": "Tick the box to confirm that the changes match the journals in your records."
         },
         {
-          "action": "point",
+          "action": "click",
           "target": "#itsaCheckFileBtn",
           "caption": "File it. HMRC takes one adjustment to each summary.",
           "headline": "File the adjustment",
           "keyWord": "adjustment",
           "instruction": "Choose File adjustment. HMRC takes one adjustment to each summary."
-        },
-        {
-          "action": "click",
-          "target": "#itsaCheckFileBtn"
         },
         {
           "action": "await",

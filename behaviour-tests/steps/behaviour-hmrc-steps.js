@@ -33,6 +33,21 @@ export async function acceptCookiesHmrc(page, screenshotPath = defaultScreenshot
   });
 }
 
+// HMRC's pages add the banner with a script after they load, so it can come a moment later than the page.
+const COOKIE_BANNER_WAIT_MS = 3000;
+
+/** Refuses HMRC's optional cookies, also under a stylesheet that hides the banner. */
+export async function refuseCookiesHmrc(page) {
+  await test.step("Refuse additional cookies if presented", async () => {
+    const refuse = page.locator("button", { hasText: "Reject additional cookies" }).first();
+    const isPresented = await refuse.waitFor({ state: "attached", timeout: COOKIE_BANNER_WAIT_MS }).then(
+      () => true,
+      () => false,
+    );
+    if (isPresented) await refuse.evaluate((button) => button.click());
+  });
+}
+
 export async function goToHmrcAuth(page, screenshotPath = defaultScreenshotPath) {
   await test.step("The user continues and is offered to sign in to the HMRC online service", async () => {
     //  Submit the permission form and expect the sign in option to be visible
