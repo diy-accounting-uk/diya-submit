@@ -57,7 +57,13 @@ function overlapArea(a, b) {
 // left edge, where a tag above has no room and a tag below would cover the sheet.
 // With no target the tag takes the band below the chapter label, or, when obstacles lie in that
 // band, the margin left of them, or the first height below that hides least.
-export function placeHeadline(rect, viewport, config = DEFAULT_HEADLINE_CONFIG, obstacles = [], { beside = false, toTheRight = false } = {}) {
+export function placeHeadline(
+  rect,
+  viewport,
+  config = DEFAULT_HEADLINE_CONFIG,
+  obstacles = [],
+  { beside = false, toTheRight = false } = {},
+) {
   const { height, gapPx, marginPx, defaultTop } = config;
   // A narrow frame (a portrait Short) is less wide than the tag's own limit.
   const maxWidth = Math.min(config.maxWidth, viewport.width - 2 * marginPx);
