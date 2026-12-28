@@ -33,7 +33,7 @@ beforeAll(() => {
   } catch {
     return;
   }
-  templatePackagePath = resolve(workspaceRoot, "spreadsheets.diyaccounting.co.uk", "app");
+  templatePackagePath = resolve(workspaceRoot, "diya-spreadsheets", "app");
 });
 
 let scratch;
