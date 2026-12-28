@@ -27,7 +27,7 @@ COPY mcp/package.json mcp/package-lock.json mcp/
 RUN npm ci --omit=dev --ignore-scripts --prefix mcp
 
 # Final stage: ARM64 Lambda base image
-FROM public.ecr.aws/lambda/nodejs:24
+FROM public.ecr.aws/lambda/nodejs:26
 
 LABEL org.opencontainers.image.licenses="LicenseRef-PolyForm-Internal-Use-1.0.0" \
       org.opencontainers.image.vendor="DIY Accounting Limited" \
