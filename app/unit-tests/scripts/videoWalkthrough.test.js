@@ -675,6 +675,10 @@ describe("a step's instruction", () => {
 
 describe("the instructions of every scene file that the guide shows", () => {
   const ids = GROUPS.flatMap((group) => group.journeys.map((journey) => journey.video)).filter(Boolean);
+  // The one step with nothing for the reader to do: it says that the recording goes on in a simulator.
+  const SIMULATOR_NOTICE = "A simulator from here";
+  // A caption that already tells the reader what to press, so the instruction says the same words.
+  const CAPTION_THAT_INSTRUCTS = "press submit vat return";
   const words = (text) =>
     text
       .toLowerCase()
@@ -705,11 +709,16 @@ describe("the instructions of every scene file that the guide shows", () => {
       expect(held).not.toBeNull();
       for (const item of plan) {
         const label = `${item.scene} ${item.step ?? ""}`;
+        if (item.headline === SIMULATOR_NOTICE) {
+          expect(item.instruction, label).toBeUndefined();
+          expect(item.caption, label).toMatch(/simulator.*No return is sent to HMRC[.]$/);
+          continue;
+        }
         expect(item.instruction, label).toBeTruthy();
         expect(item.instruction, label).toMatch(/^[A-Z][a-z]+ /);
         expect(item.instruction, label).toMatch(/[.]$/);
         expect(words(item.instruction), label).not.toBe(words(item.headline));
-        expect(words(item.instruction), label).not.toBe(words(item.caption));
+        if (words(item.caption) !== CAPTION_THAT_INSTRUCTS) expect(words(item.instruction), label).not.toBe(words(item.caption));
       }
     });
 

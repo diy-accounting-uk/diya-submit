@@ -358,7 +358,7 @@
     "expectedOutcome": {
       "status": "POLL_TIMEOUT",
       "pinned": true,
-      "note": "Not yet filed with this data. A fictional private company that has never traded, with a made-up company number. The authentication code is a placeholder."
+      "note": "Not yet filed with this data. A fictional private company that has never traded, with a number that the live register gives to another company, because the test service checks no company data. The authentication code is a placeholder."
     },
     "dormant": true,
     "dormantTradingStatus": "neverTraded",

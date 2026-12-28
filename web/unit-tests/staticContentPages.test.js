@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import {
   GUIDE_PAGE_PATH,
   HELP_PAGE_PATH,
+  guideVideoHtml,
   loadCatalog,
   loadFaqs,
   loadManifest,
@@ -63,8 +64,12 @@ describe("the guide page", () => {
   test("each screenshot is an image with alt text and each step has its caption", () => {
     const html = readFileSync(GUIDE_PAGE_PATH, "utf8");
     const images = (html.match(/<img\b[^>]*>/g) ?? []).filter((image) => image.includes("loading="));
-    expect(images.length).toBeGreaterThan(100);
-    for (const image of images) expect(image).toMatch(/alt="Screenshot: [^"]+"/);
+    const isPoster = (image) => image.includes('src="videos/posters/');
+    const screenshots = images.filter((image) => !isPoster(image));
+    expect(screenshots.length).toBeGreaterThan(100);
+    for (const image of screenshots) expect(image).toMatch(/alt="Screenshot: [^"]+"/);
+    // A poster is inside a play button that carries the video's name, so its own alt text is empty.
+    for (const image of images.filter(isPoster)) expect(image).toContain('alt=""');
     expect(html).toContain("Check what is due, file the return and look up what HMRC holds.");
   });
 
@@ -97,6 +102,31 @@ describe("the guide page", () => {
     const ids = [...html.matchAll(/<details class="guide-journey" id="([^"]+)"/g)].map((match) => match[1]);
     const at = ids.indexOf("submit-return");
     expect(ids.slice(at + 1, at + 3)).toEqual(["vat-from-excel-self-employed", "vat-from-excel-company"]);
+  });
+
+  test("each assistant's VAT journey is beside the MCP servers and holds its own video above its 12 steps", () => {
+    const html = readFileSync(GUIDE_PAGE_PATH, "utf8");
+    const headings = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((match) => match[1]);
+    expect(headings[headings.indexOf("Claude and ChatGPT") + 1]).toBe("MCP servers");
+    const { videos } = loadManifest();
+    for (const id of ["assistant-vat-claude", "assistant-vat-chatgpt"]) {
+      const journey = html.slice(html.indexOf(`<details class="guide-journey" id="${id}"`)).split("</details>")[0];
+      const [aboveSteps, steps] = journey.split('<ol class="guide-steps-list">');
+      const title = splitTitle(videos.find((video) => video.id === id).title).title;
+      expect(aboveSteps).toContain(`data-video="${id}"`);
+      expect(aboveSteps).toContain(`aria-label="Play video: ${title}"`);
+      expect(aboveSteps).toContain(`src="videos/posters/${id}.jpg"`);
+      expect(aboveSteps).toContain(`href="watch/${id}"`);
+      expect(aboveSteps).toContain("no return is sent to HMRC");
+      expect(steps.match(/<li class="guide-step"/g)).toHaveLength(12);
+    }
+    expect(html.match(/class="video-facade"/g)).toHaveLength(2);
+  });
+
+  test("a video's title is escaped in the markup of its embed", () => {
+    const html = guideVideoHtml({ id: "a-video", title: 'Tax & "VAT" <b>' });
+    expect(html).toContain('data-video-title="Tax &amp; &quot;VAT&quot; &lt;b&gt;"');
+    expect(html).not.toContain("<b>");
   });
 
   test("a journey whose frames show periods carries the line about HMRC's test periods, and hmrc-authorise does not", () => {

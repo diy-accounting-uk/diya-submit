@@ -249,7 +249,7 @@ function describeStep(step, waitMs, values, now) {
     case "sheetType":
       return `types ${describeValue(step, "text", values, now)} into the current cell${step.then ? ` and presses ${step.then}` : ""}`;
     case "sheetSave":
-      return "saves the workbook";
+      return "presses Save in the toolbar";
     case "await":
       return `waits for ${step.label || step.until}${waitSuffix}`;
     case "companiesHouseAskAgain":
@@ -683,11 +683,11 @@ async function main() {
         let headlineFromMs = null;
         let headlineToMs = null;
         let pressedMs = null;
-        const holdHeadline = (text, keyWord, rect) => {
+        const holdHeadline = (text, keyWord, rect, placement) => {
           const minMs = fastForward ? 0 : captionMinMs(text, script.captions);
           headlineHideAt = () => elapsed() + minMs;
           headlineFromMs ??= elapsed();
-          return overlayHeadline(page, text, keyWord, rect, currentViewport, { beside: step.headlineBeside === true });
+          return overlayHeadline(page, text, keyWord, rect, currentViewport, { beside: step.headlineBeside === true, ...placement });
         };
         // Holds the caption and the headline until they are read, then takes the headline down.
         const holdUntilRead = async () => {
@@ -731,7 +731,7 @@ async function main() {
         if (moment === "before") {
           await holdHeadline(step.headline, step.keyWord, null);
         } else if (moment === "target") {
-          ctx.onTargetRect = (rect) => holdHeadline(step.headline, step.keyWord, rect);
+          ctx.onTargetRect = (rect, placement) => holdHeadline(step.headline, step.keyWord, rect, placement);
         }
 
         let waitMs = 0;

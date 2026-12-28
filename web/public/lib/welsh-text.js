@@ -3939,9 +3939,14 @@ window.WELSH_TEXT = {
   "field.source-this-year": "Eleni",
   "field.source-workbook-label": "Label y daenlen",
   "field.source-workbook-label-cell": "(yng nghell {cell})",
+  "guide.assistant-setup-note": "Yn gyntaf, ychwanegwch DIY Accounting Submit at eich cynorthwyydd.",
+  "guide.assistant-setup-note-link": "Ei ychwanegu yn Claude neu ChatGPT (yn agor tudalen Saesneg)",
   "guide.vat-records-note":
     "Mae’r naw blwch TAW yn llenwi o’ch cofnodion yn unig, fel taenlen DIY Accounting neu lyfr DIYA-GL. Nid yw CThEF yn derbyn ffigurau sy’n cael eu teipio neu eu copïo i’r Ffurflen, oherwydd rhaid iddynt ei chyrraedd o’ch cofnodion drwy gysylltiad digidol.",
   "guide.vat-records-note-link": "Darllenwch Hysbysiad TAW 700/22, adran 3.2.1 (yn agor tudalen Saesneg)",
+  "guide.video-on-youtube": "Gwyliwch y fideo ar YouTube (yn Saesneg)",
+  "guide.video-simulator-note":
+    "Mae’r ffeilio wedi’i recordio ar efelychydd gyda busnes enghreifftiol, ac nid oes Ffurflen yn cael ei hanfon i CThEF.",
   "help.also-email": "{error} Gallwch hefyd e-bostio support@diyaccounting.co.uk.",
   "help.bundle-price-tokens":
     "Mae **{name}** yn costio {yearly} y flwyddyn neu {monthly} y mis ac yn rhoi {count} credyd (tokens) bob mis. Gallwch {summary}.",

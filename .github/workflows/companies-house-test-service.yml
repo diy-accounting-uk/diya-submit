@@ -4,19 +4,25 @@
 name: companies-house-test-service
 run-name: "Companies House XML Gateway test-service harness"
 
-# Runs the fixed case list in scripts/fixtures/companies-house-test-service-cases.json against the
-# real Companies House XML Gateway test service (GatewayTest=1, the ci presenter), through
-# scripts/companies-house-test-service-run.js. This is the recurring proof the assumed
-# software-authorisation criteria ask for: every variant filed on the
-# test service, polled to a terminal state, at least weekly, with an evidence log a human can hand
-# to Companies House's XML team. allocateSubmissionNumber() increments a live DynamoDB counter -
-# an AWS write - so this run happens only here, never from a local session.
+# Runs a fixed case list from scripts/fixtures/ against the real Companies House XML Gateway test
+# service (GatewayTest=1, the ci presenter), through scripts/companies-house-test-service-run.js.
+# This is the recurring proof the assumed software-authorisation criteria ask for: every variant
+# filed on the test service, polled to a terminal state, at least weekly, with an evidence log a
+# human can hand to Companies House's XML team. The weekly run files every case in
+# companies-house-test-service-cases.json; a dispatch can name another list.
+# allocateSubmissionNumber() increments a live DynamoDB counter - an AWS write - so this run happens
+# only here, never from a local session.
 
 on:
   schedule:
     - cron: '38 6 * * 1' # Weekly on Monday, off the top-of-hour queue
   workflow_dispatch:
     inputs:
+      cases:
+        type: string
+        description: 'File name in scripts/fixtures/ of the case list to run'
+        required: false
+        default: 'companies-house-test-service-cases.json'
       case:
         type: string
         description: 'Run only this named case from the fixture (default: every case)'
@@ -84,13 +90,15 @@ jobs:
               --out-dir "$RUNNER_TEMP/companies-house-test-service"
           else
             node scripts/companies-house-test-service-run.js \
-              --cases scripts/fixtures/companies-house-test-service-cases.json \
+              --cases "scripts/fixtures/$CASES_FILE" \
               --out-dir "$RUNNER_TEMP/companies-house-test-service" \
               --stop-by "$STOP_BY" \
-              ${{ inputs.case != '' && format('--case {0}', inputs.case) || '' }}
+              ${CASE_NAME:+--case "$CASE_NAME"}
           fi
         env:
           POLL_SUBMISSION: ${{ inputs.poll-submission }}
+          CASES_FILE: ${{ inputs.cases || 'companies-house-test-service-cases.json' }}
+          CASE_NAME: ${{ inputs.case }}
           STOP_BY: ${{ steps.session.outputs.stop-by }}
           COMPANIES_HOUSE_XMLGW_URI: ${{ steps.env-ci.outputs.xmlgw-uri }}
           COMPANIES_HOUSE_PRESENTER_ID_ARN: ${{ steps.env-ci.outputs.presenter-id-arn }}

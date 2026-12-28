@@ -257,18 +257,12 @@
           }
         },
         {
-          "action": "sheetPoint",
-          "cell": "Apr!F1",
+          "action": "sheetSave",
           "caption": "Save the workbook. The accounts read the month's sales from it.",
           "headline": "Save the workbook",
           "keyWord": "Save",
           "instruction": "Save Sales.xlsx before you open Financialaccounts.xlsx.",
-          "crop": {
-            "cells": "Apr!A1:H17"
-          }
-        },
-        {
-          "action": "sheetSave"
+          "crop": { "cells": "Apr!A1:H17" }
         }
       ]
     },
