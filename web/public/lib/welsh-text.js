@@ -1946,6 +1946,12 @@ window.WELSH_TEXT = {
     "Mae’r daenlen yn dangos cyfrif benthyciad y cyfarwyddwr; mae ffigur is na 0 yn golygu bod y cyfarwyddwr mewn dyled i’r cwmni. Pan fydd ar y cyfarwyddwr fwy ar y diwedd nag ar y dechrau (OpenAccounts!E30), mae llyfr yn ateb Oes ac yn llenwi un rhes fenthyciad.",
   "ch.ct600.long-period-donations": "Cyfraniadau cymhwysol a adiwyd yn ôl (y cyfnod cyfrifon cyfan)",
   "ch.ct600.loss-against-total-profits-worked-hint": "Wedi’i gyfrifo o’r hawliad uchod. Mae’n 0 heb hawliad.",
+  "ch.ct600.loss-brought-forward-outside-uk":
+    "A oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled ym mlwch 285?",
+  "ch.ct600.loss-brought-forward-outside-uk-hint":
+    "Atebwch ar gyfer y cyfnod a wnaeth y golled, hyd yn oed os yw’r fasnach wedi symud ers hynny. Mae colled masnach a gynhelir yn gyfan gwbl y tu allan i’r DU yn mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45A a 45B).",
+  "ch.ct600.loss-brought-forward-outside-uk-needed":
+    "Dywedwch a oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled ym mlwch 285",
   "ch.ct600.loss-carried-back": "Colled fasnachu a gariwyd yn ôl i’r cyfnod blaenorol",
   "ch.ct600.loss-carried-back-worked-hint": "Wedi’i chyfrifo o’r hawliad ac elw’r cyfnod blaenorol. Mae’n 0 heb hawliad.",
   "ch.ct600.loss-on-assets-sold": "Addasiadau, colled neu elw ar werthiant",
@@ -1953,9 +1959,13 @@ window.WELSH_TEXT = {
     "Colled y cyfrifon ar yr asedau sefydlog a werthodd y cwmni, sy’n cael ei hychwanegu’n ôl. Rhowch arwydd minws o flaen elw, sy’n cael ei dynnu allan.",
   "ch.ct600.loss-outside-uk": "Mae’r fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r DU",
   "ch.ct600.loss-outside-uk-hint":
-    "Ticiwch hwn pan fydd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU. Mae’r golled fasnachu wedyn yn mynd ym mlwch 790 yn lle blwch 780, ac ni all y cwmni ei hawlio yn erbyn elw’r cyfnod hwn na’i chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37(5)). Yna mae colledion a ddygwyd ymlaen yn mynd yn erbyn elw’r fasnach ei hun ym mlwch 160, ac nid ym mlwch 285.",
+    "Ticiwch hwn pan fydd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU. Mae’r golled fasnachu wedyn yn mynd ym mlwch 790 yn lle blwch 780, ac ni all y cwmni ei hawlio yn erbyn elw’r cyfnod hwn na’i chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37(5)).",
+  "ch.ct600.loss-since-april-2017": "A ddechreuodd y cyfnod a wnaeth y golled ym mlwch 285 ar neu ar ôl 1 Ebrill 2017?",
+  "ch.ct600.loss-since-april-2017-hint":
+    "Atebwch Na pan fydd unrhyw ran o’r golled ym mlwch 285 yn dod o gyfnod cynharach. Mae colled gynharach yn mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45 a 45A).",
+  "ch.ct600.loss-since-april-2017-needed": "Dywedwch a ddechreuodd y cyfnod a wnaeth y golled ym mlwch 285 ar neu ar ôl 1 Ebrill 2017",
   "ch.ct600.losses-brought-forward-against-total-profits-hint":
-    "Colledion a ddygwyd ymlaen na chymerodd yr elw masnachu, wedi’u hawlio yn erbyn elw arall y cyfnod. Gadewch ef yn 0 pan oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled: mae’r golled honno’n mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45A a 45B).",
+    "Colledion a ddygwyd ymlaen na chymerodd yr elw masnachu, wedi’u hawlio yn erbyn elw arall y cyfnod. Gyda ffigur yma, mae’r ffurflen yn gofyn dau gwestiwn am y cyfnod a wnaeth y golled.",
   "ch.ct600.main-pool-allowances-hint": "Gadewch y lwfans buddsoddi blynyddol allan: mae blwch 705 yn ei gynnwys.",
   "ch.ct600.micro-bs-called-up-share-capital": "Cyfalaf cyfranddaliadau wedi’i alw",
   "ch.ct600.micro-bs-called-up-share-capital-hint": "Gwerth enwol y cyfranddaliadau y mae’r cwmni wedi’u dyroddi a’u galw.",

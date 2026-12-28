@@ -621,7 +621,7 @@ describe("the review", () => {
       .find((row) => row.id === id);
 
   test("lists the form's sections in order, each typed field once", () => {
-    const sections = reviewAnswers({ ...values, loansMade: "yes" });
+    const sections = reviewAnswers({ ...values, loansMade: "yes", lossesBroughtForwardAgainstTotalProfits: "300" });
     expect(sections.map((section) => section.id)).toEqual([
       "company",
       "period",
@@ -645,6 +645,29 @@ describe("the review", () => {
         .rows.map((row) => row.id);
     expect(answered({ loansMade: "no" })).toEqual(["loansMade"]);
     expect(answered({ loansMade: "yes" })).toEqual(expect.arrayContaining(["releasedBeforeEnd", "repaidSince"]));
+  });
+
+  test("answers the questions about the loss in box 285 only when that box has a figure, and the figures carry the answers only then", () => {
+    const answers = { lossBroughtForwardSinceApril2017: "yes", lossBroughtForwardOutsideUk: "no" };
+    const claimed = { ...values, ...answers, lossesBroughtForwardAgainstTotalProfits: "300" };
+    const answered = (given) =>
+      reviewAnswers(given)
+        .flatMap((section) => section.rows)
+        .filter(({ id }) => id in answers)
+        .map((row) => [row.id, row.value]);
+    expect(answered(claimed)).toEqual([
+      ["lossBroughtForwardSinceApril2017", "Yes"],
+      ["lossBroughtForwardOutsideUk", "No"],
+    ]);
+    expect(answered({ ...claimed, lossesBroughtForwardAgainstTotalProfits: "0" })).toEqual([]);
+
+    const company = { companyName: "Example Ltd", companyNumber: "00000007" };
+    expect(figuresFromValues(claimed, company)).toMatchObject({
+      lossBroughtForwardSinceApril2017: true,
+      lossBroughtForwardOutsideUk: false,
+    });
+    const unclaimed = figuresFromValues({ ...claimed, lossesBroughtForwardAgainstTotalProfits: "0" }, company);
+    for (const id of Object.keys(answers)) expect(unclaimed).not.toHaveProperty(id);
   });
 
   test("shows answers as the customer reads them", () => {
@@ -1005,6 +1028,17 @@ describe("a period of account longer than 12 months", () => {
     expect(loanId("Name", 1, 2)).toBe("loanName1Ap2");
     const problems = formProblems(longValues({ loanAmount1Ap2: "0", loanName1Ap2: "A" }), { today: "2026-11-12" });
     expect(problems.map((problem) => problem.target)).toEqual(expect.arrayContaining(["loanAmount1Ap2", "loanName1Ap2"]));
+  });
+
+  test("each return with a figure in box 285 is asked about the period that made its loss", () => {
+    const values = longValues({ lossesBroughtForwardAgainstTotalProfitsAp2: "100" });
+    const targets = formProblems(values, { today: "2026-11-12" }).map((problem) => problem.target);
+    expect(targets).toEqual(["lossBroughtForwardSinceApril2017Ap2", "lossBroughtForwardOutsideUkAp2"]);
+    const answered = { ...values, lossBroughtForwardSinceApril2017Ap2: "yes", lossBroughtForwardOutsideUkAp2: "no" };
+    expect(formProblems(answered, { today: "2026-11-12" })).toEqual([]);
+    const { accountingPeriods } = ct600RequestFromValues(answered, company).figures;
+    expect(accountingPeriods[0]).not.toHaveProperty("lossBroughtForwardSinceApril2017");
+    expect(accountingPeriods[1]).toMatchObject({ lossBroughtForwardSinceApril2017: true, lossBroughtForwardOutsideUk: false });
   });
 
   test("a typed amount in the second column is checked beside its own field", () => {

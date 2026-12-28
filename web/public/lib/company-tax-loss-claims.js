@@ -7,7 +7,7 @@
 
 import { periodFieldId } from "./ct600-fields.js";
 import { isIsoDate, twelveMonthsBefore } from "./long-period.js";
-import { CARRY_BACK_CLAIM_FIELD, LOSS_CLAIM_AMOUNTS, LOSS_CLAIM_FIELD } from "./company-tax-loss-fields.js";
+import { CARRY_BACK_CLAIM_FIELD, LOSS_CLAIM_AMOUNTS, LOSS_CLAIM_FIELD, LOSS_PERIOD_QUESTIONS } from "./company-tax-loss-fields.js";
 
 const PARTS = [1, 2];
 const element = (id) => document.getElementById(id);
@@ -16,6 +16,7 @@ const element = (id) => document.getElementById(id);
 export const TRADING_LOSS_IDS = [
   "lossesBroughtForward",
   "lossesBroughtForwardAgainstTotalProfits",
+  ...LOSS_PERIOD_QUESTIONS,
   "lossOutsideUk",
   LOSS_CLAIM_FIELD,
   "lossAgainstTotalProfits",

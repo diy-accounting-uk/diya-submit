@@ -146,6 +146,13 @@ const WHOLE_POUND_FIELDS = [
 // Whole pounds of either sign: a loss on assets sold is above zero and a profit below it.
 const SIGNED_WHOLE_POUND_FIELDS = [["lossOnAssetsSold", "Adjustments, loss or profit on assets sold"]];
 
+// The yes or no answers on the losses, with the question a message uses.
+const LOSS_ANSWERS = [
+  ["lossOutsideUk", "Whether the trade is carried on wholly outside the UK"],
+  ["lossBroughtForwardSinceApril2017", "Whether the period that made the loss in box 285 began on or after 1 April 2017"],
+  ["lossBroughtForwardOutsideUk", "Whether the trade was carried on wholly outside the UK in the period that made the loss in box 285"],
+];
+
 const PENCE_FIELDS = [
   ["incomeTaxDeducted", "Income Tax deducted from gross income (box 515)"],
   ["taxAlreadyPaid", "Tax already paid and not repaid (box 595)"],
@@ -171,6 +178,12 @@ function otherPagesProblem(figures, problem) {
     "A supplementary page other than CT600A, or a claim, election or statement sent as a PDF, is not filed here",
     true,
   );
+}
+
+function lossAnswerProblems(figures, problem) {
+  for (const [field, label] of LOSS_ANSWERS) {
+    if (figures[field] !== undefined && typeof figures[field] !== "boolean") problem(field, `${label} must be yes or no`);
+  }
 }
 
 function wholePoundProblems(figures, problem) {
@@ -286,9 +299,7 @@ function figureProblems(figures, { today } = {}) {
   if (figures.priorPeriodStart !== undefined && !isIsoDate(figures.priorPeriodStart)) {
     problem("priorPeriodStart", "The first day of the previous period must be a date (YYYY-MM-DD)");
   }
-  if (figures.lossOutsideUk !== undefined && typeof figures.lossOutsideUk !== "boolean") {
-    problem("lossOutsideUk", "Whether the trade is carried on wholly outside the UK must be yes or no");
-  }
+  lossAnswerProblems(figures, problem);
   for (const [field, label] of PENCE_FIELDS) {
     const value = numberOrZero(figures[field]);
     if (!Number.isFinite(value) || value < 0 || Math.abs(value * 100 - Math.round(value * 100)) > 1e-6) {
@@ -596,6 +607,37 @@ function refuseLoss(message, field) {
 }
 
 /**
+ * Box 285 takes a loss brought forward that section 45A covers. Both of its tests here look at the period that made the
+ * loss, and not at the period of the return.
+ */
+function checkLossPeriodOfBox285({ lossBroughtForwardSinceApril2017, lossBroughtForwardOutsideUk }) {
+  if (lossBroughtForwardSinceApril2017 === undefined) {
+    refuseLoss(
+      "Losses in box 285 need the answer to lossBroughtForwardSinceApril2017: did the period that made the loss begin on or after 1 April 2017?",
+      "lossBroughtForwardSinceApril2017",
+    );
+  }
+  if (!lossBroughtForwardSinceApril2017) {
+    refuseLoss(
+      "A loss of a period that began before 1 April 2017 goes against the profits of the same trade alone, and not in box 285 against total profits (Corporation Tax Act 2010, sections 45 and 45A(1))",
+      "lossesBroughtForwardAgainstTotalProfits",
+    );
+  }
+  if (lossBroughtForwardOutsideUk === undefined) {
+    refuseLoss(
+      "Losses in box 285 need the answer to lossBroughtForwardOutsideUk: was the trade carried on wholly outside the UK in the period that made the loss?",
+      "lossBroughtForwardOutsideUk",
+    );
+  }
+  if (lossBroughtForwardOutsideUk) {
+    refuseLoss(
+      "A loss of a period in which the trade was carried on wholly outside the United Kingdom goes against the profits of that trade alone, and not in box 285 against total profits (Corporation Tax Act 2010, sections 45A(3) and 45B)",
+      "lossesBroughtForwardAgainstTotalProfits",
+    );
+  }
+}
+
+/**
  * The trading losses of the period and the pool brought forward, with each claim checked against
  * what it draws on. A loss that no claim uses is carried forward.
  */
@@ -639,12 +681,6 @@ function workLosses({ figures, tradingLoss, profitsBeforeOtherDeductions, losses
       "lossAgainstTotalProfits",
     );
   }
-  if (isOutsideUk && broughtForwardAgainstTotalProfits > 0) {
-    refuseLoss(
-      "The losses brought forward of a trade carried on wholly outside the United Kingdom go against the profits of that trade alone, and not in box 285 against total profits (Corporation Tax Act 2010, sections 45A(3) and 45B)",
-      "lossesBroughtForwardAgainstTotalProfits",
-    );
-  }
   if (broughtForwardAgainstTotalProfits > broughtForwardPool) {
     refuseLoss(
       `Losses brought forward claimed against total profits ${broughtForwardAgainstTotalProfits} are more than the ${broughtForwardPool} the trading profit leaves unused`,
@@ -657,6 +693,7 @@ function workLosses({ figures, tradingLoss, profitsBeforeOtherDeductions, losses
       "lossesBroughtForwardAgainstTotalProfits",
     );
   }
+  if (broughtForwardAgainstTotalProfits > 0) checkLossPeriodOfBox285(figures);
   if (carriedBack > tradingLoss - usedAgainstTotalProfits) {
     refuseLoss(
       `The loss carried back ${carriedBack} is more than the trading loss left after the claim against total profits, ${tradingLoss - usedAgainstTotalProfits}`,

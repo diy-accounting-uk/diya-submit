@@ -288,6 +288,8 @@ describe("buildCt600IrEnvelope", () => {
         lossAgainstTotalProfits: 1500,
         lossesBroughtForward: 700,
         lossesBroughtForwardAgainstTotalProfits: 500,
+        lossBroughtForwardSinceApril2017: true,
+        lossBroughtForwardOutsideUk: false,
         donations: 300,
       },
       ltdTaxDataForPeriodEnd("2026-03-31"),

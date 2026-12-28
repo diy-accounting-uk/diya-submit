@@ -16308,8 +16308,8 @@ cy = '''Gwariant cymhwysol. Nid yw’n newid yr elw masnachu.'''
 # no HMRC Welsh found
 
 [strings."ch.ct600.losses-brought-forward-against-total-profits-hint"]
-hash = "89c167a24d5a"
-cy = '''Colledion a ddygwyd ymlaen na chymerodd yr elw masnachu, wedi’u hawlio yn erbyn elw arall y cyfnod. Gadewch ef yn 0 pan oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled: mae’r golled honno’n mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45A a 45B).'''
+hash = "114353143d31"
+cy = '''Colledion a ddygwyd ymlaen na chymerodd yr elw masnachu, wedi’u hawlio yn erbyn elw arall y cyfnod. Gyda ffigur yma, mae’r ffurflen yn gofyn dau gwestiwn am y cyfnod a wnaeth y golled.'''
 
 # no HMRC Welsh found
 
@@ -28535,8 +28535,8 @@ hash = "0d5e79e05218"
 cy = '''Ni ellid gweithio ei cholledion eto o’r atebion a gadwodd, felly mae blwch 160 yn cael ei adael i chi.'''
 
 [strings."ch.ct600.loss-outside-uk-hint"]
-hash = "9284cac888d2"
-cy = '''Ticiwch hwn pan fydd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU. Mae’r golled fasnachu wedyn yn mynd ym mlwch 790 yn lle blwch 780, ac ni all y cwmni ei hawlio yn erbyn elw’r cyfnod hwn na’i chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37(5)). Yna mae colledion a ddygwyd ymlaen yn mynd yn erbyn elw’r fasnach ei hun ym mlwch 160, ac nid ym mlwch 285.'''
+hash = "a22027c5215d"
+cy = '''Ticiwch hwn pan fydd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU. Mae’r golled fasnachu wedyn yn mynd ym mlwch 790 yn lle blwch 780, ac ni all y cwmni ei hawlio yn erbyn elw’r cyfnod hwn na’i chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37(5)).'''
 
 [strings."ch.ct600.loans-made-hint"]
 hash = "7192c638fce6"
@@ -41490,3 +41490,27 @@ cy = '''nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd
 [strings."itsa-final.tla-loading"]
 hash = "f0dab6d9e8e1"
 cy = '''Wrthi’n gwirio a oes addasiad i’r rhwymedigaeth dreth...'''
+
+[strings."ch.ct600.loss-since-april-2017"]
+hash = "fca46f495d75"
+cy = '''A ddechreuodd y cyfnod a wnaeth y golled ym mlwch 285 ar neu ar ôl 1 Ebrill 2017?'''
+
+[strings."ch.ct600.loss-since-april-2017-hint"]
+hash = "d2ff592e07b5"
+cy = '''Atebwch Na pan fydd unrhyw ran o’r golled ym mlwch 285 yn dod o gyfnod cynharach. Mae colled gynharach yn mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45 a 45A).'''
+
+[strings."ch.ct600.loss-since-april-2017-needed"]
+hash = "3d1ab98910bd"
+cy = '''Dywedwch a ddechreuodd y cyfnod a wnaeth y golled ym mlwch 285 ar neu ar ôl 1 Ebrill 2017'''
+
+[strings."ch.ct600.loss-brought-forward-outside-uk"]
+hash = "3d92655fe3c8"
+cy = '''A oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled ym mlwch 285?'''
+
+[strings."ch.ct600.loss-brought-forward-outside-uk-hint"]
+hash = "94ab05f0ed86"
+cy = '''Atebwch ar gyfer y cyfnod a wnaeth y golled, hyd yn oed os yw’r fasnach wedi symud ers hynny. Mae colled masnach a gynhelir yn gyfan gwbl y tu allan i’r DU yn mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45A a 45B).'''
+
+[strings."ch.ct600.loss-brought-forward-outside-uk-needed"]
+hash = "68daef58097b"
+cy = '''Dywedwch a oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled ym mlwch 285'''

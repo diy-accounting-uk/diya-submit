@@ -51,6 +51,8 @@ const FIGURES_FIELDS = [
   "otherPagesNeeded",
   "lossAgainstTotalProfits",
   "lossesBroughtForwardAgainstTotalProfits",
+  "lossBroughtForwardSinceApril2017",
+  "lossBroughtForwardOutsideUk",
   "lossCarriedBack",
   "priorPeriodStart",
   "priorPeriodProfitsBeforeDonations",

@@ -130,6 +130,21 @@ export const EARLIER_PERIOD_BOX = {
   anchor: "claim-or-relief-affecting-an-earlier-period",
 };
 
+/** The questions about the period that made the loss in box 285, which the form asks when that box has a figure. */
+export const LOSS_PERIOD_QUESTIONS = ["lossBroughtForwardSinceApril2017", "lossBroughtForwardOutsideUk"];
+
+/** What the form asks for when box 285 has a figure and a question about it has no answer. */
+export const LOSS_PERIOD_NEEDS_ANSWER = {
+  lossBroughtForwardSinceApril2017: siteText(
+    "ch.ct600.loss-since-april-2017-needed",
+    "Say whether the period that made the loss in box 285 began on or after 1 April 2017",
+  ),
+  lossBroughtForwardOutsideUk: siteText(
+    "ch.ct600.loss-brought-forward-outside-uk-needed",
+    "Say whether the whole trade was carried on outside the UK in the period that made the loss in box 285",
+  ),
+};
+
 /** Each claim for a trading loss, with the field that holds the amount worked out for it. */
 export const LOSS_CLAIM_AMOUNTS = { [LOSS_CLAIM_FIELD]: "lossAgainstTotalProfits", [CARRY_BACK_CLAIM_FIELD]: "lossCarriedBack" };
 
@@ -179,8 +194,39 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       box: 285,
       type: "whole-pounds",
       label: boxLabel(285),
-      hint: `${moneyHint}. ${siteText("ch.ct600.losses-brought-forward-against-total-profits-hint", "Losses brought forward that the trading profit did not take, claimed against the period's other profits. Leave it at 0 when the whole trade was carried on outside the UK in the period that made the loss: that loss goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45A and 45B).")}`,
+      hint: `${moneyHint}. ${siteText("ch.ct600.losses-brought-forward-against-total-profits-hint", "Losses brought forward that the trading profit did not take, claimed against the period's other profits. With a figure here, the form asks two questions about the period that made the loss.")}`,
       default: "0",
+    },
+    {
+      id: "lossBroughtForwardSinceApril2017",
+      section: "reliefs",
+      figure: "lossBroughtForwardSinceApril2017",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText("ch.ct600.loss-since-april-2017", "Did the period that made the loss in box 285 begin on or after 1 April 2017?"),
+      hint: siteText(
+        "ch.ct600.loss-since-april-2017-hint",
+        "Answer No when any of the loss in box 285 is from an earlier period. An earlier loss goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45 and 45A).",
+      ),
+      reference: "Box 285",
+      termSource: guideUrl("trading-losses-carried-forward-and-claimed-against-total-profits"),
+    },
+    {
+      id: "lossBroughtForwardOutsideUk",
+      section: "reliefs",
+      figure: "lossBroughtForwardOutsideUk",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText(
+        "ch.ct600.loss-brought-forward-outside-uk",
+        "Was the whole trade carried on outside the UK in the period that made the loss in box 285?",
+      ),
+      hint: siteText(
+        "ch.ct600.loss-brought-forward-outside-uk-hint",
+        "Answer for the period that made the loss, also when the trade has moved since. A loss of a trade wholly outside the UK goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45A and 45B).",
+      ),
+      reference: "Box 285",
+      termSource: guideUrl("trading-losses-carried-forward-and-claimed-against-total-profits"),
     },
     {
       id: CARRY_BACK_CLAIM_FIELD,
@@ -276,7 +322,7 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       label: siteText("ch.ct600.loss-outside-uk", "The trade is carried on wholly outside the UK"),
       hint: siteText(
         "ch.ct600.loss-outside-uk-hint",
-        "Tick it when the whole trade is carried on outside the UK. The trading loss then goes in box 790 instead of box 780, and the company cannot claim it against the profits of this period or carry it back (Corporation Tax Act 2010, section 37(5)). Losses brought forward then go against the trade's own profits in box 160, and not in box 285.",
+        "Tick it when the whole trade is carried on outside the UK. The trading loss then goes in box 790 instead of box 780, and the company cannot claim it against the profits of this period or carry it back (Corporation Tax Act 2010, section 37(5)).",
       ),
       reference: "Box 780 or 790",
       termSource: guideUrl("losses-of-trades-carried-on-wholly-outside-the-uk-amount"),

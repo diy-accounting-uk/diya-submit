@@ -27,6 +27,7 @@ import {
   SEND_TO_HMRC_ONLY_HINT,
   SECTIONS,
   accountsFromValues,
+  asksLossPeriod,
   PER_PERIOD_FIELD_IDS,
   LONG_PERIOD_DONATIONS_LABEL,
   boxChangeTarget,
@@ -73,7 +74,7 @@ import {
 } from "../lib/company-accounts-fields.js";
 import { fold, updateFolds as updateFoldsUnder } from "../lib/form-folds.js";
 import { BOOK_TAX_ANSWERS, followBookTax } from "../lib/company-tax-follow.js";
-import { computationLineLabel, filedLossRows, lossRows } from "../lib/company-tax-loss-fields.js";
+import { LOSS_PERIOD_QUESTIONS, computationLineLabel, filedLossRows, lossRows } from "../lib/company-tax-loss-fields.js";
 import { LOSS_CLAIM_IDS, TRADING_LOSS_IDS, lossesOfReturns, restoreLossClaims, workLossClaims } from "../lib/company-tax-loss-claims.js";
 import "../lib/guard-once.js";
 import { applyComparativesRule, companyFromProfile } from "../lib/first-accounts.js";
@@ -368,7 +369,7 @@ function choiceGroup(field) {
     create("p", { id: field.id, class: "field-label", tabindex: "-1" }, labelOf(field)),
     hintOf(field),
     errorHost(field.id),
-    radio("no", siteText("ch.ct.no", "No"), field.default !== "yes"),
+    radio("no", siteText("ch.ct.no", "No"), field.default !== "yes" && !field.startsUnanswered),
     radio("yes", siteText("ch.ct.yes", "Yes"), field.default === "yes"),
   );
 }
@@ -1720,14 +1721,25 @@ function longPeriodModelProblems(figures) {
   return problems;
 }
 
-function modelProblems(values) {
-  if (!state.bundle) return [];
-  const figures = figuresFromValues(values, company ?? { companyName: "", companyNumber: "" }, state.workingSheet);
+function problemsOfFigures(figures) {
   if (figures.accountingPeriods) return longPeriodModelProblems(figures);
   return state.bundle
     .validateCt600Figures(figures, { today: today(), taxDataByYear: taxDataByYear() })
     .map((problem) => modelProblem(problem))
     .filter(Boolean);
+}
+
+const LOSS_TARGETS = new Set(PARTS.flatMap((part) => TRADING_LOSS_IDS.map((id) => periodFieldId(id, part))));
+
+// The model works the losses only from figures with no other problem, and a loss does not depend on who the company and the
+// declarant are. With those answers still to come, the losses are checked with placeholders in their place.
+function modelProblems(values) {
+  if (!state.bundle) return [];
+  const figures = figuresFromValues(values, company ?? { companyName: "", companyNumber: "" }, state.workingSheet);
+  const problems = problemsOfFigures(figures);
+  if (problems.length === 0) return problems;
+  const ofLosses = problemsOfFigures({ ...figures, ...placeholdersFor(figures) }).filter(({ target }) => LOSS_TARGETS.has(target));
+  return [...problems, ...ofLosses.filter(({ target }) => !problems.some((problem) => problem.target === target))];
 }
 
 function orderOfTarget(target) {
@@ -2267,6 +2279,13 @@ function updateLongPeriod(values) {
   }
 }
 
+// Box 285's questions about the period that made its loss show for each return that has a figure in the box.
+function showLossPeriodQuestions(values) {
+  for (const id of LOSS_PERIOD_QUESTIONS) {
+    for (const part of PARTS) element(periodFieldId(id, part)).closest(".form-group").hidden = !asksLossPeriod(values, part);
+  }
+}
+
 function lossesWith(values) {
   if (!state.bundle) return null;
   const figures = withoutOwnWorking(figuresFromValues(values, company ?? { companyName: "", companyNumber: "" }, state.workingSheet));
@@ -2281,6 +2300,7 @@ function refresh() {
   workLossClaims({ readValues, lossesWith });
   const values = readValues();
   updateLongPeriod(values);
+  showLossPeriodQuestions(values);
   showLoanDetail(values);
   state.problems = evaluate(values);
   showOtherPagesRefusal(values);

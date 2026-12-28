@@ -49,6 +49,8 @@ export const ACCOUNTING_PERIOD_FIELDS = [
   "loansToParticipators",
   "lossAgainstTotalProfits",
   "lossesBroughtForwardAgainstTotalProfits",
+  "lossBroughtForwardSinceApril2017",
+  "lossBroughtForwardOutsideUk",
   "lossCarriedBack",
   "incomeTaxDeducted",
   "taxAlreadyPaid",

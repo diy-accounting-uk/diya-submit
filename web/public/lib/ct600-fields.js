@@ -21,6 +21,8 @@ import {
   EARLIER_PERIOD_BOX,
   LOSS_CLAIM_AMOUNTS,
   LOSS_CLAIM_FIELD,
+  LOSS_PERIOD_NEEDS_ANSWER,
+  LOSS_PERIOD_QUESTIONS,
   tradingLossFields,
 } from "./company-tax-loss-fields.js";
 import { parsePounds } from "./pounds.js";
@@ -878,6 +880,7 @@ export const PER_PERIOD_FIELD_IDS = [
   LOSS_CLAIM_FIELD,
   "lossAgainstTotalProfits",
   "lossesBroughtForwardAgainstTotalProfits",
+  ...LOSS_PERIOD_QUESTIONS,
   CARRY_BACK_CLAIM_FIELD,
   "lossCarriedBack",
   "frankedInvestmentIncome",
@@ -1632,12 +1635,24 @@ export function longPeriodOf(values) {
 
 const FIELD_BY_ID = new Map([...CT600_FORM_FIELDS, DONATIONS_PAID_FIELD].map((field) => [field.id, field]));
 
+/** Whether the form asks a return about the period that made the loss in its box 285: only when that box has a figure. */
+export function asksLossPeriod(values, part = 1) {
+  const claimed = amountOf(values, periodFieldId("lossesBroughtForwardAgainstTotalProfits", part), true);
+  return claimed > 0 && (part === 1 || Boolean(longPeriodOf(values)));
+}
+
+function lossPeriodAnswers(values, part = 1) {
+  if (!asksLossPeriod(values, part)) return {};
+  const answered = LOSS_PERIOD_QUESTIONS.map((id) => [id, values[periodFieldId(id, part)]]).filter(([, answer]) => answer !== undefined);
+  return Object.fromEntries(answered.map(([id, answer]) => [id, answer === "yes"]));
+}
+
 // What one accounting period of a long period of account holds: the answers of its column.
 function accountingPeriodFigures(values, part) {
-  const figures = {};
+  const figures = lossPeriodAnswers(values, part);
   for (const id of [...PER_PERIOD_FIELD_IDS, DONATIONS_PAID_FIELD.id]) {
     const field = FIELD_BY_ID.get(id);
-    if (!field.figure) continue;
+    if (!field.figure || LOSS_PERIOD_QUESTIONS.includes(id)) continue;
     const key = periodFieldId(id, part);
     if (field.id === "associatedCompanies") {
       figures[field.figure] = isBlank(values[key]) ? 0 : Number(String(values[key]).trim());
@@ -1694,6 +1709,7 @@ export function figuresFromValues(values, company, workingSheet) {
     figures.accountingPeriods = [accountingPeriodFigures(values, 1), accountingPeriodFigures(values, 2)];
     return figures;
   }
+  Object.assign(figures, lossPeriodAnswers(values));
   if (!isBlank(values.ownCorporationTax)) figures.ownCorporationTax = amountOf(values, "ownCorporationTax", false);
   if (workingSheet) figures.workingSheet = workingSheet;
   if (values.loansMade === "yes") figures.loansToParticipators = loansFromValues(values);
@@ -2301,6 +2317,13 @@ export function formProblems(values, { today = new Date().toISOString().slice(0,
   const problem = (target, message, refusal = false) => problems.push({ target, message, refusal });
   if (values[OTHER_PAGES_FIELD] === "yes") problem(OTHER_PAGES_FIELD, OTHER_PAGES_REFUSAL, true);
   amountProblems(values, problem);
+  for (const part of [1, 2]) {
+    if (!asksLossPeriod(values, part)) continue;
+    for (const id of LOSS_PERIOD_QUESTIONS) {
+      const target = periodFieldId(id, part);
+      if (values[target] === undefined) problem(target, LOSS_PERIOD_NEEDS_ANSWER[id]);
+    }
+  }
   if (values[CARRY_BACK_CLAIM_FIELD] === true && amountOf(values, "priorPeriodProfitsBeforeDonations", true) <= 0) {
     problem("priorPeriodProfitsBeforeDonations", CARRY_BACK_NEEDS_PROFITS);
   }
@@ -3043,9 +3066,13 @@ function returnOneLabel(label) {
 
 export function reviewAnswers(values) {
   const long = Boolean(longPeriodOf(values));
-  // The form asks about a repayment only when the company lent, so the review answers it only then.
-  const asked = ({ id }) =>
-    !/^(releasedBeforeEnd|repaidSince)/.test(id) || values[id.endsWith(SECOND_PERIOD_SUFFIX) ? "loansMadeAp2" : "loansMade"] === "yes";
+  // The form asks about a repayment only when the company lent, and about the period of a loss only when box 285 claims one,
+  // so the review answers each only then.
+  const asked = ({ id }) => {
+    const part = id.endsWith(SECOND_PERIOD_SUFFIX) ? 2 : 1;
+    if (LOSS_PERIOD_QUESTIONS.some((question) => id === periodFieldId(question, part))) return asksLossPeriod(values, part);
+    return !/^(releasedBeforeEnd|repaidSince)/.test(id) || values[periodFieldId("loansMade", part)] === "yes";
+  };
   return SECTIONS.map(({ id, title }) => {
     const rows = CT600_FORM_FIELDS.filter((field) => field.section === id).flatMap((field) => {
       if (field.type === "dates") return periodRows(values);

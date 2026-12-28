@@ -52,6 +52,29 @@ describe("extractAndValidateCtReturnParameters", () => {
     expect(request.figures.utr).toBe(baseBody.utr);
   });
 
+  test("takes the answers about the period of the loss in box 285, and refuses that loss without them", () => {
+    const interest = baseBody.reviewedBoxes[170];
+    expect(interest).toBeGreaterThan(0);
+    const boxesWith = (answers) => {
+      const figures = {
+        ...baseBody.figures,
+        workingSheet: undefined,
+        lossesBroughtForward: 1_000_000,
+        lossesBroughtForwardAgainstTotalProfits: interest,
+        ...answers,
+      };
+      const { request, errors } = extract({ figures }, { requireReviewedBoxes: false });
+      expect(errors).toEqual([]);
+      return buildCtReturnDocuments(request).boxes;
+    };
+    expect(boxesWith({ lossBroughtForwardSinceApril2017: true, lossBroughtForwardOutsideUk: false })).toMatchObject({
+      285: interest,
+      315: 0,
+    });
+    expect(() => boxesWith({})).toThrow(/need the answer to lossBroughtForwardSinceApril2017/);
+    expect(() => boxesWith({ lossBroughtForwardSinceApril2017: true })).toThrow(/need the answer to lossBroughtForwardOutsideUk/);
+  });
+
   describe("a client request", () => {
     const client = { clientId: "client-1", identifiers: { utr: "1234567890", companyNumber: "00000099" } };
     const agent = { practiceName: "Example Practice LLP", authorisationConfirmed: true };
