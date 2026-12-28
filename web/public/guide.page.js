@@ -55,7 +55,7 @@ function copyLinkControl(stepId) {
 
 function stepHeader(item, stepId, headline) {
   const header = el("div", "guide-step-header");
-  header.append(el("h4", "guide-step-title", headline), copyLinkControl(stepId));
+  header.append(el("h3", "guide-step-title", headline), copyLinkControl(stepId));
   item.append(header);
 }
 

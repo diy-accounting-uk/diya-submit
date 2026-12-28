@@ -119,6 +119,11 @@
   padding: 0;
 }
 
+/* The flex gap spaces the links; main's `li + li` margin would drop every link after the first. */
+.guide-jump li + li {
+  margin-top: 0;
+}
+
 .guide-jump a {
   display: inline-block;
   border: 1px solid var(--c-rule-subtle);
