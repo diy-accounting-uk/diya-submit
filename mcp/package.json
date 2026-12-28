@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@diy-accounting-uk/diya-gl": "1.2.129",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "happy-dom": "21.0.4",
     "zod": "^4.6.7"
   },
