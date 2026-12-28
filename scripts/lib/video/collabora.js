@@ -202,6 +202,39 @@ export async function cellCursorRect(page) {
   });
 }
 
+// What the grid shows on screen, for a headline to keep off: its top and bottom in page pixels, and for
+// each pixel row between them how many pixels hold text, a fill or a border. White and the grey of the
+// gridlines count as empty. A line that runs down most of the grid is a column's edge and counts as
+// nothing, so it does not make every row look full.
+export async function sheetInk(page) {
+  return page.evaluate(() => {
+    const canvas = document.getElementById("document-canvas");
+    const box = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const [anchorX, anchorY] = window.app.sectionContainer.getDocumentAnchor();
+    // The scroll bars take the last strip at the right and the foot of the canvas.
+    const scrollBar = 20 * dpr;
+    const width = Math.floor(canvas.width - anchorX - scrollBar);
+    const height = Math.floor(canvas.height - anchorY - scrollBar);
+    const { data } = canvas.getContext("2d").getImageData(Math.round(anchorX), Math.round(anchorY), width, height);
+    const isInk = (i) => {
+      const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
+      return data[i + 3] > 0 && (Math.min(r, g, b) < 180 || Math.max(r, g, b) - Math.min(r, g, b) > 12);
+    };
+    const columns = new Array(width).fill(0);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (isInk((y * width + x) * 4)) columns[x]++;
+    const inkRows = [];
+    for (let row = 0; row < Math.floor(height / dpr); row++) {
+      const y = Math.floor(row * dpr);
+      let ink = 0;
+      for (let x = 0; x < width; x++) if (columns[x] < height * 0.6 && isInk((y * width + x) * 4)) ink++;
+      inkRows.push(ink);
+    }
+    const top = box.top + anchorY / dpr;
+    return { top, bottom: top + inkRows.length, inkRows };
+  });
+}
+
 // Sends text the way Collabora's own input layer does, one character at a time so the viewer
 // sees it typed. LibreOffice parses the finished entry exactly as typed: 10/04/2026 becomes a
 // date under the en-GB locale, 500 a number.
@@ -265,12 +298,16 @@ export async function readNumber(page, ref) {
   return match ? Number(match[1].replace(/,/g, "")) : null;
 }
 
-// Saves the workbook back to the host the way File > Save does (map.save, which Collabora sends as
-// its own save message, not a .uno command), and waits until Collabora reports the save done. It
-// saves a document with no change too, so a result always comes back. The host has written the
-// saved package before it answers Collabora's save, so a later step can hand that file to a page.
-export async function saveWorkbook(page, { timeoutMs = 60000 } = {}) {
-  await page.evaluate(
+// The toolbar's Save button. Collabora draws it as HTML above the canvas.
+export const SAVE_BUTTON_SELECTOR = "#save-button";
+
+// Saves the workbook back to the host by pressing the Save button, and waits until Collabora reports
+// the save done. The button saves a document with no change too, so a result always comes back. The
+// host has written the saved package before it answers Collabora's save, so a later step can hand
+// that file to a page.
+export async function saveWorkbook(page, saveButton, { timeoutMs = 60000 } = {}) {
+  // The listener goes on before the press, so a quick save cannot answer unheard.
+  const saved = page.evaluate(
     (ms) =>
       new Promise((resolve, reject) => {
         const map = window.app.map;
@@ -286,8 +323,8 @@ export async function saveWorkbook(page, { timeoutMs = 60000 } = {}) {
           else reject(new Error(`Collabora refused the save: ${JSON.stringify(event.result ?? null)}`));
         }
         map.on("commandresult", onResult);
-        map.save(true, false);
       }),
     timeoutMs,
   );
+  await Promise.all([saved, saveButton.click()]);
 }

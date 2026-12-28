@@ -61,6 +61,9 @@ and positioned so it reads as a label, not a subtitle.
   (`scripts/lib/video/headlinePlacement.js`, unit-tested). Every other step's headline (`goto`,
   `login`, a bare `caption` step, …) shows against no target, below the chapter label. A tag that
   would hide text goes to the empty margin left of the page.
+- **On a spreadsheet step** (`sheetType`, `sheetCell`, `sheetPoint`) the tag stands under the rows
+  that hold data, near the cell's column, so the headings and the cell's row stay in view. A
+  `sheetSave` points at the toolbar's Save button, with the tag to its right.
 - **When it goes up and comes down is automatic too**, so a script needs no extra step for it. A
   `click` or a `dropFile` reads its caption and headline out and takes them down before it presses or
   drops, because either can put another page or result under the words. An `await` or a `companiesHouseAskAgain` shows and speaks its

@@ -35,6 +35,8 @@ import {
   typeIntoCell,
   pressKeyToNextCell,
   saveWorkbook,
+  SAVE_BUTTON_SELECTOR,
+  sheetInk,
 } from "./collabora.js";
 
 // How far from the viewport's right edge a resting pointer sits: well outside the content column.
@@ -962,7 +964,7 @@ async function currentCellRect(page) {
 
 async function pointAtCellRect(page, rect, onRect) {
   await overlay.pointTo(page, rect.left + rect.width / 2, rect.top + rect.height / 2);
-  if (onRect) await onRect(rect);
+  if (onRect) await onRect(rect, { sheet: await sheetInk(page) });
 }
 
 // Off camera, once per load: waits for the workbook, then clears the welcome panel, recalculates
@@ -1032,12 +1034,18 @@ async function doSheetType(page, step, ctx) {
   return { waitMs: 0, rect };
 }
 
-// Saves the workbook to the sheet host, which writes the saved package for a later dropFile step.
-// A large workbook takes Collabora tens of seconds to save, so the save is the step's wait phase.
+// Presses the toolbar's Save button, which saves the workbook to the sheet host; the host writes the
+// saved package for a later dropFile step. A large workbook takes Collabora tens of seconds to save,
+// so the save is the step's wait phase. The headline goes to the right of the button: below it, the
+// tag would cover the top rows of the sheet.
 async function doSheetSave(page, step, ctx) {
+  const button = await requireLocator(page, { ...step, target: SAVE_BUTTON_SELECTOR }, ctx);
+  const onRect = ctx.onTargetRect && ((rect) => ctx.onTargetRect(rect, { toTheRight: true }));
+  const rect = await pointAndReturnRect(page, button, onRect);
+  await overlay.click(page, rect);
   const start = Date.now();
-  await ctx.waitPhase(() => saveWorkbook(page, { timeoutMs: step.timeoutMs || 120000 }));
-  return { waitMs: Date.now() - start, rect: null };
+  await ctx.waitPhase(() => saveWorkbook(page, button, { timeoutMs: step.timeoutMs || 120000 }));
+  return { waitMs: Date.now() - start, rect };
 }
 
 const HANDLERS = {
