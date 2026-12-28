@@ -7,7 +7,8 @@
 // were made from, so the form opens with them, and Submit's own lists say whether HMRC has the other already. The server
 // takes the two under one filing id.
 
-import { boxRow, FIRST_PERIOD_START_FIELD } from "./ct600-fields.js";
+import { boxRow } from "./ct600-boxes.js";
+import { FIRST_PERIOD_START_FIELD } from "./ct600-fields.js";
 import { longDateText } from "./long-period.js";
 import { RECEIPT_ROUTE, listedReturns, readJson, standingOfReturn } from "./second-return-standing.js";
 

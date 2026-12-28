@@ -10,7 +10,7 @@
 import { customerCopyHtml, escapeRecordText, recordAmount, recordHeading, recordTable } from "./submission-record.js";
 import { ABSENT, ctCopyTitle, ctReceiptRecord, ctRecordTitle, page, textLine } from "./filing-record.js";
 import { longDateText } from "./long-period.js";
-import { boxRow } from "./ct600-fields.js";
+import { boxRow } from "./ct600-boxes.js";
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {

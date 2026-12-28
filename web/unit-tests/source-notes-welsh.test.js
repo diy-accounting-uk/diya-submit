@@ -24,7 +24,8 @@ afterEach(() => {
 
 describe("the notes under a figure's cells in the spreadsheets", () => {
   test.each([
-    ["ct600-fields.js", 30],
+    ["ct600-boxes.js", 25],
+    ["ct600-fields.js", 5],
     ["company-accounts-fields.js", 30],
     ["accounts-page-lines.js", 1],
   ])("%s", async (file, atLeast) => {

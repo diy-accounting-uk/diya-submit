@@ -7,6 +7,9 @@ import { describe, test, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import * as accountsFields from "../public/lib/company-accounts-fields.js";
+import * as boxes from "../public/lib/ct600-boxes.js";
+import * as formFields from "../public/lib/ct600-fields.js";
 import { cellsOfReference, namedCells, sourceImageName } from "../public/lib/ct600-source-cells.js";
 
 const imageDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../public/images/ct600-sources");
@@ -41,6 +44,18 @@ describe("the screenshots of the cells the table names", () => {
 
   test("the table names cells", () => {
     expect(cells.length).toBeGreaterThan(50);
+  });
+
+  test.each([
+    ["the boxes", boxes],
+    ["the form's fields", formFields],
+    ["the accounts' fields", accountsFields],
+  ])("the cells of %s are among them", (_label, table) => {
+    const nameOf = ({ file, sheet, cell }) => `${file}!${sheet}!${cell}`;
+    const all = new Set(cells.map(nameOf));
+    const ofTable = namedCells(table, {}).map(nameOf);
+    expect(ofTable.length).toBeGreaterThan(0);
+    expect(ofTable.filter((name) => !all.has(name))).toEqual([]);
   });
 
   test("every named cell has its image", () => {

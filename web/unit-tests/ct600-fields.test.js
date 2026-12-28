@@ -17,6 +17,7 @@ import { deriveMicroEntityAccounts, microProfitAndLossYear } from "@app/services
 import { MICRO_PROFIT_AND_LOSS_LINES } from "@app/services/microEntityAccountsIxbrl.js";
 import { buildMicroCtReturnBodyFromBook } from "@app/test-helpers/ctReturnFixture.js";
 import { labelWithReference } from "../public/lib/field-detail.js";
+import { CT600_BOX_ROWS, boxRow } from "../public/lib/ct600-boxes.js";
 import {
   changeTargetFor,
   BOX_SOURCE_FIELD,
@@ -31,12 +32,10 @@ import {
   longPeriodOf,
   loanId,
   periodFieldId,
-  CT600_BOX_ROWS,
   CT600_FORM_FIELDS,
   LOAN_ROW_FIELDS,
   PAGE_QUESTION_FIELDS,
   REPAYMENT_ROW_FIELDS,
-  boxRow,
   accountsFromValues,
   ct600RequestFromValues,
   figuresFromValues,
