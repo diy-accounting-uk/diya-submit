@@ -34,6 +34,7 @@ const REAL_MODULES = [
   "lib/ct600-fields.js",
   "lib/company-accounts-fields.js",
   "lib/company-tax-loss-fields.js",
+  "lib/ct600-refusals.js",
   "lib/ct600-source-cells.js",
   "lib/accounts-page-lines.js",
   "lib/long-period.js",

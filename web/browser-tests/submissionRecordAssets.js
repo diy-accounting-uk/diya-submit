@@ -41,6 +41,7 @@ export async function serveFilingResultAssets(page) {
     "ct600-fields.js",
     "company-accounts-fields.js",
     "company-tax-loss-fields.js",
+    "ct600-refusals.js",
     "balance-sheet-headings.js",
     "micro-profit-and-loss.js",
     "company-size.js",
