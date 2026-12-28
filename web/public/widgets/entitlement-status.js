@@ -417,9 +417,11 @@
   }
 
   /**
-   * Update entitlement status display in header
+   * Update entitlement status display in header, from the bundles the account holds now
    */
   async function updateEntitlementStatus() {
+    bundlesCache = null;
+    fetchPromises.bundles = null;
     try {
       await guardUnlistedActivity();
     } catch (err) {

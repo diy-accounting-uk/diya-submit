@@ -25,6 +25,8 @@ let heldYear = {};
 
 const money = (value) =>
   typeof value === "number" ? `£${value.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "";
+// An amount HMRC holds, as a field shows it: in pounds and pence, as the sentence beside it does.
+const fieldAmount = (value) => (typeof value === "number" ? value.toFixed(2) : "");
 const field = (id) => document.getElementById(id);
 const moneyValue = (id) => window.parseMoneyInput(field(id).value);
 
@@ -50,7 +52,7 @@ function moneyInput(id, label, value, { negative = false, hint = "" } = {}) {
   prefixed.append(element("span", { "class": "prefix", "aria-hidden": "true" }, "£"));
   const input = element("input", { "type": "text", id, "name": id, "inputmode": "decimal", "data-money": "pounds-and-pence" });
   if (!negative) input.dataset.moneyMin = "0";
-  if (typeof value === "number") input.value = value;
+  input.value = fieldAmount(value);
   if (hint) input.setAttribute("aria-describedby", `${id}-hint`);
   prefixed.append(input);
   group.append(prefixed);
@@ -81,8 +83,8 @@ async function orNothing(read) {
 }
 
 function renderDividends(dividends) {
-  field("ukDividends").value = dividends?.ukDividends ?? "";
-  field("otherUkDividends").value = dividends?.otherUkDividends ?? "";
+  field("ukDividends").value = fieldAmount(dividends?.ukDividends);
+  field("otherUkDividends").value = fieldAmount(dividends?.otherUkDividends);
   field("deleteDividendsBtn").hidden = !dividends;
   field("dividendsHeld").textContent = dividends
     ? siteText("itsa-income.dividends-held", "HMRC holds {uk} from UK companies and {other} from UK funds.", {
@@ -282,17 +284,17 @@ function pickedEntry(prefix, held) {
 function fillPension() {
   const held = pickedEntry("pension", heldPensions?.foreignPensions);
   field("pensionCountry").value = held?.countryCode ?? "";
-  field("pensionBeforeTax").value = held?.amountBeforeTax ?? "";
-  field("pensionTaxTakenOff").value = held?.taxTakenOff ?? "";
-  field("pensionTaxable").value = held?.taxableAmount ?? "";
+  field("pensionBeforeTax").value = fieldAmount(held?.amountBeforeTax);
+  field("pensionTaxTakenOff").value = fieldAmount(held?.taxTakenOff);
+  field("pensionTaxable").value = fieldAmount(held?.taxableAmount);
 }
 
 function fillContribution() {
   const held = pickedEntry("contrib", heldPensions?.overseasPensionContributions);
   field("contribReference").value = held?.customerReference ?? "";
-  field("contribExempt").value = held?.exemptEmployersPensionContribs ?? "";
+  field("contribExempt").value = fieldAmount(held?.exemptEmployersPensionContribs);
   field("contribQops").value = held?.migrantMemReliefQopsRefNo ?? "";
-  field("contribDtrAmount").value = held?.dblTaxationRelief ?? "";
+  field("contribDtrAmount").value = fieldAmount(held?.dblTaxationRelief);
   field("contribDtrCountry").value = held?.dblTaxationCountryCode ?? "";
   field("contribDtrArticle").value = held?.dblTaxationArticle ?? "";
   field("contribDtrTreaty").value = held?.dblTaxationTreaty ?? "";

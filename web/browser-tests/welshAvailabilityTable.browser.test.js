@@ -76,4 +76,19 @@ test.describe("MTD calendar availability table at 1280px", () => {
     await englishPage.close();
     await welshPage.close();
   });
+
+  test("no heading's words touch the next heading's words", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("siteLanguage", "en"));
+    await measure(page, "mtd-calendar.html");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const gaps = await page.locator(".availability-table thead tr").evaluate((row) => {
+      const words = [...row.cells].map((cell) => {
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        return range.getBoundingClientRect();
+      });
+      return words.slice(1).map((box, i) => box.left - words[i].right);
+    });
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(8);
+  });
 });

@@ -139,6 +139,15 @@ main ol.calendar {
   }
 }
 
+/* A channel's name is one long word in a narrow column, so the headings take the smaller step and more side
+   padding, and one name does not run into the next. */
+@media (min-width: 601px) {
+  .availability-table thead th {
+    padding: var(--space-1);
+    font-size: var(--step--1);
+  }
+}
+
 /* The Welsh cells carry HMRC's Welsh term with the English after it ("cynhyrchu (production)") and run
    longer than the English, so at desktop width the Welsh table takes the smaller step to keep its eight
    columns to a few words a line. The English table keeps the body size. */

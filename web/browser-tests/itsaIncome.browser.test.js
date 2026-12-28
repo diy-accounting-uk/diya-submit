@@ -91,14 +91,14 @@ test.describe("ITSA other income", () => {
     await loadPage(page);
 
     await expect(page.locator("#incomeYearHeading")).toHaveText("Other income for 2025-26");
-    await expect(page.locator("#ukDividends")).toHaveValue("1200");
+    await expect(page.locator("#ukDividends")).toHaveValue("1200.00");
     await expect(page.locator("#dividendsHeld")).toHaveText("HMRC holds £1,200.00 from UK companies and £85.50 from UK funds.");
     await expect(page.locator(".savings-account legend")).toHaveText("Halifax savings");
-    await expect(page.locator("#untaxed-0")).toHaveValue("88.4");
+    await expect(page.locator("#untaxed-0")).toHaveValue("88.40");
     await expect(page.locator("#untaxed-0-hint")).toHaveText("Leave this blank to clear what HMRC holds for it.");
     await expect(page.locator("#taxed-0-hint")).toHaveText("Leave this blank to clear what HMRC holds for it.");
     await expect(page.locator(".employment")).toHaveCount(2);
-    await expect(page.locator("#pay-0")).toHaveValue("18250");
+    await expect(page.locator("#pay-0")).toHaveValue("18250.00");
     await expect(page.locator(".employment").nth(1)).toContainText("A job you added.");
     await expect(page.locator("#pensionsHeld")).toHaveText("HMRC holds no foreign pensions for this tax year yet.");
     await expect(page.locator("#deletePensionsBtn")).toBeHidden();
@@ -326,7 +326,7 @@ test.describe("ITSA other income", () => {
     };
     await loadPage(page, { pensions });
     await expect(page.locator("#contributionsHeld")).toHaveText("HMRC holds £800.00 of exempt employer's contributions.");
-    await expect(page.locator("#contribExempt")).toHaveValue("800");
+    await expect(page.locator("#contribExempt")).toHaveValue("800.00");
 
     await page.locator("#contribExempt").fill("900");
     await page.locator("#saveContributionsBtn").click();

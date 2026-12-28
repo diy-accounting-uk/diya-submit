@@ -41518,3 +41518,19 @@ cy = '''Dywedwch a oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU y
 [strings."bundles.pass-limits-one"]
 hash = "97d83fccc4bc"
 cy = '''Hyd at 1 defnydd, {each}'''
+
+[strings."vat.fill-source-unnamed-book"]
+hash = "73b5f9c81976"
+cy = '''O’ch llyfr DIYA-GL'''
+
+[strings."vat.fill-source-mcp-unnamed-book"]
+hash = "866dd10c37d9"
+cy = '''O’ch llyfr DIYA-GL, drwy ddolen ffurflen eich cynorthwyydd'''
+
+[strings."vat-submit.no-open-periods-dates-in"]
+hash = "3c6d79c2aa5e"
+cy = '''Nid yw CThEF yn rhestru unrhyw gyfnodau TAW agored ar gyfer y rhif hwn.'''
+
+[strings."vat-submit.periods-unreadable-dates-in"]
+hash = "670488f2f3a0"
+cy = '''Nid oedd modd darllen rhestr CThEF o gyfnodau TAW agored.'''

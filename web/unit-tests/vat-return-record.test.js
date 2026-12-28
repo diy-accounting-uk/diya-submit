@@ -136,6 +136,18 @@ describe("vat-return-record", () => {
       );
     });
 
+    it("says DIYA-GL book once when the file is named only book", () => {
+      expect(record.vatFillSourceText({ route: "diya-gl-book", fileName: "book", ...period })).toBe(
+        "From your DIYA-GL book, 2026-01-01 to 2026-03-31.",
+      );
+      expect(record.vatFillSourceText({ route: "mcp-link", fileName: "Book", ...period })).toBe(
+        "From your DIYA-GL book, by your assistant's form link, 2026-01-01 to 2026-03-31.",
+      );
+      expect(record.vatFillSourceText({ route: "diya-gl-book", fileName: "book-2026.json" })).toBe(
+        "From your DIYA-GL book book-2026.json.",
+      );
+    });
+
     it("writes the period with the reader's date format", () => {
       const text = record.vatFillSourceText({ route: "spreadsheet", fileName: "a.xlsx", ...period }, (iso) => `[${iso}]`);
       expect(text).toBe("From your spreadsheet a.xlsx, [2026-01-01] to [2026-03-31].");

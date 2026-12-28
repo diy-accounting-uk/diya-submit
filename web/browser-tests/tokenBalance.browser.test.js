@@ -75,6 +75,38 @@ test.describe("token balance", () => {
     await screenshotAll(page, "balance", "generate-digital-after");
   });
 
+  test("the header shows the new balance after a payment, when the bundle comes after the page has loaded", async ({ page }) => {
+    let bundles = [];
+    let reads = 0;
+    await serveRealSite(page, {
+      signedIn: true,
+      apiHandler: (url) => {
+        if (url.pathname !== "/api/v1/bundle") return undefined;
+        reads += 1;
+        return { bundles, tokensRemaining: totalOf(bundles) };
+      },
+    });
+    await page.goto(`${SITE_ORIGIN}/bundles.html?checkout=success`, { waitUntil: "load" });
+    await expect.poll(() => reads).toBeGreaterThan(0);
+    await expect(page.locator(".token-balance")).toBeHidden();
+    bundles = [{ bundleId: "resident-pro", allocated: true, tokensGranted: 100, tokensConsumed: 0, tokensRemaining: 100 }];
+    await expect(page.locator(".token-balance .token-count")).toHaveText("100 tokens", { timeout: 10_000 });
+  });
+
+  test("the header's activity line follows a bundle that comes after the page has loaded", async ({ page }) => {
+    let bundles = [];
+    await serveRealSite(page, {
+      signedIn: true,
+      apiHandler: (url) => (url.pathname === "/api/v1/bundle" ? { bundles, tokensRemaining: totalOf(bundles) } : undefined),
+    });
+    await page.goto(`${SITE_ORIGIN}/hmrc/vat/submitVat.html`, { waitUntil: "load" });
+    const activity = page.locator(".entitlement-status");
+    await expect(activity).toHaveClass(/status-requires/);
+    bundles = [{ bundleId: "day-guest", allocated: true, tokensGranted: 3, tokensConsumed: 0, tokensRemaining: 3 }];
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("bundle-changed")));
+    await expect(activity).toHaveClass(/status-granted/);
+  });
+
   test("a reader with no token bundle sees no balance", async ({ page }) => {
     await serveRealSite(page, {
       signedIn: true,

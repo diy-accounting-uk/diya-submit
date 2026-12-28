@@ -175,6 +175,11 @@ function receiptLine(label, value) {
   return `<tr><td class="label">${escapeRecordText(label)}</td><td class="label text-value">${escapeRecordText(text)}</td></tr>`;
 }
 
+// A DIYA-GL book that nobody named is kept under the name "book", which says nothing after "DIYA-GL book".
+function isUnnamedBook(file) {
+  return /^book$/i.test(file.trim());
+}
+
 /**
  * The line that says where the boxes of a filed VAT return came from. The spreadsheet route names
  * the spreadsheet, never a DIYA-GL book: its person may never have made one.
@@ -204,12 +209,16 @@ export function vatFillSourceText(fillSource, dateText = (isoDate) => isoDate) {
     case "spreadsheet":
       return withPeriod(siteText("vat.fill-source-spreadsheet", "From your spreadsheet {file}", values));
     case "diya-gl-book":
+      if (isUnnamedBook(values.file)) return withPeriod(siteText("vat.fill-source-unnamed-book", "From your DIYA-GL book"));
       if (saysDiyaGlBook(values.file)) return withPeriod(siteText("vat.fill-source-named-book", "From your {file}", values));
       return withPeriod(siteText("vat.fill-source-book", "From your DIYA-GL book {file}", values));
     case "summary-entry":
       return withPeriod(siteText("vat.fill-source-summary", "From the quarter's totals you entered"));
     case "mcp-link":
       if (!values.file) return withPeriod(siteText("vat.fill-source-mcp-unnamed", "From your assistant's form link"));
+      if (isUnnamedBook(values.file)) {
+        return withPeriod(siteText("vat.fill-source-mcp-unnamed-book", "From your DIYA-GL book, by your assistant's form link"));
+      }
       if (saysDiyaGlBook(values.file)) {
         return withPeriod(siteText("vat.fill-source-mcp-named-book", "From your {file}, by your assistant's form link", values));
       }

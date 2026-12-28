@@ -590,9 +590,7 @@ async function sendReturn(submissionData) {
     // Display success: the earlier "Submitting" and "Still processing" messages are finished, so only the outcome stays
     hideStatus();
     displayReceipt(submitResponse, submissionData);
-    // Refresh token display after consumption
-    updateTokenInfo();
-    // hideStatus(); // Don't hide success status immediately
+    window.dispatchEvent(new CustomEvent("bundle-changed"));
 
     // Clean up session storage - keep token for subsequent HMRC operations
     sessionStorage.removeItem("currentActivity");
@@ -616,6 +614,8 @@ async function sendReturn(submissionData) {
       showFailure(error, outcome?.title ?? siteText("vat-submit.could-not-submit", "Could not submit the VAT return"));
       window.vatFilingFailure?.show(error, returnSentText(error));
     }
+    // A return that failed after it was sent can have used a token.
+    window.dispatchEvent(new CustomEvent("bundle-changed"));
     // Auto-expand form on error so user can retry. A submission only starts once the
     // declaration is ticked, so the box stays ticked after the page reload of the HMRC sign-in.
     showForm();
@@ -1334,6 +1334,26 @@ function showSubmitOff() {
   vatStatement().then((statement) => statement.setPayByOff(submitIsOff, document.getElementById("periodEnd").value));
 }
 
+// Whether the link that brought the figures filled both dates, so nothing is left to enter.
+function haveDatesArrived() {
+  const { periodStart, periodEnd } = formPeriod();
+  return Boolean(window.handoffArrival.shownFigures() && periodStart && periodEnd);
+}
+
+function showDatesHint(isShown) {
+  const hint = document.getElementById("periodDates-hint");
+  if (hint.hidden === !isShown) return;
+  hint.hidden = !isShown;
+  // A screen reader reads the description of a field from a hidden element too.
+  for (const id of ["periodStart", "periodEnd"]) {
+    const input = document.getElementById(id);
+    const others = (input.getAttribute("aria-describedby") ?? "").split(" ").filter((name) => name && name !== hint.id);
+    const describedBy = isShown ? [hint.id, ...others] : others;
+    if (describedBy.length > 0) input.setAttribute("aria-describedby", describedBy.join(" "));
+    else input.removeAttribute("aria-describedby");
+  }
+}
+
 // The one thing to do next (lib/vat-next-step.js).
 async function nextStep() {
   const { nextVatStep } = await import("../../lib/vat-next-step.js");
@@ -1344,6 +1364,7 @@ async function nextStep() {
     vatNumber: document.getElementById("vatNumber").value.trim(),
     expectation: periodExpectation(),
     period: formPeriod(),
+    datesArrived: haveDatesArrived(),
     fill: window.booksImport.vatFillSource(),
     connect: () => {
       window.saveFormDraft?.();
@@ -1363,6 +1384,7 @@ async function showNextStep() {
   if (started !== stepsStarted) return;
   const arrived = Boolean(window.handoffArrival.shownFigures());
   if (arrived) window.handoffArrival.showStep(step);
+  showDatesHint(!haveDatesArrived());
   const { state } = hmrcAnswer;
   document.getElementById("connectHmrcBtn").style.display =
     !arrived && (state === "not-connected" || state === "number-not-held") ? "" : "none";
@@ -1526,6 +1548,7 @@ async function initializePage() {
 
   // Load and display token info if authenticated
   updateTokenInfo();
+  window.addEventListener("bundle-changed", updateTokenInfo);
 
   document.getElementById("connectHmrcBtn")?.addEventListener("click", () => connectHmrc());
   document.getElementById("vatNumber")?.addEventListener("input", loadOpenObligations);

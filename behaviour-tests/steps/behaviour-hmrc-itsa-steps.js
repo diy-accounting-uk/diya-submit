@@ -1025,7 +1025,7 @@ export async function verifyItsaFinalDeclarationResults(page, screenshotPath = d
     });
     await expect(page.locator("#finalDeclarationResults")).toBeVisible();
     await expect(page.locator("#finalDeclarationResults .filing-result h3")).toHaveText("Final declaration filed");
-    await expect(page.locator("#finalDeclarationResults .filing-result")).toContainText("HMRC calculation ID");
+    await expect(page.locator("#declarationCopy .customer-copy-header")).toContainText("Calculation ID");
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-final-declaration-filed.png`, readerView: true });
   });
 }

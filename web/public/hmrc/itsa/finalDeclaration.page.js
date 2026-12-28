@@ -322,7 +322,6 @@ async function showDeclarationCopy(declarationDetails, result) {
         amount: declarationDetails.totalIncomeTaxAndNicsDue,
       },
     ],
-    idReference: { label: siteText("itsa.result-calculation-id", "HMRC calculation ID"), value: declarationDetails.calculationId },
   });
   const held = retrievedCalculation?.calculation ? retrievedCalculation : null;
   const calculation = held || {
