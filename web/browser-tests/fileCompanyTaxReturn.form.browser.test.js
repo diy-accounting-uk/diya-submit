@@ -1054,7 +1054,7 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(panel).toContainText(words);
     await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodDonations").fill("80001");
-    await expect(panel).toHaveText("Mae cyfraniadau cymhwysol y cyfnod blaenorol, 80001, yn fwy na’i elw cyn cyfraniadau cymhwysol, 80000");
+    await expect(panel).toHaveText("Mae cyfraniadau cymhwysol y cyfnod blaenorol, £80,001, yn fwy na’i elw cyn cyfraniadau cymhwysol, £80,000");
   });
 
   test("a carry-back with no previous profits asks for them", async ({ page }) => {
