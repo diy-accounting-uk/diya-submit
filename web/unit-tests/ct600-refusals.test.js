@@ -78,7 +78,7 @@ describe("the refusals of the Company Tax Return's figures", () => {
     expect(REFUSAL_WORDS[code](named)).toBe(refusal.sentence);
   });
 
-  test("a refused return carries the code and the values, and the page fills them in", () => {
+  test("a refused return carries the code and the values, and the page fills them in as pounds", () => {
     const figures = {
       companyName: "Example Ltd",
       companyNumber: "00000007",
@@ -97,8 +97,45 @@ describe("the refusals of the Company Tax Return's figures", () => {
       refusal = error;
     }
     expect(refusal).toMatchObject({ code: "loss-claim-above-loss", values: { claimed: 60000, loss: 50000 } });
-    expect(refusalText(refusal)).toBe(refusal.message);
     expect(refusal.message).toContain("60000 is more than the trading loss of the period 50000");
+    expect(refusalText(refusal)).toBe(
+      "The loss set against this period's total profits £60,000 is more than the trading loss of the period £50,000",
+    );
+  });
+
+  test.each([
+    [
+      "pence only when there are any",
+      "own-tax-differs",
+      { worked: "7600.00", own: "7700.50" },
+      "£7,600 disagrees with your own working's £7,700.50",
+    ],
+    [
+      "a loss below zero",
+      "profit-differs-from-book",
+      { computed: -1200, book: 900 },
+      "profit -£1,200 disagrees with the working sheet's £900",
+    ],
+    [
+      "digits that have their commas",
+      "annual-investment-allowance",
+      { days: 365, most: "1,000,000" },
+      "365-day period can be £1,000,000 at most",
+    ],
+    ["a day in words", "previous-period-start-early", { earliest: "2024-04-01" }, "cannot start before 1 April 2024, because"],
+    ["a year as a year", "no-tax-data", { year: 2031 }, "the financial year 2031"],
+  ])("a refusal shows %s", (_what, code, values, words) => {
+    expect(refusalText({ message: "", code, values })).toContain(words);
+  });
+
+  test("each value of a refusal is an amount, a day, a year, a number of days or a company's type", () => {
+    const names = new Set(refusals.flatMap((refusal) => refusal.names));
+    const shown = [...names].filter((name) =>
+      /£/.test(refusalText({ code: refusals.find((r) => r.names.includes(name)).code, values: { [name]: 1 } })),
+    );
+    expect([...names].filter((name) => !shown.includes(name)).sort()).toEqual(
+      ["date", "days", "due", "earliest", "end", "from", "start", "to", "type", "year"].sort(),
+    );
   });
 
   test("the sentence of a problem with no code stays", () => {

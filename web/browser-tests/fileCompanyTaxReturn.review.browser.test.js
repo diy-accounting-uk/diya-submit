@@ -597,8 +597,8 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#previewView")).toBeHidden();
     const error = page.locator("#ownCorporationTax-error");
     await expect(error).toContainText("disagrees with your own working");
-    await expect(error).toContainText(box475.toFixed(2));
-    await expect(error).toContainText(own.toFixed(2));
+    const pounds = (amount) => `£${amount.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 })}`;
+    await expect(error).toContainText(`${pounds(box475)} disagrees with your own working's ${pounds(own)}`);
   });
 
   test("the review shows one Corporation Tax chargeable: the own working row, box 440 and the computations agree with the worked tax", async ({

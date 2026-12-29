@@ -6,6 +6,7 @@
 // values in its sentence (app/services/ct600Figures.js and ct600LongPeriod.js), and the API answers with that sentence.
 
 import { LOSS_QUESTION_NEEDS_ANSWER } from "./company-tax-loss-fields.js";
+import { isIsoDate, longDateText } from "./long-period.js";
 
 // page-chrome.js gives the text in the chosen language; without it (under Node, or a test that stubs
 // the chrome) the English stands.
@@ -219,8 +220,27 @@ export const REFUSAL_WORDS = {
     siteText("ch.ct600.refusal-period-over-18-months", "A period of account can be 18 months at most (Companies Act 2006 s392)."),
 };
 
+// The values that are amounts of money. The others are days, years, a company's type and dates.
+const AMOUNTS = new Set(
+  "most claimed loss profits allowed unused carried left donations computed book worked own deducted charged".split(" "),
+);
+
+// The model gives an amount as a number or as its digits, and a date as YYYY-MM-DD.
+function shownValue(name, value) {
+  if (isIsoDate(value)) return longDateText(value);
+  if (!AMOUNTS.has(name)) return value;
+  const amount = Number(String(value).replaceAll(",", ""));
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  const pounds = Math.abs(amount).toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return `${amount < 0 ? "-" : ""}£${pounds}`;
+}
+
 /**
- * A refusal in the reader's language. The sentence of a problem with no code stays as the model gives it.
+ * A refusal in the reader's language, with its amounts in pounds and its dates in words. The sentence of a problem with
+ * no code stays as the model gives it.
  * @param {{message: string, code?: string, values?: object}} problem
  */
-export const refusalText = ({ message, code, values }) => (code ? REFUSAL_WORDS[code](values) : message);
+export function refusalText({ message, code, values = {} }) {
+  if (!code) return message;
+  return REFUSAL_WORDS[code](Object.fromEntries(Object.entries(values).map(([name, value]) => [name, shownValue(name, value)])));
+}

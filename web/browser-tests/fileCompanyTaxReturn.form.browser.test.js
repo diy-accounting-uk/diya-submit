@@ -921,7 +921,7 @@ test.describe("File Company Tax Return entry form", () => {
     await page.locator("#workedTax").screenshot({ path: recordScreenshotPath("ct600-carry-back-loss-left", 1280) });
 
     await start.fill("2024-01-01");
-    await expect(page.locator("#workedTaxEmpty")).toContainText("The previous period cannot start before 2024-04-01");
+    await expect(page.locator("#workedTaxEmpty")).toContainText("The previous period cannot start before 1 April 2024");
   });
 
   test("the previous period's associated companies are this period's until another number is typed, and give the repayment", async ({
