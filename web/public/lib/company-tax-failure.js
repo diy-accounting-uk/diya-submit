@@ -14,6 +14,7 @@ import {
   showFailureDetail,
 } from "./filing-failure.js";
 import { companyTaxErrorLine } from "./company-tax-error-line.js";
+import { refusalText } from "./ct600-refusals.js";
 import { isIsoDate } from "./long-period.js";
 
 // page-chrome.js gives the text in the reader's language; without it the English stands.
@@ -29,7 +30,7 @@ const siteText = (id, english, values) =>
  * @returns {string}
  */
 export function noWorkedTaxText({ periodStart, periodEnd }, error) {
-  if (error?.field && isIsoDate(periodStart) && isIsoDate(periodEnd)) return error.message;
+  if (error?.field && isIsoDate(periodStart) && isIsoDate(periodEnd)) return refusalText(error);
   return siteText("ch.ct.worked-empty", "Fill in the period and the accounts and the tax appears here.");
 }
 

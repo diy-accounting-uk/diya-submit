@@ -228,6 +228,16 @@ test.describe("the operator's campaign pass page", () => {
     await shotAtWidths(page, "campaign-passes-list", "#cpList");
   });
 
+  for (const [maxUses, usesPerAccount, limits] of [
+    [1, 1, "Up to 1 redemption, 1 per account"],
+    [2, 1, "Up to 2 redemptions, 1 per account"],
+  ]) {
+    test(`a pass for ${maxUses} says "${limits}"`, async ({ page }) => {
+      await openPage(page, { passes: () => [{ ...donorPass, maxUses, usesPerAccount }], onCreate: () => ({}) });
+      await expect(page.locator(`#cpList [data-pass-code="${donorPass.code}"] .pass-terms li`).nth(1)).toHaveText(limits);
+    });
+  }
+
   test("a signed-in reader who is not an operator is told they have no access, without HMRC", async ({ page }) => {
     await serveRealSite(page, { origin: SITE_ORIGIN, signedIn: true });
     await page.route(`${SITE_ORIGIN}/api/v1/pass/campaign*`, (route) =>

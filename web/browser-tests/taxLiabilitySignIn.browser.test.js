@@ -123,12 +123,16 @@ test("a reload while the return is still starting sends nothing and puts the fig
   await fileIt(page);
   const state = await leaveForSignIn(page);
   // The page asks for the person's passes before it sends, and here it waits for the answer.
-  server.answerPass = () => {};
+  const waiting = [];
+  server.answerPass = (route) => waiting.push(route);
   await comeBack(page, state);
   await expect(page.locator("#loadingSpinner")).toBeVisible();
   await expect(page.locator("#loadBtn")).toBeDisabled();
+  // The page that is left can ask again, and an answer would let it send. So no pass is answered until it is gone.
+  waiting.length = 0;
+  await page.reload({ waitUntil: "commit" });
   server.answerPass = (route) => route.fulfill({ json: PASS });
-  await page.reload();
+  await Promise.all(waiting.map((route) => server.answerPass(route).catch(() => {})));
   await expect(status(page)).toContainText(NOTHING_SENT);
   await expect(page.locator("#incomeTax")).toHaveValue("600");
   await page.waitForLoadState("networkidle");

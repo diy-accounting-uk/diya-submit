@@ -3,11 +3,11 @@
 
 // @capability DATA-24 Load GA4 analytics on site pages
 // - **Use when:** a site page must load gtag.js with the correct measurement id, consent state and cross-domain linking.
-// - **Does:** web/public/lib/analytics.js loads gtag.js with the environment's measurement id read from /submit.env. It defaults consent to denied and reapplies a returning visitor's saved localStorage consent. It links the three diyaccounting.co.uk hosts as one cross-domain session and sets a visitor_kind property.
+// - **Does:** web/public/lib/analytics.js loads gtag.js with the environment's measurement id read from /submit.env. It defaults consent to denied and reapplies a returning visitor's saved localStorage consent. It links the three diyaccounting.co.uk hosts as one cross-domain session and sets a visitor_kind property. isLiveVisit answers whether a live host serves the page to a session that is not synthetic: the live measurement id and the Microsoft Advertising UET tag load only then, and the ci measurement id loads on any host.
 // - **Run:** no command; see Does and Entry
 // - **Entry:** `web/public/lib/analytics.js:startGa4`
 // - **Files:** web/public/lib/analytics.js, web/unit-tests/analytics.test.js
-// - **Keywords:** gtag.js, ga4 measurement id, consent denied default, cross-domain session, visitor_kind property, submit.env
+// - **Keywords:** gtag.js, isLiveVisit, live host, synthetic session, uet, ga4 measurement id, consent denied default, cross-domain session, visitor_kind property, submit.env
 // - **Related:** DATA-23, SS-31
 // @end-capability
 
@@ -164,6 +164,22 @@ function classifyVisitorKindForGa4() {
 
 gtag("set", "user_properties", { visitor_kind: classifyVisitorKindForGa4() });
 
+// A visit is live when a live site serves it and no test run drives it. The analytics property and the
+// advertising tag of the live sites count live visits only. The sites share no module that a plain
+// script can import, so each carries this block word for word.
+const LIVE_SITE_HOSTS = [
+  "diyaccounting.co.uk",
+  "www.diyaccounting.co.uk",
+  "spreadsheets.diyaccounting.co.uk",
+  "submit.diyaccounting.co.uk",
+  "diya-gl.co.uk",
+  "www.diya-gl.co.uk",
+];
+
+function isLiveVisit(hostName, visitorKind) {
+  return LIVE_SITE_HOSTS.includes(hostName) && visitorKind !== "synthetic";
+}
+
 // Landing-source capture. Nothing is stored until the visitor accepts the banner, because the
 // click id and campaign tags are advertising measurement. The tags read from the URL at page
 // load are held in memory so an Accept on a later step of the same page view still records them.
@@ -268,6 +284,10 @@ function measureGtagAddresses() {
   };
 }
 
+// The submit stream of the live property. A prod deployment on its own host, and a local run with the
+// prod settings, read this id from /submit.env too.
+const LIVE_GA4_MEASUREMENT_ID = "G-T81V5NL5MB";
+
 function startGa4(measurementId) {
   gtag("js", new Date());
   gtag("config", measurementId, { linker: { domains: GA4_LINKER_DOMAINS } });
@@ -338,11 +358,13 @@ function startAnalyticsAfterConsent() {
     .then((response) => (response.ok ? response.text() : ""))
     .then((envText) => {
       const measurementId = readSubmitEnvValue(envText, "GA4_MEASUREMENT_ID");
-      if (measurementId) {
+      // The kind is read again here, because a test run marks its session after the first page has loaded.
+      const isLive = isLiveVisit(window.location.hostname, classifyVisitorKindForGa4());
+      if (measurementId && (isLive || measurementId !== LIVE_GA4_MEASUREMENT_ID)) {
         startGa4(measurementId);
       }
       const uetTagId = readSubmitEnvValue(envText, "UET_TAG_ID");
-      if (uetTagId) {
+      if (uetTagId && isLive) {
         startUet(uetTagId);
       }
       return null;

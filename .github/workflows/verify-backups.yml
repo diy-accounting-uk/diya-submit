@@ -39,6 +39,7 @@ env:
 jobs:
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions: {}
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
@@ -59,6 +60,7 @@ jobs:
       - params
     name: 'Verify backups'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ needs.params.outputs.environment-name }}
     permissions:
       id-token: write

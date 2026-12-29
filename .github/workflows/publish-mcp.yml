@@ -25,6 +25,7 @@ env:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -79,6 +80,7 @@ jobs:
   publish-npm:
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
@@ -103,6 +105,7 @@ jobs:
   publish-image:
     needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write

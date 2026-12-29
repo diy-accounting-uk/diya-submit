@@ -10,6 +10,7 @@ import { test, expect } from "@playwright/test";
 import { loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
 import { writeBookJson } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { bank, accountsSent, bookFile, cost, fill, open, returnSent, sale } from "./companyBook.js";
+import { answerTradeOfPreviousPeriod } from "./companyTaxReturnSteps.js";
 
 const panel = (page) => page.locator("#companyTaxDifferences");
 const rowOf = (page, name) =>
@@ -167,6 +168,7 @@ test("the accounts follow a loss carried back, which this period's other profits
     document.getElementById("foldTradingLosses").open = true;
   });
   await page.locator("#claimLossCarriedBack").check();
+  await answerTradeOfPreviousPeriod(page);
   await page.locator("#priorPeriodProfitsBeforeDonations").fill("20000");
   await expect(page.locator("#lossCarriedBack")).toHaveValue("5400");
   await expect(page.locator("#currentTax")).toHaveValue("0");

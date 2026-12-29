@@ -641,12 +641,12 @@ function renderPageVisitors(snapshot) {
   const panel = document.getElementById("pageVisitorsPanel");
   const body = document.getElementById("pageVisitorsBody");
   const empty = document.getElementById("pageVisitorsEmpty");
-  const table = document.getElementById("pageVisitorsTable");
+  const region = document.getElementById("pageVisitorsTable").closest(".table-scroll");
   body.innerHTML = "";
   panel.hidden = false;
   const rows = snapshot.pageVisitors ? snapshot.pageVisitors.rows : [];
   empty.hidden = rows.length > 0;
-  table.hidden = rows.length === 0;
+  region.hidden = rows.length === 0;
   rows.forEach((entry) => {
     const row = document.createElement("tr");
     row.className = "page-visitors-row";
@@ -868,7 +868,7 @@ function renderDataTables(data) {
   const rows = data ? data.tables : [];
   document.getElementById("dataTablesPanel").hidden = false;
   document.getElementById("dataTablesEmpty").hidden = rows.length > 0;
-  document.getElementById("dataTablesTable").hidden = rows.length === 0;
+  document.getElementById("dataTablesTable").closest(".table-scroll").hidden = rows.length === 0;
   rows.forEach((table) => {
     const row = document.createElement("tr");
     row.className = "data-table-row";
@@ -888,7 +888,7 @@ function renderDataSplit(data) {
   const rows = data ? data.tables.filter((table) => table.split) : [];
   document.getElementById("dataSplitPanel").hidden = false;
   document.getElementById("dataSplitEmpty").hidden = rows.length > 0;
-  document.getElementById("dataSplitTable").hidden = rows.length === 0;
+  document.getElementById("dataSplitTable").closest(".table-scroll").hidden = rows.length === 0;
   rows.forEach((table) => {
     const row = document.createElement("tr");
     row.className = "data-split-row";
@@ -919,8 +919,8 @@ function renderDataBuckets(data) {
   const splitRows = customerRows.filter(([, , split]) => split);
   document.getElementById("dataBucketsPanel").hidden = false;
   document.getElementById("dataBucketsEmpty").hidden = customerRows.length > 0;
-  document.getElementById("dataBucketsTable").hidden = customerRows.length === 0;
-  document.getElementById("dataBucketsSplitTable").hidden = splitRows.length === 0;
+  document.getElementById("dataBucketsTable").closest(".table-scroll").hidden = customerRows.length === 0;
+  document.getElementById("dataBucketsSplitTable").closest(".table-scroll").hidden = splitRows.length === 0;
   document.getElementById("dataBooksNote").hidden = !(data && data.booksTruncated);
   customerRows.forEach(([name, figures]) => {
     const row = document.createElement("tr");
@@ -940,7 +940,7 @@ function renderDataBuckets(data) {
   });
   document.getElementById("dataAnalyticsPanel").hidden = false;
   document.getElementById("dataAnalyticsEmpty").hidden = analyticsRows.length > 0;
-  document.getElementById("dataAnalyticsTable").hidden = analyticsRows.length === 0;
+  document.getElementById("dataAnalyticsTable").closest(".table-scroll").hidden = analyticsRows.length === 0;
   analyticsRows.forEach((bucket) => {
     const row = document.createElement("tr");
     row.className = "data-bucket-row";
@@ -1179,7 +1179,13 @@ function renderDeployments(snapshot) {
     const rows = document.createElement("tbody");
     environment.deployments.forEach((deployment) => rows.appendChild(deploymentRow(deployment)));
     table.append(head, rows);
-    body.appendChild(table);
+    const region = document.createElement("div");
+    region.className = "table-scroll";
+    region.tabIndex = 0;
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-label", environment.envName + " deployments");
+    region.appendChild(table);
+    body.appendChild(region);
   });
 }
 

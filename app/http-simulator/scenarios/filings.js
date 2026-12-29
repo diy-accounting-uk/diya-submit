@@ -10,9 +10,16 @@
 import { randomInt } from "crypto";
 import { registerCompany, addressLine1 } from "../fixtures/register.js";
 
-// Deliberately fails the transaction close with a 422 validation error naming the postcode, so
-// the behaviour and system tests can exercise the validation-error rendering.
-const VALIDATION_ERROR_COMPANY_NUMBER = "00000422";
+// Deliberately fails the transaction close with a 422 validation error naming the postcode, or the
+// email address of an email filing, so the tests can exercise the validation-error rendering.
+export const VALIDATION_ERROR_COMPANY_NUMBER = "00000422";
+
+// Companies House's reference gives the shape of a refused email filing and lists no codes, so this code stands in for
+// theirs, in the form of the postcode's.
+const REFUSALS = {
+  "registered-office-address": { error: "postal-code-invalid", location: "$.postal_code" },
+  "registered-email-address": { error: "registered-email-address-invalid", location: "$.registered_email_address" },
+};
 
 // The registered email address filing changes an existing address; it does not set the first
 // one. This company answers INVALID_NO_REGISTERED_EMAIL_ADDRESS_EXISTS on the eligibility check
@@ -99,7 +106,7 @@ export function putResource(transactionId, resourceType, resource) {
 }
 
 // Closes a transaction, running it through the one validation rule the simulator models: the
-// reserved company number always fails with a validation error naming the postcode. Returns
+// reserved company number always fails with a validation error naming a field of its filing. Returns
 // `{ alreadyClosed: true }` when the transaction was already closed, `{ validationErrors }` when
 // the reserved company number triggers the validation failure, or `{ transaction }` on success.
 export function closeTransaction(transactionId) {
@@ -112,15 +119,12 @@ export function closeTransaction(transactionId) {
 
   if (transaction.company_number === VALIDATION_ERROR_COMPANY_NUMBER) {
     return {
-      validationErrors: [
-        {
-          type: "ch:validation",
-          error: "postal-code-invalid",
-          location_type: "json-path",
-          location: "$.postal_code",
-          error_values: {},
-        },
-      ],
+      validationErrors: Object.keys(transaction.resources).map((resourceType) => ({
+        type: "ch:validation",
+        location_type: "json-path",
+        error_values: {},
+        ...REFUSALS[resourceType],
+      })),
     };
   }
 

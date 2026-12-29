@@ -64,6 +64,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Normalise Params
         id: normalise
@@ -85,6 +86,7 @@ jobs:
   names:
     needs: params
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -111,6 +113,8 @@ jobs:
     needs:
       - names
     runs-on: ubuntu-24.04
+    # The Route 53 waiter can take 30 minutes and the CloudFront waiter 35.
+    timeout-minutes: 85
     environment: ${{ needs.names.outputs.environment-name }}
     permissions:
       id-token: write

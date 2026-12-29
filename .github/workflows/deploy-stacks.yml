@@ -119,6 +119,8 @@ jobs:
   wait-for-environment-edge-inputs:
     name: 'wait for environment edge inputs'
     runs-on: ubuntu-24.04
+    # wait-for-ci-deploys gives up by itself after 90 minutes.
+    timeout-minutes: 100
     permissions:
       id-token: write
       contents: read
@@ -448,6 +450,8 @@ jobs:
       - deploy-diya-gl
       - deploy-mcp
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     environment: ${{ inputs.github-environment }}
     permissions:
       id-token: write
@@ -633,6 +637,8 @@ jobs:
       - deploy-edge
       - deploy-api
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     environment: ${{ inputs.github-environment }}
     permissions:
       id-token: write
@@ -927,6 +933,7 @@ jobs:
       - deploy-ops
       - deploy-publish
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:

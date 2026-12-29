@@ -49,6 +49,8 @@ export const ACCOUNTING_PERIOD_FIELDS = [
   "loansToParticipators",
   "lossAgainstTotalProfits",
   "lossesBroughtForwardAgainstTotalProfits",
+  "lossBroughtForwardSinceApril2017",
+  "lossBroughtForwardOutsideUk",
   "lossCarriedBack",
   "incomeTaxDeducted",
   "taxAlreadyPaid",
@@ -60,6 +62,8 @@ export const ACCOUNTING_PERIOD_FIELDS = [
 const FIRST_RETURN_FIELDS = [
   "lossesBroughtForward",
   "priorPeriodStart",
+  "priorPeriodTradeCarriedOn",
+  "priorPeriodTradeInUk",
   "priorPeriodProfitsBeforeDonations",
   "priorPeriodDonations",
   "priorPeriodAssociatedCompanies",
@@ -82,13 +86,16 @@ function isIsoDate(value) {
  */
 export function accountingPeriodsOf(periodStart, periodEnd) {
   if (!isIsoDate(periodStart) || !isIsoDate(periodEnd)) {
-    throw new Ct600RefusedError("The period start and end must be dates (YYYY-MM-DD)", "period");
+    throw new Ct600RefusedError("The period start and end must be dates (YYYY-MM-DD)", "period", { code: "period-not-dates" });
   }
-  if (periodEnd < periodStart) throw new Ct600RefusedError("The period cannot end before it starts", "period");
+  if (periodEnd < periodStart)
+    throw new Ct600RefusedError("The period cannot end before it starts", "period", { code: "period-ends-before-start" });
   const firstEnd = lastDayOfTwelveMonths(periodStart);
   if (periodEnd <= firstEnd) return [{ periodStart, periodEnd }];
   if (periodEnd > addDays(addMonths(periodStart, LONGEST_PERIOD_OF_ACCOUNT_MONTHS), -1)) {
-    throw new Ct600RefusedError("A period of account can be 18 months at most (Companies Act 2006 s392).", "period");
+    throw new Ct600RefusedError("A period of account can be 18 months at most (Companies Act 2006 s392).", "period", {
+      code: "period-over-18-months",
+    });
   }
   return [
     { periodStart, periodEnd: firstEnd },
@@ -195,6 +202,16 @@ export function splitLongPeriodFigures(figures) {
   });
 }
 
+// A refusal names the return it is in, because the figures of one return can be refused while the other is worked.
+function inReturn(part, derive) {
+  try {
+    return derive();
+  } catch (error) {
+    if (error instanceof Ct600RefusedError) error.part = part;
+    throw error;
+  }
+}
+
 function poundsAndPence(pence) {
   return Math.round(pence) / 100;
 }
@@ -204,7 +221,8 @@ function poundsAndPence(pence) {
  * return's loss carried forward becomes the second's losses brought forward, and the second
  * return's loss carried back reaches the first: the first return is worked again with boxes 275
  * and 280 set, and the second's carry-back repayment is the difference between the first return's
- * Corporation Tax before and after.
+ * Corporation Tax before and after. The person's own working of the first return's tax is compared
+ * once, with the return as it is sent, so with the claim in it.
  *
  * @param {object} figures - as splitLongPeriodFigures takes
  * @param {Record<number, object>} taxDataByYear - parsed ltd-<FY>.toml files for the financial years of both periods
@@ -214,24 +232,25 @@ function poundsAndPence(pence) {
  */
 export function deriveLongPeriodReturns(figures, taxDataByYear, options) {
   const [first, second] = splitLongPeriodFigures(figures);
-  const firstReturn = deriveCt600FromFigures(first, taxDataByYear, options);
+  const { ownCorporationTax, ...firstToCompareLater } = first;
+  const deriveFirst = (figuresOfFirst) => inReturn(1, () => deriveCt600FromFigures(figuresOfFirst, taxDataByYear, options));
+  const firstReturn = deriveFirst(firstToCompareLater);
   const secondFigures = {
     ...second,
     priorPeriodStart: first.periodStart,
+    // The period of account is of one trade, and a claim is made only when that trade is not wholly outside the UK.
+    priorPeriodTradeCarriedOn: true,
+    priorPeriodTradeInUk: true,
     priorPeriodProfitsBeforeDonations: firstReturn.boxes[300] ?? 0,
     priorPeriodDonations: firstReturn.boxes[305] ?? 0,
     priorPeriodAssociatedCompanies: first.associatedCompanies ?? 0,
     priorPeriodFrankedInvestmentIncome: first.frankedInvestmentIncome ?? 0,
   };
   if (firstReturn.losses.totalCarriedForward > 0) secondFigures.lossesBroughtForward = firstReturn.losses.totalCarriedForward;
-  const secondReturn = deriveCt600FromFigures(secondFigures, taxDataByYear, options);
-  if (!secondReturn.carryBack) return [firstReturn, secondReturn];
+  const secondReturn = inReturn(2, () => deriveCt600FromFigures(secondFigures, taxDataByYear, options));
+  if (!secondReturn.carryBack) return [ownCorporationTax === undefined ? firstReturn : deriveFirst(first), secondReturn];
 
-  const firstWithClaim = deriveCt600FromFigures(
-    { ...first, lossCarriedBackFromLaterPeriod: secondReturn.carryBack.amount },
-    taxDataByYear,
-    options,
-  );
+  const firstWithClaim = deriveFirst({ ...first, lossCarriedBackFromLaterPeriod: secondReturn.carryBack.amount });
   const repayable = poundsAndPence((firstReturn.boxes[440] - firstWithClaim.boxes[440]) * 100);
   return [firstWithClaim, { ...secondReturn, carryBack: { ...secondReturn.carryBack, taxRepayable: repayable } }];
 }

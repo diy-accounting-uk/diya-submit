@@ -621,6 +621,9 @@ describe("computationLinesFromFigures", () => {
 });
 
 // A period that makes a trading loss of 50,000 and nothing else.
+const CLAIM_IN_BOX_285 = { lossesBroughtForward: 200000, lossesBroughtForwardAgainstTotalProfits: 340 };
+const CLAIMABLE_IN_BOX_285 = { lossBroughtForwardSinceApril2017: true, lossBroughtForwardOutsideUk: false };
+
 const LOSS = {
   ...COMPANY,
   periodStart: "2025-04-01",
@@ -634,6 +637,8 @@ const LOSS = {
   annualInvestmentAllowance: 0,
   mainPoolAllowances: 0,
   priorPeriodStart: "2024-04-01",
+  priorPeriodTradeCarriedOn: true,
+  priorPeriodTradeInUk: true,
   priorPeriodAssociatedCompanies: 0,
 };
 
@@ -682,6 +687,7 @@ describe("a trading loss from the computation", () => {
       lossAgainstTotalProfits: 1500,
       lossesBroughtForward: 700,
       lossesBroughtForwardAgainstTotalProfits: 300,
+      ...CLAIMABLE_IN_BOX_285,
     });
     expect(losses).toMatchObject({ arising: 1500, claimableAgainstTotalProfits: 1500, broughtForwardAgainstTotalProfits: 300 });
     expect([275, 285, 295, 300].map((box) => boxes[box])).toEqual([1500, 300, 1800, 200]);
@@ -696,7 +702,7 @@ describe("a trading loss from the computation", () => {
     ],
     [
       "losses brought forward beside a claim that takes all the profits",
-      { lossAgainstTotalProfits: 2000, lossesBroughtForward: 700, lossesBroughtForwardAgainstTotalProfits: 300 },
+      { lossAgainstTotalProfits: 2000, lossesBroughtForward: 700, lossesBroughtForwardAgainstTotalProfits: 300, ...CLAIMABLE_IN_BOX_285 },
       /Losses claimed against total profits 2300 are more than the profits of the period 2000/,
       "lossesBroughtForwardAgainstTotalProfits",
     ],
@@ -1001,6 +1007,29 @@ describe("a trading loss from the computation", () => {
     }
   });
 
+  // Section 37(6): the loss of 50,000 goes back to the 80,000 of profits only by the trade of the period that made them. Where
+  // it does not, the whole 50,000 goes forward.
+  test.each([
+    ["in which the company did not carry on the trade", { priorPeriodTradeCarriedOn: false }, "priorPeriodTradeCarriedOn", /37\(6\)\(a\)/],
+    ["in which the trade was wholly outside the UK", { priorPeriodTradeInUk: false }, "priorPeriodTradeInUk", /37\(6\)\(b\)/],
+    [
+      "with no answer on the trade",
+      { priorPeriodTradeCarriedOn: undefined },
+      "priorPeriodTradeCarriedOn",
+      /answer to priorPeriodTradeCarriedOn/,
+    ],
+    ["with no answer on the UK", { priorPeriodTradeInUk: undefined }, "priorPeriodTradeInUk", /answer to priorPeriodTradeInUk/],
+  ])("refuses a carry-back to a period %s", (_label, answer, field, message) => {
+    const figures = { ...LOSS, lossCarriedBack: 50000, priorPeriodProfitsBeforeDonations: 80000 };
+    expect(derive(figures).boxes[45]).toBe("yes");
+    const refusal = catchError(() => derive({ ...figures, ...answer }));
+    expect(refusal).toBeInstanceOf(Ct600RefusedError);
+    expect(refusal).toMatchObject({ field, message: expect.stringMatching(message) });
+    const { boxes, losses } = derive({ ...figures, ...answer, lossCarriedBack: 0 });
+    expect(boxes[45]).toBeUndefined();
+    expect(losses).toMatchObject({ carriedBack: 0, totalCarriedForward: 50000 });
+  });
+
   test("the first day of the previous period is checked as a date with no claim", () => {
     expect(validateCt600Figures({ ...LOSS, priorPeriodStart: "2024-13-01" })).toContainEqual(
       expect.objectContaining({ field: "priorPeriodStart", refusal: false }),
@@ -1027,7 +1056,7 @@ describe("losses brought forward", () => {
   });
 
   test("a claim against total profits uses the rest in box 285", () => {
-    const { boxes, losses } = derive({ ...TYPED, lossesBroughtForward: 200000, lossesBroughtForwardAgainstTotalProfits: 340 });
+    const { boxes, losses } = derive({ ...TYPED, ...CLAIM_IN_BOX_285, ...CLAIMABLE_IN_BOX_285 });
     expect(boxes[285]).toBe(340);
     expect(boxes[295]).toBe(340);
     expect(boxes[300]).toBe(0);
@@ -1035,17 +1064,57 @@ describe("losses brought forward", () => {
     expect(losses).toMatchObject({ broughtForwardAgainstTotalProfits: 340, broughtForwardCarriedForward: 76180 });
   });
 
-  test("those of a trade wholly outside the UK go against the trade's own profits, and not in box 285", () => {
-    const figures = { ...TYPED, lossesBroughtForward: 200000, lossOutsideUk: true };
-    const { boxes, losses } = derive(figures);
+  // The trading profit of 123,480 takes as much of the 200,000 in box 160. The interest of 340 is left, and section 45A lets the
+  // loss take it only by the facts of the period that made the loss. Where it does not, the 340 is charged at 19%: 64.60.
+  test.each([
+    [
+      "the trade was carried on wholly outside the UK",
+      { ...CLAIMABLE_IN_BOX_285, lossBroughtForwardOutsideUk: true },
+      /45A\(3\) and 45B\)$/,
+    ],
+    ["began before 1 April 2017", { ...CLAIMABLE_IN_BOX_285, lossBroughtForwardSinceApril2017: false }, /45 and 45A\(1\)\)$/],
+  ])("those of a period that %s go in box 160 alone", (_label, answers, section) => {
+    const refusal = catchError(() => derive({ ...TYPED, ...CLAIM_IN_BOX_285, ...answers }));
+    expect(refusal).toBeInstanceOf(Ct600RefusedError);
+    expect(refusal.message).toMatch(/goes against the profits of (that|the same) trade alone, and not in box 285 against total profits/);
+    expect(refusal.message).toMatch(section);
+    expect(refusal.field).toBe("lossesBroughtForwardAgainstTotalProfits");
+
+    const { boxes, losses } = derive({ ...TYPED, ...CLAIM_IN_BOX_285, ...answers, lossesBroughtForwardAgainstTotalProfits: 0 });
     expect([160, 165, 285, 315].map((box) => boxes[box])).toEqual([123480, 0, undefined, 340]);
     expect(losses).toMatchObject({ broughtForwardAgainstTotalProfits: 0, broughtForwardCarriedForward: 76520 });
-
-    const refusal = catchError(() => derive({ ...figures, lossesBroughtForwardAgainstTotalProfits: 340 }));
-    expect(refusal).toBeInstanceOf(Ct600RefusedError);
-    expect(refusal.message).toMatch(/wholly outside the United Kingdom go against the profits of that trade alone, and not in box 285/);
-    expect(refusal.field).toBe("lossesBroughtForwardAgainstTotalProfits");
   });
+
+  // This period: interest of 2,000 and a loss of 52,000 in a trade now wholly abroad, which section 37(5) keeps out of box 275.
+  // The 5,000 was lost while the trade was in the UK, so section 45A lets it take the 2,000. 3,000 and 52,000 go forward.
+  test("those of a UK trade that moved abroad later still go in box 285", () => {
+    const { boxes, losses } = derive({
+      ...LOSS,
+      nonTradingLoanRelationshipCredits: 2000,
+      profitAndLoss: { current: { ...PROFIT_AND_LOSS, profitBeforeTax: -50000 } },
+      lossOutsideUk: true,
+      lossesBroughtForward: 5000,
+      lossesBroughtForwardAgainstTotalProfits: 2000,
+      ...CLAIMABLE_IN_BOX_285,
+    });
+    expect([235, 275, 285, 300, 315, 440, 780, 790].map((box) => boxes[box])).toEqual([2000, undefined, 2000, 0, 0, 0, undefined, 52000]);
+    expect(losses).toMatchObject({ broughtForwardCarriedForward: 3000, carriedForwardFromPeriod: 52000, totalCarriedForward: 55000 });
+  });
+
+  test.each([["lossBroughtForwardSinceApril2017"], ["lossBroughtForwardOutsideUk"]])(
+    "a claim in box 285 without the answer %s is refused at the question it names",
+    (question) => {
+      const figures = { ...TYPED, ...CLAIM_IN_BOX_285, ...CLAIMABLE_IN_BOX_285, [question]: undefined };
+      const refusal = catchError(() => derive(figures));
+      expect(refusal).toBeInstanceOf(Ct600RefusedError);
+      expect(refusal.message).toContain(question);
+      expect(refusal.field).toBe(question);
+      expect(() => derive({ ...figures, lossesBroughtForwardAgainstTotalProfits: 0 })).not.toThrow();
+      expect(validateCt600Figures({ ...figures, [question]: "yes" })).toContainEqual(
+        expect.objectContaining({ field: question, message: expect.stringMatching(/must be yes or no$/) }),
+      );
+    },
+  );
 
   test("a loss period carries the whole pool forward, with the period's loss", () => {
     const { boxes, losses } = derive({ ...LOSS, lossesBroughtForward: 1000 });

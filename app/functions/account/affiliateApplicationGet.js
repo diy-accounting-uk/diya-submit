@@ -6,7 +6,7 @@
 // - **Does:** The affiliateApplicationGet.js ingestHandler reads the caller's affiliate item and answers the referral terms of the tier the caller earns, from referrals.toml. While the state is applied, or approved with transfers not yet active, it reads the Connect account from Stripe and stores details_submitted and the transfers capability. It answers the state, the tier and the two flags, or state null when the caller never applied. A Stripe read failure answers the stored values.
 // - **Run:** `GET /api/v1/affiliate/application`
 // - **Entry:** `app/functions/account/affiliateApplicationGet.js:ingestHandler`
-// - **Files:** app/functions/account/affiliateApplicationGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationGet.test.js, web/public/bundles.page.js
+// - **Files:** app/functions/account/affiliateApplicationGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationGet.test.js, web/public/lib/affiliate-programme.js
 // - **Keywords:** affiliate, application, status, stripe connect, details_submitted, onboarding return
 // - **Related:** BILL-48, BILL-49, BILL-52
 // @end-capability

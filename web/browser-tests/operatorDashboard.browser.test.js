@@ -1969,6 +1969,58 @@ test.describe("Operator Dashboard", () => {
       await expect(stored.locator('.chart-legend-item[aria-pressed="false"]')).toHaveCount(0);
     });
 
+    for (const [content, snapshotBody] of [
+      ["the figures of a day", { ...FIXTURE_SNAPSHOT_WITH_CHARTS, data: FIXTURE_DATA }],
+      ["every figure", fullShapeSnapshot()],
+    ]) {
+      test(`on a phone no tab has a table that scrolls out of the keyboard's reach, with ${content}`, async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 900 });
+        await setupRoutes(page, { snapshotBody });
+        await loadDashboard(page);
+        for (const tab of await page.locator(".dashboard-tab").evaluateAll((tabs) => tabs.map((button) => button.dataset.tabId))) {
+          await openTab(page, tab);
+          const outOfReach = await page.locator("main *").evaluateAll((nodes) =>
+            nodes
+              .filter((node) => node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 1)
+              .filter((node) => /auto|scroll/.test(getComputedStyle(node).overflowX))
+              .filter((node) => node.tabIndex < 0 && !node.querySelector('a[href], button, [tabindex="0"]'))
+              .map((node) => node.id || node.className),
+          );
+          expect(outOfReach, tab).toEqual([]);
+        }
+      });
+    }
+
+    for (const width of [1440, 390, 320]) {
+      test(`a table that scrolls at ${width} wide takes the keyboard's focus and has a name`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await setupRoutes(page, { snapshotBody: FIXTURE_SNAPSHOT_WITH_CHARTS });
+        await loadDashboard(page);
+        for (const [table, name] of [
+          ["#visitorsTable", "Visitors"],
+          ["#companyContributionTable", "Contribution and runway"],
+          [".chart-cohort-table", "Accounts that submitted, by signup month and month since signup"],
+        ]) {
+          const region = page.getByRole("region", { name, exact: true });
+          await expect(region.locator(table), table).toBeVisible();
+          const [box, inner] = await Promise.all(
+            [region, region.locator(table)].map((part) =>
+              part.evaluate((node) => ({ over: node.scrollWidth - node.clientWidth, scrolls: getComputedStyle(node).overflowX })),
+            ),
+          );
+          expect(box.scrolls, table).toBe("auto");
+          expect(inner.scrolls, `${table} leaves the scroll to its region`).toBe("visible");
+          if (width === 320) expect(box.over, `${table} is wider than the phone`).toBeGreaterThan(0);
+          await region.focus();
+          await expect(region).toBeFocused();
+          if (box.over > 0) {
+            await page.keyboard.press("ArrowRight");
+            await expect.poll(() => region.evaluate((node) => node.scrollLeft), { message: `${table} scrolls by key` }).toBeGreaterThan(0);
+          }
+        }
+      });
+    }
+
     test("draws the Retention graph in five tabs of like-sized lines, other classes hidden, net change below zero and the cohort table", async ({
       page,
     }) => {
@@ -2273,10 +2325,11 @@ test.describe("Operator Dashboard", () => {
         const table = page.locator("table.observations").nth(i);
         if (!(await table.isVisible())) continue;
         const card = table.locator("xpath=ancestor::*[contains(@class, 'objective')][1]");
-        const tableBox = await table.boundingBox();
+        const region = table.locator("xpath=parent::*[contains(@class, 'table-scroll')]");
+        const box = await ((await region.count()) > 0 ? region : table).boundingBox();
         const cardBox = await card.boundingBox();
         const cardScrolls = await card.evaluate((el) => el.scrollWidth > el.clientWidth);
-        expect(tableBox.x + tableBox.width <= cardBox.x + cardBox.width + 1 || cardScrolls).toBe(true);
+        expect(box.x + box.width <= cardBox.x + cardBox.width + 1 || cardScrolls).toBe(true);
       }
     }
 

@@ -38,6 +38,7 @@ env:
 jobs:
   resolve-and-export:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: ${{ inputs.environment-name }}
     outputs:
       user-pool-id: ${{ steps.resolve.outputs.user-pool-id }}
@@ -152,6 +153,7 @@ jobs:
     needs: [resolve-and-export, delete-data]
     if: ${{ inputs.confirm }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ inputs.environment-name }}
     steps:
       - name: Checkout

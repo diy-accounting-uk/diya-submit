@@ -207,6 +207,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
         run: ":"
@@ -299,6 +300,7 @@ jobs:
     needs:
       - params
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       actions: write
       contents: read
@@ -402,6 +404,8 @@ jobs:
     needs:
       - params
     runs-on: ubuntu-24.04
+    # wait-for-ci-deploys gives up by itself after 90 minutes.
+    timeout-minutes: 100
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -419,6 +423,8 @@ jobs:
       - params
       - wait-for-environment-deploy
     runs-on: ubuntu-24.04
+    # claim-ci-slot gives up by itself after 30 minutes.
+    timeout-minutes: 45
     environment: ${{ needs.params.outputs.github-environment }}
     env:
       # The files that the push trigger's `paths:` list above takes, as git pathspecs, for the two diff
@@ -757,6 +763,7 @@ jobs:
   npm-unit-test-coverage:
     name: 'npm unit test with coverage'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     needs:
       - names
     permissions:
@@ -788,6 +795,7 @@ jobs:
     needs:
       - params
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout the actions
@@ -814,6 +822,7 @@ jobs:
       - names
     if: ${{ needs.params.outputs.isSkippingDeploy != 'true' && needs.names.outputs.live-head-is-current != 'true' && needs.names.outputs.package-json-scripts-only != 'true' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Check if skipDeploy is set
@@ -834,6 +843,8 @@ jobs:
       - params
       - names
     runs-on: ubuntu-24.04
+    # wait-for-ci-deploys gives up by itself after 90 minutes, and the wait for deleting stacks after 5.
+    timeout-minutes: 110
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -890,6 +901,7 @@ jobs:
       - names
     if: ${{ needs.names.result == 'success' && needs.names.outputs.environment-name == 'prod' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -995,6 +1007,8 @@ jobs:
       - skip-deploy-check
       - stacks
     runs-on: ubuntu-24.04
+    # The Route 53 waiter can take 30 minutes and the CloudFront waiter 35.
+    timeout-minutes: 85
     environment: ${{ needs.names.outputs.environment-name }}
     permissions:
       id-token: write
@@ -1064,6 +1078,7 @@ jobs:
       - names
       - stacks
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -1115,6 +1130,7 @@ jobs:
       - set-origins
       - stacks
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Wait for DNS propagation
         run: sleep 10
@@ -1207,6 +1223,7 @@ jobs:
     if: ${{ !cancelled() }}
     name: 'probe suites'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     needs:
       - params
       - names
@@ -1279,6 +1296,7 @@ jobs:
       - web-test
       - web-test-suites
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -1433,6 +1451,8 @@ jobs:
       - set-origins
       - web-test
     runs-on: ubuntu-24.04
+    # The Route 53 waiter can take 30 minutes and the CloudFront waiter 35.
+    timeout-minutes: 85
     environment: ${{ needs.names.outputs.environment-name }}
     permissions:
       id-token: write
@@ -1528,6 +1548,7 @@ jobs:
       - finish
       - rollback-origins
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -1570,6 +1591,7 @@ jobs:
       - names
       - disable-native-auth
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ci
     steps:
       - name: Checkout the actions

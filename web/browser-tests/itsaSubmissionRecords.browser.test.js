@@ -119,7 +119,7 @@ test.describe("ITSA annual submission saved as a record", () => {
         await expect(head).toContainText(/\d{1,2} \w+ \d{4} at \d{2}:\d{2}/);
         const text = await results.innerText();
         for (const fragment of expected) expect(text).toContain(fragment);
-        expect(text).toContain("National Insurance number AB 12 34 56 C");
+        expect(text).toContain("National Insurance number AB\u00a012\u00a034\u00a056\u00a0C");
         expect(text).toContain("Tax year 2024-25");
         expect(text).not.toMatch(/undefined|NaN|null|\[object|Invalid/);
         await expectNoPageOverflow(page);
@@ -418,7 +418,7 @@ test.describe("ITSA tax liability adjustments saved as a record", () => {
         "Tax liability adjustments",
         "Tax year 2025-26",
         "Income tax decreased",
-        "National Insurance number AB 12 34 56 C",
+        "National Insurance number AB\u00a012\u00a034\u00a056\u00a0C",
       ]) {
         expect(text).toContain(fragment);
       }

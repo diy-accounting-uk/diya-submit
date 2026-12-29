@@ -34,6 +34,7 @@ env:
 jobs:
   export-by-email:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: ${{ inputs.environment-name }}
     steps:
       - name: Checkout

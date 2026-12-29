@@ -874,6 +874,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- capability DEV-45 -->
 <!-- capability DEV-46 -->
 <!-- capability DEV-47 -->
+<!-- capability DEV-74 -->
 <!-- capability DEV-48 -->
 <!-- capability DEV-49 -->
 <!-- capability DEV-50 -->

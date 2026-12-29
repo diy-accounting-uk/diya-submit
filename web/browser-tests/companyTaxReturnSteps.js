@@ -117,6 +117,7 @@ const LONG_COMPUTATION_LINES = {
   depreciation: 6000,
   amortisation: 0,
   entertaining: 0,
+  lossOnAssetsSold: 0,
   donations: 2000,
   adjustedProfitBeforeAccountingPeriodAdjustments: 127000,
   totalCapitalAllowances: 13800,
@@ -236,6 +237,12 @@ export async function sendBoth(page) {
   await page.locator("#gatewayUserId").fill("gateway-user");
   await page.locator("#gatewayPassword").fill("gateway-password");
   await page.locator("#submitReturnBtn").click();
+}
+
+// A loss goes back only to a period in which the company carried on the trade in the UK. The claim shows the two questions.
+export async function answerTradeOfPreviousPeriod(page) {
+  await page.locator("#priorPeriodTradeCarriedOnYes").check();
+  await page.locator("#priorPeriodTradeInUkYes").check();
 }
 
 export async function reachReview(page) {

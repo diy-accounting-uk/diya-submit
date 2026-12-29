@@ -9,7 +9,7 @@
 // the file, with a button that opens them again. The quick entry links carry the period.
 // HMRC's VAT Notice 700/22 para 3.2.1 does not permit typed figures, so the boxes never take typing.
 
-import { vatDaysOutsideText, vatFillSourceText, vatNotRefundsText } from "./vat-return-record.js";
+import { isUnnamedBook, vatDaysOutsideText, vatFillSourceText, vatNotRefundsText } from "./vat-return-record.js";
 import { showLeftOut } from "./records-questions.js";
 import { vatBox, vatBoxFigure } from "./vat-box-labels.js";
 import { readBook } from "./book-store.js";
@@ -143,6 +143,9 @@ function loadedText({ route, fileName }) {
   }
   if (route === "summary-entry" || !fileName) {
     return siteText("vat.statement-loaded-totals", "The boxes are filled from the quarter's totals you entered.");
+  }
+  if ((route === "diya-gl-book" || route === "mcp-link") && isUnnamedBook(fileName)) {
+    return siteText("vat.statement-loaded-unnamed-book", "The boxes are filled from your DIYA-GL book.");
   }
   return siteText("vat.statement-loaded-file", "The boxes are filled from {file}.", { file: fileName });
 }

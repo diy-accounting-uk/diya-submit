@@ -39,6 +39,7 @@ jobs:
   msads-apply:
     name: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apply)) && 'apply' || 'plan' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: prod
     permissions:
       id-token: write

@@ -1805,6 +1805,7 @@ export async function getLossesAndClaims(
   govClientHeaders = {},
   runFraudPreventionHeaderValidation = false,
   testScenario = null,
+  pollOptions = {},
 ) {
   const params = new URLSearchParams({ nino, businessId, taxYear });
   if (testScenario) params.append("Gov-Test-Scenario", testScenario);
@@ -1818,7 +1819,7 @@ export async function getLossesAndClaims(
     "x-wait-time-ms": "0",
   };
 
-  const response = await authorizedFetch(url, { method: "GET", headers });
+  const response = await authorizedFetch(url, { method: "GET", headers, ...pollOptions });
   const responseJson = await response.json();
   if (!response.ok) {
     if (responseJson?.reason === "hmrc_scope_insufficient") {
@@ -1928,6 +1929,7 @@ export async function getTaxLiabilityAdjustments(
   govClientHeaders = {},
   runFraudPreventionHeaderValidation = false,
   testScenario = null,
+  pollOptions = {},
 ) {
   const params = new URLSearchParams({ nino, taxYear });
   if (testScenario) params.append("Gov-Test-Scenario", testScenario);
@@ -1941,7 +1943,7 @@ export async function getTaxLiabilityAdjustments(
     "x-wait-time-ms": "0",
   };
 
-  const response = await authorizedFetch(url, { method: "GET", headers });
+  const response = await authorizedFetch(url, { method: "GET", headers, ...pollOptions });
   const responseJson = await response.json();
   if (!response.ok) {
     if (responseJson?.reason === "hmrc_scope_insufficient") {

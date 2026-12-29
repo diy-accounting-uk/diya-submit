@@ -593,6 +593,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [DEV-45](#dev-45-match-donors-to-submit-accounts-and-their-submissions) Match donors to submit accounts and their submissions: use when the operator asks which donors use submit, whether donors file, or for the donor-to-usage cross reference.
     - [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them) Judge screenshots as a reader sees them: use when a major change to anything a person sees has passed its tests, a guide or site screenshot set was refreshed, or the operator asks for a visual, look or screenshot review.
     - [DEV-47](#dev-47-capture-a-screenshot-of-every-site-page) Capture a screenshot of every site page: use when a design pass or visual review needs every page under web/public at phone and desktop width, light and dark, with the console errors each page logs.
+    - [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings) Take the marketing site's picture of an affiliate's earnings: use when the earnings card or a pass card of the Bundles page changes, or a price or a commission rate changes.
     - [DEV-48](#dev-48-browse-the-deployed-site-with-a-headless-browser-mcp-server) Browse the deployed site with a headless browser MCP server: use when a session must click through the ci site as a person would, or read a page's accessibility snapshot and take screenshots.
     - [DEV-49](#dev-49-mint-the-signed-in-browser-state-for-the-mcp-server) Mint the signed-in browser state for the MCP server: use when the playwright MCP server needs the ci lane's test user already signed in, or the state file has expired.
     - [DEV-50](#dev-50-explore-the-deployed-site-role-by-role) Explore the deployed site role by role: use when the operator asks to explore ci, for an exploratory or judgement pass, or for a human-eye review of the site.
@@ -2272,7 +2273,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliatePost.js ingestHandler checks the tier against referrals.toml and the state against applied, approved or ended, for an operator only. It writes the affiliate item of the referrer hash with the tier, the state and the time. An approved state also writes approvedAt. Approving a tier paid through Stripe Connect needs a stored Connect account that has submitted its details, else 409; it reads the account from Stripe first when the stored flag is false. Ending needs neither.
 - **Run:** `POST /api/v1/affiliate`
 - **Entry:** `app/functions/account/affiliatePost.js:ingestHandler`
-- **Files:** app/functions/account/affiliatePost.js, app/unit-tests/functions/affiliatePost.test.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliatePost.js, app/unit-tests/functions/affiliatePost.test.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, approve, tier, referrer, operator, referrals.toml
 - **Related:** BILL-46, BILL-49
 
@@ -2282,7 +2283,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliateGet.js ingestHandler reads the affiliate item of the referrer hash in the query, for an operator only. While the item holds a Connect account and the state is applied, or approved with transfers not yet active, it reads the account from Stripe first and stores the result. It answers the tier, the state, the times and the Connect flags, or 404 when the referrer has no affiliate item.
 - **Run:** `GET /api/v1/affiliate?referrerHash=<hash>`
 - **Entry:** `app/functions/account/affiliateGet.js:ingestHandler`
-- **Files:** app/functions/account/affiliateGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateGet.test.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliateGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateGet.test.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, tier, state, referrer, operator
 - **Related:** BILL-46, BILL-48
 
@@ -2772,7 +2773,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliateApplicationPost.js ingestHandler creates a UK Connect account for the caller on first use and stores its id on the affiliate item with the state applied. It answers a new Stripe-hosted onboarding link for the caller only. It refuses an approved or ended affiliate with 409. A body of `{"action":"withdraw"}` ends an approved affiliate that configuration does not set, and refuses any other caller with 409. A synthetic test user gets a Stripe test-mode account.
 - **Run:** `POST /api/v1/affiliate/application`
 - **Entry:** `app/functions/account/affiliateApplicationPost.js:ingestHandler`
-- **Files:** app/functions/account/affiliateApplicationPost.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationPost.test.js, app/test-support/stripeSimulator.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliateApplicationPost.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationPost.test.js, app/test-support/stripeSimulator.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, apply, application, stripe connect, onboarding, account link, kyc
 - **Related:** BILL-48, BILL-49, BILL-53
 
@@ -2782,7 +2783,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** The affiliateApplicationGet.js ingestHandler reads the caller's affiliate item and answers the referral terms of the tier the caller earns, from referrals.toml. While the state is applied, or approved with transfers not yet active, it reads the Connect account from Stripe and stores details_submitted and the transfers capability. It answers the state, the tier and the two flags, or state null when the caller never applied. A Stripe read failure answers the stored values.
 - **Run:** `GET /api/v1/affiliate/application`
 - **Entry:** `app/functions/account/affiliateApplicationGet.js:ingestHandler`
-- **Files:** app/functions/account/affiliateApplicationGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationGet.test.js, web/public/bundles.page.js
+- **Files:** app/functions/account/affiliateApplicationGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationGet.test.js, web/public/lib/affiliate-programme.js
 - **Keywords:** affiliate, application, status, stripe connect, details_submitted, onboarding return
 - **Related:** BILL-48, BILL-49, BILL-52
 
@@ -5259,11 +5260,11 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### DATA-24 Load GA4 analytics on site pages
 
 - **Use when:** a site page must load gtag.js with the correct measurement id, consent state and cross-domain linking.
-- **Does:** web/public/lib/analytics.js loads gtag.js with the environment's measurement id read from /submit.env. It defaults consent to denied and reapplies a returning visitor's saved localStorage consent. It links the three diyaccounting.co.uk hosts as one cross-domain session and sets a visitor_kind property.
+- **Does:** web/public/lib/analytics.js loads gtag.js with the environment's measurement id read from /submit.env. It defaults consent to denied and reapplies a returning visitor's saved localStorage consent. It links the three diyaccounting.co.uk hosts as one cross-domain session and sets a visitor_kind property. isLiveVisit answers whether a live host serves the page to a session that is not synthetic: the live measurement id and the Microsoft Advertising UET tag load only then, and the ci measurement id loads on any host.
 - **Run:** no command; see Does and Entry
 - **Entry:** `web/public/lib/analytics.js:startGa4`
 - **Files:** web/public/lib/analytics.js, web/unit-tests/analytics.test.js
-- **Keywords:** gtag.js, ga4 measurement id, consent denied default, cross-domain session, visitor_kind property, submit.env
+- **Keywords:** gtag.js, isLiveVisit, live host, synthetic session, uet, ga4 measurement id, consent denied default, cross-domain session, visitor_kind property, submit.env
 - **Related:** DATA-23, SS-31
 
 #### DATA-25 Configure and gate CloudWatch RUM
@@ -6100,7 +6101,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [Local dev environment & secrets](#local-dev-environment--secrets-dev): [DEV-14](#dev-14-start-the-proxy-and-simulator-local-dev-environments) Start the proxy and simulator local dev environments · [DEV-15](#dev-15-fetch-and-publish-proxy-variant-secrets) Fetch and publish proxy-variant secrets · [DEV-60](#dev-60-fetch-the-local-tls-certificate) Fetch the local TLS certificate · [DEV-16](#dev-16-manage-the-durable-cognito-test-user-lifecycle) Manage the durable Cognito test-user lifecycle
 - [Test fixtures, reports & DynamoDB export](#test-fixtures-reports--dynamodb-export-dev): [DEV-17](#dev-17-export-and-embed-dynamodb-test-state-in-reports) Export and embed DynamoDB test state in reports · [DEV-18](#dev-18-provide-shared-unitsystem-test-fixtures) Provide shared unit/system-test fixtures · [DEV-19](#dev-19-provide-shared-behaviour-test-fixtures-and-steps) Provide shared behaviour-test fixtures and steps · [DEV-20](#dev-20-check-spdx-licence-headers) Check SPDX licence headers · [DEV-21](#dev-21-verify-module-wiring) Verify module wiring
 - [Build hygiene, toolchain & docs](#build-hygiene-toolchain--docs-dev): [DEV-22](#dev-22-clean-and-update-local-build-state) Clean and update local build state · [DEV-23](#dev-23-configure-the-test-and-lint-toolchains) Configure the test and lint toolchains · [DEV-24](#dev-24-document-developer-setup-and-repository-conventions) Document developer setup and repository conventions · [DEV-26](#dev-26-enforce-claude-code-conventions-via-rules-and-hooks) Enforce Claude Code conventions via rules and hooks
-- [Claude Code delivery-cycle skills](#claude-code-delivery-cycle-skills-dev): [DEV-27](#dev-27-render-the-open-work-board) Render the open-work board · [DEV-28](#dev-28-work-nextmd-as-dispatched-sub-agents) Work NEXT.md as dispatched sub-agents · [DEV-29](#dev-29-refine-nextmd-before-a-wave) Refine NEXT.md before a wave · [DEV-30](#dev-30-run-the-delivery-cycle-unattended) Run the delivery cycle unattended · [DEV-31](#dev-31-watch-github-ci-to-green) Watch GitHub CI to green · [DEV-32](#dev-32-merge-every-pr-that-is-ready) Merge every PR that is ready · [DEV-33](#dev-33-preview-what-auto-merge-would-do) Preview what auto-merge would do · [DEV-34](#dev-34-clean-up-stale-deployments-and-branches) Clean up stale deployments and branches · [DEV-63](#dev-63-find-unused-and-duplicated-workflows-scripts-and-npm-scripts) Find unused and duplicated workflows, scripts and npm scripts · [DEV-35](#dev-35-cool-down-an-overloaded-batch) Cool down an overloaded batch · [DEV-36](#dev-36-resume-normal-work-from-cool-down) Resume normal work from cool-down · [DEV-37](#dev-37-write-the-session-report) Write the session report · [DEV-38](#dev-38-write-plain-human-prose) Write plain, human prose · [DEV-39](#dev-39-sync-stripe-products-and-prices-from-the-catalogue) Sync Stripe products and prices from the catalogue · [DEV-40](#dev-40-record-a-product-demo-video) Record a product demo video · [DEV-41](#dev-41-publish-videos-to-the-youtube-channel) Publish videos to the YouTube channel · [DEV-42](#dev-42-look-up-a-vat-submission-failure-alarms-customer) Look up a VAT submission-failure alarm's customer · [DEV-43](#dev-43-find-existing-tooling-before-building-any) Find existing tooling before building any · [DEV-44](#dev-44-check-a-batch-against-every-ci-gate-locally) Check a batch against every CI gate locally · [DEV-45](#dev-45-match-donors-to-submit-accounts-and-their-submissions) Match donors to submit accounts and their submissions · [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them) Judge screenshots as a reader sees them · [DEV-47](#dev-47-capture-a-screenshot-of-every-site-page) Capture a screenshot of every site page · [DEV-48](#dev-48-browse-the-deployed-site-with-a-headless-browser-mcp-server) Browse the deployed site with a headless browser MCP server · [DEV-49](#dev-49-mint-the-signed-in-browser-state-for-the-mcp-server) Mint the signed-in browser state for the MCP server · [DEV-50](#dev-50-explore-the-deployed-site-role-by-role) Explore the deployed site role by role · [DEV-51](#dev-51-crawl-the-deployed-site-blind-every-sunday) Crawl the deployed site blind every Sunday · [DEV-52](#dev-52-diff-two-weekly-crawls-page-by-page) Diff two weekly crawls page by page · [DEV-53](#dev-53-repair-a-paid-stripe-charge-that-has-no-activation) Repair a paid Stripe charge that has no activation · [DEV-54](#dev-54-run-a-behaviour-suite-with-synthetic-account-or-report) Run a behaviour suite with synthetic account or report · [DEV-55](#dev-55-review-the-operator-dashboard) Review the operator dashboard · [DEV-56](#dev-56-audit-the-workspaces-technical-debt) Audit the workspace's technical debt · [DEV-57](#dev-57-run-a-time-boxed-marketing-campaign-session) Run a time-boxed marketing campaign session · [DEV-58](#dev-58-search-community-threads-for-the-campaign-skill) Search community threads for the campaign skill · [DEV-59](#dev-59-check-blockers-and-ask-the-operator-what-moves-the-board) Check blockers and ask the operator what moves the board · [DEV-61](#dev-61-optimise-the-sites-from-the-two-webmaster-tools-and-local-checks) Optimise the sites from the two webmaster tools and local checks · [DEV-62](#dev-62-write-the-handover-file-and-say-whether-a-compaction-a-clear-or-a-restart-is-safe) Write the handover file and say whether a compaction, a clear or a restart is safe · [DEV-70](#dev-70-take-over-the-session-handover-file) Take over the session handover file · [DEV-64](#dev-64-define-a-wave-set-for-local-delivery) Define a wave set for local delivery · [DEV-65](#dev-65-lease-a-cloud-work-repository-and-start-a-worker-session) Lease a cloud work repository and start a worker session · [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator) Work rows as a cloud worker for the coordinator · [DEV-67](#dev-67-run-the-delivery-loop-with-the-cloud-workers-doing-the-compute) Run the delivery loop with the cloud workers doing the compute · [DEV-68](#dev-68-check-that-the-sessions-aws-profile-is-live-for-the-cli-and-the-sdk-and-each-sso-profile-when-asked) Check that the session's AWS profile is live for the CLI and the SDK, and each SSO profile when asked · [DEV-69](#dev-69-make-the-sessions-own-one-hour-ci-aws-credentials) Make the session's own one-hour ci AWS credentials · [DEV-71](#dev-71-run-and-watch-the-test-tiers-and-the-behaviour-suites) Run and watch the test tiers and the behaviour suites · [DEV-72](#dev-72-take-a-change-through-the-deploy-cycle-to-a-proven-ci-deployment) Take a change through the deploy cycle to a proven ci deployment · [DEV-73](#dev-73-pick-the-aws-credentials-and-profile-for-a-local-aws-call) Pick the AWS credentials and profile for a local AWS call
+- [Claude Code delivery-cycle skills](#claude-code-delivery-cycle-skills-dev): [DEV-27](#dev-27-render-the-open-work-board) Render the open-work board · [DEV-28](#dev-28-work-nextmd-as-dispatched-sub-agents) Work NEXT.md as dispatched sub-agents · [DEV-29](#dev-29-refine-nextmd-before-a-wave) Refine NEXT.md before a wave · [DEV-30](#dev-30-run-the-delivery-cycle-unattended) Run the delivery cycle unattended · [DEV-31](#dev-31-watch-github-ci-to-green) Watch GitHub CI to green · [DEV-32](#dev-32-merge-every-pr-that-is-ready) Merge every PR that is ready · [DEV-33](#dev-33-preview-what-auto-merge-would-do) Preview what auto-merge would do · [DEV-34](#dev-34-clean-up-stale-deployments-and-branches) Clean up stale deployments and branches · [DEV-63](#dev-63-find-unused-and-duplicated-workflows-scripts-and-npm-scripts) Find unused and duplicated workflows, scripts and npm scripts · [DEV-35](#dev-35-cool-down-an-overloaded-batch) Cool down an overloaded batch · [DEV-36](#dev-36-resume-normal-work-from-cool-down) Resume normal work from cool-down · [DEV-37](#dev-37-write-the-session-report) Write the session report · [DEV-38](#dev-38-write-plain-human-prose) Write plain, human prose · [DEV-39](#dev-39-sync-stripe-products-and-prices-from-the-catalogue) Sync Stripe products and prices from the catalogue · [DEV-40](#dev-40-record-a-product-demo-video) Record a product demo video · [DEV-41](#dev-41-publish-videos-to-the-youtube-channel) Publish videos to the YouTube channel · [DEV-42](#dev-42-look-up-a-vat-submission-failure-alarms-customer) Look up a VAT submission-failure alarm's customer · [DEV-43](#dev-43-find-existing-tooling-before-building-any) Find existing tooling before building any · [DEV-44](#dev-44-check-a-batch-against-every-ci-gate-locally) Check a batch against every CI gate locally · [DEV-45](#dev-45-match-donors-to-submit-accounts-and-their-submissions) Match donors to submit accounts and their submissions · [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them) Judge screenshots as a reader sees them · [DEV-47](#dev-47-capture-a-screenshot-of-every-site-page) Capture a screenshot of every site page · [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings) Take the marketing site's picture of an affiliate's earnings · [DEV-48](#dev-48-browse-the-deployed-site-with-a-headless-browser-mcp-server) Browse the deployed site with a headless browser MCP server · [DEV-49](#dev-49-mint-the-signed-in-browser-state-for-the-mcp-server) Mint the signed-in browser state for the MCP server · [DEV-50](#dev-50-explore-the-deployed-site-role-by-role) Explore the deployed site role by role · [DEV-51](#dev-51-crawl-the-deployed-site-blind-every-sunday) Crawl the deployed site blind every Sunday · [DEV-52](#dev-52-diff-two-weekly-crawls-page-by-page) Diff two weekly crawls page by page · [DEV-53](#dev-53-repair-a-paid-stripe-charge-that-has-no-activation) Repair a paid Stripe charge that has no activation · [DEV-54](#dev-54-run-a-behaviour-suite-with-synthetic-account-or-report) Run a behaviour suite with synthetic account or report · [DEV-55](#dev-55-review-the-operator-dashboard) Review the operator dashboard · [DEV-56](#dev-56-audit-the-workspaces-technical-debt) Audit the workspace's technical debt · [DEV-57](#dev-57-run-a-time-boxed-marketing-campaign-session) Run a time-boxed marketing campaign session · [DEV-58](#dev-58-search-community-threads-for-the-campaign-skill) Search community threads for the campaign skill · [DEV-59](#dev-59-check-blockers-and-ask-the-operator-what-moves-the-board) Check blockers and ask the operator what moves the board · [DEV-61](#dev-61-optimise-the-sites-from-the-two-webmaster-tools-and-local-checks) Optimise the sites from the two webmaster tools and local checks · [DEV-62](#dev-62-write-the-handover-file-and-say-whether-a-compaction-a-clear-or-a-restart-is-safe) Write the handover file and say whether a compaction, a clear or a restart is safe · [DEV-70](#dev-70-take-over-the-session-handover-file) Take over the session handover file · [DEV-64](#dev-64-define-a-wave-set-for-local-delivery) Define a wave set for local delivery · [DEV-65](#dev-65-lease-a-cloud-work-repository-and-start-a-worker-session) Lease a cloud work repository and start a worker session · [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator) Work rows as a cloud worker for the coordinator · [DEV-67](#dev-67-run-the-delivery-loop-with-the-cloud-workers-doing-the-compute) Run the delivery loop with the cloud workers doing the compute · [DEV-68](#dev-68-check-that-the-sessions-aws-profile-is-live-for-the-cli-and-the-sdk-and-each-sso-profile-when-asked) Check that the session's AWS profile is live for the CLI and the SDK, and each SSO profile when asked · [DEV-69](#dev-69-make-the-sessions-own-one-hour-ci-aws-credentials) Make the session's own one-hour ci AWS credentials · [DEV-71](#dev-71-run-and-watch-the-test-tiers-and-the-behaviour-suites) Run and watch the test tiers and the behaviour suites · [DEV-72](#dev-72-take-a-change-through-the-deploy-cycle-to-a-proven-ci-deployment) Take a change through the deploy cycle to a proven ci deployment · [DEV-73](#dev-73-pick-the-aws-credentials-and-profile-for-a-local-aws-call) Pick the AWS credentials and profile for a local AWS call
 <!-- /generated:area DEV -->
 
 ### Simulator server & OAuth mocks (DEV)
@@ -6420,6 +6421,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [DEV-45](#dev-45-match-donors-to-submit-accounts-and-their-submissions) Match donors to submit accounts and their submissions
 - [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them) Judge screenshots as a reader sees them
 - [DEV-47](#dev-47-capture-a-screenshot-of-every-site-page) Capture a screenshot of every site page
+- [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings) Take the marketing site's picture of an affiliate's earnings
 - [DEV-48](#dev-48-browse-the-deployed-site-with-a-headless-browser-mcp-server) Browse the deployed site with a headless browser MCP server
 - [DEV-49](#dev-49-mint-the-signed-in-browser-state-for-the-mcp-server) Mint the signed-in browser state for the MCP server
 - [DEV-50](#dev-50-explore-the-deployed-site-role-by-role) Explore the deployed site role by role
@@ -6662,6 +6664,16 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Files:** scripts/site-screenshots.mjs, package.json
 - **Keywords:** site screenshots, page screenshots, whole-site design pass, console errors, dark mode, responsive, phone width, empty form, index.json
 - **Related:** DEV-14, DEV-46
+
+#### DEV-74 Take the marketing site's picture of an affiliate's earnings
+
+- **Use when:** the earnings card or a pass card of the Bundles page changes, or a price or a commission rate changes.
+- **Does:** marketing-earnings-screenshot.mjs starts the simulator lane and signs in through the mock OAuth form. It subscribes the made-up affiliate at the simulator checkout. It asks the simulator commission route for referrals in each state of the ledger. It checks the figures that the Bundles page shows against EARNINGS_SHOWN, and stops when one differs. It writes the earnings card and the pass card as one 1080 by 1350 PNG.
+- **Run:** `npm run marketing:earnings-screenshot`; `npm run marketing:earnings-screenshot -- --out <file>`
+- **Entry:** `scripts/marketing-earnings-screenshot.mjs:main`
+- **Files:** scripts/marketing-earnings-screenshot.mjs, scripts/site-screenshots.mjs, app/bin/simulatorCommissionRoutes.js, web/marketing/screens/submit-affiliate-earnings/credit-and-cash.png, app/unit-tests/scripts/marketingEarningsScreenshot.test.js
+- **Keywords:** marketing screenshot, affiliate earnings, commission, credit, cash, made-up data, post picture, simulator
+- **Related:** DEV-47
 
 #### DEV-48 Browse the deployed site with a headless browser MCP server
 
@@ -7657,6 +7669,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - ads.toml: [DATA-32](#data-32-sync-the-google-ads-account)
 - advertising standards: [SITE-20](#site-20-document-business-governance-and-positioning)
 - affiliate: [SITE-11](#site-11-promote-sibling-products-and-partners), [BILL-48](#bill-48-set-an-affiliates-tier-and-state), [BILL-49](#bill-49-read-an-affiliates-tier-and-state), [BILL-46](#bill-46-accrue-and-reverse-referral-commission-lines), [BILL-52](#bill-52-start-an-affiliate-application-through-stripe-connect), [BILL-53](#bill-53-read-the-callers-affiliate-application), [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect), [BILL-55](#bill-55-run-the-commission-journeys-on-ci-with-stripe-test-mode-events), [DATA-64](#data-64-publish-per-pass-figures-nightly)
+- affiliate earnings: [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - age: [OPS-216](#ops-216-relay-signed-messages-from-cloud-workers-to-the-coordinator), [DEV-65](#dev-65-lease-a-cloud-work-repository-and-start-a-worker-session), [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator), [DEV-69](#dev-69-make-the-sessions-own-one-hour-ci-aws-credentials)
 - agent authorisation: [HMRC-24](#hmrc-24-verify-hmrc-agent-authorisation-for-a-client), [BILL-12](#bill-12-invite-a-client-to-authorise-agent-access), [MCP-08](#mcp-08-manage-practice-clients-and-hmrc-agent-authorisation), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
 - agent output: [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing)
@@ -7993,7 +8006,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - captions: [OPS-90](#ops-90-encode-captured-video-frames-and-captions), [OPS-92](#ops-92-redact-secrets-from-video-artefacts), [OPS-94](#ops-94-play-demo-videos-on-the-public-site)
 - captured graph: [DATA-66](#data-66-serve-a-captured-aws-console-image-to-operators)
 - card hold: [BILL-47](#bill-47-release-held-commission-lines-daily)
-- cash: [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect)
+- cash: [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect), [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - cash account: [MCP-16](#mcp-16-parse-paypal-statements-into-diya-gl-lines)
 - catalogue: [SITE-30](#site-30-build-the-welsh-pages), [BILL-35](#bill-35-load-and-query-the-productactivity-catalogue)
 - catalogue environments: [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap), [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment), [OPS-214](#ops-214-write-llmstxt-llms-fulltxt-and-a-markdown-copy-of-each-page-into-the-deployed-web-root)
@@ -8159,7 +8172,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - collab loop: [DEV-67](#dev-67-run-the-delivery-loop-with-the-cloud-workers-doing-the-compute)
 - collabora: [OPS-140](#ops-140-record-a-real-spreadsheet-workbook-in-collabora-online), [OPS-224](#ops-224-take-the-ladder-walkthroughs-pictures-from-its-workbooks)
 - collaborate: [OPS-216](#ops-216-relay-signed-messages-from-cloud-workers-to-the-coordinator), [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator), [DEV-67](#dev-67-run-the-delivery-loop-with-the-cloud-workers-doing-the-compute)
-- commission: [BILL-46](#bill-46-accrue-and-reverse-referral-commission-lines), [BILL-47](#bill-47-release-held-commission-lines-daily), [BILL-57](#bill-57-show-a-referrer-the-callers-own-commission-totals), [BILL-51](#bill-51-pay-referral-commission-as-stripe-balance-credit), [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect), [BILL-55](#bill-55-run-the-commission-journeys-on-ci-with-stripe-test-mode-events), [DATA-68](#data-68-sql-view-campaign-results-by-place)
+- commission: [BILL-46](#bill-46-accrue-and-reverse-referral-commission-lines), [BILL-47](#bill-47-release-held-commission-lines-daily), [BILL-57](#bill-57-show-a-referrer-the-callers-own-commission-totals), [BILL-51](#bill-51-pay-referral-commission-as-stripe-balance-credit), [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect), [BILL-55](#bill-55-run-the-commission-journeys-on-ci-with-stripe-test-mode-events), [DATA-68](#data-68-sql-view-campaign-results-by-place), [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - commissions: [DATA-04](#data-04-stream-dynamodb-table-changes-into-the-lake)
 - commit author: [SS-39](#ss-39-guard-commit-author-identity-on-prs)
 - commit identity: [OPS-28](#ops-28-enforce-commit-identity-allowlist)
@@ -8306,7 +8319,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - credential leak: [OPS-92](#ops-92-redact-secrets-from-video-artefacts)
 - credentials: [DEV-73](#dev-73-pick-the-aws-credentials-and-profile-for-a-local-aws-call)
 - credentials.json: [MCP-02](#mcp-02-authenticate-mcp-sessions-via-cognito)
-- credit: [BILL-51](#bill-51-pay-referral-commission-as-stripe-balance-credit)
+- credit: [BILL-51](#bill-51-pay-referral-commission-as-stripe-balance-credit), [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - credit note: [DATA-51](#data-51-turn-staged-stripe-activity-into-diya-gl-lines)
 - cross reference: [DEV-45](#dev-45-match-donors-to-submit-accounts-and-their-submissions)
 - cross-account backup: [OPS-50](#ops-50-drill-and-test-pitr-database-restoration), [OPS-111](#ops-111-provision-cross-account-backup-vaults-and-plans)
@@ -9100,6 +9113,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - irmark: [CH-15](#ch-15-file-a-company-tax-return-with-hmrc), [CH-19](#ch-19-file-a-corporation-tax-test-scenario-to-tpvs-or-ets)
 - isa: [HMRC-46](#hmrc-46-manage-a-persons-dividends-savings-employment-and-pensions-income-for-income-tax)
 - isdiyaglpackage: [BILL-17](#bill-17-upload-a-diya-gl-book)
+- islivevisit: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - iso 25010: [DEV-56](#dev-56-audit-the-workspaces-technical-debt)
 - iso 8601 duration: [BILL-42](#bill-42-parse-iso-8601-durations-for-expiry)
 - issue chooser: [OPS-56](#ops-56-structure-github-issues-prs-and-funding-links)
@@ -9238,6 +9252,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - listing register: [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly)
 - listings check: [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly)
 - listings-check.yml: [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly)
+- live host: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - live image missing: [OPS-220](#ops-220-alarm-when-the-image-of-the-live-deployment-is-gone)
 - live mode: [BILL-25](#bill-25-retrieve-a-stripe-checkout-sessions-status)
 - live transaction engine: [CH-27](#ch-27-send-a-companys-own-company-tax-return-to-hmrc-as-a-test-in-live)
@@ -9288,6 +9303,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - mac addresses: [MCP-22](#mcp-22-read-the-machine-for-hmrc-fraud-prevention-headers)
 - machine load: [DEV-71](#dev-71-run-and-watch-the-test-tiers-and-the-behaviour-suites)
 - machine-ask: [DEV-59](#dev-59-check-blockers-and-ask-the-operator-what-moves-the-board)
+- made-up data: [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - mail from: [OPS-182](#ops-182-provision-the-customer-email-sender)
 - mail index search: [MCP-12](#mcp-12-read-invoices-from-the-local-mail-index)
 - mail-antony: [MCP-12](#mcp-12-read-invoices-from-the-local-mail-index)
@@ -9314,6 +9330,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - marketing: [SITE-25](#site-25-build-the-marketing-site-data-social-images-brand-shots-and-listing-packs)
 - marketing assets: [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video)
 - marketing guidance: [SITE-20](#site-20-document-business-governance-and-positioning)
+- marketing screenshot: [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - marketing session: [DEV-57](#dev-57-run-a-time-boxed-marketing-campaign-session)
 - marketing site: [OPS-49](#ops-49-request-a-site-or-holding-page-certificate)
 - marketing site drift: [SITE-44](#site-44-check-the-marketing-site-against-the-sibling-sites-monthly)
@@ -9710,6 +9727,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - populatedmap: [OPS-126](#ops-126-provide-config-composition-helpers-for-cdk-code)
 - portable history: [BILL-17](#bill-17-upload-a-diya-gl-book)
 - portal lambda: [BILL-37](#bill-37-cdk-billing-app-stack)
+- post picture: [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - post-deploy: [BILL-40](#bill-40-migrate-the-hashed-sub-salt), [OPS-16](#ops-16-run-dynamodb-data-migrations)
 - post-deploy recording: [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy)
 - post-deploy validation: [OPS-27](#ops-27-run-probe-tests-against-deployed-environments)
@@ -10231,7 +10249,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - signed-in welsh: [SITE-35](#site-35-prove-the-welsh-pages-read-in-welsh-on-a-running-site)
 - signup to first submission: [DATA-29](#data-29-sql-views-submission-and-compliance)
 - silent local failure: [OPS-47](#ops-47-check-fraud-prevention-header-record-freshness)
-- simulator: [CH-15](#ch-15-file-a-company-tax-return-with-hmrc)
+- simulator: [CH-15](#ch-15-file-a-company-tax-return-with-hmrc), [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - simulator suites: [OPS-161](#ops-161-run-the-simulator-proxy-and-exploratory-crawl-behaviour-tests-in-ci)
 - single secret: [OPS-166](#ops-166-roll-one-secret-without-an-environment-deploy)
 - single stack deploy: [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand)
@@ -10438,6 +10456,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - synthetic items: [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds)
 - synthetic period key: [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations)
 - synthetic request: [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
+- synthetic session: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - synthetic user: [OPS-12](#ops-12-clean-up-expired-test-users), [DEV-16](#dev-16-manage-the-durable-cognito-test-user-lifecycle)
 - synthetics runtime: [OPS-130](#ops-130-track-runtime-and-dependency-lifecycle)
 - system test: [DEV-01](#dev-01-run-the-http-simulator-server)
@@ -10574,6 +10593,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - typeahead: [CH-03](#ch-03-search-the-companies-house-register)
 - typeofbusiness: [HMRC-16](#hmrc-16-trigger-and-adjust-the-business-source-adjustable-summary)
 - typing cadence: [OPS-91](#ops-91-validate-video-scene-scripts-and-timing)
+- uet: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - uet tag: [DATA-62](#data-62-read-and-forecast-the-microsoft-advertising-account)
 - ui resource: [MCP-25](#mcp-25-show-a-vat-return-as-a-card-inside-the-assistant)
 - ui://: [MCP-25](#mcp-25-show-a-vat-return-as-a-card-inside-the-assistant)

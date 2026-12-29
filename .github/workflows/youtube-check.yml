@@ -32,6 +32,7 @@ jobs:
   youtube-check:
     name: check
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: prod
     permissions:
       id-token: write

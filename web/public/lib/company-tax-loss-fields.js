@@ -18,6 +18,12 @@ export const CARRY_BACK_NEEDS_PROFITS = siteText(
   "Enter the previous period's profits before donations, from box 300 of its return. With none, there is nothing to set the loss against, so untick the claim to carry it back",
 );
 
+/** What the form asks for in its place when the previous period is under 12 months, so that an earlier one can take the loss. */
+export const CARRY_BACK_NEEDS_PROFITS_OR_EARLIER_PERIOD = siteText(
+  "ch.ct600.carry-back-needs-profits-or-earlier-period",
+  "Enter the previous period's profits before donations, from box 300 of its return. With none, the loss can still go back: that period is shorter than 12 months, so the part of the 12 months before it can take the loss. Untick the claim here, and claim the loss in an amended return for that earlier period",
+);
+
 /**
  * How much of the loss goes back, to which period, and how the claim reaches HMRC. Return 2 of a long period of account goes
  * back to return 1, which Submit sends with the claim in it. An earlier return is not in this filing.
@@ -100,13 +106,22 @@ export function filedLossRows(derived, dayText) {
   return [...(carryBack ? [{ label, amount: carryBack.amount }] : []), ...lossRows(derived, dayText, { isFiled: true })];
 }
 
+const ADJUSTED_LOSS_LABELS = {
+  adjustedProfitBeforeAccountingPeriodAdjustments: siteText(
+    "ch.ct.line-loss-before-apportionment",
+    "Adjusted loss before the time apportionment",
+  ),
+  adjustedProfitBeforeCapitalAllowances: siteText("ch.ct.line-loss-before-allowances", "Adjusted loss before capital allowances"),
+};
+
 /**
- * The label of a computation line. The last line of a computation that ends in a loss is the loss, in the box that holds it.
+ * The label of a computation line. A line below zero is a loss, and the last one names the box that holds the loss.
  * @param {{field: string, meaning: string}} line - one of COMPUTATION_LINES
  * @param {{computationLines: object, boxes: object}} derived
  * @returns {string}
  */
 export function computationLineLabel({ field, meaning }, { computationLines, boxes }) {
+  if (field in ADJUSTED_LOSS_LABELS && computationLines[field] < 0) return ADJUSTED_LOSS_LABELS[field];
   if (field !== "adjustedProfit" || computationLines.adjustedProfit >= 0) return meaning;
   return siteText("ch.ct.line-adjusted-loss", "Adjusted trading loss (box {box})", { box: boxes[790] === undefined ? 780 : 790 });
 }
@@ -128,6 +143,32 @@ export const EARLIER_PERIOD_BOX = {
     "Box 45 is ticked when this return carries a trading loss back, because the claim reduces the Corporation Tax of an earlier period",
   ),
   anchor: "claim-or-relief-affecting-an-earlier-period",
+};
+
+/** The questions about the period that made the loss in box 285, which the form asks when that box has a figure. */
+export const LOSS_PERIOD_QUESTIONS = ["lossBroughtForwardSinceApril2017", "lossBroughtForwardOutsideUk"];
+
+/** The questions about the trade in the previous period, which the form asks when a loss is carried back to it. */
+export const PREVIOUS_PERIOD_TRADE_QUESTIONS = ["priorPeriodTradeCarriedOn", "priorPeriodTradeInUk"];
+
+/** What the form asks for when it shows a question about a loss and the question has no answer. */
+export const LOSS_QUESTION_NEEDS_ANSWER = {
+  priorPeriodTradeCarriedOn: siteText(
+    "ch.ct600.prior-period-trade-carried-on-needed",
+    "Say whether the company carried on the trade in the previous period",
+  ),
+  priorPeriodTradeInUk: siteText(
+    "ch.ct600.prior-period-trade-in-uk-needed",
+    "Say whether any of the trade was carried on in the UK in the previous period",
+  ),
+  lossBroughtForwardSinceApril2017: siteText(
+    "ch.ct600.loss-since-april-2017-needed",
+    "Say whether the period that made the loss in box 285 began on or after 1 April 2017",
+  ),
+  lossBroughtForwardOutsideUk: siteText(
+    "ch.ct600.loss-brought-forward-outside-uk-needed",
+    "Say whether the whole trade was carried on outside the UK in the period that made the loss in box 285",
+  ),
 };
 
 /** Each claim for a trading loss, with the field that holds the amount worked out for it. */
@@ -179,8 +220,39 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       box: 285,
       type: "whole-pounds",
       label: boxLabel(285),
-      hint: `${moneyHint}. ${siteText("ch.ct600.losses-brought-forward-against-total-profits-hint", "Losses brought forward that the trading profit did not take, claimed against the period's other profits. Leave it at 0 when the whole trade was carried on outside the UK in the period that made the loss: that loss goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45A and 45B).")}`,
+      hint: `${moneyHint}. ${siteText("ch.ct600.losses-brought-forward-against-total-profits-hint", "Losses brought forward that the trading profit did not take, claimed against the period's other profits. With a figure here, the form asks two questions about the period that made the loss.")}`,
       default: "0",
+    },
+    {
+      id: "lossBroughtForwardSinceApril2017",
+      section: "reliefs",
+      figure: "lossBroughtForwardSinceApril2017",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText("ch.ct600.loss-since-april-2017", "Did the period that made the loss begin on or after 1 April 2017?"),
+      hint: siteText(
+        "ch.ct600.loss-since-april-2017-hint",
+        "Answer No when any of the loss in box 285 is from an earlier period. An earlier loss goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45 and 45A).",
+      ),
+      reference: "Box 285",
+      termSource: guideUrl("trading-losses-carried-forward-and-claimed-against-total-profits"),
+    },
+    {
+      id: "lossBroughtForwardOutsideUk",
+      section: "reliefs",
+      figure: "lossBroughtForwardOutsideUk",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText(
+        "ch.ct600.loss-brought-forward-outside-uk",
+        "Was the whole trade carried on outside the UK in the period that made the loss?",
+      ),
+      hint: siteText(
+        "ch.ct600.loss-brought-forward-outside-uk-hint",
+        "Answer for the period that made the loss, also when the trade has moved since. A loss of a trade wholly outside the UK goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45A and 45B).",
+      ),
+      reference: "Box 285",
+      termSource: guideUrl("trading-losses-carried-forward-and-claimed-against-total-profits"),
     },
     {
       id: CARRY_BACK_CLAIM_FIELD,
@@ -202,10 +274,38 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       label: siteText("ch.ct600.prior-period-start", "First day of the previous period"),
       hint: siteText(
         "ch.ct600.prior-period-start-hint",
-        "Needed only to carry a loss back. Submit fills in the day 12 months before this period starts. Change it when the last return covered less than 12 months. When you file two returns, this and the next four boxes are for return 1 alone, because return 2's loss goes back to return 1.",
+        "Needed only to carry a loss back. Submit fills in the day 12 months before this period starts. Change it when the last return covered less than 12 months. When you file two returns, this and the next six answers are for return 1 alone, because return 2's loss goes back to return 1.",
       ),
       reference: "Box 30 of the previous return",
       termSource: guideUrl("and-35-period-of-the-return"),
+    },
+    {
+      id: "priorPeriodTradeCarriedOn",
+      section: "reliefs",
+      figure: "priorPeriodTradeCarriedOn",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText("ch.ct600.prior-period-trade-carried-on", "Did the company carry on the same trade in the previous period?"),
+      hint: siteText(
+        "ch.ct600.prior-period-trade-carried-on-hint",
+        "A loss goes back only to a period in which the company carried on the trade that made it (Corporation Tax Act 2010, section 37(6)).",
+      ),
+      reference: "Boxes 275 and 280 of the previous period's return",
+      termSource: guideUrl("amounts-carried-back-from-later-accounting-periods"),
+    },
+    {
+      id: "priorPeriodTradeInUk",
+      section: "reliefs",
+      figure: "priorPeriodTradeInUk",
+      type: "choice",
+      startsUnanswered: true,
+      label: siteText("ch.ct600.prior-period-trade-in-uk", "Was any of the trade carried on in the UK in the previous period?"),
+      hint: siteText(
+        "ch.ct600.prior-period-trade-in-uk-hint",
+        "Answer No only when the whole trade was carried on outside the UK in that period. A loss does not go back to such a period (Corporation Tax Act 2010, section 37(6)).",
+      ),
+      reference: "Boxes 275 and 280 of the previous period's return",
+      termSource: guideUrl("amounts-carried-back-from-later-accounting-periods"),
     },
     {
       id: "priorPeriodProfitsBeforeDonations",
@@ -276,7 +376,7 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       label: siteText("ch.ct600.loss-outside-uk", "The trade is carried on wholly outside the UK"),
       hint: siteText(
         "ch.ct600.loss-outside-uk-hint",
-        "Tick it when the whole trade is carried on outside the UK. The trading loss then goes in box 790 instead of box 780, and the company cannot claim it against the profits of this period or carry it back (Corporation Tax Act 2010, section 37(5)). Losses brought forward then go against the trade's own profits in box 160, and not in box 285.",
+        "Tick it when the whole trade is carried on outside the UK. The trading loss then goes in box 790 instead of box 780, and the company cannot claim it against the profits of this period or carry it back (Corporation Tax Act 2010, section 37(5)).",
       ),
       reference: "Box 780 or 790",
       termSource: guideUrl("losses-of-trades-carried-on-wholly-outside-the-uk-amount"),

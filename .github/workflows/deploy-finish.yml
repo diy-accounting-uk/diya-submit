@@ -69,6 +69,7 @@ jobs:
     if: ${{ !cancelled() && inputs.names-result == 'success' && inputs.web-test-result == 'success' && (inputs.environment-name != 'prod' || inputs.set-origins-result == 'success') }}
     name: 'set last known good deployment'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ inputs.environment-name }}
     permissions:
       id-token: write
@@ -136,6 +137,7 @@ jobs:
     needs:
       - set-last-known-good-deployment
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       actions: write
     steps:
@@ -167,6 +169,7 @@ jobs:
     if: ${{ !cancelled() && inputs.environment-name != '' }}
     name: 'record DORA row'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ inputs.environment-name }}
     permissions:
       id-token: write
@@ -275,6 +278,7 @@ jobs:
     needs:
       - set-last-known-good-deployment
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       actions: write
       contents: read

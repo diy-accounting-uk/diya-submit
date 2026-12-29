@@ -8,10 +8,10 @@
 import { describe, test, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { CT600_BOX_ROWS } from "../public/lib/ct600-boxes.js";
 import {
   CT600_FORM_FIELDS,
   DONATIONS_PAID_FIELD,
-  CT600_BOX_ROWS,
   LOAN_ROW_FIELDS,
   PAGE_QUESTION_FIELDS,
   REPAYMENT_ROW_FIELDS,

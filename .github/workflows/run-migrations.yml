@@ -49,6 +49,8 @@ jobs:
   migrate:
     name: 'run ${{ inputs.phase }} migrations (${{ inputs.environment-name }})'
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so a migration never outlives this limit.
+    timeout-minutes: 75
     environment: ${{ inputs.environment-name }}
     permissions:
       id-token: write

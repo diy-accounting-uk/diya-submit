@@ -260,7 +260,6 @@ let __catalogueData = null; // Catalogue TOML data (stored for re-renders)
 let __userBundlesLoaded = false; // True once the first answer about held bundles has arrived
 let __catalogueSettled = false; // True once the catalogue has loaded or failed to load
 let __currentEnv = null; // Current environment name
-let __affiliateApplication = null; // The caller's own affiliate state from GET /api/v1/affiliate/application
 let __viewer = null; // What this person has chosen to see: preview features, operator features, account settings
 let __catalogService = null; // lib/services/catalog-service.js, read once the catalogue loads
 let __descriptions = null; // lib/bundle-description.js, read once the catalogue loads
@@ -859,6 +858,25 @@ function releaseReservedHeight() {
   document.querySelector(".bundles-block")?.classList.add("bundles-settled");
 }
 
+const passesSection = window.generatedPasses.mount({
+  domEl,
+  dateText: dateInReaderLanguage,
+  shownName,
+  isSignedIn: () => Boolean(getIdToken()),
+  heldBundles: parseUserBundles,
+  isListed: isListedInCurrentEnvironment,
+  // The catalogue once this page can also say which of its bundles are listed, and null before that.
+  loadedCatalogue: () => (__catalogService ? __catalogueData : null),
+  readCatalogue: async () => __catalogueData || (await fetchAndParse("/submit.catalogue.toml", { ttlMs: 300000 })),
+});
+
+const affiliateSections = window.affiliateProgramme.mount({
+  domEl,
+  isSignedIn: () => Boolean(getIdToken()),
+  configSetNote: () => configSetNote(),
+  onChange: () => renderCurrentBundles(),
+});
+
 // --- bootstrap: fetch catalog and render. The promise lets initPage wait for the catalogue
 // before it validates a ?pass= code, so the pass status names the bundle, not its id.
 const __catalogueReady = (async function () {
@@ -892,7 +910,7 @@ const __catalogueReady = (async function () {
     renderCatalogueBundles();
     __catalogueSettled = true;
     renderCurrentBundles();
-    renderGeneratedPassesEmptyText();
+    passesSection.showEmptyText();
     releaseReservedHeight();
     initNextForm().catch((err) => console.warn("The way back to the form could not be offered:", err));
   } catch (err) {
@@ -1038,8 +1056,8 @@ function renderCurrentBundles() {
     return { row, configDriven: Boolean(fullData?.configDriven) };
   });
 
-  const affiliateCard = affiliateRowEl();
-  if (affiliateCard) bundleRows.push({ row: affiliateCard, configDriven: __affiliateApplication?.configDriven === true });
+  const affiliateRow = affiliateSections.heldRow();
+  if (affiliateRow) bundleRows.push(affiliateRow);
 
   const bundleCards = groupedBundleRows(bundleRows);
   container.replaceChildren(...bundleCards);
@@ -1051,114 +1069,6 @@ function renderCurrentBundles() {
   // A render that runs before the held bundles arrive sees an empty list; it must not hand the reserved room back.
   if (__userBundlesLoaded) document.querySelector(".bundles-block")?.classList.toggle("holds-no-bundles", bundleCards.length === 0);
 }
-
-// The affiliate status row of the current list: shown for an approved affiliate and for one that
-// configuration sets; only an approved affiliate that configuration does not set can remove it.
-function affiliateRowEl() {
-  const application = __affiliateApplication;
-  if (!application || !(application.state === "approved" || application.configDriven)) return null;
-  const approvedNote = [siteText("bundles.affiliate-approved", "approved"), application.terms?.name].filter(Boolean).join(" · ");
-  const note = application.configDriven ? configSetNote() : approvedNote;
-  return domEl(
-    "div",
-    { "class": "service-item bundle-row", "data-affiliate-row": "true" },
-    domEl(
-      "span",
-      { class: "bundle-row-line" },
-      domEl(
-        "span",
-        { class: "bundle-row-name" },
-        application.configDriven ? siteText("bundles.family-affiliate", "Family affiliate") : siteText("bundles.affiliate", "Affiliate"),
-      ),
-      application.configDriven
-        ? null
-        : domEl(
-            "button",
-            { "type": "button", "class": "btn btn-danger-outline bundle-row-btn", "data-withdraw-affiliate": "true" },
-            siteText("bundles.remove", "Remove"),
-          ),
-    ),
-    domEl("div", { class: "bundle-note" }, note),
-  );
-}
-
-// Commission lines already earned at a cash tier stay held while the affiliate is not approved, and the
-// referrer earns the customer credit tier on new referrals.
-const affiliateWithdrawText = () =>
-  siteText(
-    "bundles.affiliate-withdraw-confirm",
-    "Remove your approved affiliate status? Commission you have earned stays held and is not paid while you are not approved. New referrals earn credit on your own subscription instead. To become an affiliate again, contact support.",
-  );
-
-function showAffiliateWithdrawConfirm(anchor) {
-  document.getElementById("affiliateWithdrawConfirm")?.remove();
-  const panel = domEl(
-    "div",
-    {
-      "id": "affiliateWithdrawConfirm",
-      "class": "pass-delete-confirm",
-      "role": "group",
-      "aria-label": siteText("bundles.affiliate-withdraw-label", "Confirm removal of affiliate status"),
-    },
-    domEl("p", { class: "pass-delete-confirm-text" }, affiliateWithdrawText()),
-    domEl(
-      "div",
-      { class: "bundle-row-line" },
-      domEl(
-        "button",
-        { type: "button", class: "btn btn-small btn-danger-outline affiliate-withdraw-confirm-yes" },
-        siteText("bundles.affiliate-withdraw-yes", "Yes, remove"),
-      ),
-      domEl(
-        "button",
-        { type: "button", class: "btn btn-small btn-secondary affiliate-withdraw-confirm-keep" },
-        siteText("bundles.affiliate-withdraw-keep", "Keep"),
-      ),
-    ),
-  );
-  anchor.insertAdjacentElement("beforeend", panel);
-  panel.querySelector(".affiliate-withdraw-confirm-yes").focus();
-}
-
-async function withdrawAffiliate() {
-  const yes = document.querySelector(".affiliate-withdraw-confirm-yes");
-  if (yes) yes.disabled = true;
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/affiliate/application", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "withdraw" }),
-    });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body.message || `HTTP ${res.status}`);
-    __affiliateApplication = { ...__affiliateApplication, state: body.state };
-    document.getElementById("affiliateWithdrawConfirm")?.remove();
-    renderCurrentBundles();
-    renderAffiliateApplyState();
-    showStatus(siteText("bundles.affiliate-removed", "Your affiliate status is removed."), "success");
-  } catch (err) {
-    if (yes) yes.disabled = false;
-    showStatus(
-      siteText("bundles.affiliate-not-removed", "Your affiliate status was not removed ({message})", { message: err.message }),
-      "error",
-    );
-  }
-}
-
-document.addEventListener("click", (e) => {
-  const withdraw = e.target.closest("button[data-withdraw-affiliate]");
-  if (withdraw) {
-    showAffiliateWithdrawConfirm(withdraw.closest(".bundle-row"));
-    return;
-  }
-  if (e.target.closest(".affiliate-withdraw-confirm-yes")) {
-    withdrawAffiliate();
-    return;
-  }
-  if (e.target.closest(".affiliate-withdraw-confirm-keep")) {
-    document.getElementById("affiliateWithdrawConfirm")?.remove();
-  }
-});
 
 // --- click handler for remove buttons
 document.addEventListener("click", async (e) => {
@@ -1279,9 +1189,6 @@ async function initFeedbackEngagementSection() {
   }
 }
 
-// --- My Generated Passes ---
-let __myPassesNextPageKey = null;
-
 // Chromium's Intl has no Welsh dates, so a Welsh date is written here with HMRC's Welsh month names.
 const WELSH_MONTHS = [
   "Ionawr",
@@ -1311,608 +1218,6 @@ function dateInReaderLanguage(date, { month = "long", utc = false, timeZone = ut
   return `${parts.day} ${(month === "short" ? WELSH_SHORT_MONTHS : WELSH_MONTHS)[parts.month - 1]} ${parts.year}`;
 }
 
-// The pass card's type label, terms and figures come from lib/pass-card.js, which the operator's
-// campaign pass page shares.
-const passCardHelpers = { siteText, dateText: dateInReaderLanguage };
-
-let __noGeneratedPasses = false;
-
-const PASS_ACTIVITY_IDS = ["generate-pass-digital", "generate-pass-physical"];
-
-// The empty-list text says how to generate a pass when a held bundle allows it, and which
-// bundles allow it when none does. It waits for the catalogue and its service, which hold both
-// answers; the catalogue load calls it again once both exist.
-function renderGeneratedPassesEmptyText() {
-  const emptyMsg = document.getElementById("generatedPassesEmpty");
-  if (!emptyMsg || !__noGeneratedPasses || !__catalogueData?.bundles || !__catalogService) return;
-  const passActivities = (__catalogueData.activities || []).filter((a) => PASS_ACTIVITY_IDS.includes(a.id));
-  const allowedIds = new Set(passActivities.flatMap((a) => a.bundles || []));
-  const heldAllowed = parseUserBundles().some((entry) => allowedIds.has(typeof entry === "string" ? entry : entry.bundleId));
-  if (heldAllowed) {
-    const names = passActivities.map(shownName).join(` ${siteText("bundles.or", "or")} `);
-    emptyMsg.textContent = siteText("bundles.no-passes-use", "You haven't generated any passes yet. Use {names} in the activities list.", {
-      names,
-    });
-  } else {
-    const offered = __catalogueData.bundles
-      .filter((b) => allowedIds.has(b.id) && !b.hidden && b.enable === "always")
-      .filter(isListedInCurrentEnvironment);
-    const names = offered.map(shownName).join(", ");
-    emptyMsg.textContent = siteText(
-      "bundles.no-passes-bundles",
-      "You haven't generated any passes yet. A pass is generated from a bundle that allows it: {names}.",
-      { names },
-    );
-  }
-  emptyMsg.style.display = "block";
-}
-
-// A pass just generated lands here with ?newPass=<code>. The code leaves the address as the page
-// starts, so a reload or the language switch does not show its status again, and the first list of
-// generated passes shows it once.
-let newlyGeneratedPassCode = takeNewPassFromAddress();
-
-function takeNewPassFromAddress() {
-  const url = new URL(window.location.href);
-  const code = url.searchParams.get("newPass");
-  if (!code) return null;
-  url.searchParams.delete("newPass");
-  window.history.replaceState(null, "", url);
-  return code;
-}
-
-// The pass just generated: show it, scroll to it and put focus on it.
-function focusNewlyGeneratedPass() {
-  const newCode = newlyGeneratedPassCode;
-  if (!newCode) return;
-  newlyGeneratedPassCode = null;
-  const card = Array.from(document.querySelectorAll("#generatedPassesList [data-pass-code]")).find(
-    (el) => el.getAttribute("data-pass-code") === newCode,
-  );
-  if (!card) return;
-  card.setAttribute("tabindex", "-1");
-  card.scrollIntoView({ block: "center" });
-  card.focus();
-  showStatus(
-    siteText("bundles.pass-generated", "Pass {code} generated. Track what this link earns under My generated passes", { code: newCode }),
-    "success",
-  );
-}
-
-const EARNINGS_FORMS = [
-  { form: "credit", heading: () => siteText("bundles.earnings-credit", "Credit on your subscription") },
-  {
-    form: "cash",
-    heading: () => siteText("bundles.earnings-cash", "Cash"),
-    note: () => siteText("bundles.earnings-cash-not-open", "Cash payments are not open yet."),
-  },
-];
-
-const hasEarnings = ({ held, payable, paid }) => [held, payable, paid].some(({ totalPence }) => totalPence !== 0);
-
-// One form's totals: held (with the day each part releases), payable and paid.
-function earningsRows({ held, payable, paid }) {
-  const pounds = (pence) => formatGbp(pence / 100);
-  const day = (isoDay) => dateInReaderLanguage(new Date(`${isoDay}T00:00:00Z`), { utc: true });
-  const releases = held.releases.map((release) =>
-    siteText("bundles.earnings-release", "{amount} releases on {date}", {
-      amount: pounds(release.amountPence),
-      date: day(release.releaseDate),
-    }),
-  );
-  return [
-    domEl("li", { "data-earnings": "held" }, siteText("bundles.earnings-held", "Held: {amount}", { amount: pounds(held.totalPence) })),
-    releases.length > 0 ? domEl("li", { "data-earnings": "releases" }, releases.join("; ")) : null,
-    domEl(
-      "li",
-      { "data-earnings": "payable" },
-      siteText("bundles.earnings-payable", "Payable: {amount}", { amount: pounds(payable.totalPence) }),
-    ),
-    domEl("li", { "data-earnings": "paid" }, siteText("bundles.earnings-paid", "Paid: {amount}", { amount: pounds(paid.totalPence) })),
-  ];
-}
-
-// The caller's own commission, credit apart from cash. A form with no money is left out, and nothing
-// shows until the caller has earned something.
-async function fetchCommissionEarnings() {
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/commission/mine");
-    if (!res.ok) return;
-    const earnings = await res.json();
-    const earned = EARNINGS_FORMS.filter(({ form }) => hasEarnings(earnings[form]));
-    document
-      .getElementById("commissionEarningsList")
-      .replaceChildren(
-        ...earned.map(({ form, heading, note }) =>
-          domEl(
-            "li",
-            { "data-earnings-form": form },
-            domEl("strong", {}, heading()),
-            note ? domEl("p", { class: "hint" }, note()) : null,
-            domEl("ul", {}, ...earningsRows(earnings[form])),
-          ),
-        ),
-      );
-    document.getElementById("commissionEarnings").hidden = earned.length === 0;
-  } catch (err) {
-    console.warn("Failed to fetch commission earnings:", err);
-  }
-}
-
-// Which of the caller's passes the totals card counts.
-function totalsHeading({ passes, countedPasses }) {
-  if (passes === 1) return siteText("bundles.totals-one", "Your one pass");
-  if (countedPasses !== passes)
-    return siteText("bundles.totals-some", "{counted} of {count} passes (the others are under 3 new accounts together)", {
-      counted: countedPasses,
-      count: passes,
-    });
-  return siteText("bundles.totals-all", "All {count} passes", { count: passes });
-}
-
-async function fetchMyGeneratedPasses(append) {
-  const idToken = getIdToken();
-  if (!idToken) return;
-  const viewer = await (await import("/lib/services/viewer-settings.js")).fetchViewer();
-  if (viewer.account.passGeneration === false) return;
-
-  try {
-    let url = "/api/v1/pass/my-passes?limit=50";
-    if (append && __myPassesNextPageKey) {
-      url += "&nextPageKey=" + encodeURIComponent(__myPassesNextPageKey);
-    }
-    const res = await window.fetchWithIdToken(url);
-    const data = await res.json();
-
-    if (!res.ok || !data.passes) return;
-
-    const bundleResponse = await (await import("/lib/services/viewer-settings.js")).fetchBundleResponse();
-    const viewerIsOperator =
-      viewer.operatorFeatures && (bundleResponse?.bundles ?? []).some((bundle) => bundle.bundleId === "operator" && bundle.allocated);
-
-    const section = document.getElementById("myGeneratedPasses");
-    const list = document.getElementById("generatedPassesList");
-    const emptyMsg = document.getElementById("generatedPassesEmpty");
-    const loadMore = document.getElementById("generatedPassesLoadMore");
-
-    section.style.display = "block";
-
-    if (!append) fetchCommissionEarnings();
-    if (!append) list.replaceChildren();
-    document.getElementById("generatedPassesTotals")?.remove();
-
-    if (data.passes.length === 0 && !append) {
-      __noGeneratedPasses = true;
-      document.getElementById("generatedPassesToolbar").hidden = true;
-      renderGeneratedPassesEmptyText();
-      loadMore.style.display = "none";
-      return;
-    }
-
-    __noGeneratedPasses = false;
-    emptyMsg.style.display = "none";
-    document.getElementById("generatedPassesToolbar").hidden = false;
-    document.getElementById("passDeleteConfirm")?.remove();
-
-    const catalogue = __catalogueData || (await fetchAndParse("/submit.catalogue.toml", { ttlMs: 300000 }));
-    data.passes.forEach((pass) => {
-      const typeLabel = window.passCard.typeLabel(pass, passCardHelpers);
-      const passUrl = `${window.location.origin}/pass.html?pass=${encodeURIComponent(pass.code)}`;
-      const qrPage = pass.passTypeId === "physical-pass" ? "generate-physical.html" : "generate-digital.html";
-      const qrUrl = `${window.location.origin}/passes/${qrPage}?code=${encodeURIComponent(pass.code)}`;
-      const qr = window.passCard.qrControls(pass, passUrl, passCardHelpers, { postUrl: window.passCard.marketingPostUrl(pass) });
-      const card = domEl(
-        "div",
-        {
-          "data-pass-code": pass.code,
-          "class": "service-item bundle-row",
-        },
-        domEl(
-          "div",
-          { class: "bundle-row-line" },
-          domEl("input", {
-            "type": "checkbox",
-            "class": "pass-select",
-            "data-select-code": pass.code,
-            "aria-label": siteText("bundles.pass-select", "Select pass {code}", { code: pass.code }),
-          }),
-          domEl("span", { class: "pass-code" }, pass.code),
-          domEl("span", { class: "status-tag" }, typeLabel),
-        ),
-        pass.notes ? domEl("div", { class: "bundle-note" }, pass.notes) : null,
-        window.passCard.termsEl(pass, catalogue, passCardHelpers),
-        pass.heldForReview ? domEl("div", { class: "bundle-note" }, siteText("bundles.pass-on-hold", "on hold for review")) : null,
-        pass.figures ? window.passCard.figuresEl(pass.figures, "pass-figures", passCardHelpers) : null,
-        qr.link,
-        domEl(
-          "div",
-          { class: "bundle-row-line" },
-          ...qr.buttons,
-          domEl(
-            "a",
-            {
-              href: qrUrl,
-              class: "btn btn-small btn-secondary",
-            },
-            siteText("bundles.pass-view-qr", "View QR"),
-          ),
-          pass.heldForReview && viewerIsOperator
-            ? domEl(
-                "button",
-                {
-                  "type": "button",
-                  "class": "btn btn-small btn-primary pass-release",
-                  "data-pass-code": pass.code,
-                },
-                siteText("bundles.pass-release", "Release"),
-              )
-            : null,
-          domEl(
-            "button",
-            {
-              "type": "button",
-              "class": "btn btn-small btn-danger-outline pass-delete",
-              "data-delete-code": pass.code,
-              "aria-label": siteText("bundles.pass-delete", "Delete pass {code}", { code: pass.code }),
-              "title": siteText("bundles.pass-delete-title", "Delete this pass"),
-            },
-            trashIconEl(),
-          ),
-        ),
-        qr.image,
-      );
-      list.appendChild(card);
-    });
-
-    if (data.totals && data.passes.length > 0) {
-      list.appendChild(
-        domEl(
-          "div",
-          { id: "generatedPassesTotals", class: "service-item bundle-row pass-totals" },
-          domEl("div", { class: "bundle-row-line" }, domEl("span", { class: "pass-code" }, totalsHeading(data.totals))),
-          window.passCard.figuresEl(data.totals, "pass-figures", passCardHelpers),
-        ),
-      );
-    }
-
-    __myPassesNextPageKey = data.nextPageKey || null;
-    loadMore.style.display = __myPassesNextPageKey ? "block" : "none";
-
-    updatePassSelection();
-
-    if (!append) focusNewlyGeneratedPass();
-  } catch (err) {
-    console.warn("Failed to fetch my generated passes:", err);
-  }
-}
-
-// Copy link click handler for generated passes
-document.addEventListener("click", async (e) => {
-  const btn = e.target.closest(".pass-copy-link");
-  if (!btn) return;
-  const url = btn.getAttribute("data-pass-url");
-  try {
-    await navigator.clipboard.writeText(url);
-    btn.textContent = siteText("bundles.pass-copied", "Copied!");
-    setTimeout(() => {
-      btn.textContent = siteText("bundles.pass-copy-link", "Copy Link");
-    }, 2000);
-  } catch {}
-});
-
-// Release a pass held for review: the operator lets it run for another thousand uses
-const RELEASE_RAISE_BY = 1000;
-document.addEventListener("click", async (e) => {
-  const btn = e.target.closest(".pass-release");
-  if (!btn) return;
-  btn.disabled = true;
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/pass/release", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code: btn.getAttribute("data-pass-code"), raiseBy: RELEASE_RAISE_BY }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    showStatus(siteText("bundles.pass-released", "Pass {code} released", { code: btn.getAttribute("data-pass-code") }), "success");
-    fetchMyGeneratedPasses(false);
-  } catch (err) {
-    btn.disabled = false;
-    showStatus(siteText("bundles.pass-not-released", "The pass was not released ({message})", { message: err.message }), "error");
-  }
-});
-
-// Delete generated passes: one by its trash button, or every ticked pass, each after an in-page confirm.
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-function trashIconEl() {
-  const svg = document.createElementNS(SVG_NS, "svg");
-  for (const [name, value] of Object.entries({
-    "width": "18",
-    "height": "18",
-    "viewBox": "0 0 24 24",
-    "fill": "none",
-    "stroke": "currentColor",
-    "stroke-width": "2",
-    "stroke-linecap": "round",
-    "stroke-linejoin": "round",
-    "aria-hidden": "true",
-    "focusable": "false",
-  })) {
-    svg.setAttribute(name, value);
-  }
-  for (const d of ["M3 6h18", "M8 6V4h8v2", "M19 6l-1 14H6L5 6", "M10 11v6", "M14 11v6"]) {
-    const path = document.createElementNS(SVG_NS, "path");
-    path.setAttribute("d", d);
-    svg.appendChild(path);
-  }
-  return svg;
-}
-
-const passCheckboxes = () => Array.from(document.querySelectorAll("#generatedPassesList .pass-select"));
-
-function updatePassSelection() {
-  const boxes = passCheckboxes();
-  const ticked = boxes.filter((box) => box.checked);
-  const selectAll = document.getElementById("selectAllPasses");
-  const deleteSelected = document.getElementById("deleteSelectedPassesBtn");
-  if (!selectAll || !deleteSelected) return;
-  selectAll.checked = boxes.length > 0 && ticked.length === boxes.length;
-  selectAll.indeterminate = ticked.length > 0 && ticked.length < boxes.length;
-  deleteSelected.disabled = ticked.length === 0;
-  deleteSelected.textContent =
-    ticked.length > 0
-      ? siteText("bundles.delete-selected-count", "Delete selected ({count})", { count: ticked.length })
-      : siteText("bundles.delete-selected-d2ab5d", "Delete selected");
-}
-
-function showPassDeleteConfirm(codes, anchor, placement) {
-  document.getElementById("passDeleteConfirm")?.remove();
-  const one = codes.length === 1;
-  const panel = domEl(
-    "div",
-    {
-      "id": "passDeleteConfirm",
-      "class": "pass-delete-confirm",
-      "role": "group",
-      "aria-label": one
-        ? siteText("bundles.pass-delete-confirm-one-label", "Confirm delete of pass {code}", { code: codes[0] })
-        : siteText("bundles.pass-delete-confirm-many-label", "Confirm delete of {count} passes", { count: codes.length }),
-    },
-    domEl(
-      "p",
-      { class: "pass-delete-confirm-text" },
-      one
-        ? siteText(
-            "bundles.pass-delete-confirm-one",
-            "Delete pass {code}? The link stops working at once. Their figures stay in your totals.",
-            {
-              code: codes[0],
-            },
-          )
-        : siteText(
-            "bundles.pass-delete-confirm-many",
-            "Delete {count} passes? The links stop working at once. Their figures stay in your totals.",
-            { count: codes.length },
-          ),
-    ),
-    domEl(
-      "div",
-      { class: "bundle-row-line" },
-      domEl(
-        "button",
-        { "type": "button", "class": "btn btn-small btn-danger-outline pass-delete-confirm-yes", "data-pass-codes": codes.join(",") },
-        siteText("bundles.pass-delete-yes", "Yes, delete"),
-      ),
-      domEl(
-        "button",
-        { type: "button", class: "btn btn-small btn-secondary pass-delete-confirm-keep" },
-        siteText("bundles.affiliate-withdraw-keep", "Keep"),
-      ),
-    ),
-  );
-  anchor.insertAdjacentElement(placement, panel);
-  panel.querySelector(".pass-delete-confirm-yes").focus();
-}
-
-async function deletePasses(codes) {
-  const yes = document.querySelector(".pass-delete-confirm-yes");
-  if (yes) yes.disabled = true;
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/pass/delete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ codes }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.json();
-    const results = body.results || [];
-    const deleted = results.filter((result) => result.status === "deleted").length;
-    const skipped = results.length - deleted;
-    const deletedText =
-      deleted === 1
-        ? siteText("bundles.deleted-one", "Deleted 1 pass")
-        : siteText("bundles.deleted-many", "Deleted {count} passes", { count: deleted });
-    const skippedText =
-      skipped > 0 ? siteText("bundles.deleted-skipped", ", {count} not deleted (already deleted or not yours)", { count: skipped }) : "";
-    showStatus(`${deletedText}${skippedText}`, deleted > 0 ? "success" : "warning");
-    document.getElementById("passDeleteConfirm")?.remove();
-    await fetchMyGeneratedPasses(false);
-  } catch (err) {
-    if (yes) yes.disabled = false;
-    showStatus(siteText("bundles.passes-not-deleted", "The passes were not deleted ({message})", { message: err.message }), "error");
-  }
-}
-
-document.addEventListener("click", (e) => {
-  const trash = e.target.closest(".pass-delete");
-  if (trash) {
-    showPassDeleteConfirm([trash.getAttribute("data-delete-code")], trash.closest(".bundle-row"), "beforeend");
-    return;
-  }
-  if (e.target.closest("#deleteSelectedPassesBtn")) {
-    const codes = passCheckboxes()
-      .filter((box) => box.checked)
-      .map((box) => box.getAttribute("data-select-code"));
-    if (codes.length > 0) showPassDeleteConfirm(codes, document.getElementById("generatedPassesToolbar"), "afterend");
-    return;
-  }
-  if (e.target.closest(".pass-delete-confirm-keep")) {
-    document.getElementById("passDeleteConfirm")?.remove();
-    return;
-  }
-  const yes = e.target.closest(".pass-delete-confirm-yes");
-  if (yes) deletePasses(yes.getAttribute("data-pass-codes").split(","));
-});
-
-document.addEventListener("change", (e) => {
-  if (e.target.id === "selectAllPasses") {
-    for (const box of passCheckboxes()) box.checked = e.target.checked;
-    updatePassSelection();
-  } else if (e.target.closest(".pass-select")) {
-    updatePassSelection();
-  }
-});
-
-// Affiliates: a signed-in user applies through Stripe Connect onboarding
-const AFFILIATE_APPLY_TEXT = {
-  none: () => ({
-    text: siteText("bundles.apply-none", "You have not applied."),
-    button: siteText("bundles.apply-button", "Apply with Stripe"),
-  }),
-  started: () => ({
-    text: siteText("bundles.apply-started", "Your application is started. Finish the Stripe steps to send it."),
-    button: siteText("bundles.apply-continue", "Continue with Stripe"),
-  }),
-  submitted: () => ({
-    text: siteText("bundles.apply-submitted", "Stripe has your details. We review the application and tell you our decision by email."),
-    button: null,
-  }),
-  approved: () => ({ text: siteText("bundles.apply-approved", "You are an approved affiliate."), button: null }),
-  ended: () => ({ text: siteText("bundles.apply-ended", "This affiliate has ended."), button: null }),
-};
-
-function affiliateApplyView(application) {
-  if (application.state === "approved") return AFFILIATE_APPLY_TEXT.approved();
-  if (application.state === "ended") return AFFILIATE_APPLY_TEXT.ended();
-  if (application.state === "applied") {
-    return application.detailsSubmitted ? AFFILIATE_APPLY_TEXT.submitted() : AFFILIATE_APPLY_TEXT.started();
-  }
-  return AFFILIATE_APPLY_TEXT.none();
-}
-
-function renderAffiliateApplyState() {
-  const view = affiliateApplyView(__affiliateApplication);
-  document.getElementById("affiliateApplyState").textContent = view.text;
-  const button = document.getElementById("affiliateApplyBtn");
-  button.hidden = !view.button;
-  if (view.button) button.textContent = view.button;
-}
-
-async function initAffiliateApplySection() {
-  if (!getIdToken()) return;
-  const stateEl = document.getElementById("affiliateApplyState");
-  document.getElementById("affiliateApplySection").hidden = false;
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/affiliate/application");
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    __affiliateApplication = await res.json();
-    renderAffiliateApplyState();
-    renderCurrentBundles();
-  } catch (err) {
-    stateEl.textContent = siteText("bundles.apply-read-failed", "Your application could not be read ({message}). Reload the page.", {
-      message: err.message,
-    });
-  }
-}
-
-document.getElementById("affiliateApplyBtn")?.addEventListener("click", async () => {
-  const button = document.getElementById("affiliateApplyBtn");
-  button.disabled = true;
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/affiliate/application", { method: "POST" });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body.message || `HTTP ${res.status}`);
-    if (typeof body.url !== "string" || !body.url.startsWith("https://")) throw new Error("Stripe sent no onboarding link");
-    window.location.assign(body.url);
-  } catch (err) {
-    showStatus(siteText("bundles.apply-not-started", "The application was not started ({message})", { message: err.message }), "error");
-    button.disabled = false;
-  }
-});
-
-// Affiliates: an operator sets the tier and state of a referrer
-async function initAffiliateSection() {
-  if (!getIdToken()) return;
-  const viewer = await (await import("/lib/services/viewer-settings.js")).fetchViewer();
-  const bundleResponse = await (await import("/lib/services/viewer-settings.js")).fetchBundleResponse();
-  const viewerIsOperator =
-    viewer.operatorFeatures && (bundleResponse?.bundles ?? []).some((bundle) => bundle.bundleId === "operator" && bundle.allocated);
-  if (!viewerIsOperator) return;
-  document.getElementById("affiliateSection").hidden = false;
-}
-
-function showAffiliate(affiliate) {
-  document.getElementById("affiliateTier").value = affiliate.tier;
-  document.getElementById("affiliateState").value = affiliate.state;
-  document.getElementById("affiliateResult").textContent =
-    siteText("bundles.affiliate-tier-state", "Tier {tier}, state {state}", { tier: affiliate.tier, state: affiliate.state }) +
-    (affiliate.approvedAt ? siteText("bundles.affiliate-approved-at", ", approved {date}", { date: affiliate.approvedAt }) : "") +
-    (affiliate.hasConnectAccount
-      ? (affiliate.detailsSubmitted
-          ? siteText("bundles.affiliate-details-submitted", ", Stripe details submitted")
-          : siteText("bundles.affiliate-details-not-submitted", ", Stripe details not submitted")) +
-        (affiliate.transfersActive
-          ? siteText("bundles.affiliate-transfers-active", ", transfers active")
-          : siteText("bundles.affiliate-transfers-not-active", ", transfers not active"))
-      : siteText("bundles.affiliate-no-stripe", ", no Stripe account"));
-}
-
-document.getElementById("affiliateLookupBtn")?.addEventListener("click", async () => {
-  const referrerHash = document.getElementById("affiliateReferrerHash").value.trim();
-  const result = document.getElementById("affiliateResult");
-  try {
-    const res = await window.fetchWithIdToken(`/api/v1/affiliate?referrerHash=${encodeURIComponent(referrerHash)}`);
-    if (res.status === 404) {
-      result.textContent = siteText("bundles.affiliate-none-for-referrer", "No affiliate for that referrer");
-      return;
-    }
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    showAffiliate(await res.json());
-  } catch (err) {
-    result.textContent = siteText("bundles.affiliate-lookup-failed", "The lookup failed ({message})", { message: err.message });
-  }
-});
-
-document.getElementById("affiliateSaveBtn")?.addEventListener("click", async () => {
-  const saveButton = document.getElementById("affiliateSaveBtn");
-  const referrerHash = document.getElementById("affiliateReferrerHash").value.trim();
-  const tier = document.getElementById("affiliateTier").value;
-  const state = document.getElementById("affiliateState").value;
-  saveButton.disabled = true;
-  try {
-    const res = await window.fetchWithIdToken("/api/v1/affiliate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ referrerHash, tier, state }),
-    });
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.message || `HTTP ${res.status}`);
-    }
-    showAffiliate(await res.json());
-    showStatus(siteText("bundles.affiliate-saved", "Affiliate saved"), "success");
-  } catch (err) {
-    showStatus(siteText("bundles.affiliate-not-saved", "The affiliate was not saved ({message})", { message: err.message }), "error");
-  } finally {
-    saveButton.disabled = false;
-  }
-});
-
-// Load more button
-document.getElementById("loadMorePassesBtn")?.addEventListener("click", () => {
-  fetchMyGeneratedPasses(true);
-});
-
 // Read the held bundles again, past every cache, and draw the page from them.
 async function refreshBundles() {
   invalidate("/api/v1/bundle");
@@ -1931,6 +1236,34 @@ async function refreshBundles() {
   window.dispatchEvent(new CustomEvent("bundle-changed"));
 }
 
+// What the account holds in a list of bundles, as one text to compare with a later list.
+function holdingsText(bundles) {
+  return JSON.stringify(
+    bundles
+      .filter((b) => b.allocated && b.bundleId !== "operator" && !isEndedSubscription(b))
+      .map((b) => [b.bundleId, b.tokensGranted, b.tokensRemaining, b.expiry]),
+  );
+}
+
+// Stripe's notice of a payment can come after the page has read the bundles. The page looks again after each of these
+// waits, three minutes in all, and stops when what the account holds has changed. A failed read says nothing.
+const PAID_BUNDLE_WAITS_MS = [3000, 3000, 6000, 12000, 24000, 48000, 84000];
+
+async function lookForPaidBundle([wait, ...laterWaits] = PAID_BUNDLE_WAITS_MS) {
+  if (wait === undefined) return;
+  await new Promise((resolve) => setTimeout(resolve, wait));
+  try {
+    const response = await window.fetchWithIdToken("/api/v1/bundle", {});
+    if (response.ok && holdingsText((await response.json()).bundles || []) !== holdingsText(__fullBundleData)) {
+      await refreshBundles();
+      return;
+    }
+  } catch (err) {
+    console.warn("Could not look for the paid bundle:", err);
+  }
+  await lookForPaidBundle(laterWaits);
+}
+
 // --- page init
 try {
   sessionStorage.removeItem("currentActivity");
@@ -1942,9 +1275,8 @@ function initPage() {
   if (passForward) return;
   checkAuthStatus();
   initFeedbackEngagementSection();
-  fetchMyGeneratedPasses(false);
-  initAffiliateSection();
-  initAffiliateApplySection();
+  passesSection.load(false);
+  affiliateSections.load();
 
   // Handle checkout result from Stripe redirect
   const urlParams = new URLSearchParams(window.location.search);
@@ -1978,8 +1310,7 @@ function initPage() {
       })();
     }
 
-    // First attempt immediately, then retry after 3s if bundle not yet granted by webhook
-    refreshBundles().then(() => setTimeout(refreshBundles, 3000));
+    refreshBundles().then(() => lookForPaidBundle());
   } else if (checkoutResult === "canceled") {
     showStatus(
       siteText("bundles.checkout-canceled", "The checkout was cancelled, and nothing was charged. You can try again when you're ready."),

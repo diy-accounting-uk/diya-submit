@@ -6,7 +6,7 @@
 // - **Does:** The affiliateApplicationPost.js ingestHandler creates a UK Connect account for the caller on first use and stores its id on the affiliate item with the state applied. It answers a new Stripe-hosted onboarding link for the caller only. It refuses an approved or ended affiliate with 409. A body of `{"action":"withdraw"}` ends an approved affiliate that configuration does not set, and refuses any other caller with 409. A synthetic test user gets a Stripe test-mode account.
 // - **Run:** `POST /api/v1/affiliate/application`
 // - **Entry:** `app/functions/account/affiliateApplicationPost.js:ingestHandler`
-// - **Files:** app/functions/account/affiliateApplicationPost.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationPost.test.js, app/test-support/stripeSimulator.js, web/public/bundles.page.js
+// - **Files:** app/functions/account/affiliateApplicationPost.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateApplicationPost.test.js, app/test-support/stripeSimulator.js, web/public/lib/affiliate-programme.js
 // - **Keywords:** affiliate, apply, application, stripe connect, onboarding, account link, kyc
 // - **Related:** BILL-48, BILL-49, BILL-53
 // @end-capability

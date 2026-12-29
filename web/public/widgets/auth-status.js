@@ -178,7 +178,7 @@
     fetchAndDisplayTokens();
   }
 
-  // A page that changes the balance (a bundle request, a generated pass) announces it here.
+  // A page that changes the balance (a bundle granted or removed, a filing, a generated pass) announces it here.
   window.addEventListener("bundle-changed", onRefreshTokenBalance);
   window.addEventListener("token-balance-changed", onRefreshTokenBalance);
 
@@ -427,12 +427,6 @@
       initialize: initializeAuthStatus,
       refreshTokens: fetchAndDisplayTokens,
     };
-
-    // Refresh token display when bundles change (e.g. after grant/revoke on bundles.html)
-    window.addEventListener("bundle-changed", function () {
-      if (window.requestCache) window.requestCache.invalidate("/api/v1/bundle");
-      fetchAndDisplayTokens();
-    });
   }
 
   // Auto-initialize if DOM is already loaded, otherwise wait for it

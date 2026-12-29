@@ -377,7 +377,7 @@
       };
       let retry = true;
       try {
-        const response = await post(routes.acknowledge, body);
+        const response = await post(routes.acknowledge, body, { pollInBackground: true });
         if (response.status === 204) {
           markAcknowledged(kind, draft.key, report.reportId);
           return;

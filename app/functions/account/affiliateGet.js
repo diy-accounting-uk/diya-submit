@@ -6,7 +6,7 @@
 // - **Does:** The affiliateGet.js ingestHandler reads the affiliate item of the referrer hash in the query, for an operator only. While the item holds a Connect account and the state is applied, or approved with transfers not yet active, it reads the account from Stripe first and stores the result. It answers the tier, the state, the times and the Connect flags, or 404 when the referrer has no affiliate item.
 // - **Run:** `GET /api/v1/affiliate?referrerHash=<hash>`
 // - **Entry:** `app/functions/account/affiliateGet.js:ingestHandler`
-// - **Files:** app/functions/account/affiliateGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateGet.test.js, web/public/bundles.page.js
+// - **Files:** app/functions/account/affiliateGet.js, app/services/affiliateConnect.js, app/unit-tests/functions/affiliateGet.test.js, web/public/lib/affiliate-programme.js
 // - **Keywords:** affiliate, tier, state, referrer, operator
 // - **Related:** BILL-46, BILL-48
 // @end-capability

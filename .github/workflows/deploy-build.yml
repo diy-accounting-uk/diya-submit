@@ -72,6 +72,7 @@ jobs:
   mvn-package:
     name: 'maven package'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write
@@ -104,6 +105,7 @@ jobs:
     name: 'docker build'
     if: ${{ inputs.skip-deploy-check-result == 'success' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ inputs.github-environment }}
     permissions:
       id-token: write
@@ -146,6 +148,7 @@ jobs:
   validate-secrets:
     name: 'validate required secrets'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ inputs.github-environment }}
     permissions:
       id-token: write
@@ -281,6 +284,7 @@ jobs:
     needs:
       - docker-build
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     environment: ${{ inputs.github-environment }}
     permissions:
       id-token: write
@@ -393,6 +397,7 @@ jobs:
     needs:
       - docker-build
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     environment: ${{ inputs.github-environment }}
     permissions:
       id-token: write
@@ -508,6 +513,7 @@ jobs:
       - validate-secrets
       - push-images
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:

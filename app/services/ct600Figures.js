@@ -32,11 +32,17 @@ const WORKING_SHEET_TOLERANCE_POUNDS = 5;
 
 const DAY_MS = 86_400_000;
 
+/**
+ * An answer that Submit does not file. The message is the sentence that the API answers with. The code names that sentence, and
+ * the values are the figures and dates in it, so that a page can say the same in the reader's language.
+ */
 export class Ct600RefusedError extends Error {
-  constructor(message, field) {
+  constructor(message, field, { code, values } = {}) {
     super(message);
     this.name = "Ct600RefusedError";
     this.field = field;
+    this.code = code;
+    this.values = values;
   }
 }
 
@@ -69,8 +75,12 @@ export function annualInvestmentAllowanceMaximum(periodStart, periodEnd) {
  * Each financial year's small profits and marginal relief limits, scaled to the accounting period
  * (CTA 2010 section 18D(4)). The apportioning code multiplies a year's limits by that year's share
  * of the period, so the limits here carry the period's days over the larger of the financial year's
- * days and the period's days: a period of 90 days gets 90/365 of each limit, and a period of 12
- * months or more keeps the full limits. This is HMRC's marginal relief calculator's ratio.
+ * days and the period's days: a period of 90 days gets 90/365 of each limit, and one of 366 days
+ * keeps the full limits. Section 18D(4) reduces the limits only for a period of less than 12 months,
+ * but HMRC's marginal relief calculator applies the ratio to a 12-month period of 365 days too, for
+ * the part in a financial year of 366 days. For 1 January to 31 December 2023 and profits of 80,000
+ * it gives relief of 1,913.51, which is 3/200 of 250,000 x 275/366 less 80,000 x 275/365. The full
+ * limit would give 1,921.23. A return follows the calculator, so that HMRC's figure and box 435 agree.
  */
 function limitsScaledToPeriod(perYear, years, totalDays) {
   return perYear.map((rates, index) => {
@@ -146,6 +156,15 @@ const WHOLE_POUND_FIELDS = [
 // Whole pounds of either sign: a loss on assets sold is above zero and a profit below it.
 const SIGNED_WHOLE_POUND_FIELDS = [["lossOnAssetsSold", "Adjustments, loss or profit on assets sold"]];
 
+// The yes or no answers on the losses, with the question a message uses.
+const LOSS_ANSWERS = [
+  ["lossOutsideUk", "Whether the trade is carried on wholly outside the UK"],
+  ["lossBroughtForwardSinceApril2017", "Whether the period that made the loss in box 285 began on or after 1 April 2017"],
+  ["lossBroughtForwardOutsideUk", "Whether the trade was carried on wholly outside the UK in the period that made the loss in box 285"],
+  ["priorPeriodTradeCarriedOn", "Whether the company carried on the trade in the previous period"],
+  ["priorPeriodTradeInUk", "Whether any of the trade was carried on in the UK in the previous period"],
+];
+
 const PENCE_FIELDS = [
   ["incomeTaxDeducted", "Income Tax deducted from gross income (box 515)"],
   ["taxAlreadyPaid", "Tax already paid and not repaid (box 595)"],
@@ -170,7 +189,14 @@ function otherPagesProblem(figures, problem) {
     "otherPagesNeeded",
     "A supplementary page other than CT600A, or a claim, election or statement sent as a PDF, is not filed here",
     true,
+    { code: "other-pages" },
   );
+}
+
+function lossAnswerProblems(figures, problem) {
+  for (const [field, label] of LOSS_ANSWERS) {
+    if (figures[field] !== undefined && typeof figures[field] !== "boolean") problem(field, `${label} must be yes or no`);
+  }
 }
 
 function wholePoundProblems(figures, problem) {
@@ -193,7 +219,7 @@ function wholePoundProblems(figures, problem) {
  */
 function figureProblems(figures, { today } = {}) {
   const problems = [];
-  const problem = (field, message, refusal = false) => problems.push({ field, message, refusal });
+  const problem = (field, message, refusal = false, words = {}) => problems.push({ field, message, refusal, ...words });
 
   if (!/^\d{10}$/.test(figures.utr || "")) problem("utr", "The UTR must be 10 digits");
   if (!/^[A-Z0-9]{2,8}$/.test(figures.companyNumber || ""))
@@ -201,7 +227,10 @@ function figureProblems(figures, { today } = {}) {
   if (!validText(figures.companyName)) problem("companyName", "The company name is required (at least 2 characters)");
   const companyType = numberOrZero(figures.companyType);
   if (companyType !== 0) {
-    problem("companyType", `Company type ${companyType} is not filed here; only type 0 (none of the listed types) is`, true);
+    problem("companyType", `Company type ${companyType} is not filed here; only type 0 (none of the listed types) is`, true, {
+      code: "company-type",
+      values: { type: companyType },
+    });
   }
   otherPagesProblem(figures, problem);
   const associated = numberOrZero(figures.associatedCompanies);
@@ -218,6 +247,7 @@ function figureProblems(figures, { today } = {}) {
         "period",
         `The return period starts ${figures.periodStart}; CT600 Version 3 covers periods starting on or after ${EARLIEST_PERIOD_START}`,
         true,
+        { code: "period-before-version-3", values: { start: figures.periodStart, earliest: EARLIEST_PERIOD_START } },
       );
     }
     if (figures.periodEnd > lastDayOfTwelveMonths(figures.periodStart)) {
@@ -225,6 +255,7 @@ function figureProblems(figures, { today } = {}) {
         "period",
         `The return period ${figures.periodStart} to ${figures.periodEnd} is longer than 12 months; a long period of account files two returns`,
         true,
+        { code: "period-over-12-months", values: { start: figures.periodStart, end: figures.periodEnd } },
       );
     }
     if (today && figures.periodEnd >= today) problem("period", "The period must end before today");
@@ -234,7 +265,7 @@ function figureProblems(figures, { today } = {}) {
   if (!current || !Number.isFinite(current.turnover) || !Number.isFinite(current.profitBeforeTax)) {
     problem("profitAndLoss", "The profit and loss account needs turnover and profit before tax");
   } else if (current.turnover < 0) {
-    problem("profitAndLoss", "The turnover is negative", true);
+    problem("profitAndLoss", "The turnover is negative", true, { code: "negative-turnover" });
   }
   const prior = figures.profitAndLoss?.prior;
   if (prior !== undefined && (!Number.isFinite(prior.turnover) || !Number.isFinite(prior.profitBeforeTax))) {
@@ -267,6 +298,10 @@ function figureProblems(figures, { today } = {}) {
         "annualInvestmentAllowance",
         `The annual investment allowance of a ${daysInclusive(figures.periodStart, figures.periodEnd)}-day period can be ${maximum.toLocaleString("en-GB")} at most.`,
         true,
+        {
+          code: "annual-investment-allowance",
+          values: { days: daysInclusive(figures.periodStart, figures.periodEnd), most: maximum.toLocaleString("en-GB") },
+        },
       );
     }
   }
@@ -286,9 +321,7 @@ function figureProblems(figures, { today } = {}) {
   if (figures.priorPeriodStart !== undefined && !isIsoDate(figures.priorPeriodStart)) {
     problem("priorPeriodStart", "The first day of the previous period must be a date (YYYY-MM-DD)");
   }
-  if (figures.lossOutsideUk !== undefined && typeof figures.lossOutsideUk !== "boolean") {
-    problem("lossOutsideUk", "Whether the trade is carried on wholly outside the UK must be yes or no");
-  }
+  lossAnswerProblems(figures, problem);
   for (const [field, label] of PENCE_FIELDS) {
     const value = numberOrZero(figures[field]);
     if (!Number.isFinite(value) || value < 0 || Math.abs(value * 100 - Math.round(value * 100)) > 1e-6) {
@@ -504,7 +537,9 @@ function capitalAllowanceFigures({ annualInvestmentAllowance, mainPool, specialR
  */
 export function ct600FiguresFromResults(results, smallCompanyAccounts, companyTax) {
   if (!results.CT600 || !companyTax) {
-    throw new Ct600RefusedError("The book carries no CT600 sheet; only a Company (ltd) book files a Company Tax Return");
+    throw new Ct600RefusedError("The book carries no CT600 sheet; only a Company (ltd) book files a Company Tax Return", undefined, {
+      code: "book-without-ct600",
+    });
   }
   const { accountingPeriods: periods } = companyTax;
   const interestReceived = sumOf(periods, ({ profits }) => profits.interestReceived);
@@ -512,6 +547,7 @@ export function ct600FiguresFromResults(results, smallCompanyAccounts, companyTa
     throw new Ct600RefusedError(
       "The book has net non-trading loan relationship debits; those boxes have no diya-gl cell yet",
       "nonTradingLoanRelationshipCredits",
+      { code: "book-loan-relationship-debits" },
     );
   }
   const unbalanced = unbalancedPublishedBalanceSheet(results.PubBalSht);
@@ -573,7 +609,7 @@ export function ct600FiguresFromResults(results, smallCompanyAccounts, companyTa
  * @param {object} [options]
  * @param {string} [options.today] - ISO date; the period must end before it
  * @param {Record<number, object>} [options.taxDataByYear] - parsed ltd-<FY>.toml files by financial year
- * @returns {Array<{field: string, message: string, refusal: boolean}>} empty when the figures stand
+ * @returns {Array<{field: string, message: string, refusal: boolean, code?: string, values?: object}>} empty when the figures stand
  */
 export function validateCt600Figures(figures, { today, taxDataByYear } = {}) {
   const problems = figureProblems(figures, { today });
@@ -582,7 +618,7 @@ export function validateCt600Figures(figures, { today, taxDataByYear } = {}) {
     deriveCt600FromFigures(figures, taxDataByYear, { today });
   } catch (error) {
     if (!(error instanceof Ct600RefusedError)) throw error;
-    problems.push({ field: error.field ?? "figures", message: error.message, refusal: true });
+    problems.push({ field: error.field ?? "figures", message: error.message, refusal: true, code: error.code, values: error.values });
   }
   return problems;
 }
@@ -591,8 +627,43 @@ function workedEntry(sources, rule) {
   return rule ? { sources, rule } : { sources };
 }
 
-function refuseLoss(message, field) {
-  throw new Ct600RefusedError(message, field);
+function refuseLoss(message, field, words) {
+  throw new Ct600RefusedError(message, field, words);
+}
+
+/**
+ * Box 285 takes a loss brought forward that section 45A covers. Both of its tests here look at the period that made the
+ * loss, and not at the period of the return.
+ */
+function checkLossPeriodOfBox285({ lossBroughtForwardSinceApril2017, lossBroughtForwardOutsideUk }) {
+  if (lossBroughtForwardSinceApril2017 === undefined) {
+    refuseLoss(
+      "Losses in box 285 need the answer to lossBroughtForwardSinceApril2017: did the period that made the loss begin on or after 1 April 2017?",
+      "lossBroughtForwardSinceApril2017",
+      { code: "loss-since-april-2017-needed" },
+    );
+  }
+  if (!lossBroughtForwardSinceApril2017) {
+    refuseLoss(
+      "A loss of a period that began before 1 April 2017 goes against the profits of the same trade alone, and not in box 285 against total profits (Corporation Tax Act 2010, sections 45 and 45A(1))",
+      "lossesBroughtForwardAgainstTotalProfits",
+      { code: "loss-before-april-2017" },
+    );
+  }
+  if (lossBroughtForwardOutsideUk === undefined) {
+    refuseLoss(
+      "Losses in box 285 need the answer to lossBroughtForwardOutsideUk: was the trade carried on wholly outside the UK in the period that made the loss?",
+      "lossBroughtForwardOutsideUk",
+      { code: "loss-brought-forward-outside-uk-needed" },
+    );
+  }
+  if (lossBroughtForwardOutsideUk) {
+    refuseLoss(
+      "A loss of a period in which the trade was carried on wholly outside the United Kingdom goes against the profits of that trade alone, and not in box 285 against total profits (Corporation Tax Act 2010, sections 45A(3) and 45B)",
+      "lossesBroughtForwardAgainstTotalProfits",
+      { code: "loss-brought-forward-outside-uk" },
+    );
+  }
 }
 
 /**
@@ -610,18 +681,21 @@ function workLosses({ figures, tradingLoss, profitsBeforeOtherDeductions, losses
     refuseLoss(
       "A company whose trade is carried on wholly outside the United Kingdom cannot claim its trading loss against the total profits of this period or of an earlier one (Corporation Tax Act 2010, section 37(5))",
       "lossOutsideUk",
+      { code: "loss-claim-outside-uk" },
     );
   }
   if (usedAgainstTotalProfits > tradingLoss) {
     refuseLoss(
       `The loss set against this period's total profits ${usedAgainstTotalProfits} is more than the trading loss of the period ${tradingLoss}`,
       "lossAgainstTotalProfits",
+      { code: "loss-claim-above-loss", values: { claimed: usedAgainstTotalProfits, loss: tradingLoss } },
     );
   }
   if (usedAgainstTotalProfits > profitsBeforeOtherDeductions) {
     refuseLoss(
       `The loss set against this period's total profits ${usedAgainstTotalProfits} is more than the profits of the period ${profitsBeforeOtherDeductions}`,
       "lossAgainstTotalProfits",
+      { code: "loss-claim-above-profits", values: { claimed: usedAgainstTotalProfits, profits: profitsBeforeOtherDeductions } },
     );
   }
   // CTA 2010 s.37(3) and (4) deduct the loss itself, as far as the profits go; s.45A(5) lets a claim name a part, for
@@ -630,6 +704,7 @@ function workLosses({ figures, tradingLoss, profitsBeforeOtherDeductions, losses
     refuseLoss(
       `A claim against this period's total profits takes as much of the trading loss as those profits allow, ${claimableAgainstTotalProfits}, and not a part of it, ${usedAgainstTotalProfits} (Corporation Tax Act 2010, section 37)`,
       "lossAgainstTotalProfits",
+      { code: "loss-claim-in-part", values: { allowed: claimableAgainstTotalProfits, claimed: usedAgainstTotalProfits } },
     );
   }
   // Section 37(4) deducts from an earlier period only the loss that a later one cannot take.
@@ -637,30 +712,32 @@ function workLosses({ figures, tradingLoss, profitsBeforeOtherDeductions, losses
     refuseLoss(
       `A trading loss is set against this period's total profits, ${claimableAgainstTotalProfits}, before any of it is carried back (Corporation Tax Act 2010, section 37)`,
       "lossAgainstTotalProfits",
-    );
-  }
-  if (isOutsideUk && broughtForwardAgainstTotalProfits > 0) {
-    refuseLoss(
-      "The losses brought forward of a trade carried on wholly outside the United Kingdom go against the profits of that trade alone, and not in box 285 against total profits (Corporation Tax Act 2010, sections 45A(3) and 45B)",
-      "lossesBroughtForwardAgainstTotalProfits",
+      { code: "loss-claim-before-carry-back", values: { allowed: claimableAgainstTotalProfits } },
     );
   }
   if (broughtForwardAgainstTotalProfits > broughtForwardPool) {
     refuseLoss(
       `Losses brought forward claimed against total profits ${broughtForwardAgainstTotalProfits} are more than the ${broughtForwardPool} the trading profit leaves unused`,
       "lossesBroughtForwardAgainstTotalProfits",
+      { code: "brought-forward-above-pool", values: { claimed: broughtForwardAgainstTotalProfits, unused: broughtForwardPool } },
     );
   }
   if (usedAgainstTotalProfits + broughtForwardAgainstTotalProfits > profitsBeforeOtherDeductions) {
     refuseLoss(
       `Losses claimed against total profits ${usedAgainstTotalProfits + broughtForwardAgainstTotalProfits} are more than the profits of the period ${profitsBeforeOtherDeductions}`,
       "lossesBroughtForwardAgainstTotalProfits",
+      {
+        code: "loss-claims-above-profits",
+        values: { claimed: usedAgainstTotalProfits + broughtForwardAgainstTotalProfits, profits: profitsBeforeOtherDeductions },
+      },
     );
   }
+  if (broughtForwardAgainstTotalProfits > 0) checkLossPeriodOfBox285(figures);
   if (carriedBack > tradingLoss - usedAgainstTotalProfits) {
     refuseLoss(
       `The loss carried back ${carriedBack} is more than the trading loss left after the claim against total profits, ${tradingLoss - usedAgainstTotalProfits}`,
       "lossCarriedBack",
+      { code: "carry-back-above-loss-left", values: { carried: carriedBack, left: tradingLoss - usedAgainstTotalProfits } },
     );
   }
   const claimableAgainstPreviousPeriod = isOutsideUk
@@ -707,18 +784,56 @@ function previousPeriodOf({ periodStart, priorPeriodStart }) {
   const earliest = twelveMonthsBefore.toISOString().slice(0, 10);
   const end = addDays(periodStart, -1);
   if (priorPeriodStart === undefined) {
-    refuseLoss("A loss carried back needs the first day of the previous period, box 30 of its return", "priorPeriodStart");
+    refuseLoss("A loss carried back needs the first day of the previous period, box 30 of its return", "priorPeriodStart", {
+      code: "previous-period-start-needed",
+    });
   }
   if (priorPeriodStart > end) {
-    refuseLoss(`The previous period starts on ${priorPeriodStart}, after its last day, ${end}`, "priorPeriodStart");
+    refuseLoss(`The previous period starts on ${priorPeriodStart}, after its last day, ${end}`, "priorPeriodStart", {
+      code: "previous-period-start-late",
+      values: { start: priorPeriodStart, end },
+    });
   }
   if (priorPeriodStart < earliest) {
     refuseLoss(
       `The previous period cannot start before ${earliest}, because a Company Tax Return covers 12 months at most. Enter the first day of the last return before this one`,
       "priorPeriodStart",
+      { code: "previous-period-start-early", values: { earliest } },
     );
   }
   return { start: priorPeriodStart, end, isShorterThanTwelveMonths: priorPeriodStart > earliest };
+}
+
+// Section 37(6) lets a loss go back only to a period in which the company carried on the trade, and not wholly outside the UK.
+function checkTradeOfPreviousPeriod({ priorPeriodTradeCarriedOn, priorPeriodTradeInUk }) {
+  if (priorPeriodTradeCarriedOn === undefined) {
+    refuseLoss(
+      "A loss carried back needs the answer to priorPeriodTradeCarriedOn: did the company carry on the trade in the previous period?",
+      "priorPeriodTradeCarriedOn",
+      { code: "previous-period-trade-needed" },
+    );
+  }
+  if (!priorPeriodTradeCarriedOn) {
+    refuseLoss(
+      "A trading loss goes back only to a period in which the company carried on the same trade (Corporation Tax Act 2010, section 37(6)(a)). Untick the claim to carry it back",
+      "priorPeriodTradeCarriedOn",
+      { code: "previous-period-without-trade" },
+    );
+  }
+  if (priorPeriodTradeInUk === undefined) {
+    refuseLoss(
+      "A loss carried back needs the answer to priorPeriodTradeInUk: was any of the trade carried on in the UK in the previous period?",
+      "priorPeriodTradeInUk",
+      { code: "previous-period-trade-in-uk-needed" },
+    );
+  }
+  if (!priorPeriodTradeInUk) {
+    refuseLoss(
+      "A trading loss does not go back to a period in which the trade was carried on wholly outside the United Kingdom (Corporation Tax Act 2010, section 37(6)(b)). Untick the claim to carry it back",
+      "priorPeriodTradeInUk",
+      { code: "previous-period-trade-outside-uk" },
+    );
+  }
 }
 
 /**
@@ -731,24 +846,28 @@ function previousPeriodOf({ periodStart, priorPeriodStart }) {
  */
 function workCarryBack(figures, losses, taxDataByYear) {
   if (losses.carriedBack === 0) return undefined;
+  checkTradeOfPreviousPeriod(figures);
   const priorProfits = numberOrZero(figures.priorPeriodProfitsBeforeDonations);
   const donations = numberOrZero(figures.priorPeriodDonations);
   if (losses.carriedBack > priorProfits) {
     refuseLoss(
       `The loss carried back ${losses.carriedBack} is more than the previous period's profits ${priorProfits}`,
       priorProfits === 0 ? "priorPeriodProfitsBeforeDonations" : "lossCarriedBack",
+      { code: "carry-back-above-previous-profits", values: { carried: losses.carriedBack, profits: priorProfits } },
     );
   }
   if (losses.carriedBack < losses.claimableAgainstPreviousPeriod) {
     refuseLoss(
       `A carry-back takes as much of the trading loss as the previous period's profits allow, ${losses.claimableAgainstPreviousPeriod}, and not a part of it, ${losses.carriedBack} (Corporation Tax Act 2010, section 37)`,
       "lossCarriedBack",
+      { code: "carry-back-in-part", values: { allowed: losses.claimableAgainstPreviousPeriod, carried: losses.carriedBack } },
     );
   }
   if (donations > priorProfits) {
     refuseLoss(
       `The previous period's donations ${donations} are more than its profits before donations ${priorProfits}`,
       "priorPeriodDonations",
+      { code: "previous-donations-above-profits", values: { donations, profits: priorProfits } },
     );
   }
   const previous = previousPeriodOf(figures);
@@ -756,6 +875,7 @@ function workCarryBack(figures, losses, taxDataByYear) {
     refuseLoss(
       "A loss carried back needs the number of associated companies in the previous period, box 326 of its return",
       "priorPeriodAssociatedCompanies",
+      { code: "previous-associated-companies-needed" },
     );
   }
   const priorEnd = utcDate(previous.end);
@@ -768,6 +888,7 @@ function workCarryBack(figures, losses, taxDataByYear) {
       refuseLoss(
         `Submit does not hold the Corporation Tax rates of the financial year ${year}, 1 April ${year} to 31 March ${year + 1}, so it cannot work out the repayment for the previous period. Untick the claim to carry the loss back, file this return, and make that claim in a letter to HMRC`,
         "lossCarriedBack",
+        { code: "previous-period-rates", values: { year, from: year, to: year + 1 } },
       );
     }
   }
@@ -892,7 +1013,7 @@ function repaymentsOf(loans) {
 
 function loansProblems(figures, { today } = {}) {
   const problems = [];
-  const problem = (field, message, refusal = false) => problems.push({ field, message, refusal });
+  const problem = (field, message, refusal = false, words = {}) => problems.push({ field, message, refusal, ...words });
   const loans = figures.loansToParticipators;
   const overdrawn = numberOrZero(figures.directorsLoanOverdrawn);
   const openingOverdrawn = numberOrZero(figures.directorsLoanOpeningOverdrawn);
@@ -975,9 +1096,13 @@ function loansProblems(figures, { today } = {}) {
         "loansToParticipators",
         `The repayment on ${row.date} is on or before the end of the period; the period's own book records it`,
         true,
+        { code: "loan-repaid-in-period", values: { date: row.date } },
       );
     } else if (today && row.date > today) {
-      problem("loansToParticipators", `The repayment on ${row.date} is after today`, true);
+      problem("loansToParticipators", `The repayment on ${row.date} is after today`, true, {
+        code: "loan-repaid-after-today",
+        values: { date: row.date },
+      });
     }
   }
   return problems;
@@ -991,7 +1116,10 @@ function loansProblems(figures, { today } = {}) {
 function section455RateOf(taxDataByYear, year) {
   const rate = taxDataByYear?.[year]?.dividend_tax?.higher_rate;
   if (!Number.isFinite(rate)) {
-    throw new Ct600RefusedError(`No section 455 rate is held for the tax year starting 6 April ${year}`, "loansToParticipators");
+    throw new Ct600RefusedError(`No section 455 rate is held for the tax year starting 6 April ${year}`, "loansToParticipators", {
+      code: "no-section-455-rate",
+      values: { year },
+    });
   }
   return rate;
 }
@@ -1064,7 +1192,7 @@ function workLoansToParticipators(figures, boxes, worked, taxDataByYear, { today
   if (!loans) return { ct600a: undefined, a80Pence: 0 };
   const problems = loansProblems(figures, { today });
   const refusal = problems.find((entry) => entry.refusal);
-  if (refusal) throw new Ct600RefusedError(refusal.message, refusal.field);
+  if (refusal) throw new Ct600RefusedError(refusal.message, refusal.field, refusal);
   if (problems.length > 0) throw new Error(problems[0].message);
 
   const { periodStart, periodEnd } = figures;
@@ -1127,6 +1255,7 @@ function workLoansToParticipators(figures, boxes, worked, taxDataByYear, { today
         throw new Ct600RefusedError(
           `Relief on the repayment of ${row.date} is due on ${due}. Claim it from HMRC after that date.`,
           "loansToParticipators",
+          { code: "loan-relief-not-due", values: { date: row.date, due } },
         );
       }
       partThree.push(row);
@@ -1295,6 +1424,7 @@ function workProfitsAndReliefs(figures, computationLines, boxes, worked) {
     refuseLoss(
       `The loss carried back from the next accounting period ${lossFromLaterPeriod} is more than the profits this period's other claims leave`,
       "lossCarriedBackFromLaterPeriod",
+      { code: "later-loss-above-profits", values: { carried: lossFromLaterPeriod } },
     );
   }
   const claimedAgainstTotalProfits = losses.usedAgainstTotalProfits + lossFromLaterPeriod;
@@ -1342,7 +1472,7 @@ function workProfitsAndReliefs(figures, computationLines, boxes, worked) {
 export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
   const problems = figureProblems(figures);
   const refusal = problems.find((entry) => entry.refusal);
-  if (refusal) throw new Ct600RefusedError(refusal.message, refusal.field);
+  if (refusal) throw new Ct600RefusedError(refusal.message, refusal.field, refusal);
   if (problems.length > 0) throw new Error(problems[0].message);
 
   const { periodStart, periodEnd } = figures;
@@ -1371,6 +1501,10 @@ export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
     throw new Ct600RefusedError(
       `The computation's adjusted trading profit ${computationLines.adjustedProfit} disagrees with the working sheet's ${Math.round(workingSheet.tradingProfit)}`,
       "profitAndLoss",
+      {
+        code: "profit-differs-from-book",
+        values: { computed: computationLines.adjustedProfit, book: Math.round(workingSheet.tradingProfit) },
+      },
     );
   }
 
@@ -1379,6 +1513,7 @@ export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
     throw new Ct600RefusedError(
       `The computation's trading loss ${computedLoss} disagrees with the book's trading loss arising ${Math.round(workingSheet.tradingLoss)}`,
       "profitAndLoss",
+      { code: "loss-differs-from-book", values: { computed: computedLoss, book: Math.round(workingSheet.tradingLoss) } },
     );
   }
 
@@ -1397,7 +1532,11 @@ export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
   if (chargeableProfits > 0) {
     const fileFinancialYear = financialYearNumber(utcDate(periodEnd));
     const taxData = taxDataByYear?.[fileFinancialYear];
-    if (!taxData) throw new Ct600RefusedError(`No tax data is held for the financial year ${fileFinancialYear}`, "period");
+    if (!taxData)
+      throw new Ct600RefusedError(`No tax data is held for the financial year ${fileFinancialYear}`, "period", {
+        code: "no-tax-data",
+        values: { year: fileFinancialYear },
+      });
     const yearRates = years.map((year) => financialYearRatesFor(taxData, year.year, fileFinancialYear, year.days));
     const perYear = limitsScaledToPeriod(yearRates, years, totalDays);
     const charge = apportionCorporationTax(chargeableProfits, years, totalDays, { perYear, associatedCompanies, frankedInvestmentIncome });
@@ -1463,6 +1602,7 @@ export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
     throw new Ct600RefusedError(
       `The return's Corporation Tax ${netCorporationTax.toFixed(2)} disagrees with your own working's ${Number(ownCorporationTax).toFixed(2)}`,
       "ownCorporationTax",
+      { code: "own-tax-differs", values: { worked: netCorporationTax.toFixed(2), own: Number(ownCorporationTax).toFixed(2) } },
     );
   }
   boxes[440] = netCorporationTax;
@@ -1478,6 +1618,10 @@ export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
     throw new Ct600RefusedError(
       `Income Tax deducted ${fromPence(incomeTaxDeductedPence).toFixed(2)} is more than the Corporation Tax charged ${netCorporationTax.toFixed(2)}; the repayment boxes (bank details, 920 onward) are not filed here`,
       "incomeTaxDeducted",
+      {
+        code: "income-tax-above-charge",
+        values: { deducted: fromPence(incomeTaxDeductedPence).toFixed(2), charged: netCorporationTax.toFixed(2) },
+      },
     );
   }
   if (incomeTaxDeductedPence > 0) boxes[515] = fromPence(incomeTaxDeductedPence);
@@ -1491,6 +1635,7 @@ export function deriveCt600FromFigures(figures, taxDataByYear, { today } = {}) {
     throw new Ct600RefusedError(
       "More tax was paid than the return charges; the repayment boxes (bank details, 920 onward) are not filed here",
       "taxAlreadyPaid",
+      { code: "tax-paid-above-charge" },
     );
   }
   if (alreadyPaidPence > 0) boxes[595] = fromPence(alreadyPaidPence);

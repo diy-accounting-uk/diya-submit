@@ -67,10 +67,21 @@ const checkAndFile = () => siteText("widget.arrival-check-it", "Check it in the 
  * @param {string} form.vatNumber
  * @param {string|null} form.expectation - whether HMRC expects a return for the form's period
  * @param {{periodStart: string, periodEnd: string}} form.period
+ * @param {boolean} form.datesArrived - the link that brought the figures filled the form's dates too
  * @param {object} form.fill - how the boxes were filled
  * @param {() => void} form.connect - starts the sign-in to HMRC
  */
-export async function nextVatStep({ hmrcAnswer, isQuestionOpen, numberDiffersText, vatNumber, expectation, period, fill, connect }) {
+export async function nextVatStep({
+  hmrcAnswer,
+  isQuestionOpen,
+  numberDiffersText,
+  vatNumber,
+  expectation,
+  period,
+  datesArrived,
+  fill,
+  connect,
+}) {
   const { open, cause } = hmrcAnswer;
   const numberIsWhole = /^\d{9}$/.test(vatNumber);
   const state = hmrcAnswer.state === "read" && !numberIsWhole ? "connected" : hmrcAnswer.state;
@@ -123,10 +134,9 @@ export async function nextVatStep({ hmrcAnswer, isQuestionOpen, numberDiffersTex
         "vat-submit.arrival-no-answer",
         "HMRC gave no answer about this period. Check in your VAT account that it expects this return, then check the form below and file it.",
       ),
-      alwaysBesidePeriod: siteText(
-        "vat-submit.periods-unreadable",
-        "HMRC's list of open VAT periods could not be read. Enter the dates below.",
-      ),
+      alwaysBesidePeriod: datesArrived
+        ? siteText("vat-submit.periods-unreadable-dates-in", "HMRC's list of open VAT periods could not be read.")
+        : siteText("vat-submit.periods-unreadable", "HMRC's list of open VAT periods could not be read. Enter the dates below."),
     };
   }
   if (expectation === "expected") {
@@ -146,11 +156,14 @@ export async function nextVatStep({ hmrcAnswer, isQuestionOpen, numberDiffersTex
   }
   return {
     text: checkAndFile(),
-    alwaysBesidePeriod:
-      open.length === 0
-        ? siteText("vat-submit.no-open-periods", "HMRC lists no open VAT periods for this number. Enter the dates below.")
-        : undefined,
+    alwaysBesidePeriod: open.length === 0 ? noOpenPeriodsText(datesArrived) : undefined,
   };
+}
+
+function noOpenPeriodsText(datesArrived) {
+  return datesArrived
+    ? siteText("vat-submit.no-open-periods-dates-in", "HMRC lists no open VAT periods for this number.")
+    : siteText("vat-submit.no-open-periods", "HMRC lists no open VAT periods for this number. Enter the dates below.");
 }
 
 function linkElement({ text, href }) {

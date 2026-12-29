@@ -48,7 +48,7 @@ export function companyFills(card) {
     refuseEmptyBook(accounts, fileName);
     refuseLargerCompany(companySizes.sizeOfBookCompany(microAccounts), fileName, "ct600");
     await refuseOtherCompany(accounts, fileName, source.kind);
-    await refuseRefunds(derived);
+    await refuseRefunds(derived, fileName);
     const { formEntriesFromBook, applyFormEntries } = await import("./ct600-fields.js");
     const { associatedCompaniesText } = await loadFormFill();
     const entriesOf = (from) => formEntriesFromBook(from.figures, from.accounts, from.microAccounts);
@@ -108,7 +108,7 @@ export function companyFills(card) {
       );
     }
     await refuseOtherCompany(parsed.figures, fileName);
-    await refuseRefunds(parsed);
+    await refuseRefunds(parsed, fileName);
     const { formEntriesFromFigures, applyFormEntries } = await import("./ct600-fields.js");
     const { result: filled } = await loadIntoForm("ct600", { fileName, wholeBook: false }, () =>
       applyFormEntries(formEntriesFromFigures(parsed.figures)),
@@ -120,6 +120,13 @@ export function companyFills(card) {
       "Filled {fields} from {file} for the period {start} to {end}. The file carries the profit and loss account only: fill the balance sheet and the rest of the accounts, then preview.",
       { fields: fieldCount(filled), file: fileName, start: dayText(parsed.figures.periodStart), end: dayText(parsed.figures.periodEnd) },
     );
+  }
+
+  // An answer that lets the fill go on takes the question off the card. The fill can hold the page for seconds, so the
+  // browser draws the line first.
+  async function sayReading(fileName) {
+    document.getElementById("booksImportStatus").textContent = siteText("widget.books-reading", "Reading {file}...", { file: fileName });
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
   }
 
   // Each company form names the company the customer looked up. A source for another company fills nothing,
@@ -134,7 +141,7 @@ export function companyFills(card) {
       const { bookIsFormCompanys } = await import("./book-company-question.js");
       const formCompany = document.getElementById("formCompanyName")?.textContent ?? "";
       const names = { fileName, fileKind, bookCompany: companyName, formCompany, formNumber: form };
-      if (await bookIsFormCompanys(document.getElementById("booksImportStatus"), names)) return;
+      if (await bookIsFormCompanys(document.getElementById("booksImportStatus"), names)) return sayReading(fileName);
       throw new Refusal(
         siteText("widget.books-company-not-this", "{file} is not for the company on this form. Nothing filled.", {
           file: fileName,
@@ -151,11 +158,11 @@ export function companyFills(card) {
   }
 
   // An entry on the side of a refund is counted as a sale or a purchase, so the person says that it is one first.
-  async function refuseRefunds({ sideUnclear = [], sideUnclearCount }) {
+  async function refuseRefunds({ sideUnclear = [], sideUnclearCount }, fileName) {
     if (sideUnclear.length === 0) return;
     const { noneIsARefund } = await import("./book-side-question.js");
     const entries = { lines: sideUnclear, count: sideUnclearCount, dayText };
-    if (await noneIsARefund(document.getElementById("booksImportStatus"), entries)) return;
+    if (await noneIsARefund(document.getElementById("booksImportStatus"), entries)) return sayReading(fileName);
     throw new Refusal(
       siteText(
         "vat.side-unclear-record",
@@ -488,7 +495,7 @@ export function companyFills(card) {
     refuseLargerCompany(size, fileName);
     refuseOtherPeriod(accounts, fileName);
     await refuseOtherCompany(accounts, fileName, fileKind);
-    await refuseRefunds(accounts);
+    await refuseRefunds(accounts, fileName);
     const { microEntityFill } = await import("./company-accounts-fill.js");
     const page = { ...ACCOUNTS_PAGE, overMicroFileText: companySizes.overMicroFileText };
     const file = { fileName, wholeBook: true };
@@ -503,7 +510,7 @@ export function companyFills(card) {
     refuseEmptyBook(accounts, fileName);
     refuseOtherPeriod(accounts, fileName);
     await refuseOtherCompany(accounts, fileName, fileKind);
-    await refuseRefunds(accounts);
+    await refuseRefunds(accounts, fileName);
     const { smallCompanyFill } = await import("./company-accounts-fill.js");
     const file = { fileName, wholeBook: true };
     const { result, keptSentence } = await loadIntoForm("small-company-accounts", file, () =>

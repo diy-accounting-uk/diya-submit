@@ -19,7 +19,7 @@ import {
   dropBook,
   completeTheAnswersTheBookLeaves,
 } from "./companyTaxReturnForm.js";
-import { reachReview, workedBoxPounds } from "./companyTaxReturnSteps.js";
+import { answerTradeOfPreviousPeriod, reachReview, workedBoxPounds } from "./companyTaxReturnSteps.js";
 
 test.describe("File Company Tax Return entry form", () => {
   // A loss of £9,000 beside interest of £3,600. The interest takes the first part of the claim, the previous period's profits of
@@ -39,15 +39,34 @@ test.describe("File Company Tax Return entry form", () => {
     await completeTheAnswersTheBookLeaves(page);
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("3000");
     await expect(page.locator("#lossCarriedBack")).toHaveValue("3000");
     await page.locator("#previewBtn").click();
     await expect(page.locator("#previewView")).toBeVisible();
   }
 
-  for (const { language, loss, carriedBack, carriedForward, repayable, claim, claimOfFiled } of [
+  for (const {
+    parts,
+    lossBeforeAllowances,
+    noTaxDue,
+    ownWorking,
+    explanation,
+    language,
+    loss,
+    carriedBack,
+    carriedForward,
+    repayable,
+    claim,
+    claimOfFiled,
+  } of [
     {
       language: "en",
+      parts: ["Trading losses", "Carry-back claim"],
+      lossBeforeAllowances: "Adjusted loss before capital allowances",
+      noTaxDue: "No tax is due. The return is due on",
+      ownWorking: "Your own working of Corporation Tax chargeable (optional)",
+      explanation: "works out the trading loss, the claims for the loss, and the tax due",
       loss: "Adjusted trading loss (box 780)",
       carriedBack: "Trading loss carried back to the previous period",
       carriedForward: "Trading losses carried forward",
@@ -57,6 +76,11 @@ test.describe("File Company Tax Return entry form", () => {
     },
     {
       language: "cy",
+      parts: ["Colledion masnachu", "Hawliad i gario’n ôl"],
+      lossBeforeAllowances: "Colled wedi’i haddasu cyn lwfansau cyfalaf",
+      noTaxDue: "Nid oes treth yn ddyledus. Mae’r Ffurflen yn ddyledus ar",
+      ownWorking: "Eich cyfrifiad eich hun o’r Dreth Gorfforaeth sy’n daladwy (dewisol)",
+      explanation: "sy’n cyfrifo’r golled fasnachu, yr hawliadau am y golled",
       loss: "Colled fasnachu wedi’i haddasu (blwch 780)",
       carriedBack: "Colled fasnachu a gariwyd yn ôl i’r cyfnod blaenorol",
       carriedForward: "Colledion masnachu a gariwyd ymlaen",
@@ -77,6 +101,20 @@ test.describe("File Company Tax Return entry form", () => {
       await expect(page.locator("#reviewCarryBack")).toContainText(repayable);
       await expect(page.locator("#reviewCarryBack")).toContainText("£570");
       await expect(page.locator("#reviewCarryBack")).toContainText(claim);
+      await expect(page.locator("#reviewLosses h4")).toHaveText(parts);
+      await expect(page.locator("#reviewLosses dl").first(), "a tax is no part of the losses").not.toContainText(repayable);
+      await expect(page.locator("#review-line-adjustedProfitBeforeCapitalAllowances")).toContainText(lossBeforeAllowances);
+      await expect(page.locator("#singleReviewDue")).toContainText(noTaxDue);
+      await expect(page.locator("#review-row-ownCorporationTax")).toContainText(ownWorking);
+      const boxOf = (part) => page.locator(part).evaluate((node) => node.getBoundingClientRect().toJSON());
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const [forward, claimHeading, claimRow, table] = await Promise.all(
+          ["#reviewCarriedForward", "#reviewLosses h4 >> nth=1", "#reviewCarryBack", "#computationsTable"].map(boxOf),
+        );
+        expect(claimHeading.top - forward.bottom, `the claim stands apart from the losses at ${width}`).toBeGreaterThan(20);
+        for (const row of [forward, claimRow]) expect(row.width, `a rule as wide as the table at ${width}`).toBeCloseTo(table.width, 0);
+      }
       await page.locator("#singleReview").screenshot({ path: recordScreenshotPath(`ct600-loss-review-${language}`, 1280) });
       await page.setViewportSize({ width: 390, height: 900 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -92,6 +130,13 @@ test.describe("File Company Tax Return entry form", () => {
       await expect(copy.locator("tr", { hasText: carriedForward })).toContainText("2,400");
       await expect(copy.locator("tr", { hasText: repayable })).toContainText("570");
       await expect(copy).toContainText(claimOfFiled);
+      await expect(copy).toContainText(explanation);
+      const headings = await copy.locator("tr").allInnerTexts();
+      const rowOf = (text) => headings.findIndex((row) => row.trim().startsWith(text));
+      expect(rowOf(repayable), "the tax of the claim is under its own heading").toBe(
+        headings.findIndex((row) => row.trim() === parts[1]) + 1,
+      );
+      expect(rowOf(carriedForward)).toBeLessThan(headings.findIndex((row) => row.trim() === parts[1]));
       await expect(copy).not.toContainText(claim);
       await copy.screenshot({ path: recordScreenshotPath(`ct600-loss-copy-${language}`, 1280) });
     });
@@ -561,8 +606,8 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#previewView")).toBeHidden();
     const error = page.locator("#ownCorporationTax-error");
     await expect(error).toContainText("disagrees with your own working");
-    await expect(error).toContainText(box475.toFixed(2));
-    await expect(error).toContainText(own.toFixed(2));
+    const pounds = (amount) => `£${amount.toLocaleString("en-GB", { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2 })}`;
+    await expect(error).toContainText(`${pounds(box475)} disagrees with your own working's ${pounds(own)}`);
   });
 
   test("the review shows one Corporation Tax chargeable: the own working row, box 440 and the computations agree with the worked tax", async ({

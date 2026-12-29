@@ -38,6 +38,7 @@ jobs:
       matrix:
         environment: [ci, prod]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     environment: ${{ matrix.environment }}
     steps:
       - name: Checkout

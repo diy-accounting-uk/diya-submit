@@ -11,6 +11,9 @@ import path from "path";
 import { PAGE_URL, previewAnswer, ESTABLISHED_PROFILE, serveRealSite, openForm, formValuesOnThePage } from "./companyTaxReturnForm.js";
 import { typeLongForm, IRMARKS, longSubmission, reachLongReview, sendBoth } from "./companyTaxReturnSteps.js";
 
+// Chromium can stop giving animation frames, and then a picture waits until the test's own limit with nothing to name it.
+const PICTURE_TIMEOUT = 30_000;
+
 test.describe("File Company Tax Return entry form", () => {
   test.describe("return 2 of 2 sent alone, after HMRC accepted return 1", () => {
     const FILING_ID = "0b8f3a52-6f1e-4c8e-9a47-5d2f7c1e4b10";
@@ -254,22 +257,38 @@ test.describe("File Company Tax Return entry form", () => {
   });
 
   for (const width of [1280, 390]) {
-    test(`the long period panel, the columns and the two reviews at ${width} px`, async ({ page }) => {
+    test(`the long period panel, the columns and the worked tax of the form at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await reachLongReview(page);
-      await page.locator("#returnForm").evaluate(() => {});
-      await page.locator("#backToFormBtn").click();
-      await page.locator("#section-period").screenshot({ path: recordScreenshotPath("ct600-long-period-panel", width) });
-      await page.locator("#section-allowances").screenshot({ path: recordScreenshotPath("ct600-long-period-columns", width) });
-      await page.locator("#section-loans").screenshot({ path: recordScreenshotPath("ct600-long-period-loans", width) });
+      await openForm(page, [], longSubmission());
+      await typeLongForm(page);
+      const workedTax = page.locator("#workedTax");
+      await expect(workedTax.locator(".worked-tax__return")).toHaveCount(2);
+      await page
+        .locator("#section-period")
+        .screenshot({ path: recordScreenshotPath("ct600-long-period-panel", width), timeout: PICTURE_TIMEOUT });
+      await page
+        .locator("#section-allowances")
+        .screenshot({ path: recordScreenshotPath("ct600-long-period-columns", width), timeout: PICTURE_TIMEOUT });
+      await page
+        .locator("#section-loans")
+        .screenshot({ path: recordScreenshotPath("ct600-long-period-loans", width), timeout: PICTURE_TIMEOUT });
       const addButton = await page.locator("#addLoanBtnAp2").boundingBox();
       const nextQuestion = await page.locator("#addLoanBtnAp2 + *").boundingBox();
       expect(nextQuestion.y - (addButton.y + addButton.height)).toBeGreaterThanOrEqual(16);
-      await page.locator("#workedTax").screenshot({ path: recordScreenshotPath("ct600-long-period-worked-tax", width) });
-      await page.locator("#previewBtn").click();
-      await expect(page.locator("#previewView")).toBeVisible();
-      await page.locator("#longReviews").screenshot({ path: recordScreenshotPath("ct600-long-period-reviews", width) });
-      await page.locator(".send-step").screenshot({ path: recordScreenshotPath("ct600-long-period-send", width) });
+      await workedTax.screenshot({ path: recordScreenshotPath("ct600-long-period-worked-tax", width), timeout: PICTURE_TIMEOUT });
+      expect(await pageScrollsSideways(page)).toBe(false);
+    });
+
+    test(`the two reviews of a long period and their send step at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await reachLongReview(page);
+      await expect(page.locator("#longReviews")).not.toContainText("NaN");
+      await page
+        .locator("#longReviews")
+        .screenshot({ path: recordScreenshotPath("ct600-long-period-reviews", width), timeout: PICTURE_TIMEOUT });
+      await page
+        .locator(".send-step")
+        .screenshot({ path: recordScreenshotPath("ct600-long-period-send", width), timeout: PICTURE_TIMEOUT });
       expect(await pageScrollsSideways(page)).toBe(false);
     });
   }

@@ -41,6 +41,8 @@ jobs:
   rotate:
     name: ${{ matrix.environment }}
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so the rewrite never outlives this limit.
+    timeout-minutes: 75
     environment: ${{ matrix.environment }}
     strategy:
       fail-fast: false

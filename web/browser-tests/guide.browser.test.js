@@ -56,6 +56,41 @@ async function serveRealSite(page) {
 }
 
 test.describe("guide.html", () => {
+  test("the page script keeps the heading levels of the committed page", async ({ browser, page }) => {
+    const headingLevels = (target) =>
+      target.evaluate(() =>
+        [...document.querySelectorAll("#guideJourneys :is(h1, h2, h3, h4, h5, h6)")].map((h) => `${h.tagName} ${h.className}`),
+      );
+    const scriptless = await browser.newContext({ javaScriptEnabled: false });
+    const committedPage = await scriptless.newPage();
+    await serveRealSite(committedPage);
+    await committedPage.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
+    const committed = new Set(await headingLevels(committedPage));
+    await scriptless.close();
+
+    await serveRealSite(page);
+    await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
+    await page.locator('#guideJourneys[data-rendered="true"]').waitFor();
+    expect(new Set(await headingLevels(page))).toEqual(committed);
+    expect(committed).toContain("H3 guide-step-title");
+  });
+
+  test("the links of a jump list that share a row stand level", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await serveRealSite(page);
+    await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
+    await page.locator('#guideJourneys[data-rendered="true"]').waitFor();
+    const firstPairs = await page.locator(".guide-jump").evaluateAll((lists) =>
+      lists
+        .filter((list) => list.children.length > 1)
+        .map((list) => [list.children[0].getBoundingClientRect(), list.children[1].getBoundingClientRect()])
+        .filter(([first, second]) => second.left > first.left)
+        .map(([first, second]) => [first.top, second.top]),
+    );
+    expect(firstPairs.length).toBeGreaterThan(0);
+    for (const [firstTop, secondTop] of firstPairs) expect(secondTop).toBe(firstTop);
+  });
+
   test("every journey opens to numbered steps and every screenshot loads with alt text", async ({ page }) => {
     await serveRealSite(page);
     await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });

@@ -8,7 +8,7 @@
 // state: a page passes in the stored receipt and gets markup back.
 
 import { customerCopyHtml, escapeRecordAttribute, escapeRecordText, recordAmount, recordHeading } from "./submission-record.js";
-import { CT600_BOX_ROWS, TEXT_BOXES } from "./ct600-fields.js";
+import { CT600_BOX_ROWS, TEXT_BOXES } from "./ct600-boxes.js";
 import { longDateText } from "./long-period.js";
 
 export const ACCOUNTS_KIND = "companies-house-accounts";

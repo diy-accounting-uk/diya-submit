@@ -54,6 +54,8 @@ jobs:
   restore-from-primary-vault:
     name: 'Restore from the prod account vault'
     runs-on: ubuntu-24.04
+    # The restore wait polls for 60 minutes.
+    timeout-minutes: 80
     environment: prod
     permissions:
       id-token: write

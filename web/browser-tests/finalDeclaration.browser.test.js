@@ -122,6 +122,20 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
     await expect(submitBtn).toBeDisabled();
   });
 
+  test("puts the declaration's tick box beside its words, at every width", async ({ page }) => {
+    await serveSiteStyles(page);
+    await loadPage(page);
+    await page.evaluate(() => (document.getElementById("declarationContainer").style.display = "block"));
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const tick = await page.locator("#declarationTick").boundingBox();
+      const words = await page.locator('label[for="declarationTick"]').boundingBox();
+      expect(tick.x + tick.width).toBeLessThan(words.x);
+      expect(tick.y).toBeLessThan(words.y + 30);
+      expect(tick.y + tick.height).toBeGreaterThan(words.y);
+    }
+  });
+
   test("refuses to enable the declaration for a calculation that is not intent-to-finalise", async ({ page }) => {
     await loadPage(page);
 
@@ -304,6 +318,7 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
     for (const [width, height] of [
       [1280, 1100],
       [390, 900],
+      [320, 900],
     ]) {
       await page.setViewportSize({ width, height });
       await page.evaluate(async (figures) => {
@@ -319,7 +334,7 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
       await expect(panel.locator("h3")).toHaveText("Final declaration filed");
       await expect(panel).toContainText("FiledSelf Assessment return for the tax year");
       await expect(panel).toContainText("Tax year6 April 2025 to 5 April 2026");
-      await expect(panel).toContainText("HMRC calculation IDcalc-done");
+      await expect(panel).not.toContainText("calc-done");
       await expect(panel).toContainText("HMRC referencecorr-final-1");
       await expect(panel).toContainText("Income Tax and National Insurance due£7,654.32");
       await expect(panel.locator("a.filing-result-receipt")).toHaveAttribute(
@@ -330,6 +345,15 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
       await expect(copy.locator(".customer-copy-status")).toHaveText("Accepted by HMRC");
       await expect(copy.locator(".customer-copy-submission")).toContainText("24 October 2026 at 14:20");
       await expect(copy.locator(".customer-copy-submission")).toContainText("calc-done");
+      expect((await copy.innerText()).match(/calc-done/g)).toHaveLength(1);
+      const linesOfNumber = await copy.locator(".reference", { hasText: "National Insurance number" }).evaluate((line) => {
+        const text = line.firstChild;
+        const range = document.createRange();
+        range.setStart(text, text.data.indexOf("AB"));
+        range.setEnd(text, text.data.length);
+        return range.getClientRects().length;
+      });
+      expect(linesOfNumber).toBe(1);
       await expect(copy.locator("#declaredTotalDue")).toHaveText("7,654.32");
       await expect(copy).toContainText(
         "I declare that the information and tax return I have submitted are (taken together) correct and complete",

@@ -7,7 +7,8 @@ import { describe, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { COMPUTATIONS_CONCEPTS, TRADING_LINES, loadCtCompTaxonomyConcepts } from "@app/services/ctComputationsIxbrl.js";
-import { COMPUTATION_LINES, CT600_BOX_ROWS, CT600_FORM_FIELDS } from "../public/lib/ct600-fields.js";
+import { CT600_BOX_ROWS } from "../public/lib/ct600-boxes.js";
+import { COMPUTATION_LINES, CT600_FORM_FIELDS } from "../public/lib/ct600-fields.js";
 
 const FIXTURE = JSON.parse(readFileSync(join(process.cwd(), "fixtures", "hmrc-ct-comp", "ct-comp-2024-labels.json"), "utf8"));
 // The label file held here has no entry yet for this concept, which the 2025 taxonomy declares.

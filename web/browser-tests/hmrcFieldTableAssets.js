@@ -38,6 +38,8 @@ export async function serveFilingResultRecord(page) {
     "ct600-fields",
     "company-accounts-fields",
     "company-tax-loss-fields",
+    "ct600-refusals",
+    "ct600-boxes",
     "company-tax-differences",
     "micro-profit-and-loss",
     "pounds",
@@ -62,6 +64,8 @@ export async function serveRegisteredChange(page) {
     "ct600-fields",
     "company-accounts-fields",
     "company-tax-loss-fields",
+    "ct600-refusals",
+    "ct600-boxes",
     "company-tax-differences",
     "micro-profit-and-loss",
     "pounds",
@@ -99,6 +103,8 @@ export async function serveHmrcWrite(page) {
     "ct600-fields",
     "company-accounts-fields",
     "company-tax-loss-fields",
+    "ct600-refusals",
+    "ct600-boxes",
     "company-tax-differences",
     "micro-profit-and-loss",
     "pounds",
@@ -182,6 +188,8 @@ const FOREIGN_PROPERTY_REGISTER_MODULES = [
   "ct600-fields.js",
   "company-accounts-fields.js",
   "company-tax-loss-fields.js",
+  "ct600-refusals.js",
+  "ct600-boxes.js",
   "long-period.js",
   "first-accounts.js",
   "balance-sheet-headings.js",
@@ -261,6 +269,10 @@ export async function servePageScripts(page) {
   await serveFile(page, "**/lib/stripe-checkout.js", "lib/stripe-checkout.js", "application/javascript");
   await serveFile(page, "**/lib/filing-failure.js", "lib/filing-failure.js", "application/javascript");
   await serveFile(page, "**/lib/bundles-href.js", "lib/bundles-href.js", "application/javascript");
+  await serveFile(page, "**/lib/generated-passes.js", "lib/generated-passes.js", "application/javascript");
+  await serveFile(page, "**/lib/affiliate-programme.js", "lib/affiliate-programme.js", "application/javascript");
+  await serveFile(page, "**/lib/vat-nine-boxes.js", "lib/vat-nine-boxes.js", "application/javascript");
+  await serveFile(page, "**/lib/vat-return-result.js", "lib/vat-return-result.js", "application/javascript");
   await serveFormErrors(page);
   return page.route("**/*.page.js", async (route) => {
     const pathname = decodeURIComponent(new URL(route.request().url()).pathname);
@@ -307,6 +319,8 @@ async function serveRecordsStatement(page) {
     "ct600-fields",
     "company-accounts-fields",
     "company-tax-loss-fields",
+    "ct600-refusals",
+    "ct600-boxes",
     "company-tax-differences",
     "micro-profit-and-loss",
     "pounds",

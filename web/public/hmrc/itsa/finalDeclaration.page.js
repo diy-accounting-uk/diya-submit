@@ -54,15 +54,23 @@ function initializePage() {
   linkedCalculation = { calculationId: params.get("calculationId"), calculationType: requestedCalculationType };
 
   document.getElementById("declarationTick").addEventListener("change", updateSubmitEnabled);
+  // submission-cost.js marks the button when the account has too few tokens, and turns it on again itself when it has enough.
+  new MutationObserver(updateSubmitEnabled).observe(document.getElementById("submitDeclarationBtn"), {
+    attributeFilter: ["data-submission-cost-blocked"],
+  });
 }
 
-// The submit button stays disabled until the declaration is ticked - what the customer
-// agreed to on screen and what gets sent to HMRC must be the same thing.
+let isDeclaring = false;
+
+// The one place that turns the submit button on. It stays disabled until the declaration is ticked - what the customer
+// agreed to on screen and what gets sent to HMRC must be the same thing - and while the account has too few tokens.
 function updateSubmitEnabled() {
   const ticked = document.getElementById("declarationTick").checked;
   const hasTotal = isAmount(retrievedCalculation?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue);
   const isFinaliseType = (requestedCalculationType || retrievedCalculation?.metadata?.calculationType) === "intent-to-finalise";
-  document.getElementById("submitDeclarationBtn").disabled = !(ticked && isFinaliseType && hasTotal);
+  const button = document.getElementById("submitDeclarationBtn");
+  const hasTokens = button.dataset.submissionCostBlocked !== "true";
+  button.disabled = isDeclaring || !(ticked && isFinaliseType && hasTotal && hasTokens);
 }
 
 async function runRetrieveCalculation(nino, taxYear, calculationId, testScenario, runFraudPreventionHeaderValidation, hmrcGrantId) {
@@ -188,7 +196,9 @@ function displayCalculation(calculation) {
 async function fetchClaims(nino, businessId, taxYear, hmrcGrantId) {
   try {
     const govClientHeaders = await getGovClientHeaders();
-    const result = await getLossesAndClaims(nino, businessId, taxYear, hmrcGrantId, govClientHeaders, false, null);
+    const result = await getLossesAndClaims(nino, businessId, taxYear, hmrcGrantId, govClientHeaders, false, null, {
+      pollInBackground: true,
+    });
     return result?.claims || null;
   } catch (error) {
     return null;
@@ -198,7 +208,9 @@ async function fetchClaims(nino, businessId, taxYear, hmrcGrantId) {
 async function fetchTaxLiabilityAdjustments(nino, taxYear, hmrcGrantId) {
   try {
     const govClientHeaders = await getGovClientHeaders();
-    const result = await getTaxLiabilityAdjustments(nino, taxYear, hmrcGrantId, govClientHeaders, false, null);
+    const result = await getTaxLiabilityAdjustments(nino, taxYear, hmrcGrantId, govClientHeaders, false, null, {
+      pollInBackground: true,
+    });
     return result?.carryBackLossesDecrease ? result : null;
   } catch (error) {
     return null;
@@ -235,6 +247,10 @@ async function displayBusinessesAndLossPositions(calculation, nino, taxYear, hmr
   }
 
   container.replaceChildren(el("p", "hint", siteText("itsa-final.loading-losses", "Loading the loss position for each business...")));
+  document.getElementById("taxLiabilityAdjustmentLine").textContent = siteText(
+    "itsa-final.tla-loading",
+    "Checking for a tax liability adjustment...",
+  );
 
   const profitAndLossByBusiness = {};
   (calculation?.calculation?.businessProfitAndLoss || []).forEach((entry) => {
@@ -314,7 +330,6 @@ async function showDeclarationCopy(declarationDetails, result) {
         amount: declarationDetails.totalIncomeTaxAndNicsDue,
       },
     ],
-    idReference: { label: siteText("itsa.result-calculation-id", "HMRC calculation ID"), value: declarationDetails.calculationId },
   });
   const held = retrievedCalculation?.calculation ? retrievedCalculation : null;
   const calculation = held || {
@@ -417,16 +432,17 @@ async function retrieveFromForm(event) {
         document.getElementById("retrieveForm").style.display = "none";
         document.getElementById("declarationContainer").style.display = "block";
         hideStatus();
+        // The person can declare while the loss positions load, so the spinner is the declaration's from here on.
+        hideLoading();
         await displayBusinessesAndLossPositions(calculation, nino, taxYear, hmrcGrantId);
       } catch (error) {
+        hideLoading();
         if (window.EntitlementStatus?.isBundleRefusal(error)) window.EntitlementStatus.showPassNeeded("hmrc");
         else
           showStatus(
             siteText("itsa-final.retrieve-failed", "Failed to retrieve the calculation: {reason}", { reason: error.message }),
             "error",
           );
-      } finally {
-        hideLoading();
       }
     },
   );
@@ -503,7 +519,24 @@ async function fileFinalDeclaration() {
 }
 
 // One filing at a time: a second press while one is in flight does nothing, and the button is disabled until it settles.
-const handleSubmitDeclaration = window.guardOnce(fileFinalDeclaration, "submitDeclarationBtn");
+const declareOnce = window.guardOnce(async () => {
+  isDeclaring = true;
+  try {
+    await fileFinalDeclaration();
+  } finally {
+    isDeclaring = false;
+  }
+}, "submitDeclarationBtn");
+
+async function handleSubmitDeclaration() {
+  await declareOnce();
+  updateSubmitEnabled();
+}
+
+function forgetSignIn() {
+  sessionStorage.removeItem("currentActivity");
+  sessionStorage.removeItem("oauth_state");
+}
 
 async function continueAfterOAuth() {
   const pendingRetrieve = JSON.parse(sessionStorage.getItem("pendingFinalDeclarationRetrieveRequest") || "null");
@@ -548,6 +581,8 @@ async function continueAfterOAuth() {
       displayCalculation(calculation);
       document.getElementById("declarationContainer").style.display = "block";
       hideStatus();
+      hideLoading();
+      forgetSignIn();
       await displayBusinessesAndLossPositions(calculation, pendingRetrieve.nino, pendingRetrieve.taxYear, hmrcGrantId);
     } else {
       showLoading();
@@ -564,11 +599,12 @@ async function continueAfterOAuth() {
       document.getElementById("declarationContainer").style.display = "none";
       document.getElementById("finalDeclarationResults").style.display = "block";
       hideStatus();
+      hideLoading();
       window.dispatchEvent(new CustomEvent("bundle-changed"));
+      forgetSignIn();
     }
-    sessionStorage.removeItem("currentActivity");
-    sessionStorage.removeItem("oauth_state");
   } catch (error) {
+    hideLoading();
     document.getElementById("retrieveForm").style.display = "block";
     const refusedForNoPass = window.EntitlementStatus?.isBundleRefusal(error);
     if (pendingSubmit) {
@@ -584,10 +620,7 @@ async function continueAfterOAuth() {
       window.hmrcScopeCheck.clearHmrcToken();
       sessionStorage.removeItem("hmrcTokenScope");
     }
-    sessionStorage.removeItem("oauth_state");
-    sessionStorage.removeItem("currentActivity");
-  } finally {
-    hideLoading();
+    forgetSignIn();
   }
 }
 

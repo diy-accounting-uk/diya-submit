@@ -92,20 +92,22 @@
             Operator, authenticated user and human count Google Analytics sessions, so only visitors who accepted analytics. Synthetic and
             bot count distinct visitors each day in the CloudFront access log.
           </p>
-          <table class="observations data-table" id="visitorsTable">
-            <thead>
-              <tr>
-                <th>Kind</th>
-                <th title="Since midnight UK time">Today</th>
-                <th>Previous day</th>
-                <th>Last 7 days</th>
-                <th>Last 30 days</th>
-                <th title="Last 30 days against the 30 days before them">30 day trend</th>
-                <th>Last 90 days</th>
-              </tr>
-            </thead>
-            <tbody id="visitorsBody"></tbody>
-          </table>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Visitors">
+            <table class="observations data-table" id="visitorsTable">
+              <thead>
+                <tr>
+                  <th>Kind</th>
+                  <th title="Since midnight UK time">Today</th>
+                  <th>Previous day</th>
+                  <th>Last 7 days</th>
+                  <th>Last 30 days</th>
+                  <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                  <th>Last 90 days</th>
+                </tr>
+              </thead>
+              <tbody id="visitorsBody"></tbody>
+            </table>
+          </div>
         </section>
         <div data-objective-slot="conversion-to-submission" data-tab="adoption"></div>
         <div data-objective-slot="retention" data-tab="adoption"></div>
@@ -159,19 +161,21 @@
             visitor who reads a page on two days counts once on each day. The operator's own visits are counted apart; test traffic is left
             out.
           </p>
-          <table class="observations data-table" id="pageVisitorsTable">
-            <thead>
-              <tr>
-                <th>Page</th>
-                <th title="Visitors signed in to an account">Signed in</th>
-                <th title="Time the page was open for each signed-in visitor">Time each</th>
-                <th title="Visitors who were not signed in">Other</th>
-                <th title="Time the page was open for each other visitor">Time each</th>
-                <th title="Operator visits, not counted in the other columns">Operator</th>
-              </tr>
-            </thead>
-            <tbody id="pageVisitorsBody"></tbody>
-          </table>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Pages by visitor">
+            <table class="observations data-table" id="pageVisitorsTable">
+              <thead>
+                <tr>
+                  <th>Page</th>
+                  <th title="Visitors signed in to an account">Signed in</th>
+                  <th title="Time the page was open for each signed-in visitor">Time each</th>
+                  <th title="Visitors who were not signed in">Other</th>
+                  <th title="Time the page was open for each other visitor">Time each</th>
+                  <th title="Operator visits, not counted in the other columns">Operator</th>
+                </tr>
+              </thead>
+              <tbody id="pageVisitorsBody"></tbody>
+            </table>
+          </div>
           <p class="objective-empty" id="pageVisitorsEmpty" hidden>
             No page figures yet. They arrive with the next nightly Google Analytics pull.
           </p>
@@ -310,7 +314,7 @@
             day's counts to the lake, so a day before the first file shows no figure. Customers is the items of customer accounts now, from
             the split below; n/a is a table that holds no customer items.
           </p>
-          <div class="data-scroll">
+          <div class="data-scroll table-scroll" role="region" tabindex="0" aria-label="DynamoDB tables">
             <table class="observations data-table" id="dataTablesTable">
               <thead>
                 <tr>
@@ -337,7 +341,7 @@
             that no record names a class for; it is never counted as a customer. Not in the lake is the table's count less these: items last
             changed before the lake began, and items the lake leaves out. The row adds up to the table's count. Refreshed once a day.
           </p>
-          <div class="data-scroll">
+          <div class="data-scroll table-scroll" role="region" tabindex="0" aria-label="Who the items belong to">
             <table class="observations data-table" id="dataSplitTable">
               <thead>
                 <tr>
@@ -361,7 +365,7 @@
             Customer content: the objects in the diya-gl bucket and its books and book versions, counted from its listing. The second table
             gives each row's count now by the class of the account that owns it; an owner with no activity event reads unknown.
           </p>
-          <div class="data-scroll">
+          <div class="data-scroll table-scroll" role="region" tabindex="0" aria-label="Buckets and books">
             <table class="observations data-table" id="dataBucketsTable">
               <thead>
                 <tr>
@@ -376,7 +380,7 @@
               <tbody id="dataBucketsBody"></tbody>
             </table>
           </div>
-          <div class="data-scroll">
+          <div class="data-scroll table-scroll" role="region" tabindex="0" aria-label="Buckets and books, by who they belong to">
             <table class="observations data-table" id="dataBucketsSplitTable">
               <thead>
                 <tr>
@@ -400,7 +404,7 @@
             Objects in the analytics lake and its query results, from the daily S3 object count. They hold no customer content, so they sit
             apart from the table above.
           </p>
-          <div class="data-scroll">
+          <div class="data-scroll table-scroll" role="region" tabindex="0" aria-label="Analytics buckets">
             <table class="observations data-table" id="dataAnalyticsTable">
               <thead>
                 <tr>
@@ -425,33 +429,39 @@
         <section id="companyAccountsPanel" class="objective" hidden data-tab="main">
           <h2>Company accounts</h2>
           <p class="subtitle">The company's own resident diya-gl book, derived nightly</p>
-          <table class="observations data-table" id="companyProfitAndLossTable">
-            <thead>
-              <tr>
-                <th>Profit and loss</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody id="companyProfitAndLossBody"></tbody>
-          </table>
-          <table class="observations data-table" id="companyBalanceSheetTable">
-            <thead>
-              <tr>
-                <th>Balance sheet</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody id="companyBalanceSheetBody"></tbody>
-          </table>
-          <table class="observations data-table" id="companyContributionTable">
-            <thead>
-              <tr>
-                <th>Contribution and runway</th>
-                <th>Amount</th>
-              </tr>
-            </thead>
-            <tbody id="companyContributionBody"></tbody>
-          </table>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Profit and loss account">
+            <table class="observations data-table" id="companyProfitAndLossTable">
+              <thead>
+                <tr>
+                  <th>Profit and loss</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="companyProfitAndLossBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Balance sheet">
+            <table class="observations data-table" id="companyBalanceSheetTable">
+              <thead>
+                <tr>
+                  <th>Balance sheet</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="companyBalanceSheetBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Contribution and runway">
+            <table class="observations data-table" id="companyContributionTable">
+              <thead>
+                <tr>
+                  <th>Contribution and runway</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="companyContributionBody"></tbody>
+            </table>
+          </div>
         </section>
         <section id="reservePanel" class="objective" hidden data-tab="main">
           <h2>Reserve</h2>
@@ -488,86 +498,96 @@
         <section id="operatorsPanel" class="objective" hidden data-tab="main">
           <h2>Operators</h2>
           <p class="subtitle">The accounts on the operator list</p>
-          <table class="observations data-table" id="operatorsTable">
-            <thead>
-              <tr>
-                <th>Email</th>
-              </tr>
-            </thead>
-            <tbody id="operatorsBody"></tbody>
-          </table>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Operators">
+            <table class="observations data-table" id="operatorsTable">
+              <thead>
+                <tr>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody id="operatorsBody"></tbody>
+            </table>
+          </div>
         </section>
         <section id="familyAffiliatesPanel" class="objective" hidden data-tab="affiliates">
           <h2>Family affiliates</h2>
           <p class="subtitle">One row for each email on the family affiliate list, over the same windows</p>
-          <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesGeneratedTable">
-            <caption title="Passes the affiliate generated, from the pass-generated events.">
-              Passes generated
-            </caption>
-            <thead>
-              <tr>
-                <th>Affiliate</th>
-                <th title="Since midnight UK time">Today</th>
-                <th>Previous day</th>
-                <th>Last 7 days</th>
-                <th>Last 30 days</th>
-                <th title="Last 30 days against the 30 days before them">30 day trend</th>
-                <th>Last 90 days</th>
-              </tr>
-            </thead>
-            <tbody id="familyAffiliatesPassesGeneratedBody"></tbody>
-          </table>
-          <table class="observations data-table family-affiliates-table" id="familyAffiliatesLinkClicksTable">
-            <caption title="Opens of one of the affiliate's pass links on the bundles page, whether or not the visitor then signed in.">
-              Pass link clicks
-            </caption>
-            <thead>
-              <tr>
-                <th>Affiliate</th>
-                <th title="Since midnight UK time">Today</th>
-                <th>Previous day</th>
-                <th>Last 7 days</th>
-                <th>Last 30 days</th>
-                <th title="Last 30 days against the 30 days before them">30 day trend</th>
-                <th>Last 90 days</th>
-              </tr>
-            </thead>
-            <tbody id="familyAffiliatesLinkClicksBody"></tbody>
-          </table>
-          <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesRedeemedTable">
-            <caption title="Accounts that redeemed one of the affiliate's passes.">
-              Passes redeemed
-            </caption>
-            <thead>
-              <tr>
-                <th>Affiliate</th>
-                <th title="Since midnight UK time">Today</th>
-                <th>Previous day</th>
-                <th>Last 7 days</th>
-                <th>Last 30 days</th>
-                <th title="Last 30 days against the 30 days before them">30 day trend</th>
-                <th>Last 90 days</th>
-              </tr>
-            </thead>
-            <tbody id="familyAffiliatesPassesRedeemedBody"></tbody>
-          </table>
-          <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesConvertedTable">
-            <caption title="Redeemers who went on to a paid subscription charge, counted on the day of their first charge.">
-              Passes converted to paid
-            </caption>
-            <thead>
-              <tr>
-                <th>Affiliate</th>
-                <th title="Since midnight UK time">Today</th>
-                <th>Previous day</th>
-                <th>Last 7 days</th>
-                <th>Last 30 days</th>
-                <th title="Last 30 days against the 30 days before them">30 day trend</th>
-                <th>Last 90 days</th>
-              </tr>
-            </thead>
-            <tbody id="familyAffiliatesPassesConvertedBody"></tbody>
-          </table>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Passes generated">
+            <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesGeneratedTable">
+              <caption title="Passes the affiliate generated, from the pass-generated events.">
+                Passes generated
+              </caption>
+              <thead>
+                <tr>
+                  <th>Affiliate</th>
+                  <th title="Since midnight UK time">Today</th>
+                  <th>Previous day</th>
+                  <th>Last 7 days</th>
+                  <th>Last 30 days</th>
+                  <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                  <th>Last 90 days</th>
+                </tr>
+              </thead>
+              <tbody id="familyAffiliatesPassesGeneratedBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Pass link clicks">
+            <table class="observations data-table family-affiliates-table" id="familyAffiliatesLinkClicksTable">
+              <caption title="Opens of one of the affiliate's pass links on the bundles page, whether or not the visitor then signed in.">
+                Pass link clicks
+              </caption>
+              <thead>
+                <tr>
+                  <th>Affiliate</th>
+                  <th title="Since midnight UK time">Today</th>
+                  <th>Previous day</th>
+                  <th>Last 7 days</th>
+                  <th>Last 30 days</th>
+                  <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                  <th>Last 90 days</th>
+                </tr>
+              </thead>
+              <tbody id="familyAffiliatesLinkClicksBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Passes redeemed">
+            <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesRedeemedTable">
+              <caption title="Accounts that redeemed one of the affiliate's passes.">
+                Passes redeemed
+              </caption>
+              <thead>
+                <tr>
+                  <th>Affiliate</th>
+                  <th title="Since midnight UK time">Today</th>
+                  <th>Previous day</th>
+                  <th>Last 7 days</th>
+                  <th>Last 30 days</th>
+                  <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                  <th>Last 90 days</th>
+                </tr>
+              </thead>
+              <tbody id="familyAffiliatesPassesRedeemedBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Passes converted to paid">
+            <table class="observations data-table family-affiliates-table" id="familyAffiliatesPassesConvertedTable">
+              <caption title="Redeemers who went on to a paid subscription charge, counted on the day of their first charge.">
+                Passes converted to paid
+              </caption>
+              <thead>
+                <tr>
+                  <th>Affiliate</th>
+                  <th title="Since midnight UK time">Today</th>
+                  <th>Previous day</th>
+                  <th>Last 7 days</th>
+                  <th>Last 30 days</th>
+                  <th title="Last 30 days against the 30 days before them">30 day trend</th>
+                  <th>Last 90 days</th>
+                </tr>
+              </thead>
+              <tbody id="familyAffiliatesPassesConvertedBody"></tbody>
+            </table>
+          </div>
         </section>
         <section id="affiliateGroupsPanel" class="objective" hidden data-tab="affiliates">
           <h2>Affiliates by group</h2>
@@ -581,22 +601,24 @@
             </thead>
             <tbody id="affiliateFamilyPayableBody"></tbody>
           </table>
-          <table class="observations data-table" id="affiliateGroupsTable">
-            <thead>
-              <tr>
-                <th>Referrer</th>
-                <th>Tier</th>
-                <th title="State of the referrer's newest commission line">State</th>
-                <th>Referrals</th>
-                <th title="Referred accounts with a charge that is not reversed">Paying accounts</th>
-                <th>Held</th>
-                <th>Payable</th>
-                <th>Paid</th>
-                <th title="Payable on charges made in the current UTC month">Payable this month</th>
-              </tr>
-            </thead>
-            <tbody id="affiliateGroupsBody"></tbody>
-          </table>
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Affiliates by group">
+            <table class="observations data-table" id="affiliateGroupsTable">
+              <thead>
+                <tr>
+                  <th>Referrer</th>
+                  <th>Tier</th>
+                  <th title="State of the referrer's newest commission line">State</th>
+                  <th>Referrals</th>
+                  <th title="Referred accounts with a charge that is not reversed">Paying accounts</th>
+                  <th>Held</th>
+                  <th>Payable</th>
+                  <th>Paid</th>
+                  <th title="Payable on charges made in the current UTC month">Payable this month</th>
+                </tr>
+              </thead>
+              <tbody id="affiliateGroupsBody"></tbody>
+            </table>
+          </div>
         </section>
       </div>
 

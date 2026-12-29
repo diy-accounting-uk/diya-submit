@@ -49,6 +49,8 @@ jobs:
   run-harness:
     name: 'Run the Companies House test-service cases'
     runs-on: ubuntu-24.04
+    # The harness stops itself 55 minutes after the job starts.
+    timeout-minutes: 70
     environment: ci
     steps:
       - name: Checkout

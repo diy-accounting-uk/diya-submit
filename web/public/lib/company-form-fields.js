@@ -73,6 +73,13 @@ const COMPANY_TAX_RETURN = {
     ),
   ],
   person: [
+    ...idsOf("priorPeriodTradeCarriedOnNo priorPeriodTradeCarriedOnYes priorPeriodTradeInUkNo priorPeriodTradeInUkYes"),
+    ...idsOf(
+      "lossBroughtForwardSinceApril2017No lossBroughtForwardSinceApril2017Yes lossBroughtForwardOutsideUkNo lossBroughtForwardOutsideUkYes",
+    ),
+    ...idsOf(
+      "lossBroughtForwardSinceApril2017Ap2No lossBroughtForwardSinceApril2017Ap2Yes lossBroughtForwardOutsideUkAp2No lossBroughtForwardOutsideUkAp2Yes",
+    ),
     ...idsOf(
       "sendToHmrc sendToBoth utr companyTypeNo companyTypeYes otherPagesNeededNo otherPagesNeededYes previousPeriodGiven firstPeriodStartNo",
     ),

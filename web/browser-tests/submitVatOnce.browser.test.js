@@ -62,7 +62,10 @@ async function openSubmitVat(page, { bundles = [], obligation, returnAnswer, pol
     }
     if (url.pathname.startsWith("/api/")) {
       let answer = { status: 200, body: {} };
-      if (url.pathname === "/api/v1/bundle") answer = { status: 200, body: { bundles } };
+      if (url.pathname === "/api/v1/bundle") {
+        const held = typeof bundles === "function" ? bundles() : bundles;
+        answer = { status: 200, body: { bundles: held, tokensRemaining: held.reduce((sum, bundle) => sum + bundle.tokensRemaining, 0) } };
+      }
       if (url.pathname === "/api/v1/hmrc/vat/obligation") {
         hmrcRequests.push(`GET ${url.pathname}`);
         answer = obligation || answer;
@@ -132,6 +135,34 @@ test.describe("VAT return sent once", () => {
     expect(hmrcRequests.filter((request) => request === "POST /api/v1/hmrc/vat/return")).toEqual(["POST /api/v1/hmrc/vat/return"]);
     await expect(page.locator("#failureDetail")).toHaveCount(0);
   });
+
+  for (const [outcome, returnAnswer, shown] of [
+    ["HMRC takes", FILED, "#receiptDisplay"],
+    ["fails after it is sent", { status: 500, body: { message: "HMRC is not available" } }, "#failureDetail"],
+  ]) {
+    test(`the header's token count follows a return that ${outcome}, and is not read on a timer`, async ({ page }) => {
+      let bundleReads = 0;
+      let hmrcRequests = [];
+      const bundles = () => {
+        bundleReads += 1;
+        const tokensRemaining = hmrcRequests.some((request) => request.startsWith("POST")) ? 2 : 3;
+        return [{ ...HELD_DAY_PASS[0], tokensRemaining }];
+      };
+      await page.addInitScript(() => localStorage.setItem("userInfo", JSON.stringify({ sub: "user1", email: "owen@example.com" })));
+      hmrcRequests = await openSubmitVat(page, { bundles, returnAnswer, session: grantSession() });
+      const count = page.locator(".token-balance .token-count");
+      await expect(count).toHaveText("3 tokens");
+      await fillReturn(page);
+      await page.locator("#submitBtn").click();
+      await expect(page.locator(shown)).toBeVisible();
+      await expect(count).toHaveText("2 tokens");
+
+      await page.waitForLoadState("networkidle");
+      const readsAtRest = bundleReads;
+      await page.waitForTimeout(3000);
+      expect(bundleReads).toBe(readsAtRest);
+    });
+  }
 
   test("the receipt names the period in words and the form bundle number, and links its stored receipt", async ({ page }) => {
     const returnAnswer = { status: 200, body: { receipt: FILED.body, receiptId: "2026-11-27T12:00:01.000Z-123456789012" } };

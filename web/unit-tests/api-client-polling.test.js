@@ -91,6 +91,19 @@ describe("the polling client's Still processing message", () => {
     expect(texts()).toEqual([]);
   });
 
+  it("is not shown for a request that the page makes in the background", async () => {
+    globalThis.fetch = vi
+      .fn()
+      .mockResolvedValueOnce(accepted())
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+    const ending = executeAsyncRequestPolling(accepted(), URL_PATH, { pollInBackground: true }, new Headers());
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(globalThis.fetch).toHaveBeenCalledTimes(1);
+    expect(texts()).toEqual([]);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect((await ending).status).toBe(200);
+  });
+
   it("keeps the page's own progress message, which the caller replaces", async () => {
     showStatus("Calculating...", "info");
     await poll(new Response("{}", { status: 200 }));

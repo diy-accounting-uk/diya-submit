@@ -35,8 +35,9 @@ import {
   openForm,
   dropBook,
   completeTheAnswersTheBookLeaves,
+  savedDraft,
 } from "./companyTaxReturnForm.js";
-import { filledFormValues, reachReview, workedBoxPounds } from "./companyTaxReturnSteps.js";
+import { answerTradeOfPreviousPeriod, filledFormValues, reachReview, workedBoxPounds } from "./companyTaxReturnSteps.js";
 
 const PRACTICE_NAME = registerCompany("00000009").name;
 
@@ -730,24 +731,80 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#claimLossAgainstTotalProfits")).toBeEnabled();
   });
 
-  test("losses brought forward of a trade wholly outside the UK are refused in box 285, and the tax panel says why", async ({ page }) => {
+  test("box 285 asks about the period that made its loss, and refuses the loss beside the box before the rest of the form is answered", async ({
+    page,
+  }) => {
+    await openForm(page);
+    await fillALossPeriod(page);
+    await page.locator("#utr").fill("");
+    await openFoldsAround(page, "nonTradingLoanRelationshipCredits");
+    await page.locator("#nonTradingLoanRelationshipCredits").fill("2000");
+    await openFoldsAround(page, "lossesBroughtForward");
+    const sinceApril2017 = page.locator("#lossBroughtForwardSinceApril2017");
+    const outsideUk = page.locator("#lossBroughtForwardOutsideUk");
+    await expect(sinceApril2017).toBeHidden();
+    await expect(outsideUk).toBeHidden();
+    await page.locator("#lossesBroughtForward").fill("5000");
+    const claim = page.locator("#lossesBroughtForwardAgainstTotalProfits");
+    await claim.fill("1000");
+    await claim.blur();
+    await expect(sinceApril2017).toBeVisible();
+    await expect(outsideUk).toBeVisible();
+    for (const [question, words] of [
+      ["from April 2017", "Did the period that made the loss begin on or after 1 April 2017? (box 285)"],
+      ["outside the UK", "Was the whole trade carried on outside the UK in the period that made the loss? (box 285)"],
+    ])
+      await expect(page.locator("label, legend, .field-label").filter({ hasText: words }).first(), question).toBeVisible();
+    for (const answer of ["SinceApril2017No", "SinceApril2017Yes", "OutsideUkNo", "OutsideUkYes"])
+      await expect(page.locator(`#lossBroughtForward${answer}`)).not.toBeChecked();
+    const refusal = page.locator("#lossesBroughtForwardAgainstTotalProfits-error");
+    await expect(refusal).toHaveCount(0);
+
+    await page.locator("#lossBroughtForwardSinceApril2017No").check();
+    await expect(refusal).toContainText("A loss of a period that began before 1 April 2017");
+    await page.locator("#lossBroughtForwardSinceApril2017Yes").check();
+    await expect(refusal).toHaveCount(0);
+    await page.locator("#lossBroughtForwardOutsideUkYes").check();
+    await expect(refusal).toContainText("carried on wholly outside the United Kingdom");
+
+    await page.locator("#lossBroughtForwardOutsideUkNo").check();
+    await expect(refusal).toHaveCount(0);
+    await expect(page.locator('#workedTax [data-box="315"]'), "2,000 of interest less the 1,000 claimed").toContainText("£1,000");
+    await page.locator("#lossOutsideUk").check();
+    await expect(page.locator("#workedTax"), "the trade moved abroad after the period of the loss").toContainText("Box 790:");
+    await expect(page.locator('#workedTax [data-box="315"]')).toContainText("£1,000");
+
+    await claim.fill("0");
+    await claim.blur();
+    await expect(sinceApril2017).toBeHidden();
+    await expect(outsideUk).toBeHidden();
+  });
+
+  test("the review waits for the answers about the loss in box 285, and the saved answers keep them", async ({ page }) => {
     await openForm(page);
     await fillALossPeriod(page);
     await openFoldsAround(page, "nonTradingLoanRelationshipCredits");
     await page.locator("#nonTradingLoanRelationshipCredits").fill("2000");
     await openFoldsAround(page, "lossesBroughtForward");
     await page.locator("#lossesBroughtForward").fill("5000");
-    const claim = page.locator("#lossesBroughtForwardAgainstTotalProfits");
-    await claim.fill("1000");
-    await claim.blur();
-    await expect(page.locator('#workedTax [data-box="315"]'), "2,000 of interest less the 1,000 claimed").toContainText("£1,000");
-    await page.locator("#lossOutsideUk").check();
-    const reason = page.locator("#workedTaxEmpty");
-    await expect(reason).toContainText("go against the profits of that trade alone, and not in box 285");
-    await claim.fill("0");
-    await claim.blur();
-    await expect(reason).toBeHidden();
-    await expect(page.locator("#workedTax")).toContainText("Box 790:");
+    await page.locator("#lossesBroughtForwardAgainstTotalProfits").fill("1000");
+    await page.locator("#previewBtn").click();
+    await expect(page.locator("#lossBroughtForwardSinceApril2017-error")).toContainText("Say whether the period that made the loss");
+    await expect(page.locator("#lossBroughtForwardOutsideUk-error")).toContainText(
+      "Say whether the whole trade was carried on outside the UK",
+    );
+    await page.locator("#lossBroughtForwardSinceApril2017Yes").check();
+    await page.locator("#lossBroughtForwardOutsideUkNo").check();
+    await expect(page.locator("#lossBroughtForwardSinceApril2017-error")).toHaveCount(0);
+    await expect(page.locator("#lossBroughtForwardOutsideUk-error")).toHaveCount(0);
+
+    await expect.poll(async () => (await savedDraft(page))?.values?.lossBroughtForwardOutsideUk).toBe("no");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.locator("#companyNumber").fill("00000007");
+    await page.locator("#companyLookupBtn").click();
+    await page.locator("#draftRestoreBtn").click();
+    await expect(page.locator("#lossBroughtForwardSinceApril2017Yes")).toBeChecked();
+    await expect(page.locator("#lossBroughtForwardOutsideUkNo")).toBeChecked();
   });
 
   for (const width of [1280, 390]) {
@@ -757,6 +814,7 @@ test.describe("File Company Tax Return entry form", () => {
       await fillALossPeriod(page);
       await openFoldsAround(page, "claimLossCarriedBack");
       await page.locator("#claimLossCarriedBack").check();
+      await answerTradeOfPreviousPeriod(page);
       await page.locator("#priorPeriodProfitsBeforeDonations").fill("30000");
       await openFoldsAround(page, "priorPeriodProfitsBeforeDonations");
       await page.locator("#priorPeriodProfitsBeforeDonations").blur();
@@ -788,6 +846,7 @@ test.describe("File Company Tax Return entry form", () => {
     const carriedBack = page.locator("#lossCarriedBack");
     await expect(carriedBack).toHaveAttribute("readonly", "");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await expect(claim).toBeChecked();
     await expect(claim).toBeDisabled();
     await expect(claim, "the claim that the carry-back makes reads as an answer").toHaveCSS("opacity", "1");
@@ -816,6 +875,7 @@ test.describe("File Company Tax Return entry form", () => {
     await page.locator("#periodEnd").fill("2025-12-31");
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("50100");
     await expect(page.locator("#lossCarriedBack")).toHaveValue("50100");
     // 50,100 at 25% less 3/200 of the 199,900 to the upper limit.
@@ -830,6 +890,7 @@ test.describe("File Company Tax Return entry form", () => {
     await fillALossPeriod(page);
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("52100");
     await page.locator("#priorPeriodDonations").fill("5000");
     await expect(page.locator("#lossCarriedBack")).toHaveValue("50100");
@@ -846,6 +907,7 @@ test.describe("File Company Tax Return entry form", () => {
     await openFoldsAround(page, "claimLossCarriedBack");
     await expect(start).toHaveValue("");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await expect(start).toHaveValue("2024-04-01");
     await page.locator("#periodStart").fill("2025-04-02");
     await expect(start).toHaveValue("2024-04-02");
@@ -864,7 +926,7 @@ test.describe("File Company Tax Return entry form", () => {
     await page.locator("#workedTax").screenshot({ path: recordScreenshotPath("ct600-carry-back-loss-left", 1280) });
 
     await start.fill("2024-01-01");
-    await expect(page.locator("#workedTaxEmpty")).toContainText("The previous period cannot start before 2024-04-01");
+    await expect(page.locator("#workedTaxEmpty")).toContainText("The previous period cannot start before 1 April 2024");
   });
 
   test("the previous period's associated companies are this period's until another number is typed, and give the repayment", async ({
@@ -877,6 +939,7 @@ test.describe("File Company Tax Return entry form", () => {
     const repayment = page.locator("#workedCarryBack");
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("80100");
     await now.fill("1");
     await expect(then).toHaveValue("1");
@@ -900,6 +963,7 @@ test.describe("File Company Tax Return entry form", () => {
     await fillALossPeriod(page);
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("80100");
     const repayment = page.locator("#workedCarryBack");
     await openFoldsAround(page, "frankedInvestmentIncome");
@@ -922,6 +986,7 @@ test.describe("File Company Tax Return entry form", () => {
     await page.locator("#periodEnd").fill("2021-03-31");
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").fill("80000");
     await expect(empty).toBeVisible();
     await expect(empty).toHaveText(
@@ -945,11 +1010,61 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(error).not.toContainText("of 2");
   });
 
+  test("a claim to carry a loss back asks about the trade in the previous period, and a No refuses it at the question", async ({
+    page,
+  }) => {
+    await openForm(page);
+    await fillALossPeriod(page);
+    await openFoldsAround(page, "claimLossCarriedBack");
+    const carriedOn = page.locator("#priorPeriodTradeCarriedOn");
+    const inUk = page.locator("#priorPeriodTradeInUk");
+    await expect(carriedOn).toBeHidden();
+    await expect(inUk).toBeHidden();
+    await page.locator("#claimLossCarriedBack").check();
+    await page.locator("#priorPeriodProfitsBeforeDonations").fill("80000");
+    await expect(carriedOn).toBeVisible();
+    await expect(inUk).toBeVisible();
+    await page.locator("#priorPeriodTradeCarriedOnNo").check();
+    await expect(page.locator("#priorPeriodTradeCarriedOn-error")).toContainText("section 37(6)(a)");
+    await page.locator("#priorPeriodTradeCarriedOnYes").check();
+    await expect(page.locator("#priorPeriodTradeCarriedOn-error")).toHaveCount(0);
+    await page.locator("#priorPeriodTradeInUkNo").check();
+    await expect(page.locator("#priorPeriodTradeInUk-error")).toContainText("section 37(6)(b)");
+    await expect(page.locator("#workedCarryBack")).toHaveCount(0);
+    await page.locator("#priorPeriodTradeInUkYes").check();
+    await expect(page.locator("#priorPeriodTradeInUk-error")).toHaveCount(0);
+    await expect(page.locator("#workedCarryBack")).toBeVisible();
+    await page.locator("#claimLossCarriedBack").uncheck();
+    await expect(carriedOn).toBeHidden();
+    await expect(inUk).toBeHidden();
+  });
+
+  test("a refused claim reads in Welsh beside its box and in the tax panel when the reader chose Welsh", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("siteLanguage", "cy"));
+    await openForm(page);
+    await fillALossPeriod(page);
+    await openFoldsAround(page, "claimLossCarriedBack");
+    await page.locator("#claimLossCarriedBack").check();
+    await page.locator("#priorPeriodProfitsBeforeDonations").fill("80000");
+    const panel = page.locator("#workedTaxEmpty");
+    await expect(panel).toHaveText("Dywedwch a oedd y cwmni’n cynnal y fasnach yn y cyfnod blaenorol");
+    await page.locator("#priorPeriodTradeCarriedOnNo").check();
+    const words = "Dim ond i gyfnod pan oedd y cwmni’n cynnal yr un fasnach y mae colled fasnachu’n mynd yn ôl";
+    await expect(page.locator("#priorPeriodTradeCarriedOn-error")).toContainText(words);
+    await expect(panel).toContainText(words);
+    await answerTradeOfPreviousPeriod(page);
+    await page.locator("#priorPeriodDonations").fill("80001");
+    await expect(panel).toHaveText(
+      "Mae cyfraniadau cymhwysol y cyfnod blaenorol, £80,001, yn fwy na’i elw cyn cyfraniadau cymhwysol, £80,000",
+    );
+  });
+
   test("a carry-back with no previous profits asks for them", async ({ page }) => {
     await openForm(page);
     await fillALossPeriod(page);
     await openFoldsAround(page, "claimLossCarriedBack");
     await page.locator("#claimLossCarriedBack").check();
+    await answerTradeOfPreviousPeriod(page);
     await page.locator("#priorPeriodProfitsBeforeDonations").focus();
     await page.locator("#priorPeriodProfitsBeforeDonations").blur();
     await expect(page.locator("#priorPeriodProfitsBeforeDonations-errors, #priorPeriodProfitsBeforeDonations-error").first()).toContainText(

@@ -39,6 +39,7 @@ jobs:
     if: ${{ github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'failure' }}
     name: 'report scheduled probe failures'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Open an incident issue naming the failed suites and setups
         env:

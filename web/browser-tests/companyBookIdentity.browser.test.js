@@ -14,6 +14,17 @@ const trading = [sale("2025-05-01", 10000), cost("2025-05-02", "legal-and-profes
 const noNumber = (name = "Other Ltd") => bookFile(trading, { number: null, name });
 const FIRST_FIGURE = { micro: "#currentCurrentAssets", small: "#currentTurnover", tax: "#currentTurnover" };
 const question = (page) => page.locator("#booksImportStatus .book-company-names");
+// What the card's line says in each frame that the browser draws from now on.
+const recordDrawnLines = (page) =>
+  page.evaluate(() => {
+    globalThis.drawnLines = [];
+    const record = () => {
+      globalThis.drawnLines.push(document.getElementById("booksImportStatus").textContent);
+      requestAnimationFrame(record);
+    };
+    record();
+  });
+const drawnLines = (page) => page.evaluate(() => globalThis.drawnLines);
 const amountIn = async (page, form) => Number((await page.locator(FIRST_FIGURE[form]).inputValue()).replaceAll(",", ""));
 
 for (const form of ["micro", "small", "tax"]) {
@@ -59,6 +70,28 @@ for (const form of ["micro", "small", "tax"]) {
     await expect(question(page).locator("dt")).toHaveText(["In the package zip", "On this form"], { timeout: 120_000 });
     await page.locator("#bookCompanyYes").click();
     await expect(page.locator("#booksImportStatus")).toContainText("Filled", { timeout: 60_000 });
+  });
+}
+
+for (const form of ["micro", "small", "tax"]) {
+  test(`the ${form} form shows that the file is being read as soon as the person says yes`, async ({ page }) => {
+    await open(page, form);
+    await choose(page, noNumber());
+    await expect(question(page)).toBeVisible({ timeout: 30_000 });
+    await recordDrawnLines(page);
+    await page.locator("#bookCompanyYes").click();
+    await expect(page.locator("#booksImportStatus")).toContainText("Filled", { timeout: 30_000 });
+    expect(await drawnLines(page)).toContain("Reading precision.json...");
+  });
+
+  test(`the ${form} form shows that the file is being read as soon as the person says that no entry is a refund`, async ({ page }) => {
+    await open(page, form);
+    await choose(page, bookFile([...trading, cost("2025-06-01", "advertising", 120, { debitCreditCode: "C" })]));
+    await expect(page.locator("#bookSideNone")).toBeVisible({ timeout: 30_000 });
+    await recordDrawnLines(page);
+    await page.locator("#bookSideNone").click();
+    await expect(page.locator("#booksImportStatus")).toContainText("Filled", { timeout: 30_000 });
+    expect(await drawnLines(page)).toContain("Reading precision.json...");
   });
 }
 

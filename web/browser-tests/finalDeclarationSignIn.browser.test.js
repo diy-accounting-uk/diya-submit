@@ -32,11 +32,11 @@ function heldBack() {
 }
 
 // The site with HMRC's answers set by the test: each may be an object, or a function that answers the route itself.
-async function serve(page, { calculation, declaration, losses, token } = {}) {
+async function serve(page, { calculation, declaration, losses, adjustments, token, bundles = () => [PASS] } = {}) {
   await serveRealSite(page, {
     signedIn: true,
     apiHandler: (url) => {
-      if (url.pathname === "/api/v1/bundle") return { bundles: [PASS] };
+      if (url.pathname === "/api/v1/bundle") return { bundles: bundles() };
       if (url.pathname === "/api/v1/hmrc/token") return { hmrcGrantId: GRANT_ID, scope: HMRC_SCOPE };
       return undefined;
     },
@@ -58,6 +58,7 @@ async function serve(page, { calculation, declaration, losses, token } = {}) {
       return route.fulfill({ json: calculationOf(href.includes(SECOND.calculationId) ? SECOND : FIRST) });
     }
     if (losses && pathname.includes("losses")) return losses(route);
+    if (adjustments && pathname.endsWith("/tax-liability-adjustments")) return adjustments(route);
     return route.fulfill({ status: 404, json: { message: "Not found" } });
   });
   return declared;
@@ -192,6 +193,120 @@ test("a reload after a declaration that was made while the loss positions loaded
   await expect(page.locator("#nino")).toHaveValue(FIRST.nino);
   await expect(status(page)).not.toContainText(NOTHING_SENT);
   expect(declared).toHaveLength(1);
+});
+
+for (const [arrival, permitted] of [
+  ["read with the permission held", true],
+  ["read on the return from HMRC", false],
+]) {
+  test(`a calculation ${arrival} shows no spinner and no waiting message while HMRC still works on the loss positions`, async ({
+    page,
+  }) => {
+    let polls = 0;
+    let lossesAnswered = false;
+    let adjustmentsAnswered = false;
+    const working = (route) => {
+      polls += 1;
+      return route.fulfill({ status: 202, headers: { "x-request-id": "still-working" }, json: {} });
+    };
+    const noneHeld = (route) => route.fulfill({ status: 404, json: { message: "Not found" } });
+    await serve(page, {
+      losses: (route) => (lossesAnswered ? noneHeld(route) : working(route)),
+      adjustments: (route) => (adjustmentsAnswered ? noneHeld(route) : working(route)),
+    });
+    await openPage(page, { permitted });
+    await retrieve(page, FIRST);
+    if (!permitted) await comeBackFromHmrc(page);
+
+    await expect(page.locator("#calculationCopy")).toContainText("1,111.11");
+    await expect.poll(() => polls).toBeGreaterThanOrEqual(2);
+    await expect(page.locator("#businessesList")).toHaveText("Loading the loss position for each business...");
+    await expect(page.locator("#taxLiabilityAdjustmentLine")).toHaveText("Checking for a tax liability adjustment...");
+    await expect(page.locator("#loadingSpinner")).toBeHidden();
+    await expect(status(page).locator(".status-message")).toHaveCount(0);
+
+    lossesAnswered = true;
+    await expect(page.locator("#businessesList table")).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator("#taxLiabilityAdjustmentLine")).toHaveText("Checking for a tax liability adjustment...");
+    adjustmentsAnswered = true;
+    await expect(page.locator("#taxLiabilityAdjustmentLine")).toHaveText("No tax liability adjustment is recorded for this tax year.", {
+      timeout: 10_000,
+    });
+  });
+}
+
+test("the tick turns Submit on only while the account has a token, and a token turns it on only with the tick", async ({ page }) => {
+  let tokensRemaining = 0;
+  await serve(page, { bundles: () => [{ ...PASS, tokensRemaining }] });
+  await openPage(page);
+  await retrieve(page, FIRST);
+  const submit = page.locator("#submitDeclarationBtn");
+  const cost = page.locator("#submissionCost");
+  const readTokens = (count) => {
+    tokensRemaining = count;
+    return page.evaluate(() => window.dispatchEvent(new CustomEvent("bundle-changed")));
+  };
+  await expect(page.locator("#declarationSection")).toBeVisible();
+  await expect(cost).toContainText("You have no tokens left.");
+  await page.check("#declarationTick");
+  await expect(submit).toBeDisabled();
+
+  await readTokens(2);
+  await expect(cost).toContainText("You have 2 left.");
+  await expect(submit).toBeEnabled();
+
+  await page.uncheck("#declarationTick");
+  await readTokens(0);
+  await expect(cost).toContainText("You have no tokens left.");
+  await readTokens(2);
+  await expect(cost).toContainText("You have 2 left.");
+  await expect(submit).toBeDisabled();
+});
+
+test("a declaration refused for want of a token leaves Submit off", async ({ page }) => {
+  let tokensRemaining = 1;
+  await serve(page, {
+    bundles: () => [{ ...PASS, tokensRemaining }],
+    declaration: (route) => {
+      tokensRemaining = 0;
+      return route.fulfill({ status: 403, json: { reason: "tokens_exhausted", message: "No tokens left" } });
+    },
+  });
+  await openPage(page);
+  await retrieve(page, FIRST);
+  await page.check("#declarationTick");
+  await page.waitForTimeout(5100);
+  await page.locator("#submitDeclarationBtn").click();
+  await expect(page.locator("#submissionCost")).toContainText("You have no tokens left.");
+  await expect(page.locator("#submitDeclarationBtn")).toBeDisabled();
+});
+
+test("the spinner of a declaration stays when the loss positions load during it", async ({ page }) => {
+  const lossesHeld = heldBack();
+  const declarationHeld = heldBack();
+  const declared = await serve(page, {
+    losses: async (route) => {
+      await lossesHeld.released;
+      await route.fulfill({ status: 404, json: { message: "Not found" } });
+    },
+    declaration: async (route) => {
+      await declarationHeld.released;
+      await route.fulfill({ json: { receiptId: "2026-12-26T10:00:00.000Z-receipt" } });
+    },
+  });
+  await openPage(page);
+  await retrieve(page, FIRST);
+  await expect(page.locator("#declarationContainer")).toBeVisible();
+  await page.check("#declarationTick");
+  await page.locator("#submitDeclarationBtn").click();
+  await expect.poll(() => declared.length).toBe(1);
+  lossesHeld.release();
+  await expect(page.locator("#taxLiabilityAdjustmentLine")).toHaveText("No tax liability adjustment is recorded for this tax year.");
+  await expect(page.locator("#loadingSpinner")).toBeVisible();
+  await expect(status(page)).toContainText("Sending the final declaration to HMRC...");
+  declarationHeld.release();
+  await expect(page.locator("#finalDeclarationResults")).toBeVisible();
+  await expect(page.locator("#loadingSpinner")).toBeHidden();
 });
 
 test("a figure that changed during HMRC's sign-in asks for a fresh calculation", async ({ page }) => {

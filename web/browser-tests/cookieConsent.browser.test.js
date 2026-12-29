@@ -19,6 +19,8 @@ import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 dotenvConfigIfNotBlank({ path: ".env.test" });
 
 const PUBLIC_ROOT = path.join(process.cwd(), "web/public");
+// bat.js loads only on a live host. Every request of the page is answered from disk or by a stand-in.
+const LIVE_SITE = "https://submit.diyaccounting.co.uk";
 
 const CONTENT_TYPES = {
   ".html": "text/html",
@@ -44,7 +46,7 @@ async function serveRealSite(page, { uetTagId = "" } = {}) {
     }
 
     // Never let the GA4 tag loader or any /api/* call hit the real network.
-    if (url.hostname !== "localhost") {
+    if (url.hostname !== "localhost" && url.origin !== LIVE_SITE) {
       await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
       return;
     }
@@ -176,7 +178,7 @@ test.describe("Cookie consent banner", () => {
   test("Microsoft UET is not requested before Accept, is requested after it, and never after Decline", async ({ page, browser }) => {
     const seen = trackRequests(page);
     await serveRealSite(page, { uetTagId: "187012345" });
-    await page.goto("http://localhost:3000/index.html", { waitUntil: "domcontentloaded" });
+    await page.goto(`${LIVE_SITE}/index.html`, { waitUntil: "domcontentloaded" });
 
     const banner = page.locator("#consent-banner");
     await expect(banner).toBeVisible({ timeout: 5000 });
@@ -191,7 +193,7 @@ test.describe("Cookie consent banner", () => {
     const declined = await (await browser.newContext()).newPage();
     const declinedSeen = trackRequests(declined);
     await serveRealSite(declined, { uetTagId: "187012345" });
-    await declined.goto("http://localhost:3000/index.html", { waitUntil: "domcontentloaded" });
+    await declined.goto(`${LIVE_SITE}/index.html`, { waitUntil: "domcontentloaded" });
     await declined.locator("#consent-banner #consent-decline").click();
     await delay(500);
     expect(declinedSeen.uet).toBe(0);

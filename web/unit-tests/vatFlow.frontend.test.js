@@ -117,6 +117,8 @@ describe("VAT Flow Frontend JavaScript", () => {
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/widgets/hmrc-assist-messages.js"), "utf-8"));
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/hmrc-sandbox-status.js"), "utf-8"));
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/guard-once.js"), "utf-8"));
+    eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/vat-nine-boxes.js"), "utf-8"));
+    eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/vat-return-result.js"), "utf-8"));
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/hmrc-scope-check.js"), "utf-8"));
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/widgets/handoff-arrival.js"), "utf-8"));
 
@@ -450,9 +452,7 @@ describe("VAT Flow Frontend JavaScript", () => {
       document.getElementById("totalValueGoodsSuppliedExVAT").value = values.totalValueGoodsSuppliedExVAT;
       document.getElementById("totalAcquisitionsExVAT").value = values.totalAcquisitionsExVAT;
       // Trigger auto-calculation
-      if (window.calculateTotalVatDue) {
-        window.calculateTotalVatDue();
-      }
+      window.vatNineBoxes.calculateTotalVatDue();
     }
 
     test("form validation should reject empty VAT number", async () => {

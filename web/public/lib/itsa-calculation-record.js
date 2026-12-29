@@ -129,7 +129,7 @@ export function formatTimestamp(value) {
 
 /**
  * A National Insurance number in the groups HMRC prints it, or the text as given when it is not
- * in that shape, or null when there is none.
+ * in that shape, or null when there is none. The groups stay on one line.
  * @param {unknown} nino
  * @returns {string|null}
  */
@@ -138,7 +138,7 @@ export function formatNino(nino) {
   if (!text) return null;
   const compact = text.replace(/\s+/g, "").toUpperCase();
   const match = /^([A-Z]{2})(\d{2})(\d{2})(\d{2})([A-Z])$/.exec(compact);
-  return match ? match.slice(1).join(" ") : text;
+  return match ? match.slice(1).join("\u00a0") : text;
 }
 
 /**
@@ -204,12 +204,11 @@ function periodLine(metadata) {
   return from && to ? siteText("widget.date-range", "{start} to {end}", { start: from, end: to }) : null;
 }
 
-function heading({ title, nino, metadata, taxYear, subtitleParts }) {
+function heading({ title, nino, calculationId, metadata, taxYear, subtitleParts }) {
   const referenceHtml = [];
   const formattedNino = formatNino(nino);
   if (formattedNino)
     referenceHtml.push(siteText("itsa.record-nino", "National Insurance number {nino}", { nino: escapeRecordText(formattedNino) }));
-  const calculationId = nonEmptyText(metadata.calculationId);
   if (calculationId)
     referenceHtml.push(siteText("itsa.record-calculation-id", "Calculation ID {id}", { id: escapeRecordText(calculationId) }));
   const year = nonEmptyText(taxYear) || nonEmptyText(metadata.taxYear);
@@ -281,6 +280,7 @@ export function calculationCopyHtml({ calculation, nino, taxYear, calculationTyp
   const recordHead = heading({
     title: siteText("itsa.income-tax-calculation", "Income Tax calculation"),
     nino,
+    calculationId: nonEmptyText(metadata.calculationId),
     metadata,
     taxYear: year,
     subtitleParts: [

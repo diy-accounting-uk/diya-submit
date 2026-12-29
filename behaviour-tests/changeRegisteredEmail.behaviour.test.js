@@ -15,7 +15,7 @@ import {
 } from "./helpers/behaviour-helpers.js";
 import { consentToDataCollection, goToHomePageExpectNotLoggedIn } from "./steps/behaviour-steps.js";
 import { TEST_EMAIL_DOMAIN } from "@app/http-simulator/fixtures/register.js";
-import { NO_REGISTERED_EMAIL_COMPANY_NUMBER } from "@app/http-simulator/scenarios/filings.js";
+import { NO_REGISTERED_EMAIL_COMPANY_NUMBER, VALIDATION_ERROR_COMPANY_NUMBER } from "@app/http-simulator/scenarios/filings.js";
 import {
   clickLogIn,
   loginWithCognitoOrMockAuth,
@@ -32,6 +32,7 @@ import {
   acceptEmailAddressStatement,
   submitFiling,
   verifyFilingAccepted,
+  verifyValidationErrorShown,
   isCompaniesHouseSimulatorLane,
   resolveCompaniesHouseSignInCredentials,
   provisionCompaniesHouseTestCompany,
@@ -173,6 +174,42 @@ test("Click through: change registered email address stops when the company has 
   await enterCompanyNumber(page, noRegisteredEmailCompanyNumber, screenshotPath);
   await authoriseWithCompaniesHouse(page, companiesHouseCredentials, screenshotPath);
   await verifyEligibilityRejected(page, "no registered email address", screenshotPath);
+
+  await logOutAndExpectToBeLoggedOut(page, screenshotPath);
+});
+
+test("Click through: change registered email address says in words why Companies House refuses it", async ({ page }, testInfo) => {
+  test.skip(
+    !isCompaniesHouseSimulatorLane(envFilePath),
+    "The 422 validation-error company number is a simulator-only fixture; only the simulator lane can reproduce it.",
+  );
+
+  const testUrl = baseUrl;
+
+  addOnPageLogging(page);
+
+  const outputDir = testInfo.outputPath("");
+  fs.mkdirSync(outputDir, { recursive: true });
+
+  await goToHomePageExpectNotLoggedIn(page, testUrl, screenshotPath);
+
+  await clickLogIn(page, screenshotPath);
+  await loginWithCognitoOrMockAuth(page, testAuthProvider, testAuthUsername, screenshotPath, testAuthPassword);
+  await verifyLoggedInStatus(page, screenshotPath);
+  await consentToDataCollection(page, screenshotPath);
+
+  await goToChangeRegisteredEmail(page, screenshotPath);
+  await enterCompanyNumber(page, VALIDATION_ERROR_COMPANY_NUMBER, screenshotPath);
+  await authoriseWithCompaniesHouse(page, companiesHouseCredentials, screenshotPath);
+  await verifyEligibilityAccepted(page, screenshotPath);
+  await fillInNewRegisteredEmail(page, newEmailAddress, screenshotPath);
+  await acceptEmailAddressStatement(page, screenshotPath);
+  await submitFiling(page, screenshotPath);
+  await verifyValidationErrorShown(
+    page,
+    `Companies House does not take ${newEmailAddress} as the registered email address.`,
+    screenshotPath,
+  );
 
   await logOutAndExpectToBeLoggedOut(page, screenshotPath);
 });

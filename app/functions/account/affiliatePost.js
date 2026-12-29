@@ -6,7 +6,7 @@
 // - **Does:** The affiliatePost.js ingestHandler checks the tier against referrals.toml and the state against applied, approved or ended, for an operator only. It writes the affiliate item of the referrer hash with the tier, the state and the time. An approved state also writes approvedAt. Approving a tier paid through Stripe Connect needs a stored Connect account that has submitted its details, else 409; it reads the account from Stripe first when the stored flag is false. Ending needs neither.
 // - **Run:** `POST /api/v1/affiliate`
 // - **Entry:** `app/functions/account/affiliatePost.js:ingestHandler`
-// - **Files:** app/functions/account/affiliatePost.js, app/unit-tests/functions/affiliatePost.test.js, web/public/bundles.page.js
+// - **Files:** app/functions/account/affiliatePost.js, app/unit-tests/functions/affiliatePost.test.js, web/public/lib/affiliate-programme.js
 // - **Keywords:** affiliate, approve, tier, referrer, operator, referrals.toml
 // - **Related:** BILL-46, BILL-49
 // @end-capability

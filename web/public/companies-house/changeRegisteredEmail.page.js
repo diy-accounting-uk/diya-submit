@@ -299,7 +299,9 @@ async function renderFilingRecord(transaction) {
 function renderValidationErrors(errors, validationErrorText) {
   const container = document.getElementById("validationErrors");
   container.style.display = "block";
-  container.replaceChildren(...(errors || []).map((entry) => paragraph(validationErrorText("email", entry))));
+  // A long email address is one word, wider than a narrow phone.
+  container.style.overflowWrap = "anywhere";
+  container.replaceChildren(...(errors || []).map((entry) => paragraph(validationErrorText("email", entry, filing))));
 }
 
 function redirectToAuthorise(scope) {

@@ -53,21 +53,27 @@ async function openSubmitVat(page, pagePath) {
   await page.goto(`http://localhost:3000/${pagePath}`, { waitUntil: "load" });
 }
 
+// The form checks a box as the focus leaves it.
+function leaveBox(page, id, value) {
+  return page.locator(`#${id}`).evaluate((input, held) => {
+    input.value = held;
+    input.dispatchEvent(new Event("blur"));
+  }, value);
+}
+
 test.describe("Welsh VAT box messages", () => {
   test("an empty Box 6 reads 'Nodwch gyfanswm' and a Box 6 with pence keeps 'ar gyfer cyfanswm'", async ({ page }) => {
     await openSubmitVat(page, "cy/hmrc/vat/submitVat.html");
-    expect(
-      await page.evaluate(() => (validateVatWholeAmount("", "totalValueSalesExVAT", BOX_NAMES.totalValueSalesExVAT), null)),
-    ).toBeNull();
+    await leaveBox(page, "totalValueSalesExVAT", "");
     await expect(page.locator("#totalValueSalesExVAT-error")).toContainText("Nodwch gyfanswm gwerth y gwerthiannau");
-    await page.evaluate(() => validateVatWholeAmount("12.50", "totalValueSalesExVAT", BOX_NAMES.totalValueSalesExVAT));
+    await leaveBox(page, "totalValueSalesExVAT", "12.50");
     await expect(page.locator("#totalValueSalesExVAT-error")).toContainText("ar gyfer cyfanswm gwerth y gwerthiannau");
   });
 
   test("the English page keeps 'Enter the total value of sales'", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("siteLanguage", "en"));
     await openSubmitVat(page, "hmrc/vat/submitVat.html");
-    await page.evaluate(() => validateVatWholeAmount("", "totalValueSalesExVAT", BOX_NAMES.totalValueSalesExVAT));
+    await leaveBox(page, "totalValueSalesExVAT", "");
     await expect(page.locator("#totalValueSalesExVAT-error")).toContainText("Enter the total value of sales");
   });
 });

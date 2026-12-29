@@ -7,7 +7,7 @@
 // spreadsheets" disclosure, which names the workbook cells that hold the figure and shows a picture
 // of each. The fields come from ct600-fields.js and company-accounts-fields.js, where each carries its register entry.
 
-import { boxRow, guideUrl } from "./ct600-fields.js";
+import { boxRow, guideUrl } from "./ct600-boxes.js";
 import { namedCells, sourceImageUrl } from "./ct600-source-cells.js";
 
 function siteText(id, english, values) {

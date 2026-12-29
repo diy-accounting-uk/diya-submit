@@ -297,6 +297,22 @@ describe("buildCtComputations for one accounting period of a longer period of ac
     expect(xml).toContain('Adjusted profit before capital allowances</td><td class="figure positive">101,879</td>');
   });
 
+  test("names a line below zero a loss, before the allowances and before the apportionment", () => {
+    const lines = {
+      ...LONG_INPUT.lines,
+      profitLossPerAccounts: -12000,
+      timeApportionment: 989,
+      adjustedProfitBeforeAccountingPeriodAdjustments: -5000,
+      adjustedProfitBeforeCapitalAllowances: -4011,
+      adjustedProfit: -4011,
+      totalCapitalAllowances: 0,
+    };
+    const xml = buildCtComputations({ ...LONG_INPUT, lines });
+    expect(xml).toContain("Adjusted loss before accounting period adjustments</td>");
+    expect(xml).toContain("Adjusted loss before capital allowances</td>");
+    expect(xml).not.toMatch(/Adjusted profit before/);
+  });
+
   test("tags the lines down to the adjusted profit in a context dated to the period of account, and the rest to the accounting period", () => {
     const xml = buildCtComputations(LONG_INPUT);
     const byName = facts(parseXmlDocument(xml));

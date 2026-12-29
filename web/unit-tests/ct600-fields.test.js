@@ -17,6 +17,7 @@ import { deriveMicroEntityAccounts, microProfitAndLossYear } from "@app/services
 import { MICRO_PROFIT_AND_LOSS_LINES } from "@app/services/microEntityAccountsIxbrl.js";
 import { buildMicroCtReturnBodyFromBook } from "@app/test-helpers/ctReturnFixture.js";
 import { labelWithReference } from "../public/lib/field-detail.js";
+import { CT600_BOX_ROWS, boxRow } from "../public/lib/ct600-boxes.js";
 import {
   changeTargetFor,
   BOX_SOURCE_FIELD,
@@ -31,12 +32,10 @@ import {
   longPeriodOf,
   loanId,
   periodFieldId,
-  CT600_BOX_ROWS,
   CT600_FORM_FIELDS,
   LOAN_ROW_FIELDS,
   PAGE_QUESTION_FIELDS,
   REPAYMENT_ROW_FIELDS,
-  boxRow,
   accountsFromValues,
   ct600RequestFromValues,
   figuresFromValues,
@@ -341,8 +340,34 @@ describe("the form's own checks", () => {
     return values;
   }
 
+  test("with no profits in a previous period under 12 months, says that the period before it can take the loss", () => {
+    const { periodStart } = complete();
+    const messageFor = (priorPeriodStart) =>
+      formProblems({ ...complete(), claimLossCarriedBack: true, priorPeriodProfitsBeforeDonations: "0", priorPeriodStart }).find(
+        ({ target }) => target === "priorPeriodProfitsBeforeDonations",
+      ).message;
+    const twelveMonths = `${Number(periodStart.slice(0, 4)) - 1}${periodStart.slice(4)}`;
+    expect(messageFor(twelveMonths)).toContain("there is nothing to set the loss against, so untick the claim");
+    const oneDayLess = new Date(Date.parse(twelveMonths) + 86_400_000).toISOString().slice(0, 10);
+    expect(messageFor(oneDayLess)).toContain("claim the loss in an amended return for that earlier period");
+    expect(messageFor(oneDayLess)).not.toContain("nothing to set the loss against");
+  });
+
+  test("asks about the trade in the previous period once the loss is carried back, and the figures carry the answers only then", () => {
+    const claimed = { ...complete(), claimLossCarriedBack: true, priorPeriodProfitsBeforeDonations: "80000" };
+    expect(formProblems(claimed).map(({ target }) => target)).toEqual(["priorPeriodTradeCarriedOn", "priorPeriodTradeInUk"]);
+    const answered = { ...claimed, priorPeriodTradeCarriedOn: "yes", priorPeriodTradeInUk: "no" };
+    expect(formProblems(answered)).toEqual([]);
+    const company = { companyName: "Example Ltd", companyNumber: "00000007" };
+    expect(figuresFromValues(answered, company)).toMatchObject({ priorPeriodTradeCarriedOn: true, priorPeriodTradeInUk: false });
+    const unclaimed = figuresFromValues({ ...answered, claimLossCarriedBack: false }, company);
+    expect(unclaimed).not.toHaveProperty("priorPeriodTradeCarriedOn");
+    expect(unclaimed).not.toHaveProperty("priorPeriodTradeInUk");
+  });
+
   test("asks for the previous period's profits once the loss is carried back", () => {
-    const targets = (values) => formProblems({ ...complete(), ...values }).map(({ target }) => target);
+    const answers = { priorPeriodTradeCarriedOn: "yes", priorPeriodTradeInUk: "yes" };
+    const targets = (values) => formProblems({ ...complete(), ...answers, ...values }).map(({ target }) => target);
     expect(targets({ claimLossCarriedBack: true, priorPeriodProfitsBeforeDonations: "0" })).toEqual(["priorPeriodProfitsBeforeDonations"]);
     expect(targets({ claimLossCarriedBack: true, priorPeriodProfitsBeforeDonations: "£80,000" })).toEqual([]);
     expect(targets({ claimLossCarriedBack: false, priorPeriodProfitsBeforeDonations: "0" })).toEqual([]);
@@ -621,7 +646,12 @@ describe("the review", () => {
       .find((row) => row.id === id);
 
   test("lists the form's sections in order, each typed field once", () => {
-    const sections = reviewAnswers({ ...values, loansMade: "yes" });
+    const sections = reviewAnswers({
+      ...values,
+      loansMade: "yes",
+      lossesBroughtForwardAgainstTotalProfits: "300",
+      claimLossCarriedBack: true,
+    });
     expect(sections.map((section) => section.id)).toEqual([
       "company",
       "period",
@@ -645,6 +675,29 @@ describe("the review", () => {
         .rows.map((row) => row.id);
     expect(answered({ loansMade: "no" })).toEqual(["loansMade"]);
     expect(answered({ loansMade: "yes" })).toEqual(expect.arrayContaining(["releasedBeforeEnd", "repaidSince"]));
+  });
+
+  test("answers the questions about the loss in box 285 only when that box has a figure, and the figures carry the answers only then", () => {
+    const answers = { lossBroughtForwardSinceApril2017: "yes", lossBroughtForwardOutsideUk: "no" };
+    const claimed = { ...values, ...answers, lossesBroughtForwardAgainstTotalProfits: "300" };
+    const answered = (given) =>
+      reviewAnswers(given)
+        .flatMap((section) => section.rows)
+        .filter(({ id }) => id in answers)
+        .map((row) => [row.id, row.value]);
+    expect(answered(claimed)).toEqual([
+      ["lossBroughtForwardSinceApril2017", "Yes"],
+      ["lossBroughtForwardOutsideUk", "No"],
+    ]);
+    expect(answered({ ...claimed, lossesBroughtForwardAgainstTotalProfits: "0" })).toEqual([]);
+
+    const company = { companyName: "Example Ltd", companyNumber: "00000007" };
+    expect(figuresFromValues(claimed, company)).toMatchObject({
+      lossBroughtForwardSinceApril2017: true,
+      lossBroughtForwardOutsideUk: false,
+    });
+    const unclaimed = figuresFromValues({ ...claimed, lossesBroughtForwardAgainstTotalProfits: "0" }, company);
+    for (const id of Object.keys(answers)) expect(unclaimed).not.toHaveProperty(id);
   });
 
   test("shows answers as the customer reads them", () => {
@@ -1005,6 +1058,17 @@ describe("a period of account longer than 12 months", () => {
     expect(loanId("Name", 1, 2)).toBe("loanName1Ap2");
     const problems = formProblems(longValues({ loanAmount1Ap2: "0", loanName1Ap2: "A" }), { today: "2026-11-12" });
     expect(problems.map((problem) => problem.target)).toEqual(expect.arrayContaining(["loanAmount1Ap2", "loanName1Ap2"]));
+  });
+
+  test("each return with a figure in box 285 is asked about the period that made its loss", () => {
+    const values = longValues({ lossesBroughtForwardAgainstTotalProfitsAp2: "100" });
+    const targets = formProblems(values, { today: "2026-11-12" }).map((problem) => problem.target);
+    expect(targets).toEqual(["lossBroughtForwardSinceApril2017Ap2", "lossBroughtForwardOutsideUkAp2"]);
+    const answered = { ...values, lossBroughtForwardSinceApril2017Ap2: "yes", lossBroughtForwardOutsideUkAp2: "no" };
+    expect(formProblems(answered, { today: "2026-11-12" })).toEqual([]);
+    const { accountingPeriods } = ct600RequestFromValues(answered, company).figures;
+    expect(accountingPeriods[0]).not.toHaveProperty("lossBroughtForwardSinceApril2017");
+    expect(accountingPeriods[1]).toMatchObject({ lossBroughtForwardSinceApril2017: true, lossBroughtForwardOutsideUk: false });
   });
 
   test("a typed amount in the second column is checked beside its own field", () => {

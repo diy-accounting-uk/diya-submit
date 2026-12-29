@@ -64,6 +64,7 @@ jobs:
         # A pull request runs the ci leg only: the prod environment is for jobs on main.
         environment: ${{ github.event_name == 'pull_request' && fromJSON('["ci"]') || fromJSON('["ci", "prod"]') }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: ${{ matrix.environment }}
     permissions:
       id-token: write

@@ -292,7 +292,7 @@
           "caption": "You send return 1 first. The two returns cost one token.",
           "headline": "Two returns, one token",
           "keyWord": "token",
-          "instruction": "Read the note: return 1 is sent first and both returns use one token."
+          "instruction": "Read the note: no loss is carried back in this example, so return 1 goes first. Both returns use one token."
         },
         {
           "action": "hold",

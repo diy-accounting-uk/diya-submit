@@ -15482,7 +15482,7 @@ cy = '''Cymraeg'''
 hash = "fb7099ad8e81"
 cy = '''Gwirio eto'''
 
-# ids ch.ct600.*: web/public/lib/ct600-fields.js and company-accounts-fields.js, the CT600 form, its checks and the review (LANG11a).
+# ids ch.ct600.*: web/public/lib/ct600-boxes.js, ct600-fields.js and company-accounts-fields.js, the CT600 form, its checks and the review (LANG11a).
 # HMRC's Welsh CT600: https://www.gov.uk/government/publications/corporation-tax-company-tax-return-ct600-2015-version-3.cy
 #   (form PDF https://assets.publishing.service.gov.uk/media/69c54374cdfd19de13d0f708/ct600_welsh.pdf, CT600(2026) Fersiwn 3, CThEF 04/26)
 # HMRC's Welsh Company Tax Return guide: https://www.gov.uk/guidance/the-company-tax-return-guide.cy (updated 2 Mehefin 2026)
@@ -16308,8 +16308,8 @@ cy = '''Gwariant cymhwysol. Nid yw’n newid yr elw masnachu.'''
 # no HMRC Welsh found
 
 [strings."ch.ct600.losses-brought-forward-against-total-profits-hint"]
-hash = "89c167a24d5a"
-cy = '''Colledion a ddygwyd ymlaen na chymerodd yr elw masnachu, wedi’u hawlio yn erbyn elw arall y cyfnod. Gadewch ef yn 0 pan oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled: mae’r golled honno’n mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45A a 45B).'''
+hash = "114353143d31"
+cy = '''Colledion a ddygwyd ymlaen na chymerodd yr elw masnachu, wedi’u hawlio yn erbyn elw arall y cyfnod. Gyda ffigur yma, mae’r ffurflen yn gofyn dau gwestiwn am y cyfnod a wnaeth y golled.'''
 
 # no HMRC Welsh found
 
@@ -28535,8 +28535,8 @@ hash = "0d5e79e05218"
 cy = '''Ni ellid gweithio ei cholledion eto o’r atebion a gadwodd, felly mae blwch 160 yn cael ei adael i chi.'''
 
 [strings."ch.ct600.loss-outside-uk-hint"]
-hash = "9284cac888d2"
-cy = '''Ticiwch hwn pan fydd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU. Mae’r golled fasnachu wedyn yn mynd ym mlwch 790 yn lle blwch 780, ac ni all y cwmni ei hawlio yn erbyn elw’r cyfnod hwn na’i chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37(5)). Yna mae colledion a ddygwyd ymlaen yn mynd yn erbyn elw’r fasnach ei hun ym mlwch 160, ac nid ym mlwch 285.'''
+hash = "a22027c5215d"
+cy = '''Ticiwch hwn pan fydd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU. Mae’r golled fasnachu wedyn yn mynd ym mlwch 790 yn lle blwch 780, ac ni all y cwmni ei hawlio yn erbyn elw’r cyfnod hwn na’i chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37(5)).'''
 
 [strings."ch.ct600.loans-made-hint"]
 hash = "7192c638fce6"
@@ -41383,8 +41383,8 @@ hash = "09ad905ca708"
 cy = '''Diwrnod cyntaf y cyfnod blaenorol'''
 
 [strings."ch.ct600.prior-period-start-hint"]
-hash = "75d840c5ba55"
-cy = '''Dim ond i gario colled yn ôl y mae angen hwn. Mae Submit yn llenwi’r diwrnod 12 mis cyn i’r cyfnod hwn ddechrau. Newidiwch ef pan oedd y Ffurflen ddiwethaf yn cwmpasu llai na 12 mis. Pan fyddwch yn ffeilio dwy Ffurflen, mae hwn a’r pedwar blwch nesaf ar gyfer Ffurflen 1 yn unig, oherwydd bod colled Ffurflen 2 yn mynd yn ôl i Ffurflen 1.'''
+hash = "1ee1c2df5e18"
+cy = '''Dim ond i gario colled yn ôl y mae angen hwn. Mae Submit yn llenwi’r diwrnod 12 mis cyn i’r cyfnod hwn ddechrau. Newidiwch ef pan oedd y Ffurflen ddiwethaf yn cwmpasu llai na 12 mis. Pan fyddwch yn ffeilio dwy Ffurflen, mae hwn a’r chwe ateb nesaf ar gyfer Ffurflen 1 yn unig, oherwydd bod colled Ffurflen 2 yn mynd yn ôl i Ffurflen 1.'''
 
 [strings."ch.ct600.prior-period-profits-before-donations"]
 hash = "8e0ff38e93b4"
@@ -41496,3 +41496,295 @@ cy = '''Cyfeirnod y tâl {reference} yw rhif CThEF ar gyfer y swm y mae’r Ffur
 [strings."ch.failure-company-kind"]
 hash = "787b15ffc688"
 cy = '''Nid yw Tŷ’r Cwmnïau yn derbyn y ffeilio hwn gan feddalwedd ar gyfer y math o gwmni yw {number}. Ni anfonwyd dim, ac ni ddefnyddiwyd credyd.'''
+
+[strings."ch.email.refused-address"]
+hash = "ddd091c869cd"
+cy = '''nid yw Tŷ’r Cwmnïau yn derbyn {email} fel y cyfeiriad e-bost cofrestredig. Gwiriwch ef, yna dechreuwch ffeilio newydd.'''
+
+[strings."ch.email.refused-statement"]
+hash = "f1875bd48198"
+cy = '''nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.'''
+
+[strings."itsa-final.tla-loading"]
+hash = "f0dab6d9e8e1"
+cy = '''Wrthi’n gwirio a oes addasiad i’r rhwymedigaeth dreth...'''
+
+[strings."ch.ct600.loss-since-april-2017"]
+hash = "ae901ba73494"
+cy = '''A ddechreuodd y cyfnod a wnaeth y golled ar neu ar ôl 1 Ebrill 2017?'''
+
+[strings."ch.ct600.loss-since-april-2017-hint"]
+hash = "d2ff592e07b5"
+cy = '''Atebwch Na pan fydd unrhyw ran o’r golled ym mlwch 285 yn dod o gyfnod cynharach. Mae colled gynharach yn mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45 a 45A).'''
+
+[strings."ch.ct600.loss-since-april-2017-needed"]
+hash = "3d1ab98910bd"
+cy = '''Dywedwch a ddechreuodd y cyfnod a wnaeth y golled ym mlwch 285 ar neu ar ôl 1 Ebrill 2017'''
+
+[strings."ch.ct600.loss-brought-forward-outside-uk"]
+hash = "9cdc0132530d"
+cy = '''A oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled?'''
+
+[strings."ch.ct600.loss-brought-forward-outside-uk-hint"]
+hash = "94ab05f0ed86"
+cy = '''Atebwch ar gyfer y cyfnod a wnaeth y golled, hyd yn oed os yw’r fasnach wedi symud ers hynny. Mae colled masnach a gynhelir yn gyfan gwbl y tu allan i’r DU yn mynd yn erbyn elw’r un fasnach yn unig (Deddf Treth Gorfforaeth 2010, adrannau 45A a 45B).'''
+
+[strings."ch.ct600.loss-brought-forward-outside-uk-needed"]
+hash = "68daef58097b"
+cy = '''Dywedwch a oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod a wnaeth y golled ym mlwch 285'''
+
+[strings."bundles.pass-limits-one"]
+hash = "97d83fccc4bc"
+cy = '''Hyd at 1 defnydd, {each}'''
+
+[strings."vat.fill-source-unnamed-book"]
+hash = "73b5f9c81976"
+cy = '''O’ch llyfr DIYA-GL'''
+
+[strings."vat.fill-source-mcp-unnamed-book"]
+hash = "866dd10c37d9"
+cy = '''O’ch llyfr DIYA-GL, drwy ddolen ffurflen eich cynorthwyydd'''
+
+[strings."vat-submit.no-open-periods-dates-in"]
+hash = "3c6d79c2aa5e"
+cy = '''Nid yw CThEF yn rhestru unrhyw gyfnodau TAW agored ar gyfer y rhif hwn.'''
+
+[strings."vat-submit.periods-unreadable-dates-in"]
+hash = "670488f2f3a0"
+cy = '''Nid oedd modd darllen rhestr CThEF o gyfnodau TAW agored.'''
+
+[strings."ch.ct600.carry-back-needs-profits-or-earlier-period"]
+hash = "b205cfaddce9"
+cy = '''Rhowch elw’r cyfnod blaenorol cyn cyfraniadau cymhwysol, o flwch 300 ei Ffurflen. Heb elw, gall y golled fynd yn ôl o hyd: mae’r cyfnod hwnnw’n fyrrach na 12 mis, felly gall y rhan o’r 12 mis cyn y cyfnod hwnnw gymryd y golled. Tynnwch y tic o’r hawliad yma, a hawliwch y golled mewn Ffurflen ddiwygiedig ar gyfer y cyfnod cynharach hwnnw'''
+
+[strings."ch.ct600.prior-period-trade-carried-on"]
+hash = "952c8d6bd092"
+cy = '''A oedd y cwmni’n cynnal yr un fasnach yn y cyfnod blaenorol?'''
+
+[strings."ch.ct600.prior-period-trade-carried-on-hint"]
+hash = "6bc7f7cc05a5"
+cy = '''Dim ond i gyfnod pan oedd y cwmni’n cynnal y fasnach a wnaeth y golled y mae colled yn mynd yn ôl (Deddf Treth Gorfforaeth 2010, adran 37(6)).'''
+
+[strings."ch.ct600.prior-period-trade-carried-on-needed"]
+hash = "715c9b261335"
+cy = '''Dywedwch a oedd y cwmni’n cynnal y fasnach yn y cyfnod blaenorol'''
+
+[strings."ch.ct600.prior-period-trade-in-uk"]
+hash = "0c1a8239451a"
+cy = '''A oedd unrhyw ran o’r fasnach yn cael ei chynnal yn y DU yn y cyfnod blaenorol?'''
+
+[strings."ch.ct600.prior-period-trade-in-uk-hint"]
+hash = "8f31ae929bc3"
+cy = '''Atebwch Na dim ond pan oedd y fasnach gyfan yn cael ei chynnal y tu allan i’r DU yn y cyfnod hwnnw. Nid yw colled yn mynd yn ôl i gyfnod o’r fath (Deddf Treth Gorfforaeth 2010, adran 37(6)).'''
+
+[strings."ch.ct600.prior-period-trade-in-uk-needed"]
+hash = "ad8c4d76df17"
+cy = '''Dywedwch a oedd unrhyw ran o’r fasnach yn cael ei chynnal yn y DU yn y cyfnod blaenorol'''
+
+[strings."ch.ct600.refusal-other-pages"]
+hash = "57d5f6f1fd1a"
+cy = '''Nid yw tudalen atodol heblaw CT600A, na hawliad, etholiad neu ddatganiad a anfonir fel PDF, yn cael ei ffeilio yma'''
+
+[strings."ch.ct600.refusal-company-type"]
+hash = "778f2a8bb5d3"
+cy = '''Nid yw math cwmni {type} yn cael ei ffeilio yma; dim ond math 0 (dim un o’r mathau a restrir) sy’n cael ei ffeilio'''
+
+[strings."ch.ct600.refusal-period-before-version-3"]
+hash = "01385210e39e"
+cy = '''Mae cyfnod y Ffurflen yn dechrau ar {start}; mae CT600 Fersiwn 3 yn cwmpasu cyfnodau sy’n dechrau ar neu ar ôl {earliest}'''
+
+[strings."ch.ct600.refusal-period-over-12-months"]
+hash = "ebebdd05d208"
+cy = '''Mae cyfnod y Ffurflen, {start} i {end}, yn hirach na 12 mis; mae cyfnod cyfrifon hir yn ffeilio dwy Ffurflen'''
+
+[strings."ch.ct600.refusal-negative-turnover"]
+hash = "15f5db02fddb"
+cy = '''Mae’r trosiant yn negyddol'''
+
+[strings."ch.ct600.refusal-annual-investment-allowance"]
+hash = "9462b493badf"
+cy = '''{most} yw’r lwfans buddsoddi blynyddol mwyaf ar gyfer cyfnod o {days} o ddiwrnodau.'''
+
+[strings."ch.ct600.refusal-book-without-ct600"]
+hash = "f94123f14ca2"
+cy = '''Nid oes taflen CT600 yn y llyfr; dim ond llyfr Cwmni (ltd) sy’n ffeilio Ffurflen Dreth y Cwmni'''
+
+[strings."ch.ct600.refusal-book-loan-relationship-debits"]
+hash = "2beaeb580624"
+cy = '''Mae gan y llyfr ddebydau net perthynas fenthyca anfasnachol; nid oes cell diya-gl ar gyfer y blychau hynny eto'''
+
+[strings."ch.ct600.refusal-loss-before-april-2017"]
+hash = "24cedb34dd89"
+cy = '''Mae colled o gyfnod a ddechreuodd cyn 1 Ebrill 2017 yn mynd yn erbyn elw’r un fasnach yn unig, ac nid ym mlwch 285 yn erbyn cyfanswm yr elw (Deddf Treth Gorfforaeth 2010, adrannau 45 a 45A(1))'''
+
+[strings."ch.ct600.refusal-loss-brought-forward-outside-uk"]
+hash = "a443effad310"
+cy = '''Mae colled o gyfnod pan oedd y fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig yn mynd yn erbyn elw’r fasnach honno’n unig, ac nid ym mlwch 285 yn erbyn cyfanswm yr elw (Deddf Treth Gorfforaeth 2010, adrannau 45A(3) a 45B)'''
+
+[strings."ch.ct600.refusal-loss-claim-outside-uk"]
+hash = "f2e1f2fb97b5"
+cy = '''Ni all cwmni y mae ei fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig hawlio ei golled fasnachu yn erbyn cyfanswm elw’r cyfnod hwn nac un cynharach (Deddf Treth Gorfforaeth 2010, adran 37(5))'''
+
+[strings."ch.ct600.refusal-loss-claim-above-loss"]
+hash = "78b06db20837"
+cy = '''Mae’r golled a osodir yn erbyn cyfanswm elw’r cyfnod hwn, {claimed}, yn fwy na cholled fasnachu’r cyfnod, {loss}'''
+
+[strings."ch.ct600.refusal-loss-claim-above-profits"]
+hash = "a731b6ae30ba"
+cy = '''Mae’r golled a osodir yn erbyn cyfanswm elw’r cyfnod hwn, {claimed}, yn fwy nag elw’r cyfnod, {profits}'''
+
+[strings."ch.ct600.refusal-loss-claim-in-part"]
+hash = "1fb73a3bdc41"
+cy = '''Mae hawliad yn erbyn cyfanswm elw’r cyfnod hwn yn cymryd cymaint o’r golled fasnachu ag y mae’r elw hwnnw’n ei ganiatáu, {allowed}, ac nid rhan ohono, {claimed} (Deddf Treth Gorfforaeth 2010, adran 37)'''
+
+[strings."ch.ct600.refusal-loss-claim-before-carry-back"]
+hash = "d4a563e11428"
+cy = '''Mae colled fasnachu yn cael ei gosod yn erbyn cyfanswm elw’r cyfnod hwn, {allowed}, cyn i unrhyw ran ohoni gael ei chario’n ôl (Deddf Treth Gorfforaeth 2010, adran 37)'''
+
+[strings."ch.ct600.refusal-brought-forward-above-pool"]
+hash = "e7370c23c35f"
+cy = '''Mae’r colledion a ddygwyd ymlaen a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy na’r {unused} y mae’r elw masnachu yn ei adael heb ei ddefnyddio'''
+
+[strings."ch.ct600.refusal-loss-claims-above-profits"]
+hash = "043b5322bfce"
+cy = '''Mae’r colledion a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy nag elw’r cyfnod, {profits}'''
+
+[strings."ch.ct600.refusal-carry-back-above-loss-left"]
+hash = "2e26c8ff0e75"
+cy = '''Mae’r golled a gariwyd yn ôl, {carried}, yn fwy na’r golled fasnachu sydd ar ôl wedi’r hawliad yn erbyn cyfanswm yr elw, {left}'''
+
+[strings."ch.ct600.refusal-previous-period-start-needed"]
+hash = "757ee15a3c5d"
+cy = '''Mae angen diwrnod cyntaf y cyfnod blaenorol, blwch 30 ei Ffurflen, i gario colled yn ôl'''
+
+[strings."ch.ct600.refusal-previous-period-start-late"]
+hash = "4090e17c0124"
+cy = '''Mae’r cyfnod blaenorol yn dechrau ar {start}, ar ôl ei ddiwrnod olaf, {end}'''
+
+[strings."ch.ct600.refusal-previous-period-start-early"]
+hash = "6cb7703bf68b"
+cy = '''Ni all y cyfnod blaenorol ddechrau cyn {earliest}, oherwydd mae Ffurflen Dreth y Cwmni yn cwmpasu 12 mis ar y mwyaf. Rhowch ddiwrnod cyntaf y Ffurflen olaf cyn yr un hon'''
+
+[strings."ch.ct600.refusal-previous-period-without-trade"]
+hash = "fc5ff092be1a"
+cy = '''Dim ond i gyfnod pan oedd y cwmni’n cynnal yr un fasnach y mae colled fasnachu’n mynd yn ôl (Deddf Treth Gorfforaeth 2010, adran 37(6)(a)). Tynnwch y tic o’r hawliad i’w chario’n ôl'''
+
+[strings."ch.ct600.refusal-previous-period-trade-outside-uk"]
+hash = "06d082d41e24"
+cy = '''Nid yw colled fasnachu’n mynd yn ôl i gyfnod pan oedd y fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig (Deddf Treth Gorfforaeth 2010, adran 37(6)(b)). Tynnwch y tic o’r hawliad i’w chario’n ôl'''
+
+[strings."ch.ct600.refusal-carry-back-above-previous-profits"]
+hash = "194289324a90"
+cy = '''Mae’r golled a gariwyd yn ôl, {carried}, yn fwy nag elw’r cyfnod blaenorol, {profits}'''
+
+[strings."ch.ct600.refusal-carry-back-in-part"]
+hash = "0b0cf0479e2c"
+cy = '''Mae cario’n ôl yn cymryd cymaint o’r golled fasnachu ag y mae elw’r cyfnod blaenorol yn ei ganiatáu, {allowed}, ac nid rhan ohono, {carried} (Deddf Treth Gorfforaeth 2010, adran 37)'''
+
+[strings."ch.ct600.refusal-previous-donations-above-profits"]
+hash = "d29e1729743f"
+cy = '''Mae cyfraniadau cymhwysol y cyfnod blaenorol, {donations}, yn fwy na’i elw cyn cyfraniadau cymhwysol, {profits}'''
+
+[strings."ch.ct600.refusal-previous-associated-companies-needed"]
+hash = "3b9473c37389"
+cy = '''Mae angen nifer y cwmnïau cysylltiedig yn y cyfnod blaenorol, blwch 326 ei Ffurflen, i gario colled yn ôl'''
+
+[strings."ch.ct600.refusal-previous-period-rates"]
+hash = "0e56549a04a1"
+cy = '''Nid oes gan Submit gyfraddau Treth Gorfforaeth y flwyddyn ariannol {year}, 1 Ebrill {from} i 31 Mawrth {to}, felly ni all gyfrifo’r ad-daliad ar gyfer y cyfnod blaenorol. Tynnwch y tic o’r hawliad i gario’r golled yn ôl, ffeiliwch y Ffurflen hon, a gwnewch yr hawliad hwnnw mewn llythyr at CThEF'''
+
+[strings."ch.ct600.refusal-loan-repaid-in-period"]
+hash = "48db67383a17"
+cy = '''Mae’r ad-daliad ar {date} ar neu cyn diwedd y cyfnod; mae llyfr y cyfnod ei hun yn ei gofnodi'''
+
+[strings."ch.ct600.refusal-loan-repaid-after-today"]
+hash = "265a6f1d86b4"
+cy = '''Mae’r ad-daliad ar {date} ar ôl heddiw'''
+
+[strings."ch.ct600.refusal-no-section-455-rate"]
+hash = "0c1b676c99f3"
+cy = '''Nid oes cyfradd adran 455 ar gael ar gyfer y flwyddyn dreth sy’n dechrau ar 6 Ebrill {year}'''
+
+[strings."ch.ct600.refusal-loan-relief-not-due"]
+hash = "07ff3611ca5e"
+cy = '''Mae rhyddhad ar ad-daliad {date} yn ddyledus ar {due}. Hawliwch ef gan CThEF ar ôl y dyddiad hwnnw.'''
+
+[strings."ch.ct600.refusal-later-loss-above-profits"]
+hash = "b95d9da90ffd"
+cy = '''Mae’r golled a gariwyd yn ôl o’r cyfnod cyfrifyddu nesaf, {carried}, yn fwy na’r elw y mae hawliadau eraill y cyfnod hwn yn ei adael'''
+
+[strings."ch.ct600.refusal-profit-differs-from-book"]
+hash = "3b52424cb2bd"
+cy = '''Nid yw elw masnachu wedi’i addasu’r cyfrifiant, {computed}, yn cytuno â {book} y daflen waith'''
+
+[strings."ch.ct600.refusal-loss-differs-from-book"]
+hash = "8110b8260828"
+cy = '''Nid yw colled fasnachu’r cyfrifiant, {computed}, yn cytuno â’r golled fasnachu yn y llyfr, {book}'''
+
+[strings."ch.ct600.refusal-no-tax-data"]
+hash = "14be8b6733d9"
+cy = '''Nid oes data treth ar gael ar gyfer y flwyddyn ariannol {year}'''
+
+[strings."ch.ct600.refusal-own-tax-differs"]
+hash = "f4292538ba85"
+cy = '''Nid yw Treth Gorfforaeth y Ffurflen, {worked}, yn cytuno â’ch cyfrifiad eich hun, {own}'''
+
+[strings."ch.ct600.refusal-income-tax-above-charge"]
+hash = "402260402920"
+cy = '''Mae’r Dreth Incwm a ddidynnwyd, {deducted}, yn fwy na’r Dreth Gorfforaeth a godwyd, {charged}; nid yw’r blychau ad-dalu (manylion banc, 920 ymlaen) yn cael eu ffeilio yma'''
+
+[strings."ch.ct600.refusal-tax-paid-above-charge"]
+hash = "9fdcf81a53ca"
+cy = '''Talwyd mwy o dreth nag y mae’r Ffurflen yn ei godi; nid yw’r blychau ad-dalu (manylion banc, 920 ymlaen) yn cael eu ffeilio yma'''
+
+[strings."ch.ct600.refusal-period-not-dates"]
+hash = "377ce7224d94"
+cy = '''Rhaid i ddechrau a diwedd y cyfnod fod yn ddyddiadau (BBBB-MM-DD)'''
+
+[strings."ch.ct600.refusal-period-ends-before-start"]
+hash = "8f27a5f2299a"
+cy = '''Ni all y cyfnod ddod i ben cyn iddo ddechrau'''
+
+[strings."ch.ct600.refusal-period-over-18-months"]
+hash = "6c5abcf85cfb"
+cy = '''Gall cyfnod cyfrifon fod yn 18 mis ar y mwyaf (Deddf Cwmnïau 2006 a392).'''
+
+[strings."vat.statement-loaded-unnamed-book"]
+hash = "8a75122c8500"
+cy = '''Mae’r blychau wedi’u llenwi o’ch llyfr DIYA-GL.'''
+
+[strings."ch.ct.no-tax-due"]
+hash = "d49ce2d477d8"
+cy = '''Nid oes treth yn ddyledus.'''
+
+[strings."ch.ct.return-due-on"]
+hash = "ef02b4ded05f"
+cy = '''Mae’r Ffurflen yn ddyledus ar {return}.'''
+
+[strings."ch.ct.line-long-adjusted-loss"]
+hash = "4d295e162d20"
+cy = '''Colled wedi’i haddasu ar gyfer {days} diwrnod y cyfnod cyfrifon'''
+
+[strings."ch.ct.line-loss-before-apportionment"]
+hash = "0edb61cccd1d"
+cy = '''Colled wedi’i haddasu cyn dosrannu amser'''
+
+[strings."ch.ct.line-loss-before-allowances"]
+hash = "97aa67c14700"
+cy = '''Colled wedi’i haddasu cyn lwfansau cyfalaf'''
+
+[strings."ch.ct.carry-back-claim"]
+hash = "47ad8b73dec1"
+cy = '''Hawliad i gario’n ôl'''
+
+[strings."ch.ct600.own-corporation-tax-review"]
+hash = "12eff0c05683"
+cy = '''Eich cyfrifiad eich hun o’r Dreth Gorfforaeth sy’n daladwy (dewisol)'''
+
+[strings."ch.ct.record-result-explanation-loss"]
+hash = "7f163660e2f7"
+cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r golled fasnachu, yr hawliadau am y golled, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.'''
+
+[strings."ch.ct.record-result-explanation-losses-used"]
+hash = "7cbef8731b48"
+cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r elw, y colledion masnachu, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.'''

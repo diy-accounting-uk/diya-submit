@@ -198,6 +198,16 @@ test.describe("Welsh pages in a long-used account's states", () => {
     await expect(button).toHaveText("Dileu’r rhai a ddewiswyd");
   });
 
+  test("a generated pass for one redemption gives its limit in Welsh", async ({ page }) => {
+    const [pass] = GENERATED_PASSES.passes;
+    await serveSite(page, {
+      "/api/v1/pass/my-passes": { ...GENERATED_PASSES, passes: [{ ...pass, maxUses: 1 }] },
+      "/api/v1/bundle": { bundles: [{ bundleId: "resident-vat", allocated: true }] },
+    });
+    await page.goto("http://localhost:3000/cy/bundles.html", { waitUntil: "load" });
+    await expect(page.locator("#generatedPassesList .pass-terms li").nth(1)).toHaveText("Hyd at 1 defnydd, 1 i bob cyfrif");
+  });
+
   for (const [kind, name, receipt] of [
     ["accounts", ACCOUNTS_RECEIPT_NAME, ACCOUNTS_RECEIPT],
     ["Company Tax Return", CT_RECEIPT_NAME, CT_RECEIPT],

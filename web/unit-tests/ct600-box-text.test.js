@@ -4,7 +4,7 @@
 // web/unit-tests/ct600-box-text.test.js
 
 import { describe, test, expect } from "vitest";
-import { CT600_BOX_ROWS, TEXT_BOXES } from "../public/lib/ct600-fields.js";
+import { CT600_BOX_ROWS, TEXT_BOXES } from "../public/lib/ct600-boxes.js";
 import { ct600BoxText, filingCopyHtml } from "../public/lib/filing-record.js";
 import { ctResultCopyHtml } from "../public/lib/filing-result-record.js";
 

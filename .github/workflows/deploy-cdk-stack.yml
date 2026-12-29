@@ -154,6 +154,7 @@ jobs:
 
   params:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: "github.event_name=[${{ github.event_name }}]"
         run: ":"
@@ -224,6 +225,7 @@ jobs:
     needs:
       - params
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
       - name: Checkout
@@ -289,6 +291,8 @@ jobs:
       - params
       - names
     runs-on: ubuntu-24.04
+    # The chained AWS session ends after 60 minutes, so no stack wait outlives this limit.
+    timeout-minutes: 75
     environment: ${{ needs.params.outputs.github-environment }}
     steps:
 

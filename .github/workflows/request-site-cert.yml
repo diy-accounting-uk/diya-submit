@@ -48,6 +48,8 @@ jobs:
   request:
     name: 'request site certificate'
     runs-on: ubuntu-24.04
+    # The ACM waiter can take 60 minutes.
+    timeout-minutes: 80
     environment: ${{ inputs.environment-name }}
     steps:
       - name: Checkout

@@ -30,6 +30,10 @@ describe("web/public/lib/analytics.js", () => {
     fire("consent-granted");
   }
 
+  function markSessionAsTestRun() {
+    global.sessionStorage.getItem = vi.fn((key) => (key === "requestIdPrefix" ? "test_" : null));
+  }
+
   beforeEach(() => {
     headScripts = [];
     documentListeners = {};
@@ -51,7 +55,7 @@ describe("web/public/lib/analytics.js", () => {
       getItem: vi.fn(() => null),
     };
 
-    global.location = { search: "", href: "https://submit.diyaccounting.co.uk/" };
+    global.location = { search: "", hostname: "submit.diyaccounting.co.uk", href: "https://submit.diyaccounting.co.uk/" };
     global.history = { pushState: vi.fn(), replaceState: vi.fn() };
     global.addEventListener = vi.fn();
 
@@ -122,6 +126,90 @@ describe("web/public/lib/analytics.js", () => {
     const configCall = dataLayerPushes.find((args) => args[0] === "config" && args[1] === "G-TESTMEASURE");
     expect(configCall[2]).toEqual({
       linker: { domains: ["diyaccounting.co.uk", "spreadsheets.diyaccounting.co.uk", "submit.diyaccounting.co.uk"] },
+    });
+  });
+
+  describe("the live property", () => {
+    const liveMeasurementId = "G-T81V5NL5MB";
+    const gtagScripts = () => headScripts.filter((el) => el.src.startsWith("https://www.googletagmanager.com/gtag/js"));
+
+    async function acceptOn(hostName, measurementId) {
+      global.location.hostname = hostName;
+      fetchResponseText = `GA4_MEASUREMENT_ID=${measurementId}\nUET_TAG_ID=\n`;
+      eval(scriptContent);
+      acceptBannerThenFire();
+      await flushPromises();
+    }
+
+    it.each([
+      ["diyaccounting.co.uk", "human", true],
+      ["www.diyaccounting.co.uk", "human", true],
+      ["spreadsheets.diyaccounting.co.uk", "human", true],
+      ["submit.diyaccounting.co.uk", "human", true],
+      ["diya-gl.co.uk", "human", true],
+      ["www.diya-gl.co.uk", "human", true],
+      ["submit.diyaccounting.co.uk", "authenticated", true],
+      ["submit.diyaccounting.co.uk", "operator", true],
+      ["submit.diyaccounting.co.uk", "bot", true],
+      ["submit.diyaccounting.co.uk", "synthetic", false],
+      ["ci-submit.diyaccounting.co.uk", "human", false],
+      ["ci.diya-gl.co.uk", "human", false],
+      ["prod-abc1234.submit.diyaccounting.co.uk", "human", false],
+      ["submit.diyaccounting.co.uk.example.com", "human", false],
+      ["localhost", "human", false],
+      ["127.0.0.1", "human", false],
+      ["", "human", false],
+    ])("a visit to host '%s' of kind %s is live: %s", (hostName, visitorKind, isLive) => {
+      const rule = scriptContent.match(/const LIVE_SITE_HOSTS = [\s\S]*?\nfunction isLiveVisit[\s\S]*?\n}\n/)[0];
+      const isLiveVisit = new Function(`${rule}\nreturn isLiveVisit;`)();
+
+      expect(isLiveVisit(hostName, visitorKind)).toBe(isLive);
+    });
+
+    it("loads gtag.js with the live id on the live host", async () => {
+      await acceptOn("submit.diyaccounting.co.uk", liveMeasurementId);
+
+      expect(gtagScripts().map((el) => el.src)).toEqual([`https://www.googletagmanager.com/gtag/js?id=${liveMeasurementId}`]);
+    });
+
+    it.each(["prod-abc1234.submit.diyaccounting.co.uk", "ci-submit.diyaccounting.co.uk", "localhost", "127.0.0.1"])(
+      "loads no gtag.js with the live id on %s, and still records the consent and the calls of gtag()",
+      async (hostName) => {
+        await acceptOn(hostName, liveMeasurementId);
+
+        expect(gtagScripts()).toEqual([]);
+        expect(global.dataLayer.some((args) => args[0] === "config")).toBe(false);
+        expect(global.dataLayer.some((args) => args[0] === "consent" && args[1] === "update")).toBe(true);
+      },
+    );
+
+    it("loads no gtag.js with the live id for a test run that marks its session after the page has loaded", async () => {
+      global.location.hostname = "submit.diyaccounting.co.uk";
+      fetchResponseText = `GA4_MEASUREMENT_ID=${liveMeasurementId}\n`;
+      eval(scriptContent);
+      markSessionAsTestRun();
+      acceptBannerThenFire();
+      await flushPromises();
+
+      expect(gtagScripts()).toEqual([]);
+    });
+
+    it("loads gtag.js with the ci id for a test run on ci", async () => {
+      markSessionAsTestRun();
+      await acceptOn("ci-submit.diyaccounting.co.uk", "G-DV0SDVEZWC");
+
+      expect(gtagScripts()).toHaveLength(1);
+    });
+
+    it("keeps the live id in step with infra/google/ga4/analytics.toml and .env.prod", () => {
+      const toml = parseToml(fs.readFileSync(path.join(process.cwd(), "infra/google/ga4/analytics.toml"), "utf-8"));
+      const submitStream = toml.property
+        .find((property) => property.id === "523400333")
+        .stream.find((stream) => stream.uri === "https://submit.diyaccounting.co.uk");
+      const envProd = fs.readFileSync(path.join(process.cwd(), ".env.prod"), "utf-8");
+
+      expect(scriptContent.match(/const LIVE_GA4_MEASUREMENT_ID = "(.*?)";/)[1]).toBe(submitStream.measurement_id);
+      expect(envProd.match(/^GA4_MEASUREMENT_ID=(.*)$/m)[1]).toBe(submitStream.measurement_id);
     });
   });
 
@@ -220,6 +308,29 @@ describe("web/public/lib/analytics.js", () => {
       expect(options).toEqual({ ti: "187012345", q: queued });
       expect(global.uetq.push).toHaveBeenCalledWith("event", "page_view", { page_location: "https://submit.diyaccounting.co.uk/" });
     });
+
+    async function acceptAndExpectNoUet() {
+      acceptBannerThenFire();
+      await flushPromises();
+
+      expect(headScripts.some((el) => el.src === "https://bat.bing.com/bat.js")).toBe(false);
+      expect(global.uetq).toBeUndefined();
+    }
+
+    it("does not load bat.js for a test run on the live host that marks its session after the page has loaded", async () => {
+      eval(scriptContent);
+      markSessionAsTestRun();
+      await acceptAndExpectNoUet();
+    });
+
+    it.each(["prod-abc1234.submit.diyaccounting.co.uk", "ci-submit.diyaccounting.co.uk", "localhost"])(
+      "does not load bat.js for a person on %s",
+      async (hostName) => {
+        global.location.hostname = hostName;
+        eval(scriptContent);
+        await acceptAndExpectNoUet();
+      },
+    );
 
     it("does not load bat.js when the tag id is blank", async () => {
       fetchResponseText = "GA4_MEASUREMENT_ID=G-TESTMEASURE\nUET_TAG_ID=\n";

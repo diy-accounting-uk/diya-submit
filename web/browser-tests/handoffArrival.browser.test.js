@@ -820,8 +820,26 @@ test.describe("the next step for a VAT return that arrived with its DIYA-GL book
     await arrive(page, { obligation: () => listed() });
     await setToday(page, "2027-01-10T10:00:00Z");
     await page.reload({ waitUntil: "load" });
-    await expect(page.locator("#obligationStatus")).toHaveText("HMRC lists no open VAT periods for this number. Enter the dates below.");
+    await expect(page.locator("#obligationStatus")).toHaveText("HMRC lists no open VAT periods for this number.");
     await expect(page.locator("#submitBtn")).toBeEnabled();
+  });
+
+  test("the form asks for the dates only while the link has not filled both", async ({ page }) => {
+    await arrive(page, { obligation: () => listed() });
+    await setToday(page, "2027-01-10T10:00:00Z");
+    await page.reload({ waitUntil: "load" });
+    const status = page.locator("#obligationStatus");
+    const hint = page.locator("#periodDates-hint");
+    await expect(status).toHaveText("HMRC lists no open VAT periods for this number.");
+    await expect(hint).toBeHidden();
+    await expect(page.locator("#periodStart")).toHaveAccessibleDescription("");
+    await expect(page.locator("#periodEnd")).toHaveAccessibleDescription("");
+
+    await page.fill("#periodEnd", "");
+    await page.locator("#periodEnd").dispatchEvent("change");
+    await expect(hint).toBeVisible();
+    await expect(page.locator("#periodEnd")).toHaveAccessibleDescription("Enter the start and end dates of your VAT period");
+    await expect(status).toHaveText("HMRC lists no open VAT periods for this number. Enter the dates below.");
   });
 
   test("a number that HMRC's sign-in does not hold is named before the declaration", async ({ page }) => {

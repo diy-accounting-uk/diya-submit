@@ -145,7 +145,7 @@ The pages are `web/public/passes/generate-digital.html` and `web/public/passes/g
 4. It marks the account as a family affiliate when its email is on the family list (`putFamilyAffiliate` in `app/data/dynamoDbPassRepository.js`).
 5. It asks for the email that carries the link and the QR code (`requestCustomerEmail` in `app/lib/customerEmailRequest.js`). A physical pass also gets a front and a back to print (`buildPassAttachments` in `app/lib/customerEmailTemplates.js`).
 
-The switch `passGenerationSwitch` in `web/public/settings.page.js` stores the account setting `passGeneration`. It hides the two activities and the list of passes from the pages (`web/public/lib/services/catalog-service.js`, `fetchMyGeneratedPasses` in `web/public/bundles.page.js`). The generate route does not read it.
+The switch `passGenerationSwitch` in `web/public/settings.page.js` stores the account setting `passGeneration`. It hides the two activities and the list of passes from the pages (`web/public/lib/services/catalog-service.js`, `fetchMyGeneratedPasses` in `web/public/lib/generated-passes.js`). The generate route does not read it.
 
 ### An operator makes a pass on the site
 
@@ -328,7 +328,7 @@ The second row also applies to a campaign grant that sets `tokens` with no inter
 
 ### The list and its figures
 
-`ingestHandler` in `app/functions/account/passMyPassesGet.js` lists the caller's passes, newest first: 20 by default and 50 at most. It leaves out deleted ones. The bundles page asks for 50 and shows them under My generated passes (`fetchMyGeneratedPasses` in `web/public/bundles.page.js`) with the parts in `web/public/lib/pass-card.js`.
+`ingestHandler` in `app/functions/account/passMyPassesGet.js` lists the caller's passes, newest first: 20 by default and 50 at most. It leaves out deleted ones. The bundles page asks for 50 and shows them under My generated passes (`fetchMyGeneratedPasses` in `web/public/lib/generated-passes.js`) with the parts in `web/public/lib/pass-card.js`.
 
 - `uses` is the live `useCount`. The other figures come from a nightly item that `handler` in `app/functions/analytics/passFiguresPublish.js` writes from the view `infra/main/resources/analytics/views/v_pass_performance.sql`.
 - `toPassFigures` in `app/functions/account/passMyPassesGet.js` hides the counts of new accounts, filers, subscribers and charges while a pass has fewer than 3 new accounts. `toPassTotals` keeps the totals from giving a hidden count away.
