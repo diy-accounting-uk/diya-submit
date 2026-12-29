@@ -6,6 +6,7 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { load } from "js-yaml";
 import { describe, test, expect, vi, beforeAll, afterAll, beforeEach, afterEach } from "vitest";
 
 // allocateSubmissionNumber()'s only external dependency is this DynamoDB client, so mocking it
@@ -38,12 +39,48 @@ import {
 } from "../../../scripts/companies-house-test-service-run.js";
 import { parseGatewayResponse, hashPresenterCredential } from "../../../app/services/companiesHouseXmlGateway.js";
 import { startSimulator } from "../../http-simulator/index.js";
+import { gatewayFormSchemaErrors } from "../../http-simulator/gatewayFormSchema.js";
 import {
   resetConfirmationStatementFilings,
   FIXTURE_COMPANY_NUMBER,
   FIXTURE_COMPANY_AUTHENTICATION_CODE,
 } from "../../http-simulator/scenarios/confirmation-statement.js";
 import { SIMULATOR_PRESENTER_ID, SIMULATOR_PRESENTER_CODE, resetAccountsFilings } from "../../http-simulator/scenarios/accounts-filing.js";
+
+const readCases = (fileName) => JSON.parse(readFileSync(join("scripts/fixtures", fileName), "utf8"));
+const DEFAULT_CASES_FILE = "companies-house-test-service-cases.json";
+const COMPANY_LETTERS_CASES = readCases("companies-house-test-service-cases-company-letters.json");
+
+describe("the case lists and the company numbers they file for", () => {
+  test("the default list has no company number that begins with letters", () => {
+    const numbers = readCases(DEFAULT_CASES_FILE).map((caseDef) => caseDef.companyNumber);
+    expect(numbers.length).toBeGreaterThan(0);
+    expect(numbers.filter((number) => !/^\d{8}$/.test(number))).toEqual([]);
+  });
+
+  test("the company letters list holds one Scottish and one Northern Ireland accounts case, each expected to stay pending", () => {
+    expect(COMPANY_LETTERS_CASES.map((caseDef) => caseDef.companyNumber.slice(0, 2))).toEqual(["SC", "NI"]);
+    for (const caseDef of COMPANY_LETTERS_CASES) {
+      expect(caseDef).toMatchObject({ type: "accounts", fictional: true, expectedOutcome: { status: "POLL_TIMEOUT" } });
+    }
+  });
+});
+
+describe("the workflow that runs the case lists", () => {
+  const workflow = load(readFileSync(".github/workflows/companies-house-test-service.yml", "utf8"));
+  const runStep = workflow.jobs["run-harness"].steps.find((step) => step.id === "run");
+
+  test("takes the case list's file name, and runs the default list when a run names none", () => {
+    expect(workflow.on.workflow_dispatch.inputs.cases).toMatchObject({ type: "string", default: DEFAULT_CASES_FILE });
+    expect(runStep.env.CASES_FILE).toBe(`\${{ inputs.cases || '${DEFAULT_CASES_FILE}' }}`);
+    expect(runStep.run).toContain('--cases "scripts/fixtures/$CASES_FILE"');
+  });
+
+  test("passes every input to the shell through env", () => {
+    expect(runStep.run).not.toContain("${{");
+    expect(runStep.env).toMatchObject({ CASE_NAME: "${{ inputs.case }}", POLL_SUBMISSION: "${{ inputs.poll-submission }}" });
+  });
+});
 
 describe("decideSyncOutcome", () => {
   test("OK when the parsed response carries no envelope errors", () => {
@@ -458,6 +495,27 @@ describe("runCases against the Companies House XML Gateway simulator", () => {
       expect(ixbrl).toContain("StatementThatCompanyEntitledToExemptionFromAuditUnderSection480CompaniesAct2006RelatingToDormantCompanies");
       expect(ixbrl).toMatch(/name="bus:EntityDormantTruefalse"[^>]*>true</);
     });
+
+    test.each(COMPANY_LETTERS_CASES.map((caseDef) => [caseDef.companyNumber, caseDef]))(
+      "files %s with its letters and its digits in two fields of an envelope the gateway's schemas take",
+      async (companyNumber, caseDef) => {
+        const { entries } = await runCases([{ ...caseDef, expectedOutcome: { status: "TERMINAL" } }], outDir, { sleepFn: fastSleep });
+
+        expect(entries[0].errors).toEqual([]);
+        expect(entries[0].pass).toBe(true);
+        const { requestXml } = entries[0].exchanges.find((exchange) => exchange.label === "submit");
+        expect(requestXml).toContain(
+          `<CompanyNumber>${companyNumber.slice(2)}</CompanyNumber><CompanyType>${companyNumber.slice(0, 2)}</CompanyType>`,
+        );
+        const [formSubmission] = requestXml.match(/<FormSubmission[ >][\s\S]*<\/FormSubmission>/);
+        expect(await gatewayFormSchemaErrors(formSubmission, "FormSubmission-v2-11.xsd")).toEqual([]);
+        const lettersInNumber = formSubmission.replace(
+          /<CompanyNumber>.*<\/CompanyType>/,
+          `<CompanyNumber>${companyNumber}</CompanyNumber>`,
+        );
+        expect((await gatewayFormSchemaErrors(lettersInNumber, "FormSubmission-v2-11.xsd")).join()).toContain("CompanyNumber");
+      },
+    );
 
     test.each([
       ["small-company-accounts-full", true],

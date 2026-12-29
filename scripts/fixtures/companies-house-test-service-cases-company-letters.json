@@ -1,0 +1,124 @@
+[
+  {
+    "name": "micro-entity-accounts-scottish-company",
+    "type": "accounts",
+    "companyNumber": "SC999482",
+    "companyName": "ARDLOCHAN MILL SUPPLIES LIMITED",
+    "fictional": true,
+    "registeredOffice": {
+      "addressLine1": "14 Mill Wynd",
+      "cityOrTown": "Perth",
+      "postalCode": "PH1 5QP",
+      "country": "Scotland"
+    },
+    "companyAuthCode": "AUTH09",
+    "periodStart": "2025-04-01",
+    "periodEnd": "2026-03-31",
+    "balanceSheet": {
+      "currentYear": {
+        "fixedAssets": 0,
+        "currentAssets": 1,
+        "creditorsWithinOneYear": 0,
+        "creditorsAfterOneYear": 0,
+        "calledUpShareCapital": 1,
+        "profitAndLossAccount": 0,
+        "capitalAndReserves": 1
+      },
+      "priorYear": {
+        "fixedAssets": 0,
+        "currentAssets": 1,
+        "creditorsWithinOneYear": 0,
+        "creditorsAfterOneYear": 0,
+        "calledUpShareCapital": 1,
+        "profitAndLossAccount": 0,
+        "capitalAndReserves": 1
+      }
+    },
+    "averageEmployees": 0,
+    "director": {
+      "name": "Fiona Margaret Rennie",
+      "dateApproved": "2026-09-15"
+    },
+    "statementsAccepted": {
+      "section477Exemption": true,
+      "membersNotRequiredAudit": true,
+      "directorsResponsibilities": true,
+      "microEntityProvisions": true
+    },
+    "expectedOutcome": {
+      "status": "POLL_TIMEOUT",
+      "pinned": true,
+      "note": "Not yet filed. A fictional Scottish private company that has never traded, with a made-up company number that begins with SC. The authentication code is a placeholder."
+    },
+    "dormant": true,
+    "dormantTradingStatus": "neverTraded",
+    "shareClass": "ordinaryShares",
+    "nominalValue": 1,
+    "accountantsReport": {
+      "accountantsName": "Calder Brook Accountants LLP",
+      "statement": "In accordance with your instructions, we have compiled these unaudited financial statements from the accounting records and from information and explanations you have given us."
+    },
+    "goingConcernBasis": "going-concern"
+  },
+  {
+    "name": "micro-entity-accounts-northern-ireland-company",
+    "type": "accounts",
+    "companyNumber": "NI999482",
+    "companyName": "BALLYCARN JOINERY SUPPLIES LIMITED",
+    "fictional": true,
+    "registeredOffice": {
+      "addressLine1": "14 Quay Lane",
+      "cityOrTown": "Newry",
+      "postalCode": "BT35 8QS",
+      "country": "Northern Ireland"
+    },
+    "companyAuthCode": "AUTH09",
+    "periodStart": "2025-04-01",
+    "periodEnd": "2026-03-31",
+    "balanceSheet": {
+      "currentYear": {
+        "fixedAssets": 0,
+        "currentAssets": 1,
+        "creditorsWithinOneYear": 0,
+        "creditorsAfterOneYear": 0,
+        "calledUpShareCapital": 1,
+        "profitAndLossAccount": 0,
+        "capitalAndReserves": 1
+      },
+      "priorYear": {
+        "fixedAssets": 0,
+        "currentAssets": 1,
+        "creditorsWithinOneYear": 0,
+        "creditorsAfterOneYear": 0,
+        "calledUpShareCapital": 1,
+        "profitAndLossAccount": 0,
+        "capitalAndReserves": 1
+      }
+    },
+    "averageEmployees": 0,
+    "director": {
+      "name": "Ciaran Patrick Devenney",
+      "dateApproved": "2026-09-15"
+    },
+    "statementsAccepted": {
+      "section477Exemption": true,
+      "membersNotRequiredAudit": true,
+      "directorsResponsibilities": true,
+      "microEntityProvisions": true
+    },
+    "expectedOutcome": {
+      "status": "POLL_TIMEOUT",
+      "pinned": true,
+      "note": "Not yet filed. A fictional Northern Ireland private company that has never traded, with a made-up company number that begins with NI. The authentication code is a placeholder."
+    },
+    "dormant": true,
+    "dormantTradingStatus": "neverTraded",
+    "shareClass": "ordinaryShares",
+    "nominalValue": 1,
+    "accountantsReport": {
+      "accountantsName": "Calder Brook Accountants LLP",
+      "statement": "In accordance with your instructions, we have compiled these unaudited financial statements from the accounting records and from information and explanations you have given us."
+    },
+    "goingConcernBasis": "going-concern"
+  }
+]

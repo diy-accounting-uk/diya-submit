@@ -17,6 +17,8 @@ vi.mock("../../../scripts/lib/video/overlay.js", () => ({
   pointTo: vi.fn(async () => {}),
   highlight: vi.fn(async () => {}),
   typeChar: vi.fn(async () => {}),
+  rectOf: vi.fn(async () => ({ left: 8, top: 37, width: 28, height: 28 })),
+  click: vi.fn(async () => {}),
 }));
 
 import { readZipEntries, workbookEntries, writeZip, packageWithSaves } from "../../../scripts/lib/video/packageZip.js";
@@ -24,6 +26,7 @@ import { createSheetHost, mountSheetHosts } from "../../../scripts/lib/video/she
 import { consentAnswerFor } from "../../../scripts/lib/video/consentAnswer.js";
 import { validateScript } from "../../../scripts/lib/video/scriptSchema.js";
 import { executeAction } from "../../../scripts/lib/video/actions.js";
+import * as overlay from "../../../scripts/lib/video/overlay.js";
 
 const PACKAGE = [
   { name: "Cash.xlsx", bytes: Buffer.from("cash workbook") },
@@ -224,18 +227,28 @@ describe("a local app beside the submit site", () => {
 });
 
 describe("sheetSave", () => {
-  test("saves even an unchanged workbook and finishes when Collabora reports the save done", async () => {
-    const sent = [];
+  // A page with Collabora's Save button, whose press saves and reports the result.
+  function sheetPage({ buttons = 1, success = true } = {}) {
+    const order = [];
     const listeners = new Set();
-    const map = {
-      on: (name, fn) => listeners.add(fn),
-      off: (name, fn) => listeners.delete(fn),
-      save: (dontTerminateEdit, dontSaveIfUnmodified) => {
-        sent.push({ dontTerminateEdit, dontSaveIfUnmodified });
-        setTimeout(() => listeners.forEach((fn) => fn({ commandName: ".uno:Save", success: true })), 5);
+    const map = { on: (name, fn) => listeners.add(fn), off: (name, fn) => listeners.delete(fn) };
+    const button = {
+      first: () => button,
+      count: async () => buttons,
+      isVisible: async () => true,
+      scrollIntoViewIfNeeded: async () => {},
+      click: async () => {
+        order.push("press");
+        setTimeout(() => listeners.forEach((fn) => fn({ commandName: ".uno:Save", success })), 5);
       },
     };
     const page = {
+      selectors: [],
+      locator: (selector) => {
+        page.selectors.push(selector);
+        return button;
+      },
+      screenshot: async () => {},
       evaluate: async (fn, arg) => {
         globalThis.window = { app: { map } };
         try {
@@ -245,31 +258,42 @@ describe("sheetSave", () => {
         }
       },
     };
-    const ctx = { sceneId: "sales", stepIndex: 9, waitPhase: async (body) => body() };
-    const result = await executeAction(page, { action: "sheetSave" }, ctx);
-    expect(sent).toEqual([{ dontTerminateEdit: true, dontSaveIfUnmodified: false }]);
+    overlay.pointTo.mockImplementation(async () => order.push("pointTo"));
+    overlay.click.mockImplementation(async () => order.push("ripple"));
+    return { page, order, listeners };
+  }
+
+  function stepContext(extra = {}) {
+    return { sceneId: "sales", stepIndex: 9, stillsDir: stills, waitPhase: async (body) => body(), ...extra };
+  }
+
+  let stills;
+  beforeEach(() => {
+    stills = fs.mkdtempSync(path.join(os.tmpdir(), "sheet-save-"));
+  });
+  afterEach(() => fs.rmSync(stills, { recursive: true, force: true }));
+
+  test("points at the Save button, puts the headline to its right, presses it and waits for the save", async () => {
+    const { page, order, listeners } = sheetPage();
+    const onTargetRect = vi.fn(async () => order.push("headline"));
+    const result = await executeAction(page, { action: "sheetSave" }, stepContext({ onTargetRect }));
+    expect(page.selectors).toEqual(["#save-button"]);
+    expect(onTargetRect).toHaveBeenCalledExactlyOnceWith({ left: 8, top: 37, width: 28, height: 28 }, { toTheRight: true });
+    expect(order).toEqual(["pointTo", "headline", "ripple", "press"]);
     expect(listeners.size).toBe(0);
-    expect(result.rect).toBeNull();
+    expect(result.rect).toEqual({ left: 8, top: 37, width: 28, height: 28 });
   });
 
   test("fails when Collabora refuses the save", async () => {
-    const listeners = new Set();
-    const map = {
-      on: (name, fn) => listeners.add(fn),
-      off: (name, fn) => listeners.delete(fn),
-      save: () => setTimeout(() => listeners.forEach((fn) => fn({ commandName: ".uno:Save", success: false })), 5),
-    };
-    const page = {
-      evaluate: async (fn, arg) => {
-        globalThis.window = { app: { map } };
-        try {
-          return await fn(arg);
-        } finally {
-          delete globalThis.window;
-        }
-      },
-    };
-    const ctx = { sceneId: "sales", stepIndex: 9, waitPhase: async (body) => body() };
-    await expect(executeAction(page, { action: "sheetSave" }, ctx)).rejects.toThrow(/refused the save/);
+    const { page } = sheetPage({ success: false });
+    await expect(executeAction(page, { action: "sheetSave" }, stepContext())).rejects.toThrow(/refused the save/);
+  });
+
+  test("fails, naming the button, when the toolbar has no Save button", async () => {
+    const { page, order } = sheetPage({ buttons: 0 });
+    await expect(executeAction(page, { action: "sheetSave" }, stepContext())).rejects.toThrow(
+      /step 9 \(sheetSave\): target not found: "#save-button"/,
+    );
+    expect(order).toEqual([]);
   });
 });

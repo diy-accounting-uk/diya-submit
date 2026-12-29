@@ -876,7 +876,7 @@
           "then": {
             "additionalProperties": false,
             "required": ["action"],
-            "description": "Saves the workbook to the sheet host, which writes the saved package for a later dropFile step. The save is the step's wait.",
+            "description": "Points at the toolbar's Save button and presses it. The sheet host writes the saved package for a later dropFile step. The save is the step's wait.",
             "properties": {
               "action": {},
               "crop": { "$ref": "#/definitions/crop" },

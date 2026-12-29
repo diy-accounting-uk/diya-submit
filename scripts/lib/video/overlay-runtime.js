@@ -643,6 +643,16 @@
   let timerStartedAt = 0;
   let timerFullScaleMs = 5000;
 
+  // A pointer beside the headline would put the pill over its words; the pill then stands right of it.
+  function keepTimerOffHeadline() {
+    if (headlineBox.style.opacity !== "1") return;
+    const tag = headlineBox.getBoundingClientRect();
+    const pill = timerPill.getBoundingClientRect();
+    if (pill.left >= tag.right || pill.right <= tag.left || pill.top >= tag.bottom || pill.bottom <= tag.top) return;
+    timerPill.style.left = `${tag.right + 12}px`;
+    timerPill.style.top = `${tag.top}px`;
+  }
+
   function timerStart(label, fullScaleMs) {
     ensureDom();
     if (!root) return log("timerStart-skipped-not-ready", { label });
@@ -653,6 +663,7 @@
     timerCompressionEl.style.opacity = "0";
     timerPill.style.left = `${pointerX + 24}px`;
     timerPill.style.top = `${pointerY + 24}px`;
+    keepTimerOffHeadline();
     timerPill.style.opacity = "1";
     log("timerStart", { label });
     function frame() {

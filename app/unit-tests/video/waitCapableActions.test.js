@@ -11,7 +11,18 @@ import { describe, test, expect, vi } from "vitest";
 import fs from "node:fs";
 import { EventEmitter } from "node:events";
 
+const saveButton = {
+  first: () => saveButton,
+  count: async () => 1,
+  isVisible: async () => true,
+  scrollIntoViewIfNeeded: async () => {},
+  click: async () => {},
+};
+
 vi.mock("../../../scripts/lib/video/overlay.js", () => ({
+  rectOf: vi.fn().mockResolvedValue({ left: 8, top: 37, width: 28, height: 28 }),
+  pointTo: vi.fn().mockResolvedValue(undefined),
+  click: vi.fn().mockResolvedValue(undefined),
   timerStart: vi.fn().mockResolvedValue(undefined),
   timerSetCompressing: vi.fn().mockResolvedValue(undefined),
   timerStop: vi.fn().mockResolvedValue(undefined),
@@ -46,12 +57,13 @@ describe("WAIT_CAPABLE_ACTIONS", () => {
   });
 
   test.each([
-    ["its caption", { caption: "Save the workbook." }, "Save the workbook."],
-    ["words of its own when it has no caption", {}, "Saving the workbook"],
+    ["its own words over its caption", { caption: "Save the workbook." }, "Saving the workbook"],
+    ["its own words when it has no caption", {}, "Saving the workbook"],
   ])("a sheetSave that waits past the threshold shows the timer with %s", async (_words, fields, label) => {
     vi.clearAllMocks();
     const page = new EventEmitter();
     page.evaluate = () => new Promise((resolve) => setTimeout(resolve, pacing.timerThresholdMs * 3));
+    page.locator = () => saveButton;
     const step = { action: "sheetSave", ...fields };
     const waitPhase = createWaitPhase(page, step, pacing, null, WAIT_CAPABLE_ACTIONS.has(step.action));
     const result = await executeAction(page, step, { sceneId: "save", stepIndex: 0, waitPhase: waitPhase.run });
