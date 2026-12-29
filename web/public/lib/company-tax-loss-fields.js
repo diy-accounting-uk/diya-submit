@@ -229,7 +229,7 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       figure: "lossBroughtForwardSinceApril2017",
       type: "choice",
       startsUnanswered: true,
-      label: siteText("ch.ct600.loss-since-april-2017", "Did the period that made the loss in box 285 begin on or after 1 April 2017?"),
+      label: siteText("ch.ct600.loss-since-april-2017", "Did the period that made the loss begin on or after 1 April 2017?"),
       hint: siteText(
         "ch.ct600.loss-since-april-2017-hint",
         "Answer No when any of the loss in box 285 is from an earlier period. An earlier loss goes against the profits of the same trade alone (Corporation Tax Act 2010, sections 45 and 45A).",
@@ -245,7 +245,7 @@ export function tradingLossFields({ boxLabel, guideUrl, moneyHint }) {
       startsUnanswered: true,
       label: siteText(
         "ch.ct600.loss-brought-forward-outside-uk",
-        "Was the whole trade carried on outside the UK in the period that made the loss in box 285?",
+        "Was the whole trade carried on outside the UK in the period that made the loss?",
       ),
       hint: siteText(
         "ch.ct600.loss-brought-forward-outside-uk-hint",

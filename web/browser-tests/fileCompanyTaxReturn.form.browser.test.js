@@ -750,6 +750,11 @@ test.describe("File Company Tax Return entry form", () => {
     await claim.blur();
     await expect(sinceApril2017).toBeVisible();
     await expect(outsideUk).toBeVisible();
+    for (const [question, words] of [
+      ["from April 2017", "Did the period that made the loss begin on or after 1 April 2017? (box 285)"],
+      ["outside the UK", "Was the whole trade carried on outside the UK in the period that made the loss? (box 285)"],
+    ])
+      await expect(page.locator("label, legend, .field-label").filter({ hasText: words }).first(), question).toBeVisible();
     for (const answer of ["SinceApril2017No", "SinceApril2017Yes", "OutsideUkNo", "OutsideUkYes"])
       await expect(page.locator(`#lossBroughtForward${answer}`)).not.toBeChecked();
     const refusal = page.locator("#lossesBroughtForwardAgainstTotalProfits-error");
