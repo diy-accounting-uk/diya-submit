@@ -290,7 +290,7 @@ export function companyTaxReview({
       partRows.length > 0 ? [create("h4", {}, title), create("dl", { class: "worked-tax__list" }, ...partRows)] : [];
     return create(
       "section",
-      { id: `reviewLosses${idSuffix}`, ...(rows.length > 0 ? {} : { hidden: "" }) },
+      { id: `reviewLosses${idSuffix}`, class: "review-losses", ...(rows.length > 0 ? {} : { hidden: "" }) },
       ...part(
         siteText("ch.ct.fold-trading-losses", "Trading losses"),
         rows.filter((row) => !isTaxOfClaim(row)),

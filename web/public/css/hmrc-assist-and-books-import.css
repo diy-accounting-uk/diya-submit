@@ -192,6 +192,15 @@ input.hmrc-assist-highlight {
   grid-column: 1 / -1;
 }
 
+/* Under the computation of the review each part of the losses stands apart, and its rule is as wide as the tables'. */
+.review-losses h4 {
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.review-losses .worked-tax__row {
+  grid-column: 1 / -1;
+}
+
 .worked-tax__row dt {
   font-weight: var(--weight-strong);
 }

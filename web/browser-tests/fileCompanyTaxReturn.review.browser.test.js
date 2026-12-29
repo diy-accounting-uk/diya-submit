@@ -106,6 +106,15 @@ test.describe("File Company Tax Return entry form", () => {
       await expect(page.locator("#review-line-adjustedProfitBeforeCapitalAllowances")).toContainText(lossBeforeAllowances);
       await expect(page.locator("#singleReviewDue")).toContainText(noTaxDue);
       await expect(page.locator("#review-row-ownCorporationTax")).toContainText(ownWorking);
+      const boxOf = (part) => page.locator(part).evaluate((node) => node.getBoundingClientRect().toJSON());
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        const [forward, claimHeading, claimRow, table] = await Promise.all(
+          ["#reviewCarriedForward", "#reviewLosses h4 >> nth=1", "#reviewCarryBack", "#computationsTable"].map(boxOf),
+        );
+        expect(claimHeading.top - forward.bottom, `the claim stands apart from the losses at ${width}`).toBeGreaterThan(20);
+        for (const row of [forward, claimRow]) expect(row.width, `a rule as wide as the table at ${width}`).toBeCloseTo(table.width, 0);
+      }
       await page.locator("#singleReview").screenshot({ path: recordScreenshotPath(`ct600-loss-review-${language}`, 1280) });
       await page.setViewportSize({ width: 390, height: 900 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
