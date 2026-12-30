@@ -50,7 +50,8 @@
   let errorSink = null;
 
   // Show field-level error message
-  function showFieldError(fieldId, message) {
+  function showFieldError(fieldId, text) {
+    const message = asSentence(text);
     const field = document.getElementById(fieldId);
     if (!field || validationQuiet) return;
     if (errorSink) {
@@ -102,6 +103,9 @@
     const describedBy = field.getAttribute("aria-describedby") || "";
     field.setAttribute("aria-describedby", describedBy.replace(errorId, "").trim());
   }
+
+  // A message can start with the name of a box, which the middle of another message has in small letters.
+  const asSentence = (message) => message.charAt(0).toUpperCase() + message.slice(1);
 
   // The name of each box that a validation message gives.
   const BOX_NAMES = {

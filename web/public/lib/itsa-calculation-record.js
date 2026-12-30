@@ -158,13 +158,23 @@ export function calculationTypeLabel(calculationType) {
  * @returns {string}
  */
 export function businessLabel(entry) {
+  const { name, id } = businessNameAndId(entry);
+  return id ? `${name} (${id})` : name;
+}
+
+function businessNameAndId(entry) {
   const source = entry && typeof entry === "object" ? entry : {};
   const type = nonEmptyText(source.incomeSourceType);
   const name =
     nonEmptyText(source.incomeSourceName) ||
     (type ? incomeSourceTypeLabels()[type] || humanise(type) : siteText("itsa.business", "Business"));
-  const id = nonEmptyText(source.incomeSourceId);
-  return id ? `${name} (${id})` : name;
+  return { name, id: nonEmptyText(source.incomeSourceId) };
+}
+
+// The heading of a business's column has the id on a line under the name, with no brackets: the column is as wide as the
+// id, and the table is as wide as a narrow phone.
+function businessHeading(entry) {
+  return Object.values(businessNameAndId(entry)).filter(Boolean).join(" ");
 }
 
 function figureCell(value, kind, valueId) {
@@ -190,7 +200,7 @@ function rowsTable(taxYear, rows) {
 function businessesTable(businesses) {
   const entries = businesses.filter((entry) => entry && typeof entry === "object");
   return recordTable({
-    columns: entries.map(businessLabel),
+    columns: entries.map(businessHeading),
     rows: businessFigureRows().map(([key, label]) => ({
       label,
       cells: entries.map((entry) => figureCell(entry[key], "money")),
@@ -204,13 +214,11 @@ function periodLine(metadata) {
   return from && to ? siteText("widget.date-range", "{start} to {end}", { start: from, end: to }) : null;
 }
 
-function heading({ title, nino, calculationId, metadata, taxYear, subtitleParts }) {
+function heading({ title, nino, metadata, taxYear, subtitleParts }) {
   const referenceHtml = [];
   const formattedNino = formatNino(nino);
   if (formattedNino)
     referenceHtml.push(siteText("itsa.record-nino", "National Insurance number {nino}", { nino: escapeRecordText(formattedNino) }));
-  if (calculationId)
-    referenceHtml.push(siteText("itsa.record-calculation-id", "Calculation ID {id}", { id: escapeRecordText(calculationId) }));
   const year = nonEmptyText(taxYear) || nonEmptyText(metadata.taxYear);
   return recordHeading({
     nameHtml: escapeRecordText(title),
@@ -280,7 +288,6 @@ export function calculationCopyHtml({ calculation, nino, taxYear, calculationTyp
   const recordHead = heading({
     title: siteText("itsa.income-tax-calculation", "Income Tax calculation"),
     nino,
-    calculationId: nonEmptyText(metadata.calculationId),
     metadata,
     taxYear: year,
     subtitleParts: [

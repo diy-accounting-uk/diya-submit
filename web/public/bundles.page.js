@@ -156,6 +156,8 @@ async function lookForNextFormBundle() {
 // Stripe sends the notice of a payment within seconds as a rule, and tries again for up to 3 days when
 // it is not taken. The time of the checkout stays in the tab, so a reload goes on looking.
 const PAID_AT_KEY = "bundlesPaidAt";
+// The bundle that this tab last asked Stripe for a checkout of.
+const PAID_FOR_KEY = "bundlesPaidFor";
 const NOTICE_CAN_TAKE_MS = 3 * 24 * 60 * 60 * 1000;
 const LOOK_OFTEN_FOR_MS = 2 * 60 * 1000;
 
@@ -762,6 +764,9 @@ async function askStripeForCheckout(btn) {
   }
 
   keepNextFormForCheckout();
+  try {
+    sessionStorage.setItem(PAID_FOR_KEY, bundleId);
+  } catch {}
   const { goToStripe } = await import("/lib/stripe-checkout.js");
   return goToStripe("bundleCheckout", {
     headers: window.siteLanguage && window.siteLanguage.current() === "cy" ? { "X-Site-Language": "cy" } : {},
@@ -1245,23 +1250,70 @@ function holdingsText(bundles) {
   );
 }
 
+const holdsInForce = (bundles, bundleId) => bundles.some((b) => b.allocated && b.bundleId === bundleId && !isEndedSubscription(b));
+
+function sayPaymentIsThrough() {
+  showStatus(
+    siteText("bundles.checkout-paid", "Your payment is through. Your bundle comes in a moment, and this page then shows it."),
+    "success",
+    { requestId: "checkout" },
+  );
+}
+
+function sayBundleIsHere() {
+  showStatus(siteText("bundles.checkout-success", "Subscription activated! Your bundle has been added."), "success", {
+    requestId: "checkout",
+  });
+}
+
 // Stripe's notice of a payment can come after the page has read the bundles. The page looks again after each of these
-// waits, three minutes in all, and stops when what the account holds has changed. A failed read says nothing.
+// waits, three minutes in all, and stops when the bundle paid for is there. For a checkout that another page started
+// and that names no bundle, that is when what the account holds has changed. A failed read says nothing.
 const PAID_BUNDLE_WAITS_MS = [3000, 3000, 6000, 12000, 24000, 48000, 84000];
 
-async function lookForPaidBundle([wait, ...laterWaits] = PAID_BUNDLE_WAITS_MS) {
+async function lookForPaidBundle(paidFor, [wait, ...laterWaits] = PAID_BUNDLE_WAITS_MS) {
   if (wait === undefined) return;
   await new Promise((resolve) => setTimeout(resolve, wait));
   try {
     const response = await window.fetchWithIdToken("/api/v1/bundle", {});
-    if (response.ok && holdingsText((await response.json()).bundles || []) !== holdingsText(__fullBundleData)) {
+    const bundles = response.ok ? (await response.json()).bundles || [] : null;
+    const isHere = paidFor ? holdsInForce : (now) => holdingsText(now) !== holdingsText(__fullBundleData);
+    if (bundles && isHere(bundles, paidFor)) {
       await refreshBundles();
+      sayBundleIsHere();
       return;
     }
   } catch (err) {
     console.warn("Could not look for the paid bundle:", err);
   }
-  await lookForPaidBundle(laterWaits);
+  await lookForPaidBundle(paidFor, laterWaits);
+}
+
+// What Stripe's checkout was for and what it took, or {} when it cannot be read.
+async function readCheckoutSession(sessionId) {
+  try {
+    const response = await window.fetchWithIdToken(`/api/v1/billing/checkout/${encodeURIComponent(sessionId)}`);
+    return response.ok ? await response.json() : {};
+  } catch (err) {
+    console.warn("Could not read the checkout session:", err);
+    return {};
+  }
+}
+
+// The bundle just paid for: the one this tab went to Stripe for, or the one that Stripe's session names.
+async function bundlePaidFor(checkoutSession) {
+  try {
+    const kept = sessionStorage.getItem(PAID_FOR_KEY);
+    sessionStorage.removeItem(PAID_FOR_KEY);
+    if (kept) return kept;
+  } catch {}
+  return (await checkoutSession)?.bundleId;
+}
+
+async function followPayment(checkoutSession) {
+  const [paidFor] = await Promise.all([bundlePaidFor(checkoutSession), refreshBundles()]);
+  if (paidFor && holdsInForce(__fullBundleData ?? [], paidFor)) sayBundleIsHere();
+  else await lookForPaidBundle(paidFor);
 }
 
 // --- page init
@@ -1282,7 +1334,7 @@ function initPage() {
   const urlParams = new URLSearchParams(window.location.search);
   const checkoutResult = urlParams.get("checkout");
   if (checkoutResult === "success") {
-    showStatus(siteText("bundles.checkout-success", "Subscription activated! Your bundle has been added."), "success");
+    sayPaymentIsThrough();
     const sessionId = urlParams.get("session_id");
     // Clear URL params without reload
     const url = new URL(window.location);
@@ -1290,13 +1342,14 @@ function initPage() {
     url.searchParams.delete("session_id");
     window.history.replaceState({}, "", url);
 
+    const checkoutSession = sessionId ? readCheckoutSession(sessionId) : null;
+
     // GA4 ecommerce: purchase, once, for this completed Stripe checkout session
-    if (sessionId && typeof gtag === "function") {
+    if (checkoutSession && typeof gtag === "function") {
       __purchaseRecorded = (async () => {
         try {
-          const response = await window.fetchWithIdToken(`/api/v1/billing/checkout/${encodeURIComponent(sessionId)}`);
-          const body = await response.json().catch(() => ({}));
-          if (response.ok && body.amountTotal != null) {
+          const body = await checkoutSession;
+          if (body.amountTotal != null) {
             gtag("event", "purchase", {
               transaction_id: sessionId,
               value: body.amountTotal / 100,
@@ -1310,7 +1363,7 @@ function initPage() {
       })();
     }
 
-    refreshBundles().then(() => lookForPaidBundle());
+    followPayment(checkoutSession);
   } else if (checkoutResult === "canceled") {
     showStatus(
       siteText("bundles.checkout-canceled", "The checkout was cancelled, and nothing was charged. You can try again when you're ready."),

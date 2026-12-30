@@ -277,8 +277,8 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
 
     const table = businessesSection(page);
     await expect(table.locator("thead tr").first().locator("th.figure")).toHaveCount(2);
-    await expect(table).toContainText("A Sole Trade (XAIS12345678901)");
-    await expect(table).toContainText("A Rental (XAIS12345678902)");
+    await expect(table).toContainText("A Sole Trade XAIS12345678901");
+    await expect(table).toContainText("A Rental XAIS12345678902");
     const brokenForward = table.locator("tbody tr", { has: page.locator("td.label", { hasText: /^Brought forward losses$/ }) });
     await expect(brokenForward.locator("td.figure").first()).toHaveText("500.00");
     await expect(brokenForward.locator("td.figure").nth(1)).toHaveText("—");

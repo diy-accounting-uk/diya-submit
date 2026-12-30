@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
+/* Copyright (C) 2006-2026 DIY Accounting Limited */
+
+/* The layout that only the VAT return form has, after submit.css. */
+
+/* Before a fill, "Fills from your records" ends under the Amount heading, where the figures end after one. Under 40rem
+   the row is a stack, and the words start at the left as the box's name does. */
+@media (min-width: 40.0625rem) {
+  .vat-boxes--empty .ledger td.ledger__figure {
+    text-align: right;
+  }
+}
+
+/* The Assist button stands on the same left edge as the declaration over it and the Submit button under it. */
+#hmrcAssistCheck .secondary-button {
+  margin-inline: 0;
+}

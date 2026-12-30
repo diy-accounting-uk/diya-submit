@@ -72,11 +72,11 @@ export async function verifyPassGenerated(page, expectedPassCode, screenshotPath
 }
 
 /**
- * Open the QR page of a listed pass through its "View QR" link.
+ * Open the QR page of a listed pass through the link that names what the page has to print.
  */
 export async function openPassQr(page, passCode, screenshotPath) {
   await test.step("Open the pass QR page", async () => {
-    await page.locator(`#generatedPassesList [data-pass-code="${passCode}"] a`, { hasText: "View QR" }).click();
+    await page.locator(`#generatedPassesList [data-pass-code="${passCode}"] a`, { hasText: /to print$/ }).click();
     await page.locator("#passResult").waitFor({ state: "visible", timeout: 15000 });
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-generate-pass-04-qr.png`, readerView: true });
   });

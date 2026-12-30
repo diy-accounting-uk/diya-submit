@@ -109,7 +109,7 @@ describe("calculationCopyHtml", () => {
       breakdownRows: [],
       allowanceRows: [],
     });
-    expect(html).toContain("Business (X1)</th>");
+    expect(html).toContain("Business X1</th>");
     expect(html).toContain("(5.00)");
     expect(html.match(/<th class="figure">Business/g) || []).toHaveLength(2);
     expect(html).not.toMatch(NEVER_PRINTED);

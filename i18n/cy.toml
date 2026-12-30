@@ -1020,10 +1020,6 @@ cy = '''Dewis tocyn {code}'''
 hash = "724e78a3254c"
 cy = '''Copïo’r ddolen'''
 
-[strings."bundles.pass-view-qr"]
-hash = "4c048cc07861"
-cy = '''Gweld y cod QR'''
-
 [strings."bundles.pass-post"]
 hash = "a5554622c655"
 cy = '''Postio'''
@@ -6158,10 +6154,6 @@ cy = '''Busnes'''
 [strings."itsa.record-nino"]
 hash = "c028fe6d80c0"
 cy = '''Rhif Yswiriant Gwladol {nino}'''
-
-[strings."itsa.record-calculation-id"]
-hash = "364067b99ae3"
-cy = '''ID y cyfrifiad {id}'''
 
 [strings."itsa.record-tax-year"]
 hash = "d19ed3b2a34e"
@@ -41812,3 +41804,15 @@ cy = '''Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfe
 [strings."usage.itsa-year-cost-many"]
 hash = "f816430f7605"
 cy = '''Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer y {count} busnes a ddewiswyd gennych ar y dangosfwrdd.'''
+
+[strings."bundles.checkout-paid"]
+hash = "aa6898207357"
+cy = '''Mae eich taliad wedi mynd drwodd. Daw eich Bundle mewn eiliad, a bydd y dudalen hon yn ei ddangos wedyn.'''
+
+[strings."bundles.pass-print-designs"]
+hash = "ca7c633f02e7"
+cy = '''Dyluniadau i’w hargraffu'''
+
+[strings."bundles.pass-print-qr"]
+hash = "6f772921166b"
+cy = '''Cod QR i’w argraffu'''
