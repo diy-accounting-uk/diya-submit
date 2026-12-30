@@ -2,17 +2,21 @@
 # Copyright (C) 2006-2026 DIY Accounting Limited
 
 name: Delete User Data by Email (GDPR Erasure)
-run-name: "GDPR erasure for ${{ inputs.email }} in ${{ inputs.environment-name }}"
+run-name: "GDPR erasure in ${{ inputs.environment-name }} (request ${{ inputs.request-id }})"
 
-# Three jobs: find the Cognito user and export its data, delete the data by hashed sub through
-# delete-user-data.yml, then delete the Cognito user. delete-user-data.yml also runs on its own
-# for an account that has no Cognito user.
+# The jobs find the Cognito user and export its data, delete the data by hashed sub through
+# delete-user-data.yml, delete the Cognito user, then delete the request. delete-user-data.yml also
+# runs on its own for an account that has no Cognito user.
+#
+# The request (scripts/data-subject.js) holds the address. The run page, the log, the summary and the
+# artifacts of this repository are public, so they hold the request id and never the address or the
+# sub. The export goes to the environment's private exports bucket, which deletes it after 30 days.
 
 on:
   workflow_dispatch:
     inputs:
-      email:
-        description: 'User email address'
+      request-id:
+        description: 'Id that "node scripts/data-subject.js request <environment>" printed'
         required: true
         type: string
       environment-name:
@@ -40,10 +44,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: ${{ inputs.environment-name }}
-    outputs:
-      user-pool-id: ${{ steps.resolve.outputs.user-pool-id }}
-      username: ${{ steps.lookup.outputs.username }}
-      hashed-sub: ${{ steps.hash.outputs.hashed-sub }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -65,85 +65,40 @@ jobs:
           deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
-      - name: Resolve user pool
-        id: resolve
-        env:
-          STACK_NAME: ${{ inputs.environment-name }}-env-IdentityStack
-        run: |
-          USER_POOL_ID=$(aws cloudformation describe-stacks \
-            --stack-name "${STACK_NAME}" \
-            --query "Stacks[0].Outputs[?OutputKey=='UserPoolId'].OutputValue" \
-            --output text)
-          echo "user-pool-id=${USER_POOL_ID}" >> "$GITHUB_OUTPUT"
-          echo "User Pool ID: ${USER_POOL_ID}"
-
-      - name: Look up user in Cognito
-        id: lookup
-        env:
-          USER_POOL_ID: ${{ steps.resolve.outputs.user-pool-id }}
-          EMAIL: ${{ inputs.email }}
-        run: |
-          # The email filter finds the user for every provider: Google, Apple, Microsoft and native.
-          USER_JSON=$(aws cognito-idp list-users \
-            --user-pool-id "${USER_POOL_ID}" \
-            --filter "email = \"${EMAIL}\"" \
-            --output json)
-
-          USER_COUNT=$(echo "${USER_JSON}" | jq '.Users | length')
-          if [ "${USER_COUNT}" != "1" ]; then
-            echo "ERROR: expected one user with email ${EMAIL}, found ${USER_COUNT}"
-            exit 1
-          fi
-
-          USER_SUB=$(echo "${USER_JSON}" | jq -r '.Users[0].Attributes[] | select(.Name == "sub") | .Value')
-          USERNAME=$(echo "${USER_JSON}" | jq -r '.Users[0].Username')
-          echo "user-sub=${USER_SUB}" >> "$GITHUB_OUTPUT"
-          echo "username=${USERNAME}" >> "$GITHUB_OUTPUT"
-          echo "Found user: ${USERNAME} (sub: ${USER_SUB})"
-
-      - name: Compute hashed sub
-        id: hash
+      - name: Find the user of the request
+        id: subject
         env:
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}
-          USER_SUB: ${{ steps.lookup.outputs.user-sub }}
-        run: |
-          # The salt fetch logs to stdout, so the script writes the hash to GITHUB_OUTPUT itself.
-          node -e "
-            import { appendFileSync } from 'node:fs';
-            import { initializeSalt, hashSub } from './app/services/subHasher.js';
-            await initializeSalt();
-            appendFileSync(process.env.GITHUB_OUTPUT, 'hashed-sub=' + hashSub(process.env.USER_SUB) + '\n');
-          "
-          grep '^hashed-sub=' "$GITHUB_OUTPUT"
+          REQUEST_ID: ${{ inputs.request-id }}
+        run: node scripts/data-subject.js find-user "${ENVIRONMENT_NAME}" "${REQUEST_ID}" --keep-hashed-sub
 
-      - name: Export user data (GDPR requires data provision before deletion)
+      # A person receives their data before it is deleted.
+      - name: Export user data to the private bucket
+        id: export
         env:
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}
-          HASHED_SUB: ${{ steps.hash.outputs.hashed-sub }}
+          REQUEST_ID: ${{ inputs.request-id }}
+          HASHED_SUB: ${{ steps.subject.outputs.hashed-sub }}
         run: |
-          node scripts/export-user-data.js "${ENVIRONMENT_NAME}" --hashed-sub "${HASHED_SUB}"
-
-      - name: Upload user data export
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: user-data-export-${{ github.run_id }}
-          path: user-data-export-*.json
-          if-no-files-found: error
-          retention-days: 90
+          set -euo pipefail
+          BUCKET=$(node scripts/stack-output.js "${ENVIRONMENT_NAME}-env-BackupStack" BackupExportsBucket)
+          EXPORT_URI="s3://${BUCKET}/user-data-exports/${REQUEST_ID}.json"
+          node scripts/export-user-data.js "${ENVIRONMENT_NAME}" --hashed-sub "${HASHED_SUB}" --to "${EXPORT_URI}"
+          echo "export-uri=${EXPORT_URI}" >> "$GITHUB_OUTPUT"
 
       - name: Generate step summary
         env:
-          EMAIL: ${{ inputs.email }}
-          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
-          USERNAME: ${{ steps.lookup.outputs.username }}
           CONFIRM: ${{ inputs.confirm }}
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          EXPORT_URI: ${{ steps.export.outputs.export-uri }}
+          REQUEST_ID: ${{ inputs.request-id }}
         run: |
           {
             echo "# GDPR Erasure Summary"
             echo ""
-            echo "**Email**: ${EMAIL}"
+            echo "**Request**: ${REQUEST_ID}"
             echo "**Environment**: ${ENVIRONMENT_NAME}"
-            echo "**Cognito Username**: ${USERNAME}"
+            echo "**Export**: \`${EXPORT_URI}\`"
             echo "**Confirmed**: ${CONFIRM}"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -151,16 +106,16 @@ jobs:
     needs: resolve-and-export
     uses: ./.github/workflows/delete-user-data.yml
     with:
-      hashed-sub: ${{ needs.resolve-and-export.outputs.hashed-sub }}
+      request-id: ${{ inputs.request-id }}
       environment-name: ${{ inputs.environment-name }}
       confirm: ${{ inputs.confirm && 'true' || 'false' }}
     secrets: inherit
 
   delete-cognito-user:
-    needs: [resolve-and-export, delete-data]
+    needs: delete-data
     if: ${{ inputs.confirm }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     environment: ${{ inputs.environment-name }}
     steps:
       - name: Checkout
@@ -172,6 +127,9 @@ jobs:
         if: steps.checkout.outcome == 'failure'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         timeout-minutes: 3
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
 
       - name: Assume the AWS actions and deployment roles
         uses: ./.github/actions/aws-role
@@ -182,8 +140,39 @@ jobs:
 
       - name: Delete Cognito user
         env:
-          USER_POOL_ID: ${{ needs.resolve-and-export.outputs.user-pool-id }}
-          USERNAME: ${{ needs.resolve-and-export.outputs.username }}
-        run: |
-          aws cognito-idp admin-delete-user --user-pool-id "${USER_POOL_ID}" --username "${USERNAME}"
-          echo "Cognito user deleted: ${USERNAME}"
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          REQUEST_ID: ${{ inputs.request-id }}
+        run: node scripts/data-subject.js delete-user "${ENVIRONMENT_NAME}" "${REQUEST_ID}"
+
+  forget-request:
+    needs: [resolve-and-export, delete-data, delete-cognito-user]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ${{ inputs.environment-name }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+
+      - name: Assume the AWS actions and deployment roles
+        uses: ./.github/actions/aws-role
+        with:
+          actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
+          deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Delete the request
+        env:
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          REQUEST_ID: ${{ inputs.request-id }}
+        run: node scripts/data-subject.js forget "${ENVIRONMENT_NAME}" "${REQUEST_ID}"

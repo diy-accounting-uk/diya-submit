@@ -4,12 +4,12 @@
 
 // @capability OPS-41 Export a customer's GDPR subject-access data
 // - **Use when:** a customer has made a GDPR subject-access request.
-// - **Does:** export-user-data.js compiles a customer's personal data into one subject-access package. It reads DynamoDB records, S3 receipts, Athena-queried activity and email records.
-// - **Run:** `gh workflow run export-user-data.yml -f email=<email> -f environment-name=<ci|prod> -f confirm=<true|false>`
+// - **Does:** export-user-data.js compiles a customer's personal data into one subject-access package. It reads DynamoDB records, S3 receipts, Athena-queried activity and email records. The workflow takes a request id from data-subject.js and writes the package to the environment's private exports bucket, which deletes it after 30 days.
+// - **Run:** `node scripts/data-subject.js request <ci|prod>`, then `gh workflow run export-user-data.yml -f request-id=<id> -f environment-name=<ci|prod> -f confirm=<true|false>`
 // - **Entry:** `scripts/export-user-data.js:main`
 // - **Files:** .github/workflows/export-user-data.yml, scripts/export-user-data.js
 // - **Keywords:** gdpr subject access, export user data, sar, data export, personal data package
-// - **Related:** OPS-40, OPS-49
+// - **Related:** OPS-40, OPS-49, OPS-227
 // @end-capability
 
 /**
@@ -27,6 +27,7 @@
  * Options:
  *   --user-sub <sub>       User sub (will be hashed with all salt versions)
  *   --hashed-sub <hash>    Pre-computed hashed sub (skip salt computation)
+ *   --to <s3 uri>          Write the export to s3://<bucket>/<key>; needed in GitHub Actions
  *   --dry-run              Count items per table and write no file
  *
  * Environment variables:
@@ -42,6 +43,7 @@ import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "node:url";
 import { familyEmailKeys, familyEmailMissing, findLivePasses, lookupRedemptionCodesInLake, ownPassRows } from "./delete-user-data.js";
+import { isPublicLog, shown } from "./lib/publicLog.js";
 
 // Create DynamoDB Document Client
 function makeDocClient(region) {
@@ -168,8 +170,32 @@ async function readPasses({ docClient, environmentName, hashedSubs, lookupRedemp
   return items;
 }
 
+/** The bucket and the key of `s3://<bucket>/<key>`. */
+export function parseS3Uri(uri) {
+  const [, Bucket, Key] = /^s3:\/\/([^/]+)\/(.+)$/.exec(uri) ?? [];
+  if (!Bucket) throw new Error("--to takes s3://<bucket>/<key>");
+  return { Bucket, Key };
+}
+
+async function writeToBucket(uri, body, s3Client) {
+  const { PutObjectCommand, S3Client } = await import("@aws-sdk/client-s3");
+  const client = s3Client ?? new S3Client({ region: process.env.AWS_REGION || "eu-west-2" });
+  await client.send(new PutObjectCommand({ ...parseS3Uri(uri), Body: body, ContentType: "application/json" }));
+  return uri;
+}
+
+function writeToFile(body) {
+  const outputDir = process.env.OUTPUT_DIR || ".";
+  const outputFile = path.join(outputDir, `user-data-export-${Date.now()}.json`);
+  if (!fs.existsSync(outputDir)) {
+    fs.mkdirSync(outputDir, { recursive: true });
+  }
+  fs.writeFileSync(outputFile, body);
+  return outputFile;
+}
+
 /**
- * Export user data from all tables.
+ * Export user data from all tables, to an S3 object when `to` names one and to a file otherwise.
  */
 export async function exportUserData(
   environmentName,
@@ -178,12 +204,15 @@ export async function exportUserData(
     docClient = makeDocClient(process.env.AWS_REGION || "eu-west-2"),
     lookupRedemptionCodes = lookupRedemptionCodesInLake,
     lookupFamilyEmailKeys = familyEmailKeys,
+    to,
+    s3Client,
   } = {},
 ) {
+  if (isPublicLog() && !to) throw new Error("In GitHub Actions an export goes to a bucket: name it with --to");
   const region = process.env.AWS_REGION || "eu-west-2";
 
   console.log(`Environment: ${environmentName}`);
-  console.log(`Hashed subs: ${hashedSubs.join(", ")}`);
+  console.log(`Hashed subs: ${hashedSubs.map(shown).join(", ")}`);
   console.log(`Region: ${region}`);
   console.log("");
 
@@ -213,20 +242,13 @@ export async function exportUserData(
   userData.data.passes = await readPasses({ docClient, environmentName, hashedSubs, lookupRedemptionCodes, lookupFamilyEmailKeys });
   totalItems += userData.data.passes.length;
 
-  // Write to file
-  const outputDir = process.env.OUTPUT_DIR || ".";
-  const outputFile = path.join(outputDir, `user-data-export-${Date.now()}.json`);
-
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
-  }
-
-  fs.writeFileSync(outputFile, JSON.stringify(userData, null, 2));
+  const body = JSON.stringify(userData, null, 2);
+  const written = to ? await writeToBucket(to, body, s3Client) : writeToFile(body);
   console.log("");
-  console.log(`Export complete: ${outputFile}`);
+  console.log(`Export complete: ${written}`);
   console.log(`Total items: ${totalItems}`);
 
-  return outputFile;
+  return written;
 }
 
 /**
@@ -244,7 +266,7 @@ export async function countUserData(
   const region = process.env.AWS_REGION || "eu-west-2";
 
   console.log(`Environment: ${environmentName}`);
-  console.log(`Hashed subs: ${hashedSubs.join(", ")}`);
+  console.log(`Hashed subs: ${hashedSubs.map(shown).join(", ")}`);
   console.log(`Region: ${region}`);
   console.log("");
 
@@ -283,12 +305,13 @@ function runCli() {
   const environmentName = args[0];
   const userSub = getArg("--user-sub");
   const hashedSub = getArg("--hashed-sub");
+  const to = getArg("--to") ?? undefined;
   const dryRun = args.includes("--dry-run");
 
   if (!environmentName || (!userSub && !hashedSub)) {
     console.error("Usage:");
-    console.error("  node scripts/export-user-data.js <environment-name> --user-sub <sub> [--dry-run]");
-    console.error("  node scripts/export-user-data.js <environment-name> --hashed-sub <hash> [--dry-run]");
+    console.error("  node scripts/export-user-data.js <environment-name> --user-sub <sub> [--to <s3 uri>] [--dry-run]");
+    console.error("  node scripts/export-user-data.js <environment-name> --hashed-sub <hash> [--to <s3 uri>] [--dry-run]");
     process.exit(1);
   }
 
@@ -311,10 +334,10 @@ function runCli() {
         return;
       }
 
-      const file = await exportUserData(environmentName, hashedSubs);
+      const written = await exportUserData(environmentName, hashedSubs, { to });
       console.log("");
       console.log("Export successful");
-      console.log(`File: ${file}`);
+      console.log(`Written to: ${written}`);
     } catch (error) {
       console.error(`Export failed: ${error.message}`);
       console.error(error.stack);

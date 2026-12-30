@@ -4,12 +4,12 @@
 
 // @capability OPS-40 Delete a customer's data for GDPR erasure
 // - **Use when:** a customer has exercised their GDPR right to erasure.
-// - **Does:** delete-user-data.js deletes a customer's DynamoDB records, OAuth tokens and audit logs, via the DynamoDB API and Secrets Manager. It reads the ids of the customer's subscription rows from the analytics lake, because the subscriptions table has no hashed-sub key. delete-user-data-by-email.yml finds the Cognito user by email with list-users, hashes its sub, exports the data, calls delete-user-data.yml with the hashed sub, then deletes the Cognito user. delete-user-data.yml deletes by hashed sub alone, for an account with no Cognito user. confirm=false runs a dry run. A confirmed erasure writes the hashed sub and its time to the erasure record (`<env>-env-erasures`), which a restore reads to delete the data again (--restored-table).
-// - **Run:** `gh workflow run delete-user-data-by-email.yml -f email=<email> -f environment-name=<ci|prod> -f confirm=<true|false>`; `gh workflow run delete-user-data.yml -f hashed-sub=<hash> -f environment-name=<ci|prod> -f confirm=<true|false>`
+// - **Does:** delete-user-data.js deletes a customer's DynamoDB records, OAuth tokens and audit logs, via the DynamoDB API and Secrets Manager. It reads the ids of the customer's subscription rows from the analytics lake, because the subscriptions table has no hashed-sub key. delete-user-data-by-email.yml finds the Cognito user by email with list-users, hashes its sub, writes the export to the environment's private exports bucket, calls delete-user-data.yml, then deletes the Cognito user. Both workflows take a request id from data-subject.js and never the address or the hashed sub. delete-user-data.yml deletes by hashed sub alone, for an account with no Cognito user. confirm=false runs a dry run. A confirmed erasure writes the hashed sub and its time to the erasure record (`<env>-env-erasures`), which a restore reads to delete the data again (--restored-table).
+// - **Run:** `node scripts/data-subject.js request <ci|prod>`, then `gh workflow run delete-user-data-by-email.yml -f request-id=<id> -f environment-name=<ci|prod> -f confirm=<true|false>`; `node scripts/data-subject.js request <ci|prod> hashed-sub`, then `gh workflow run delete-user-data.yml -f request-id=<id> -f environment-name=<ci|prod> -f confirm=<true|false>`
 // - **Entry:** `scripts/delete-user-data.js:main`
 // - **Files:** .github/workflows/delete-user-data-by-email.yml, .github/workflows/delete-user-data.yml, scripts/delete-user-data.js, app/unit-tests/scripts/deleteUserData.test.js
 // - **Keywords:** gdpr erasure, delete user data, right to be forgotten, hashed sub, cognito list-users, email lookup, dry run
-// - **Related:** OPS-41, OPS-49
+// - **Related:** OPS-41, OPS-49, OPS-227
 // @end-capability
 
 /**
@@ -47,6 +47,8 @@
  *   --confirm              Execute deletion (default: dry-run)
  *   --json                 Output structured JSON summary
  *
+ * In GitHub Actions no line and no JSON summary holds a hashed sub (lib/publicLog.js).
+ *
  * Environment variables:
  *   AWS_REGION               AWS region (default: eu-west-2)
  *   USER_SUB_HASH_SALT       Override salt registry JSON (local dev); otherwise the salt is
@@ -64,6 +66,7 @@ import {
   UpdateCommand,
 } from "@aws-sdk/lib-dynamodb";
 import { pathToFileURL } from "node:url";
+import { shown } from "./lib/publicLog.js";
 
 const ANONYMIZED_PARTITION = "DELETED";
 const RECEIPT_PERSONAL_FIELDS = ["email", "userName", "address"];
@@ -615,7 +618,7 @@ export async function deleteUserData({
 
   if (!jsonOutput) {
     console.log(`Environment: ${environmentName}`);
-    console.log(`Hashed subs: ${hashedSubs.join(", ")}`);
+    console.log(`Hashed subs: ${hashedSubs.map(shown).join(", ")}`);
     console.log(`Mode: ${confirm ? "CONFIRMED - will delete" : "DRY RUN"}`);
     console.log("");
   }
@@ -736,7 +739,7 @@ export async function deleteUserData({
   }
 
   if (jsonOutput) {
-    console.log(JSON.stringify(summary, null, 2));
+    console.log(JSON.stringify({ ...summary, hashedSubs: hashedSubs.map(shown) }, null, 2));
   }
 
   return summary;

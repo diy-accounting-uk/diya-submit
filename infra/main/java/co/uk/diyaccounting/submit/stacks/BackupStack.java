@@ -49,6 +49,7 @@ import software.amazon.awscdk.services.iam.PolicyStatement;
 import software.amazon.awscdk.services.iam.Role;
 import software.amazon.awscdk.services.iam.ServicePrincipal;
 import software.amazon.awscdk.services.kms.Key;
+import software.amazon.awscdk.services.s3.BlockPublicAccess;
 import software.amazon.awscdk.services.s3.Bucket;
 import software.amazon.awscdk.services.s3.BucketEncryption;
 import software.amazon.awscdk.services.s3.LifecycleRule;
@@ -64,7 +65,7 @@ import software.constructs.Construct;
  * - Local backup vault within the deployment account, holding daily, weekly and monthly recovery points
  * - Daily and monthly recovery points are copied into the vault in the dedicated backup account, which
  *   the deployment account can write to but cannot delete from
- * - S3 bucket for DynamoDB exports
+ * - S3 bucket for DynamoDB exports and for the export of one person's data
  */
 public class BackupStack extends Stack {
 
@@ -181,21 +182,30 @@ public class BackupStack extends Stack {
         this.backupExportsBucket = Bucket.Builder.create(this, props.resourceNamePrefix() + "-BackupExports")
                 .encryption(BucketEncryption.KMS)
                 .encryptionKey(backupKmsKey)
+                .blockPublicAccess(BlockPublicAccess.BLOCK_ALL)
+                .enforceSsl(true)
                 .versioned(true)
                 .removalPolicy(RemovalPolicy.DESTROY)
                 .autoDeleteObjects(true)
-                .lifecycleRules(List.of(LifecycleRule.builder()
-                        .id("TransitionToIA")
-                        .transitions(List.of(
-                                Transition.builder()
-                                        .storageClass(StorageClass.INFREQUENT_ACCESS)
-                                        .transitionAfter(Duration.days(30))
-                                        .build(),
-                                Transition.builder()
-                                        .storageClass(StorageClass.GLACIER)
-                                        .transitionAfter(Duration.days(90))
-                                        .build()))
-                        .build()))
+                .lifecycleRules(List.of(
+                        LifecycleRule.builder()
+                                .id("TransitionToIA")
+                                .transitions(List.of(
+                                        Transition.builder()
+                                                .storageClass(StorageClass.INFREQUENT_ACCESS)
+                                                .transitionAfter(Duration.days(30))
+                                                .build(),
+                                        Transition.builder()
+                                                .storageClass(StorageClass.GLACIER)
+                                                .transitionAfter(Duration.days(90))
+                                                .build()))
+                                .build(),
+                        LifecycleRule.builder()
+                                .id("ExpireUserDataExports")
+                                .prefix("user-data-exports/")
+                                .expiration(Duration.days(30))
+                                .noncurrentVersionExpiration(Duration.days(1))
+                                .build()))
                 .build();
 
         // A copy out of the backup account writes into this vault under a role that lives in the
