@@ -858,6 +858,10 @@ async function readEnvironment() {
   return (await import("/lib/services/catalog-service.js")).fetchCurrentEnvironmentName();
 }
 
+// A person's own bundles stand over the rest of the block and take as much room as they need, so what is below them shows
+// once both lists have arrived. A person who is not signed in has none, and reads it at once.
+document.querySelector(".bundles-block")?.classList.toggle("awaits-held-bundles", Boolean(getIdToken()));
+
 // The block holds room for the cards while they load; once both lists have arrived it hands the room back.
 function releaseReservedHeight() {
   document.querySelector(".bundles-block")?.classList.add("bundles-settled");
