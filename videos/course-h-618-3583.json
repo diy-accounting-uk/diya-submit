@@ -690,11 +690,11 @@
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!E8}}",
+          "text": "{{text:L2/Bank.xlsx!Apr!G5}}",
           "then": "Tab",
-          "caption": "The code {{text:L2/Bank.xlsx!Apr!E8}} is for a transfer: this is the shop's own cash, from the till.",
-          "headline": "Code {{text:L2/Bank.xlsx!Apr!E8}}: a transfer",
-          "keyWord": "transfer"
+          "caption": "The code {{text:L2/Bank.xlsx!Apr!G5}} is for cash paid into the bank. This is the shop's own cash, from the till.",
+          "headline": "Code {{text:L2/Bank.xlsx!Apr!G5}}: cash paid in",
+          "keyWord": "cash"
         },
         {
           "action": "sheetType",

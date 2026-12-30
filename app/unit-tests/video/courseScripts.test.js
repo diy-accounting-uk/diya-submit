@@ -53,9 +53,10 @@ describe.each(COURSES)("$name", ({ name, unit }) => {
     expect(opening.steps.map(captionTextForStep).join(" ")).toContain(`${page.code}, ${page.title}`);
   });
 
-  test.each(lessons)("$anchor shows the workbook of its ladder step and makes the page's entries", (lesson) => {
+  test.each(lessons)("$anchor shows the workbook of its sample book and makes the page's entries", (lesson) => {
     const opened = stepsOf(lesson).filter((step) => step.action === "goto");
-    expect(new Set(opened.map((step) => new URL(step.url).pathname))).toEqual(new Set([`/${lesson.ladderStep}/`]));
+    const workbook = lesson.sampleBook.replace("cheese-shop-l", "L").replace("-", "");
+    expect(new Set(opened.map((step) => new URL(step.url).pathname))).toEqual(new Set([`/${workbook}/`]));
 
     const typed = stepsOf(lesson)
       .filter((step) => step.action === "sheetType")
@@ -107,6 +108,28 @@ test.each(COURSES)("$name fills the amount received or paid that it clears, or s
       expect(typed || saidUnpaid, `${file} ${cell}`).toBe(true);
     }
   }
+});
+
+test.each([
+  ["course-h-618-3583", "L2"],
+  ["course-r-618-3580", "L2partnership"],
+])("%s enters the till's cash under the code of the column Cash paid into Bank", (name, key) => {
+  const script = JSON.parse(fs.readFileSync(`videos/${name}.json`, "utf8"));
+  expect(readWorkbookCell(script.workbooks, `${key}/Bank.xlsx!Apr!G3`).string).toBe("Cash paid into Bank");
+  const code = fillFromCells(`{{text:${key}/Bank.xlsx!Apr!G5}}`, script.workbooks);
+  const amount = fillFromCells(`{{number:${key}/Bank.xlsx!Apr!F8}}`, script.workbooks);
+  const takesTheCash = (step, index, steps) => step.text === code && steps[index + 1].text === amount;
+  const bank = fillScriptFromCells(script).scenes.find(({ steps }) => steps.some(takesTheCash)).steps;
+  const typed = bank.findIndex(takesTheCash);
+  expect(`${bank[typed].caption ?? ""} ${bank[typed + 1].caption}`).toContain(`The code ${code} is for cash paid into the bank`);
+  expect(bank.some((step) => step.text === "X")).toBe(false);
+});
+
+test("the partnership lesson shows the partnership that its page names", () => {
+  const { workbooks } = JSON.parse(fs.readFileSync("videos/course-r-618-3580.json", "utf8"));
+  const lesson = sidecar.sections.find((section) => section.sampleBook === "cheese-shop-l2-partnership");
+  const shown = readWorkbookCell(workbooks, "L2partnership/Financialaccounts.xlsx!Business Details!C5").string;
+  expect(lesson.text).toContain(`the sample book cheese-shop-l2-partnership of ${shown},`);
 });
 
 test("the journal lesson ends on a trial balance whose debits and credits are equal", () => {
