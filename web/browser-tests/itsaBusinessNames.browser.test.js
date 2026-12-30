@@ -36,7 +36,7 @@ const CALCULATION = {
         adjustedIncomeTaxLoss: 0,
         taxableProfitAfterIncomeTaxLossesDeduction: 129700.55,
       },
-      { incomeSourceId: "XAIS12345678911", incomeSourceType: "uk-property", taxableProfit: 4800 },
+      { incomeSourceId: "XAIS12345678911", incomeSourceType: "uk-property", taxableProfit: 48 },
     ],
   },
   messages: { errors: [], warnings: [], info: [] },
@@ -115,6 +115,14 @@ for (const { language, prefix, choices, rows, recordNames } of LANGUAGES) {
       await page.setViewportSize({ width, height: 900 });
       expect(await sheet.evaluate((node) => node.scrollWidth - node.clientWidth), `at ${width}px`).toBeLessThanOrEqual(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `at ${width}px`).toBe(true);
+      const linesOfYear = await sheet.locator("thead tr:first-child th.figure").evaluateAll((headings) =>
+        headings.map((heading) => {
+          const range = document.createRange();
+          range.selectNodeContents(heading);
+          return new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+        }),
+      );
+      expect(linesOfYear, `at ${width}px`).toEqual(recordNames.map(() => 1));
     }
   });
 

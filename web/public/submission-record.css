@@ -240,6 +240,10 @@
   .customer-copy-sheet .submission-record table.statement th.figure {
     white-space: normal;
   }
+  /* A heading of two dates can wrap, and a tax year such as 2025-26 would break after its hyphen in a column of short figures. */
+  .customer-copy-sheet .submission-record table.statement:not(:has(td.box-reference)) th.figure {
+    min-width: 4.25em;
+  }
   .customer-copy-sheet .submission-record table.statement td.label:not(.text-value) {
     overflow-wrap: break-word;
   }
