@@ -3097,10 +3097,6 @@ cy = '''Punnoedd cyfan, o’ch cofnodion.'''
 hash = "f627c18f9f71"
 cy = '''Punnoedd cyfan, o’ch cofnodion. Fel arfer 0 ers Brexit.'''
 
-[strings."vat-submit.your-diy-accounting-spreadsheet-0fc466"]
-hash = "0fc46619f7ba"
-cy = '''Eich taenlen DIY Accounting'''
-
 [strings."vat-submit.no-spreadsheet-enter-this-quarter-s-83e78f"]
 hash = "83e78f107d89"
 cy = '''Dim taenlen? Rhowch ffigurau’r chwarter hwn yn yr adran Cyfrifyddu'''
@@ -21153,10 +21149,6 @@ cy = '''Mae pob pris mewn punnoedd sterling.'''
 [strings."terms.tokens-a039df"]
 hash = "a039dfb9628b"
 cy = '''Credydau (tokens)'''
-
-[strings."terms.a-token-pays-for-one-filing-1674b5"]
-hash = "1674b5fb9974"
-cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol neu ddatganiad terfynol Hunanasesiad, ffeilio gyda Thŷ’r Cwmnïau a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
 
 [strings."terms.creating-a-digital-or-physical-pass-48c465"]
 hash = "48c465576ee6"
@@ -40977,10 +40969,6 @@ cy = '''Eich un tocyn'''
 [strings."itsa-uk-annual.hmrc-s-retrieve-defaults-to-not-09cdd7"]
 hash = "09cdd7095dd1"
 cy = '''Mae adalw CThEF yn ateb ‘heb ei ganfod’ yn ddiofyn, felly mae’r dudalen hon yn anfon un ar gyfer pob dewis ac eithrio Not Found.'''
-[strings."terms.last-updated-26-december-2026-7e58c8"]
-hash = "7e58c8e849d8"
-cy = '''Diweddarwyd ddiwethaf: 26 Rhagfyr 2026'''
-
 [strings."terms.file-accounts-and-confirmation-statements-to-a4efdc"]
 hash = "a4efdc25e841"
 cy = '''Ffeilio cyfrifon a datganiadau cadarnhau gyda Thŷ’r Cwmnïau, a Ffurflenni Treth y Cwmni gyda CThEF. 100 credyd y mis.'''
@@ -42084,3 +42072,11 @@ cy = '''Cynhyrchu'''
 [strings."spreadsheets.generate.prompt"]
 hash = "1cb223cff2d6"
 cy = '''Cynhyrchwch becyn ar gyfer {company}, y flwyddyn a ddaeth i ben {date}, wedi’i lenwi o’r hyn sydd gan Dŷ’r Cwmnïau. Mae’r dudalen yn llwytho’r adeiladwr pecynnau (tua {size}) pan fydd yn adeiladu’r pecyn.'''
+
+[strings."terms.a-token-pays-for-one-filing-a04361"]
+hash = "a0436152c98c"
+cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol, addasiad, colled, hawliad neu ddatganiad terfynol Hunanasesiad, ffeilio gyda Thŷ’r Cwmnïau a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
+
+[strings."terms.last-updated-30-december-2026-ca62b2"]
+hash = "ca62b2a92e43"
+cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''

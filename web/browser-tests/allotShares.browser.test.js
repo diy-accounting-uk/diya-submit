@@ -974,3 +974,17 @@ test("an error Companies House answers shows the failure panel with its words an
   );
   await expect(panel.locator('[data-part="errors"] li')).toHaveText(["The share class is not recognised (StatementOfCapital)"]);
 });
+
+for (const [season, now, today] of [
+  ["summer time, when it is still the day before in UTC", "2026-06-30T23:30:00Z", "2026-07-01"],
+  ["winter", "2026-12-15T00:30:00Z", "2026-12-15"],
+]) {
+  test(`at half past midnight in ${season}, the company's shares are read as they stand today in the UK`, async ({ page }) => {
+    const reads = [];
+    await page.clock.setFixedTime(new Date(now));
+    await serveSite(page, { reads });
+    await page.goto(`${SITE}/companies-house/allotShares.html`, { waitUntil: "networkidle" });
+    await lookUp(page);
+    expect(reads.map(({ madeUpDate }) => madeUpDate)).toEqual([today]);
+  });
+}

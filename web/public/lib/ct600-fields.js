@@ -6,6 +6,7 @@
 // functions that read the form's values into the figures model and check what the model does not.
 // The fields of the accounts sent with the return are in company-accounts-fields.js.
 
+import { todayInLondon } from "./approval-date-check.js";
 import { accountingPeriodDates, isIsoDate, longDateText, twelveMonthsBefore } from "./long-period.js";
 import { microProfitAndLossFromSmall } from "./micro-profit-and-loss.js";
 import { dateOfIncorporationFor } from "./first-accounts.js";
@@ -1545,7 +1546,7 @@ function answerProblems(values, problem) {
  * @param {Record<string, string|boolean>} values
  * @returns {Array<{target: string, message: string, refusal: boolean}>}
  */
-export function formProblems(values, { today = new Date().toISOString().slice(0, 10) } = {}) {
+export function formProblems(values, { today = todayInLondon(new Date()) } = {}) {
   const problems = [];
   const problem = (target, message, refusal = false) => problems.push({ target, message, refusal });
   if (values[OTHER_PAGES_FIELD] === "yes") problem(OTHER_PAGES_FIELD, OTHER_PAGES_REFUSAL, true);

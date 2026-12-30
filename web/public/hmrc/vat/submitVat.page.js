@@ -1512,6 +1512,8 @@ onDOMReady(() => {
       return vatStatement().then((statement) => statement.openRoutes());
     },
   });
+  // The card heads its own part of a page elsewhere; here it stands beside the quick-entry card, under "VAT return details".
+  document.getElementById("booksImportHeading").setAttribute("aria-level", "3");
   workbookPicture = import("../../lib/vat-workbook-picture.js")
     .then((picture) =>
       picture.mountVatWorkbookPicture(document.getElementById("booksImportDrop"), {

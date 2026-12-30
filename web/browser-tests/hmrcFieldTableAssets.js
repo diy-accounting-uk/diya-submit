@@ -186,6 +186,7 @@ const FOREIGN_PROPERTY_REGISTER_MODULES = [
   "foreign-property-register.js",
   "field-detail.js",
   "ct600-fields.js",
+  "approval-date-check.js",
   "company-accounts-fields.js",
   "company-tax-loss-fields.js",
   "ct600-refusals.js",

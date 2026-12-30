@@ -371,6 +371,8 @@ export function companyTaxReview({
       const days = longPeriodOf(values).periods[position].days;
       const { boxes, computations } = reviewTables(part.part);
       boxes.firstChild.replaceChildren(...recordNodes(ct600ReviewRecord(part.boxes, values, part.part, suffix, `ct600Table${part.part}`)));
+      // The record stands under the h4 of its return here, and is headed h2 where it is a page of its own.
+      boxes.querySelector("h2").setAttribute("aria-level", "5");
       computations.querySelector("tbody").replaceChildren(
         ...computationTableRows(part, values, part.part, suffix, {
           adjustedProfitBeforeAccountingPeriodAdjustments:

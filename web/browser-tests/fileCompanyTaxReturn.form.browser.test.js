@@ -382,6 +382,38 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#workedLoanTax")).toContainText("£3,375");
   });
 
+  for (const [season, now, today, tomorrow] of [
+    ["summer time, when it is still the day before in UTC", "2026-06-30T23:30:00Z", "2026-07-01", "2026-07-02"],
+    ["winter", "2026-12-15T00:30:00Z", "2026-12-15", "2026-12-16"],
+  ]) {
+    test(`at half past midnight in ${season}, a repayment dated today counts and one dated tomorrow does not`, async ({ page }) => {
+      // Playwright's own clock replaces the Date class, which the reader of DIYA-GL books extends.
+      await page.addInitScript((time) => {
+        const RealDate = Date;
+        window.Date = class extends RealDate {
+          constructor(...parts) {
+            super(...(parts.length > 0 ? parts : [time]));
+          }
+          static now() {
+            return time;
+          }
+        };
+      }, Date.parse(now));
+      await openForm(page);
+      await dropBook(page, { directory: LOAN_BOOK_DIRECTORY });
+      await page.locator("#repaidSinceYes").check();
+      await page.locator("#repaymentName1").selectOption("Carol Smith");
+      await page.locator("#repaymentRepaid1").fill("2000");
+      await page.locator("#repaymentDate1").fill(tomorrow);
+      await page.locator("#repaymentDate1").blur();
+      await expect(page.locator("#repaymentDate1-error")).toContainText("after today");
+      await page.locator("#repaymentDate1").fill(today);
+      await page.locator("#repaymentDate1").blur();
+      await expect(page.locator("#repaymentDate1-error")).toHaveCount(0);
+      await expect(page.locator("#workedLoanTax")).toContainText("£3,375");
+    });
+  }
+
   test("a dropped precision-code-ltd zip fills every field the book supplies and works the tax", async ({ page }) => {
     await openForm(page);
     // The accounts lines and the employees count start at 0; blanked, a value after the drop is the book's.
