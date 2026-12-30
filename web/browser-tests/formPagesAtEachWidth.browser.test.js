@@ -89,10 +89,13 @@ async function openPage(page, address, language, answers = {}) {
   await page.goto(`${SITE_ORIGIN}/${language === "cy" ? "cy/" : ""}${address}`, { waitUntil: "load" });
 }
 
-// The empty space from the foot of one part to the head of the next, in pixels.
+// The empty space from the foot of one part to the head of the next, in pixels. One read gives both places, because the
+// page can scroll between two.
 async function spaceBetween(above, below) {
-  const [upper, lower] = await Promise.all([above, below].map((part) => part.boundingBox()));
-  return lower.y - (upper.y + upper.height);
+  return above.evaluate(
+    (upper, lower) => lower.getBoundingClientRect().top - upper.getBoundingClientRect().bottom,
+    await below.elementHandle(),
+  );
 }
 
 async function axeViolations(page) {
