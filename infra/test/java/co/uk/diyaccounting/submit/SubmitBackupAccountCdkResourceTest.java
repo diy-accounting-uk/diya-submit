@@ -239,8 +239,7 @@ class SubmitBackupAccountCdkResourceTest {
         template.hasResourceProperties(
                 "AWS::IAM::Policy",
                 Match.objectLike(Map.of(
-                        "PolicyDocument",
-                        Match.objectLike(Map.of("Statement", Match.arrayWith(List.of(readState)))))));
+                        "PolicyDocument", Match.objectLike(Map.of("Statement", Match.arrayWith(List.of(readState)))))));
     }
 
     @Test
