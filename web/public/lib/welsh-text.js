@@ -5216,7 +5216,7 @@ window.WELSH_TEXT = {
   "itsa.record-explain-breakdown":
     "Mae Treth Incwm ac Yswiriant Gwladol yn cael eu dangos ar eu llinellau eu hunain. Treth a ddidynnwyd eisoes yw treth yr ydych chi neu eraill eisoes wedi’i thalu ar yr incwm hwn.",
   "itsa.record-explain-businesses":
-    "Mae un golofn ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.",
+    "Mae un tabl ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.",
   "itsa.record-explain-carry-back":
     "Dyma’r symiau y mae’ch hawliad i gario’n ôl yn gostwng y dreth sy’n ddyledus ar gyfer y flwyddyn gynharach hon. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-carry-back-deleted":

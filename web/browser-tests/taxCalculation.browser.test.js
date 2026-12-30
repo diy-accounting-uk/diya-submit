@@ -238,7 +238,7 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
 
   // A customer with one business sees one row; a mixed customer sees one row per business, so
   // the loss they claimed on Losses and Claims is visible actually being used.
-  test("renders one businessProfitAndLoss row per business, with the loss figures each carries", async ({ page }) => {
+  test("gives each business a table of its own, with the loss figures it carries", async ({ page }) => {
     await loadPage(page);
 
     await page.evaluate(() => {
@@ -275,14 +275,15 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
       );
     });
 
-    const table = businessesSection(page);
-    await expect(table.locator("thead tr").first().locator("th.figure")).toHaveCount(2);
-    await expect(table).toContainText("A Sole Trade XAIS12345678901");
-    await expect(table).toContainText("A Rental XAIS12345678902");
-    const brokenForward = table.locator("tbody tr", { has: page.locator("td.label", { hasText: /^Brought forward losses$/ }) });
-    await expect(brokenForward.locator("td.figure").first()).toHaveText("500.00");
-    await expect(brokenForward.locator("td.figure").nth(1)).toHaveText("—");
-    expectCleanFigures(expect, await table.innerText());
+    await expect(businessesSection(page).locator(".entity")).toHaveText(["A Sole Trade", "A Rental"]);
+    await expect(businessesSection(page).locator(".entity + .reference")).toHaveText(["XAIS12345678901", "XAIS12345678902"]);
+    await expect(businessesSection(page).locator("table")).toHaveCount(2);
+    const broughtForward = businessesSection(page).locator("tbody tr", {
+      has: page.locator("td.label", { hasText: /^Brought forward losses$/ }),
+    });
+    await expect(broughtForward.nth(0).locator("td.figure")).toHaveText("500.00");
+    await expect(broughtForward.nth(1).locator("td.figure")).toHaveText("—");
+    expectCleanFigures(expect, await businessesSection(page).innerText());
   });
 
   test("renders nothing for the business table when the calculation carries no businesses", async ({ page }) => {

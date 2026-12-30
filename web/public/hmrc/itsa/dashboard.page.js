@@ -113,6 +113,26 @@ function el(tag, className, text) {
   return node;
 }
 
+// The kind of a business in words, or HMRC's own code for a kind this page has no words for.
+function kindInWords(typeOfBusiness) {
+  const kinds = {
+    "self-employment": siteText("itsa.self-employment", "Self-employment"),
+    "uk-property": siteText("itsa.uk-property", "UK property"),
+    "foreign-property": siteText("itsa.foreign-property", "Foreign property"),
+  };
+  return kinds[typeOfBusiness] ?? typeOfBusiness ?? "";
+}
+
+// The name a person knows a business by: its trading name, else its kind.
+function businessName({ tradingName, typeOfBusiness }) {
+  return tradingName || kindInWords(typeOfBusiness);
+}
+
+function businessChoice(business) {
+  const details = [business.tradingName ? kindInWords(business.typeOfBusiness) : "", business.businessId].filter(Boolean);
+  return details.length > 0 ? `${businessName(business)} (${details.join(", ")})` : businessName(business);
+}
+
 // The year's token cost is counted from the businesses HMRC listed, before the customer
 // spends anything: each business's four quarterly updates and its annual submission, plus one
 // final declaration for the whole return. How many adjustments, losses and claims the year needs
@@ -141,11 +161,7 @@ function displayBusinessPicker(businesses) {
       radio.value = business.businessId ?? "";
       radio.dataset.typeOfBusiness = business.typeOfBusiness ?? "";
       if (checked) radio.setAttribute("checked", "");
-      const label = el(
-        "label",
-        "",
-        `${business.tradingName || business.typeOfBusiness || ""} (${business.typeOfBusiness ?? ""}, ${business.businessId ?? ""})`,
-      );
+      const label = el("label", "", businessChoice(business));
       label.htmlFor = `business-${index}`;
       const option = el("div", "choice");
       option.append(radio, label);
@@ -229,7 +245,7 @@ function hmrcCodeOf(error) {
 
 function yearToDateRow(business, summary, failure) {
   const row = el("tr");
-  row.append(el("td", "", business.tradingName || business.typeOfBusiness || business.businessId || ""));
+  row.append(el("td", "", businessName(business) || business.businessId || ""));
   if (failure) {
     const cell = el("td", "", failure.text);
     cell.colSpan = 3;

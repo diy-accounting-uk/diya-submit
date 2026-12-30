@@ -6184,8 +6184,8 @@ hash = "b05a56079d3f"
 cy = '''Mae lwfansau a didyniadau yn lleihau’r incwm y mae CThEF yn ei drethu. Dewisodd CThEF y llinellau hyn o’r ffigurau yr ydych chi ac eraill wedi’u hanfon. Mae llinell doriad yn golygu na roddodd CThEF ffigur.'''
 
 [strings."itsa.record-explain-businesses"]
-hash = "2bec3244dd84"
-cy = '''Mae un golofn ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.'''
+hash = "7712b728c484"
+cy = '''Mae un tabl ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.'''
 
 [strings."itsa.income-tax-calculation"]
 hash = "1a9901c4adbb"
