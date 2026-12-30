@@ -2563,9 +2563,9 @@ function agentProblem() {
 
 async function handleCompanySubmit(event) {
   event.preventDefault();
+  companyList.clear();
   if (!window.formErrors.requireFields(["companyNumber"])) return;
   if (agentClient) rememberPracticeName(element("practiceName").value.trim());
-  companyList.clear();
   const typed = element("companyNumber").value.trim();
   if (!isCompanyNumber(typed)) {
     await listCompaniesNamed(typed);

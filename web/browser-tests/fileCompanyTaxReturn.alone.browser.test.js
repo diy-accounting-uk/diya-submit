@@ -172,6 +172,18 @@ test.describe("The company on the Company Tax Return, by its name", () => {
     await expect(page.locator("#companyNumber-error")).toContainText("Enter the company's number or its name");
   });
 
+  test("an emptied field takes away the companies of the name before it", async ({ page }) => {
+    await openCompanyStep(page, { body: { items: [PRECISE, PRECISION], totalResults: 2 } });
+    await page.locator("#companyNumber").fill("Precision Code");
+    await page.locator("#companyLookupBtn").click();
+    await expect(page.locator("#companyChoice button")).toHaveCount(2);
+    await page.locator("#companyNumber").fill("");
+    await page.locator("#companyLookupBtn").click();
+    await expect(page.locator("#companyNumber-error")).toContainText("Enter the company's number or its name");
+    await expect(page.locator("#companyChoice [role=status]")).toBeEmpty();
+    await expect(page.locator("#companyChoice button")).toHaveCount(0);
+  });
+
   test("the Welsh page lists the companies in Welsh", async ({ page }) => {
     await openCompanyStep(page, { body: { items: [PRECISION], totalResults: 1 } }, WELSH_URL);
     await expect(page.locator("label[for=companyNumber]")).toHaveText("Rhif neu enw’r cwmni");
