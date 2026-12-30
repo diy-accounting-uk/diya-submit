@@ -309,13 +309,10 @@ class IdentityStackTest {
                                                                         "sts.amazonaws.com",
                                                                         "token.actions.githubusercontent.com:sub",
                                                                         List.of(
-                                                                                "repo:diy-accounting-uk/submit.diyaccounting.co.uk:ref:refs/heads/main",
                                                                                 "repo:diy-accounting-uk/diya-submit:ref:refs/heads/main",
                                                                                 "repo:diy-accounting-uk@283419752/diya-submit@1514976830:ref:refs/heads/main"),
                                                                         "token.actions.githubusercontent.com:job_workflow_ref",
-                                                                        List.of(
-                                                                                "diy-accounting-uk/submit.diyaccounting.co.uk/.github/workflows/cloud-credentials.yml@refs/heads/main",
-                                                                                "diy-accounting-uk/diya-submit/.github/workflows/cloud-credentials.yml@refs/heads/main")))))))));
+                                                                        "diy-accounting-uk/diya-submit/.github/workflows/cloud-credentials.yml@refs/heads/main"))))))));
     }
 
     @Test
@@ -442,13 +439,10 @@ class IdentityStackTest {
                                                                         "sts.amazonaws.com",
                                                                         "token.actions.githubusercontent.com:sub",
                                                                         List.of(
-                                                                                "repo:diy-accounting-uk/submit.diyaccounting.co.uk:ref:refs/heads/main",
                                                                                 "repo:diy-accounting-uk/diya-submit:ref:refs/heads/main",
                                                                                 "repo:diy-accounting-uk@283419752/diya-submit@1514976830:ref:refs/heads/main"),
                                                                         "token.actions.githubusercontent.com:job_workflow_ref",
-                                                                        List.of(
-                                                                                "diy-accounting-uk/submit.diyaccounting.co.uk/.github/workflows/coordinator-credentials.yml@refs/heads/main",
-                                                                                "diy-accounting-uk/diya-submit/.github/workflows/coordinator-credentials.yml@refs/heads/main")))))))));
+                                                                        "diy-accounting-uk/diya-submit/.github/workflows/coordinator-credentials.yml@refs/heads/main"))))))));
     }
 
     @Test
@@ -631,13 +625,10 @@ class IdentityStackTest {
                                                                         "sts.amazonaws.com",
                                                                         "token.actions.githubusercontent.com:sub",
                                                                         List.of(
-                                                                                "repo:diy-accounting-uk/submit.diyaccounting.co.uk:ref:refs/heads/main",
                                                                                 "repo:diy-accounting-uk/diya-submit:ref:refs/heads/main",
                                                                                 "repo:diy-accounting-uk@283419752/diya-submit@1514976830:ref:refs/heads/main"),
                                                                         "token.actions.githubusercontent.com:job_workflow_ref",
-                                                                        List.of(
-                                                                                "diy-accounting-uk/submit.diyaccounting.co.uk/.github/workflows/prod-proof.yml@refs/heads/main",
-                                                                                "diy-accounting-uk/diya-submit/.github/workflows/prod-proof.yml@refs/heads/main")))))))));
+                                                                        "diy-accounting-uk/diya-submit/.github/workflows/prod-proof.yml@refs/heads/main"))))))));
     }
 
     @Test

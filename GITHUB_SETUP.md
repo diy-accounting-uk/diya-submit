@@ -29,7 +29,7 @@ Root DNS lives in 887764105431 (`management`). Every AWS account needs a GitHub 
 
 The trusted repositories come from `infra/main/resources/trusted-repositories.json`: each has an `owner`, an `ownerId`, a `name` and an optional `id`. GitHub writes the ids of the owner and the repository in the OIDC subject of a repository made after 15 July 2026, so such an entry needs its `id` (`gh api repos/<owner>/<name> --jq .id`); its roles then trust both forms of the subject. After a change to the file:
 
-1. Run `scripts/aws-accounts/bootstrap-account.sh --account-id <id> --account-name <name> --profile <profile> --dry-run` for each account, read the difference, and run it again without `--dry-run`. It adds the subjects that the role lacks.
+1. Run `scripts/aws-accounts/bootstrap-account.sh --account-id <id> --account-name <name> --profile <profile> --dry-run` for each account, read the difference, and run it again without `--dry-run`. It adds the subjects that the role lacks and removes none: take the subject of a removed repository out of the role with `aws iam update-assume-role-policy`.
 2. Deploy `IdentityStack` for ci and prod with `deploy-environment.yml`, and the backup account with `setup-backup-account.yml`.
 
 ## Repository settings

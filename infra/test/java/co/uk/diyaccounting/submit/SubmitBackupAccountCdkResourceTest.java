@@ -175,10 +175,8 @@ class SubmitBackupAccountCdkResourceTest {
                                                                                                 Map.of(
                                                                                                         "token.actions.githubusercontent.com:sub",
                                                                                                         List.of(
-                                                                                                                "repo:diy-accounting-uk/submit.diyaccounting.co.uk:ref:refs/heads/main",
                                                                                                                 "repo:diy-accounting-uk/diya-submit:ref:refs/heads/main",
                                                                                                                 "repo:diy-accounting-uk@283419752/diya-submit@1514976830:ref:refs/heads/main",
-                                                                                                                "repo:diy-accounting-uk/submit.diyaccounting.co.uk:environment:ci",
                                                                                                                 "repo:diy-accounting-uk/diya-submit:environment:ci",
                                                                                                                 "repo:diy-accounting-uk@283419752/diya-submit@1514976830:environment:ci"))))))))))));
     }
