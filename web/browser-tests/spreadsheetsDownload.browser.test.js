@@ -102,6 +102,33 @@ function spreadsheetsScript(pathname) {
   return `(window.loadedSpreadsheetsScripts = window.loadedSpreadsheetsScripts || []).push(${JSON.stringify(pathname)});\n${SPREADSHEETS_SCRIPTS[pathname]}`;
 }
 
+// The spreadsheets site's scripts as it serves them, with a package builder that answers at once.
+const COPIES_DIR = path.join(process.cwd(), "web/browser-tests/fixtures/spreadsheets-scripts");
+const PACKAGE_BUILDER = `
+export class IxbrlError extends Error {}
+export const loadSchemasFrom = async () => {};
+export const buildBookFromRegister = async ({ periodEnd, officers }) => ({
+  book: { directors: officers, documentInfo: { periodCoveredStart: "2025-04-01", periodCoveredEnd: periodEnd } },
+  lines: [],
+  differences: [],
+});
+export const isTwelveWholeMonths = () => true;
+export const savePackageZip = async () => ({ zip: new Uint8Array([80, 75]), filename: "GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip" });
+`;
+const COMPANY = { companyNumber: "00000001", companyName: "HARBOUR LANE JOINERY LIMITED", companyStatus: "active" };
+const DEADLINES = {
+  ...COMPANY,
+  accountsNextPeriodStart: "2025-04-01",
+  accountsNextPeriodEnd: "2026-03-31",
+  accountsNextDue: "2026-12-31",
+  accountsOverdue: true,
+};
+const REGISTER = {
+  profile: { ...COMPANY, accountsLastPeriodEnd: "2025-03-31" },
+  officers: [{ name: "HALDANE, Priya", officerRole: "director", appointedOn: "2019-05-01" }],
+  filedAccounts: { status: "pdf", madeUpDate: "2025-03-31" },
+};
+
 const HOSTILE_NAME = "<img src=x onerror=alert(1)>";
 
 function json(route, status, body) {
@@ -125,13 +152,23 @@ async function serveSite(page, account) {
     const url = new URL(request.url());
     if (url.origin === SPREADSHEETS_ORIGIN) {
       if (url.pathname === "/catalogue.toml") return route.fulfill({ status: 200, contentType: "text/plain", body: CATALOGUE });
+      if (account.realScripts && url.pathname === "/generate/engine/diya-gl-engine.js") {
+        return route.fulfill({
+          status: 200,
+          contentType: "application/javascript",
+          headers: { "Access-Control-Allow-Origin": "*" },
+          body: PACKAGE_BUILDER,
+        });
+      }
       if (url.pathname === account.missingScript) return route.fulfill({ status: 404, body: "" });
       if (url.pathname in SPREADSHEETS_SCRIPTS) {
         return route.fulfill({
           status: 200,
           contentType: "application/javascript",
           headers: { "Access-Control-Allow-Origin": "*" },
-          body: spreadsheetsScript(url.pathname),
+          body: account.realScripts
+            ? fs.readFileSync(path.join(COPIES_DIR, path.basename(url.pathname)), "utf-8")
+            : spreadsheetsScript(url.pathname),
         });
       }
       return route.fulfill({ status: 404, body: "" });
@@ -158,6 +195,10 @@ async function serveSite(page, account) {
       account.downloads = account.downloads.filter((download) => download.id !== one[1]);
       return json(route, 200, { status: "removed", downloads: account.downloads });
     }
+    if (pathname === "/api/v1/public/company-deadlines") {
+      return json(route, 200, url.searchParams.has("q") ? { items: [COMPANY] } : DEADLINES);
+    }
+    if (pathname === "/api/v1/public/company-register") return json(route, 200, REGISTER);
     if (pathname === "/api/v1/bundle") return json(route, 200, { bundles: [{ bundleId: "resident-pro" }], settings: {} });
     if (pathname.startsWith("/api/")) return json(route, 200, {});
     if (pathname === "/submit.environment-name.txt") return route.fulfill({ status: 200, contentType: "text/plain", body: "ci" });
@@ -297,6 +338,68 @@ test.describe("Download spreadsheets", () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `at ${width}`).toBe(0);
     }
   });
+
+  for (const [language, pagePath, words] of [
+    [
+      "English",
+      "/spreadsheets/download.html",
+      {
+        yearEndOption: "March 2026 (Excel 2007)",
+        matches: "1 company matches. Choose one.",
+        yearEnd: ["1 April 2025 to 31 March 2026, accounts due 31 December 2026", "Overdue", "Populate with Companies House data"],
+        selected: "Year end 31 March 2026. Selected in the year-end list. Generate fills a package with Companies House data.",
+        generate: "Generate HARBOUR LANE JOINERY LIMITED 31 March 2026 spreadsheets with optional donation",
+        ready: "The package is ready.",
+        contents: "What is in the package",
+        lastAccounts: "for the year ended 31 March 2025, are a PDF",
+        again: "Download again",
+      },
+    ],
+    [
+      "Welsh",
+      "/cy/spreadsheets/download.html",
+      {
+        yearEndOption: "Mawrth 2026 (Excel 2007)",
+        matches: "Mae 1 cwmni yn cyfateb. Dewiswch un.",
+        yearEnd: ["1 Ebrill 2025 hyd at 31 Mawrth 2026, dyddiad cau’r cyfrifon 31 Rhagfyr 2026", "Yn hwyr", "Llenwi â data Tŷ’r Cwmnïau"],
+        selected:
+          "Diwedd blwyddyn 31 Mawrth 2026. Wedi’i ddewis yn y rhestr o ddiweddau blwyddyn. Mae Cynhyrchu yn llenwi pecyn â data Tŷ’r Cwmnïau.",
+        generate: "Cynhyrchu taenlenni HARBOUR LANE JOINERY LIMITED 31 Mawrth 2026 gyda rhodd ddewisol",
+        ready: "Mae’r pecyn yn barod.",
+        contents: "Beth sydd yn y pecyn",
+        lastAccounts: "ar gyfer y flwyddyn a ddaeth i ben 31 Mawrth 2025",
+        again: "Lawrlwytho eto",
+      },
+    ],
+  ]) {
+    test(`the ${language} page has the year ends, the lookup and the package in ${language}, and records the same name`, async ({
+      page,
+    }) => {
+      const account = { downloads: [], realScripts: true };
+      await page.clock.setFixedTime(new Date("2026-03-01T10:00:00Z"));
+      await serveSite(page, account);
+      await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+      await expect(page.locator("#period-select option").first()).toHaveText(words.yearEndOption);
+      await expect(page.locator("#downloadPackageBtn")).toHaveAttribute("data-package-name", "Company March 2026 (Excel 2007)");
+
+      await page.locator("#company-query").fill("harbour");
+      await page.locator("#company-search-btn").click();
+      await expect(page.locator("#company-status")).toHaveText(words.matches);
+      await page.locator("#company-matches button").click();
+      const yearEnd = page.locator("#company-periods button").first();
+      await expect(yearEnd.locator("span")).toHaveText(words.yearEnd);
+      await yearEnd.click();
+      await expect(page.locator("#company-status")).toHaveText(words.selected);
+
+      const generate = page.locator("#company-generate-btn");
+      await expect(generate).toHaveText(words.generate);
+      await generate.click();
+      await expect(page.locator("#company-generate-status")).toHaveText(words.ready);
+      await expect(page.locator("#company-generate-download")).toHaveText(words.again);
+      await expect(page.locator("#company-generate-result h4")).toHaveText(words.contents);
+      await expect(page.locator("#company-generate-result")).toContainText(words.lastAccounts);
+    });
+  }
 
   test("Find company stays disabled when the company lookup cannot be loaded", async ({ page }) => {
     const account = { downloads: [], missingScript: "/lib/company-lookup.js" };
