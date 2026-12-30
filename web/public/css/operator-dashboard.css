@@ -161,18 +161,14 @@ table.observations th {
   white-space: normal;
 }
 
-@media (max-width: 600px) {
-  #objectivesContainer [data-objective-slot] table.observations {
-    min-width: 36rem;
-  }
+/* A card with less room keeps the columns wide enough for their words, and the table scrolls in its region. */
+#objectivesContainer .objective > .table-scroll > table.observations {
+  min-width: 64rem;
+}
 
-  #objectivesContainer [data-objective-slot] table.observations th:nth-child(1) {
-    min-width: 10rem;
-  }
-
-  #objectivesContainer [data-objective-slot] table.observations th:nth-child(8) {
-    min-width: 11rem;
-  }
+/* The tables of a few columns under an objective's own take the width of their words. */
+#objectivesContainer .objective > :not(.table-scroll) table.observations {
+  table-layout: auto;
 }
 
 /* The "Last updated" subtitles under the window columns. */

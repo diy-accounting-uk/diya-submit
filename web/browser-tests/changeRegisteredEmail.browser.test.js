@@ -237,6 +237,22 @@ test.describe("Change Registered Email Address page", () => {
     await expect(page.locator("#reviewView")).toBeVisible();
   });
 
+  for (const width of [1440, 390, 320]) {
+    test(`a long address stays inside its card in the review at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await setupRoutes(page);
+      await loadPage(page);
+      await page.fill("#companyNumber", "1");
+      await page.click("#companyLookupBtn");
+      const address = `accounts.and.company.secretary@${TEST_EMAIL_DOMAIN}`;
+      await page.fill("#registeredEmailAddress", address);
+      await page.check("#acceptEmailStatement");
+      await page.click("#continueBtn");
+      await expect(page.locator("#reviewView")).toContainText(address);
+      expect(await page.locator("#reviewView").evaluate((card) => card.scrollWidth - card.clientWidth)).toBe(0);
+    });
+  }
+
   test("Companies House refusing the email address lists it by the page's label, never by the API's field key", async ({ page }) => {
     await setupRoutes(page);
     await page.addInitScript(() => {

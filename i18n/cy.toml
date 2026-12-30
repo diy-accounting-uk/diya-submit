@@ -41646,8 +41646,8 @@ hash = "e7370c23c35f"
 cy = '''Mae’r colledion a ddygwyd ymlaen a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy na’r {unused} y mae’r elw masnachu yn ei adael heb ei ddefnyddio'''
 
 [strings."ch.ct600.refusal-loss-claims-above-profits"]
-hash = "043b5322bfce"
-cy = '''Mae’r colledion a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy nag elw’r cyfnod, {profits}'''
+hash = "a62380156a4c"
+cy = '''Mae’r colledion a hawlir ym mlychau 275 a 285 gyda’i gilydd, {claimed}, yn fwy nag elw’r cyfnod, {profits}'''
 
 [strings."ch.ct600.refusal-carry-back-above-loss-left"]
 hash = "2e26c8ff0e75"

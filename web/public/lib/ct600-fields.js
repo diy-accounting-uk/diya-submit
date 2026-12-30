@@ -2338,9 +2338,15 @@ export function reviewAnswers(values) {
       });
     }
     if (long && id === "reliefs") {
-      for (const field of [DONATIONS_PAID_FIELD, secondPeriodField(DONATIONS_PAID_FIELD)]) {
+      const donationsPaid = { ...DONATIONS_PAID_FIELD, label: reviewLabel(DONATIONS_PAID_FIELD) };
+      for (const field of [donationsPaid, secondPeriodField(donationsPaid)]) {
         const part = field.id === DONATIONS_PAID_FIELD.id ? 1 : 2;
-        rows.push({ id: field.id, label: part === 1 ? returnOneLabel(field.label) : field.label, value: answerText(field, values) });
+        rows.push({
+          id: field.id,
+          reference: reviewReference(field),
+          label: part === 1 ? returnOneLabel(field.label) : field.label,
+          value: answerText(field, values),
+        });
       }
     }
     if (id === "accounts") rows.push(...accountsRows(values));

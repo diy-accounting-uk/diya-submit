@@ -45,6 +45,7 @@ test.describe("File Company Tax Return entry form", () => {
       checksOfReturn2 += 1;
       return { statusCode: "PENDING", correlationId, pollIntervalSeconds: 1 };
     };
+    await page.setViewportSize({ width: 390, height: 900 });
     await reachLongReview(page, submission);
     await sendBoth(page);
     const result = page.locator("#returnResult");
@@ -52,6 +53,9 @@ test.describe("File Company Tax Return entry form", () => {
     await expect.poll(() => checksOfReturn2, { timeout: 30_000 }).toBeGreaterThan(1);
     await expect(result).toContainText("Return 2 of 2 CORR0002 is waiting to be checked. Checking again...");
     await expect(result.locator("h3")).toHaveText(["HMRC accepted the Company Tax Return 1 of 2"]);
+    await expect(page.locator("#loadingSpinner"), "the result alone says that return 2 waits").toBeHidden();
+    await expect(page.locator("#statusMessagesContainer .status-message")).toHaveCount(0);
+    await expect(page.locator(".status-working-bubble")).toHaveCount(0);
   });
 
   test("return 1 of 2 that the page stopped checking is not said to be checked again, and its review sends nothing", async ({ page }) => {
@@ -316,6 +320,12 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#review-row-mainPoolAllowancesAp2")).toContainText("£363");
     await expect(page.locator("#review-box-480Ap2 a.review-change")).toHaveAttribute("data-field", "loansMadeAp2");
     await expect(page.locator("#review-box-305 a.review-change")).toHaveAttribute("data-field", "donationsPaid");
+    await expect(page.locator("#review-row-donationsPaid td")).toHaveText([
+      "Box 305",
+      "Qualifying donations paid in the accounting period (return 1)",
+      "£2,000",
+      /^Change/,
+    ]);
 
     await expect(page.locator("#sendStepHeading")).toHaveText("Send two returns to HMRC");
     await expect(page.locator("#longSendOrder")).toContainText("return 1 of 2, then return 2 of 2");

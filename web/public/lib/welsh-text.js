@@ -2181,7 +2181,7 @@ window.WELSH_TEXT = {
   "ch.ct600.refusal-loss-claim-outside-uk":
     "Ni all cwmni y mae ei fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig hawlio ei golled fasnachu yn erbyn cyfanswm elw’r cyfnod hwn nac un cynharach (Deddf Treth Gorfforaeth 2010, adran 37(5))",
   "ch.ct600.refusal-loss-claims-above-profits":
-    "Mae’r colledion a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy nag elw’r cyfnod, {profits}",
+    "Mae’r colledion a hawlir ym mlychau 275 a 285 gyda’i gilydd, {claimed}, yn fwy nag elw’r cyfnod, {profits}",
   "ch.ct600.refusal-loss-differs-from-book":
     "Nid yw colled fasnachu’r cyfrifiant, {computed}, yn cytuno â’r golled fasnachu yn y llyfr, {book}",
   "ch.ct600.refusal-negative-turnover": "Mae’r trosiant yn negyddol",

@@ -103,7 +103,7 @@ export const REFUSAL_WORDS = {
   "loss-claims-above-profits": (values) =>
     siteText(
       "ch.ct600.refusal-loss-claims-above-profits",
-      "Losses claimed against total profits {claimed} are more than the profits of the period {profits}",
+      "The losses claimed in boxes 275 and 285 together, {claimed}, are more than the profits of the period, {profits}",
       values,
     ),
   "carry-back-above-loss-left": (values) =>

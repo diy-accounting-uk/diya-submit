@@ -88,7 +88,7 @@ export const CT600_NOT_FILED = [
     refusals: [
       /^The loss set against this period's total profits/,
       /^Losses brought forward claimed against total profits/,
-      /^Losses claimed against total profits/,
+      /^The losses claimed in boxes 275 and 285 together/,
       /^The loss carried back \$\{\} is more than/,
       /^The loss carried back from the next accounting period \$\{\} is more than/,
       /^Submit does not hold the Corporation Tax rates of the financial year/,

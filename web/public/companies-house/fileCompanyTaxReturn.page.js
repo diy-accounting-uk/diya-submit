@@ -2719,7 +2719,9 @@ async function pollUntilSettled(correlationId, firstWaitSeconds, extraHeaders) {
 }
 
 async function checkUntilSettled(correlationId, firstWaitSeconds, extraHeaders) {
-  window.narrateStage(siteText("ct.narrate-waiting-hmrc", "Waiting for HMRC's answer..."));
+  // Beside a return that HMRC accepted the result says that the other one waits, so no message or spinner covers it.
+  if (acceptedReturnTitles().length > 0) window.hideLoading();
+  else window.narrateStage(siteText("ct.narrate-waiting-hmrc", "Waiting for HMRC's answer..."));
   let waitFor = firstWaitSeconds;
   let result;
   for (let attempt = 0; attempt < MAX_POLLS; attempt++) {
