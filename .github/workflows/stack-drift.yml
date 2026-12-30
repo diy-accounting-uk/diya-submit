@@ -288,7 +288,8 @@ jobs:
             "${ENV_NAME}-env-BackupStack" \
             "${ENV_NAME}-env-ActivityStack" \
             "${ENV_NAME}-env-EmailStack" \
-            "${ENV_NAME}-env-EcrStack"; do
+            "${ENV_NAME}-env-EcrStack" \
+            "${ENV_NAME}-env-ClosedPackageStack"; do
             detect_drift "$STACK" "eu-west-2"
           done
 
