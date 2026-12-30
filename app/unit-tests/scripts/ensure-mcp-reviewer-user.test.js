@@ -229,6 +229,7 @@ describe("ensureReviewerBundle", () => {
       expiry: "",
       actor: "test-user",
       tokensGranted: 3,
+      tokensSetByPass: false,
       tokensConsumed: 0,
       tokenResetAt: null,
     });

@@ -254,6 +254,7 @@ export async function ensureReviewerBundle({ sub, catalog, getUserBundles, putBu
     expiry: "",
     actor: "test-user",
     tokensGranted: catalogBundle.tokensGranted,
+    tokensSetByPass: false,
     tokensConsumed: 0,
     tokenResetAt: null,
   });

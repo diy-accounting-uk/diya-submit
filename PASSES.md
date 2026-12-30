@@ -248,6 +248,7 @@ An email-restricted pass has two more reasons, and both come before the use is t
 
 - `expiry` from the grant's `duration`, else the bundle's `timeout`
 - `tokensGranted` from the grant's `tokens`, else the bundle's, and `tokensConsumed` at 0
+- `tokensSetByPass`: true when the grant set `tokens`, false when they are the catalogue's
 - `tokenResetAt` from the refresh interval, or `null`
 - `qualifiers.synthetic` set to true for a test pass
 - `acquisition`, with the pass code as `ref` for a referral pass; an account whose stored acquisition already names a source keeps that one
@@ -320,9 +321,15 @@ The number of tokens after a refresh depends on the item:
 | has its own `tokenRefreshInterval` (a campaign grant with tokens and an interval) | the same number as before |
 | has none, but has the catalogue's tokens, and the catalogue's bundle has an interval | the catalogue's `tokensGranted` |
 | has none, but has the catalogue's tokens, and the catalogue's bundle has no interval | no refresh |
-| has none, and has its own number of tokens (a campaign grant with tokens and no interval) | no refresh |
+| has none, and has a pass's own tokens (a campaign grant with tokens and no interval) | no refresh |
 
-`hasCatalogueTokens` in `app/functions/account/bundleGet.js` tells the rows apart. A bundle from a subscription always has the catalogue's tokens. Any other bundle has them when its `tokensGranted` is the catalogue's number, so a campaign grant of exactly that number with no interval refreshes as the catalogue's bundle does. A bundle that does not refresh answers no `tokenResetAt`, and the pages show no refresh date for it.
+`hasCatalogueTokens` in `app/functions/account/bundleGet.js` tells the rows apart. It reads the item in this order:
+
+1. An item with a `stripeSubscriptionId` has the catalogue's tokens.
+2. An item with `tokensSetByPass` says so itself. A campaign grant of exactly the catalogue's number does not refresh, and a bundle with the catalogue's tokens goes on refreshing after the catalogue's number changes.
+3. An item with no `tokensSetByPass` has the catalogue's tokens when its `tokensGranted` is the catalogue's number.
+
+A bundle that does not refresh answers no `tokenResetAt`, and the pages show no refresh date for it.
 
 ## Passes that a customer made
 

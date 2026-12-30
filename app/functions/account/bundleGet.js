@@ -162,10 +162,13 @@ export async function ingestHandler(event) {
   });
 }
 
-// Whether a bundle's tokens are the catalogue's: a subscription always grants them, and any other
-// bundle has them when it holds the catalogue's number.
+// Whether a bundle's tokens are the catalogue's. A subscription always grants them, and the grant of
+// any other bundle writes on the item whether a pass set the tokens.
 function hasCatalogueTokens(bundle, catBundle) {
-  return Boolean(bundle.stripeSubscriptionId) || bundle.tokensGranted === catBundle?.tokensGranted;
+  if (bundle.stripeSubscriptionId) return true;
+  // An item granted before grants wrote tokensSetByPass does not say, so its number is the only sign.
+  if (bundle.tokensSetByPass === undefined) return bundle.tokensGranted === catBundle?.tokensGranted;
+  return !bundle.tokensSetByPass;
 }
 
 // Lazy token refresh for user bundles: a bundle stored with no refresh date gets one, and a

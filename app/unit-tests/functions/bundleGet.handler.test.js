@@ -387,6 +387,7 @@ describe("bundleGet ingestHandler", () => {
       bundleId: "resident-vat-comp",
       tokensGranted: 25,
       tokensConsumed: 25,
+      tokensSetByPass: true,
       tokenRefreshInterval: "P7D",
       tokenResetAt: "1970-01-01T00:00:00.000Z",
     };
@@ -450,6 +451,60 @@ describe("bundleGet ingestHandler", () => {
       expect(answered.tokensGranted).toBe(20);
       expect(answered.tokensRemaining).toBe(0);
       expect(answered.tokenResetAt).toBeNull();
+    });
+
+    test("never refreshes a pass's own tokens that are exactly the catalogue's number", async () => {
+      const { answered, updates } = await readBundle({
+        bundleId: "resident-vat-comp",
+        tokensGranted: 100,
+        tokensConsumed: 100,
+        tokensSetByPass: true,
+        tokenResetAt: null,
+      });
+
+      expect(updates).toHaveLength(0);
+      expect(answered.tokensRemaining).toBe(0);
+      expect(answered.tokenResetAt).toBeNull();
+    });
+
+    test("refreshes the catalogue's tokens after the catalogue's number has changed", async () => {
+      const { answered, updates } = await readBundle({
+        bundleId: "invited-guest",
+        tokensGranted: 2,
+        tokensConsumed: 2,
+        tokensSetByPass: false,
+        tokenResetAt: "1970-01-01T00:00:00.000Z",
+      });
+
+      expect(updates).toHaveLength(1);
+      expect(answered.tokensGranted).toBe(3);
+      expect(answered.tokensRemaining).toBe(3);
+    });
+
+    test("refreshes the catalogue's number of tokens on an item that does not say who set them", async () => {
+      const { answered, updates } = await readBundle({
+        bundleId: "resident-vat-comp",
+        tokensGranted: 100,
+        tokensConsumed: 100,
+        tokenResetAt: "1970-01-01T00:00:00.000Z",
+      });
+
+      expect(updates).toHaveLength(1);
+      expect(answered.tokensRemaining).toBe(100);
+    });
+
+    test("refreshes a subscription's tokens on an item that a pass had granted before it", async () => {
+      const { answered, updates } = await readBundle({
+        bundleId: "resident-vat",
+        tokensGranted: 100,
+        tokensConsumed: 100,
+        tokensSetByPass: true,
+        tokenResetAt: "1970-01-01T00:00:00.000Z",
+        stripeSubscriptionId: "sub_1",
+      });
+
+      expect(updates).toHaveLength(1);
+      expect(answered.tokensRemaining).toBe(100);
     });
 
     test("refreshes a subscription's tokens to the catalogue's when the stored number is another", async () => {
