@@ -565,11 +565,35 @@
           "crop": {
             "cells": "TrialBalance!B1:O40"
           }
+        }
+      ]
+    },
+    {
+      "id": "loan-year-end-setup",
+      "chapter": "Lesson 2: Advanced double-entry",
+      "lesson": "financial-accounting-preparing-financial-statements-2",
+      "offCamera": true,
+      "steps": [
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!EV41"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!DU41"
         },
         {
           "action": "sheetCell",
           "cell": "TrialBalance!EJ39"
-        },
+        }
+      ]
+    },
+    {
+      "id": "loan-year-end",
+      "chapter": "Lesson 2: Advanced double-entry",
+      "lesson": "financial-accounting-preparing-financial-statements-2",
+      "still": true,
+      "steps": [
         {
           "action": "sheetCell",
           "cell": "TrialBalance!EJ39",
@@ -1666,15 +1690,7 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Mar!S9:S9"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Mar!U9:X9"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Mar!S10:X12"
+          "cells": "Mar!S9:X12"
         },
         {
           "action": "sheetCell",
@@ -1817,7 +1833,7 @@
         },
         {
           "action": "sheetType",
-          "text": "",
+          "text": "{{text:L7/Currentaccount.xlsx!Mar!T9}}",
           "then": "Tab"
         },
         {
@@ -2127,6 +2143,16 @@
           "cells": "Mar!M71:T73"
         },
         {
+          "action": "sheetWidenColumns",
+          "sheet": "Mar",
+          "columns": ["U"],
+          "widthMm": 60
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A71"
+        },
+        {
           "action": "sheetCell",
           "cell": "Mar!F71"
         },
@@ -2323,11 +2349,19 @@
         },
         {
           "action": "sheetCell",
-          "cell": "TrialBalance!B22"
+          "cell": "TrialBalance!B40"
         },
         {
           "action": "sheetCell",
-          "cell": "TrialBalance!B22"
+          "cell": "TrialBalance!EV24"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!DU24"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!EJ22"
         }
       ]
     },
@@ -2442,15 +2476,7 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Apr!O7:O7"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Apr!Q7:T7"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Apr!O8:T8"
+          "cells": "Apr!O7:T8"
         },
         {
           "action": "sheetCell",
@@ -2593,7 +2619,7 @@
         },
         {
           "action": "sheetType",
-          "text": "",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!P7}}",
           "then": "Tab"
         },
         {
@@ -3356,6 +3382,12 @@
         {
           "action": "sheetClear",
           "cells": "SalesApr!A5:F5"
+        },
+        {
+          "action": "sheetWidenColumns",
+          "sheet": "Profit & Loss Acc",
+          "columns": ["S"],
+          "widthMm": 70
         },
         {
           "action": "sheetCell",

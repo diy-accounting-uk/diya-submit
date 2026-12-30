@@ -161,26 +161,29 @@ test("the sole trader's sales and purchases are dated in the tax year that the w
   expect(dates.filter((date) => date <= firstDay || date >= lastDay)).toEqual([]);
 });
 
-test("the payroll lesson empties each figure of a person's pay that it then types", () => {
-  const { scenes } = JSON.parse(fs.readFileSync("videos/course-r-618-3580.json", "utf8"));
-  const stepsOf = (id) => scenes.find((scene) => scene.id === id).steps;
-  const typed = stepsOf("month-end-payroll")
-    .map((step) => /!Mar!([A-Z]+)(\d+)\}\}$/.exec(step.action === "sheetType" ? step.text : ""))
-    .filter(Boolean)
-    .map(([, column, row]) => `${column}${row}`);
-  const cleared = stepsOf("month-end-payroll-setup")
-    .filter((step) => step.action === "sheetClear")
-    .flatMap(({ cells }) => {
-      const [, from, first, to, last] = /!([A-Z])(\d+):([A-Z])(\d+)$/.exec(cells);
-      const columns = Array.from({ length: to.charCodeAt() - from.charCodeAt() + 1 }, (_, index) =>
-        String.fromCharCode(from.charCodeAt() + index),
-      );
-      return columns.flatMap((column) => Array.from({ length: last - first + 1 }, (_, index) => `${column}${Number(first) + index}`));
-    });
-  const pay = ["M", "N", "O", "P", "Q", "R", "T"].flatMap((column) => [71, 72, 73].map((row) => `${column}${row}`));
-  expect([...typed].sort()).toEqual([...pay].sort());
-  // The reference in the narrow column S would else run over the empty cell beside it.
-  expect([...cleared].sort()).toEqual([...pay, "S71", "S72", "S73"].sort());
+// The columns of a pay row that hold a figure, and with them the narrow column S, whose reference would else run over
+// the empty cell beside it.
+const PAY_COLUMNS = ["M", "N", "O", "P", "Q", "R", "T"];
+const payScenes = ["course-r-618-3580", "course-y-618-3581"].flatMap((name) => {
+  const { scenes } = JSON.parse(fs.readFileSync(`videos/${name}.json`, "utf8"));
+  return scenes
+    .map((scene, index) => ({ setup: scenes[index - 1], scene }))
+    .filter(({ setup, scene }) => !scene.offCamera && setup?.steps[0].url?.endsWith("?workbook=Payslips.xlsx"))
+    .map(({ setup, scene }) => ({ name, id: scene.id, setup: setup.steps, steps: scene.steps }));
+});
+
+test("each course that enters a payroll has its pay scenes read", () => {
+  expect(payScenes.map(({ id }) => id)).toEqual(["month-end-payroll", "return-payroll", "payroll", "report-payroll"]);
+});
+
+test.each(payScenes)("$name $id empties each figure of a person's pay that it then types", ({ setup, steps }) => {
+  const typed = steps
+    .filter((step) => step.action === "sheetType" && step.text)
+    .map((step) => /!([A-Z]+)(\d+)\}\}$/.exec(step.text).slice(1))
+    .map(([column, row]) => ({ column, row: Number(row) }));
+  const [, first, last] = /!M(\d+):T(\d+)$/.exec(setup.find((step) => step.action === "sheetClear").cells).map(Number);
+  const people = Array.from({ length: last - first + 1 }, (_, index) => first + index);
+  expect(typed).toEqual(people.flatMap((row) => PAY_COLUMNS.map((column) => ({ column, row }))));
 });
 
 // Collabora writes a link to another workbook as a path on its own server, and the formula bar shows the formula of

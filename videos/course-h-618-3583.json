@@ -705,6 +705,10 @@
         },
         {
           "action": "sheetCell",
+          "cell": "Apr!T12"
+        },
+        {
+          "action": "sheetCell",
           "cell": "Apr!O7",
           "caption": "Payments are money out. They go on the right.",
           "headline": "Payments: money out",
@@ -943,6 +947,14 @@
         {
           "action": "sheetClear",
           "cells": "Apr!S6:X6"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!AC6"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!G6"
         },
         {
           "action": "sheetCell",
