@@ -125,3 +125,24 @@ h2 + form > .form-section:first-child {
 .licence-line {
   margin-top: var(--space-5);
 }
+
+/* The companies that a name finds, one button a line, each as wide as the form. */
+.company-choice ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-choice li + li {
+  margin-top: var(--space-2);
+}
+
+.company-choice p:not(:empty) {
+  margin-top: var(--space-3);
+}
+
+.company-choice .btn {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}

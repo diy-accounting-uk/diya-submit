@@ -809,7 +809,21 @@ maxTokenCost = 2
 maxTokenCostWhen = "with the accounts to Companies House"
 maxTokenCostWhenCy = "gyda'r cyfrifon i Dŷ'r Cwmnïau"
 metered = true
-paths = ["companies-house/fileCompanyTaxReturn.html", "^/api/v1/hmrc/ct/return.*", "^/api/v1/companies-house/company/[^/]+$"]
+paths = ["companies-house/fileCompanyTaxReturn.html", "^/api/v1/hmrc/ct/return.*", "^/api/v1/companies-house/company/[^/]+$", "^/api/v1/companies-house/search$"]
+environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
+
+# file-company-tax-return-alone: the Company Tax Return to HMRC, for a company whose accounts are at
+# Companies House already or go there another way. It opens the file-company-tax-return page with the
+# question of where the accounts go answered, and the return is charged to file-company-tax-return.
+[[activities]]
+id = "file-company-tax-return-alone"
+name = "File Company Tax Return (HMRC)"
+nameCy = "Ffeilio Ffurflen Dreth Cwmni (CThEF)"
+display = "on-entitlement"
+bundles = ["resident-ltd"]
+tokenCost = 1
+metered = true
+paths = ["companies-house/fileCompanyTaxReturn.html?sendTo=hmrc", "^/api/v1/hmrc/ct/return.*", "^/api/v1/companies-house/company/[^/]+$", "^/api/v1/companies-house/search$"]
 environments = ["local", "test", "simulator", "proxy", "ci", "prod"]
 
 # file-company-tax-return-with-accounts: the accounts to Companies House and the Company Tax

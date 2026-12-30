@@ -58,9 +58,11 @@ describe("the activities a call from the joint page matches", () => {
   const idsFor = (path) => findMatchingActivitiesForUrlPath(catalog, path).map((activity) => activity.id);
   const tokenCostOf = (id) => catalog.activities.find((activity) => activity.id === id).tokenCost;
 
-  test("the Company Tax Return calls match the Company Tax Return activity alone", () => {
-    expect(idsFor("/api/v1/hmrc/ct/return")).toEqual(["file-company-tax-return"]);
-    expect(idsFor("/api/v1/hmrc/ct/return/46DCD4CC7E194088B99857931C185829")).toEqual(["file-company-tax-return"]);
+  test("the Company Tax Return calls match its two buttons' activities, which cost the same", () => {
+    const activities = ["file-company-tax-return", "file-company-tax-return-alone"];
+    expect(idsFor("/api/v1/hmrc/ct/return")).toEqual(activities);
+    expect(idsFor("/api/v1/hmrc/ct/return/46DCD4CC7E194088B99857931C185829")).toEqual(activities);
+    expect(activities.map(tokenCostOf)).toEqual([1, 1]);
   });
 
   test("the accounts calls match both accounts activities, so the Lambda names the one it charges", () => {

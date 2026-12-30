@@ -984,6 +984,12 @@ window.WELSH_TEXT = {
   "ch.codes.unreachable": "Nid oedd modd cyrraedd y dudalen codau. Rhowch gynnig arall ar y ddolen.",
   "ch.codes.use-each": "ffeilio pob cleient",
   "ch.codes.use-one": "y ffeilio hwn",
+  "ch.company-choice.first":
+    "Dyma’r {count} cwmni cyntaf sy’n cyfateb i “{name}”. Dewiswch un, neu nodwch fwy o’r enw i ddod o hyd i rai eraill.",
+  "ch.company-choice.many": "Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch un.",
+  "ch.company-choice.none": "Nid oes gan Dŷ’r Cwmnïau gwmni sy’n cyfateb i “{name}”. Gwiriwch yr enw, neu nodwch y rhif.",
+  "ch.company-choice.one": "Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch ef i fynd ymlaen.",
+  "ch.company-choice.too-short": "Nodwch o leiaf 2 nod o enw’r cwmni, neu ei rif.",
   "ch.cs.accepted": "Wedi’i dderbyn",
   "ch.cs.accepted-outcome": "Derbyniodd Tŷ’r Cwmnïau y datganiad cadarnhau.",
   "ch.cs.add-joint-holder": "Ychwanegu cyd-ddeiliad",

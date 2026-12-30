@@ -63,6 +63,7 @@ function amountCell(cell, text, style) {
  * @param {(value: number, deduction?: boolean) => string} page.formatPounds
  * @param {{key: string, title: string}[]} page.yearColumns - the columns of the accounts, this year and last year
  * @param {(values: object) => string} page.sendToOf - where the accounts go
+ * @param {() => boolean} page.isSendToAsked - whether the form asks where the accounts go
  * @param {(values: object) => string} page.copyOf - which copy of the accounts Companies House gets
  * @param {(derived: object, idPrefix: string, idSuffix?: string) => HTMLElement[]} page.workedLossRows
  * @param {(boxes: object, taxDue: string, returnDue: string) => string} page.dueText
@@ -76,6 +77,7 @@ export function companyTaxReview({
   formatPounds,
   yearColumns,
   sendToOf,
+  isSendToAsked,
   copyOf,
   workedLossRows,
   dueText,
@@ -224,6 +226,10 @@ export function companyTaxReview({
   }
 
   function renderSendTo(values) {
+    if (!isSendToAsked()) {
+      element("reviewSendTo").replaceChildren();
+      return;
+    }
     const both = sendToOf(values) === "both";
     const rows = [
       {

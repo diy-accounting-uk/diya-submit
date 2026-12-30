@@ -150,18 +150,19 @@ describe("home page activity buttons", () => {
     expect(activityArea(onPage("mcp-harness", "mcp-harness.html"))).toBe("More");
   });
 
-  it("files the Company Tax Return and the joint filing under Corporation Tax, though their page is under companies-house", () => {
+  it("files the Company Tax Return, alone or with the accounts, and the joint filing under Corporation Tax (HMRC), though their page is under companies-house", () => {
     const page = "companies-house/fileCompanyTaxReturn.html";
-    expect(activityArea({ id: "file-company-tax-return", paths: [page] })).toBe("Corporation Tax");
-    expect(activityArea({ id: "file-company-tax-return-with-accounts", paths: [page] })).toBe("Corporation Tax");
+    expect(activityArea({ id: "file-company-tax-return", paths: [page] })).toBe("Corporation Tax (HMRC)");
+    expect(activityArea({ id: "file-company-tax-return-alone", paths: [`${page}?sendTo=hmrc`] })).toBe("Corporation Tax (HMRC)");
+    expect(activityArea({ id: "file-company-tax-return-with-accounts", paths: [page] })).toBe("Corporation Tax (HMRC)");
     expect(activityArea({ id: "file-micro-entity-accounts", paths: ["companies-house/fileMicroEntityAccounts.html"] })).toBe(
       "Companies House",
     );
   });
 
-  it("names Corporation Tax in Welsh as Treth Gorfforaeth", () => {
-    expect(areaName("Corporation Tax", "cy")).toBe("Treth Gorfforaeth");
-    expect(areaName("Corporation Tax", "en")).toBe("Corporation Tax");
+  it("names Corporation Tax (HMRC) in Welsh as Treth Gorfforaeth (CThEF)", () => {
+    expect(areaName("Corporation Tax (HMRC)", "cy")).toBe("Treth Gorfforaeth (CThEF)");
+    expect(areaName("Corporation Tax (HMRC)", "en")).toBe("Corporation Tax (HMRC)");
   });
 });
 
@@ -412,5 +413,6 @@ describe("tokenCostLabel", () => {
     expect(taxReturn.maxTokenCost).toBe(taxReturn.tokenCost + cost("file-micro-entity-accounts").tokenCost);
     expect(tokenCostLabel(taxReturn, "en")).toBe(" (1 token, or 2 with the accounts to Companies House)");
     expect(tokenCostLabel(taxReturn, "cy")).toBe(" (credyd: 1, neu 2 gyda'r cyfrifon i Dŷ'r Cwmnïau)");
+    expect(tokenCostLabel(cost("file-company-tax-return-alone"), "en")).toBe(" (1 token)");
   });
 });

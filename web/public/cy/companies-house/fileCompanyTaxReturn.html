@@ -189,25 +189,30 @@
             </div>
           </fieldset>
           <div class="form-group">
-            <label data-i18n="ch-tax-return.company-number-8b121b" for="companyNumber">Rhif y cwmni</label>
-            <p data-i18n="ch-tax-return.8-characters-for-example-00000001-do-090062" id="companyNumber-hint" class="hint">
-              8 nod, er enghraifft 00000001. Ddim yn ei wybod? <a href="companySearch.html">Chwilio Tŷ’r Cwmnïau</a>.
+            <label data-i18n="ch-tax-return.company-number-or-name-e01fd6" for="companyNumber">Rhif neu enw’r cwmni</label>
+            <p data-i18n="ch-tax-return.a-number-is-8-characters-for-0bcafc" id="companyNumber-hint" class="hint">
+              Mae rhif yn 8 nod, er enghraifft 00000001. Os rhowch enw, byddwch yn dewis y cwmni o restr.
             </p>
             <input
               type="text"
               id="companyNumber"
               name="companyNumber"
-              class="input--code"
               required
+              data-required-message="Nodwch rif y cwmni neu ei enw"
               value=""
               autocomplete="off"
               aria-describedby="companyNumber-hint"
               spellcheck="false"
+              data-i18n-data-required-message="ch-tax-return.enter-the-company-s-number-or-19013a"
             />
           </div>
           <button data-i18n="ch-tax-return.look-up-company-e9e4a8" type="submit" id="companyLookupBtn" class="btn">
             Chwilio am y cwmni
           </button>
+          <div id="companyChoice" class="company-choice">
+            <p role="status"></p>
+            <ul hidden></ul>
+          </div>
         </form>
       </div>
 
@@ -538,6 +543,7 @@
     <script src="../../lib/companies-house-rejections.js"></script>
     <script src="../../lib/companies-house-gateway-poll.js"></script>
     <script src="../../lib/form-errors.js"></script>
+    <script src="../../lib/companies-house-labels.js"></script>
     <script type="module" src="../../submit.js"></script>
     <script src="../../developer-mode.js"></script>
     <script src="../../lib/request-cache.js"></script>

@@ -12478,14 +12478,6 @@ cy = '''Enw’r practis (ar gyfer cofnodion CThEF)'''
 hash = "2c44145cf4eb"
 cy = '''Hyd at 35 nod. Mae’n mynd yn y Ffurflen fel enw’r asiant.'''
 
-[strings."ch-tax-return.company-number-8b121b"]
-hash = "8b121bb59819"
-cy = '''Rhif y cwmni'''
-
-[strings."ch-tax-return.8-characters-for-example-00000001-do-090062"]
-hash = "090062b139be"
-cy = '''8 nod, er enghraifft 00000001. Ddim yn ei wybod? <a href="companySearch.html">Chwilio Tŷ’r Cwmnïau</a>.'''
-
 [strings."ch-tax-return.look-up-company-e9e4a8"]
 hash = "e9e4a8b61283"
 cy = '''Chwilio am y cwmni'''
@@ -42080,3 +42072,35 @@ cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''
 [strings."itsa-final.copy-links"]
 hash = "2516eea294a7"
 cy = '''Eich derbynebau a Threth Incwm'''
+
+[strings."ch-tax-return.company-number-or-name-e01fd6"]
+hash = "e01fd6972ec5"
+cy = '''Rhif neu enw’r cwmni'''
+
+[strings."ch-tax-return.a-number-is-8-characters-for-0bcafc"]
+hash = "0bcafcdb04d1"
+cy = '''Mae rhif yn 8 nod, er enghraifft 00000001. Os rhowch enw, byddwch yn dewis y cwmni o restr.'''
+
+[strings."ch-tax-return.enter-the-company-s-number-or-19013a"]
+hash = "19013a59e080"
+cy = '''Nodwch rif y cwmni neu ei enw'''
+
+[strings."ch.company-choice.none"]
+hash = "b40a58311733"
+cy = '''Nid oes gan Dŷ’r Cwmnïau gwmni sy’n cyfateb i “{name}”. Gwiriwch yr enw, neu nodwch y rhif.'''
+
+[strings."ch.company-choice.first"]
+hash = "ac5d49204c76"
+cy = '''Dyma’r {count} cwmni cyntaf sy’n cyfateb i “{name}”. Dewiswch un, neu nodwch fwy o’r enw i ddod o hyd i rai eraill.'''
+
+[strings."ch.company-choice.one"]
+hash = "acddd30d8681"
+cy = '''Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch ef i fynd ymlaen.'''
+
+[strings."ch.company-choice.many"]
+hash = "c0f76661ebae"
+cy = '''Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch un.'''
+
+[strings."ch.company-choice.too-short"]
+hash = "7e45e08efd4a"
+cy = '''Nodwch o leiaf 2 nod o enw’r cwmni, neu ei rif.'''

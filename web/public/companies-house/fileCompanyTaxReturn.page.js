@@ -91,6 +91,7 @@ import { amendingText, filedBoxesOfLongPeriod, originalReturnOf } from "../lib/c
 import { companyTaxErrorLine } from "../lib/company-tax-error-line.js";
 import { companyTaxFailure, noWorkedTaxText } from "../lib/company-tax-failure.js";
 import { controlsOfReturn, orderOfReturns, returnLockText } from "../lib/company-tax-return-order.js";
+import { companyChoice, isCompanyNumber, showCompanySearchFailure } from "../lib/company-choice.js";
 import { companyTaxReview } from "../lib/company-tax-review.js";
 import { companyTaxSent } from "../lib/company-tax-sent.js";
 import { companyTaxAcceptedAccounts } from "../lib/company-tax-accepted-accounts.js";
@@ -143,6 +144,8 @@ const VIEW_HASH = { companyView: "company", formView: "form", previewView: "revi
 
 // The form kept in this tab while its person goes to the Bundles page and back.
 const bundleTrip = import("../lib/bundle-trip.js");
+
+const openedWith = new URLSearchParams(window.location.search);
 
 let company = null;
 let previewRequest = null;
@@ -650,6 +653,17 @@ function sendToSection() {
       radio("sendToBoth", "both", siteText("ch.ct.send-to-both", "To Companies House and to HMRC with the Company Tax Return"), false),
     ),
   );
+}
+
+// ?sendTo=hmrc opens the page for the return alone, so the page answers the question and leaves it out. A joint filing
+// that is under way in this tab keeps its own answer.
+const isSendToAsked = () => openedWith.get("sendTo") !== "hmrc" || sending.mode === "both";
+
+// A press on the choice, as the reader makes it, so the form follows it and the saved answers hold it.
+function answerSendTo() {
+  const isAsked = isSendToAsked();
+  element("section-sendTo").hidden = !isAsked;
+  if (!isAsked) element("sendToHmrc").click();
 }
 
 // The joint filing has its own catalogue activity. The page offers the choice only when that
@@ -1247,6 +1261,7 @@ function renderForm() {
   state.workingSheet = undefined;
   state.followAnswers = undefined;
   applyRegime();
+  answerSendTo();
   setDefaults();
   refresh();
 }
@@ -2364,6 +2379,24 @@ function handleFormChange(event) {
 
 const lookUpCompany = () => element("companyForm").requestSubmit();
 
+const companyList = companyChoice(element("companyChoice"), (companyNumber) => {
+  element("companyNumber").value = companyNumber;
+  element("companyNumber").focus();
+  lookUpCompany();
+});
+
+async function listCompaniesNamed(name) {
+  window.showLoading();
+  window.hideStatus();
+  try {
+    companyList.show(name, await window.searchCompanies(name));
+  } catch (error) {
+    showCompanySearchFailure(window.showStatus, error, name);
+  } finally {
+    window.hideLoading();
+  }
+}
+
 // A practice's return for a client, an amendment and a return already sent are not kept: the way back names none of them.
 function companyToKeep() {
   return company && !agentClient && !sending.amendment && !sending.sentAlone && !readSavedJoint() ? company.companyNumber : null;
@@ -2465,6 +2498,7 @@ function chooseClient(clientId) {
   const companyNumber = element("companyNumber");
   companyNumber.readOnly = Boolean(agentClient);
   companyNumber.value = agentClient?.identifiers?.companyNumber ?? "";
+  companyList.clear();
   element("companyLookupBtn").disabled = Boolean(stop);
   window.booksImport.showSavedBooksFor(agentClient?.clientId);
 }
@@ -2531,6 +2565,12 @@ async function handleCompanySubmit(event) {
   event.preventDefault();
   if (!window.formErrors.requireFields(["companyNumber"])) return;
   if (agentClient) rememberPracticeName(element("practiceName").value.trim());
+  companyList.clear();
+  const typed = element("companyNumber").value.trim();
+  if (!isCompanyNumber(typed)) {
+    await listCompaniesNamed(typed);
+    return;
+  }
   const companyNumber = window.normaliseCompanyNumber(element("companyNumber").value);
 
   window.showLoading();
@@ -2568,6 +2608,7 @@ const { renderReview } = companyTaxReview({
   formatPounds,
   yearColumns: YEAR_COLUMNS,
   sendToOf,
+  isSendToAsked,
   copyOf,
   workedLossRows,
   dueText,
@@ -3374,6 +3415,7 @@ function fillValues(values) {
   }
   toggleSections();
   applyRegime();
+  answerSendTo();
   showLoanDetail(readValues());
 }
 
@@ -4324,7 +4366,6 @@ const changeCompany = window.changeCompany.followLink(
   (options) => (answersSaver.flush(), startAgain(options)),
 );
 
-const openedWith = new URLSearchParams(window.location.search);
 const amendReceiptName = openedWith.get("amend");
 // ?first= sends return 1 alone from the receipt of return 2, and ?second= return 2 from the receipt of return 1.
 const lonePart = openedWith.has("first") ? 1 : 2;
