@@ -133,10 +133,11 @@
         <div id="booksImport"></div>
         <div id="recordsStatement"></div>
         <div id="adjustEntries"></div>
-        <div class="button-group">
+        <div id="submissionCost" class="submission-cost" data-submit-button="adjustmentSends"></div>
+        <fieldset id="adjustmentSends" class="button-group" role="presentation" style="border: 0; margin-inline: 0; padding: 0">
           <button type="button" id="submitAdjustmentBtn" class="btn">Submit adjustment</button>
           <button type="button" id="zeroAdjustmentsBtn" class="secondary-button">Nothing to adjust</button>
-        </div>
+        </fieldset>
       </div>
 
       <!-- The check page, between the form and HMRC -->
@@ -173,6 +174,7 @@
     <script src="../../widgets/status-messages.js"></script>
     <script src="../../widgets/signed-out-panel.js"></script>
     <script src="../../widgets/pass-redeemer.js"></script>
+    <script src="../../widgets/submission-cost.js"></script>
     <script src="../../lib/money-format.js"></script>
     <script src="../../lib/money-input.js"></script>
     <script src="../../lib/hmrc-field-table.js"></script>

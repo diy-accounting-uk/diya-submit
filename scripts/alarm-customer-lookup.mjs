@@ -109,6 +109,9 @@ const FAILURE_EVENTS = {
   "hmrc-submission-failure": ["vat-return-failed"],
   "itsa-submission-failure": [
     "itsa-annual-submission-failed",
+    "itsa-bsas-adjustment-failed",
+    "itsa-bsas-foreign-property-adjustment-failed",
+    "itsa-bsas-uk-property-adjustment-failed",
     "itsa-final-declaration-failed",
     "itsa-foreign-property-annual-submission-failed",
     "itsa-foreign-property-details-create-failed",

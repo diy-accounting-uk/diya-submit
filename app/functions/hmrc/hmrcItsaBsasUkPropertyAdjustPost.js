@@ -16,7 +16,7 @@ import {
   serializeResponseHeaders,
 } from "../../lib/httpResponseHelper.js";
 import { validateEnv } from "../../lib/env.js";
-import { processSqsRecords } from "../../lib/sqsWorkerHelper.js";
+import { isRetriedByQueue, processSqsRecords, workerFailureOf } from "../../lib/sqsWorkerHelper.js";
 import { registerLambdaRoute } from "../../lib/httpServerToLambdaAdaptor.js";
 import {
   UnauthorizedTokenError,
@@ -32,13 +32,14 @@ import {
 import { enforceBundles } from "../../services/bundleManagement.js";
 import { isValidNino, isValidTaxYear } from "../../lib/hmrcValidation.js";
 import * as asyncApiServices from "../../services/asyncApiServices.js";
-import { oncePerFiling } from "../../services/hmrcFiling.js";
+import { filingMayBeWithHmrc, oncePerFiling } from "../../services/hmrcFiling.js";
 import { polledFiling, processWithoutReceipt, sendWithoutReceipt } from "../../services/hmrcFilingOutcome.js";
 import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
 import { filedAnswer } from "../../services/filedAnswer.js";
 import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
 import { initializeSalt } from "../../services/subHasher.js";
-import { publishActivityEvent } from "../../lib/activityAlert.js";
+import { publishActivityEvent, publishActivityFailureEvent, resolveActorClass } from "../../lib/activityAlert.js";
+import { emitMetric } from "../../lib/emfMetrics.js";
 
 const logger = createLogger({ source: "app/functions/hmrc/hmrcItsaBsasUkPropertyAdjustPost.js" });
 
@@ -53,6 +54,36 @@ const CALCULATION_ID_PATTERN = /^(\d{8}|[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}
 
 // The first tax year whose summary HMRC takes no adjustment of the residential finance costs for.
 const NO_RESIDENTIAL_COST_START_YEAR = 2026;
+
+const BUSINESS_METRICS_NAMESPACE = "Submit/Business";
+
+function emitSubmissionMetric(metricName, actor) {
+  emitMetric({ namespace: BUSINESS_METRICS_NAMESPACE, metricName, dimensions: { Actor: actor } });
+}
+
+/**
+ * Record a failed adjustment: one business metric and one activity event. The event carries the
+ * failure category and the hashed sub only - no NINO, no calculation id, no HMRC payload.
+ *
+ * @param {Object} params
+ * @param {string} params.failure - Failure category
+ * @param {string} params.summary - Human-readable summary for alerting
+ * @param {string} [params.userSub]
+ * @param {Object} [params.detail] - Additional non-identifying detail fields
+ * @param {boolean} [params.emitMetric=true] - Whether to emit the failure metric
+ */
+async function recordSubmissionFailure({ failure, summary, userSub, detail = {}, emitMetric = true }) {
+  const actor = resolveActorClass();
+  if (emitMetric) emitSubmissionMetric("ItsaSubmissionFailure", actor);
+  await publishActivityFailureEvent({
+    event: "itsa-bsas-uk-property-adjustment-failed",
+    summary,
+    failure,
+    userSub,
+    actor,
+    detail,
+  });
+}
 
 /**
  * An adjustment was rejected before it ever reached HMRC, because the body we would have sent
@@ -286,6 +317,11 @@ export async function ingestHandler(event) {
   try {
     ({ userSub, bundleIds } = await enforceBundles(event));
   } catch (error) {
+    await recordSubmissionFailure({
+      failure: "access-denied",
+      summary: "ITSA UK property business source adjustable summary adjustment blocked: no entitlement",
+      emitMetric: false,
+    });
     return http403ForbiddenFromBundleEnforcement(error, request);
   }
 
@@ -376,6 +412,11 @@ export async function ingestHandler(event) {
       const tokenCheck = await hasTokensForActivity(userSub, activityId, catalog);
       if (!tokenCheck.available) {
         logger.info({ message: "Token enforcement blocked submission", activityId, reason: tokenCheck.reason });
+        await recordSubmissionFailure({
+          failure: "tokens-exhausted",
+          summary: "ITSA UK property business source adjustable summary adjustment blocked: submission allowance used up",
+          userSub,
+        });
         return http403ForbiddenResponse({
           request,
           headers: responseHeaders,
@@ -385,6 +426,11 @@ export async function ingestHandler(event) {
       }
     } catch (error) {
       logger.error({ message: "Token enforcement error", error: error.message, stack: error.stack });
+      await recordSubmissionFailure({
+        failure: "internal-error",
+        summary: "ITSA UK property business source adjustable summary adjustment failed while checking the submission allowance",
+        userSub,
+      });
       return http500ServerErrorResponse({
         request,
         headers: { ...responseHeaders },
@@ -439,6 +485,11 @@ export async function ingestHandler(event) {
       result = error.data;
     } else {
       logger.error({ message: "Unexpected error during BSAS UK property adjustment", error: error.message, stack: error.stack });
+      await recordSubmissionFailure({
+        failure: "internal-error",
+        summary: "ITSA UK property business source adjustable summary adjustment failed unexpectedly",
+        userSub,
+      });
       return http500ServerErrorResponse({
         request,
         headers: { ...responseHeaders },
@@ -471,6 +522,11 @@ export async function workerHandler(event) {
       logger.info({ message: "Successfully processed SQS message", requestId });
     },
     onTerminalError: async (error, { userId: userSub, requestId }) => {
+      await recordSubmissionFailure({
+        ...workerFailureOf(error),
+        summary: "ITSA UK property business source adjustable summary adjustment failed in the background worker",
+        userSub,
+      });
       await asyncApiServices.error({
         asyncRequestsTableName,
         requestId,
@@ -546,6 +602,14 @@ export async function adjustBsasUkProperty(
   }
 
   if (!hmrcResponse.ok) {
+    if (!isRetriedByQueue(hmrcResponse.status) && !filingMayBeWithHmrc()) {
+      await recordSubmissionFailure({
+        failure: "hmrc-rejected",
+        summary: "ITSA UK property business source adjustable summary adjustment rejected by HMRC",
+        userSub: auditForUserSub,
+        detail: { hmrcStatus: hmrcResponse.status },
+      });
+    }
     return { hmrcResponse, hmrcResponseBody, adjustResult: null };
   }
   await oncePerFiling("charge", async () => {

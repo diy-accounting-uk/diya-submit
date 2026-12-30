@@ -2,7 +2,8 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 // app/unit-tests/functions/hmrcItsaBsasAdjustPost.activity.test.js
-// The token cost of an adjustment to a business source adjustable summary, for each kind of business.
+// The token cost and the failure reporting of an adjustment to a business source adjustable summary,
+// for each kind of business.
 // NOTE: Test data in this file (test-token, test-sub, etc.) are not real credentials
 
 import { describe, test, beforeAll, beforeEach, expect, vi } from "vitest";
@@ -34,9 +35,16 @@ vi.mock("@app/services/tokenEnforcement.js", () => ({
 }));
 
 const mockPublishActivityEvent = vi.fn();
+const mockPublishActivityFailureEvent = vi.fn();
 vi.mock("@app/lib/activityAlert.js", async (importOriginal) => ({
   ...(await importOriginal()),
   publishActivityEvent: (...args) => mockPublishActivityEvent(...args),
+  publishActivityFailureEvent: (...args) => mockPublishActivityFailureEvent(...args),
+}));
+
+const mockEmitMetric = vi.fn();
+vi.mock("@app/lib/emfMetrics.js", () => ({
+  emitMetric: (...args) => mockEmitMetric(...args),
 }));
 
 import * as selfEmployment from "@app/functions/hmrc/hmrcItsaBsasSelfEmploymentAdjustPost.js";
@@ -50,16 +58,38 @@ const mockFetch = setupFetchMock();
 const SUMMARY = { nino: "AB123456C", calculationId: "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c", taxYear: "2023-24" };
 
 const ADJUSTMENTS = [
-  { kind: "self-employment", handlers: selfEmployment, figures: { income: { turnover: 1000 } } },
-  { kind: "UK property", handlers: ukProperty, figures: { income: { totalRentsReceived: 9000 } } },
+  {
+    kind: "self-employment",
+    handlers: selfEmployment,
+    path: "/api/v1/hmrc/itsa/bsas/self-employment/adjust",
+    failureEvent: "itsa-bsas-adjustment-failed",
+    figures: { income: { turnover: 1000 } },
+  },
+  {
+    kind: "UK property",
+    handlers: ukProperty,
+    path: "/api/v1/hmrc/itsa/bsas/uk-property/adjust",
+    failureEvent: "itsa-bsas-uk-property-adjustment-failed",
+    figures: { income: { totalRentsReceived: 9000 } },
+  },
   {
     kind: "foreign property",
     handlers: foreignProperty,
+    path: "/api/v1/hmrc/itsa/bsas/foreign-property/adjust",
+    failureEvent: "itsa-bsas-foreign-property-adjustment-failed",
     figures: { foreignProperty: [{ countryCode: "FRA", income: { totalRentsReceived: 9000 } }] },
   },
 ];
 
-describe.each(ADJUSTMENTS)("token cost of a $kind adjustment", ({ handlers, figures }) => {
+function failures() {
+  return mockPublishActivityFailureEvent.mock.calls.map(([event]) => event);
+}
+
+function failureMetrics() {
+  return mockEmitMetric.mock.calls.map(([metric]) => metric).filter(({ metricName }) => metricName === "ItsaSubmissionFailure");
+}
+
+describe.each(ADJUSTMENTS)("token cost and failure reporting of a $kind adjustment", ({ handlers, path, failureEvent, figures }) => {
   const { ingestHandler, workerHandler } = handlers;
 
   const adjustEvent = ({ body = {}, headers = { "x-initial-request": "true" } } = {}) =>
@@ -120,6 +150,8 @@ describe.each(ADJUSTMENTS)("token cost of a $kind adjustment", ({ handlers, figu
     const [charged] = mockChargeTokenOnSuccess.mock.invocationCallOrder;
     expect(checked).toBeLessThan(sent);
     expect(sent).toBeLessThan(charged);
+    expect(failures()).toHaveLength(0);
+    expect(failureMetrics()).toHaveLength(0);
   });
 
   test("answers 403 with tokens_exhausted when no token is left, and never calls HMRC", async () => {
@@ -131,6 +163,8 @@ describe.each(ADJUSTMENTS)("token cost of a $kind adjustment", ({ handlers, figu
 
     expect(mockFetch).not.toHaveBeenCalled();
     expect(mockChargeTokenOnSuccess).not.toHaveBeenCalled();
+    expect(failures()).toEqual([expect.objectContaining({ event: failureEvent, failure: "tokens-exhausted", userSub: "test-sub" })]);
+    expect(failureMetrics()).toHaveLength(1);
   });
 
   test("answers 500 when the token check fails, and never calls HMRC", async () => {
@@ -141,6 +175,8 @@ describe.each(ADJUSTMENTS)("token cost of a $kind adjustment", ({ handlers, figu
     expect(JSON.parse(response.body).message).toBe("Token enforcement failed");
 
     expect(mockFetch).not.toHaveBeenCalled();
+    expect(failures()).toEqual([expect.objectContaining({ event: failureEvent, failure: "internal-error" })]);
+    expect(failureMetrics()).toHaveLength(1);
   });
 
   test("checks for no token when our own validation refuses the request", async () => {
@@ -158,6 +194,34 @@ describe.each(ADJUSTMENTS)("token cost of a $kind adjustment", ({ handlers, figu
     expect(response.statusCode).toBe(400);
 
     expect(mockChargeTokenOnSuccess).not.toHaveBeenCalled();
+    expect(failures()).toEqual([
+      expect.objectContaining({ event: failureEvent, failure: "hmrc-rejected", userSub: "test-sub", detail: { hmrcStatus: 400 } }),
+    ]);
+    expect(failureMetrics()).toHaveLength(1);
+    const published = JSON.stringify(failures());
+    expect(published).not.toContain(SUMMARY.nino);
+    expect(published).not.toContain(SUMMARY.calculationId);
+    expect(published).not.toContain("RULE_ALREADY_ADJUSTED");
+  });
+
+  test("records an account with no entitlement as an event, with no failure metric", async () => {
+    const event = adjustEvent();
+    event.requestContext.http.path = path;
+
+    const response = await ingestHandler(event);
+    expect(response.statusCode).toBe(403);
+
+    expect(failures()).toEqual([expect.objectContaining({ event: failureEvent, failure: "access-denied" })]);
+    expect(failureMetrics()).toHaveLength(0);
+  });
+
+  test("records one failure when the worker ends on an error", async () => {
+    mockFetch.mockRejectedValueOnce(new Error("HMRC's answer could not be read"));
+
+    await workerHandler(workerEvent());
+
+    expect(failures()).toEqual([expect.objectContaining({ event: failureEvent, failure: "internal-error", userSub: "user-123" })]);
+    expect(failureMetrics()).toHaveLength(1);
   });
 
   test("the worker takes the token after HMRC accepts", async () => {
