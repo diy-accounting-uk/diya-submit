@@ -62,8 +62,8 @@ For each PR from that read, check whether its latest push changed only `.md` fil
 skips `codeql.yml` on a Markdown-only push) and whether any required context is missing
 (`gh api repos/diy-accounting-uk/diya-submit/commits/<headRefOid>/check-runs
 --jq '.check_runs[].name'` against the ruleset's required list,
-`gh api repos/diy-accounting-uk/diya-submit/rulesets/16057564 --jq
-'.rules[] | select(.type=="required_status_checks") | .parameters.required_status_checks[].context'`).
+`gh api repos/diy-accounting-uk/diya-submit/rules/branches/main --jq
+'.[] | select(.type=="required_status_checks") | .parameters.required_status_checks[].context'`).
 `test.yml` runs on every push regardless of what changed; its `changes` job reports `npm test`,
 `maven test` and `eslint` as skipped on a Markdown-only push, and a skipped required check counts
 as passing, so no dispatch is needed for it. `codeql.yml` still skips by its own `paths-ignore`,
