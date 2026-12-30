@@ -54,6 +54,9 @@ export const TERMS = [
   "tax return",
   "diy accounting",
   "declaration",
+  "accounting software",
+  "bookkeeping software",
+  "mtd vat",
 ];
 
 const PUSH_CHUNK = /self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/g;
