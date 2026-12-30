@@ -27,6 +27,47 @@ async function bestPracticeFaults(page) {
   });
 }
 
+// Each Income Tax page that draws the filing result, with the container it draws it in.
+const INCOME_TAX_RESULTS = {
+  adjustments: "adjustmentResults",
+  annualSubmission: "annualSubmissionResults",
+  cisDeductions: "cisResults",
+  finalDeclaration: "finalDeclarationResults",
+  foreignPropertyAdjustments: "adjustmentResults",
+  foreignPropertyAnnualSubmission: "annualSubmissionResults",
+  foreignPropertyPeriod: "foreignPropertyPeriodResults",
+  foreignPropertyPeriodAmend: "periodAmendResults",
+  lossesAndClaims: "lossesResults",
+  selfEmploymentPeriod: "selfEmploymentPeriodResults",
+  selfEmploymentPeriodAmend: "periodAmendResults",
+  taxLiabilityAdjustments: "adjustmentsResults",
+  ukPropertyAdjustments: "adjustmentResults",
+  ukPropertyAnnualSubmission: "annualSubmissionResults",
+  ukPropertyPeriod: "ukPropertyPeriodResults",
+  ukPropertyPeriodAmend: "periodAmendResults",
+};
+
+// Draws a filed result with its copy, by the shared scripts, in a page's own container.
+function drawResultWithCopy(page, containerId) {
+  return page.evaluate(async (id) => {
+    const { renderFilingResult } = await import("/lib/filing-result-panel.js");
+    const { customerCopyHtml } = await import("/lib/submission-record.js");
+    const container = document.getElementById(id);
+    for (const view of container.parentElement.children)
+      if (view.matches("div")) view.style.display = view === container ? "block" : "none";
+    const copy = document.createElement("div");
+    copy.innerHTML = customerCopyHtml({
+      title: "Your copy of the annual submission for 2025-26",
+      status: { kind: "accepted", text: "Accepted by HMRC" },
+      date: "14 December 2026",
+      sections: [{ heading: "What you sent", recordHtml: "<h2>Annual submission</h2>" }],
+      links: [{ href: "dashboard.html", text: "Back to Income Tax" }],
+    });
+    container.append(copy);
+    renderFilingResult(container, { heading: "Annual submission saved", receiptHref: "../receipt/receipts.html" });
+  }, containerId);
+}
+
 const outline = (page) =>
   page.evaluate(() =>
     [...document.querySelectorAll("main :is(h2, h3, h4, h5)")]
@@ -77,6 +118,29 @@ for (const language of ["en", "cy"]) {
     await page.locator("#previewBtn").click();
     await expect(page.locator("#review-return-2")).toBeVisible();
     await declineConsent(page);
+    expect(await bestPracticeFaults(page)).toEqual([]);
+  });
+
+  for (const [name, containerId] of Object.entries(INCOME_TAX_RESULTS)) {
+    test(`the result of ${name} stands straight under the page's heading, apart from its copy (${language})`, async ({ page }) => {
+      await serveRealSite(page, { signedIn: true });
+      await page.addInitScript((siteLanguage) => localStorage.setItem("siteLanguage", siteLanguage), language);
+      await page.goto(`${SITE_ORIGIN}${prefix}/hmrc/itsa/${name}.html`, { waitUntil: "load" });
+      await declineConsent(page);
+      await drawResultWithCopy(page, containerId);
+      expect((await outline(page)).slice(0, 3)).toEqual([2, 2, 3]);
+      expect(await bestPracticeFaults(page)).toEqual([]);
+    });
+  }
+
+  test(`a company filing's result stands under the heading of its view (${language})`, async ({ page }) => {
+    await serveRealSite(page, { signedIn: true });
+    await page.addInitScript((siteLanguage) => localStorage.setItem("siteLanguage", siteLanguage), language);
+    await page.goto(`${SITE_ORIGIN}${prefix}/companies-house/allotShares.html`, { waitUntil: "load" });
+    await declineConsent(page);
+    await page.evaluate(() => showView("resultView"));
+    await drawResultWithCopy(page, "filingResult");
+    expect((await outline(page)).slice(0, 3)).toEqual([2, 3, 2]);
     expect(await bestPracticeFaults(page)).toEqual([]);
   });
 

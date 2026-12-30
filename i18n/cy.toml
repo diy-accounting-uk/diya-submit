@@ -5287,10 +5287,6 @@ cy = '''Ni allwch ddefnyddio hwn eto'''
 hash = "a91de76c9f44"
 cy = '''Y cofnod: {label}'''
 
-[strings."widget.record-next"]
-hash = "6164ad73de30"
-cy = '''Beth i’w wneud nesaf'''
-
 [strings."widget.record-status"]
 hash = "920e413c7d41"
 cy = '''Statws'''
@@ -42069,10 +42065,6 @@ cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarter
 hash = "ca62b2a92e43"
 cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''
 
-[strings."itsa-final.copy-links"]
-hash = "2516eea294a7"
-cy = '''Eich derbynebau a Threth Incwm'''
-
 [strings."ch-tax-return.company-number-or-name-e01fd6"]
 hash = "e01fd6972ec5"
 cy = '''Rhif neu enw’r cwmni'''
@@ -42104,3 +42096,7 @@ cy = '''Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch un.'''
 [strings."ch.company-choice.too-short"]
 hash = "7e45e08efd4a"
 cy = '''Nodwch o leiaf 2 nod o enw’r cwmni, neu ei rif.'''
+
+[strings."widget.record-next"]
+hash = "686608a900e4"
+cy = '''Ble i fynd o’r cofnod hwn'''

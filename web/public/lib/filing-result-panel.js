@@ -144,6 +144,8 @@ export function renderFilingResult(container, result) {
 
   const heading = document.createElement("h3");
   heading.tabIndex = -1;
+  // An Income Tax page's container stands straight under the h1; a Companies House page's stands under the h2 of its view.
+  if (!container.parentElement.querySelector(":scope > h2")) heading.setAttribute("aria-level", "2");
   const headingText = document.createElement("span");
   headingText.textContent = result.heading;
   heading.append(tickIcon(document), headingText);

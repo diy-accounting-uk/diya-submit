@@ -120,8 +120,8 @@ async function bestPracticeFaults(page) {
 }
 
 for (const [language, names] of [
-  ["en", ["What to do next", "Your receipts and Income Tax"]],
-  ["cy", ["Beth i’w wneud nesaf", "Eich derbynebau a Threth Incwm"]],
+  ["en", ["What to do next", "Where to go from this record"]],
+  ["cy", ["Beth i’w wneud nesaf", "Ble i fynd o’r cofnod hwn"]],
 ]) {
   test(`the result has one heading order, and a name of its own for each navigation (${language})`, async ({ page }) => {
     await openDeclaration(page, { width: 1440, language });

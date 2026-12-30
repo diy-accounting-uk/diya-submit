@@ -180,7 +180,7 @@ ${section.recordHtml}
     .map((link) => `<li><a href="${escapeRecordAttribute(link.href)}">${escapeRecordText(link.text)}</a></li>`)
     .join("");
   const linksHtml = links.length
-    ? `\n<nav class="customer-copy-links" aria-label="${escapeRecordAttribute(siteText("widget.record-next", "What to do next"))}"><ul>${linkItems}</ul></nav>`
+    ? `\n<nav class="customer-copy-links" aria-label="${escapeRecordAttribute(siteText("widget.record-next", "Where to go from this record"))}"><ul>${linkItems}</ul></nav>`
     : "";
   return `<article class="customer-copy">
 <header class="customer-copy-header">
