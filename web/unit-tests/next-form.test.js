@@ -47,6 +47,30 @@ describe("the bundles that open a form", () => {
     },
   );
 
+  describe("the Company Tax Return for HMRC alone", () => {
+    const FORM = "/companies-house/fileCompanyTaxReturn.html";
+
+    test.each([FORM, `${FORM}?sendTo=hmrc`, `/cy${FORM}?sendTo=hmrc`])("%s is a way back, opened by the company bundles", (address) => {
+      expect(formPathFrom(address, catalogue)).toBe(address);
+      expect(namesOfBundlesThatOpen(catalogue, address, name)).toEqual(["Resident Ltd", "Resident Pro", "Resident Tax Agent"]);
+      expect(bundlesOpenForm(catalogue, address, [{ bundleId: "resident-vat" }])).toBe(false);
+    });
+
+    test.each([
+      "?sendTo=both",
+      "?sendTo=hmrc&companyNumber=00000007",
+      "?companyNumber=00000007&sendTo=hmrc",
+      "?amend=receipt",
+      "?",
+      "#books=abc",
+      "?sendTo=hmrc#books=abc",
+    ])("the form with %s is refused", (ending) => expect(formPathFrom(FORM + ending, catalogue)).toBe(""));
+
+    test("another form with the query is refused", () => {
+      expect(formPathFrom("/companies-house/fileMicroEntityAccounts.html?sendTo=hmrc", catalogue)).toBe("");
+    });
+  });
+
   test("a path that the catalogue does not list names none", () => {
     expect(namesOfBundlesThatOpen(catalogue, "/guide.html", name)).toEqual([]);
     expect(bundlesOpenForm(catalogue, "/guide.html", [{ bundleId: "resident-pro" }])).toBe(false);

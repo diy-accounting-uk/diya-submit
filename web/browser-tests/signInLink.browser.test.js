@@ -77,6 +77,39 @@ test("the sign-in page names the activity in ?next= and keeps its page as the re
   await expect(page.locator("#noAccountNote a")).toHaveAttribute("href", "../help.html#lost-sign-in-account");
 });
 
+const TAX_RETURN = "/companies-house/fileCompanyTaxReturn.html";
+const WITH_ACCOUNTS = "Sign in to continue to File Company Tax Return and Accounts (HMRC+Companies House).";
+const ALONE = "Sign in to continue to File Company Tax Return (HMRC).";
+for (const [address, note] of [
+  [TAX_RETURN, WITH_ACCOUNTS],
+  [`${TAX_RETURN}?sendTo=hmrc`, ALONE],
+  [`${TAX_RETURN}?utm_source=email&sendTo=hmrc`, ALONE],
+  [`${TAX_RETURN}?sendTo=both`, WITH_ACCOUNTS],
+  [`${TAX_RETURN}?amend=receipt`, WITH_ACCOUNTS],
+  [`/cy${TAX_RETURN}?sendTo=hmrc`, ALONE],
+]) {
+  test(`the sign-in page names the button that opens ${address}, and returns to that address`, async ({ page }) => {
+    await serveRealSite(page);
+    await page.goto(`http://localhost:3000/auth/login.html?next=${encodeURIComponent(address)}`, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#signInDestination")).toHaveText(note);
+    expect(await page.evaluate(() => sessionStorage.getItem("postLoginRedirect"))).toBe(address);
+  });
+}
+
+test("Sign in on the Company Tax Return for HMRC alone leads to a sign-in page that names it, in Welsh too", async ({ page }) => {
+  await serveRealSite(page);
+  for (const [prefix, note] of [
+    ["", ALONE],
+    ["/cy", "Mewngofnodwch i barhau i Ffeilio Ffurflen Dreth Cwmni (CThEF)."],
+  ]) {
+    await page.goto(`http://localhost:3000${prefix}${TAX_RETURN}?sendTo=hmrc`, { waitUntil: "domcontentloaded" });
+    await page.locator("a.login-link").click();
+    await page.waitForURL("**/auth/login.html?next=*");
+    await expect(page.locator("#signInDestination")).toHaveText(note);
+    expect(new URL(page.url()).searchParams.get("next")).toBe(`${prefix}${TAX_RETURN}?sendTo=hmrc`);
+  }
+});
+
 test("the sign-in page ignores a ?next= that leaves the site", async ({ page }) => {
   await serveRealSite(page);
   await page.goto("http://localhost:3000/auth/login.html?next=%2F%2Fevil.example%2Fx", { waitUntil: "domcontentloaded" });

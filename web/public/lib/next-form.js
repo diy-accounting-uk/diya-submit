@@ -4,9 +4,9 @@
 // web/public/lib/next-form.js
 // The form that sent the reader to the Bundles page or the pass page, named by ?next=. Both pages take
 // the same addresses and use one test of whether a bundle opens the form. The address is untrusted: a
-// link from any site can carry it, so only the path of a page that the catalogue lists is taken, with
-// no query and no hash, which could replace the reader's own draft with the link's values. The list of
-// DIYA-GL books is taken too: it sends the reader here when a save needs a bundle.
+// link from any site can carry it, so only the address of a page that the catalogue lists is taken, with
+// the query that the catalogue gives it and no other, and no hash: either could replace the reader's own
+// draft with the link's values. The list of DIYA-GL books is taken too: it sends the reader here when a save needs a bundle.
 
 import { includedBundleIds } from "./services/catalogue-aggregates.js";
 
@@ -15,24 +15,26 @@ const BUNDLE_ACTIVITY_ID = "bundle";
 const BOOK_LIST_PAGE = "accounting/index.html";
 const BOOK_LIST_ACTIVITY_ID = "diya-gl-storage";
 
-function pageOf(path) {
+// A page as the catalogue writes it, with its query when the path has one.
+function catalogueAddressOf(path) {
   if (typeof path !== "string") return "";
   if (/^\/(?:cy\/)?accounting\/$/.test(path)) return BOOK_LIST_PAGE;
-  return /^\/(?:cy\/)?([a-z].*\.html)$/i.exec(path)?.[1] ?? "";
+  return /^\/(?:cy\/)?([a-z].*\.html(?:\?.*)?)$/i.exec(path)?.[1] ?? "";
 }
 
 /** Whether a path is the list of the person's DIYA-GL books. */
-export const isBookList = (path) => pageOf(path) === BOOK_LIST_PAGE;
+export const isBookList = (path) => catalogueAddressOf(path) === BOOK_LIST_PAGE;
 
 function activitiesOf(catalogue, path) {
-  const page = pageOf(path);
-  if (!page) return [];
-  if (page === BOOK_LIST_PAGE) return (catalogue?.activities || []).filter(({ id }) => id === BOOK_LIST_ACTIVITY_ID);
-  return (catalogue?.activities || []).filter((activity) => activity.id !== BUNDLE_ACTIVITY_ID && (activity.paths || []).includes(page));
+  const address = catalogueAddressOf(path);
+  if (!address) return [];
+  if (address === BOOK_LIST_PAGE) return (catalogue?.activities || []).filter(({ id }) => id === BOOK_LIST_ACTIVITY_ID);
+  return (catalogue?.activities || []).filter((activity) => activity.id !== BUNDLE_ACTIVITY_ID && (activity.paths || []).includes(address));
 }
 
 /**
- * The form's path from a next value, or "" when it is not the path of a page the catalogue lists.
+ * The form's path from a next value, with its query when the catalogue lists the page with that query, or "" when
+ * the catalogue does not list the address.
  * @param {string|null} next
  * @param {object} catalogue - the parsed catalogue
  * @returns {string}
@@ -79,7 +81,7 @@ export function namesOfBundlesThatOpen(catalogue, path, nameOf) {
  * @returns {Promise<string>} "" when the page does not answer
  */
 export async function formName(path) {
-  const page = pageOf(path);
+  const [page] = catalogueAddressOf(path).split("?");
   const welsh = globalThis.siteLanguage?.chrome?.() === "cy" && (globalThis.WELSH_COPIES || []).includes(page);
   try {
     const response = await fetch(`${welsh ? "/cy/" : "/"}${page}`);
