@@ -343,7 +343,9 @@ window.siteText =
         event.preventDefault();
         return;
       }
-      record({ kind: "package", url: button.href, name: button.dataset.packageName });
+      // Google's tag adds a _gl query to a link to a sibling site at the click, and the list holds the package's own address.
+      const address = new URL(button.href);
+      record({ kind: "package", url: address.origin + address.pathname, name: button.dataset.packageName });
     });
     await Promise.all([loadCatalogue(), loadCompanyTools()]);
     if (!isSignedIn()) return;

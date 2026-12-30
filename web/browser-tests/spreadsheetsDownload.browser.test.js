@@ -263,6 +263,27 @@ test.describe("Download spreadsheets", () => {
     await expect(page.locator("#downloadsList li .downloads-list-link")).toHaveAttribute("href", zipUrl);
   });
 
+  test("records the package's own address when Google's tag adds its query to the link at the click", async ({ page }) => {
+    const account = { downloads: [] };
+    await serveSite(page, account);
+    await page.goto(`${BASE}/spreadsheets/download.html`, { waitUntil: "networkidle" });
+    await expect(page.locator("#downloadsListEmpty")).toBeVisible({ timeout: 15000 });
+
+    const zipUrl = `${SPREADSHEETS_ORIGIN}/zips/${encodeURIComponent("GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip")}`;
+    await expect(page.locator("#downloadPackageBtn")).toHaveAttribute("href", zipUrl);
+    await page.evaluate(() => {
+      const link = document.getElementById("downloadPackageBtn");
+      document.addEventListener("mousedown", () => (link.href += "?_gl=1*abc*_ga*MTIz"), { once: true });
+      link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+      link.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+      link.click();
+    });
+
+    await expect(page.locator("#downloadsList li")).toHaveCount(1);
+    const posted = account.requests.find((request) => request.method === "POST");
+    expect(JSON.parse(posted.body).url).toBe(zipUrl);
+  });
+
   test("loads the spreadsheets scripts in order and points the linked package note at the spreadsheets site", async ({ page }) => {
     const account = { downloads: [] };
     await serveSite(page, account);
