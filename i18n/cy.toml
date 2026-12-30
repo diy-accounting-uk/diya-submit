@@ -27025,10 +27025,6 @@ cy = '''Mae cwmni’n dychwelyd clustnodiad o fewn mis i’w wneud. Nid yw Tŷ�
 hash = "06c42c604bbd"
 cy = '''Dyddiadau clustnodi'''
 
-[strings."ch-allot-shares.if-all-shares-were-allotted-on-3c37c6"]
-hash = "3c37c69258d0"
-cy = '''Os clustnodwyd yr holl gyfrannau ar yr un diwrnod, rhowch y dyddiad hwnnw fel y dyddiad o. Os clustnodwyd cyfrannau dros gyfnod o amser, rhowch y ddau ddyddiad.'''
-
 [strings."ch-allot-shares.from-date-3813fd"]
 hash = "3813fd079009"
 cy = '''O ddyddiad'''
@@ -42080,3 +42076,7 @@ cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarter
 [strings."terms.last-updated-30-december-2026-ca62b2"]
 hash = "ca62b2a92e43"
 cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''
+
+[strings."itsa-final.copy-links"]
+hash = "2516eea294a7"
+cy = '''Eich derbynebau a Threth Incwm'''

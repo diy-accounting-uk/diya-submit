@@ -422,6 +422,37 @@ test.describe("Download spreadsheets", () => {
     });
   }
 
+  for (const [language, pagePath, generated, stored, again] of [
+    [
+      "English",
+      "/spreadsheets/download.html",
+      "Company package for SC123456, year ended 31 March 2026",
+      "Company March 2026 (Excel 2007)",
+      "Delete Company March 2026 (Excel 2007) from the list",
+    ],
+    [
+      "Welsh",
+      "/cy/spreadsheets/download.html",
+      "Pecyn cwmni ar gyfer SC123456, y flwyddyn a ddaeth i ben 31 Mawrth 2026",
+      "Company Mawrth 2026 (Excel 2007)",
+      "Dileu Company Mawrth 2026 (Excel 2007) o’r rhestr",
+    ],
+  ]) {
+    test(`the ${language} list gives each year end in words, and a package keeps its zip's file name`, async ({ page }) => {
+      const url = `${SPREADSHEETS_ORIGIN}/zips/${encodeURIComponent("GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip")}`;
+      await serveSite(page, {
+        downloads: [
+          { id: "0123456789abcdef", kind: "generated", companyNumber: "SC123456", yearEnd: "2026-03-31" },
+          { id: "fedcba9876543210", kind: "package", url, name: "Company March 2026 (Excel 2007)" },
+        ],
+      });
+      await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+      await expect(page.locator("#downloadsList .downloads-list-name")).toHaveText([generated, stored]);
+      await expect(page.locator("#downloadsList .downloads-list-delete").nth(1)).toHaveAttribute("aria-label", again);
+      await expect(page.locator("#downloadsList .downloads-list-link")).toHaveAttribute("href", url);
+    });
+  }
+
   test("Find company stays disabled when the company lookup cannot be loaded", async ({ page }) => {
     const account = { downloads: [], missingScript: "/lib/company-lookup.js" };
     await serveSite(page, account);

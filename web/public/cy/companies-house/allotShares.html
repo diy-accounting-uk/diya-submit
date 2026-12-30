@@ -128,10 +128,8 @@
         <form id="allotmentForm" novalidate>
           <fieldset class="form-group">
             <legend data-i18n="ch-allot-shares.allotment-dates-06c42c">Dyddiadau clustnodi</legend>
-            <p data-i18n="ch-allot-shares.if-all-shares-were-allotted-on-3c37c6" id="dates-hint" class="hint">
-              Os clustnodwyd yr holl gyfrannau ar yr un diwrnod, rhowch y dyddiad hwnnw fel y dyddiad o. Os clustnodwyd cyfrannau dros
-              gyfnod o amser, rhowch y ddau ddyddiad.
-            </p>
+            <!-- companies-house-form-fields.js writes the form's guidance on the dates here. -->
+            <p id="dates-hint" class="hint"></p>
             <div class="form-group">
               <label data-i18n="ch-allot-shares.from-date-3813fd" for="startDate">O ddyddiad</label>
               <input type="date" id="startDate" name="startDate" required aria-describedby="dates-hint" />

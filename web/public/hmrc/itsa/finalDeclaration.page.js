@@ -330,7 +330,7 @@ async function displayBusinessesAndLossPositions(calculation, nino, taxYear, hmr
 // references and the stored receipt) above the copy of the calculation.
 async function showDeclarationCopy(declarationDetails, result) {
   const { renderItsaFilingResult } = await import("../../lib/itsa-filing-result.js");
-  renderItsaFilingResult(document.getElementById("finalDeclarationResults"), {
+  const panel = renderItsaFilingResult(document.getElementById("finalDeclarationResults"), {
     heading: siteText("itsa.result-final-declaration-filed", "Final declaration filed"),
     filed:
       declarationDetails.calculationType === "confirm-amendment"
@@ -345,6 +345,8 @@ async function showDeclarationCopy(declarationDetails, result) {
       },
     ],
   });
+  // The panel's h3 stands straight under the page's h1, so it takes the level between them and keeps its look.
+  panel.querySelector("h3").setAttribute("aria-level", "2");
   const held = retrievedCalculation?.calculation ? retrievedCalculation : null;
   const calculation = held || {
     metadata: { calculationId: declarationDetails.calculationId },
@@ -364,6 +366,10 @@ async function showDeclarationCopy(declarationDetails, result) {
       links: DECLARATION_LINKS,
     }),
   );
+  // The panel above has a navigation of the copy's default name, and a screen reader lists the two by name.
+  document
+    .querySelector("#declarationCopy .customer-copy-links")
+    .setAttribute("aria-label", siteText("itsa-final.copy-links", "Your receipts and Income Tax"));
 }
 
 async function ensureAuthorizedThen(pendingKey, pendingValue, scope, run) {

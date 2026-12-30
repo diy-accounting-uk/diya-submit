@@ -110,3 +110,26 @@ test("the calculation ID stands once before the declaration, and the National In
   await expect(result).toContainText("QQ 12 34 56 C");
   await expect(result).not.toContainText("QQ123456C");
 });
+
+async function bestPracticeFaults(page) {
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  return page.evaluate(async () => {
+    const { violations } = await window.axe.run(document, { runOnly: ["best-practice"] });
+    return violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`);
+  });
+}
+
+for (const [language, names] of [
+  ["en", ["What to do next", "Your receipts and Income Tax"]],
+  ["cy", ["Beth i’w wneud nesaf", "Eich derbynebau a Threth Incwm"]],
+]) {
+  test(`the result has one heading order, and a name of its own for each navigation (${language})`, async ({ page }) => {
+    await openDeclaration(page, { width: 1440, language });
+    await page.check("#declarationTick");
+    await page.click("#submitDeclarationBtn");
+    await expect(page.locator("#declarationCopy .customer-copy")).toBeVisible();
+    expect(await bestPracticeFaults(page)).toEqual([]);
+    const navigations = page.locator("#finalDeclarationResults nav");
+    expect(await navigations.evaluateAll((navs) => navs.map((nav) => nav.getAttribute("aria-label")))).toEqual(names);
+  });
+}

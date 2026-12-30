@@ -988,3 +988,44 @@ for (const [season, now, today] of [
     expect(reads.map(({ madeUpDate }) => madeUpDate)).toEqual([today]);
   });
 }
+
+async function bestPracticeFaults(page) {
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  return page.evaluate(async () => {
+    const { violations } = await window.axe.run(document, { runOnly: ["best-practice"] });
+    return violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`);
+  });
+}
+
+for (const [language, prefix, button, dates] of [
+  [
+    "English",
+    "",
+    "Look up the company's shares",
+    "If every share was allotted on one day, give that day as the from date. For shares allotted over a period, give both dates. Companies House form SH01.",
+  ],
+  [
+    "Welsh",
+    "/cy",
+    "Chwilio am gyfrannau’r cwmni",
+    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfranddaliadau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad. Ffurflen Tŷ’r Cwmnïau SH01 (yn Saesneg).",
+  ],
+]) {
+  test(`the ${language} form says once how to give the dates, and its rows have one heading order and one look`, async ({ page }) => {
+    await serveSite(page);
+    await page.goto(`${SITE}${prefix}/companies-house/allotShares.html`, { waitUntil: "networkidle" });
+    await lookUp(page, { button });
+    await expect(page.locator("#dates-hint")).toHaveText(dates);
+
+    expect(await bestPracticeFaults(page)).toEqual([]);
+    const headings = page.locator("#allotmentForm fieldset :is(h3, h4)");
+    expect(await headings.evaluateAll((all) => all.map((heading) => heading.getAttribute("aria-level")))).toEqual(["3", "3", "4"]);
+    const looks = await headings.evaluateAll((all) =>
+      all.map((heading) => {
+        const { fontSize, color, margin } = getComputedStyle(heading);
+        return `${fontSize} ${color} ${margin}`;
+      }),
+    );
+    expect(new Set(looks).size).toBe(1);
+  });
+}

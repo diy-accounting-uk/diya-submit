@@ -83,11 +83,24 @@ window.siteText =
 
   // --- The list ------------------------------------------------------------------------------------
 
+  // A month and its year in the page's language, "March 2026" or "Mawrth 2026".
+  function monthText(isoDate) {
+    return window.longDate.dayText(isoDate).replace(/^\d+ /, "");
+  }
+
+  // The list stores a package's name with the catalogue's English month, whose date is in the zip's file name.
+  function packageName(download) {
+    const yearEnd = /\d{4}-\d{2}-\d{2}/.exec(download.url)?.[0];
+    if (!yearEnd) return download.name;
+    const englishMonth = new Date(yearEnd).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+    return download.name.replace(englishMonth, monthText(yearEnd));
+  }
+
   function downloadName(download) {
-    if (download.kind === "package") return download.name;
+    if (download.kind === "package") return packageName(download);
     return window.siteText("spreadsheets.generated-name", "Company package for {number}, year ended {date}", {
       number: download.companyNumber,
-      date: download.yearEnd,
+      date: window.longDate.dayText(download.yearEnd),
     });
   }
 
@@ -174,7 +187,7 @@ window.siteText =
   // The catalogue labels a year end in English, "March 2026".
   function yearEndLabel(period) {
     if (window.siteLanguage?.chrome?.() !== "cy") return period.label;
-    return window.longDate.dayText(period.date).replace(/^\d+ /, "");
+    return monthText(period.date);
   }
 
   function updateLink() {

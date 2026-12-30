@@ -4244,6 +4244,7 @@ window.WELSH_TEXT = {
   "itsa-final.carry-forward": "cario ymlaen",
   "itsa-final.carry-sideways": "cario i’r ochr",
   "itsa-final.claimed": "Wedi hawlio: {claims}",
+  "itsa-final.copy-links": "Eich derbynebau a Threth Incwm",
   "itsa-final.failure-answers-again": "Adalwch y cyfrifiad eto a chadarnhewch y datganiad eto.",
   "itsa-final.failure-answers-page": "Mae’r cyfrifiad a’ch datganiad yn dal ar y dudalen hon.",
   "itsa-final.failure-not-sent": "Nid yw CThEF wedi cael y datganiad terfynol.",

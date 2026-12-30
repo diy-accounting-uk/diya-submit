@@ -96,6 +96,49 @@ test.describe("Legal pages", () => {
     });
   }
 
+  for (const file of ["terms.html", "cy/terms.html"]) {
+    test(`${file} puts the number of each two-line contents entry beside its first line`, async ({ page }) => {
+      await serveRealSite(page);
+      await page.addInitScript(() => {
+        for (const kind of ["rum", "analytics"]) localStorage.setItem(`consent.${kind}`, "declined");
+      });
+      await page.setViewportSize({ width: 320, height: 900 });
+      await page.goto(`http://localhost:3000/${file}`, { waitUntil: "load" });
+      const contents = page.locator(".legal-contents");
+      // A list number has no box of its own to measure, so a strip left of each line is drawn with and without the numbers.
+      const strips = async () => {
+        const lines = await contents.locator("li > a").evaluateAll((links) =>
+          links
+            .map((link) => {
+              const range = document.createRange();
+              range.selectNodeContents(link);
+              return [...range.getClientRects()].map(({ left, top, height }) => ({
+                x: Math.round(left + scrollX) - 34,
+                y: Math.round(top + scrollY),
+                width: 32,
+                height: Math.round(height),
+              }));
+            })
+            .filter((rects) => rects.length > 1),
+        );
+        const drawn = [];
+        for (const [first, second] of lines)
+          drawn.push([
+            (await page.screenshot({ clip: first, fullPage: true })).toString("base64"),
+            (await page.screenshot({ clip: second, fullPage: true })).toString("base64"),
+          ]);
+        return drawn;
+      };
+      const numbered = await strips();
+      expect(numbered.length).toBeGreaterThan(1);
+      await contents.locator("ol").evaluate((list) => (list.style.listStyleType = "none"));
+      const blank = await strips();
+      expect(numbered.map(([first, second], index) => [first !== blank[index][0], second !== blank[index][1]])).toEqual(
+        numbered.map(() => [true, false]),
+      );
+    });
+  }
+
   test("the footer Security link reaches the security statement", async ({ page }) => {
     await serveRealSite(page);
     await page.goto("http://localhost:3000/privacy.html", { waitUntil: "domcontentloaded" });
