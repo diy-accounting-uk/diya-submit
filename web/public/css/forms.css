@@ -660,6 +660,10 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
   margin: 0.5rem 0 0;
 }
 
+.period-chosen--not-ended {
+  display: block;
+}
+
 @media (max-width: 640px) {
   .period-chosen:not(:empty) {
     display: block;

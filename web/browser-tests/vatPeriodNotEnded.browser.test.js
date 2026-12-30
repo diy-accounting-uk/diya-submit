@@ -75,10 +75,24 @@ test.describe("A VAT return for a period that has not ended", () => {
     expect(sent).toEqual([]);
   });
 
+  for (const width of [1440, 390]) {
+    test(`has the day it can be sent in full below the list at ${width} wide, where the closed list cuts it off`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await openForm(page, { now: LAST_DAY });
+      await fillForm(page);
+      const line = page.locator(".period-chosen");
+      await expect(line).toBeVisible();
+      await expect(line).toHaveText("23 August 2026 to 31 December 2026, due 7 February 2027, can be sent from 1 January 2027");
+      await page.locator("#obligationChoice").selectOption("another");
+      await expect(line).toBeHidden();
+    });
+  }
+
   test("is sent from midnight in the UK after the last day, with no day beside the period", async ({ page }) => {
     const sent = await openForm(page, { now: DAY_AFTER });
     await fillForm(page);
     await expect(page.locator("#obligationChoice option").first()).toHaveText("23 August 2026 to 31 December 2026, due 7 February 2027");
+    await expect(page.locator(".period-chosen")).toBeHidden();
     await expect(page.locator("#submitOffReason")).toHaveText("");
     await page.locator("#submitBtn").click();
     await expect(page.locator("#receiptDisplay")).toBeVisible();
