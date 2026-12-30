@@ -5926,6 +5926,8 @@ window.WELSH_TEXT = {
   "vat-submit.arrival-expected": "Mae CThEF yn disgwyl y Ffurflen hon. Gwiriwch hi yn y ffurflen isod, yna ffeiliwch hi.",
   "vat-submit.arrival-no-answer":
     "Ni roddodd CThEF ateb am y cyfnod hwn. Gwiriwch yn eich cyfrif TAW ei fod yn disgwyl y Ffurflen hon, yna gwiriwch y ffurflen isod a’i ffeilio.",
+  "vat-submit.arrival-not-ended":
+    "Mae CThEF yn disgwyl y Ffurflen hon, a gallwch ei hanfon o {from} ymlaen, y diwrnod ar ôl i’r cyfnod ddod i ben.",
   "vat-submit.arrival-number":
     "Nodwch eich rhif cofrestru TAW yn y ffurflen isod. Yna bydd y dudalen hon yn gwirio bod CThEF yn disgwyl y Ffurflen hon.",
   "vat-submit.arrival-pass":
@@ -5975,6 +5977,7 @@ window.WELSH_TEXT = {
     "Nid yw CThEF yn disgwyl Ffurflen TAW ar gyfer {period}. Mae’n disgwyl y rhain. Llwythwch eich cofnodion ar gyfer un ohonynt:",
   "vat-submit.not-expected-links":
     "Nid yw CThEF yn disgwyl Ffurflen TAW ar gyfer {period}. Mae’n disgwyl y rhain. Dewiswch un i weld ei ffigurau o’ch llyfr DIYA-GL:",
+  "vat-submit.nothing-sent": "Nid oes dim wedi’i anfon i CThEF.",
   "vat-submit.number-check":
     "Daeth y ffigurau hyn o {source}, nad yw’n rhoi rhif cofrestru TAW. Gwiriwch mai {number} yw rhif y busnes hwnnw.",
   "vat-submit.number-differs":
@@ -5983,6 +5986,7 @@ window.WELSH_TEXT = {
   "vat-submit.off-nil":
     "Ni allwch gyflwyno: dywedwch nad oedd gennych ddim i’w ddatgan ar gyfer y cyfnod hwn, neu llwythwch y cofnodion sy’n ei gynnwys.",
   "vat-submit.off-none-open": "Ni allwch gyflwyno: nid yw CThEF yn rhestru unrhyw gyfnodau TAW agored ar gyfer y rhif hwn.",
+  "vat-submit.off-not-ended": "Ni allwch gyflwyno: mae’r cyfnod TAW hwn yn dod i ben ar {end}. Gallwch anfon y Ffurflen o {from} ymlaen.",
   "vat-submit.off-not-expected": "Ni allwch gyflwyno: nid yw CThEF yn disgwyl Ffurflen TAW ar gyfer y cyfnod hwn.",
   "vat-submit.off-number-differs":
     "Ni allwch gyflwyno: daw’r ffigurau hyn o lyfr DIYA-GL y rhif cofrestru TAW {book}, ac mae gan y ffurflen hon {form}. Rhowch {book}, neu agorwch lyfr DIYA-GL {form}.",
@@ -6118,7 +6122,7 @@ window.WELSH_TEXT = {
     "Nid yw’r mewngofnodi CThEF a ddefnyddiwyd gennych yn dal rhif TAW {vrn}. Gwiriwch y rhif TAW, neu mewngofnodwch i CThEF gyda’r Dynodydd Defnyddiwr (ID) ar gyfer Porth y Llywodraeth y mae’r busnes yn ei ddefnyddio ar gyfer TAW: yr un sy’n dangos y cyfrif TAW yng nghyfrif treth busnes CThEF y busnes. Mae angen awdurdodiad y cleient ar gyfer Troi Treth yn Ddigidol ar gyfer TAW ar asiant yn gyntaf.",
   "vat.failure-not-authorised-this-number":
     "Nid yw’r mewngofnodi CThEF a ddefnyddiwyd gennych yn dal y rhif TAW hwn. Gwiriwch y rhif TAW, neu mewngofnodwch i CThEF gyda’r Dynodydd Defnyddiwr (ID) ar gyfer Porth y Llywodraeth y mae’r busnes yn ei ddefnyddio ar gyfer TAW: yr un sy’n dangos y cyfrif TAW yng nghyfrif treth busnes CThEF y busnes. Mae angen awdurdodiad y cleient ar gyfer Troi Treth yn Ddigidol ar gyfer TAW ar asiant yn gyntaf.",
-  "vat.failure-not-ended": "Nid yw’r cyfnod TAW wedi dod i ben. Anfonwch y Ffurflen ar ôl dyddiad gorffen y cyfnod.",
+  "vat.failure-not-ended": "Nid yw’r cyfnod TAW wedi dod i ben. Gallwch anfon y Ffurflen o {from} ymlaen, y diwrnod ar ôl iddo ddod i ben.",
   "vat.failure-period": "Nid yw CThEF yn gwybod am y cyfnod TAW hwn. Dewiswch y cyfnod o gyfnodau agored CThEF ac anfonwch eto.",
   "vat.failure-receipts": "Gweld eich derbynebau",
   "vat.failure-vrn": "Ni dderbyniodd CThEF y rhif cofrestru TAW. Gwiriwch y 9 rhif ac anfonwch eto.",
@@ -6206,6 +6210,7 @@ window.WELSH_TEXT = {
     "Mae’r blychau hyn yn cyfrif pob gwerthiant a phryniant ar y dyddiad sydd iddo yn eich cofnodion. Ar Gynllun Cyfrifyddu Arian Parod TAW, rhaid mai’r diwrnod y cafodd ei dalu yw hwnnw. Os dyddiadau anfonebau sydd yn eich cofnodion, peidiwch ag anfon y blychau hyn.",
   "vat.period-label": "{start} hyd at {end}",
   "vat.period-label-due": "{start} hyd at {end}, dyddiad cau {due}",
+  "vat.period-label-send-from": "{period}, gellir ei hanfon o {from} ymlaen",
   "vat.picture-alt-ltd": "Tab {sheet} yn {workbook} ym mhecyn Cwmni DIY Accounting. Mae naw blwch y Ffurflen TAW wedi’u marcio.",
   "vat.picture-alt-se":
     "Tab {sheet} yn {workbook} ym mhecyn Hunangyflogedig DIY Accounting. Mae blychau 1 i 7 y Ffurflen TAW wedi’u marcio.",

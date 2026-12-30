@@ -913,8 +913,9 @@ export function http403ForbiddenFromHmrcResponse(hmrcAccessToken, hmrcResponse, 
       govClientHeaderKeys: Object.keys(govClientHeaders || {}),
     },
   };
+  const hmrcCode = extractHmrcErrorCode(hmrcResponse.data);
   logger.warn({
-    message: "Forbidden - Access token may be invalid, expired, or lack required permissions",
+    message: hmrcCode ? `HMRC answered 403 with the code ${hmrcCode}` : "HMRC answered 403 with no code",
     hmrcAccessTokenData,
     hmrcResponseCode: hmrcResponse.status,
     hmrcError: loggedHmrcErrorOf(hmrcResponse.data),

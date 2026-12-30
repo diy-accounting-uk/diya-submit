@@ -332,6 +332,16 @@ describe("the kind of a VAT return's failure", () => {
     expect(classifyHmrcVatFailure(error).next).toEqual({ label: "See your receipts", href: "/hmrc/receipt/receipts.html" });
   });
 
+  test("a period that has not ended gives the first day the return can be sent, whether HMRC or Submit refused it", () => {
+    const sendFrom = () => "1 January 2027";
+    const cause = "The VAT period has not ended. You can send the return from 1 January 2027, the day after it ends.";
+    const byHmrc = classifyHmrcVatFailure(vatAnswer(403, "TAX_PERIOD_NOT_ENDED"), sendFrom);
+    expect(byHmrc).toMatchObject({ kind: FAILURE_KINDS.businessError, service: "hmrc", cause });
+    expect(byHmrc.errors).toEqual(["HMRC answered TAX_PERIOD_NOT_ENDED"]);
+    const bySubmit = classifyHmrcVatFailure(answer(400, { message: "not ended", reason: "period_not_ended" }), sendFrom);
+    expect(bySubmit).toEqual({ kind: FAILURE_KINDS.businessError, service: "submit", cause, next: null });
+  });
+
   test("box arithmetic HMRC refused names the box", () => {
     expect(classifyHmrcVatFailure(vatAnswer(400, "VAT_TOTAL_VALUE")).cause).toBe("HMRC did not accept box 3: it must be box 1 plus box 2.");
     expect(classifyHmrcVatFailure(vatAnswer(400, "VAT_NET_VALUE")).cause).toContain("box 5");

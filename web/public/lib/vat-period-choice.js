@@ -43,6 +43,18 @@
     return siteText("vat.period-label-due", "{start} to {end}, due {due}", { start, end, due: formatIsoDate(obligation.due) });
   }
 
+  /** The first day on which HMRC takes the return for a period that ends on a YYYY-MM-DD day, in the reader's language. */
+  function sendFromText(periodEnd) {
+    return formatIsoDate(window.vatPeriodEnd.firstSendDay(periodEnd));
+  }
+
+  // An open period in the list, with the first day its return can be sent while the period has not ended.
+  function openPeriodLabel(obligation) {
+    const period = obligationLabel(obligation);
+    if (window.vatPeriodEnd.hasPeriodEnded(obligation.end, new Date())) return period;
+    return siteText("vat.period-label-send-from", "{period}, can be sent from {from}", { period, from: sendFromText(obligation.end) });
+  }
+
   function findMatchingObligation(obligations, periodStart, periodEnd) {
     return obligations.find((o) => o.start === periodStart && o.end === periodEnd) || null;
   }
@@ -134,7 +146,7 @@
     obligations.forEach((obligation, index) => {
       const option = doc.createElement("option");
       option.value = String(index);
-      option.textContent = obligationLabel(obligation);
+      option.textContent = openPeriodLabel(obligation);
       select.appendChild(option);
     });
     const another = doc.createElement("option");
@@ -155,7 +167,7 @@
     function showChoice(value) {
       select.value = value;
       freeDates.hidden = value !== ANOTHER_PERIOD;
-      chosenLine.textContent = value === ANOTHER_PERIOD ? "" : obligationLabel(obligations[Number(value)]);
+      chosenLine.textContent = value === ANOTHER_PERIOD ? "" : openPeriodLabel(obligations[Number(value)]);
     }
 
     function syncChoiceFromDates() {
@@ -222,6 +234,8 @@
     ANOTHER_PERIOD,
     openObligations,
     obligationLabel,
+    openPeriodLabel,
+    sendFromText,
     findMatchingObligation,
     findCloseObligation,
     findObligationOfFill,

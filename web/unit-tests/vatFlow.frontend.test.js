@@ -27,7 +27,7 @@ describe("VAT Flow Frontend JavaScript", () => {
   let document;
   let fetchMock;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     vi.clearAllMocks();
 
     process.env = {
@@ -113,6 +113,7 @@ describe("VAT Flow Frontend JavaScript", () => {
     eval(loadingSpinnerJsContent);
 
     // Load and execute the period choice, the HMRC Assist check and the status line the page mounts
+    window.vatPeriodEnd = await import("../public/lib/vat-period-end.js");
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/vat-period-choice.js"), "utf-8"));
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/widgets/hmrc-assist-messages.js"), "utf-8"));
     eval(fs.readFileSync(path.join(process.cwd(), "web/public/lib/hmrc-sandbox-status.js"), "utf-8"));

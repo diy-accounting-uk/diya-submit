@@ -17,6 +17,7 @@ describe("vat-period-choice", () => {
 
   beforeAll(async () => {
     globalThis.window = globalThis;
+    await import("../public/lib/vat-period-end.js");
     await import("../public/lib/vat-period-choice.js");
     choice = window.vatPeriodChoice;
   });
@@ -116,6 +117,17 @@ describe("vat-period-choice", () => {
         "Another period",
       ]);
       expect(group.hidden).toBe(false);
+    });
+
+    it("gives the first day that a return can be sent beside a period that has not ended, in the list and below it", () => {
+      const end = "2999-12-31";
+      open = [obligations[2], { periodKey: "99A1", start: "2999-10-01", end, due: "3000-02-07", status: "O" }];
+      bind();
+      choose("1");
+      const label = "1 October 2999 to 31 December 2999, due 7 February 3000, can be sent from 1 January 3000";
+      expect(select.options[0].textContent).toBe("1 April 2017 to 30 June 2017, due 7 August 2017");
+      expect(select.options[1].textContent).toBe(label);
+      expect(group.querySelector(".period-chosen").textContent).toBe(label);
     });
 
     it("fills both dates with the first open obligation when none are typed", () => {

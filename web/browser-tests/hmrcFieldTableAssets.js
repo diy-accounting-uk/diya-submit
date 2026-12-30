@@ -273,6 +273,7 @@ export async function servePageScripts(page) {
   await serveFile(page, "**/lib/affiliate-programme.js", "lib/affiliate-programme.js", "application/javascript");
   await serveFile(page, "**/lib/vat-nine-boxes.js", "lib/vat-nine-boxes.js", "application/javascript");
   await serveFile(page, "**/lib/vat-return-result.js", "lib/vat-return-result.js", "application/javascript");
+  await serveFile(page, "**/lib/vat-period-end.js", "lib/vat-period-end.js", "application/javascript");
   await serveFormErrors(page);
   return page.route("**/*.page.js", async (route) => {
     const pathname = decodeURIComponent(new URL(route.request().url()).pathname);

@@ -30649,8 +30649,8 @@ hash = "ab780dfb3ddb"
 cy = '''Gweld eich derbynebau'''
 
 [strings."vat.failure-not-ended"]
-hash = "0e8c1cf8d83f"
-cy = '''Nid yw’r cyfnod TAW wedi dod i ben. Anfonwch y Ffurflen ar ôl dyddiad gorffen y cyfnod.'''
+hash = "8bc1ff5806c7"
+cy = '''Nid yw’r cyfnod TAW wedi dod i ben. Gallwch anfon y Ffurflen o {from} ymlaen, y diwrnod ar ôl iddo ddod i ben.'''
 
 [strings."vat.failure-amount"]
 hash = "e311489fe34a"
@@ -41788,3 +41788,19 @@ cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth 
 [strings."ch.ct.record-result-explanation-losses-used"]
 hash = "7cbef8731b48"
 cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r elw, y colledion masnachu, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.'''
+
+[strings."vat.period-label-send-from"]
+hash = "1f59c45e9e46"
+cy = '''{period}, gellir ei hanfon o {from} ymlaen'''
+
+[strings."vat-submit.off-not-ended"]
+hash = "144bb234e6af"
+cy = '''Ni allwch gyflwyno: mae’r cyfnod TAW hwn yn dod i ben ar {end}. Gallwch anfon y Ffurflen o {from} ymlaen.'''
+
+[strings."vat-submit.arrival-not-ended"]
+hash = "31e64816a6e2"
+cy = '''Mae CThEF yn disgwyl y Ffurflen hon, a gallwch ei hanfon o {from} ymlaen, y diwrnod ar ôl i’r cyfnod ddod i ben.'''
+
+[strings."vat-submit.nothing-sent"]
+hash = "ad95dfd8033e"
+cy = '''Nid oes dim wedi’i anfon i CThEF.'''
