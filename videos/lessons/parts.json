@@ -11,7 +11,7 @@
     {
       "id": "introduction-to-bookkeeping-1",
       "publish": true,
-      "sourceRun": 51499105785,
+      "sourceRun": 52659436848,
       "sourceArtifact": "video-course-h-618-3583-simulator",
       "videoFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-1.mp4",
       "captionFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-1.vtt",
@@ -19,13 +19,13 @@
       "description": "Lesson 1 of the AAT unit H/618/3583: Set up bookkeeping systems. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/h-618-3583.html#introduction-to-bookkeeping-1",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "H/618/3583"],
       "categoryId": "27",
-      "videoId": "Hog1bXuJvdU",
-      "pipelineVersion": 11
+      "videoId": "2izK69j3Uag",
+      "pipelineVersion": 13
     },
     {
       "id": "introduction-to-bookkeeping-2",
       "publish": true,
-      "sourceRun": 51499105785,
+      "sourceRun": 52659436848,
       "sourceArtifact": "video-course-h-618-3583-simulator",
       "videoFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-2.mp4",
       "captionFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-2.vtt",
@@ -33,13 +33,13 @@
       "description": "Lesson 2 of the AAT unit H/618/3583: Process customer transactions. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/h-618-3583.html#introduction-to-bookkeeping-2",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "H/618/3583"],
       "categoryId": "27",
-      "videoId": "zUiB8Gqsf1g",
-      "pipelineVersion": 11
+      "videoId": "jfMsPJg6ZlY",
+      "pipelineVersion": 13
     },
     {
       "id": "introduction-to-bookkeeping-3",
       "publish": true,
-      "sourceRun": 51499105785,
+      "sourceRun": 52659436848,
       "sourceArtifact": "video-course-h-618-3583-simulator",
       "videoFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-3.mp4",
       "captionFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-3.vtt",
@@ -47,13 +47,13 @@
       "description": "Lesson 3 of the AAT unit H/618/3583: Process supplier transactions. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/h-618-3583.html#introduction-to-bookkeeping-3",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "H/618/3583"],
       "categoryId": "27",
-      "videoId": "MYCC--DxYBQ",
-      "pipelineVersion": 11
+      "videoId": "jfvO6hNr9Zc",
+      "pipelineVersion": 13
     },
     {
       "id": "introduction-to-bookkeeping-4",
       "publish": true,
-      "sourceRun": 51499105785,
+      "sourceRun": 52659436848,
       "sourceArtifact": "video-course-h-618-3583-simulator",
       "videoFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-4.mp4",
       "captionFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-4.vtt",
@@ -61,13 +61,13 @@
       "description": "Lesson 4 of the AAT unit H/618/3583: Process receipts and payments. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/h-618-3583.html#introduction-to-bookkeeping-4",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "H/618/3583"],
       "categoryId": "27",
-      "videoId": "6XVhKTqagoA",
-      "pipelineVersion": 11
+      "videoId": "4eeQSkcwbVI",
+      "pipelineVersion": 13
     },
     {
       "id": "introduction-to-bookkeeping-5",
       "publish": true,
-      "sourceRun": 51499105785,
+      "sourceRun": 52659436848,
       "sourceArtifact": "video-course-h-618-3583-simulator",
       "videoFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-5.mp4",
       "captionFile": "target/videos/video-course-h-618-3583-simulator/parts/introduction-to-bookkeeping-5.vtt",
@@ -75,8 +75,8 @@
       "description": "Lesson 5 of the AAT unit H/618/3583: Process transactions into the ledger accounts. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/h-618-3583.html#introduction-to-bookkeeping-5",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "H/618/3583"],
       "categoryId": "27",
-      "videoId": "u08MpnTG9Q8",
-      "pipelineVersion": 11
+      "videoId": "qDGs8YPY4n0",
+      "pipelineVersion": 13
     },
     {
       "id": "principles-of-bookkeeping-controls-1",
@@ -137,7 +137,7 @@
     {
       "id": "financial-accounting-preparing-financial-statements-1",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-1.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-1.vtt",
@@ -145,13 +145,13 @@
       "description": "Lesson 1 of the AAT unit R/618/3580: Accounting principles. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-1",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "i5MacZEqvVE",
-      "pipelineVersion": 11
+      "videoId": "jJy6_Djt0tg",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-2",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-2.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-2.vtt",
@@ -159,13 +159,13 @@
       "description": "Lesson 2 of the AAT unit R/618/3580: Advanced double-entry. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-2",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "ZdYjbPAkm9k",
-      "pipelineVersion": 11
+      "videoId": "1LFbM47JKxI",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-3",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-3.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-3.vtt",
@@ -173,13 +173,13 @@
       "description": "Lesson 3 of the AAT unit R/618/3580: Acquisition and disposal of non-current assets. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-3",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "482RKxTqQqE",
-      "pipelineVersion": 11
+      "videoId": "Id1gj3DmGFw",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-4",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-4.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-4.vtt",
@@ -187,13 +187,13 @@
       "description": "Lesson 4 of the AAT unit R/618/3580: Depreciation. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-4",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "S_DZDK1ugFU",
-      "pipelineVersion": 11
+      "videoId": "_ljcBpt353Y",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-5",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-5.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-5.vtt",
@@ -201,13 +201,13 @@
       "description": "Lesson 5 of the AAT unit R/618/3580: Period end adjustments. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-5",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "98-bLnxJyT0",
-      "pipelineVersion": 11
+      "videoId": "4VXM_KomGzY",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-6",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-6.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-6.vtt",
@@ -215,13 +215,13 @@
       "description": "Lesson 6 of the AAT unit R/618/3580: Produce and extend the trial balance. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-6",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "wgbd8LBJRK4",
-      "pipelineVersion": 11
+      "videoId": "vHzV6rx3j-E",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-7",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-7.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-7.vtt",
@@ -229,13 +229,13 @@
       "description": "Lesson 7 of the AAT unit R/618/3580: Financial statements for sole traders and partnerships. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-7",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "8rwMscALTG0",
-      "pipelineVersion": 11
+      "videoId": "baCUhrEuAQU",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-8",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-8.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-8.vtt",
@@ -243,13 +243,13 @@
       "description": "Lesson 8 of the AAT unit R/618/3580: Profitability ratios. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-8",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "xgl_tAaDPaQ",
-      "pipelineVersion": 11
+      "videoId": "TvVuIII1iLg",
+      "pipelineVersion": 13
     },
     {
       "id": "financial-accounting-preparing-financial-statements-9",
       "publish": true,
-      "sourceRun": 51483544372,
+      "sourceRun": 52659432008,
       "sourceArtifact": "video-course-r-618-3580-simulator",
       "videoFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-9.mp4",
       "captionFile": "target/videos/video-course-r-618-3580-simulator/parts/financial-accounting-preparing-financial-statements-9.vtt",
@@ -257,8 +257,8 @@
       "description": "Lesson 9 of the AAT unit R/618/3580: Incomplete records. It is a real recording of the real workbooks in Collabora Online. The course is mapped to AAT's learning outcomes; AAT has not written or approved it. Make the entries yourself on the course page: https://spreadsheets.diyaccounting.co.uk/courses/r-618-3580.html#financial-accounting-preparing-financial-statements-9",
       "tags": ["DIY Accounting", "bookkeeping course", "AAT", "R/618/3580"],
       "categoryId": "27",
-      "videoId": "xM7ATqjZILg",
-      "pipelineVersion": 11
+      "videoId": "wiWrnbF1qlw",
+      "pipelineVersion": 13
     },
     {
       "id": "tax-processes-for-businesses-1",
