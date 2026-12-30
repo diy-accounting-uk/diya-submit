@@ -10,6 +10,7 @@ import { describe, test, expect } from "vitest";
 import fs from "node:fs";
 import { fillFromCells, fillScriptFromCells, readWorkbookCell } from "../../../scripts/lib/video/workbookCells.js";
 import { captionTextForStep } from "../../../scripts/lib/video/captions.js";
+import { readZipEntries, workbookEntries } from "../../../scripts/lib/video/packageZip.js";
 
 const sidecar = JSON.parse(fs.readFileSync("videos/fixtures/courses/bookkeeping.index.json", "utf8"));
 const COURSES = [
@@ -140,4 +141,94 @@ test("the journal lesson ends on a trial balance whose debits and credits are eq
   expect(fillFromCells(`{{debits:${debits}}}`, script.workbooks)).toBe(fillFromCells(`{{credits:${credits}}}`, script.workbooks));
   const check = readWorkbookCell(script.workbooks, debits.replace(/!([A-Z]+)4:.*$/, "!$191"));
   expect(Number(check.number)).toBe(0);
+});
+
+test("the sole trader's sales and purchases are dated in the tax year that the workbook is for", () => {
+  const { workbooks } = JSON.parse(fs.readFileSync("videos/course-r-618-3580.json", "utf8"));
+  const [firstDay, lastDay] = ["S12", "S18"].map((cell) => Number(readWorkbookCell(workbooks, `L1!Business Details!${cell}`).number));
+  const dateIn = (cell) => {
+    try {
+      return Number(readWorkbookCell(workbooks, cell).number);
+    } catch {
+      return null;
+    }
+  };
+  const rows = Array.from({ length: 30 }, (_, index) => index + 4);
+  const dates = ["Sales", "Purchases"].flatMap((journal) =>
+    ["Apr", "Mar"].flatMap((month) => rows.map((row) => dateIn(`L1!${journal}${month}!A${row}`)).filter(Boolean)),
+  );
+  expect(dates.length).toBeGreaterThan(10);
+  expect(dates.filter((date) => date <= firstDay || date >= lastDay)).toEqual([]);
+});
+
+test("the payroll lesson empties each figure of a person's pay that it then types", () => {
+  const { scenes } = JSON.parse(fs.readFileSync("videos/course-r-618-3580.json", "utf8"));
+  const stepsOf = (id) => scenes.find((scene) => scene.id === id).steps;
+  const typed = stepsOf("month-end-payroll")
+    .map((step) => /!Mar!([A-Z]+)(\d+)\}\}$/.exec(step.action === "sheetType" ? step.text : ""))
+    .filter(Boolean)
+    .map(([, column, row]) => `${column}${row}`);
+  const cleared = stepsOf("month-end-payroll-setup")
+    .filter((step) => step.action === "sheetClear")
+    .flatMap(({ cells }) => {
+      const [, from, first, to, last] = /!([A-Z])(\d+):([A-Z])(\d+)$/.exec(cells);
+      const columns = Array.from({ length: to.charCodeAt() - from.charCodeAt() + 1 }, (_, index) =>
+        String.fromCharCode(from.charCodeAt() + index),
+      );
+      return columns.flatMap((column) => Array.from({ length: last - first + 1 }, (_, index) => `${column}${Number(first) + index}`));
+    });
+  const pay = ["M", "N", "O", "P", "Q", "R", "T"].flatMap((column) => [71, 72, 73].map((row) => `${column}${row}`));
+  expect([...typed].sort()).toEqual([...pay].sort());
+  // The reference in the narrow column S would else run over the empty cell beside it.
+  expect([...cleared].sort()).toEqual([...pay, "S71", "S72", "S73"].sort());
+});
+
+// Collabora writes a link to another workbook as a path on its own server, and the formula bar shows the formula of
+// the cell that the cursor is on. A crop takes the cursor to its corners.
+describe("the cursor of the course R/618/3580", () => {
+  const script = JSON.parse(fs.readFileSync("videos/course-r-618-3580.json", "utf8"));
+  const partsOf = (key, workbookName) => {
+    const bytes = fs.readFileSync(script.workbooks[key]);
+    const workbook = workbookName ? workbookEntries(readZipEntries(bytes)).find(({ name }) => name === workbookName).bytes : bytes;
+    return new Map(readZipEntries(workbook).map(({ name, bytes: part }) => [name, part.toString("utf8")]));
+  };
+  const linksIn = (parts, sheet) => {
+    const tagWith = (part, element, attribute) =>
+      parts
+        .get(part)
+        .match(new RegExp(`<${element} [^>]*>`, "g"))
+        .find((tag) => tag.includes(attribute));
+    const [, id] = /r:id="([^"]+)"/.exec(tagWith("xl/workbook.xml", "sheet", `name="${sheet.replaceAll("&", "&amp;")}"`));
+    const [, target] = /Target="([^"]+)"/.exec(tagWith("xl/_rels/workbook.xml.rels", "Relationship", `Id="${id}"`));
+    const xml = parts.get(`xl/${target.replace(/^\/?(xl\/)?/, "")}`);
+    const cells = xml.matchAll(/<c r="([A-Z]+\d+)"[^>]*?(?:\/>|>(.*?)<\/c>)/gs);
+    return new Set([...cells].filter(([, , held]) => /<f[^>]*>[^<]*\[\d+\]/.test(held ?? "")).map(([, cell]) => cell));
+  };
+
+  test("never rests on a cell that reads another workbook", () => {
+    const opened = new Map();
+    const shown = [];
+    let address;
+    for (const { id, offCamera, steps } of script.scenes) {
+      for (const step of steps) {
+        if (step.action === "goto") address = new URL(step.url);
+        if (offCamera) continue;
+        const [from, to] = step.crop?.cells.split(":") ?? [];
+        const corners = from ? [from, `${from.slice(0, from.lastIndexOf("!") + 1)}${to}`] : [];
+        const rest = ["sheetCell", "sheetPoint"].includes(step.action) ? [step.cell] : [];
+        for (const reference of [...rest, ...corners]) {
+          const [, sheet, cell] = /^(.+)!([A-Z]+\d+)$/.exec(reference);
+          const key = address.pathname.replaceAll("/", "");
+          const name = address.searchParams.get("workbook");
+          const at = `${key}/${name}`;
+          if (!opened.has(at)) opened.set(at, { parts: partsOf(key, name), sheets: new Map() });
+          const { parts, sheets } = opened.get(at);
+          if (!sheets.has(sheet)) sheets.set(sheet, linksIn(parts, sheet));
+          shown.push({ where: `${id} ${at} ${reference}`, linked: sheets.get(sheet).has(cell) });
+        }
+      }
+    }
+    expect([...opened.values()].some(({ sheets }) => [...sheets.values()].some((links) => links.size > 0))).toBe(true);
+    expect(shown.filter(({ linked }) => linked).map(({ where }) => where)).toEqual([]);
+  });
 });

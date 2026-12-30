@@ -27,6 +27,10 @@ const PRODUCT_BY_STEP = {
 const { LADDER_BOOKS } = await import("@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-sample-ladder.js");
 const { TOOLS } = await import("@diy-accounting-uk/diya-gl/dist/app/lib/mcp/diya-gl-tools.js");
 
+// The shop opens in the tax year that starts on 6 April, and the ladder dates its first takings two days before it.
+const FIRST_TAX_DAY = "2026-04-06";
+const withinTheTaxYear = (line) => (line.postingDate < FIRST_TAX_DAY ? { ...line, postingDate: FIRST_TAX_DAY } : line);
+
 for (const [name, { step, book, lines }] of Object.entries(LADDER_BOOKS)) {
   const key = name.endsWith("-partnership") ? `${step}-partnership` : step;
   const folder = join(here, key);
@@ -36,7 +40,10 @@ for (const [name, { step, book, lines }] of Object.entries(LADDER_BOOKS)) {
     continue;
   }
   mkdirSync(folder, { recursive: true });
-  const written = await TOOLS.save_workbook.handler({}, { book, lines, path: `${stem}.out` });
+  const written = await TOOLS.save_workbook.handler(
+    {},
+    { book, lines: step === "L1" ? lines.map(withinTheTaxYear) : lines, path: `${stem}.out` },
+  );
   const path = `${stem}.${written.format === "zip" ? "zip" : "xlsx"}`;
   renameSync(written.path, path);
   console.log(`${key}: ${written.filename} -> ${path} (${written.bytes} bytes)`);

@@ -417,7 +417,11 @@
         },
         {
           "action": "sheetCell",
-          "cell": "Apr!S8"
+          "cell": "Apr!AC8"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!G8"
         },
         {
           "action": "sheetCell",
@@ -2120,7 +2124,7 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Mar!M71:M73"
+          "cells": "Mar!M71:T73"
         },
         {
           "action": "sheetCell",
@@ -2144,7 +2148,7 @@
           "caption": "Payroll holds the gross pay: what each person earns before tax.",
           "headline": "Gross pay",
           "keyWord": "Gross",
-          "instruction": "Enter each person's gross pay in the monthly payroll on the Mar sheet in Payslips.xlsx.",
+          "instruction": "Enter each person's pay in the monthly payroll on the Mar sheet in Payslips.xlsx.",
           "crop": {
             "cells": "Mar!B67:R76"
           }
@@ -2152,7 +2156,7 @@
         {
           "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Mar!M71}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Mar!F71}} earns {{pounds:L7/Payslips.xlsx!Mar!M71}}, a director's wage.",
           "headline": "{{text:L7/Payslips.xlsx!Mar!F71}}: {{pounds:L7/Payslips.xlsx!Mar!M71}}",
           "crop": {
@@ -2161,8 +2165,47 @@
         },
         {
           "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!N71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!O71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!P71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!Q71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!R71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!T71}}",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!M72"
+        },
+        {
+          "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Mar!M72}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Mar!F72}} earns {{pounds:L7/Payslips.xlsx!Mar!M72}}, a director's wage with a bonus.",
           "headline": "{{text:L7/Payslips.xlsx!Mar!F72}}: {{pounds:L7/Payslips.xlsx!Mar!M72}}",
           "crop": {
@@ -2171,13 +2214,93 @@
         },
         {
           "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!N72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!O72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!P72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!Q72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!R72}}",
+          "then": "Tab",
+          "caption": "Tax and National Insurance come off. The net pay is {{pounds:L7/Payslips.xlsx!Mar!R72}}.",
+          "headline": "Net pay of {{pounds:L7/Payslips.xlsx!Mar!R72}}",
+          "keyWord": "Net",
+          "crop": {
+            "cells": "Mar!B67:R76"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!T72}}",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!M73"
+        },
+        {
+          "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Mar!M73}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Mar!F73}} earns {{pounds:L7/Payslips.xlsx!Mar!M73}}, a wage in wages and salaries.",
           "headline": "{{text:L7/Payslips.xlsx!Mar!F73}}: {{pounds:L7/Payslips.xlsx!Mar!M73}}",
           "crop": {
             "cells": "Mar!B67:R76"
           }
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!N73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!O73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!P73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!Q73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!R73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!T73}}",
+          "then": "Enter"
         }
       ]
     },
@@ -2793,7 +2916,7 @@
         },
         {
           "action": "sheetPoint",
-          "cell": "SE Short!D80",
+          "cell": "SE Short!C78",
           "caption": "It takes off a tax allowance of {{pounds:L2partnership/Financialaccounts.xlsx!SE Short!D80}} for the shop's new equipment.",
           "headline": "The allowance is taken off",
           "keyWord": "allowance",
