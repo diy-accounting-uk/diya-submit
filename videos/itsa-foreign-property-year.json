@@ -98,8 +98,8 @@
         {
           "action": "login",
           "caption": "Your account keeps a whole year's filings in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -222,7 +222,7 @@
         },
         {
           "action": "testScenario",
-          "value": ""
+          "value": "NOT_FOUND"
         },
         {
           "action": "click",
@@ -236,6 +236,10 @@
           "until": "#annualEditForm",
           "label": "Loading the annual submission",
           "timeoutMs": 60000
+        },
+        {
+          "action": "testScenario",
+          "value": ""
         },
         {
           "scrollTo": "#booksImport",

@@ -68,8 +68,8 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
-          "headline": "A sandbox preview",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
           "keyWord": "sandbox"
         },
         {
@@ -106,8 +106,8 @@
         {
           "action": "login",
           "caption": "Your account keeps a whole year's filings in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -158,15 +158,8 @@
         },
         {
           "action": "await",
-          "until": ".developer-mode-toggle",
-          "label": "Opening the activities"
-        },
-        {
-          "action": "click",
-          "target": ".developer-mode-toggle",
-          "caption": "One switch, so this run can ask HMRC's sandbox for a self-employment business.",
-          "headline": "Ask for a business",
-          "keyWord": "business"
+          "until": "button:has-text('Self Assessment (HMRC, sandbox)')",
+          "label": "Waiting for the activities"
         },
         {
           "action": "hold",
@@ -457,8 +450,8 @@
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
           "caption": "HMRC's sandbox accepts the adjustment.",
-          "headline": "Adjustment accepted",
-          "keyWord": "accepted",
+          "headline": "The sandbox accepts it",
+          "keyWord": "accepts",
           "instruction": "Read the result to check that the sandbox accepted the adjustment."
         },
         {

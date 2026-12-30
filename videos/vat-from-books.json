@@ -56,8 +56,8 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
-          "headline": "A sandbox preview",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
           "keyWord": "sandbox"
         },
         {
@@ -87,8 +87,8 @@
         {
           "action": "login",
           "caption": "Your account keeps your submissions in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -209,7 +209,8 @@
         },
         {
           "action": "point",
-          "target": "#vatDueSales",
+          "target": "tr:has(#vatDueSales)",
+          "headlineBeside": true,
           "dwellMs": 500,
           "caption": "Box 1 is the VAT due on the period's sales.",
           "headline": "Box 1 from the book",
@@ -218,7 +219,8 @@
         },
         {
           "action": "point",
-          "target": "#vatReclaimedCurrPeriod",
+          "target": "tr:has(#vatReclaimedCurrPeriod)",
+          "headlineBeside": true,
           "dwellMs": 500,
           "caption": "Box 4 is the VAT reclaimed on purchases.",
           "headline": "Box 4 from the book",
@@ -246,6 +248,8 @@
         {
           "action": "point",
           "target": "#vatFillSourceLine",
+          "scrollTo": "tr:has(#totalValueSalesExVAT)",
+          "headlineBeside": true,
           "dwellMs": 800,
           "caption": "The boxes come from your records and cannot be typed (HMRC VAT Notice 700/22, section 3.2.1).",
           "headline": "From your DIYA-GL book",
@@ -330,6 +334,7 @@
         {
           "action": "point",
           "target": "#filedPeriodItem",
+          "headlineBeside": true,
           "dwellMs": 600,
           "caption": "Period: the quarter this return covers.",
           "headline": "The period",
@@ -443,6 +448,7 @@
           "scrollTo": ".customer-copy-section:nth-of-type(2)",
           "action": "point",
           "target": ".customer-copy-section:last-of-type .approval",
+          "headlineBeside": true,
           "caption": "This is your record: the totals and the declaration, as submitted.",
           "headline": "Your record, as submitted",
           "keyWord": "record",

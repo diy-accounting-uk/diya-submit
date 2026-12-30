@@ -148,9 +148,9 @@
       "steps": [
         {
           "action": "caption",
-          "text": "This is a sandbox preview against HMRC's test service, not a live filing.",
+          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
           "holdMs": 1200,
-          "headline": "A sandbox preview",
+          "headline": "A sandbox example",
           "keyWord": "sandbox",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
@@ -277,7 +277,7 @@
           "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
           "headline": "Three sample businesses",
           "keyWord": "sample",
-          "instruction": "Choose the BUSINESS_AND_PROPERTY test scenario in the Test scenario list."
+          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property."
         },
         {
           "action": "type",
@@ -293,9 +293,9 @@
         {
           "action": "click",
           "target": "#retrieveBtn",
-          "caption": "The scope granted a moment ago still covers this.",
-          "headline": "Same scope covers this",
-          "keyWord": "scope",
+          "caption": "The permission you gave a moment ago still covers this.",
+          "headline": "Same permission covers this",
+          "keyWord": "permission",
           "instruction": "Choose Retrieve business details; the permission you gave already covers it.",
           "headlineBeside": true
         },
@@ -497,7 +497,7 @@
           "caption": "HMRC's sandbox accepts the period summary.",
           "headline": "The sandbox accepts it",
           "keyWord": "accepts",
-          "instruction": "Read the result to check that HMRC accepted the period summary."
+          "instruction": "Read the result to check that the sandbox accepted the period summary."
         },
         {
           "action": "still",
@@ -635,9 +635,9 @@
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
           "caption": "The sandbox now has this quarter for the self-employment and for the UK property.",
-          "headline": "Both updates now filed",
-          "keyWord": "filed",
-          "instruction": "Read the result to check that HMRC accepted the property update as well."
+          "headline": "Both in the sandbox",
+          "keyWord": "sandbox",
+          "instruction": "Read the result to check that the sandbox accepted the property update as well."
         },
         {
           "action": "still",
@@ -788,7 +788,7 @@
           "caption": "HMRC's sandbox accepts the annual submission.",
           "headline": "The sandbox accepts it",
           "keyWord": "accepts",
-          "instruction": "Read the result to check that HMRC accepted the annual submission."
+          "instruction": "Read the result to check that the sandbox accepted the annual submission."
         },
         {
           "scrollTo": "#annualSubmissionResults",
@@ -818,7 +818,7 @@
         {
           "action": "point",
           "scrollTo": "#annualSubmissionCopy .customer-copy-section:nth-of-type(2)",
-          "target": "#annualSubmissionCopy .customer-copy-section:nth-of-type(2)",
+          "target": "#annualSubmissionCopy tr:has-text('Annual investment allowance')",
           "caption": "Every figure you claimed is on the record, ready to keep.",
           "headline": "Keep this copy",
           "keyWord": "keep",
