@@ -10,7 +10,8 @@ Each step's folder holds one file, named for its product. Collabora's title bar 
 | File      | Product            | Year                     | Used by                                              |
 | --------- | ------------------ | ------------------------ | ---------------------------------------------------- |
 | `L1/BasicSoleTrader.xlsx` | Basic Sole Trader  | 2026-04-01 to 2027-03-31 | `manual-basic-sole-trader.json`, `course-h-618-3583.json`, `course-r-618-3580.json` |
-| `L2/SelfEmployed.zip`  | Self Employed      | 2026-04-01 to 2027-03-31 | `course-h-618-3583.json`, `course-r-618-3580.json` |
+| `L2/SelfEmployed.zip`  | Self Employed      | 2026-04-01 to 2027-03-31 | `course-h-618-3583.json` |
+| `L2-partnership/SelfEmployed.zip`  | Self Employed      | 2026-04-01 to 2027-03-31 | `course-r-618-3580.json` |
 | `L3/SelfEmployed.zip`  | Self Employed      | 2026-04-01 to 2027-03-31 | `course-y-618-3581.json` |
 | `L4/SelfEmployed.zip`  | Self Employed      | 2026-04-01 to 2027-03-31 | `manual-self-employed.json`, `course-y-618-3581.json` |
 | `L5/Company.zip`  | Company            | 2026-04-01 to 2027-03-31 | `course-h-618-3583.json`, `course-k-618-3584.json`, `course-r-618-3580.json` |
@@ -18,14 +19,14 @@ Each step's folder holds one file, named for its product. Collabora's title bar 
 | `L7/Company.zip`  | Company            | 2026-04-01 to 2027-03-31 | `manual-company.json`, `manual-payslip.json`, `course-k-618-3584.json`, `course-r-618-3580.json`, `course-y-618-3581.json` |
 | `L8/TaxiDriver.xlsx` | Taxi Driver        | 2026-04-06 to 2027-04-05 | `manual-taxi-driver.json`                            |
 
-The partnership variant of L2 is not written: no scene script uses it.
+`L2-partnership` is step L2 of Curdwell and Ashdown, the shop run as a partnership of two.
 
 ## Write them again
 
 The writer reads the ladder from the diya-gl that `package.json` pins:
 
 ```bash
-rm -r videos/fixtures/ladder/L[1-8]
+rm -r videos/fixtures/ladder/L[1-8]*
 node videos/fixtures/ladder/write-ladder-workbooks.mjs
 ```
 

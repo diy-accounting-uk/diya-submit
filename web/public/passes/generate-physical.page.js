@@ -113,17 +113,27 @@ async function initPage() {
 
     // Read token cost from catalogue
     let tokenCost;
+    let hasUnlimitedTokens = false;
     try {
-      const catText = await (await import("/lib/services/catalog-service.js")).fetchCatalogText();
-      const cat = window.TOML ? window.TOML.parse(catText) : null;
+      const catalogService = await import("/lib/services/catalog-service.js");
+      const catText = await catalogService.fetchCatalogText();
+      const cat = window.TOML ? catalogService.parseCatalogueText(catText) : null;
       if (cat && cat.activities) {
         const activity = cat.activities.find((a) => a.id === "generate-pass-physical");
         if (activity && activity.tokenCost !== undefined) tokenCost = activity.tokenCost;
+        hasUnlimitedTokens = bundles.some(
+          (b) =>
+            b.allocated &&
+            b.tokensGranted === "unlimited" &&
+            activity?.bundles?.includes(b.bundleId) &&
+            !(b.expiry && Date.parse(b.expiry) <= Date.now()),
+        );
       }
     } catch {}
 
     const btn = document.getElementById("generatePassBtn");
-    if (tokenCost === undefined) {
+    // An unlimited bundle pays for the pass with no count of tokens, so there is no balance to show.
+    if (tokenCost === undefined || hasUnlimitedTokens) {
       btn.disabled = false;
       return;
     }

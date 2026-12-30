@@ -10,6 +10,8 @@
 // sparse on expiry), never by a table scan.
 // Honours MIGRATION_DRY_RUN=true: counts matches and logs the first ten keys, writes nothing.
 
+import { shown } from "../lib/publicLog.js";
+
 export const phase = "post-deploy";
 export const description = "Move resident rows to resident-pro and give resident-pro the 100-token monthly grant";
 
@@ -105,7 +107,7 @@ export async function up({ envName, tableName }) {
 
   if (dryRun) {
     console.log(`    [DRY RUN] ${residentKeys.length} ${OLD_BUNDLE_ID} row(s) would move to ${NEW_BUNDLE_ID}`);
-    console.log(`    [DRY RUN] First ${Math.min(10, residentKeys.length)} key(s): ${JSON.stringify(residentKeys.slice(0, 10))}`);
+    console.log(`    [DRY RUN] First ${Math.min(10, residentKeys.length)} key(s): ${shown(JSON.stringify(residentKeys.slice(0, 10)))}`);
   } else {
     const outcomes = { moved: 0, merged: 0, gone: 0 };
     for (const key of residentKeys) {

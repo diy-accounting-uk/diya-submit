@@ -186,6 +186,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Compute deployment name and environment
         id: deployment-config
         uses: ./.github/actions/get-names
@@ -402,6 +409,13 @@ jobs:
       - name: Checkout
         if: ${{ env.LAKE_IN_OWN_ACCOUNT == 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Assume the lake account's actions and deploy roles
         if: ${{ env.LAKE_IN_OWN_ACCOUNT == 'true' }}
@@ -437,12 +451,16 @@ jobs:
           CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
           PRIMARY_ACCOUNT_ID: ${{ vars.SUBMIT_ACCOUNT_ID }}
         run: |
-          npx dotenv run -q -f "../.env.${ENVIRONMENT_NAME}" -- \
-            npx cdk deploy --all \
-              --require-approval never \
-              --ci true \
-              --no-notices \
-              --outputs-file ../cdk-submit-lake.out/cdk-outputs-lake.json
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$ENVIRONMENT_NAME-env-LakeStack $ENVIRONMENT_NAME-env-LakeLogsStack" \
+            --regions "$AWS_REGION us-east-1" \
+            -- \
+            npx dotenv run -q -f "../.env.${ENVIRONMENT_NAME}" -- \
+              npx cdk deploy --all \
+                --require-approval never \
+                --ci true \
+                --no-notices \
+                --outputs-file ../cdk-submit-lake.out/cdk-outputs-lake.json
 
   deploy-analytics:
     name: 'deploy analytics'
@@ -648,6 +666,16 @@ jobs:
     steps:
       - name: Checkout the actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - name: Checkout the actions (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: .github/actions
           persist-credentials: false
@@ -712,6 +740,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
@@ -728,21 +763,24 @@ jobs:
 
       - name: Deploy Identity stack (CDK)
         run: |
-          ./mvnw --errors clean verify -DskipTests -Dmaven.compiler.source=${{ env.JAVA_VERSION }} -Dmaven.compiler.target=${{ env.JAVA_VERSION }} \
-            && cd cdk-environment \
-            && cat ../.env.${{ needs.names.outputs.environment-name }} \
-            && npx dotenv run -q -f ../.env.${{ needs.names.outputs.environment-name }} -- \
+          ./mvnw --errors clean verify -DskipTests -Dmaven.compiler.source=${{ env.JAVA_VERSION }} -Dmaven.compiler.target=${{ env.JAVA_VERSION }}
+          cd cdk-environment
+          cat "../.env.$ENVIRONMENT_NAME"
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$ENVIRONMENT_NAME-env-IdentityStack" \
+            --regions "$AWS_REGION" \
+            -- \
+            npx dotenv run -q -f "../.env.$ENVIRONMENT_NAME" -- \
               npx cdk deploy \
-                ${{ needs.names.outputs.environment-name }}-env-IdentityStack \
+                "$ENVIRONMENT_NAME-env-IdentityStack" \
                 --exclusively \
                 --require-approval never \
                 --ci true \
                 --no-notices \
                 --concurrency 4 \
                 --asset-parallelism \
-                --outputs-file ../cdk-submit-environment.out/cdk-outputs-identity.json \
-              && cd .. \
-            ;
+                --outputs-file ../cdk-submit-environment.out/cdk-outputs-identity.json
+          cd ..
         env:
           ENVIRONMENT_NAME: ${{ needs.names.outputs.environment-name }}
           DEPLOYMENT_NAME: ${{ needs.names.outputs.environment-name }}
@@ -825,6 +863,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
@@ -851,8 +896,12 @@ jobs:
           CDK_DEFAULT_ACCOUNT: ${{ env.COST_ACCOUNT_ID }}
           CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
         run: |
-          npx cdk deploy --all \
-            --require-approval never \
-            --ci true \
-            --no-notices \
-            --outputs-file ../cdk-submit-cost.out/cdk-outputs-cost.json
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "cost-CostExportStack" \
+            --regions "$AWS_REGION" \
+            -- \
+            npx cdk deploy --all \
+              --require-approval never \
+              --ci true \
+              --no-notices \
+              --outputs-file ../cdk-submit-cost.out/cdk-outputs-cost.json

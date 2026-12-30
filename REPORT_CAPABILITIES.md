@@ -252,7 +252,8 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job: use when a workflow job needs Node, the npm dependencies or a JDK, and you would otherwise write the setup-node, npm ci and setup-java steps again.
     - [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role: use when a workflow job needs AWS credentials, and you would otherwise write the actions-role and deploy-role configure-aws-credentials steps again.
     - [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment: use when reading or changing the order in which the application stacks of one deployment deploy.
-    - [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id) Stop a stack deploy when one resource stalls with no physical id: use when a `deploy-cdk-stack.yml` job sits in `cdk deploy` for an hour with one resource CREATE_IN_PROGRESS and the log shows nothing.
+    - [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls: use when a `cdk deploy` job sits for an hour with one resource CREATE_IN_PROGRESS, or before it makes a change set, and the log shows nothing.
+    - [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try) Run a cdk deploy under the stall watchdog, with one more try: use when a workflow step runs `cdk deploy`, or a deploy must not hold a job until its limit when it hangs.
     - [OPS-149](#ops-149-finish-a-deployment) Finish a deployment: use when reading or changing what a deployment does after its tests pass: the last-known-good record, the ci apex promotion, the DORA row and the destroy of the previous prod set.
     - [OPS-150](#ops-150-build-a-deployment) Build a deployment: use when reading or changing how one deployment builds before its stacks deploy: the Maven package, the Docker image, the ECR pushes and the secret check.
     - [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy) Check the account's IAM role headroom before a deploy: use when a deploy is about to create stacks and the account may be near its IAM role quota, or to see how many roles each standing deployment holds.
@@ -325,6 +326,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
   - [Data protection and privacy](#data-protection-and-privacy-ops)
     - [OPS-40](#ops-40-delete-a-customers-data-for-gdpr-erasure) Delete a customer's data for GDPR erasure: use when a customer has exercised their GDPR right to erasure.
     - [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data) Export a customer's GDPR subject-access data: use when a customer has made a GDPR subject-access request.
+    - [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id) Hand a person's address to a workflow with a request id: use when a workflow must act for one person (an export, an erasure, a pass for one email), and it needs the person's address or hashed sub.
     - [OPS-42](#ops-42-guide-icogdpr-compliance) Guide ICO/GDPR compliance: use when checking this service's obligations against UK GDPR or ICO requirements.
     - [OPS-43](#ops-43-rotate-stored-email-address-hashes) Rotate stored email-address hashes: use when the HMAC key that hashes stored email addresses must be rotated.
     - [OPS-168](#ops-168-roll-the-mcp-blob-key-without-breaking-sealed-data) Roll the MCP blob key without breaking sealed data: use when the key that signs MCP OAuth blobs and seals MCP codes and HMRC grants must change, on a schedule or after exposure.
@@ -2310,7 +2312,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### BILL-10 Redeem a pass
 
 - **Use when:** a code must be redeemed to grant its bundle, including a pass link with a ?pass= parameter. The pass page web/public/pass.html is where a person redeems.
-- **Does:** The passPost.js ingestHandler redeems a code via passService.redeemPass, then grants the pass's bundle through bundlePost.js's grantBundle, skipping the capacity cap. A bundle marked on-pass-on-subscription reports valid but not yet redeemed, requiring a Stripe subscription first. web/public/pass.html with web/public/pass.page.js shows what a ?pass= link gives and posts here when the person presses Redeem pass; bundles.html forwards a ?pass= link to it. web/public/widgets/pass-redeemer.js auto-redeems a ?pass= query parameter on any page that includes it.
+- **Does:** The passPost.js ingestHandler redeems a code via passService.redeemPass, then grants the pass's bundle through bundlePost.js's grantBundle, skipping the capacity cap. A bundle marked on-pass-on-subscription reports valid but not yet redeemed, requiring a Stripe subscription first. web/public/pass.html with web/public/pass.page.js shows what a ?pass= link gives and posts here when the person presses Redeem pass; bundles.html forwards a ?pass= link to it. web/public/widgets/pass-redeemer.js forwards a ?pass= link on any page that includes it to pass.html, with the page's path as next.
 - **Run:** `POST /api/v1/pass`
 - **Entry:** `app/functions/account/passPost.js:ingestHandler`; `app/services/passService.js:redeemPass`
 - **Files:** app/functions/account/passPost.js, web/public/pass.html, web/public/pass.page.js, app/unit-tests/functions/passPost.test.js, app/system-tests/passRedemption.system.test.js, behaviour-tests/passRedemption.behaviour.test.js, web/browser-tests/passRedeemer.browser.test.js, web/public/widgets/pass-redeemer.js, app/services/passService.js, app/unit-tests/services/passService.test.js, app/unit-tests/services/passServiceEmailHashRotation.test.js, app/unit-tests/services/passServiceEmailHashSecret.test.js, app/lib/passphrase.js, app/unit-tests/lib/passphrase.test.js, app/lib/emailHash.js, app/unit-tests/lib/emailHash.test.js, app/data/dynamoDbPassRepository.js, infra/main/resources/analytics/views/v_pass_redemptions_daily.sql, PASSES.md, submit.passes.toml
@@ -2330,12 +2332,12 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### BILL-11 Generate admin passes from CLI or workflow
 
 - **Use when:** an operator needs one or more passes with QR codes, or a scripted equivalent with no QR output.
-- **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
-- **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod>`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr]`
+- **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. The request id comes from data-subject.js and names the email that may redeem the pass. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
+- **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod> [-f request-id=<id>]`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr]`
 - **Entry:** `.github/workflows/generate-pass.yml`; `scripts/generate-pass.js`
 - **Files:** .github/workflows/generate-pass.yml, scripts/generate-pass.js
 - **Keywords:** pass, generate pass, workflow_dispatch, qr code, cli, operator, hmrc sandbox user, cognito test user
-- **Related:** BILL-06, BILL-07
+- **Related:** BILL-06, BILL-07, OPS-227
 
 ### Practice clients and HMRC authorisation (BILL)
 
@@ -2820,11 +2822,11 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 ## Operations and CI (OPS)
 
 <!-- generated:area OPS -->
-- [Deploy pipeline](#deploy-pipeline-ops): [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys) Cancel superseded push-triggered deploys · [OPS-02](#ops-02-derive-environment-and-deployment-names-from-a-branch) Derive environment and deployment names from a branch · [OPS-03](#ops-03-look-up-aws-resources-by-domain-convention) Look up AWS resources by domain convention · [OPS-04](#ops-04-update-route53cloudfront-origins-for-a-domain) Update Route53/CloudFront origins for a domain · [OPS-05](#ops-05-promote-a-ci-deployment-to-the-ci-apex) Promote a CI deployment to the CI apex · [OPS-06](#ops-06-run-the-full-deployment-pipeline) Run the full deployment pipeline · [OPS-07](#ops-07-lean-deploy-app-code-to-lambda-and-s3) Lean-deploy app code to Lambda and S3 · [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand) Deploy a single CDK stack on demand · [OPS-09](#ops-09-deploy-environment-stacks-and-populate-secrets) Deploy environment stacks and populate secrets · [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack) Build an environment image and deploy one environment stack · [OPS-157](#ops-157-write-an-environments-secrets-into-aws-secrets-manager) Write an environment's secrets into AWS Secrets Manager · [OPS-182](#ops-182-provision-the-customer-email-sender) Provision the customer email sender · [OPS-131](#ops-131-serve-the-404-page-and-extensionless-paths-at-the-edge) Serve the 404 page and extensionless paths at the edge · [OPS-132](#ops-132-enable-dynamodb-pitr-on-deploy) Enable DynamoDB PITR on deploy · [OPS-133](#ops-133-serve-the-root-domain-holding-page) Serve the root-domain holding page · [OPS-134](#ops-134-monitor-github-actions-ci-from-the-cli) Monitor GitHub Actions CI from the CLI · [OPS-135](#ops-135-look-up-the-cloudfront-distribution-serving-an-origin) Look up the CloudFront distribution serving an origin · [OPS-136](#ops-136-retrieve-cloudformation-stack-outputs) Retrieve CloudFormation stack outputs · [OPS-137](#ops-137-export-cognito-users-for-reporting-or-backup) Export Cognito users for reporting or backup · [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap) Remove unlisted pages from the published sitemap · [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment) Write the videos, the bundles and the home activity list into the deployed pages for the environment · [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job · [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role · [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment · [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id) Stop a stack deploy when one resource stalls with no physical id · [OPS-149](#ops-149-finish-a-deployment) Finish a deployment · [OPS-150](#ops-150-build-a-deployment) Build a deployment · [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy) Check the account's IAM role headroom before a deploy
+- [Deploy pipeline](#deploy-pipeline-ops): [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys) Cancel superseded push-triggered deploys · [OPS-02](#ops-02-derive-environment-and-deployment-names-from-a-branch) Derive environment and deployment names from a branch · [OPS-03](#ops-03-look-up-aws-resources-by-domain-convention) Look up AWS resources by domain convention · [OPS-04](#ops-04-update-route53cloudfront-origins-for-a-domain) Update Route53/CloudFront origins for a domain · [OPS-05](#ops-05-promote-a-ci-deployment-to-the-ci-apex) Promote a CI deployment to the CI apex · [OPS-06](#ops-06-run-the-full-deployment-pipeline) Run the full deployment pipeline · [OPS-07](#ops-07-lean-deploy-app-code-to-lambda-and-s3) Lean-deploy app code to Lambda and S3 · [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand) Deploy a single CDK stack on demand · [OPS-09](#ops-09-deploy-environment-stacks-and-populate-secrets) Deploy environment stacks and populate secrets · [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack) Build an environment image and deploy one environment stack · [OPS-157](#ops-157-write-an-environments-secrets-into-aws-secrets-manager) Write an environment's secrets into AWS Secrets Manager · [OPS-182](#ops-182-provision-the-customer-email-sender) Provision the customer email sender · [OPS-131](#ops-131-serve-the-404-page-and-extensionless-paths-at-the-edge) Serve the 404 page and extensionless paths at the edge · [OPS-132](#ops-132-enable-dynamodb-pitr-on-deploy) Enable DynamoDB PITR on deploy · [OPS-133](#ops-133-serve-the-root-domain-holding-page) Serve the root-domain holding page · [OPS-134](#ops-134-monitor-github-actions-ci-from-the-cli) Monitor GitHub Actions CI from the CLI · [OPS-135](#ops-135-look-up-the-cloudfront-distribution-serving-an-origin) Look up the CloudFront distribution serving an origin · [OPS-136](#ops-136-retrieve-cloudformation-stack-outputs) Retrieve CloudFormation stack outputs · [OPS-137](#ops-137-export-cognito-users-for-reporting-or-backup) Export Cognito users for reporting or backup · [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap) Remove unlisted pages from the published sitemap · [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment) Write the videos, the bundles and the home activity list into the deployed pages for the environment · [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job · [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role · [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment · [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls · [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try) Run a cdk deploy under the stall watchdog, with one more try · [OPS-149](#ops-149-finish-a-deployment) Finish a deployment · [OPS-150](#ops-150-build-a-deployment) Build a deployment · [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy) Check the account's IAM role headroom before a deploy
 - [ci slot pool and sweep](#ci-slot-pool-and-sweep-ops): [OPS-10](#ops-10-claim-release-and-track-a-ci-deployment-slot) Claim, release and track a CI deployment slot · [OPS-11](#ops-11-queue-ci-branch-deploys-in-creation-order) Queue CI branch deploys in creation order · [OPS-12](#ops-12-clean-up-expired-test-users) Clean up expired test users · [OPS-13](#ops-13-auto-destroy-stale-ci-deployments) Auto-destroy stale CI deployments · [OPS-14](#ops-14-destroy-a-named-prod-deployment-on-demand) Destroy a named prod deployment on demand · [OPS-14a](#ops-14a-wait-for-a-ci-slot-then-sweep-stale-stacks) Wait for a CI slot, then sweep stale stacks · [OPS-146](#ops-146-delete-a-deployments-app-stacks-in-parallel-waves) Delete a deployment's app stacks in parallel waves · [OPS-15](#ops-15-serialize-lane-test-user-rotation-jobs) Serialize lane test-user rotation jobs · [OPS-16](#ops-16-run-dynamodb-data-migrations) Run DynamoDB data migrations
 - [Alarms, triage and probes](#alarms-triage-and-probes-ops): [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing) Redact and gate unattended-agent output before publishing · [OPS-220](#ops-220-alarm-when-the-image-of-the-live-deployment-is-gone) Alarm when the image of the live deployment is gone · [OPS-18](#ops-18-run-alarm-triage) Run alarm triage · [OPS-19](#ops-19-kill-switch-to-stop-unattended-agent-workflows) Kill-switch to stop unattended agent workflows · [OPS-20](#ops-20-enforce-daily-run-budgets-for-agent-paths) Enforce daily run budgets for agent paths · [OPS-21](#ops-21-auto-close-resolved-alarm-issues) Auto-close resolved alarm issues · [OPS-22](#ops-22-verify-a-triage-draft-pr-stays-in-scope) Verify a triage draft-PR stays in scope · [OPS-23](#ops-23-raise-an-issue-from-a-probe-test-failure) Raise an issue from a probe-test failure · [OPS-24](#ops-24-gate-probes-on-the-main-apex-deploy) Gate probes on the main apex deploy · [OPS-25](#ops-25-record-dora-and-probe-metrics) Record DORA and probe metrics · [OPS-26](#ops-26-run-the-automated-test-suite-in-ci) Run the automated test suite in CI · [OPS-159](#ops-159-run-the-unit-system-and-browser-test-tiers-in-ci) Run the unit, system and browser test tiers in CI · [OPS-160](#ops-160-synth-the-cdk-app-for-the-ci-and-prod-environments-in-ci) Synth the CDK app for the ci and prod environments in CI · [OPS-161](#ops-161-run-the-simulator-proxy-and-exploratory-crawl-behaviour-tests-in-ci) Run the simulator, proxy and exploratory crawl behaviour tests in CI · [OPS-162](#ops-162-bundle-submitcss-at-publish-time) Bundle submit.css at publish time · [OPS-163](#ops-163-submit-the-declared-sitemaps-to-search-console-daily) Submit the declared sitemaps to Search Console daily · [OPS-197](#ops-197-check-the-runners-browser-install-in-one-job) Check the runner's browser install in one job · [OPS-27](#ops-27-run-probe-tests-against-deployed-environments) Run probe tests against deployed environments · [OPS-70](#ops-70-forward-operational-activity-events-to-telegram) Forward operational activity events to Telegram · [OPS-71](#ops-71-create-github-issues-from-cloudwatch-alarms) Create GitHub issues from CloudWatch alarms · [OPS-185](#ops-185-open-private-github-issues-from-trusted-aws-and-companies-house-events) Open private GitHub issues from trusted AWS and Companies House events · [OPS-186](#ops-186-verify-a-trusted-event-issue-against-its-source-record) Verify a trusted-event issue against its source record · [OPS-187](#ops-187-check-a-trusted-event-issue-against-its-source-and-label-the-result) Check a trusted-event issue against its source and label the result · [OPS-188](#ops-188-prove-the-trusted-event-path-on-ci-and-prod) Prove the trusted event path on ci and prod · [OPS-191](#ops-191-render-the-operator-dashboard-without-a-browser-session) Render the operator dashboard without a browser session · [OPS-192](#ops-192-judge-the-operator-dashboard-each-night-and-write-the-report) Judge the operator dashboard each night and write the report · [OPS-193](#ops-193-review-the-operator-dashboard-each-night) Review the operator dashboard each night · [OPS-194](#ops-194-run-a-read-only-nova-agent) Run a read-only Nova agent · [OPS-195](#ops-195-replay-the-alarm-triage-prompt-over-invented-alarms) Replay the alarm triage prompt over invented alarms · [OPS-72](#ops-72-forward-bedrock-budget-alerts) Forward Bedrock budget alerts · [OPS-73](#ops-73-detect-404-scan-rate-attacks) Detect 404 scan-rate attacks · [OPS-74](#ops-74-detect-waf-blocked-scan-attacks) Detect WAF-blocked scan attacks · [OPS-75](#ops-75-run-nightly-security-lake-analysis) Run nightly Security Lake analysis · [OPS-76](#ops-76-gather-alarm-evidence-for-investigation) Gather alarm evidence for investigation · [OPS-141](#ops-141-look-up-the-customer-behind-a-submission-failure-alarm) Look up the customer behind a submission-failure alarm · [OPS-77](#ops-77-silence-alarms-during-deployment-teardown) Silence alarms during deployment teardown · [OPS-78](#ops-78-verify-an-alarm-issues-claimed-transition) Verify an alarm issue's claimed transition · [OPS-79](#ops-79-track-an-alarm-familys-daily-remedy-budget) Track an alarm family's daily remedy budget · [OPS-80](#ops-80-build-aws-console-deep-links-for-operators) Build AWS console deep links for operators
 - [Security and compliance](#security-and-compliance-ops): [OPS-28](#ops-28-enforce-commit-identity-allowlist) Enforce commit identity allowlist · [OPS-29](#ops-29-verify-commit-signatures-on-pull-requests) Verify commit signatures on pull requests · [OPS-30](#ops-30-run-codeql-security-scanning) Run CodeQL security scanning · [OPS-32](#ops-32-detect-cloudformation-drift) Detect CloudFormation drift · [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants) Enforce workflow-to-workflow permission grants · [OPS-222](#ops-222-limit-the-size-of-tracked-code-files) Limit the size of tracked code files · [OPS-34](#ops-34-validate-github-actions-workflow-files) Validate GitHub Actions workflow files · [OPS-35](#ops-35-verify-third-party-console-configuration-against-declared-state) Verify third-party console configuration against declared state · [OPS-36](#ops-36-configure-dependabot-dependency-updates) Configure Dependabot dependency updates · [OPS-37](#ops-37-check-https-certificate-expiry) Check HTTPS certificate expiry · [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc) Renew the local TLS certificate by GitHub OIDC · [OPS-38](#ops-38-run-the-weekly-compliance-test-check) Run the weekly compliance-test check · [OPS-39](#ops-39-generate-a-software-bill-of-materials) Generate a software bill of materials · [OPS-218](#ops-218-read-dmarc-aggregate-reports) Read DMARC aggregate reports · [OPS-219](#ops-219-check-the-days-dmarc-reports) Check the day's DMARC reports
-- [Data protection and privacy](#data-protection-and-privacy-ops): [OPS-40](#ops-40-delete-a-customers-data-for-gdpr-erasure) Delete a customer's data for GDPR erasure · [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data) Export a customer's GDPR subject-access data · [OPS-42](#ops-42-guide-icogdpr-compliance) Guide ICO/GDPR compliance · [OPS-43](#ops-43-rotate-stored-email-address-hashes) Rotate stored email-address hashes · [OPS-168](#ops-168-roll-the-mcp-blob-key-without-breaking-sealed-data) Roll the MCP blob key without breaking sealed data · [OPS-183](#ops-183-replace-a-google-refresh-token-or-oauth-client-without-a-gap) Replace a Google refresh token or OAuth client without a gap · [OPS-184](#ops-184-run-a-full-key-rotation-with-the-operator) Run a full key rotation with the operator · [OPS-44](#ops-44-hash-and-rotate-the-subject-id-salt) Hash and rotate the subject-ID salt · [OPS-165](#ops-165-check-every-secret-against-its-rotation-schedule) Check every secret against its rotation schedule · [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme) List every GitHub secret and variable in the README · [OPS-45](#ops-45-manage-aws-secrets-manager-entries-and-rotation-tags) Manage AWS Secrets Manager entries and rotation tags · [OPS-166](#ops-166-roll-one-secret-without-an-environment-deploy) Roll one secret without an environment deploy · [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store) Rotate the user sub hash salt and re-key every store · [OPS-196](#ops-196-clear-test-records-out-of-the-customer-tables) Clear test records out of the customer tables · [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds) Expire the test items a table already holds · [OPS-170](#ops-170-check-public-surfaces-for-keys-in-the-rotation-set) Check public surfaces for keys in the rotation set · [OPS-210](#ops-210-scan-every-repository-and-branch-for-secrets) Scan every repository and branch for secrets · [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report) Report the security state of every repository in one ranked report · [OPS-46](#ops-46-query-and-persist-per-consumer-security-state-records) Query and persist per-consumer security-state records · [OPS-47](#ops-47-check-fraud-prevention-header-record-freshness) Check fraud-prevention header record freshness · [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly) Check the listing register against the bundle catalogue monthly · [OPS-214](#ops-214-write-llmstxt-llms-fulltxt-and-a-markdown-copy-of-each-page-into-the-deployed-web-root) Write llms.txt, llms-full.txt and a Markdown copy of each page into the deployed web root · [OPS-48](#ops-48-verify-backup-health-daily) Verify backup health daily · [OPS-49](#ops-49-request-a-site-or-holding-page-certificate) Request a site or holding-page certificate · [OPS-50](#ops-50-drill-and-test-pitr-database-restoration) Drill and test PITR database restoration
+- [Data protection and privacy](#data-protection-and-privacy-ops): [OPS-40](#ops-40-delete-a-customers-data-for-gdpr-erasure) Delete a customer's data for GDPR erasure · [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data) Export a customer's GDPR subject-access data · [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id) Hand a person's address to a workflow with a request id · [OPS-42](#ops-42-guide-icogdpr-compliance) Guide ICO/GDPR compliance · [OPS-43](#ops-43-rotate-stored-email-address-hashes) Rotate stored email-address hashes · [OPS-168](#ops-168-roll-the-mcp-blob-key-without-breaking-sealed-data) Roll the MCP blob key without breaking sealed data · [OPS-183](#ops-183-replace-a-google-refresh-token-or-oauth-client-without-a-gap) Replace a Google refresh token or OAuth client without a gap · [OPS-184](#ops-184-run-a-full-key-rotation-with-the-operator) Run a full key rotation with the operator · [OPS-44](#ops-44-hash-and-rotate-the-subject-id-salt) Hash and rotate the subject-ID salt · [OPS-165](#ops-165-check-every-secret-against-its-rotation-schedule) Check every secret against its rotation schedule · [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme) List every GitHub secret and variable in the README · [OPS-45](#ops-45-manage-aws-secrets-manager-entries-and-rotation-tags) Manage AWS Secrets Manager entries and rotation tags · [OPS-166](#ops-166-roll-one-secret-without-an-environment-deploy) Roll one secret without an environment deploy · [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store) Rotate the user sub hash salt and re-key every store · [OPS-196](#ops-196-clear-test-records-out-of-the-customer-tables) Clear test records out of the customer tables · [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds) Expire the test items a table already holds · [OPS-170](#ops-170-check-public-surfaces-for-keys-in-the-rotation-set) Check public surfaces for keys in the rotation set · [OPS-210](#ops-210-scan-every-repository-and-branch-for-secrets) Scan every repository and branch for secrets · [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report) Report the security state of every repository in one ranked report · [OPS-46](#ops-46-query-and-persist-per-consumer-security-state-records) Query and persist per-consumer security-state records · [OPS-47](#ops-47-check-fraud-prevention-header-record-freshness) Check fraud-prevention header record freshness · [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly) Check the listing register against the bundle catalogue monthly · [OPS-214](#ops-214-write-llmstxt-llms-fulltxt-and-a-markdown-copy-of-each-page-into-the-deployed-web-root) Write llms.txt, llms-full.txt and a Markdown copy of each page into the deployed web root · [OPS-48](#ops-48-verify-backup-health-daily) Verify backup health daily · [OPS-49](#ops-49-request-a-site-or-holding-page-certificate) Request a site or holding-page certificate · [OPS-50](#ops-50-drill-and-test-pitr-database-restoration) Drill and test PITR database restoration
 - [Video, publishing and accessibility](#video-publishing-and-accessibility-ops): [OPS-51](#ops-51-publish-build-artifacts-and-documentation) Publish build artifacts and documentation · [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy) Auto-record demo videos on prod deploy · [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly) Verify YouTube channel consistency weekly · [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys) Orchestrate demo-video recording journeys · [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video) Overlay pointer and caption cues on video · [OPS-90](#ops-90-encode-captured-video-frames-and-captions) Encode captured video frames and captions · [OPS-91](#ops-91-validate-video-scene-scripts-and-timing) Validate video scene scripts and timing · [OPS-92](#ops-92-redact-secrets-from-video-artefacts) Redact secrets from video artefacts · [OPS-93](#ops-93-publish-demo-videos-to-youtube) Publish demo videos to YouTube · [OPS-94](#ops-94-play-demo-videos-on-the-public-site) Play demo videos on the public site · [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site) Check every public video is embedded on the site · [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release) Publish the videos to the live site without a release · [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes) Publish the videos from main when a video file changes · [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video) Build the walkthrough panel under each video · [OPS-140](#ops-140-record-a-real-spreadsheet-workbook-in-collabora-online) Record a real spreadsheet workbook in Collabora Online · [OPS-223](#ops-223-cut-a-course-video-into-one-video-for-each-lesson) Cut a course video into one video for each lesson · [OPS-224](#ops-224-take-the-ladder-walkthroughs-pictures-from-its-workbooks) Take the ladder walkthrough's pictures from its workbooks · [OPS-95](#ops-95-generate-wcag-accessibility-compliance-rows) Generate WCAG accessibility compliance rows · [OPS-96](#ops-96-scan-pages-for-accessibility-violations) Scan pages for accessibility violations · [OPS-97](#ops-97-compile-the-compliance-audit-report) Compile the compliance audit report
 - [Agent workflows](#agent-workflows-ops): [OPS-54](#ops-54-define-specialized-claude-code-sub-agent-personas) Define specialized Claude Code sub-agent personas · [OPS-55](#ops-55-configure-github-copilot-review-and-workspace-setup) Configure GitHub Copilot review and workspace setup · [OPS-56](#ops-56-structure-github-issues-prs-and-funding-links) Structure GitHub issues, PRs and funding links · [OPS-216](#ops-216-relay-signed-messages-from-cloud-workers-to-the-coordinator) Relay signed messages from cloud workers to the coordinator
 - [Environment and accounts](#environment-and-accounts-ops): [OPS-60](#ops-60-guide-github-repository-configuration) Guide GitHub repository configuration · [OPS-61](#ops-61-design-ci-branch-deploys-off-the-apex) Design CI branch deploys off the apex · [OPS-62](#ops-62-report-accessibility-penetration-testing) Report accessibility penetration testing · [OPS-64](#ops-64-runbook-information-security-operations) Runbook information-security operations · [OPS-65](#ops-65-document-security-policy-and-disclosure) Document security policy and disclosure · [OPS-66](#ops-66-create-an-hmrc-sandbox-test-user) Create an HMRC sandbox test user · [OPS-67](#ops-67-apply-google-cloud--ga4-infrastructure) Apply Google Cloud / GA4 infrastructure · [OPS-68](#ops-68-provision-and-assume-roles-for-test-user-provisioning) Provision and assume roles for test-user provisioning · [OPS-69](#ops-69-assume-and-clear-local-aws-deployment-credentials) Assume and clear local AWS deployment credentials · [OPS-103](#ops-103-bootstrap-a-new-aws-account-for-cdk) Bootstrap a new AWS account for CDK
@@ -2861,7 +2863,8 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job
 - [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role
 - [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment
-- [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id) Stop a stack deploy when one resource stalls with no physical id
+- [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls
+- [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try) Run a cdk deploy under the stall watchdog, with one more try
 - [OPS-149](#ops-149-finish-a-deployment) Finish a deployment
 - [OPS-150](#ops-150-build-a-deployment) Build a deployment
 - [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy) Check the account's IAM role headroom before a deploy
@@ -3105,15 +3108,25 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Keywords:** deploy stacks, application stacks, stack order, workflow_call, deploy phase
 - **Related:** OPS-06, OPS-08
 
-#### OPS-148 Stop a stack deploy when one resource stalls with no physical id
+#### OPS-148 Stop a stack deploy that stalls
 
-- **Use when:** a `deploy-cdk-stack.yml` job sits in `cdk deploy` for an hour with one resource CREATE_IN_PROGRESS and the log shows nothing.
-- **Does:** polls `aws cloudformation list-stack-resources` every 60 s while `cdk deploy` runs. When one resource has been CREATE_IN_PROGRESS or UPDATE_IN_PROGRESS with no PhysicalResourceId for 15 minutes and no resource changed state in that time, it prints the resource and its type to the log and the step summary and stops the deploy process group, so the job fails with the resource named.
-- **Run:** `node scripts/ci/stack-stall-watchdog.mjs --stack <name> --regions "eu-west-2 us-east-1" --kill-group <pid> --marker <file>`
-- **Entry:** `scripts/ci/stack-stall-watchdog.mjs`; `.github/workflows/deploy-cdk-stack.yml`
-- **Files:** scripts/ci/stack-stall-watchdog.mjs, app/unit-tests/scripts/stackStallWatchdog.test.js, .github/workflows/deploy-cdk-stack.yml
-- **Keywords:** stall, watchdog, CREATE_IN_PROGRESS, PhysicalResourceId, cdk deploy, ExpiredToken, alarm stall
-- **Related:** OPS-124
+- **Use when:** a `cdk deploy` job sits for an hour with one resource CREATE_IN_PROGRESS, or before it makes a change set, and the log shows nothing.
+- **Does:** stack-stall-watchdog.mjs polls CloudFormation every 60 s while `cdk deploy` runs. It stops the deploy process group in two cases. In the first, one resource has been CREATE_IN_PROGRESS or UPDATE_IN_PROGRESS with no PhysicalResourceId for 15 minutes, and no resource of its stack changed state in that time. In the second, 15 minutes have passed since the deploy started, and no stack of the deploy has a new event, change set or changed resource. It prints the reason to the log and the step summary, and writes it to the marker file. A read that AWS refuses is logged once and never stops a deploy.
+- **Run:** `node scripts/ci/stack-stall-watchdog.mjs --stacks "<name> <name>" --regions "eu-west-2 us-east-1" --assembly <cdk output folder> --started-at <epoch ms> --kill-group <pid> --marker <file>`
+- **Entry:** `scripts/ci/stack-stall-watchdog.mjs`
+- **Files:** scripts/ci/stack-stall-watchdog.mjs, scripts/ci/deploy-stacks.mjs, scripts/ci/cdk-deploy-watched.sh, app/unit-tests/scripts/stackStallWatchdog.test.js
+- **Keywords:** stall, watchdog, CREATE_IN_PROGRESS, PhysicalResourceId, cdk deploy, ExpiredToken, alarm stall, change set, hang
+- **Related:** OPS-124, OPS-228
+
+#### OPS-228 Run a cdk deploy under the stall watchdog, with one more try
+
+- **Use when:** a workflow step runs `cdk deploy`, or a deploy must not hold a job until its limit when it hangs.
+- **Does:** cdk-deploy-watched.sh runs the command after `--` in its own process group, with stack-stall-watchdog.mjs beside it. When the watchdog stops the command, the script waits up to 15 minutes until CloudFormation lists no stack of the deploy in progress. Then it runs the command once more. It ends with the exit code of the last try. A command that fails by itself gets no second try.
+- **Run:** `../scripts/ci/cdk-deploy-watched.sh --stacks "<name> <name>" --regions "eu-west-2 us-east-1" -- npx cdk deploy <name> <name>`, from a folder that holds a cdk.json
+- **Entry:** `scripts/ci/cdk-deploy-watched.sh`
+- **Files:** scripts/ci/cdk-deploy-watched.sh, scripts/ci/deploy-stacks.mjs, scripts/ci/stack-stall-watchdog.mjs, app/unit-tests/scripts/cdkDeployWatched.test.js, app/unit-tests/workflowStepLimits.test.js
+- **Keywords:** cdk deploy, retry, second try, stall, hang, process group, stack in progress, settle
+- **Related:** OPS-148, OPS-08
 
 #### OPS-149 Finish a deployment
 
@@ -3857,6 +3870,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- generated:group data-protection-and-privacy-ops -->
 - [OPS-40](#ops-40-delete-a-customers-data-for-gdpr-erasure) Delete a customer's data for GDPR erasure
 - [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data) Export a customer's GDPR subject-access data
+- [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id) Hand a person's address to a workflow with a request id
 - [OPS-42](#ops-42-guide-icogdpr-compliance) Guide ICO/GDPR compliance
 - [OPS-43](#ops-43-rotate-stored-email-address-hashes) Rotate stored email-address hashes
 - [OPS-168](#ops-168-roll-the-mcp-blob-key-without-breaking-sealed-data) Roll the MCP blob key without breaking sealed data
@@ -3885,22 +3899,32 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### OPS-40 Delete a customer's data for GDPR erasure
 
 - **Use when:** a customer has exercised their GDPR right to erasure.
-- **Does:** delete-user-data.js deletes a customer's DynamoDB records, OAuth tokens and audit logs, via the DynamoDB API and Secrets Manager. It reads the ids of the customer's subscription rows from the analytics lake, because the subscriptions table has no hashed-sub key. delete-user-data-by-email.yml finds the Cognito user by email with list-users, hashes its sub, exports the data, calls delete-user-data.yml with the hashed sub, then deletes the Cognito user. delete-user-data.yml deletes by hashed sub alone, for an account with no Cognito user. confirm=false runs a dry run. A confirmed erasure writes the hashed sub and its time to the erasure record (`<env>-env-erasures`), which a restore reads to delete the data again (--restored-table).
-- **Run:** `gh workflow run delete-user-data-by-email.yml -f email=<email> -f environment-name=<ci|prod> -f confirm=<true|false>`; `gh workflow run delete-user-data.yml -f hashed-sub=<hash> -f environment-name=<ci|prod> -f confirm=<true|false>`
+- **Does:** delete-user-data.js deletes a customer's DynamoDB records, OAuth tokens and audit logs, via the DynamoDB API and Secrets Manager. It reads the ids of the customer's subscription rows from the analytics lake, because the subscriptions table has no hashed-sub key. delete-user-data-by-email.yml finds the Cognito user by email with list-users, hashes its sub, writes the export to the environment's private exports bucket, calls delete-user-data.yml, then deletes the Cognito user. Both workflows take a request id from data-subject.js and never the address or the hashed sub. delete-user-data.yml deletes by hashed sub alone, for an account with no Cognito user. confirm=false runs a dry run. A confirmed erasure writes the hashed sub and its time to the erasure record (`<env>-env-erasures`), which a restore reads to delete the data again (--restored-table).
+- **Run:** `node scripts/data-subject.js request <ci|prod>`, then `gh workflow run delete-user-data-by-email.yml -f request-id=<id> -f environment-name=<ci|prod> -f confirm=<true|false>`; `node scripts/data-subject.js request <ci|prod> hashed-sub`, then `gh workflow run delete-user-data.yml -f request-id=<id> -f environment-name=<ci|prod> -f confirm=<true|false>`
 - **Entry:** `scripts/delete-user-data.js:main`
 - **Files:** .github/workflows/delete-user-data-by-email.yml, .github/workflows/delete-user-data.yml, scripts/delete-user-data.js, app/unit-tests/scripts/deleteUserData.test.js
 - **Keywords:** gdpr erasure, delete user data, right to be forgotten, hashed sub, cognito list-users, email lookup, dry run
-- **Related:** OPS-41, OPS-49
+- **Related:** OPS-41, OPS-49, OPS-227
 
 #### OPS-41 Export a customer's GDPR subject-access data
 
 - **Use when:** a customer has made a GDPR subject-access request.
-- **Does:** export-user-data.js compiles a customer's personal data into one subject-access package. It reads DynamoDB records, S3 receipts, Athena-queried activity and email records.
-- **Run:** `gh workflow run export-user-data.yml -f email=<email> -f environment-name=<ci|prod> -f confirm=<true|false>`
+- **Does:** export-user-data.js compiles a customer's personal data into one subject-access package. It reads DynamoDB records, S3 receipts, Athena-queried activity and email records. The workflow takes a request id from data-subject.js and writes the package to the environment's private exports bucket, which deletes it after 30 days.
+- **Run:** `node scripts/data-subject.js request <ci|prod>`, then `gh workflow run export-user-data.yml -f request-id=<id> -f environment-name=<ci|prod> -f confirm=<true|false>`
 - **Entry:** `scripts/export-user-data.js:main`
 - **Files:** .github/workflows/export-user-data.yml, scripts/export-user-data.js
 - **Keywords:** gdpr subject access, export user data, sar, data export, personal data package
-- **Related:** OPS-40, OPS-49
+- **Related:** OPS-40, OPS-49, OPS-227
+
+#### OPS-227 Hand a person's address to a workflow with a request id
+
+- **Use when:** a workflow must act for one person (an export, an erasure, a pass for one email), and it needs the person's address or hashed sub.
+- **Does:** data-subject.js request asks for the address on the laptop, writes it to an encrypted Parameter Store parameter that expires after one day, and prints a random request id. The workflow takes the id as its input. It then reads the parameter, masks the value in its log, finds the Cognito user, and deletes the parameter at the end.
+- **Run:** `. ./scripts/aws-use-submit-profile.sh <ci|prod>`, then `node scripts/data-subject.js request <ci|prod>`, or `node scripts/data-subject.js request <ci|prod> hashed-sub`
+- **Entry:** `scripts/data-subject.js:createRequest`
+- **Files:** scripts/data-subject.js, scripts/lib/publicLog.js, app/unit-tests/scripts/dataSubject.test.js, app/unit-tests/personalDataWorkflows.test.js
+- **Keywords:** data subject request, request id, person's address, parameter store, mask, public log, workflow input
+- **Related:** OPS-40, OPS-41, BILL-11
 
 #### OPS-42 Guide ICO/GDPR compliance
 
@@ -7696,7 +7720,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - alarm lookup: [DEV-42](#dev-42-look-up-a-vat-submission-failure-alarms-customer)
 - alarm replay: [OPS-195](#ops-195-replay-the-alarm-triage-prompt-over-invented-alarms)
 - alarm silence: [OPS-77](#ops-77-silence-alarms-during-deployment-teardown)
-- alarm stall: [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id)
+- alarm stall: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls)
 - alarm state change: [OPS-71](#ops-71-create-github-issues-from-cloudwatch-alarms), [DATA-03](#data-03-transform-alarm-state-changes-into-lake-rows)
 - alarm state changes daily: [DATA-31](#data-31-sql-views-dora-and-operations)
 - alarm triage: [OPS-18](#ops-18-run-alarm-triage)
@@ -8016,7 +8040,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - cdk application logging: [OPS-129](#ops-129-configure-lambdacdk-application-logging)
 - cdk config: [OPS-126](#ops-126-provide-config-composition-helpers-for-cdk-code)
 - cdk custom resource: [DATA-10](#data-10-create-or-replace-athena-business-views)
-- cdk deploy: [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand), [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack), [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id), [SS-36](#ss-36-deploy-the-spreadsheets-and-diya-gl-sites)
+- cdk deploy: [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand), [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack), [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls), [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try), [SS-36](#ss-36-deploy-the-spreadsheets-and-diya-gl-sites)
 - cdk diff: [SS-35](#ss-35-cdk-spreadsheetsstack)
 - cdk entrypoint: [OPS-123](#ops-123-wire-cdk-application-entrypoints-per-account)
 - cdk introspection: [DEV-13](#dev-13-generate-the-openapi-spec-from-cdk-route-definitions)
@@ -8039,6 +8063,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - change of address: [CH-05](#ch-05-file-a-change-of-registered-office-address)
 - change of email: [CH-06](#ch-06-file-a-change-of-registered-email-address)
 - change sequence: [DATA-04](#data-04-stream-dynamodb-table-changes-into-the-lake)
+- change set: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls)
 - changed files: [OPS-91](#ops-91-validate-video-scene-scripts-and-timing)
 - changelineamount: [SS-04](#ss-04-apply-book-edits-and-derivations)
 - channel: [DATA-68](#data-68-sql-view-campaign-results-by-place), [DEV-41](#dev-41-publish-videos-to-the-youtube-channel)
@@ -8310,7 +8335,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - create-secrets: [OPS-09](#ops-09-deploy-environment-stacks-and-populate-secrets)
 - create-test-user: [DEV-06](#dev-06-simulate-hmrc-test-user-provisioning-and-api-docs)
 - create-test-user api: [OPS-66](#ops-66-create-an-hmrc-sandbox-test-user)
-- create_in_progress: [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id)
+- create_in_progress: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls)
 - createinvitation: [BILL-12](#bill-12-invite-a-client-to-authorise-agent-access)
 - createpass: [BILL-06](#bill-06-generate-a-token-charged-pass), [BILL-07](#bill-07-admin-issue-a-pass)
 - creating: [OPS-132](#ops-132-enable-dynamodb-pitr-on-deploy)
@@ -8393,6 +8418,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - data protection: [OPS-42](#ops-42-guide-icogdpr-compliance)
 - data stack: [OPS-113](#ops-113-provision-the-dynamodb-and-s3-data-stack)
 - data streams: [DATA-38](#data-38-sync-ga4-properties-streams-and-key-events)
+- data subject request: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - data tab: [DATA-18](#data-18-publish-the-nightly-operator-dashboard-snapshot)
 - data theft alarm: [OPS-122](#ops-122-provision-the-security-detection-stack)
 - data transfer: [DATA-39](#data-39-sync-ga4-in-bigquery-scheduled-queries)
@@ -8693,7 +8719,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - expire-sandbox: [BILL-21](#bill-21-expire-lapsed-diya-gl-books-by-s3-lifecycle)
 - expire-sandbox lifecycle: [BILL-39](#bill-39-cdk-diya-gl-stack)
 - expired token: [DEV-68](#dev-68-check-that-the-sessions-aws-profile-is-live-for-the-cli-and-the-sdk-and-each-sso-profile-when-asked)
-- expiredtoken: [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id)
+- expiredtoken: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls)
 - expires at: [OPS-165](#ops-165-check-every-secret-against-its-rotation-schedule)
 - expiresat: [DEV-68](#dev-68-check-that-the-sessions-aws-profile-is-live-for-the-cli-and-the-sdk-and-each-sso-profile-when-asked)
 - expiry: [BILL-42](#bill-42-parse-iso-8601-durations-for-expiry)
@@ -8944,6 +8970,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - hand off: [MCP-24](#mcp-24-hand-the-vat-accounts-and-company-tax-return-figures-to-the-browser-to-file)
 - handover: [DEV-70](#dev-70-take-over-the-session-handover-file)
 - handover file: [DEV-62](#dev-62-write-the-handover-file-and-say-whether-a-compaction-a-clear-or-a-restart-is-safe)
+- hang: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls), [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - hard failure: [OPS-92](#ops-92-redact-secrets-from-video-artefacts)
 - harness endpoint: [MCP-19](#mcp-19-demonstrate-the-submission-mcp-in-a-scripted-chat-harness)
 - hash aliases: [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store)
@@ -9334,6 +9361,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - marketing session: [DEV-57](#dev-57-run-a-time-boxed-marketing-campaign-session)
 - marketing site: [OPS-49](#ops-49-request-a-site-or-holding-page-certificate)
 - marketing site drift: [SITE-44](#site-44-check-the-marketing-site-against-the-sibling-sites-monthly)
+- mask: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - mask ip: [HMRC-27](#hmrc-27-validate-hmrc-identifiers-dates-and-amounts)
 - master books: [SS-10](#ss-10-extract-reconciliation-scenarios-from-master-books)
 - maven package: [OPS-150](#ops-150-build-a-deployment)
@@ -9607,6 +9635,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - paid without activation: [DEV-53](#dev-53-repair-a-paid-stripe-charge-that-has-no-activation)
 - parallel branch: [DATA-22](#data-22-orchestrate-the-nightly-ingestion-workflow)
 - parallel delete: [OPS-146](#ops-146-delete-a-deployments-app-stacks-in-parallel-waves)
+- parameter store: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - parquet: [DATA-02](#data-02-transform-activity-events-into-lake-rows)
 - parseisodurationtodate: [BILL-42](#bill-42-parse-iso-8601-durations-for-expiry)
 - part video: [OPS-223](#ops-223-cut-a-course-video-into-one-video-for-each-lesson)
@@ -9667,13 +9696,14 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - permission grant: [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants)
 - permission prompt: [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator)
 - perplexitybot: [DATA-75](#data-75-refresh-the-ai-vendors-published-address-ranges-in-the-lake-each-day)
+- person's address: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - personal allowance: [SS-19](#ss-19-update-annual-hmrc-tax-rate-data)
 - personal code: [MCP-20](#mcp-20-take-companies-house-codes-on-a-page-instead-of-in-the-chat)
 - personal data package: [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data)
 - persons with significant control: [CH-29](#ch-29-read-plain-reports-on-a-company-from-its-companies-house-record)
 - phone width: [DEV-47](#dev-47-capture-a-screenshot-of-every-site-page)
 - physical pass: [BILL-06](#bill-06-generate-a-token-charged-pass)
-- physicalresourceid: [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id)
+- physicalresourceid: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls)
 - pii redaction: [OPS-81](#ops-81-mask-and-redact-sensitive-data-from-logs), [OPS-86](#ops-86-provide-structured-pii-redacting-logging)
 - pinned actions: [DEV-56](#dev-56-audit-the-workspaces-technical-debt)
 - pino logger: [OPS-86](#ops-86-provide-structured-pii-redacting-logging)
@@ -9786,6 +9816,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - probe runs: [DATA-15](#data-15-catalogue-workflow-probe-and-agent-run-data)
 - probe test: [OPS-27](#ops-27-run-probe-tests-against-deployed-environments)
 - probe-failure-issue.yml: [OPS-23](#ops-23-raise-an-issue-from-a-probe-test-failure)
+- process group: [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - processingfailed: [DATA-02](#data-02-transform-activity-events-into-lake-rows)
 - prod: [OPS-188](#ops-188-prove-the-trusted-event-path-on-ci-and-prod)
 - prod apex: [OPS-06](#ops-06-run-the-full-deployment-pipeline)
@@ -9817,6 +9848,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - psc change: [SITE-36](#site-36-compute-due-dates-from-sourced-rules)
 - pubbalsht: [MCP-04](#mcp-04-derive-micro-entity-accounts-figures-for-companies-house-filing)
 - public demo: [DEV-07](#dev-07-simulate-the-public-demos-billing-and-oauth)
+- public log: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - public lookup: [CH-20](#ch-20-look-up-a-companys-filing-deadlines-with-no-sign-in), [CH-22](#ch-22-read-a-companys-register-for-a-prefilled-package-with-no-sign-in)
 - public site: [OPS-94](#ops-94-play-demo-videos-on-the-public-site), [MCP-15](#mcp-15-explain-the-mcp-connector-and-servers-on-the-public-site)
 - public surfaces: [OPS-170](#ops-170-check-public-surfaces-for-keys-in-the-rotation-set)
@@ -9970,6 +10002,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - repository contents: [DEV-22](#dev-22-clean-and-update-local-build-state)
 - repository hygiene: [DEV-56](#dev-56-audit-the-workspaces-technical-debt)
 - request cache: [SITE-16](#site-16-configure-the-frontend-via-toml-and-env-libraries)
+- request id: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - request-site-cert.yml: [OPS-49](#ops-49-request-a-site-or-holding-page-certificate)
 - request_companies_house_codes: [MCP-20](#mcp-20-take-companies-house-codes-on-a-page-instead-of-in-the-chat)
 - request_hmrc_authorisation: [MCP-21](#mcp-21-start-an-hmrc-grant-from-the-mcp)
@@ -10005,7 +10038,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - retire.js: [SS-45](#ss-45-run-compliance-checks)
 - retrieved: [SITE-22](#site-22-source-and-publish-sourced-tax-facts)
 - retrieveuserbundles: [BILL-02](#bill-02-list-a-users-bundles-and-token-balance)
-- retry: [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job)
+- retry: [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job), [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - retry navigation: [DEV-19](#dev-19-provide-shared-behaviour-test-fixtures-and-steps)
 - retryable error: [OPS-87](#ops-87-process-sqs-message-batches-in-lambda-workers)
 - return url allow-list: [BILL-24](#bill-24-create-a-stripe-checkout-session)
@@ -10153,6 +10186,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - second engine: [SS-01](#ss-01-run-the-diya-gl-calculation-engine), [SS-11](#ss-11-reconcile-generated-packages-against-expected-figures)
 - second pass: [OPS-18](#ops-18-run-alarm-triage)
 - second store: [SS-28](#ss-28-store-books-in-google-drive)
+- second try: [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - secret cache: [OPS-167](#ops-167-read-a-secrets-manager-secret-with-a-five-minute-cache-and-a-forced-refresh)
 - secret origin header: [SITE-26](#site-26-check-that-an-api-request-came-through-cloudfront)
 - secret rotation: [OPS-165](#ops-165-check-every-secret-against-its-rotation-schedule)
@@ -10222,6 +10256,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - setownerbooksretention: [BILL-21](#bill-21-expire-lapsed-diya-gl-books-by-s3-lifecycle)
 - settings cog: [SITE-24](#site-24-change-an-account-setting)
 - settings page: [SITE-24](#site-24-change-an-account-setting)
+- settle: [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - settle in-flight work: [DEV-35](#dev-35-cool-down-an-overloaded-batch), [SS-54](#ss-54-cool-down-an-overloaded-batch)
 - setup currency: [DEV-67](#dev-67-run-the-delivery-loop-with-the-cloud-workers-doing-the-compute)
 - setup java: [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job)
@@ -10319,6 +10354,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - sso-check: [DEV-73](#dev-73-pick-the-aws-credentials-and-profile-for-a-local-aws-call)
 - stack: [CH-14](#ch-14-provision-the-companies-house-cdk-stack)
 - stack error alarm: [OPS-124](#ops-124-define-shared-lambda-cdk-constructs)
+- stack in progress: [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - stack job: [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys)
 - stack names: [DEV-73](#dev-73-pick-the-aws-credentials-and-profile-for-a-local-aws-call)
 - stack order: [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment)
@@ -10336,7 +10372,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - stale translation: [SITE-30](#site-30-build-the-welsh-pages)
 - stale video: [OPS-93](#ops-93-publish-demo-videos-to-youtube)
 - staleness: [DEV-70](#dev-70-take-over-the-session-handover-file)
-- stall: [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id)
+- stall: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls), [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try)
 - standalone cdk app: [DATA-17](#data-17-export-aws-billing-data-in-focus-format)
 - standing sets: [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy)
 - start execution: [DATA-60](#data-60-replay-one-analytics-nightly-by-dispatch)
@@ -10750,7 +10786,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - watch page: [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release)
 - watch skill: [SS-50](#ss-50-watch-github-ci-to-green)
 - watchalerts: [SITE-42](#site-42-send-the-watched-company-alert-emails)
-- watchdog: [OPS-148](#ops-148-stop-a-stack-deploy-when-one-resource-stalls-with-no-physical-id)
+- watchdog: [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls)
 - watched companies: [CH-23](#ch-23-keep-a-watch-list-of-companies)
 - watched company: [SITE-42](#site-42-send-the-watched-company-alert-emails)
 - wave: [OPS-146](#ops-146-delete-a-deployments-app-stacks-in-parallel-waves)
@@ -10795,6 +10831,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - worked example: [MCP-29](#mcp-29-answer-help-questions-and-the-diya-gl-book-format-from-the-hosted-connector)
 - worker: [DEV-65](#dev-65-lease-a-cloud-work-repository-and-start-a-worker-session)
 - worker handler: [HMRC-30](#hmrc-30-persist-async-hmrc-api-request-state)
+- workflow input: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - workflow lint: [OPS-34](#ops-34-validate-github-actions-workflow-files)
 - workflow permissions: [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants)
 - workflow references: [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme)

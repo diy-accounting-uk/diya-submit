@@ -2,13 +2,16 @@
 # Copyright (C) 2006-2026 DIY Accounting Limited
 
 name: Delete User Data (GDPR)
-run-name: "delete user data for ${{ inputs.environment-name }} (hashed-sub: ${{ inputs.hashed-sub }})"
+run-name: "delete user data for ${{ inputs.environment-name }} (request ${{ inputs.request-id }})"
+
+# The request (scripts/data-subject.js) holds the hashed sub. The run page, the log, the summary and
+# the artifact of this repository are public, so they hold the request id and never the hashed sub.
 
 on:
   workflow_dispatch:
     inputs:
-      hashed-sub:
-        description: 'User hashed sub (64-char hex)'
+      request-id:
+        description: 'Id that "node scripts/data-subject.js request <environment> hashed-sub" printed'
         required: true
         type: string
       environment-name:
@@ -25,7 +28,7 @@ on:
         default: false
   workflow_call:
     inputs:
-      hashed-sub:
+      request-id:
         type: string
         required: true
       environment-name:
@@ -52,6 +55,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Set up the toolchain
         timeout-minutes: 6
         uses: ./.github/actions/setup-toolchain
@@ -63,24 +73,33 @@ jobs:
           deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Read the hashed sub of the request
+        id: subject
+        env:
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          REQUEST_ID: ${{ inputs.request-id }}
+        run: node scripts/data-subject.js read "${ENVIRONMENT_NAME}" "${REQUEST_ID}" hashed-sub
+
       - name: Delete user data (dry run)
         if: ${{ inputs.confirm != 'true' && inputs.confirm != true }}
         env:
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          HASHED_SUB: ${{ steps.subject.outputs.hashed-sub }}
         run: |
           set -o pipefail
-          node scripts/delete-user-data.js "${{ inputs.environment-name }}" \
-            --hashed-sub "${{ inputs.hashed-sub }}" \
+          node scripts/delete-user-data.js "${ENVIRONMENT_NAME}" \
+            --hashed-sub "${HASHED_SUB}" \
             --json | tee deletion-summary.json
 
       - name: Delete user data (confirmed)
         if: ${{ inputs.confirm == 'true' || inputs.confirm == true }}
         env:
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          HASHED_SUB: ${{ steps.subject.outputs.hashed-sub }}
         run: |
           set -o pipefail
-          node scripts/delete-user-data.js "${{ inputs.environment-name }}" \
-            --hashed-sub "${{ inputs.hashed-sub }}" \
+          node scripts/delete-user-data.js "${ENVIRONMENT_NAME}" \
+            --hashed-sub "${HASHED_SUB}" \
             --confirm --json | tee deletion-summary.json
 
       - name: Copy the erasure record to the backup account
@@ -90,15 +109,17 @@ jobs:
       - name: Upload deletion summary
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: deletion-summary-${{ inputs.hashed-sub }}
+          name: deletion-summary-${{ inputs.request-id }}
           path: deletion-summary.json
-          retention-days: 2555  # ~7 years for GDPR audit trail
+          # GitHub keeps an artifact for 90 days at most. The lasting record of an erasure is the
+          # copy of the erasure record in the backup account.
+          retention-days: 90
 
       - name: Generate step summary
         run: |
           echo "# User Data Deletion Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Hashed Sub**: \`${{ inputs.hashed-sub }}\`" >> $GITHUB_STEP_SUMMARY
+          echo "**Request**: \`${{ inputs.request-id }}\`" >> $GITHUB_STEP_SUMMARY
           echo "**Environment**: ${{ inputs.environment-name }}" >> $GITHUB_STEP_SUMMARY
           echo "**Confirmed**: ${{ inputs.confirm }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
@@ -107,3 +128,10 @@ jobs:
             cat deletion-summary.json >> $GITHUB_STEP_SUMMARY
             echo '```' >> $GITHUB_STEP_SUMMARY
           fi
+
+      - name: Delete the hashed sub of the request
+        if: always()
+        env:
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+          REQUEST_ID: ${{ inputs.request-id }}
+        run: node scripts/data-subject.js forget "${ENVIRONMENT_NAME}" "${REQUEST_ID}" hashed-sub

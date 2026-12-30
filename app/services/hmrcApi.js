@@ -913,16 +913,16 @@ export function http403ForbiddenFromHmrcResponse(hmrcAccessToken, hmrcResponse, 
       govClientHeaderKeys: Object.keys(govClientHeaders || {}),
     },
   };
+  const hmrcCode = extractHmrcErrorCode(hmrcResponse.data);
+  const hmrcAnswerText = hmrcCode ? `HMRC answered 403 with the code ${hmrcCode}` : "HMRC answered 403 with no code";
   logger.warn({
-    message: "Forbidden - Access token may be invalid, expired, or lack required permissions",
+    message: hmrcAnswerText,
     hmrcAccessTokenData,
     hmrcResponseCode: hmrcResponse.status,
     hmrcError: loggedHmrcErrorOf(hmrcResponse.data),
   });
 
-  const message = errorDetails
-    ? errorDetails.userMessage
-    : "Forbidden - Access token may be invalid, expired, or lack required permissions";
+  const message = errorDetails ? errorDetails.userMessage : hmrcAnswerText;
   const errorResponse = {
     hmrcResponseCode: hmrcResponse.status,
     responseBody: hmrcResponse.data,

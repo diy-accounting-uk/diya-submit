@@ -690,11 +690,11 @@
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!E8}}",
+          "text": "{{text:L2/Bank.xlsx!Apr!G5}}",
           "then": "Tab",
-          "caption": "The code {{text:L2/Bank.xlsx!Apr!E8}} is for a transfer: this is the shop's own cash, from the till.",
-          "headline": "Code {{text:L2/Bank.xlsx!Apr!E8}}: a transfer",
-          "keyWord": "transfer"
+          "caption": "The code {{text:L2/Bank.xlsx!Apr!G5}} is for cash paid into the bank. This is the shop's own cash, from the till.",
+          "headline": "Code {{text:L2/Bank.xlsx!Apr!G5}}: cash paid in",
+          "keyWord": "cash"
         },
         {
           "action": "sheetType",
@@ -702,6 +702,10 @@
           "then": "Enter",
           "caption": "{{pounds:L2/Bank.xlsx!Apr!F8}} of cash takings is paid in.",
           "headline": "{{pounds:L2/Bank.xlsx!Apr!F8}} paid in"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!T12"
         },
         {
           "action": "sheetCell",
@@ -943,6 +947,14 @@
         {
           "action": "sheetClear",
           "cells": "Apr!S6:X6"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!AC6"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!G6"
         },
         {
           "action": "sheetCell",

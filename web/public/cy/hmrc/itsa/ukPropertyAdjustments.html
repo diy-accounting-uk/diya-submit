@@ -163,14 +163,15 @@
           Os anfonwch ddiweddariad, diwygiad neu gyflwyniad blynyddol ar ôl yr addasiad hwn, mae CThEF yn canslo’r addasiad. Gwnewch ef eto
           bryd hynny.
         </p>
-        <div class="button-group">
+        <div id="submissionCost" class="submission-cost" data-submit-button="adjustmentSends"></div>
+        <fieldset id="adjustmentSends" class="button-group" role="presentation" style="border: 0; margin-inline: 0; padding: 0">
           <button data-i18n="itsa-uk-adjustments.submit-adjustment-22f47f" type="button" id="submitAdjustmentBtn" class="btn">
             Cyflwyno’r addasiad
           </button>
           <button data-i18n="itsa-uk-adjustments.nothing-to-adjust-fafd77" type="button" id="zeroAdjustmentsBtn" class="secondary-button">
             Dim byd i’w addasu
           </button>
-        </div>
+        </fieldset>
       </div>
 
       <!-- The check page, between the form and HMRC -->
@@ -230,6 +231,7 @@
     <script src="../../../widgets/status-messages.js"></script>
     <script src="../../../widgets/signed-out-panel.js"></script>
     <script src="../../../widgets/pass-redeemer.js"></script>
+    <script src="../../../widgets/submission-cost.js"></script>
     <script src="../../../lib/money-format.js"></script>
     <script src="../../../lib/money-input.js"></script>
     <script src="../../../lib/self-employment-expenses.js"></script>

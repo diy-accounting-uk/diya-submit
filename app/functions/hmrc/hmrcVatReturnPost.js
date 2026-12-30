@@ -20,6 +20,7 @@ import {
   http200OkResponse,
   parseRequestBody,
   buildValidationError,
+  http400BadRequestResponse,
   http401UnauthorizedResponse,
   http403ForbiddenResponse,
   http409ConflictResponse,
@@ -85,6 +86,7 @@ import { countsFromDayOfMonth, validatedVatFillSource } from "../../services/vat
 import { warmOperators } from "../../lib/operators.js";
 import { emitMetric } from "../../lib/emfMetrics.js";
 import { isClientAuthorisedForService } from "../../lib/hmrcAgentAuthorisation.js";
+import { firstSendDay, hasPeriodEnded } from "../../../web/public/lib/vat-period-end.js";
 
 const logger = createLogger({ source: "app/functions/hmrc/hmrcVatReturnPost.js" });
 
@@ -108,9 +110,12 @@ function emitSubmissionMetric(metricName, actor) {
  * customer validation errors (like picking the wrong dates).
  *
  * @param {number} status - HTTP status code from HMRC
+ * @param {string|null} hmrcCode - HMRC's error code
  * @returns {boolean} true if a failure metric should be emitted
  */
-function shouldEmitFailureMetric(status) {
+function shouldEmitFailureMetric(status, hmrcCode) {
+  // The customer sent the return before its period ended, and HMRC answers that with a 403.
+  if (hmrcCode === "TAX_PERIOD_NOT_ENDED") return false;
   // 400: customer validation error (e.g., dates don't match any obligation)
   // 401/403: our token handling issue
   // 429: our rate limiting
@@ -150,13 +155,13 @@ async function recordSubmissionFailure({ failure, summary, userSub, detail = {},
   });
 }
 
-async function recordHmrcRefusal({ status, userSub, clientId }) {
+async function recordHmrcRefusal({ status, hmrcCode, userSub, clientId }) {
   await recordSubmissionFailure({
     failure: "hmrc-rejected",
     summary: "VAT return rejected by HMRC",
     userSub,
     detail: { hmrcStatus: status },
-    emitMetric: shouldEmitFailureMetric(status),
+    emitMetric: shouldEmitFailureMetric(status, hmrcCode),
     clientId,
   });
 }
@@ -368,12 +373,32 @@ export function extractAndValidateParameters(event, errorMessages) {
   };
 }
 
+// HMRC refuses a return for a period that has not ended, so it is refused here with the first day it can be sent.
+async function refusePeriodNotEnded({ request, responseHeaders, obligation, userSub, clientId }) {
+  const sendFrom = firstSendDay(obligation.end);
+  logger.warn({ message: "Requested period has not ended", periodEnd: obligation.end, sendFrom });
+  await recordSubmissionFailure({
+    failure: "period-not-ended",
+    summary: "VAT return blocked: the period has not ended",
+    userSub,
+    emitMetric: false,
+    clientId,
+  });
+  const sendFromText = new Date(sendFrom).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return http400BadRequestResponse({
+    request,
+    headers: { ...responseHeaders },
+    message: `The VAT period ${describeObligationPeriod(obligation)} has not ended. HMRC takes the return from ${sendFromText}.`,
+    error: { reason: "period_not_ended", periodEnd: obligation.end },
+  });
+}
+
 /**
  * Resolve the opaque HMRC period key for the period the customer entered.
  *
  * Returns `{ periodKey }` when a period can be filed, or `{ response }` carrying the HTTP
- * response to send back — the period is already filed, matches nothing HMRC knows about, or
- * the obligations call failed.
+ * response to send back — the period is already filed, has not ended, matches nothing HMRC knows
+ * about, or the obligations call failed.
  */
 async function resolvePeriodKeyFromObligations({
   request,
@@ -438,6 +463,10 @@ async function resolvePeriodKeyFromObligations({
   const matchedObligation = isOtherStart ? null : closeObligation;
 
   if (matchedObligation?.status === "O") {
+    // HMRC's sandbox can list open periods in the future and takes a return for them, which a tester opts in to.
+    if (!allowSyntheticObligations && !hasPeriodEnded(matchedObligation.end, new Date())) {
+      return { response: await refusePeriodNotEnded({ request, responseHeaders, obligation: matchedObligation, userSub, clientId }) };
+    }
     return { periodKey: matchedObligation.periodKey };
   }
   if (allowSyntheticObligations) {
@@ -1014,7 +1043,13 @@ export async function workerHandler(event) {
         await releaseSubmissionLock(userSub, vatSubmissionLockId(payload.vatNumber, payload.periodKey), requestId, asyncRequestsTableName);
       }
       if (error instanceof HmrcTemporaryError) {
-        await recordHmrcRefusal({ status: error.result.hmrcResponse.status, userSub, clientId: payload?.clientId });
+        const { hmrcResponse, hmrcResponseBody } = error.result;
+        await recordHmrcRefusal({
+          status: hmrcResponse.status,
+          hmrcCode: extractHmrcErrorCode(hmrcResponseBody),
+          userSub,
+          clientId: payload?.clientId,
+        });
       } else if (error instanceof FilingOutcomeUnknownError) {
         await recordSubmissionFailure({
           failure: "hmrc-timeout",
@@ -1136,7 +1171,12 @@ export async function submitVat(
       await chargeTokenOnSuccess(auditForUserSub, "submit-vat");
     });
   } else if (!isRetriedByQueue(hmrcResponse.status) && !filingMayBeWithHmrc()) {
-    await recordHmrcRefusal({ status: hmrcResponse.status, userSub: auditForUserSub, clientId });
+    await recordHmrcRefusal({
+      status: hmrcResponse.status,
+      hmrcCode: extractHmrcErrorCode(hmrcResponseBody),
+      userSub: auditForUserSub,
+      clientId,
+    });
   }
 
   return { hmrcRequestBody, receipt: hmrcResponseBody, hmrcResponse, hmrcResponseBody, hmrcRequestUrl };

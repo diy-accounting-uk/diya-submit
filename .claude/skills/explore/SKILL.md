@@ -119,8 +119,9 @@ Each brief is self-contained and holds:
 - The site has no theme control: the role agent sets dark with `browser_emulate_media`.
 - The mint in step 3 of "Before" is a ci Cognito write that the session runs, and every role
   pass starts within an hour of it.
-- The operator pass needs the operator bundle: the operator dispatches `generate-pass.yml` with
-  `pass-type=operator` for the test user, and the role agent redeems the link on the set's own
+- The operator pass needs the operator bundle: the operator runs
+  `node scripts/data-subject.js request ci`, types the test user's email, and dispatches
+  `generate-pass.yml` with `pass-type=operator` and the `request-id` that it printed, and the role agent redeems the link on the set's own
   host. That bundle carries no `qualifiers.synthetic`, so the developer-mode overlay needs a
   second pass that grants it.
 - The customer pass needs a Companies House company authentication code and a CT600 book file

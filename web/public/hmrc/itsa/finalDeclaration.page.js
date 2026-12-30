@@ -1,7 +1,14 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
-import { calculationCopyHtml, declarationCopyHtml, mountCopy, formatLongDate, businessLabel } from "../../lib/itsa-calculation-record.js";
+import {
+  calculationCopyHtml,
+  declarationCopyHtml,
+  mountCopy,
+  formatLongDate,
+  formatNino,
+  businessLabel,
+} from "../../lib/itsa-calculation-record.js";
 
 // page-chrome.js gives the text in the reader's language; without it (in a unit test) the English stands.
 const siteText = (id, english, values) =>
@@ -270,11 +277,13 @@ async function displayBusinessesAndLossPositions(calculation, nino, taxYear, hmr
   const anyUnclaimedLoss = rows.some((row) => row.checkable && row.hasLoss && !row.claims);
 
   const headerRow = document.createElement("tr");
-  [
-    siteText("itsa.business", "Business"),
-    siteText("itsa-final.latest-period-end", "Latest period end date"),
-    siteText("itsa-final.loss-position", "Loss position"),
-  ].forEach((heading) => headerRow.append(el("th", "", heading)));
+  const periodEndHeading = siteText("itsa-final.latest-period-end", "Latest period end date");
+  const lossHeading = siteText("itsa-final.loss-position", "Loss position");
+  for (const heading of [siteText("itsa.business", "Business"), periodEndHeading, lossHeading]) {
+    const cell = el("th", "", heading);
+    cell.scope = "col";
+    headerRow.append(cell);
+  }
   const thead = document.createElement("thead");
   thead.append(headerRow);
 
@@ -285,15 +294,20 @@ async function displayBusinessesAndLossPositions(calculation, nino, taxYear, hmr
       : hasLoss && !claims
         ? siteText("itsa-final.loss-no-claim", "Loss shown, no claim recorded")
         : describeClaims(claims);
+    const businessCell = el(
+      "th",
+      "",
+      businessLabel({ incomeSourceType: business.incomeSourceType, incomeSourceId: business.incomeSourceId }),
+    );
+    businessCell.scope = "row";
+    const periodEndCell = el("td", "", formatLongDate(business.latestPeriodEndDate) || HmrcFieldTable.formatIsoDate(null));
+    periodEndCell.dataset.label = periodEndHeading;
     const lossCell = document.createElement("td");
+    lossCell.dataset.label = lossHeading;
     if (checkable && hasLoss && !claims) lossCell.append(el("strong", "", cellText ?? ""));
     else lossCell.textContent = cellText ?? "";
     const row = document.createElement("tr");
-    row.append(
-      el("td", "", businessLabel({ incomeSourceType: business.incomeSourceType, incomeSourceId: business.incomeSourceId })),
-      el("td", "", formatLongDate(business.latestPeriodEndDate) || HmrcFieldTable.formatIsoDate(null)),
-      lossCell,
-    );
+    row.append(businessCell, periodEndCell, lossCell);
     tbody.append(row);
   });
 
@@ -322,7 +336,7 @@ async function showDeclarationCopy(declarationDetails, result) {
       declarationDetails.calculationType === "confirm-amendment"
         ? siteText("itsa.result-filed-amended-return", "Amended Self Assessment return for the tax year")
         : siteText("itsa.result-filed-return", "Self Assessment return for the tax year"),
-    filing: declarationDetails,
+    filing: { ...declarationDetails, nino: formatNino(declarationDetails.nino) },
     result,
     figures: [
       {

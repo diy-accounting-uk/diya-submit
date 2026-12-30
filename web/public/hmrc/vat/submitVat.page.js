@@ -268,7 +268,7 @@ async function sendReturn(submissionData) {
           "Nothing has been sent to HMRC. HMRC is not expecting a return for {requested}. Its open VAT periods are: {periods}. Choose one and submit again.",
           {
             requested: window.vatPeriodChoice.obligationLabel({ start: submissionData.periodStart, end: submissionData.periodEnd }),
-            periods: openPeriods.map((obligation) => window.vatPeriodChoice.obligationLabel(obligation)).join("; "),
+            periods: openPeriods.map((obligation) => window.vatPeriodChoice.openPeriodLabel(obligation)).join("; "),
           },
         ),
         "error",
@@ -316,10 +316,10 @@ async function sendReturn(submissionData) {
       const outcome = window.vatFilingFailure?.outcomeStatus(error) ?? null;
       // The client's own message for a refused poll says what a first call's refusal means.
       if (outcome) hideStatus();
-      const failure = outcome ?? window.vatFilingFailure?.refusalStatus(error);
+      const failure = outcome ?? window.vatFilingFailure?.refusalStatus(error, lastDayOfPeriod(submissionData));
       if (failure) error.failure = failure;
       showFailure(error, outcome?.title ?? siteText("vat-submit.could-not-submit", "Could not submit the VAT return"));
-      window.vatFilingFailure?.show(error, returnSentText(error));
+      window.vatFilingFailure?.show(error, returnSentText(error), lastDayOfPeriod(submissionData));
     }
     // A return that failed after it was sent can have used a token.
     window.dispatchEvent(new CustomEvent("bundle-changed"));
@@ -671,6 +671,8 @@ function returnSentText(error) {
       "Submit does not know yet whether HMRC has the return. Check your receipts and your VAT obligations before you send it again.",
     );
   }
+  // Submit refuses a period that has not ended before it asks HMRC.
+  if (error?.reason === "period_not_ended") return siteText("vat-submit.nothing-sent", "Nothing has been sent to HMRC.");
   return siteText("vat-submit.failure-sent-refused", "HMRC did not take the return. Nothing was filed.");
 }
 
@@ -822,6 +824,23 @@ function periodExpectation() {
   return window.vatPeriodChoice.expectationOf(hmrcAnswer.open, hmrcAnswer.searched, formPeriod());
 }
 
+const formReturn = () => ({ vatNumber: document.getElementById("vatNumber").value.trim(), ...formPeriod() });
+
+// The last day of a return's period: that of the open period HMRC would match the dates to, where it has listed one for the
+// number, else the date entered.
+function lastDayOfPeriod({ vatNumber, periodStart, periodEnd }) {
+  const open = hmrcAnswer?.state === "read" && hmrcAnswer.vrn === vatNumber ? hmrcAnswer.open : [];
+  return window.vatPeriodChoice.findCloseObligation(open, periodStart, periodEnd)?.end ?? periodEnd;
+}
+
+// The last day of the form's period while it has not ended, else null. HMRC's test service takes a return for a period in the
+// future, so the dates of a synthetic-obligations return are not checked.
+function lastDayToCome() {
+  if (document.getElementById("allowSyntheticObligations")?.checked) return null;
+  const lastDay = lastDayOfPeriod(formReturn());
+  return lastDay && !window.vatPeriodEnd.hasPeriodEnded(lastDay, new Date()) ? lastDay : null;
+}
+
 function submitOffReason() {
   if (openQuestion) {
     return siteText("vat-submit.off-question", "You cannot submit: answer the question about your records first.");
@@ -846,6 +865,13 @@ function submitOffReason() {
   }
   if (expectation === "none-open") {
     return siteText("vat-submit.off-none-open", "You cannot submit: HMRC lists no open VAT periods for this number.");
+  }
+  const lastDay = lastDayToCome();
+  if (lastDay) {
+    return siteText("vat-submit.off-not-ended", "You cannot submit: this VAT period ends on {end}. You can send the return from {from}.", {
+      end: formatReceiptDate(lastDay),
+      from: window.vatPeriodChoice.sendFromText(lastDay),
+    });
   }
   return "";
 }
@@ -884,12 +910,25 @@ function showDatesHint(isShown) {
 // The one thing to do next (lib/vat-next-step.js).
 async function nextStep() {
   const { nextVatStep } = await import("../../lib/vat-next-step.js");
+  const expectation = periodExpectation();
+  const lastDay = expectation === "expected" && !openQuestion && !vatNumberDiffers() ? lastDayToCome() : null;
+  if (lastDay) {
+    return {
+      text: siteText(
+        "vat-submit.arrival-not-ended",
+        "HMRC expects this return, and you can send it from {from}, the day after the period ends.",
+        {
+          from: window.vatPeriodChoice.sendFromText(lastDay),
+        },
+      ),
+    };
+  }
   return nextVatStep({
     hmrcAnswer,
     isQuestionOpen: Boolean(openQuestion),
     numberDiffersText: vatNumberDiffers() ? vatNumberDiffersText() : "",
     vatNumber: document.getElementById("vatNumber").value.trim(),
-    expectation: periodExpectation(),
+    expectation,
     period: formPeriod(),
     datesArrived: haveDatesArrived(),
     fill: window.booksImport.vatFillSource(),
@@ -924,6 +963,13 @@ function lookAgainForPass() {
   if (document.visibilityState !== "visible" || hmrcAnswer?.state !== "no-pass") return;
   obligationsLoadedForVrn = null;
   loadOpenObligations();
+}
+
+// The day can change while the tab is out of sight, and with it whether the period has ended.
+function judgePeriodAgain() {
+  if (document.visibilityState !== "visible") return;
+  showSubmitOff();
+  showNextStep();
 }
 
 // The VAT registration number of the DIYA-GL book that filled the form, where the book gives one.
@@ -1080,6 +1126,7 @@ async function initializePage() {
   document.getElementById("connectHmrcBtn")?.addEventListener("click", () => connectHmrc());
   document.getElementById("vatNumber")?.addEventListener("input", loadOpenObligations);
   document.addEventListener("visibilitychange", lookAgainForPass);
+  document.addEventListener("visibilitychange", judgePeriodAgain);
   readyForHmrc = true;
   await loadOpenObligations();
 }
@@ -1262,6 +1309,7 @@ onDOMReady(async function () {
         window.vatFilingFailure?.show(
           error,
           siteText("vat-submit.assist-failure-sent", "Nothing was filed. HMRC Assist reads the figures and files nothing."),
+          lastDayOfPeriod(formReturn()),
         ),
       highlightIds: HMRC_ASSIST_BOX_IDS,
       unavailableText: siteText(

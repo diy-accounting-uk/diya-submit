@@ -68,6 +68,7 @@ class HmrcStackTest {
                 SHARED_NAMES.hmrc.hmrcItsaSelfEmploymentPeriodPostWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrc.hmrcItsaSelfEmploymentPeriodPutWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrc.hmrcItsaSelfEmploymentAnnualPutWorkerLambdaFunctionName,
+                SHARED_NAMES.hmrc.hmrcItsaBsasSelfEmploymentAdjustPostWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrc.hmrcItsaFinalDeclarationPostWorkerLambdaFunctionName);
     }
 

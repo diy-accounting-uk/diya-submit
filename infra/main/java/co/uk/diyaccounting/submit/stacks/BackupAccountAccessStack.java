@@ -178,6 +178,8 @@ public class BackupAccountAccessStack extends Stack {
                         "cloudformation:DescribeStacks",
                         "cloudformation:DescribeStackEvents",
                         "cloudformation:GetTemplate",
+                        "cloudformation:ListChangeSets",
+                        "cloudformation:ListStackResources",
                         "cloudformation:ListStacks"))
                 .resources(List.of("*"))
                 .build());

@@ -307,6 +307,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       # Every role a deployment creates is named after its stacks, "{deployment}-app-...", and the
       # activity bus takes a diy.submit event only from a role named "{env}-*". A deployment-name
       # that does not start with the environment's name and a hyphen would publish nothing.
@@ -409,6 +416,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Wait for an in-progress or queued deploy-environment.yml run for this environment
         uses: './.github/actions/wait-for-ci-deploys'
         with:
@@ -445,11 +459,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
         with:
           # The live-head and package.json checks below diff against a commit that isn't
           # necessarily the default shallow depth away (the previous live prod deploy, or the
           # push's own previous head), so both need real history. workflow_dispatch never runs
           # either check, so it keeps the cheap shallow clone.
+          fetch-depth: ${{ github.event_name == 'workflow_dispatch' && 1 || 0 }}
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        with:
           fetch-depth: ${{ github.event_name == 'workflow_dispatch' && 1 || 0 }}
 
       # push's own `paths:` filter can't see inside package.json, so a scripts-only addition
@@ -771,6 +794,13 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
         timeout-minutes: 6
@@ -800,6 +830,16 @@ jobs:
     steps:
       - name: Checkout the actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - name: Checkout the actions (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: .github/actions
           persist-credentials: false
@@ -849,6 +889,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Wait for older ci deploy runs to finish
         if: ${{ needs.names.outputs.environment-name != 'prod' }}
         uses: './.github/actions/wait-for-ci-deploys'
@@ -906,6 +953,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: |
+            .github/actions
+            scripts
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: |
             .github/actions
@@ -1016,6 +1075,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
         with:
@@ -1083,6 +1149,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
         timeout-minutes: 6
@@ -1232,6 +1305,16 @@ jobs:
     steps:
       - name: Checkout the suite list
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: .github/behaviour-probe-suites.json
+          persist-credentials: false
+      - name: Checkout the suite list (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: .github/behaviour-probe-suites.json
           persist-credentials: false
@@ -1301,6 +1384,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
         timeout-minutes: 6
@@ -1384,6 +1474,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           fetch-depth: 0
       - name: Set up the toolchain
@@ -1461,6 +1560,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
         with:
@@ -1553,6 +1659,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
@@ -1596,6 +1709,16 @@ jobs:
     steps:
       - name: Checkout the actions
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: .github/actions
+          persist-credentials: false
+      - name: Checkout the actions (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: .github/actions
           persist-credentials: false

@@ -16,8 +16,10 @@ import { ACCEPTED_RETURN, PAGE_URL, completeTheAnswersTheBookLeaves, dropBook, o
 
 const COMPANY = registerCompany("00000001");
 const SCREENSHOT_DIR = path.join(process.cwd(), "target/screenshots/filing-reload");
-const TODAY = new Date().toISOString().slice(0, 10);
-const PERIOD_END_YEAR = Number(TODAY.slice(0, 4)) + (TODAY.slice(5) > "04-30" ? 1 : 0);
+// The moment the forms' pages stand at, inside the register's next accounts period, which ends on
+// 30 April of PERIOD_END_YEAR.
+const NOW = new Date("2026-12-10T12:00:00Z");
+const PERIOD_END_YEAR = 2027;
 
 const PROFILE = {
   companyNumber: COMPANY.number,
@@ -233,6 +235,7 @@ for (const { pageName, kind, fill, pscs = PSCS, lookUp: lookUpCompany = lookUp }
 
   for (const moment of Object.keys(MOMENTS)) {
     test(`${pageName}: a reload ${MOMENTS[moment]}, then the same filing again`, async ({ page }) => {
+      await page.clock.setFixedTime(NOW);
       await serveSite(page, answerApi(pscs));
       const held = await holdFilings(page, {
         filing: `/api/v1/companies-house/${kind}`,
@@ -341,6 +344,7 @@ for (const { pageName, filing, file, answers } of [
 ]) {
   for (const moment of Object.keys(MOMENTS)) {
     test(`${pageName}: a reload ${MOMENTS[moment]}, then the same filing again`, async ({ page }) => {
+      await page.clock.setFixedTime(NOW);
       const checkouts = [];
       await serveSite(page, (url, request) => {
         if (url.pathname === "/api/v1/billing/activity-checkout" && !JSON.parse(request.postData()).check) checkouts.push(url.pathname);

@@ -3,12 +3,12 @@
 
 # @capability BILL-11 Generate admin passes from CLI or workflow
 # - **Use when:** an operator needs one or more passes with QR codes, or a scripted equivalent with no QR output.
-# - **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
-# - **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod>`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr]`
+# - **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. The request id comes from data-subject.js and names the email that may redeem the pass. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
+# - **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod> [-f request-id=<id>]`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr]`
 # - **Entry:** `.github/workflows/generate-pass.yml`; `scripts/generate-pass.js`
 # - **Files:** .github/workflows/generate-pass.yml, scripts/generate-pass.js
 # - **Keywords:** pass, generate pass, workflow_dispatch, qr code, cli, operator, hmrc sandbox user, cognito test user
-# - **Related:** BILL-06, BILL-07
+# - **Related:** BILL-06, BILL-07, OPS-227
 # @end-capability
 
 name: Generate Pass
@@ -34,8 +34,8 @@ on:
           - resident-guest
           - resident-pro-comp
           - operator
-      email:
-        description: 'Restricted to email (required for invited-guest, resident-guest, resident-pro-comp, operator)'
+      request-id:
+        description: 'Id that "node scripts/data-subject.js request <environment>" printed for the email that may redeem the pass (required for invited-guest, resident-guest, resident-pro-comp, operator)'
         required: false
         type: string
       max-uses:
@@ -60,7 +60,7 @@ on:
         type: number
         default: 1
       notes:
-        description: 'Admin notes for this pass'
+        description: 'Admin notes for this pass. Anyone can read them in the run: name no person'
         required: false
         type: string
       generate-hmrc-user:
@@ -84,9 +84,9 @@ on:
         description: 'Pass type from submit.passes.toml'
         required: false
         default: 'day-guest-test-pass'
-      email:
+      request-id:
         type: string
-        description: 'Restricted to email (required for invited-guest, resident-guest, resident-pro-comp, operator)'
+        description: 'Id that "node scripts/data-subject.js request <environment>" printed for the email that may redeem the pass (required for invited-guest, resident-guest, resident-pro-comp, operator)'
         required: false
       max-uses:
         type: string
@@ -103,7 +103,7 @@ on:
         default: '1'
       notes:
         type: string
-        description: 'Admin notes for this pass'
+        description: 'Admin notes for this pass. Anyone can read them in the run: name no person'
         required: false
       generate-hmrc-user:
         type: boolean
@@ -164,7 +164,7 @@ jobs:
         run: ":"
       - name: "inputs.environment-name=[${{ inputs.environment-name }}]"
         run: ":"
-      - name: "inputs.email=[${{ inputs.email }}]"
+      - name: "inputs.request-id=[${{ inputs.request-id }}]"
         run: ":"
       - name: "inputs.max-uses=[${{ inputs.max-uses }}]"
         run: ":"
@@ -190,7 +190,7 @@ jobs:
           # quantity: default to 1
           X='${{ inputs.quantity }}' ; echo "quantity=${X:-1}" | tee -a "$GITHUB_OUTPUT"
           # Pass through optional inputs
-          echo 'email=${{ inputs.email }}' | tee -a "$GITHUB_OUTPUT"
+          echo 'request-id=${{ inputs.request-id }}' | tee -a "$GITHUB_OUTPUT"
           echo 'max-uses=${{ inputs.max-uses }}' | tee -a "$GITHUB_OUTPUT"
           echo 'validity-period=${{ inputs.validity-period }}' | tee -a "$GITHUB_OUTPUT"
           echo 'notes=${{ inputs.notes }}' | tee -a "$GITHUB_OUTPUT"
@@ -202,7 +202,7 @@ jobs:
       environment: ${{ steps.normalise.outputs.environment }}
       pass-type: ${{ steps.normalise.outputs.pass-type }}
       quantity: ${{ steps.normalise.outputs.quantity }}
-      email: ${{ steps.normalise.outputs.email }}
+      request-id: ${{ steps.normalise.outputs.request-id }}
       max-uses: ${{ steps.normalise.outputs.max-uses }}
       validity-period: ${{ steps.normalise.outputs.validity-period }}
       notes: ${{ steps.normalise.outputs.notes }}
@@ -251,6 +251,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
@@ -289,13 +296,23 @@ jobs:
 
       - name: Validate inputs
         run: |
-          if [[ "${{ steps.pass-type.outputs.REQUIRES_EMAIL }}" == "true" ]] && [[ -z "${{ needs.params.outputs.email }}" ]]; then
-            echo "::error::Pass type '${{ needs.params.outputs.pass-type }}' requires an email address"
+          if [[ "${{ steps.pass-type.outputs.REQUIRES_EMAIL }}" == "true" ]] && [[ -z "${{ needs.params.outputs.request-id }}" ]]; then
+            echo "::error::Pass type '${{ needs.params.outputs.pass-type }}' requires a request id: run node scripts/data-subject.js request"
             exit 1
           fi
 
+      - name: Read the email of the request
+        id: subject
+        if: ${{ needs.params.outputs.request-id != '' }}
+        env:
+          ENV_NAME: ${{ needs.names.outputs.environment-name }}
+          REQUEST_ID: ${{ needs.params.outputs.request-id }}
+        run: node scripts/data-subject.js read "${ENV_NAME}" "${REQUEST_ID}" email
+
       - name: Generate passes with QR codes
         id: generate
+        env:
+          EMAIL: ${{ steps.subject.outputs.email }}
         run: |
           ENV_NAME="${{ needs.names.outputs.environment-name }}"
           TABLE_NAME="${ENV_NAME}-env-passes"
@@ -303,7 +320,6 @@ jobs:
           MAX_USES="${{ needs.params.outputs.max-uses || steps.pass-type.outputs.DEFAULT_MAX_USES }}"
           VALIDITY_PERIOD="${{ needs.params.outputs.validity-period || steps.pass-type.outputs.DEFAULT_VALIDITY_PERIOD }}"
           QUANTITY="${{ needs.params.outputs.quantity }}"
-          EMAIL="${{ needs.params.outputs.email }}"
           NOTES="${{ needs.params.outputs.notes }}"
           CREATED_BY="github-actions-run#${{ github.run_id }}"
 
@@ -359,8 +375,8 @@ jobs:
           echo "| Environment | ${{ needs.names.outputs.environment-name }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Quantity | ${{ needs.params.outputs.quantity }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Bundle | ${{ steps.pass-type.outputs.BUNDLE_ID }} |" >> $GITHUB_STEP_SUMMARY
-          if [[ -n "${{ needs.params.outputs.email }}" ]]; then
-            echo "| Email restricted | Yes (${{ needs.params.outputs.email }}) |" >> $GITHUB_STEP_SUMMARY
+          if [[ -n "${{ needs.params.outputs.request-id }}" ]]; then
+            echo "| Email restricted | Yes |" >> $GITHUB_STEP_SUMMARY
           fi
           if [[ -n "${{ needs.params.outputs.notes }}" ]]; then
             echo "| Notes | ${{ needs.params.outputs.notes }} |" >> $GITHUB_STEP_SUMMARY
@@ -385,9 +401,6 @@ jobs:
               console.log('| Bundle | ' + pass.bundleId + ' |');
               console.log('| Valid until | ' + validUntil + ' |');
               console.log('| Max uses | ' + pass.maxUses + ' |');
-              if (pass.restrictedToEmail) {
-                console.log('| Email | ' + pass.restrictedToEmail + ' |');
-              }
               console.log('');
             }
           " >> $GITHUB_STEP_SUMMARY
@@ -428,3 +441,10 @@ jobs:
             fi
             echo "| Login URL | [https://${{ needs.names.outputs.pass-url-host }}](https://${{ needs.names.outputs.pass-url-host }}) |" >> $GITHUB_STEP_SUMMARY
           fi
+
+      - name: Delete the request
+        if: ${{ always() && needs.params.outputs.request-id != '' }}
+        env:
+          ENV_NAME: ${{ needs.names.outputs.environment-name }}
+          REQUEST_ID: ${{ needs.params.outputs.request-id }}
+        run: node scripts/data-subject.js forget "${ENV_NAME}" "${REQUEST_ID}"

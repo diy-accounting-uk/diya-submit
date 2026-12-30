@@ -27,4 +27,10 @@ describe("site screenshots page selection", () => {
   it("takes a list of parts to exclude", () => {
     expect(selectPages(PAGES, parseArgs(["--exclude", "cy/,hmrc/"]))).toEqual(["about.html", "index.html"]);
   });
+
+  it("asks for the usage with --help, and refuses an option that it does not know, with the usage", () => {
+    expect(parseArgs(["--help"]).help).toBe(true);
+    expect(parseArgs([]).help).toBe(false);
+    expect(() => parseArgs(["--onyl", "about.html"])).toThrow(/Unknown option --onyl\nUsage: .*--only/);
+  });
 });

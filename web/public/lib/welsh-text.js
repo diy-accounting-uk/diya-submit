@@ -364,6 +364,7 @@ window.WELSH_TEXT = {
   "bundles.change-stripe-shows": "Cyn i chi dalu, mae Stripe yn dangos y credyd a’r swm a godir arnoch nawr.",
   "bundles.change-year": "Newid i {name}, {price} y flwyddyn",
   "bundles.checkout-canceled": "Cafodd y taliad ei ganslo, ac ni chodwyd tâl. Gallwch roi cynnig arall arni pan fyddwch yn barod.",
+  "bundles.checkout-paid": "Mae eich taliad wedi mynd drwodd. Daw eich Bundle mewn eiliad, a bydd y dudalen hon yn ei ddangos wedyn.",
   "bundles.checkout-success": "Mae’r tanysgrifiad yn weithredol! Mae eich Bundle wedi’i ychwanegu.",
   "bundles.config-set-note": "Wedi’i osod ar gyfer eich cyfrif gan DIY Accounting",
   "bundles.continue-to-form": "Parhau",
@@ -471,6 +472,8 @@ window.WELSH_TEXT = {
   "bundles.pass-per-account": "{count} i bob cyfrif",
   "bundles.pass-physical": "Ffisegol",
   "bundles.pass-post": "Postio",
+  "bundles.pass-print-designs": "Dyluniadau i’w hargraffu",
+  "bundles.pass-print-qr": "Cod QR i’w argraffu",
   "bundles.pass-qr-alt": "Cod QR ar gyfer tocyn {code}",
   "bundles.pass-qr-copied": "Cod QR wedi’i gopïo",
   "bundles.pass-qr-download": "Lawrlwytho’r cod QR",
@@ -481,7 +484,6 @@ window.WELSH_TEXT = {
   "bundles.pass-required-note": "Rhowch wahoddiad tocyn uchod i ddatgloi’r Bundle hwn",
   "bundles.pass-select": "Dewis tocyn {code}",
   "bundles.pass-show-qr": "Dangos y cod QR",
-  "bundles.pass-view-qr": "Gweld y cod QR",
   "bundles.pass-window": "Defnyddiwch ef o {from} tan {until}",
   "bundles.pass-window-open": "Defnyddiwch ef o {from}, heb ddyddiad gorffen",
   "bundles.pass-years": "{count} blynedd",
@@ -2181,7 +2183,7 @@ window.WELSH_TEXT = {
   "ch.ct600.refusal-loss-claim-outside-uk":
     "Ni all cwmni y mae ei fasnach yn cael ei chynnal yn gyfan gwbl y tu allan i’r Deyrnas Unedig hawlio ei golled fasnachu yn erbyn cyfanswm elw’r cyfnod hwn nac un cynharach (Deddf Treth Gorfforaeth 2010, adran 37(5))",
   "ch.ct600.refusal-loss-claims-above-profits":
-    "Mae’r colledion a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy nag elw’r cyfnod, {profits}",
+    "Mae’r colledion a hawlir ym mlychau 275 a 285 gyda’i gilydd, {claimed}, yn fwy nag elw’r cyfnod, {profits}",
   "ch.ct600.refusal-loss-differs-from-book":
     "Nid yw colled fasnachu’r cyfrifiant, {computed}, yn cytuno â’r golled fasnachu yn y llyfr, {book}",
   "ch.ct600.refusal-negative-turnover": "Mae’r trosiant yn negyddol",
@@ -4229,9 +4231,9 @@ window.WELSH_TEXT = {
   "itsa-dashboard.find-failed": "Methwyd â dod o hyd i’ch busnesau: {reason}",
   "itsa-dashboard.finding": "Wrthi’n dod o hyd i’ch busnesau...",
   "itsa-dashboard.year-cost-many":
-    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.",
+    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.",
   "itsa-dashboard.year-cost-one":
-    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.",
+    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.",
   "itsa-dashboard.year-to-date-failed": "Methwyd â darllen ffigurau’r flwyddyn hyd yn hyn",
   "itsa-dashboard.year-to-date-loss": "Colled {amount}",
   "itsa-dashboard.year-to-date-none": "Dim diweddariadau ar gyfer y flwyddyn hon eto",
@@ -5191,7 +5193,6 @@ window.WELSH_TEXT = {
   "itsa.record-calculated-on": "Cyfrifwyd gan CThEF ar {date}",
   "itsa.record-calculation-copy": "Eich copi o’r cyfrifiad Treth Incwm",
   "itsa.record-calculation-copy-year": "Eich copi o’r cyfrifiad Treth Incwm ar gyfer {year}",
-  "itsa.record-calculation-id": "ID y cyfrifiad {id}",
   "itsa.record-carry-back-decrease": "Gostyngiad drwy gario’n ôl",
   "itsa.record-carry-back-deleted": "Mae CThEF wedi dileu’r gostyngiad drwy gario’n ôl a oedd ganddo ar gyfer y flwyddyn hon.",
   "itsa.record-claim-n": "Hawliad {n}",
@@ -5809,6 +5810,10 @@ window.WELSH_TEXT = {
   "stripe.narrate-asking-portal": "Yn gofyn i Stripe am eich tudalen danysgrifio...",
   "stripe.narrate-going-checkout": "Yn mynd â chi i Stripe i dalu...",
   "stripe.narrate-going-portal": "Yn mynd â chi i’ch tudalen danysgrifio yn Stripe...",
+  "usage.itsa-year-cost-many":
+    "Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer y {count} busnes a ddewiswyd gennych ar y dangosfwrdd.",
+  "usage.itsa-year-cost-one":
+    "Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a ddewiswyd gennych ar y dangosfwrdd.",
   "usage.read-failed": "Nid oedd modd darllen eich bwndeli a’ch credydau (tokens). Ail-lwythwch y dudalen i roi cynnig arall arni.",
   "vat-liabilities.col-due": "Dyddiad dyledus",
   "vat-liabilities.col-original": "Swm gwreiddiol",
@@ -5926,6 +5931,8 @@ window.WELSH_TEXT = {
   "vat-submit.arrival-expected": "Mae CThEF yn disgwyl y Ffurflen hon. Gwiriwch hi yn y ffurflen isod, yna ffeiliwch hi.",
   "vat-submit.arrival-no-answer":
     "Ni roddodd CThEF ateb am y cyfnod hwn. Gwiriwch yn eich cyfrif TAW ei fod yn disgwyl y Ffurflen hon, yna gwiriwch y ffurflen isod a’i ffeilio.",
+  "vat-submit.arrival-not-ended":
+    "Mae CThEF yn disgwyl y Ffurflen hon, a gallwch ei hanfon o {from} ymlaen, y diwrnod ar ôl i’r cyfnod ddod i ben.",
   "vat-submit.arrival-number":
     "Nodwch eich rhif cofrestru TAW yn y ffurflen isod. Yna bydd y dudalen hon yn gwirio bod CThEF yn disgwyl y Ffurflen hon.",
   "vat-submit.arrival-pass":
@@ -5975,6 +5982,7 @@ window.WELSH_TEXT = {
     "Nid yw CThEF yn disgwyl Ffurflen TAW ar gyfer {period}. Mae’n disgwyl y rhain. Llwythwch eich cofnodion ar gyfer un ohonynt:",
   "vat-submit.not-expected-links":
     "Nid yw CThEF yn disgwyl Ffurflen TAW ar gyfer {period}. Mae’n disgwyl y rhain. Dewiswch un i weld ei ffigurau o’ch llyfr DIYA-GL:",
+  "vat-submit.nothing-sent": "Nid oes dim wedi’i anfon i CThEF.",
   "vat-submit.number-check":
     "Daeth y ffigurau hyn o {source}, nad yw’n rhoi rhif cofrestru TAW. Gwiriwch mai {number} yw rhif y busnes hwnnw.",
   "vat-submit.number-differs":
@@ -5983,6 +5991,7 @@ window.WELSH_TEXT = {
   "vat-submit.off-nil":
     "Ni allwch gyflwyno: dywedwch nad oedd gennych ddim i’w ddatgan ar gyfer y cyfnod hwn, neu llwythwch y cofnodion sy’n ei gynnwys.",
   "vat-submit.off-none-open": "Ni allwch gyflwyno: nid yw CThEF yn rhestru unrhyw gyfnodau TAW agored ar gyfer y rhif hwn.",
+  "vat-submit.off-not-ended": "Ni allwch gyflwyno: mae’r cyfnod TAW hwn yn dod i ben ar {end}. Gallwch anfon y Ffurflen o {from} ymlaen.",
   "vat-submit.off-not-expected": "Ni allwch gyflwyno: nid yw CThEF yn disgwyl Ffurflen TAW ar gyfer y cyfnod hwn.",
   "vat-submit.off-number-differs":
     "Ni allwch gyflwyno: daw’r ffigurau hyn o lyfr DIYA-GL y rhif cofrestru TAW {book}, ac mae gan y ffurflen hon {form}. Rhowch {book}, neu agorwch lyfr DIYA-GL {form}.",
@@ -6118,7 +6127,7 @@ window.WELSH_TEXT = {
     "Nid yw’r mewngofnodi CThEF a ddefnyddiwyd gennych yn dal rhif TAW {vrn}. Gwiriwch y rhif TAW, neu mewngofnodwch i CThEF gyda’r Dynodydd Defnyddiwr (ID) ar gyfer Porth y Llywodraeth y mae’r busnes yn ei ddefnyddio ar gyfer TAW: yr un sy’n dangos y cyfrif TAW yng nghyfrif treth busnes CThEF y busnes. Mae angen awdurdodiad y cleient ar gyfer Troi Treth yn Ddigidol ar gyfer TAW ar asiant yn gyntaf.",
   "vat.failure-not-authorised-this-number":
     "Nid yw’r mewngofnodi CThEF a ddefnyddiwyd gennych yn dal y rhif TAW hwn. Gwiriwch y rhif TAW, neu mewngofnodwch i CThEF gyda’r Dynodydd Defnyddiwr (ID) ar gyfer Porth y Llywodraeth y mae’r busnes yn ei ddefnyddio ar gyfer TAW: yr un sy’n dangos y cyfrif TAW yng nghyfrif treth busnes CThEF y busnes. Mae angen awdurdodiad y cleient ar gyfer Troi Treth yn Ddigidol ar gyfer TAW ar asiant yn gyntaf.",
-  "vat.failure-not-ended": "Nid yw’r cyfnod TAW wedi dod i ben. Anfonwch y Ffurflen ar ôl dyddiad gorffen y cyfnod.",
+  "vat.failure-not-ended": "Nid yw’r cyfnod TAW wedi dod i ben. Gallwch anfon y Ffurflen o {from} ymlaen, y diwrnod ar ôl iddo ddod i ben.",
   "vat.failure-period": "Nid yw CThEF yn gwybod am y cyfnod TAW hwn. Dewiswch y cyfnod o gyfnodau agored CThEF ac anfonwch eto.",
   "vat.failure-receipts": "Gweld eich derbynebau",
   "vat.failure-vrn": "Ni dderbyniodd CThEF y rhif cofrestru TAW. Gwiriwch y 9 rhif ac anfonwch eto.",
@@ -6206,6 +6215,7 @@ window.WELSH_TEXT = {
     "Mae’r blychau hyn yn cyfrif pob gwerthiant a phryniant ar y dyddiad sydd iddo yn eich cofnodion. Ar Gynllun Cyfrifyddu Arian Parod TAW, rhaid mai’r diwrnod y cafodd ei dalu yw hwnnw. Os dyddiadau anfonebau sydd yn eich cofnodion, peidiwch ag anfon y blychau hyn.",
   "vat.period-label": "{start} hyd at {end}",
   "vat.period-label-due": "{start} hyd at {end}, dyddiad cau {due}",
+  "vat.period-label-send-from": "{period}, gellir ei hanfon o {from} ymlaen",
   "vat.picture-alt-ltd": "Tab {sheet} yn {workbook} ym mhecyn Cwmni DIY Accounting. Mae naw blwch y Ffurflen TAW wedi’u marcio.",
   "vat.picture-alt-se":
     "Tab {sheet} yn {workbook} ym mhecyn Hunangyflogedig DIY Accounting. Mae blychau 1 i 7 y Ffurflen TAW wedi’u marcio.",

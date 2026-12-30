@@ -2297,12 +2297,12 @@ public class HmrcStack extends Stack {
 
         // Grant the ITSA BSAS self-employment adjustment Lambda and its worker permission to access DynamoDB Bundles
         // Table.
-        // No token consumption and no receipt here - the plan's receipts table lists none for this call.
+        // No receipt here - an adjustment keeps none.
         List.of(
                         this.hmrcItsaBsasSelfEmploymentAdjustPostLambda,
                         hmrcItsaBsasSelfEmploymentAdjustPostLambdaUrlOrigin.workerLambda)
                 .forEach(fn -> {
-                    bundlesTable.grant(fn, "dynamodb:Query");
+                    bundlesTable.grant(fn, "dynamodb:Query", "dynamodb:GetItem", "dynamodb:UpdateItem");
                     hmrcApiRequestsTable.grant(fn, "dynamodb:PutItem");
                     hmrcItsaBsasSelfEmploymentAdjustPostAsyncRequestsTable.grant(
                             fn, "dynamodb:GetItem", "dynamodb:UpdateItem");

@@ -287,7 +287,7 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
     expect(text).not.toMatch(/undefined|null|NaN|\(\)/);
     await expect(page.locator("#businessesList tbody tr")).toHaveCount(2);
     await expect(page.locator("#businessesList")).toContainText("Not checked: HMRC gave no business ID");
-    await expect(page.locator("#businessesList tbody tr").nth(1).locator("td").nth(1)).toHaveText("—");
+    await expect(page.locator("#businessesList tbody tr").nth(1).locator("td").first()).toHaveText("—");
   });
 
   test("keeps the declaration closed when HMRC's calculation carries no total", async ({ page }) => {

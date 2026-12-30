@@ -32,6 +32,7 @@ import { shapeAthenaRows, SUBSCRIPTION_BUNDLE_IDS, defaultSince, queryLake } fro
 import { ADS_CONFIG_PATH } from "./msads-sync.js";
 import { loadConfigFromRoot, openSession } from "./msads.js";
 import { discoverCustomer, callApi } from "../../../app/lib/microsoftAdsReporting.js";
+import { shown } from "../../../scripts/lib/publicLog.js";
 
 export { shapeAthenaRows, defaultSince };
 export const MAX_CONVERSIONS_PER_REQUEST = 1000;
@@ -138,7 +139,7 @@ export function buildApplyRequests(conversions) {
 export function printConversions(conversions) {
   console.log(`=== Microsoft Advertising conversion upload: ${conversions.length} conversion(s) ===`);
   for (const c of conversions) {
-    console.log(`  ${c.ConversionTime}  ${c.ConversionCurrencyCode} ${c.ConversionValue.toFixed(2)}  msclkid=${c.MicrosoftClickId}`);
+    console.log(`  ${c.ConversionTime}  ${c.ConversionCurrencyCode} ${c.ConversionValue.toFixed(2)}  msclkid=${shown(c.MicrosoftClickId)}`);
   }
 }
 

@@ -160,14 +160,15 @@
         <div id="booksImport"></div>
         <div id="recordsStatement"></div>
         <div id="adjustEntries"></div>
-        <div class="button-group">
+        <div id="submissionCost" class="submission-cost" data-submit-button="adjustmentSends"></div>
+        <fieldset id="adjustmentSends" class="button-group" role="presentation" style="border: 0; margin-inline: 0; padding: 0">
           <button data-i18n="itsa-fp-adjustments.submit-adjustment-22f47f" type="button" id="submitAdjustmentBtn" class="btn">
             Cyflwyno’r addasiad
           </button>
           <button data-i18n="itsa-fp-adjustments.nothing-to-adjust-fafd77" type="button" id="zeroAdjustmentsBtn" class="secondary-button">
             Dim byd i’w addasu
           </button>
-        </div>
+        </fieldset>
       </div>
 
       <!-- The check page, between the form and HMRC -->
@@ -232,6 +233,7 @@
     <script src="../../../widgets/status-messages.js"></script>
     <script src="../../../widgets/signed-out-panel.js"></script>
     <script src="../../../widgets/pass-redeemer.js"></script>
+    <script src="../../../widgets/submission-cost.js"></script>
     <script src="../../../lib/money-format.js"></script>
     <script src="../../../lib/money-input.js"></script>
     <script src="../../../lib/hmrc-field-table.js"></script>

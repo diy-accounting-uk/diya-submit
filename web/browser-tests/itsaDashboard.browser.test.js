@@ -171,9 +171,9 @@ test.describe("ITSA Dashboard", () => {
     await expect(page.locator("h1")).toHaveText("File a quarterly update");
   });
 
-  // A sole trade and a rental is nine tokens for the year (D6): four quarterly updates each,
-  // plus one final declaration for the whole return - never one declaration per business.
-  test("names nine tokens for the year when the picker holds a sole trade and a rental", async ({ page }) => {
+  // A sole trade and a rental is eleven tokens for the year: four quarterly updates and one annual
+  // submission each, plus one final declaration for the whole return - never one declaration per business.
+  test("names eleven tokens for the year when the picker holds a sole trade and a rental", async ({ page }) => {
     await setupRoutes(page);
     await loadDashboard(page);
 
@@ -186,8 +186,13 @@ test.describe("ITSA Dashboard", () => {
 
     await expect(page.locator("#businessPickerResults")).toBeVisible();
     await expect(page.locator("#businessPickerList input[type=radio]")).toHaveCount(2);
-    await expect(page.locator("#yearTokenCost")).toContainText("9 tokens");
-    await expect(page.locator("#yearTokenCost")).toContainText("2 businesses");
+    await expect(page.locator("#yearTokenCost")).toHaveText(
+      "This year costs 11 tokens for the 2 businesses HMRC listed: 4 per business for the quarterly updates and 1 per business for the annual submission, plus 1 for the final declaration. Each adjustment, loss or claim you send costs 1 more.",
+    );
+    expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("itsaYearTokenCost")))).toEqual({
+      yearTokens: 11,
+      businessCount: 2,
+    });
   });
 
   test("routes the quarterly-update-family step links to self-employment pages by default", async ({ page }) => {

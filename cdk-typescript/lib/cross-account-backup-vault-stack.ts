@@ -57,15 +57,26 @@ export class CrossAccountBackupVaultStack extends Stack {
     });
 
     // A copy job runs under the source account's backup role but writes with this account's key,
-    // so that role needs to use the key from outside the account that owns it. CreateGrant is
-    // what AWS Backup itself asks for when it hands the copy to the destination vault.
+    // so that role needs to use the key from outside the account that owns it.
     this.vaultEncryptionKey.addToResourcePolicy(
       new PolicyStatement({
         sid: "AllowSourceAccountBackupRolesToEncrypt",
         effect: Effect.ALLOW,
         principals: sourceBackupRoles,
-        actions: ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:DescribeKey", "kms:CreateGrant"],
+        actions: ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:DescribeKey"],
         resources: ["*"],
+      }),
+    );
+    // CreateGrant is what AWS Backup itself asks for when it hands the copy to the destination
+    // vault, so it is allowed only for a grant to an AWS resource.
+    this.vaultEncryptionKey.addToResourcePolicy(
+      new PolicyStatement({
+        sid: "AllowSourceAccountBackupRolesToGrantForBackup",
+        effect: Effect.ALLOW,
+        principals: sourceBackupRoles,
+        actions: ["kms:CreateGrant"],
+        resources: ["*"],
+        conditions: { Bool: { "kms:GrantIsForAWSResource": "true" } },
       }),
     );
 
@@ -117,5 +128,9 @@ export class CrossAccountBackupVaultStack extends Stack {
     new CfnOutput(this, "CrossAccountVaultArn", { value: this.crossAccountVault.backupVaultArn });
     new CfnOutput(this, "CrossAccountVaultName", { value: this.crossAccountVault.backupVaultName });
     new CfnOutput(this, "CrossAccountBackupKeyArn", { value: this.vaultEncryptionKey.keyArn });
+
+    // BackupAccountAccessStack imports the key's ARN. In the Java app that reference makes the
+    // export; this app has no such stack, so the export is declared here.
+    this.exportValue(this.vaultEncryptionKey.keyArn);
   }
 }

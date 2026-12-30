@@ -10,6 +10,7 @@ import path from "path";
 import { setTimeout as delay } from "timers/promises";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 import { servePageScripts } from "./hmrcFieldTableAssets.js";
+import { serveRealSite, SITE_ORIGIN } from "./serveRealSite.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
 
@@ -55,20 +56,27 @@ test.describe("usage.html - ITSA year token cost summary", () => {
   });
 
   test("shows the year's token cost once the dashboard has recorded it", async ({ page }) => {
-    // sessionStorage set via an already-loaded page's own evaluate() call is refused with a
-    // SecurityError on a setContent() document with no real origin - an init script, which runs
-    // before the page's own scripts and does not hit that restriction, is how the other ITSA
-    // browser tests in this repo set sessionStorage ahead of a page load (see
-    // itsaDashboard.browser.test.js's synthetic-mode test).
     await page.addInitScript(() => {
-      sessionStorage.setItem("itsaYearTokenCost", JSON.stringify({ yearTokens: 9, businessCount: 2 }));
+      sessionStorage.setItem("itsaYearTokenCost", JSON.stringify({ yearTokens: 11, businessCount: 2 }));
     });
-    await loadPage(page);
+    await serveRealSite(page);
+    await page.goto(`${SITE_ORIGIN}/usage.html`);
 
-    await page.evaluate(() => window.renderItsaYearCostSummary());
+    await expect(page.locator("#itsaYearCostSummary")).toHaveText(
+      "Your ITSA year costs 11 tokens for the 2 businesses you picked on the dashboard.",
+    );
+  });
 
-    await expect(page.locator("#itsaYearCostSummary")).toBeVisible();
-    await expect(page.locator("#itsaYearCostSummary")).toContainText("9 tokens");
-    await expect(page.locator("#itsaYearCostSummary")).toContainText("2 businesses");
+  test("reads in Welsh when the reader's language is Welsh", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("siteLanguage", "cy");
+      sessionStorage.setItem("itsaYearTokenCost", JSON.stringify({ yearTokens: 6, businessCount: 1 }));
+    });
+    await serveRealSite(page);
+    await page.goto(`${SITE_ORIGIN}/usage.html`);
+
+    await expect(page.locator("#itsaYearCostSummary")).toHaveText(
+      "Mae eich blwyddyn Treth Incwm yn costio 6 credyd (tokens) ar gyfer yr 1 busnes a ddewiswyd gennych ar y dangosfwrdd.",
+    );
   });
 });

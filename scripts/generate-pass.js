@@ -13,6 +13,8 @@
 //          node scripts/generate-pass.js day-guest-pass ci --qr --quantity 3
 //          node scripts/generate-pass.js                  (defaults: day-guest-test-pass, ci)
 //
+// In GitHub Actions the output, the QR codes and passes-output.json leave out the email.
+//
 // Prerequisites: AWS SSO profile must be selected first:
 //   . ./scripts/aws-use-submit-profile.sh ci (prod for a prod pass)
 //
@@ -34,6 +36,7 @@ import { parse as parseTOML } from "@iarna/toml";
 import { generatePassQrCodeBuffer, generateAnnotatedPassQrCodeSvg, buildPassDetails } from "../app/lib/qrCodeGenerator.js";
 import { isOperatorEmail } from "../app/lib/operators.js";
 import { passGrantsOnlyToOperators } from "../app/services/passGrantRule.js";
+import { isPublicLog, shown } from "./lib/publicLog.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
@@ -161,7 +164,7 @@ async function main() {
   console.log(`  Max uses: ${maxUses}`);
   console.log(`  Validity: ${validityPeriod || "unlimited"}`);
   console.log(`  Table: ${tableName}`);
-  if (args.email) console.log(`  Email: ${args.email}`);
+  if (args.email) console.log(`  Email: ${shown(args.email)}`);
   console.log("");
 
   // Set environment variables for passService
@@ -191,6 +194,7 @@ async function main() {
   const { createPass } = await import("../app/services/passService.js");
   const results = [];
   const outputs = [];
+  const emailInFiles = isPublicLog() ? undefined : args.email || undefined;
   if (args.qr) fs.mkdirSync(qrCodesDir, { recursive: true });
 
   for (let i = 0; i < args.quantity; i++) {
@@ -217,13 +221,13 @@ async function main() {
         url: passUrl,
         bundleName: passType.bundleId,
         maxUses,
-        email: args.email || undefined,
+        email: emailInFiles,
         validUntil: pass.validUntil || undefined,
       });
       const svgFileName = `qr-${pass.code}-annotated.svg`;
       fs.writeFileSync(path.join(qrCodesDir, svgFileName), annotatedSvg, "utf-8");
       outputs.push({
-        ...buildPassDetails(pass, passUrl, args.email || undefined),
+        ...buildPassDetails(pass, passUrl, emailInFiles),
         qrCodeFile: qrFileName,
         qrCodeSvgFile: svgFileName,
         qrCodeBase64: `data:image/png;base64,${qrBuffer.toString("base64")}`,
@@ -247,7 +251,7 @@ async function main() {
     console.log(`  Valid from:  ${pass.validFrom}`);
     console.log(`  Valid until: ${pass.validUntil || "unlimited"}`);
     console.log(`  Max uses:    ${pass.maxUses}`);
-    if (args.email) console.log(`  Email:       ${args.email}`);
+    if (args.email) console.log(`  Email:       ${shown(args.email)}`);
     console.log("");
   }
 }

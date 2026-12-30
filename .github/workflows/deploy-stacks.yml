@@ -130,6 +130,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Wait for the activity and analytics jobs of an in-progress deploy-environment.yml run
         uses: './.github/actions/wait-for-ci-deploys'
         with:
@@ -462,6 +469,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
         timeout-minutes: 6
@@ -502,18 +516,22 @@ jobs:
             echo "Maven output cached (target/submit-application.jar exists), skipping build"
           fi
           cd cdk-application
-          cat ../.env.${{ inputs.environment-name }}
-          npx dotenv run -q -f ../.env.${{ inputs.environment-name }} -- \
-            npx cdk deploy \
-              ${{ inputs.deployment-name }}-app-ApiStack \
-              ${{ inputs.deployment-name }}-app-ApiRoutesStack \
-              --exclusively \
-              --require-approval never \
-              --ci true \
-              --no-notices \
-              --concurrency 4 \
-              --asset-parallelism \
-              --outputs-file ../cdk-submit-application.out/cdk-outputs-api.json
+          cat "../.env.$ENVIRONMENT_NAME"
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$DEPLOYMENT_NAME-app-ApiStack $DEPLOYMENT_NAME-app-ApiRoutesStack" \
+            --regions "$AWS_REGION" \
+            -- \
+            npx dotenv run -q -f "../.env.$ENVIRONMENT_NAME" -- \
+              npx cdk deploy \
+                "$DEPLOYMENT_NAME-app-ApiStack" \
+                "$DEPLOYMENT_NAME-app-ApiRoutesStack" \
+                --exclusively \
+                --require-approval never \
+                --ci true \
+                --no-notices \
+                --concurrency 4 \
+                --asset-parallelism \
+                --outputs-file ../cdk-submit-application.out/cdk-outputs-api.json
           cd ..
         env:
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}
@@ -649,6 +667,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           fetch-depth: 0
       - name: Set up the toolchain
@@ -862,17 +889,21 @@ jobs:
             echo "Maven output cached (target/submit-application.jar exists), skipping build"
           fi
           cd cdk-application
-          cat ../.env.${{ inputs.environment-name }}
-          npx dotenv run -q -f ../.env.${{ inputs.environment-name }} -- \
-            npx cdk deploy \
-              ${{ inputs.deployment-name }}-app-PublishStack \
-              --exclusively \
-              --require-approval never \
-              --ci true \
-              --no-notices \
-              --concurrency 4 \
-              --asset-parallelism \
-              --outputs-file ../cdk-submit-application.out/cdk-outputs-publish.json
+          cat "../.env.$ENVIRONMENT_NAME"
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$DEPLOYMENT_NAME-app-PublishStack" \
+            --regions "$AWS_REGION us-east-1" \
+            -- \
+            npx dotenv run -q -f "../.env.$ENVIRONMENT_NAME" -- \
+              npx cdk deploy \
+                "$DEPLOYMENT_NAME-app-PublishStack" \
+                --exclusively \
+                --require-approval never \
+                --ci true \
+                --no-notices \
+                --concurrency 4 \
+                --asset-parallelism \
+                --outputs-file ../cdk-submit-application.out/cdk-outputs-publish.json
           cd ..
         env:
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}

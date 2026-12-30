@@ -164,6 +164,7 @@ function errorLines(page) {
 
 test.describe("Income Tax account page", () => {
   test("defaults the date range to the current and last tax year and the coding-out year to last tax year", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-10T12:00:00Z"));
     await loadAccountPage(page);
 
     const { fromDate, toDate, codingOutTaxYear } = await page.evaluate(() => {

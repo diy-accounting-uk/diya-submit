@@ -26,8 +26,10 @@ const CONTENT_TYPES = {
 };
 
 const DAY = 86400000;
-const isoDay = (offsetDays) => new Date(Date.now() + offsetDays * DAY).toISOString().slice(0, 10);
-const isoTime = (offsetDays) => new Date(Date.now() + offsetDays * DAY).toISOString();
+// Now for the page and for the dates below, so a count of days agrees whenever the tests run.
+const NOW = new Date("2026-12-10T12:00:00Z");
+const isoTime = (offsetDays) => new Date(NOW.getTime() + offsetDays * DAY).toISOString();
+const isoDay = (offsetDays) => isoTime(offsetDays).slice(0, 10);
 
 const BUSINESSES = [
   { businessId: "acme", kind: "company", label: "Acme Trading Ltd", companyNumber: "00000001" },
@@ -175,6 +177,10 @@ async function openDuePage(
 }
 
 const shownTypes = (page) => page.locator("#dueRows tbody tr[data-row-type]").evaluateAll((rows) => rows.map((tr) => tr.dataset.rowType));
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(NOW);
+});
 
 test.describe("the due list", () => {
   test("lists the open rows soonest first, overdue rows before a line that starts the rows due from today", async ({ page }) => {

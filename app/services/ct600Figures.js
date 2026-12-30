@@ -724,7 +724,7 @@ function workLosses({ figures, tradingLoss, profitsBeforeOtherDeductions, losses
   }
   if (usedAgainstTotalProfits + broughtForwardAgainstTotalProfits > profitsBeforeOtherDeductions) {
     refuseLoss(
-      `Losses claimed against total profits ${usedAgainstTotalProfits + broughtForwardAgainstTotalProfits} are more than the profits of the period ${profitsBeforeOtherDeductions}`,
+      `The losses claimed in boxes 275 and 285 together, ${usedAgainstTotalProfits + broughtForwardAgainstTotalProfits}, are more than the profits of the period, ${profitsBeforeOtherDeductions}`,
       "lossesBroughtForwardAgainstTotalProfits",
       {
         code: "loss-claims-above-profits",

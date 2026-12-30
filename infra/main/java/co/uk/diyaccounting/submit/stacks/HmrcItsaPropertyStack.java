@@ -368,7 +368,7 @@ public class HmrcItsaPropertyStack extends Stack {
                         this.hmrcItsaBsasForeignPropertyAdjustPostLambda,
                         hmrcItsaBsasForeignPropertyAdjustPostLambdaUrlOrigin.workerLambda)
                 .forEach(fn -> {
-                    bundlesTable.grant(fn, "dynamodb:Query");
+                    bundlesTable.grant(fn, "dynamodb:Query", "dynamodb:GetItem", "dynamodb:UpdateItem");
                     hmrcApiRequestsTable.grant(fn, "dynamodb:PutItem");
                     hmrcItsaBsasForeignPropertyAdjustPostAsyncRequestsTable.grant(
                             fn, "dynamodb:GetItem", "dynamodb:UpdateItem");

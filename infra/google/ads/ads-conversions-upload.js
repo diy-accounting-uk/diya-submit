@@ -43,6 +43,7 @@ import TOML from "@iarna/toml";
 import { AthenaClient, StartQueryExecutionCommand, GetQueryExecutionCommand, GetQueryResultsCommand } from "@aws-sdk/client-athena";
 
 import { CONFIG_PATH, loadConfigFromRoot, getAdsAccessToken, googleAdsSearch } from "./ads-inventory.js";
+import { shown } from "../../../scripts/lib/publicLog.js";
 
 export const DATA_MANAGER_INGEST_URL = "https://datamanager.googleapis.com/v1/events:ingest";
 export const MAX_EVENTS_PER_REQUEST = 2000;
@@ -234,7 +235,7 @@ export function printEvents(events) {
   console.log(`=== Google Ads conversion upload: ${events.length} event(s) ===`);
   for (const event of events) {
     console.log(
-      `  ${event.eventTimestamp}  ${event.transactionId}  ${event.currency} ${event.conversionValue.toFixed(2)}  gclid=${event.adIdentifiers.gclid}`,
+      `  ${event.eventTimestamp}  ${shown(event.transactionId)}  ${event.currency} ${event.conversionValue.toFixed(2)}  gclid=${shown(event.adIdentifiers.gclid)}`,
     );
   }
 }

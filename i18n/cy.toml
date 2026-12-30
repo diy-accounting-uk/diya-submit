@@ -1020,10 +1020,6 @@ cy = '''Dewis tocyn {code}'''
 hash = "724e78a3254c"
 cy = '''Copïo’r ddolen'''
 
-[strings."bundles.pass-view-qr"]
-hash = "4c048cc07861"
-cy = '''Gweld y cod QR'''
-
 [strings."bundles.pass-post"]
 hash = "a5554622c655"
 cy = '''Postio'''
@@ -6159,10 +6155,6 @@ cy = '''Busnes'''
 hash = "c028fe6d80c0"
 cy = '''Rhif Yswiriant Gwladol {nino}'''
 
-[strings."itsa.record-calculation-id"]
-hash = "364067b99ae3"
-cy = '''ID y cyfrifiad {id}'''
-
 [strings."itsa.record-tax-year"]
 hash = "d19ed3b2a34e"
 cy = '''Blwyddyn dreth {year}'''
@@ -7348,12 +7340,12 @@ hash = "c223622c9f13"
 cy = '''Enw masnachu'''
 
 [strings."itsa-dashboard.year-cost-one"]
-hash = "da92f6e41c1f"
-cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.'''
+hash = "1dd26d39a43f"
+cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.'''
 
 [strings."itsa-dashboard.year-cost-many"]
-hash = "a624ae2f71e9"
-cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.'''
+hash = "60753d930e9d"
+cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.'''
 
 [strings."itsa-dashboard.finding"]
 hash = "c0863b241526"
@@ -30649,8 +30641,8 @@ hash = "ab780dfb3ddb"
 cy = '''Gweld eich derbynebau'''
 
 [strings."vat.failure-not-ended"]
-hash = "0e8c1cf8d83f"
-cy = '''Nid yw’r cyfnod TAW wedi dod i ben. Anfonwch y Ffurflen ar ôl dyddiad gorffen y cyfnod.'''
+hash = "8bc1ff5806c7"
+cy = '''Nid yw’r cyfnod TAW wedi dod i ben. Gallwch anfon y Ffurflen o {from} ymlaen, y diwrnod ar ôl iddo ddod i ben.'''
 
 [strings."vat.failure-amount"]
 hash = "e311489fe34a"
@@ -41646,8 +41638,8 @@ hash = "e7370c23c35f"
 cy = '''Mae’r colledion a ddygwyd ymlaen a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy na’r {unused} y mae’r elw masnachu yn ei adael heb ei ddefnyddio'''
 
 [strings."ch.ct600.refusal-loss-claims-above-profits"]
-hash = "043b5322bfce"
-cy = '''Mae’r colledion a hawlir yn erbyn cyfanswm yr elw, {claimed}, yn fwy nag elw’r cyfnod, {profits}'''
+hash = "a62380156a4c"
+cy = '''Mae’r colledion a hawlir ym mlychau 275 a 285 gyda’i gilydd, {claimed}, yn fwy nag elw’r cyfnod, {profits}'''
 
 [strings."ch.ct600.refusal-carry-back-above-loss-left"]
 hash = "2e26c8ff0e75"
@@ -41788,3 +41780,39 @@ cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth 
 [strings."ch.ct.record-result-explanation-losses-used"]
 hash = "7cbef8731b48"
 cy = '''Dyma’r ffigurau a gafodd CThEF: cyfnod y Ffurflen, y cyfrifiant treth sy’n cyfrifo’r elw, y colledion masnachu, a’r dreth sy’n ddyledus. Gwiriwch nhw yn erbyn eich cofnodion.'''
+
+[strings."vat.period-label-send-from"]
+hash = "1f59c45e9e46"
+cy = '''{period}, gellir ei hanfon o {from} ymlaen'''
+
+[strings."vat-submit.off-not-ended"]
+hash = "144bb234e6af"
+cy = '''Ni allwch gyflwyno: mae’r cyfnod TAW hwn yn dod i ben ar {end}. Gallwch anfon y Ffurflen o {from} ymlaen.'''
+
+[strings."vat-submit.arrival-not-ended"]
+hash = "31e64816a6e2"
+cy = '''Mae CThEF yn disgwyl y Ffurflen hon, a gallwch ei hanfon o {from} ymlaen, y diwrnod ar ôl i’r cyfnod ddod i ben.'''
+
+[strings."vat-submit.nothing-sent"]
+hash = "ad95dfd8033e"
+cy = '''Nid oes dim wedi’i anfon i CThEF.'''
+
+[strings."usage.itsa-year-cost-one"]
+hash = "a6e3185d2d9d"
+cy = '''Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a ddewiswyd gennych ar y dangosfwrdd.'''
+
+[strings."usage.itsa-year-cost-many"]
+hash = "f816430f7605"
+cy = '''Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer y {count} busnes a ddewiswyd gennych ar y dangosfwrdd.'''
+
+[strings."bundles.checkout-paid"]
+hash = "aa6898207357"
+cy = '''Mae eich taliad wedi mynd drwodd. Daw eich Bundle mewn eiliad, a bydd y dudalen hon yn ei ddangos wedyn.'''
+
+[strings."bundles.pass-print-designs"]
+hash = "ca7c633f02e7"
+cy = '''Dyluniadau i’w hargraffu'''
+
+[strings."bundles.pass-print-qr"]
+hash = "6f772921166b"
+cy = '''Cod QR i’w argraffu'''

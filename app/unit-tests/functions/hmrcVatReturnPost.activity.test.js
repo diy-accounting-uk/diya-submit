@@ -4,7 +4,7 @@
 // app/unit-tests/functions/hmrcVatReturnPost.activity.test.js
 // NOTE: Test data in this file (test-token, test-sub, etc.) are not real credentials
 
-import { describe, test, beforeAll, beforeEach, expect, vi } from "vitest";
+import { describe, test, beforeAll, beforeEach, afterEach, expect, vi } from "vitest";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 import { buildHmrcEvent, buildAuthorizerContext } from "@app/test-helpers/eventBuilders.js";
 import { hmrcGrantHeader } from "@app/test-helpers/hmrcGrantTestDouble.js";
@@ -231,6 +231,81 @@ describe("hmrcVatReturnPost activity events and business metrics", () => {
     expect(failureEventsWithCategory("obligation-not-matched")).toHaveLength(1);
     expect(metricCalls("VatSubmissionFailure")).toHaveLength(0);
     expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  describe("a period whose last day is not past in the UK", () => {
+    const HMRC_FILES = { formBundleNumber: "123456789012", processingDate: "2026-07-01T00:00:00.000Z" };
+
+    function submissionFor(end, more = {}, headers = {}) {
+      const start = "2026-04-01";
+      mockGetVatObligations.mockResolvedValue({
+        obligations: { obligations: [{ periodKey: "26A2", start, end, status: "O" }] },
+        hmrcResponse: { ok: true, status: 200 },
+      });
+      const fillSource = { ...RECORDS_FILL, periodStart: start, periodEnd: end };
+      return buildHmrcEvent({
+        headers: { ...hmrcGrantHeader("test-token"), ...headers },
+        body: { vatNumber: TEST_VRN, periodStart: start, periodEnd: end, vatDue: 100, fillSource, ...more },
+      });
+    }
+
+    afterEach(() => vi.useRealTimers());
+
+    test.each([
+      ["in winter", "2026-12-31T23:30:00Z", "2026-12-30", "2026-12-31", "1 Jan 2027", "2027-01-01", "2 Jan 2027"],
+      ["in summer time", "2026-06-30T23:30:00Z", "2026-06-30", "2026-07-01", "2 Jul 2026", "2026-07-02", "3 Jul 2026"],
+    ])(
+      "is refused with a 400 %s and no failure metric, and yesterday's is sent",
+      async (name, now, ended, today, afterToday, tomorrow, afterTomorrow) => {
+        vi.useFakeTimers({ now: new Date(now), toFake: ["Date"] });
+        for (const [end, sendFrom] of [
+          [today, afterToday],
+          [tomorrow, afterTomorrow],
+        ]) {
+          vi.clearAllMocks();
+          const response = await hmrcVatReturnPostHandler(submissionFor(end));
+          expect(response.statusCode).toBe(400);
+          const body = JSON.parse(response.body);
+          expect(body.message).toContain(`has not ended. HMRC takes the return from ${sendFrom}.`);
+          expect(body).toMatchObject({ reason: "period_not_ended", periodEnd: end });
+          expect(failureEventsWithCategory("period-not-ended")).toHaveLength(1);
+          expect(metricCalls("VatSubmissionFailure")).toHaveLength(0);
+          expect(mockFetch).not.toHaveBeenCalled();
+        }
+        mockHmrcSuccess(mockFetch, HMRC_FILES);
+        expect((await hmrcVatReturnPostHandler(submissionFor(ended))).statusCode).toBe(200);
+      },
+    );
+
+    test("is judged by the last day of HMRC's period, not by the date entered a day before it", async () => {
+      vi.useFakeTimers({ now: new Date("2026-06-30T12:00:00Z"), toFake: ["Date"] });
+      const event = submissionFor("2026-06-30", {
+        periodEnd: "2026-06-29",
+        fillSource: { ...RECORDS_FILL, periodStart: "2026-04-01", periodEnd: "2026-06-29" },
+      });
+      const response = await hmrcVatReturnPostHandler(event);
+      expect(response.statusCode).toBe(400);
+      expect(JSON.parse(response.body)).toMatchObject({ reason: "period_not_ended", periodEnd: "2026-06-30" });
+    });
+
+    test("goes to HMRC's test service when the tester takes whatever period it has open", async () => {
+      vi.useFakeTimers({ now: new Date("2026-06-30T12:00:00Z"), toFake: ["Date"] });
+      mockHmrcSuccess(mockFetch, HMRC_FILES);
+      const event = submissionFor("2026-09-30", { allowSyntheticObligations: true }, { hmrcAccount: "synthetic" });
+      expect((await hmrcVatReturnPostHandler(event)).statusCode).toBe(200);
+    });
+  });
+
+  test("HMRC's own refusal of a period that has not ended is no failed filing, and any other 403 still is", async () => {
+    const refusal = (code) => ({ code: "BUSINESS_ERROR", message: "Business validation error", errors: [{ code, message: code }] });
+    mockHmrcError(mockFetch, 403, refusal("TAX_PERIOD_NOT_ENDED"));
+    expect((await hmrcVatReturnPostHandler(buildSubmissionEvent())).statusCode).toBe(403);
+    expect(failureEventsWithCategory("hmrc-rejected")).toHaveLength(1);
+    expect(metricCalls("VatSubmissionFailure")).toHaveLength(0);
+
+    mockHmrcError(mockFetch, 403, refusal("INSOLVENT_TRADER"));
+    await hmrcVatReturnPostHandler(buildSubmissionEvent());
+    expect(metricCalls("VatSubmissionFailure")).toHaveLength(1);
   });
 
   test("a refusal by the entitlement check records the block without a failure metric", async () => {

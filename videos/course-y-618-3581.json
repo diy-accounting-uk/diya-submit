@@ -1401,7 +1401,17 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Jun!M61:M61"
+          "cells": "Jun!M61:T61"
+        },
+        {
+          "action": "sheetWidenColumns",
+          "sheet": "Jun",
+          "columns": ["U"],
+          "widthMm": 60
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Jun!A61"
         },
         {
           "action": "sheetCell",
@@ -1425,7 +1435,7 @@
           "caption": "Payroll takes the gross pay of {{text:L6/Payslips.xlsx!Jun!F61}}.",
           "headline": "The director's gross pay",
           "keyWord": "gross",
-          "instruction": "Enter the gross pay in the monthly payroll on the Jun sheet in Payslips.xlsx.",
+          "instruction": "Enter the pay in the monthly payroll on the Jun sheet in Payslips.xlsx.",
           "crop": {
             "cells": "Jun!B57:R66"
           }
@@ -1433,13 +1443,48 @@
         {
           "action": "sheetType",
           "text": "{{number:L6/Payslips.xlsx!Jun!M61}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "It is {{pounds:L6/Payslips.xlsx!Jun!M61}} for the month.",
           "headline": "Gross pay of {{pounds:L6/Payslips.xlsx!Jun!M61}}",
           "keyWord": "Gross",
           "crop": {
             "cells": "Jun!B57:R66"
           }
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L6/Payslips.xlsx!Jun!N61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L6/Payslips.xlsx!Jun!O61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L6/Payslips.xlsx!Jun!P61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L6/Payslips.xlsx!Jun!Q61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L6/Payslips.xlsx!Jun!R61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L6/Payslips.xlsx!Jun!T61}}",
+          "then": "Enter"
         }
       ]
     },
@@ -1624,7 +1669,17 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Jun!M61:O61"
+          "cells": "Jun!M61:T61"
+        },
+        {
+          "action": "sheetWidenColumns",
+          "sheet": "Jun",
+          "columns": ["U"],
+          "widthMm": 60
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Jun!A61"
         },
         {
           "action": "sheetCell",
@@ -1678,7 +1733,7 @@
         {
           "action": "sheetType",
           "text": "{{number:L4/Payslips.xlsx!Jun!O61}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "Employee's National Insurance takes {{pounds:L4/Payslips.xlsx!Jun!O61}}.",
           "headline": "National Insurance of {{pounds:L4/Payslips.xlsx!Jun!O61}}",
           "keyWord": "Insurance",
@@ -1687,8 +1742,19 @@
           }
         },
         {
-          "action": "sheetPoint",
-          "cell": "Jun!R61",
+          "action": "sheetType",
+          "text": "{{number:L4/Payslips.xlsx!Jun!P61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L4/Payslips.xlsx!Jun!Q61}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L4/Payslips.xlsx!Jun!R61}}",
+          "then": "Tab",
           "caption": "What is left is the net pay: {{pounds:L4/Payslips.xlsx!Jun!R61}}.",
           "headline": "Net pay of {{pounds:L4/Payslips.xlsx!Jun!R61}}",
           "keyWord": "Net",
@@ -1697,12 +1763,14 @@
           }
         },
         {
-          "action": "sheetCell",
-          "cell": "Jun!T61"
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
         },
         {
-          "action": "sheetCell",
-          "cell": "Jun!T61",
+          "action": "sheetType",
+          "text": "{{number:L4/Payslips.xlsx!Jun!T61}}",
+          "then": "Enter",
           "caption": "The employer pays National Insurance as well: {{pounds:L4/Payslips.xlsx!Jun!T61}}, on top of the gross pay.",
           "headline": "The employer pays too",
           "keyWord": "employer",
@@ -2614,7 +2682,17 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Feb!M51:M53"
+          "cells": "Feb!M51:T53"
+        },
+        {
+          "action": "sheetWidenColumns",
+          "sheet": "Feb",
+          "columns": ["U"],
+          "widthMm": 60
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Feb!A51"
         },
         {
           "action": "sheetCell",
@@ -2638,7 +2716,7 @@
           "caption": "The payroll takes each person's gross pay.",
           "headline": "Gross pay",
           "keyWord": "Gross",
-          "instruction": "Enter each person's gross pay in the monthly payroll on the Feb sheet in Payslips.xlsx.",
+          "instruction": "Enter each person's pay in the monthly payroll on the Feb sheet in Payslips.xlsx.",
           "crop": {
             "cells": "Feb!B47:R56"
           }
@@ -2646,7 +2724,7 @@
         {
           "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Feb!M51}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Feb!F51}} earns {{pounds:L7/Payslips.xlsx!Feb!M51}}.",
           "headline": "{{text:L7/Payslips.xlsx!Feb!F51}}: {{pounds:L7/Payslips.xlsx!Feb!M51}}",
           "crop": {
@@ -2655,8 +2733,47 @@
         },
         {
           "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!N51}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!O51}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!P51}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!Q51}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!R51}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!T51}}",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Feb!M52"
+        },
+        {
+          "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Feb!M52}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Feb!F52}} earns {{pounds:L7/Payslips.xlsx!Feb!M52}}.",
           "headline": "{{text:L7/Payslips.xlsx!Feb!F52}}: {{pounds:L7/Payslips.xlsx!Feb!M52}}",
           "crop": {
@@ -2665,13 +2782,87 @@
         },
         {
           "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!N52}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!O52}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!P52}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!Q52}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!R52}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!T52}}",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Feb!M53"
+        },
+        {
+          "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Feb!M53}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Feb!F53}} earns {{pounds:L7/Payslips.xlsx!Feb!M53}}.",
           "headline": "{{text:L7/Payslips.xlsx!Feb!F53}}: {{pounds:L7/Payslips.xlsx!Feb!M53}}",
           "crop": {
             "cells": "Feb!B47:R56"
           }
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!N53}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!O53}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!P53}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!Q53}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!R53}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Feb!T53}}",
+          "then": "Enter"
         }
       ]
     },

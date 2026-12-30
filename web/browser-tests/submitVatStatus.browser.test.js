@@ -132,6 +132,14 @@ async function openVatPage(
   await page.goto(`http://localhost:3000/${welsh ? "cy/" : ""}hmrc/vat/${pageName}${query}`, { waitUntil: "domcontentloaded" });
 }
 
+// The statuses that the reader has seen. The page records them once a frame, so two frames pass before the read.
+async function shownStatuses(page) {
+  return page.evaluate(async () => {
+    for (let frame = 0; frame < 2; frame += 1) await new Promise(requestAnimationFrame);
+    return [...window.__shownStatuses];
+  });
+}
+
 const VAT_PAGES = [
   "submitVat.html",
   "vatObligations.html",
@@ -178,7 +186,7 @@ test.describe("The status waits for the bundle read that chooses the HMRC accoun
     await expect(banner).toBeVisible();
     await expect(banner).toHaveAttribute("data-feature-status", "sandbox");
     await expect(page.locator("#syntheticIndicator")).toBeVisible();
-    expect(await page.evaluate(() => [...window.__shownStatuses])).toEqual(["sandbox"]);
+    expect(await shownStatuses(page)).toEqual(["sandbox"]);
   });
 
   test("a live account whose tab still holds a synthetic account from before sees only the production status on the obligations page", async ({
@@ -189,7 +197,7 @@ test.describe("The status waits for the bundle read that chooses the HMRC accoun
     await expect(banner).toBeVisible();
     await expect(banner).toHaveAttribute("data-feature-status", "production");
     await expect(page.locator("#syntheticIndicator")).toBeHidden();
-    expect(await page.evaluate(() => [...window.__shownStatuses])).toEqual(["production"]);
+    expect(await shownStatuses(page)).toEqual(["production"]);
   });
 });
 
@@ -403,7 +411,7 @@ test.describe("An account the bundle read has not decided", () => {
       for (const request of hmrcRequestsOf(requests)) {
         expect(request.headers()["hmrcaccount"]).toBe(synthetic ? "synthetic" : undefined);
       }
-      expect(await page.evaluate(() => [...window.__shownStatuses])).toEqual(["undecided", synthetic ? "sandbox" : "production"]);
+      expect(await shownStatuses(page)).toEqual(["undecided", synthetic ? "sandbox" : "production"]);
     });
   }
 
@@ -577,7 +585,7 @@ test.describe("A decision still under way holds the account and the status line"
     await page.waitForTimeout(2000);
     expect(await page.evaluate(() => sessionStorage.getItem("hmrcAccount"))).toBeNull();
     await expect(banner).toHaveAttribute("data-feature-status", "production");
-    expect(await page.evaluate(() => [...window.__shownStatuses])).toEqual(["production"]);
+    expect(await shownStatuses(page)).toEqual(["production"]);
   });
 
   test("a synthetic account sees only the sandbox status while a second bundle read is still under way", async ({ page }) => {
@@ -602,7 +610,7 @@ test.describe("A decision still under way holds the account and the status line"
       return window.readHmrcAccount();
     });
     await expect(banner).toHaveAttribute("data-feature-status", "sandbox");
-    expect(await page.evaluate(() => [...window.__shownStatuses])).toEqual(["sandbox"]);
+    expect(await shownStatuses(page)).toEqual(["sandbox"]);
   });
 });
 

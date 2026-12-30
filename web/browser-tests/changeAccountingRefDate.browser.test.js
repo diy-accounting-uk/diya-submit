@@ -17,9 +17,10 @@ const USER_EMAIL = PEOPLE.samPatel.email;
 const COMPANY = registerCompany("00000001");
 
 // The company's accounting periods end on 30 April. The current period is the one running today,
-// so a shortened, an extended and an over-long period are all ahead of today.
-const TODAY = new Date().toISOString().slice(0, 10);
-const YEAR = TODAY > `${TODAY.slice(0, 4)}-04-30` ? Number(TODAY.slice(0, 4)) + 1 : Number(TODAY.slice(0, 4));
+// so a shortened, an extended and an over-long period are all ahead of today. The page stands at the
+// same moment, so its current period is this one whenever the tests run.
+const NOW = new Date("2026-12-10T12:00:00Z");
+const YEAR = 2027;
 const PREVIOUS_YEAR = YEAR - 1;
 const EARLIER_YEAR = YEAR - 2;
 const NEXT_YEAR = YEAR + 1;
@@ -111,6 +112,10 @@ async function lookUpAndFill(page, { lookUp, newPeriodEnd }) {
   await page.locator("#newPeriodEnd").fill(newPeriodEnd);
   await page.locator("#companyAuthCode").fill("SIMCS01");
 }
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(NOW);
+});
 
 for (const width of [1280, 390]) {
   test(`a shortened period is filed in English at ${width}px, and the page then shows the period the register holds`, async ({ page }) => {

@@ -69,8 +69,10 @@
   font-size: 11pt;
   margin: 6mm 0 2mm 0;
 }
+/* As wide as its sheet, so that it is centred; a page's subtitle keeps to a line's measure from the left. */
 .submission-record .subtitle {
   text-align: center;
+  max-width: none;
   margin: 0 0 6mm 0;
 }
 .submission-record table.statement {

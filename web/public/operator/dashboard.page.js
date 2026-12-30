@@ -219,6 +219,17 @@ function renderObservationRow(observation) {
   return row;
 }
 
+// A table wider than its card scrolls in a named region that takes the keyboard, so the heading over it stays.
+function scrollRegion(table, name) {
+  const region = document.createElement("div");
+  region.className = "table-scroll";
+  region.tabIndex = 0;
+  region.setAttribute("role", "region");
+  region.setAttribute("aria-label", name);
+  region.appendChild(table);
+  return region;
+}
+
 function renderObjective(objective, generatedAt) {
   const section = document.createElement("section");
   section.className = "objective";
@@ -269,7 +280,7 @@ function renderObjective(objective, generatedAt) {
   objective.observations.forEach((observation) => tbody.appendChild(renderObservationRow(observation)));
   table.appendChild(tbody);
 
-  section.appendChild(table);
+  section.appendChild(scrollRegion(table, objective.name));
   const notCustomerRows = objective.observations.filter(isNotCustomerRow).length;
   if (notCustomerRows > 0) section.appendChild(notCustomerToggle(tbody, notCustomerRows));
   return section;
@@ -1179,13 +1190,7 @@ function renderDeployments(snapshot) {
     const rows = document.createElement("tbody");
     environment.deployments.forEach((deployment) => rows.appendChild(deploymentRow(deployment)));
     table.append(head, rows);
-    const region = document.createElement("div");
-    region.className = "table-scroll";
-    region.tabIndex = 0;
-    region.setAttribute("role", "region");
-    region.setAttribute("aria-label", environment.envName + " deployments");
-    region.appendChild(table);
-    body.appendChild(region);
+    body.appendChild(scrollRegion(table, environment.envName + " deployments"));
   });
 }
 
@@ -1371,7 +1376,7 @@ function renderCostDrivers(costDrivers) {
     tbody.appendChild(row);
   });
   table.appendChild(tbody);
-  wrapper.appendChild(table);
+  wrapper.appendChild(scrollRegion(table, heading.textContent));
   return wrapper;
 }
 
@@ -1424,7 +1429,7 @@ function renderPaidSubscribers(paidSubscribers) {
     formatValue("gbp", paidSubscribers.totals.arrGbp),
   ]);
   table.appendChild(tbody);
-  wrapper.appendChild(table);
+  wrapper.appendChild(scrollRegion(table, heading.textContent));
   return wrapper;
 }
 
@@ -1467,7 +1472,7 @@ function renderSpreadsheetsDownloads(spreadsheetsDownloads) {
     tbody.appendChild(row);
   });
   table.appendChild(tbody);
-  wrapper.appendChild(table);
+  wrapper.appendChild(scrollRegion(table, heading.textContent));
   return wrapper;
 }
 

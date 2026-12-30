@@ -8,6 +8,8 @@
 // Idempotent: skips items that already have qualifiers.synthetic.
 // Honours MIGRATION_DRY_RUN=true: counts matches and logs the first ten keys, writes nothing.
 
+import { shown } from "../lib/publicLog.js";
+
 export const phase = "pre-deploy";
 export const description = "Copy qualifiers.sandbox to qualifiers.synthetic on bundle records";
 
@@ -69,7 +71,7 @@ export async function up({ envName, tableName }) {
 
   if (dryRun) {
     console.log(`    [DRY RUN] ${matched} item(s) matched, none written`);
-    console.log(`    [DRY RUN] First ${sampleKeys.length} key(s): ${JSON.stringify(sampleKeys)}`);
+    console.log(`    [DRY RUN] First ${sampleKeys.length} key(s): ${shown(JSON.stringify(sampleKeys))}`);
   } else {
     console.log(`    ${bundlesTable}: ${updated} item(s) updated (${matched} matched)`);
   }

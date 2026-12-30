@@ -320,4 +320,33 @@ class BackupStackCdkResourceTest {
                         "Bool",
                         Map.of("kms:GrantIsForAWSResource", "true"))));
     }
+
+    @Test
+    void theExportsBucketIsPrivateAndDeletesAPersonsExportAfterThirtyDays() {
+        Template template = synthBackupStack(Optional.empty());
+
+        template.hasResourceProperties(
+                "AWS::S3::Bucket",
+                Match.objectLike(Map.of(
+                        "PublicAccessBlockConfiguration",
+                        Map.of(
+                                "BlockPublicAcls", true,
+                                "BlockPublicPolicy", true,
+                                "IgnorePublicAcls", true,
+                                "RestrictPublicBuckets", true),
+                        "BucketEncryption",
+                        Match.anyValue(),
+                        "LifecycleConfiguration",
+                        Map.of(
+                                "Rules",
+                                Match.arrayWith(List.of(Match.objectLike(Map.of(
+                                        "Prefix",
+                                        "user-data-exports/",
+                                        "ExpirationInDays",
+                                        30,
+                                        "NoncurrentVersionExpiration",
+                                        Map.of("NoncurrentDays", 1),
+                                        "Status",
+                                        "Enabled"))))))));
+    }
 }

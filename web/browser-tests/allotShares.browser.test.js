@@ -19,6 +19,8 @@ const SIGNED_IN_EMAIL = PEOPLE.eleanorBramwell.email;
 const PUBLIC_ROOT = path.join(process.cwd(), "web/public");
 const SITE = "http://localhost:3000";
 const SCREENSHOT_DIR = path.join(process.cwd(), "target/sh1");
+// Today for the page and for the date its read of the register must carry, whenever the tests run.
+const TODAY = "2026-12-10";
 
 const CONTENT_TYPES = {
   ".html": "text/html",
@@ -140,6 +142,7 @@ for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 });
     const filings = [];
     const reads = [];
+    await page.clock.setFixedTime(new Date(`${TODAY}T12:00:00Z`));
     await serveSite(page, { filings, reads });
     await page.goto(`${SITE}/companies-house/allotShares.html`, { waitUntil: "networkidle" });
 
@@ -147,7 +150,7 @@ for (const width of [1280, 390]) {
     await expect(page.locator("p.hint[data-feature-status]")).toContainText("Status: sandbox.");
     await lookUp(page);
     // The page dates the read today, as the filing route's own read of the register is.
-    expect(reads[0]).toMatchObject({ companyAuthCode: "SIMCS01", madeUpDate: new Date().toISOString().slice(0, 10) });
+    expect(reads[0]).toMatchObject({ companyAuthCode: "SIMCS01", madeUpDate: TODAY });
     await expect(page.locator("#formView")).toContainText(COMPANY.name);
     await expect(page.locator("#formView")).toContainText("Companies House charges no fee for this filing.");
     await expect(page.locator("#beforeSource")).toHaveText(
@@ -700,10 +703,11 @@ test("a company with shares in a currency this page does not file stops at the c
 
 test("the register's capital is read dated today, with no company type", async ({ page }) => {
   const reads = [];
+  await page.clock.setFixedTime(new Date(`${TODAY}T12:00:00Z`));
   await serveSite(page, { reads });
   await page.goto(`${SITE}/companies-house/allotShares.html`, { waitUntil: "networkidle" });
   await lookUp(page);
-  expect(reads[0].madeUpDate).toBe(new Date().toISOString().slice(0, 10));
+  expect(reads[0].madeUpDate).toBe(TODAY);
   expect(reads[0]).not.toHaveProperty("companyType");
 });
 

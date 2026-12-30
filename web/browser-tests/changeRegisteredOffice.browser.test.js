@@ -196,6 +196,18 @@ test.describe("Change Registered Office Address page", () => {
     await expect(page.locator("#currentAddressList")).toContainText(TEIFI.address.postalCode);
   });
 
+  test("the new address stands apart from the card of the current one", async ({ page }) => {
+    await setupRoutes(page);
+    await loadPage(page);
+    await lookUpCompany(page);
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const card = await page.locator("#currentAddress").boundingBox();
+      const heading = await page.locator("#officeAddressForm h3").first().boundingBox();
+      expect(heading.y - (card.y + card.height), `at ${width}`).toBeGreaterThan(15);
+    }
+  });
+
   test("shows an error and stays on the company view when the lookup fails", async ({ page }) => {
     setupPage(page);
     await setupRoutes(page, { lookupError: { message: "Company not found", status: 404 } });

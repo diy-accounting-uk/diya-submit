@@ -22,6 +22,9 @@
  * script refuses it rather than answer that nobody was erased. --no-erasure-record restores anyway
  * in an emergency: it prints a warning naming who is not erased again and the time range.
  *
+ * stdout is the list, for a caller that redirects it. In GitHub Actions the script masks each
+ * hashed sub in the log first, through stderr.
+ *
  * Environment variables:
  *   AWS_REGION   AWS region (default: eu-west-2)
  *   AWS_PROFILE  the account that holds the erasure record, when it is not the current one
@@ -30,6 +33,7 @@
 import { DescribeTableCommand, DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, ScanCommand } from "@aws-sdk/lib-dynamodb";
 import { pathToFileURL } from "node:url";
+import { maskInLog } from "./lib/publicLog.js";
 
 /**
  * The hashed subs whose erasure came after the recovery point, each once. An erasure at or before
@@ -126,6 +130,12 @@ export async function readErasureRecord(docClient, tableName) {
   return records;
 }
 
+/** Prints the hashed subs, one per line, after it masks each one in a public log. */
+export function printErased(hashedSubs) {
+  for (const hashedSub of hashedSubs) maskInLog(hashedSub, (line) => process.stderr.write(line));
+  for (const hashedSub of hashedSubs) console.log(hashedSub);
+}
+
 /**
  * The command line: the environment, the recovery point, the record's table name and whether the
  * operator restores without a full record.
@@ -167,7 +177,7 @@ async function main() {
   }
   const docClient = DynamoDBDocumentClient.from(dynamoClient);
   const records = await readErasureRecord(docClient, tableName);
-  for (const hashedSub of erasuresAfter(records, recoveryPoint)) console.log(hashedSub);
+  printErased(erasuresAfter(records, recoveryPoint));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

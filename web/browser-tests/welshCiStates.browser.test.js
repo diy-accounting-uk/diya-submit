@@ -192,7 +192,7 @@ test.describe("Welsh pages in a long-used account's states", () => {
     await expect(card.locator(".pass-terms li").nth(1)).toHaveText("Hyd at 25 defnydd, 1 i bob cyfrif");
     await expect(card.locator(".pass-copy-link")).toHaveText("Copïo’r ddolen");
     const cardLines = (await card.innerText()).split("\n").map((line) => line.trim());
-    for (const english of ["Filed", "Uses", "Subscribers", "Last used", "Copy Link", "View QR", "Post", "Digital"])
+    for (const english of ["Filed", "Uses", "Subscribers", "Last used", "Copy Link", "QR code to print", "Post", "Digital"])
       expect(cardLines).not.toContain(english);
     await page.locator("#generatedPassesList .pass-select").first().uncheck();
     await expect(button).toHaveText("Dileu’r rhai a ddewiswyd");
@@ -228,7 +228,11 @@ test.describe("Welsh pages in a long-used account's states", () => {
       "Cafodd y taliad ei ganslo, ac ni chodwyd tâl. Gallwch roi cynnig arall arni pan fyddwch yn barod.",
       "nothing was charged",
     ],
-    ["success", "Mae’r tanysgrifiad yn weithredol! Mae eich Bundle wedi’i ychwanegu.", "Subscription activated"],
+    [
+      "success",
+      "Mae eich taliad wedi mynd drwodd. Daw eich Bundle mewn eiliad, a bydd y dudalen hon yn ei ddangos wedyn.",
+      "Your payment is through",
+    ],
   ]) {
     test(`a ${result} checkout's status reads in Welsh`, async ({ page }) => {
       await serveSite(page, { "/api/v1/bundle": { bundles: [] } });

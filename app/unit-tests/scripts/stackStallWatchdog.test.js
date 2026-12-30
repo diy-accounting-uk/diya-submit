@@ -5,7 +5,16 @@
 
 import { describe, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { describeStall, observe, STALL_THRESHOLD_MS, unidentifiedInProgress } from "../../../scripts/ci/stack-stall-watchdog.mjs";
+import {
+  changedSince,
+  describeNoChange,
+  describeStall,
+  hasMadeNoChange,
+  observe,
+  STALL_THRESHOLD_MS,
+  unidentifiedInProgress,
+} from "../../../scripts/ci/stack-stall-watchdog.mjs";
+import { withDependencies } from "../../../scripts/ci/deploy-stacks.mjs";
 
 const recorded = JSON.parse(readFileSync(new URL("./fixtures/stack-stalled-alarm.json", import.meta.url), "utf8")).StackResourceSummaries;
 
@@ -53,5 +62,55 @@ describe("stack stall watchdog decision", () => {
     let seen = observe(undefined, done, 0);
     seen = observe(seen, done, 60 * MINUTE);
     expect(seen.stalled).toEqual([]);
+  });
+});
+
+describe("a deploy that has changed nothing", () => {
+  const startMs = Date.parse("2026-01-01T12:00:00Z");
+  const before = "2026-01-01T11:59:59Z";
+  const after = "2026-01-01T12:00:01Z";
+  const waiting = { startMs, nowMs: startMs + STALL_THRESHOLD_MS, started: false, allRead: true };
+
+  test("has started once a stack has a new change set, a new event or a changed resource", () => {
+    expect(changedSince(startMs, {})).toBe(false);
+    const old = { changeSets: [{ CreationTime: before }], events: [{ Timestamp: before }], resources: [{ LastUpdatedTimestamp: before }] };
+    expect(changedSince(startMs, old)).toBe(false);
+    expect(changedSince(startMs, { ...old, changeSets: [{ CreationTime: after }] })).toBe(true);
+    expect(changedSince(startMs, { ...old, events: [{ Timestamp: after }] })).toBe(true);
+    expect(changedSince(startMs, { ...old, resources: [{ LastUpdatedTimestamp: after }] })).toBe(true);
+  });
+
+  test("is stalled 15 minutes after its start, and not before", () => {
+    expect(hasMadeNoChange({ ...waiting, nowMs: waiting.nowMs - 1 })).toBe(false);
+    expect(hasMadeNoChange(waiting)).toBe(true);
+    expect(describeNoChange(["a", "b"], 15)).toContain("(a, b)");
+  });
+
+  test("is never stalled by this rule once a stack has started to change, or while a read fails", () => {
+    expect(hasMadeNoChange({ ...waiting, nowMs: startMs + 60 * MINUTE, started: true })).toBe(false);
+    expect(hasMadeNoChange({ ...waiting, nowMs: startMs + 60 * MINUTE, allRead: false })).toBe(false);
+  });
+});
+
+describe("the stacks of a deploy", () => {
+  const stack = (dependencies = [], stackName) => ({ type: "aws:cloudformation:stack", dependencies, properties: { stackName } });
+  const manifest = {
+    artifacts: {
+      "Tree": { type: "cdk:tree" },
+      "api": stack(["api.assets", "auth", "data-id"]),
+      "api.assets": { type: "cdk:asset-manifest" },
+      "auth": stack(["data-id"]),
+      "data-id": stack([], "data"),
+      "edge": stack(["api"]),
+    },
+  };
+
+  test("are the named ones and every stack that they depend on, by stack name", () => {
+    expect(withDependencies(["api"], manifest)).toEqual(["api", "auth", "data"]);
+    expect(withDependencies(["data"], manifest)).toEqual(["data"]);
+  });
+
+  test("keep a name that the assembly does not hold", () => {
+    expect(withDependencies(["other"], manifest)).toEqual(["other"]);
   });
 });

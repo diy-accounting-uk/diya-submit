@@ -76,9 +76,15 @@ function answersText() {
   return siteText("vat.failure-answers", "Your answers are still in this form and saved in this browser until you close the tab.");
 }
 
+// The failure of a return or a check for a period: Submit's own refusal gives the last day of HMRC's period, and
+// otherwise it is the last day that the form knows.
+function failureOf(error, periodEnd) {
+  return classifyHmrcVatFailure(error, () => globalThis.vatPeriodChoice.sendFromText(error.body?.periodEnd ?? periodEnd));
+}
+
 /** Show the failure panel for a VAT return that did not go through, or an Assist check that failed. */
-function showFailure(error, sent) {
-  return showFailureDetail(document, { sent, answers: answersText(), failure: classifyHmrcVatFailure(error) });
+function showFailure(error, sent, periodEnd) {
+  return showFailureDetail(document, { sent, answers: answersText(), failure: failureOf(error, periodEnd) });
 }
 
 // The status message for a return that HMRC may have: the panel below it says what to check first, and names a fault at HMRC.
@@ -111,17 +117,25 @@ function outcomeStatus(error) {
 }
 
 /**
- * The status message's cause and next step for a return that HMRC refused, or null for any other
+ * The status message's cause and next step for a return that HMRC refused, or that Submit refused because
+ * its period has not ended, or null for any other
  * failure: a sign-in to renew and HMRC being busy keep the message that every page shows for them.
  * The panel below the message says what HMRC did not accept.
  */
-function refusalStatus(error) {
+function refusalStatus(error, periodEnd) {
+  const checkAndTryAgain = {
+    label: siteText("widget.check-and-try-again", "Check the details and try again"),
+    href: globalThis.location.pathname,
+  };
+  if (error?.reason === "period_not_ended") {
+    return { cause: siteText("vat-submit.nothing-sent", "Nothing has been sent to HMRC."), next: checkAndTryAgain };
+  }
   if (!isRefusedByHmrc(error)) return null;
-  const { kind, next } = classifyHmrcVatFailure(error);
+  const { kind, next } = failureOf(error, periodEnd);
   if (kind !== FAILURE_KINDS.businessError && kind !== FAILURE_KINDS.submitFault) return null;
   return {
     cause: siteText("widget.failure-hmrc-refused", "HMRC refused the request."),
-    next: next ?? { label: siteText("widget.check-and-try-again", "Check the details and try again"), href: globalThis.location.pathname },
+    next: next ?? checkAndTryAgain,
   };
 }
 

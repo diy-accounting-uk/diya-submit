@@ -9,7 +9,7 @@
     "scripts/collabora-sheet-host.js",
     "scripts/lib/video/collabora.js",
     "videos/fixtures/ladder/L1/BasicSoleTrader.xlsx",
-    "videos/fixtures/ladder/L2/SelfEmployed.zip",
+    "videos/fixtures/ladder/L2-partnership/SelfEmployed.zip",
     "videos/fixtures/ladder/L5/Company.zip",
     "videos/fixtures/ladder/L6/Company.zip",
     "videos/fixtures/ladder/L7/Company.zip"
@@ -22,7 +22,7 @@
   "fps": 30,
   "workbooks": {
     "L1": "videos/fixtures/ladder/L1/BasicSoleTrader.xlsx",
-    "L2": "videos/fixtures/ladder/L2/SelfEmployed.zip",
+    "L2partnership": "videos/fixtures/ladder/L2-partnership/SelfEmployed.zip",
     "L5": "videos/fixtures/ladder/L5/Company.zip",
     "L6": "videos/fixtures/ladder/L6/Company.zip",
     "L7": "videos/fixtures/ladder/L7/Company.zip"
@@ -417,7 +417,11 @@
         },
         {
           "action": "sheetCell",
-          "cell": "Apr!S8"
+          "cell": "Apr!AC8"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Apr!G8"
         },
         {
           "action": "sheetCell",
@@ -561,11 +565,35 @@
           "crop": {
             "cells": "TrialBalance!B1:O40"
           }
+        }
+      ]
+    },
+    {
+      "id": "loan-year-end-setup",
+      "chapter": "Lesson 2: Advanced double-entry",
+      "lesson": "financial-accounting-preparing-financial-statements-2",
+      "offCamera": true,
+      "steps": [
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!EV41"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!DU41"
         },
         {
           "action": "sheetCell",
           "cell": "TrialBalance!EJ39"
-        },
+        }
+      ]
+    },
+    {
+      "id": "loan-year-end",
+      "chapter": "Lesson 2: Advanced double-entry",
+      "lesson": "financial-accounting-preparing-financial-statements-2",
+      "still": true,
+      "steps": [
         {
           "action": "sheetCell",
           "cell": "TrialBalance!EJ39",
@@ -1662,15 +1690,7 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Mar!S9:S9"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Mar!U9:X9"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Mar!S10:X12"
+          "cells": "Mar!S9:X12"
         },
         {
           "action": "sheetCell",
@@ -1813,7 +1833,7 @@
         },
         {
           "action": "sheetType",
-          "text": "",
+          "text": "{{text:L7/Currentaccount.xlsx!Mar!T9}}",
           "then": "Tab"
         },
         {
@@ -2120,7 +2140,17 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Mar!M71:M73"
+          "cells": "Mar!M71:T73"
+        },
+        {
+          "action": "sheetWidenColumns",
+          "sheet": "Mar",
+          "columns": ["U"],
+          "widthMm": 60
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A71"
         },
         {
           "action": "sheetCell",
@@ -2144,7 +2174,7 @@
           "caption": "Payroll holds the gross pay: what each person earns before tax.",
           "headline": "Gross pay",
           "keyWord": "Gross",
-          "instruction": "Enter each person's gross pay in the monthly payroll on the Mar sheet in Payslips.xlsx.",
+          "instruction": "Enter each person's pay in the monthly payroll on the Mar sheet in Payslips.xlsx.",
           "crop": {
             "cells": "Mar!B67:R76"
           }
@@ -2152,7 +2182,7 @@
         {
           "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Mar!M71}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Mar!F71}} earns {{pounds:L7/Payslips.xlsx!Mar!M71}}, a director's wage.",
           "headline": "{{text:L7/Payslips.xlsx!Mar!F71}}: {{pounds:L7/Payslips.xlsx!Mar!M71}}",
           "crop": {
@@ -2161,8 +2191,47 @@
         },
         {
           "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!N71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!O71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!P71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!Q71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!R71}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!T71}}",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!M72"
+        },
+        {
+          "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Mar!M72}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Mar!F72}} earns {{pounds:L7/Payslips.xlsx!Mar!M72}}, a director's wage with a bonus.",
           "headline": "{{text:L7/Payslips.xlsx!Mar!F72}}: {{pounds:L7/Payslips.xlsx!Mar!M72}}",
           "crop": {
@@ -2171,13 +2240,93 @@
         },
         {
           "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!N72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!O72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!P72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!Q72}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!R72}}",
+          "then": "Tab",
+          "caption": "Tax and National Insurance come off. The net pay is {{pounds:L7/Payslips.xlsx!Mar!R72}}.",
+          "headline": "Net pay of {{pounds:L7/Payslips.xlsx!Mar!R72}}",
+          "keyWord": "Net",
+          "crop": {
+            "cells": "Mar!B67:R76"
+          }
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!T72}}",
+          "then": "Enter"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!M73"
+        },
+        {
+          "action": "sheetType",
           "text": "{{number:L7/Payslips.xlsx!Mar!M73}}",
-          "then": "Enter",
+          "then": "Tab",
           "caption": "{{text:L7/Payslips.xlsx!Mar!F73}} earns {{pounds:L7/Payslips.xlsx!Mar!M73}}, a wage in wages and salaries.",
           "headline": "{{text:L7/Payslips.xlsx!Mar!F73}}: {{pounds:L7/Payslips.xlsx!Mar!M73}}",
           "crop": {
             "cells": "Mar!B67:R76"
           }
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!N73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!O73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!P73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!Q73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!R73}}",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "",
+          "then": "Tab"
+        },
+        {
+          "action": "sheetType",
+          "text": "{{number:L7/Payslips.xlsx!Mar!T73}}",
+          "then": "Enter"
         }
       ]
     },
@@ -2200,11 +2349,19 @@
         },
         {
           "action": "sheetCell",
-          "cell": "TrialBalance!B22"
+          "cell": "TrialBalance!B40"
         },
         {
           "action": "sheetCell",
-          "cell": "TrialBalance!B22"
+          "cell": "TrialBalance!EV24"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!DU24"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "TrialBalance!EJ22"
         }
       ]
     },
@@ -2304,7 +2461,7 @@
       "steps": [
         {
           "action": "goto",
-          "url": "http://localhost:8099/L2/?workbook=Bank.xlsx"
+          "url": "http://localhost:8099/L2partnership/?workbook=Bank.xlsx"
         },
         {
           "action": "sheetPrepare"
@@ -2319,15 +2476,7 @@
         },
         {
           "action": "sheetClear",
-          "cells": "Apr!O7:O7"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Apr!Q7:T7"
-        },
-        {
-          "action": "sheetClear",
-          "cells": "Apr!O8:T8"
+          "cells": "Apr!O7:T8"
         },
         {
           "action": "sheetCell",
@@ -2348,9 +2497,9 @@
         {
           "action": "sheetCell",
           "cell": "Apr!A7",
-          "caption": "This is {{text:L2/Financialaccounts.xlsx!Business Details!C5}} before it is a company. Its tax year ends on {{day:L2/Financialaccounts.xlsx!Profit & Loss Account!B3}}.",
-          "headline": "The shop before the company",
-          "keyWord": "before",
+          "caption": "This is {{text:L2partnership/Financialaccounts.xlsx!Business Details!C5}}: the shop, run by two partners. Its tax year ends on {{day:L2partnership/Financialaccounts.xlsx!Profit & Loss Account!B3}}.",
+          "headline": "The shop as a partnership",
+          "keyWord": "partnership",
           "crop": {
             "cells": "Apr!A1:H12"
           }
@@ -2367,9 +2516,9 @@
         },
         {
           "action": "sheetType",
-          "text": "{{date:L2/Bank.xlsx!Apr!A7}}",
+          "text": "{{date:L2partnership/Bank.xlsx!Apr!A7}}",
           "then": "Tab",
-          "caption": "The sole trader's receipts for the month go in first.",
+          "caption": "The partnership's receipts for the month go in first.",
           "headline": "The month's receipts",
           "keyWord": "receipts",
           "instruction": "Enter the receipts on the left of the Apr sheet in Bank.xlsx.",
@@ -2379,30 +2528,30 @@
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!B7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!B7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!C7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!C7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!D7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!D7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!E7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!E7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{number:L2/Bank.xlsx!Apr!F7}}",
+          "text": "{{number:L2partnership/Bank.xlsx!Apr!F7}}",
           "then": "Enter",
-          "caption": "Customers paid {{pounds:L2/Bank.xlsx!Apr!F7}}.",
-          "headline": "Customers paid {{pounds:L2/Bank.xlsx!Apr!F7}}",
+          "caption": "Customers paid {{pounds:L2partnership/Bank.xlsx!Apr!F7}}.",
+          "headline": "Customers paid {{pounds:L2partnership/Bank.xlsx!Apr!F7}}",
           "keyWord": "Customers",
           "crop": {
             "cells": "Apr!A1:H12"
@@ -2414,35 +2563,35 @@
         },
         {
           "action": "sheetType",
-          "text": "{{date:L2/Bank.xlsx!Apr!A8}}",
+          "text": "{{date:L2partnership/Bank.xlsx!Apr!A8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!B8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!B8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!C8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!C8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!D8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!D8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!G5}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!G5}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{number:L2/Bank.xlsx!Apr!F8}}",
+          "text": "{{number:L2partnership/Bank.xlsx!Apr!F8}}",
           "then": "Enter",
-          "caption": "The till's cash is {{pounds:L2/Bank.xlsx!Apr!F8}}. The code {{text:L2/Bank.xlsx!Apr!G5}} is for cash paid into the bank.",
-          "headline": "Cash paid in: {{pounds:L2/Bank.xlsx!Apr!F8}}",
+          "caption": "The till's cash is {{pounds:L2partnership/Bank.xlsx!Apr!F8}}. The code {{text:L2partnership/Bank.xlsx!Apr!G5}} is for cash paid into the bank.",
+          "headline": "Cash paid in: {{pounds:L2partnership/Bank.xlsx!Apr!F8}}",
           "keyWord": "Cash",
           "crop": {
             "cells": "Apr!A1:H12"
@@ -2465,35 +2614,35 @@
         },
         {
           "action": "sheetType",
-          "text": "{{date:L2/Bank.xlsx!Apr!O7}}",
+          "text": "{{date:L2partnership/Bank.xlsx!Apr!O7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!P7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!Q7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!Q7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!R7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!R7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!S7}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!S7}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{number:L2/Bank.xlsx!Apr!T7}}",
+          "text": "{{number:L2partnership/Bank.xlsx!Apr!T7}}",
           "then": "Enter",
-          "caption": "Suppliers are paid {{pounds:L2/Bank.xlsx!Apr!T7}}.",
-          "headline": "Suppliers paid {{pounds:L2/Bank.xlsx!Apr!T7}}",
+          "caption": "Suppliers are paid {{pounds:L2partnership/Bank.xlsx!Apr!T7}}.",
+          "headline": "Suppliers paid {{pounds:L2partnership/Bank.xlsx!Apr!T7}}",
           "keyWord": "Suppliers",
           "crop": {
             "cells": "Apr!O1:T12"
@@ -2505,14 +2654,14 @@
         },
         {
           "action": "sheetType",
-          "text": "{{date:L2/Bank.xlsx!Apr!O8}}",
+          "text": "{{date:L2partnership/Bank.xlsx!Apr!O8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!P8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!P8}}",
           "then": "Tab",
-          "caption": "A drawings line names the person who takes the money. In a partnership, that is one partner.",
+          "caption": "Each drawings line names the partner who takes the money.",
           "headline": "Name who drew it",
           "keyWord": "Name",
           "crop": {
@@ -2521,20 +2670,20 @@
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!Q8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!Q8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!R8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!R8}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Bank.xlsx!Apr!S8}}",
+          "text": "{{text:L2partnership/Bank.xlsx!Apr!S8}}",
           "then": "Tab",
-          "caption": "The code {{text:L2/Bank.xlsx!Apr!S8}} is for drawings: money that the owner takes out. It is not a cost.",
-          "headline": "Code {{text:L2/Bank.xlsx!Apr!S8}}: drawings",
+          "caption": "The code {{text:L2partnership/Bank.xlsx!Apr!S8}} is for drawings: money that a partner takes out. It is not a cost.",
+          "headline": "Code {{text:L2partnership/Bank.xlsx!Apr!S8}}: drawings",
           "keyWord": "drawings",
           "crop": {
             "cells": "Apr!O1:T12"
@@ -2542,10 +2691,10 @@
         },
         {
           "action": "sheetType",
-          "text": "{{number:L2/Bank.xlsx!Apr!T8}}",
+          "text": "{{number:L2partnership/Bank.xlsx!Apr!T8}}",
           "then": "Enter",
-          "caption": "{{text:L2/Bank.xlsx!Apr!P8}} draws {{pounds:L2/Bank.xlsx!Apr!T8}}.",
-          "headline": "Drawings of {{pounds:L2/Bank.xlsx!Apr!T8}}",
+          "caption": "{{text:L2partnership/Bank.xlsx!Apr!P8}} draws {{pounds:L2partnership/Bank.xlsx!Apr!T8}}.",
+          "headline": "Drawings of {{pounds:L2partnership/Bank.xlsx!Apr!T8}}",
           "keyWord": "Drawings",
           "crop": {
             "cells": "Apr!O1:T12"
@@ -2561,7 +2710,7 @@
       "steps": [
         {
           "action": "goto",
-          "url": "http://localhost:8099/L2/?workbook=Cash.xlsx"
+          "url": "http://localhost:8099/L2partnership/?workbook=Cash.xlsx"
         },
         {
           "action": "sheetPrepare"
@@ -2607,35 +2756,35 @@
         },
         {
           "action": "sheetType",
-          "text": "{{date:L2/Cash.xlsx!Apr!A6}}",
+          "text": "{{date:L2partnership/Cash.xlsx!Apr!A6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!B6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!B6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!C6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!C6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!D6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!D6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!E6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!E6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{number:L2/Cash.xlsx!Apr!F6}}",
+          "text": "{{number:L2partnership/Cash.xlsx!Apr!F6}}",
           "then": "Enter",
-          "caption": "The till took {{pounds:L2/Cash.xlsx!Apr!F6}} in cash.",
-          "headline": "Cash takings of {{pounds:L2/Cash.xlsx!Apr!F6}}",
+          "caption": "The till took {{pounds:L2partnership/Cash.xlsx!Apr!F6}} in cash.",
+          "headline": "Cash takings of {{pounds:L2partnership/Cash.xlsx!Apr!F6}}",
           "keyWord": "Cash",
           "crop": {
             "cells": "Apr!A1:H12"
@@ -2651,34 +2800,34 @@
         },
         {
           "action": "sheetType",
-          "text": "{{date:L2/Cash.xlsx!Apr!L6}}",
+          "text": "{{date:L2partnership/Cash.xlsx!Apr!L6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!M6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!M6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!N6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!N6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!O6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!O6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{text:L2/Cash.xlsx!Apr!P6}}",
+          "text": "{{text:L2partnership/Cash.xlsx!Apr!P6}}",
           "then": "Tab"
         },
         {
           "action": "sheetType",
-          "text": "{{number:L2/Cash.xlsx!Apr!Q6}}",
+          "text": "{{number:L2partnership/Cash.xlsx!Apr!Q6}}",
           "then": "Enter",
-          "caption": "All {{pounds:L2/Cash.xlsx!Apr!Q6}} of it goes to the bank.",
+          "caption": "All {{pounds:L2partnership/Cash.xlsx!Apr!Q6}} of it goes to the bank.",
           "headline": "Cash paid to the bank",
           "keyWord": "bank",
           "crop": {
@@ -2695,7 +2844,7 @@
       "steps": [
         {
           "action": "goto",
-          "url": "http://localhost:8099/L2/?workbook=Financialaccounts.xlsx"
+          "url": "http://localhost:8099/L2partnership/?workbook=Financialaccounts.xlsx"
         },
         {
           "action": "sheetPrepare"
@@ -2727,7 +2876,7 @@
         {
           "action": "sheetCell",
           "cell": "Profit & Loss Account!B19",
-          "caption": "The profit and loss account covers the year. The gross profit is {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B19}}.",
+          "caption": "The profit and loss account covers the year. The gross profit is {{pounds:L2partnership/Financialaccounts.xlsx!Profit & Loss Account!B19}}.",
           "headline": "The year's gross profit",
           "keyWord": "gross",
           "instruction": "Open the Profit & Loss Account sheet of Financialaccounts.xlsx.",
@@ -2742,8 +2891,8 @@
         {
           "action": "sheetCell",
           "cell": "Profit & Loss Account!B37",
-          "caption": "Less the running costs, the profit is {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B37}}.",
-          "headline": "Profit of {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B37}}",
+          "caption": "Less the running costs, the profit is {{pounds:L2partnership/Financialaccounts.xlsx!Profit & Loss Account!B37}}.",
+          "headline": "Profit of {{pounds:L2partnership/Financialaccounts.xlsx!Profit & Loss Account!B37}}",
           "keyWord": "Profit",
           "crop": {
             "cells": "Profit & Loss Account!A18:F45"
@@ -2752,7 +2901,7 @@
         {
           "action": "sheetCell",
           "cell": "Profit & Loss Account!B42",
-          "caption": "Drawings of {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B42}} come below the profit. They do not change it.",
+          "caption": "Drawings of {{pounds:L2partnership/Financialaccounts.xlsx!Profit & Loss Account!B42}} come below the profit. They do not change it.",
           "headline": "Drawings are not a cost",
           "keyWord": "Drawings",
           "crop": {
@@ -2762,7 +2911,7 @@
         {
           "action": "sheetPoint",
           "cell": "Profit & Loss Account!B37",
-          "caption": "One owner takes all of this profit. Partners divide it in the shares they have agreed.",
+          "caption": "Partners divide this profit in the shares they agreed. A sole trader takes all of it.",
           "headline": "Partners share the profit",
           "keyWord": "share",
           "crop": {
@@ -2784,7 +2933,7 @@
         {
           "action": "sheetPoint",
           "cell": "SE Short!D71",
-          "caption": "The tax return adds back the depreciation of {{pounds:L2/Financialaccounts.xlsx!Profit & Loss Account!B34}}. Its profit is {{pounds:L2/Financialaccounts.xlsx!SE Short!D71}}.",
+          "caption": "For tax, the shop adds back the depreciation of {{pounds:L2partnership/Financialaccounts.xlsx!Profit & Loss Account!B34}}. Its profit is {{pounds:L2partnership/Financialaccounts.xlsx!SE Short!D71}}.",
           "headline": "Depreciation is added back",
           "keyWord": "added",
           "crop": {
@@ -2793,8 +2942,8 @@
         },
         {
           "action": "sheetPoint",
-          "cell": "SE Short!D80",
-          "caption": "It takes off a tax allowance of {{pounds:L2/Financialaccounts.xlsx!SE Short!D80}} for the shop's new equipment.",
+          "cell": "SE Short!C78",
+          "caption": "It takes off a tax allowance of {{pounds:L2partnership/Financialaccounts.xlsx!SE Short!D80}} for the shop's new equipment.",
           "headline": "The allowance is taken off",
           "keyWord": "allowance",
           "crop": {
@@ -2808,7 +2957,7 @@
         {
           "action": "sheetPoint",
           "cell": "SE Short!D106",
-          "caption": "That leaves a taxable profit of {{pounds:L2/Financialaccounts.xlsx!SE Short!D106}}.",
+          "caption": "That leaves a taxable profit of {{pounds:L2partnership/Financialaccounts.xlsx!SE Short!D106}}.",
           "headline": "The taxable profit",
           "keyWord": "taxable",
           "crop": {
@@ -2818,7 +2967,7 @@
         {
           "action": "sheetPoint",
           "cell": "SE Short!C103",
-          "caption": "In a partnership, each partner puts their own share on their own tax return.",
+          "caption": "Each partner puts their own share on their own tax return.",
           "headline": "A share on each return",
           "keyWord": "share",
           "crop": {
@@ -3233,6 +3382,12 @@
         {
           "action": "sheetClear",
           "cells": "SalesApr!A5:F5"
+        },
+        {
+          "action": "sheetWidenColumns",
+          "sheet": "Profit & Loss Acc",
+          "columns": ["S"],
+          "widthMm": 70
         },
         {
           "action": "sheetCell",

@@ -98,8 +98,11 @@ test.describe("File Confirmation Statement page", () => {
     page,
   }) => {
     const ukDate = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(date);
-    const today = ukDate(new Date());
-    const nextMadeUpTo = ukDate(new Date(Date.now() + 40 * 86_400_000));
+    // Now for the page and for the dates below, so they agree whenever the test runs.
+    const now = new Date("2026-12-10T12:00:00Z");
+    await page.clock.setFixedTime(now);
+    const today = ukDate(now);
+    const nextMadeUpTo = ukDate(new Date(now.getTime() + 40 * 86_400_000));
     const longDate = (isoDate) =>
       new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     setupPage(page);

@@ -391,6 +391,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- capability OPS-145 -->
 <!-- capability OPS-147 -->
 <!-- capability OPS-148 -->
+<!-- capability OPS-228 -->
 <!-- capability OPS-149 -->
 <!-- capability OPS-150 -->
 <!-- capability OPS-221 -->
@@ -479,6 +480,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 
 <!-- capability OPS-40 -->
 <!-- capability OPS-41 -->
+<!-- capability OPS-227 -->
 <!-- capability OPS-42 -->
 <!-- capability OPS-43 -->
 <!-- capability OPS-168 -->

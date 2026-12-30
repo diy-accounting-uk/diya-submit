@@ -758,6 +758,7 @@ describe("bundlePost ingestHandler", () => {
       const item = storedItemOf("resident-vat-comp");
       expect(item.tokensGranted).toBe(100);
       expect(item.tokenResetAt).toBeTruthy();
+      expect(item.tokensSetByPass).toBe(false);
       expect(item).not.toHaveProperty("tokenRefreshInterval");
     });
 
@@ -772,6 +773,7 @@ describe("bundlePost ingestHandler", () => {
       const item = storedItemOf("resident-vat-comp");
       expect(item.tokensGranted).toBe(25);
       expect(item.tokenRefreshInterval).toBe("P7D");
+      expect(item.tokensSetByPass).toBe(true);
     });
 
     test("refreshing tokens on a grant with no expiry still get their first refresh date", async () => {
@@ -788,6 +790,19 @@ describe("bundlePost ingestHandler", () => {
       expect(days).toBeLessThanOrEqual(32);
     });
 
+    test("a pass that sets exactly the catalogue's number of tokens still says that it set them", async () => {
+      await grantBundle("user-pass-same-number", { bundleId: "resident-vat-comp" }, { sub: "user-pass-same-number" }, null, {
+        skipCapCheck: true,
+        viaPass: true,
+        tokens: 100,
+      });
+
+      const item = storedItemOf("resident-vat-comp");
+      expect(item.tokensGranted).toBe(100);
+      expect(item.tokensSetByPass).toBe(true);
+      expect(item.tokenResetAt).toBeNull();
+    });
+
     test("the pass's tokens with no refresh interval give tokens that do not refresh", async () => {
       await grantBundle("user-pass-no-refresh", { bundleId: "resident-vat-comp" }, { sub: "user-pass-no-refresh" }, null, {
         skipCapCheck: true,
@@ -798,6 +813,7 @@ describe("bundlePost ingestHandler", () => {
       const item = storedItemOf("resident-vat-comp");
       expect(item.tokensGranted).toBe(5);
       expect(item.tokenResetAt).toBeNull();
+      expect(item.tokensSetByPass).toBe(true);
       expect(item).not.toHaveProperty("tokenRefreshInterval");
     });
   });

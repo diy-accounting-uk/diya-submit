@@ -68,6 +68,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout repository (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Validate inputs
         run: |
           if ! echo "${{ inputs.backup-account-id }}" | grep -qE '^[0-9]{12}$'; then
@@ -138,11 +145,15 @@ jobs:
           CDK_DEFAULT_ACCOUNT: ${{ inputs.backup-account-id }}
           CDK_DEFAULT_REGION: ${{ inputs.primary-region }}
         run: |
-          npx cdk deploy --all \
-            --require-approval never \
-            --ci true \
-            --no-notices \
-            --outputs-file ../cdk-submit-backup.out/cdk-outputs-backup.json
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "backup-CrossAccountBackupVaultStack backup-BackupAccountAccessStack" \
+            --regions "$CDK_DEFAULT_REGION" \
+            -- \
+            npx cdk deploy --all \
+              --require-approval never \
+              --ci true \
+              --no-notices \
+              --outputs-file ../cdk-submit-backup.out/cdk-outputs-backup.json
 
       - name: Report vault and role details
         if: inputs.dry-run == false

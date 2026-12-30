@@ -274,7 +274,19 @@ function renderItsaYearCostSummary() {
     summaryEl.hidden = true;
     return;
   }
-  summaryEl.textContent = `Your ITSA year costs ${stored.yearTokens} tokens for the ${stored.businessCount} business${stored.businessCount === 1 ? "" : "es"} you picked on the dashboard.`;
+  const costValues = { tokens: stored.yearTokens, count: stored.businessCount };
+  summaryEl.textContent =
+    stored.businessCount === 1
+      ? window.siteText(
+          "usage.itsa-year-cost-one",
+          "Your ITSA year costs {tokens} tokens for the {count} business you picked on the dashboard.",
+          costValues,
+        )
+      : window.siteText(
+          "usage.itsa-year-cost-many",
+          "Your ITSA year costs {tokens} tokens for the {count} businesses you picked on the dashboard.",
+          costValues,
+        );
   summaryEl.hidden = false;
 }
 

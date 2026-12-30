@@ -43,6 +43,20 @@
     return siteText("vat.period-label-due", "{start} to {end}, due {due}", { start, end, due: formatIsoDate(obligation.due) });
   }
 
+  /** The first day on which HMRC takes the return for a period that ends on a YYYY-MM-DD day, in the reader's language. */
+  function sendFromText(periodEnd) {
+    return formatIsoDate(window.vatPeriodEnd.firstSendDay(periodEnd));
+  }
+
+  const hasEnded = (obligation) => window.vatPeriodEnd.hasPeriodEnded(obligation.end, new Date());
+
+  // An open period in the list, with the first day its return can be sent while the period has not ended.
+  function openPeriodLabel(obligation) {
+    const period = obligationLabel(obligation);
+    if (hasEnded(obligation)) return period;
+    return siteText("vat.period-label-send-from", "{period}, can be sent from {from}", { period, from: sendFromText(obligation.end) });
+  }
+
   function findMatchingObligation(obligations, periodStart, periodEnd) {
     return obligations.find((o) => o.start === periodStart && o.end === periodEnd) || null;
   }
@@ -134,7 +148,7 @@
     obligations.forEach((obligation, index) => {
       const option = doc.createElement("option");
       option.value = String(index);
-      option.textContent = obligationLabel(obligation);
+      option.textContent = openPeriodLabel(obligation);
       select.appendChild(option);
     });
     const another = doc.createElement("option");
@@ -143,6 +157,7 @@
     select.appendChild(another);
 
     // A closed list cuts off a label that is wider than the screen, so a narrow screen has the chosen one below it in full.
+    // The label of a period that has not ended is wider than the form, so every screen has that one below the list.
     // The list itself says it to a screen reader.
     let chosenLine = group.querySelector(".period-chosen");
     if (!chosenLine) {
@@ -155,7 +170,9 @@
     function showChoice(value) {
       select.value = value;
       freeDates.hidden = value !== ANOTHER_PERIOD;
-      chosenLine.textContent = value === ANOTHER_PERIOD ? "" : obligationLabel(obligations[Number(value)]);
+      const chosen = value === ANOTHER_PERIOD ? null : obligations[Number(value)];
+      chosenLine.textContent = chosen ? openPeriodLabel(chosen) : "";
+      chosenLine.classList.toggle("period-chosen--not-ended", Boolean(chosen) && !hasEnded(chosen));
     }
 
     function syncChoiceFromDates() {
@@ -222,6 +239,8 @@
     ANOTHER_PERIOD,
     openObligations,
     obligationLabel,
+    openPeriodLabel,
+    sendFromText,
     findMatchingObligation,
     findCloseObligation,
     findObligationOfFill,

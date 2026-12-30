@@ -173,7 +173,8 @@ Only an operator can make a campaign pass or restrict a pass to an email. A synt
 | Script | `node scripts/generate-pass.js invited-guest ci --email user@example.com` |
 
 - `.github/workflows/generate-pass.yml` runs `scripts/generate-pass.js` with `--qr`, writes the codes and links to the step summary, and keeps the QR codes (PNG and annotated SVG) as an artifact for 30 days. `app/lib/qrCodeGenerator.js` draws them. It offers no `digital-pass`, `physical-pass`, `campaign-pass` or `custom-campaign`.
-- The workflow's `email` input is required for `invited-guest`, `resident-guest`, `resident-pro-comp` and `operator`. The inputs `max-uses`, `validity-period`, `quantity` and `notes` are optional.
+- The workflow's `request-id` input is required for `invited-guest`, `resident-guest`, `resident-pro-comp` and `operator`. `node scripts/data-subject.js request <ci|prod>` asks for the person's email and prints the id. The run reads the email, uses it once and deletes the request. The step summary, the QR codes and the artifact leave the email out.
+- Anyone can read the run's `notes`, so they name no person. The inputs `max-uses`, `validity-period`, `quantity` and `notes` are optional.
 - The input `generate-hmrc-user` makes an HMRC sandbox test user and is on by default. The input `generate-cognito-user` makes a Cognito native test user and is off by default. The step summary shows the sign-in details of both.
 - The workflow also runs each day at 09:00 UTC, and as `generate-test-pass` in `.github/workflows/deploy.yml`. It runs on a push that changes `submit.passes.toml`, `app/services/passService.js`, `app/lib/emailHash.js` or the workflow file. Those runs make a `day-guest-test-pass`.
 - The script writes to the table `<environment>-env-passes` with your AWS credentials (`main` in `scripts/generate-pass.js`). With `--qr` it also writes the QR codes to `qr-codes/` and the details to `passes-output.json`.
@@ -231,7 +232,7 @@ One worse grant refuses the whole pass.
 | Reason | Cause |
 | --- | --- |
 | `not_found` | no record has this code |
-| `revoked` | `revokedAt` is set |
+| `revoked` | `revokedAt` is set; no route or script sets it |
 | `exhausted` | `useCount` has reached `maxUses` |
 | `held_for_review` | `useCount` has reached `reviewLimit` |
 | `not_yet_valid` | the time is before `validFrom` |
@@ -241,14 +242,13 @@ An email-restricted pass has two more reasons, and both come before the use is t
 
 `hashEmailWithVersion` in `app/lib/emailHash.js` hashes the person's email with the secret version that the pass names in `emailHashSecretVersion`. A pass still works after a rotation of the secret.
 
-`revokePass` in `app/data/dynamoDbPassRepository.js` sets `revokedAt`. No route or script calls it.
-
 ### The grant
 
 `grantBundle` in `app/functions/account/bundlePost.js` deletes the bundle of the same id that the account holds, then writes a new one with:
 
 - `expiry` from the grant's `duration`, else the bundle's `timeout`
 - `tokensGranted` from the grant's `tokens`, else the bundle's, and `tokensConsumed` at 0
+- `tokensSetByPass`: true when the grant set `tokens`, false when they are the catalogue's
 - `tokenResetAt` from the refresh interval, or `null`
 - `qualifiers.synthetic` set to true for a test pass
 - `acquisition`, with the pass code as `ref` for a referral pass; an account whose stored acquisition already names a source keeps that one
@@ -319,10 +319,17 @@ The number of tokens after a refresh depends on the item:
 | The bundle item | Tokens after the refresh |
 | --- | --- |
 | has its own `tokenRefreshInterval` (a campaign grant with tokens and an interval) | the same number as before |
-| has none, and the catalogue's bundle has an interval | the catalogue's `tokensGranted` |
-| has none, and the catalogue's bundle has none | no refresh |
+| has none, but has the catalogue's tokens, and the catalogue's bundle has an interval | the catalogue's `tokensGranted` |
+| has none, but has the catalogue's tokens, and the catalogue's bundle has no interval | no refresh |
+| has none, and has a pass's own tokens (a campaign grant with tokens and no interval) | no refresh |
 
-The second row also applies to a campaign grant that sets `tokens` with no interval. `resident-vat-comp` with 20 tokens gets a refresh date on its first read, and has 100 tokens after it (`refreshBundleTokens` in `app/functions/account/bundleGet.js`).
+`hasCatalogueTokens` in `app/functions/account/bundleGet.js` tells the rows apart. It reads the item in this order:
+
+1. An item with a `stripeSubscriptionId` has the catalogue's tokens.
+2. An item with `tokensSetByPass` says so itself. A campaign grant of exactly the catalogue's number does not refresh, and a bundle with the catalogue's tokens goes on refreshing after the catalogue's number changes.
+3. An item with no `tokensSetByPass` has the catalogue's tokens when its `tokensGranted` is the catalogue's number.
+
+A bundle that does not refresh answers no `tokenResetAt`, and the pages show no refresh date for it.
 
 ## Passes that a customer made
 
@@ -499,6 +506,8 @@ A reversal of a paid line counts in `reversed_pence`, and the original line stay
 | `held#<code>` of the person's pass | keeps the person's hash in `passIssuedBy` |
 
 The same script deletes the person's bundles, subscription rows, activity charges and practice clients, and moves their receipts to an anonymised copy.
+
+The erasure and the export run as workflows (`delete-user-data-by-email.yml`, `delete-user-data.yml`, `export-user-data.yml`). Each takes the request id that `node scripts/data-subject.js request <ci|prod>` prints. The export goes to the `user-data-exports/` folder of the environment's private exports bucket for 30 days.
 
 `scripts/export-user-data.js` gives a person the first five rows. `passItemForExport` leaves out another person's hashed sub, the hash of the email that a pass is restricted to, and an email address in the notes.
 

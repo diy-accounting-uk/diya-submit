@@ -15,12 +15,13 @@ window.CarriedIdentifiers.bind("nino", document.getElementById("nino"));
 // from what HMRC's own Business Details answer said for that businessId.
 const PICKED_BUSINESS_KEY = "itsaPickedBusiness";
 
-// A quarterly update, its amendment and the final declaration are the only writes that
-// spend a token (D6/D8 in the plan). One quarterly update costs 1 token, HMRC issues four
-// obligations a year per business, and one final declaration covers the whole return
-// regardless of how many businesses it carries.
-const TOKENS_PER_BUSINESS_YEAR = 4;
+// HMRC issues four quarterly obligations a year per business and takes one annual submission for
+// each, and one final declaration covers the whole return regardless of how many businesses it
+// carries. Each of these writes costs one token, and so does each adjustment, loss or claim.
+const QUARTERLY_UPDATE_TOKENS_PER_BUSINESS = 4;
+const ANNUAL_SUBMISSION_TOKENS_PER_BUSINESS = 1;
 const FINAL_DECLARATION_TOKENS = 1;
+const EXTRA_WRITE_TOKENS = 1;
 
 function initializePage() {
   window.showHmrcStatusForService(
@@ -113,9 +114,9 @@ function el(tag, className, text) {
 }
 
 // The year's token cost is counted from the businesses HMRC listed, before the customer
-// spends anything: each business's four quarterly updates, plus one final declaration for
-// the whole return. The annual submission, the adjustable summary, losses and claims and
-// tax liability adjustments are all free (D1/D8), so they add nothing here.
+// spends anything: each business's four quarterly updates and its annual submission, plus one
+// final declaration for the whole return. How many adjustments, losses and claims the year needs
+// is not known here, so the sentence names their price and the total leaves them out.
 function displayBusinessPicker(businesses) {
   const list = document.getElementById("businessPickerList");
   const costLine = document.getElementById("yearTokenCost");
@@ -152,18 +153,26 @@ function displayBusinessPicker(businesses) {
     }),
   );
 
-  const yearTokens = businesses.length * TOKENS_PER_BUSINESS_YEAR + FINAL_DECLARATION_TOKENS;
-  const costValues = { tokens: yearTokens, count: businesses.length, each: TOKENS_PER_BUSINESS_YEAR, final: FINAL_DECLARATION_TOKENS };
+  const yearTokens =
+    businesses.length * (QUARTERLY_UPDATE_TOKENS_PER_BUSINESS + ANNUAL_SUBMISSION_TOKENS_PER_BUSINESS) + FINAL_DECLARATION_TOKENS;
+  const costValues = {
+    tokens: yearTokens,
+    count: businesses.length,
+    quarterly: QUARTERLY_UPDATE_TOKENS_PER_BUSINESS,
+    annual: ANNUAL_SUBMISSION_TOKENS_PER_BUSINESS,
+    final: FINAL_DECLARATION_TOKENS,
+    extra: EXTRA_WRITE_TOKENS,
+  };
   costLine.textContent =
     businesses.length === 1
       ? siteText(
           "itsa-dashboard.year-cost-one",
-          "This year costs {tokens} tokens for the {count} business HMRC listed: {each} per business for the quarterly updates, plus {final} for the final declaration.",
+          "This year costs {tokens} tokens for the {count} business HMRC listed: {quarterly} per business for the quarterly updates and {annual} per business for the annual submission, plus {final} for the final declaration. Each adjustment, loss or claim you send costs {extra} more.",
           costValues,
         )
       : siteText(
           "itsa-dashboard.year-cost-many",
-          "This year costs {tokens} tokens for the {count} businesses HMRC listed: {each} per business for the quarterly updates, plus {final} for the final declaration.",
+          "This year costs {tokens} tokens for the {count} businesses HMRC listed: {quarterly} per business for the quarterly updates and {annual} per business for the annual submission, plus {final} for the final declaration. Each adjustment, loss or claim you send costs {extra} more.",
           costValues,
         );
 

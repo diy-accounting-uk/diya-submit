@@ -230,6 +230,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
         with:
@@ -365,6 +372,13 @@ jobs:
       - name: Checkout
         if: ${{ needs.names.outputs.environment-name == 'prod' || needs.params.outputs.force-stack-deployment == 'true' || steps.static-skip.outputs.skipStaticStackDeployment != 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
       - name: Lookup resources from domain convention
         if: ${{ (needs.params.outputs.lookup-cognito == 'true' || needs.params.outputs.lookup-api-gateway == 'true') && (needs.names.outputs.environment-name == 'prod' || needs.params.outputs.force-stack-deployment == 'true' || steps.static-skip.outputs.skipStaticStackDeployment != 'true') }}
         id: lookup
@@ -425,53 +439,35 @@ jobs:
       - name: Deploy ${{ needs.params.outputs.stackName }} Stack (CDK)
         if: ${{ needs.names.outputs.environment-name == 'prod' || needs.params.outputs.force-stack-deployment == 'true' || steps.static-skip.outputs.skipStaticStackDeployment != 'true' }}
         run: |
-          if [ ! -f target/submit-${{ needs.params.outputs.cdk-application }}.jar ]; then
-            echo "Maven output not cached, building with profile cdk-${{ needs.params.outputs.cdk-application }}..."
+          if [ ! -f "target/submit-$CDK_APPLICATION.jar" ]; then
+            echo "Maven output not cached, building with profile cdk-$CDK_APPLICATION..."
             ./mvnw --errors clean verify -DskipTests \
               -Dmaven.compiler.source=${{ env.JAVA_VERSION }} -Dmaven.compiler.target=${{ env.JAVA_VERSION }} \
-              -P cdk-${{ needs.params.outputs.cdk-application }}
+              -P "cdk-$CDK_APPLICATION"
           else
-            echo "Maven output cached (target/submit-${{ needs.params.outputs.cdk-application }}.jar exists), skipping build"
+            echo "Maven output cached (target/submit-$CDK_APPLICATION.jar exists), skipping build"
           fi
-          cd cdk-${{ needs.params.outputs.cdk-application }}
-          cat ../.env.${{ needs.names.outputs.environment-name }}
-          # The deploy runs in its own process group so the stall watchdog can stop it. The
-          # watchdog fails the step when one resource sits in progress with no physical id.
-          STALL_MARKER="$RUNNER_TEMP/stack-stall-marker"
-          rm -f "$STALL_MARKER"
-          setsid npx dotenv run -q -f ../.env.${{ needs.names.outputs.environment-name }} -- \
-            npx cdk deploy \
-              ${{ needs.params.outputs.stackName }} \
-              ${{ inputs.exclusively && '--exclusively' || '' }} \
-              --require-approval never \
-              --ci true \
-              --no-notices \
-              --concurrency 4 \
-              --asset-parallelism \
-              --outputs-file ../cdk-submit-${{ needs.params.outputs.cdk-application }}.out/cdk-outputs-${{ needs.params.outputs.stackName }}.json &
-          CDK_PID=$!
-          node ../scripts/ci/stack-stall-watchdog.mjs \
-            --stack "${{ needs.names.outputs.deployment-name }}-app-${{ needs.params.outputs.stackName }}" \
+          cd "cdk-$CDK_APPLICATION"
+          cat "../.env.$ENVIRONMENT_NAME"
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$STACK_NAME" \
             --regions "$AWS_REGION us-east-1" \
-            --kill-group "$CDK_PID" \
-            --marker "$STALL_MARKER" &
-          WATCHDOG_PID=$!
-          set +e
-          wait "$CDK_PID"
-          CDK_EXIT=$?
-          kill "$WATCHDOG_PID" 2>/dev/null
-          wait "$WATCHDOG_PID" 2>/dev/null
-          set -e
-          if [ -s "$STALL_MARKER" ]; then
-            echo "::error::cdk deploy stopped by the stall watchdog"
-            cat "$STALL_MARKER"
-            exit 1
-          fi
-          if [ "$CDK_EXIT" -ne 0 ]; then
-            exit "$CDK_EXIT"
-          fi
+            -- \
+            npx dotenv run -q -f "../.env.$ENVIRONMENT_NAME" -- \
+              npx cdk deploy \
+                "$STACK_NAME" \
+                ${EXCLUSIVELY_OPTION:+"$EXCLUSIVELY_OPTION"} \
+                --require-approval never \
+                --ci true \
+                --no-notices \
+                --concurrency 4 \
+                --asset-parallelism \
+                --outputs-file "../cdk-submit-$CDK_APPLICATION.out/cdk-outputs-$STACK_NAME.json"
           cd ..
         env:
+          STACK_NAME: ${{ needs.params.outputs.stackName }}
+          CDK_APPLICATION: ${{ needs.params.outputs.cdk-application }}
+          EXCLUSIVELY_OPTION: ${{ inputs.exclusively && '--exclusively' || '' }}
           ENVIRONMENT_NAME: ${{ needs.names.outputs.environment-name }}
           DEPLOYMENT_NAME: ${{ needs.names.outputs.deployment-name }}
           # Looked up from Cognito domain convention

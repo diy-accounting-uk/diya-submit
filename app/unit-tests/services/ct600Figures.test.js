@@ -703,7 +703,7 @@ describe("a trading loss from the computation", () => {
     [
       "losses brought forward beside a claim that takes all the profits",
       { lossAgainstTotalProfits: 2000, lossesBroughtForward: 700, lossesBroughtForwardAgainstTotalProfits: 300, ...CLAIMABLE_IN_BOX_285 },
-      /Losses claimed against total profits 2300 are more than the profits of the period 2000/,
+      /The losses claimed in boxes 275 and 285 together, 2300, are more than the profits of the period, 2000/,
       "lossesBroughtForwardAgainstTotalProfits",
     ],
   ])("refuses %s", (_label, changes, message, field) => {
@@ -1131,7 +1131,7 @@ describe("losses brought forward", () => {
     [
       "a claim above the period's profits",
       { lossesBroughtForward: 200000, lossesBroughtForwardAgainstTotalProfits: 341 },
-      /more than the profits of the period 340/,
+      /more than the profits of the period, 340/,
     ],
   ])("refuses %s", (_label, changes, message) => {
     expect(() => derive({ ...TYPED, ...changes })).toThrow(message);

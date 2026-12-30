@@ -124,11 +124,14 @@ describe("the export of a person's items in the passes table", () => {
     vi.spyOn(console, "log").mockImplementation(() => {});
     outputDir = mkdtempSync(join(tmpdir(), "export-"));
     process.env.OUTPUT_DIR = outputDir;
+    // The export goes to a file on a laptop, and never to one in GitHub Actions.
+    vi.stubEnv("GITHUB_ACTIONS", "");
     for (const pk of (await rowsOf(LIVE_TABLE)).keys()) await docClient.send(new DeleteCommand({ TableName: LIVE_TABLE, Key: { pk } }));
     await writeItems(LIVE_TABLE);
   });
 
   afterEach(async () => {
+    vi.unstubAllEnvs();
     delete process.env.OUTPUT_DIR;
     rmSync(outputDir, { recursive: true, force: true });
     for (const pk of (await rowsOf(LIVE_TABLE)).keys()) await docClient.send(new DeleteCommand({ TableName: LIVE_TABLE, Key: { pk } }));

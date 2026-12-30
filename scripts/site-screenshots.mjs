@@ -33,7 +33,9 @@
 // <out>/<name>/<width>-<theme>.png, in place of the page sweep. A scene answers one API call with a
 // fixed, realistic body, for a state no seeded simulator account reaches.
 //
-// Usage: node scripts/site-screenshots.mjs [--base-url <url>] [--out <dir>] [--only <substring>[,<substring>]] [--exclude <substring>[,<substring>]] [--signed-in] [--scene <name>[,<name>]]
+// --help prints the usage and captures nothing, and an option that is not one of these is refused.
+//
+// Usage: node scripts/site-screenshots.mjs [--help] [--base-url <url>] [--out <dir>] [--only <substring>[,<substring>]] [--exclude <substring>[,<substring>]] [--signed-in] [--scene <name>[,<name>]]
 
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
@@ -191,6 +193,9 @@ export const SCENES = {
   },
 };
 
+export const USAGE =
+  "Usage: npm run site:screenshots -- [--help] [--base-url <url>] [--out <dir>] [--only <substring>[,<substring>]] [--exclude <substring>[,<substring>]] [--signed-in] [--scene <name>[,<name>]]";
+
 export function parseArgs(argv) {
   const args = {
     baseUrl: process.env.SITE_SCREENSHOTS_BASE_URL || null,
@@ -199,6 +204,7 @@ export function parseArgs(argv) {
     exclude: null,
     signedIn: false,
     scene: null,
+    help: false,
   };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--base-url") args.baseUrl = argv[++i];
@@ -207,6 +213,8 @@ export function parseArgs(argv) {
     else if (argv[i] === "--exclude") args.exclude = argv[++i];
     else if (argv[i] === "--signed-in") args.signedIn = true;
     else if (argv[i] === "--scene") args.scene = argv[++i];
+    else if (argv[i] === "--help") args.help = true;
+    else throw new Error(`Unknown option ${argv[i]}\n${USAGE}`);
   }
   return args;
 }
@@ -382,6 +390,10 @@ async function captureScene(browser, { pageOrigin, outDir, name, scene, storageS
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.help) {
+    console.log(USAGE);
+    return;
+  }
   const outDir = path.resolve(args.out);
   const pages = selectPages(discoverPages(), args);
 

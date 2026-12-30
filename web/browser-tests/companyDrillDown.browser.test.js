@@ -26,14 +26,12 @@ const OFFICE_LINE1 = addressLine1(OFFICE);
 const asQueryValue = (value) => encodeURIComponent(value).replace(/%20/g, "+");
 const OFFICE_QUERY = `addressLine1=${asQueryValue(OFFICE_LINE1)}&locality=${asQueryValue(OFFICE.locality)}&postalCode=${asQueryValue(OFFICE.postalCode)}&country=${asQueryValue(OFFICE.country)}`;
 
+// Today for the page and for the dates below, so a count of days agrees whenever the tests run.
+const TODAY = "2026-12-10";
 // The company's accounting periods end on 30 April. The current period is the one running today,
 // the last accounts filed are for the period before it, and the next confirmation statement is
 // made up to the coming 16 April.
-// Today in the UK, as the page counts the days to a filing's due date.
-const londonDate = (now) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
-const TODAY = londonDate(new Date());
-const YEAR = TODAY > `${TODAY.slice(0, 4)}-04-30` ? Number(TODAY.slice(0, 4)) + 1 : Number(TODAY.slice(0, 4));
+const YEAR = 2027;
 const PREVIOUS_YEAR = YEAR - 1;
 const EARLIER_YEAR = YEAR - 2;
 const OLDEST_YEAR = YEAR - 3;
@@ -303,6 +301,21 @@ const VIEWS = [
     text: "SIMTX00000001CS2098",
   },
 ];
+
+// Holds the page at one moment. page.clock answers a plain Date to a class that extends Date, as the
+// TOML dates of a DIYA-GL book do, so the page could not write the company's book.
+async function holdPageAt(page, moment) {
+  await page.addInitScript((time) => {
+    window.Date = new Proxy(Date, {
+      construct: (target, args, newTarget) => Reflect.construct(target, args.length > 0 ? args : [time], newTarget),
+      get: (target, name) => (name === "now" ? () => time : Reflect.get(target, name)),
+    });
+  }, Date.parse(moment));
+}
+
+test.beforeEach(async ({ page }) => {
+  await holdPageAt(page, `${TODAY}T12:00:00Z`);
+});
 
 test.describe("Company lookup drill-down", () => {
   for (const view of VIEWS) {
@@ -1816,7 +1829,7 @@ test.describe("Company lookup filings that are due", () => {
   });
 
   test("the days left count from today in the UK, so just after midnight in summer the count has moved on", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-07-15T23:30:00Z"));
+    await holdPageAt(page, "2026-07-15T23:30:00Z");
     await serveSite(page, { bundles: ["resident-ltd"], profile: { ...PROFILE, accountsNextDue: "2026-07-31" } });
     await page.goto(`${BASE}/companies-house/company/00000001`, { waitUntil: "networkidle" });
     await expect(page.locator("#accountsDue")).toContainText("31 July 2026 (15 days left)", { timeout: 15000 });

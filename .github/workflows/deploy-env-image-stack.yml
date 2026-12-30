@@ -53,6 +53,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Assume the AWS actions and deploy roles
         uses: ./.github/actions/aws-role
@@ -143,22 +150,27 @@ jobs:
 
       - name: Deploy stack (CDK)
         run: |
-          ./mvnw --errors clean verify -DskipTests -Dmaven.compiler.source=${{ env.JAVA_VERSION }} -Dmaven.compiler.target=${{ env.JAVA_VERSION }} \
-            && cd cdk-environment \
-            && cat ../.env.${{ inputs.environment-name }} \
-            && npx dotenv run -q -f ../.env.${{ inputs.environment-name }} -- \
+          ./mvnw --errors clean verify -DskipTests -Dmaven.compiler.source=${{ env.JAVA_VERSION }} -Dmaven.compiler.target=${{ env.JAVA_VERSION }}
+          cd cdk-environment
+          cat "../.env.$ENVIRONMENT_NAME"
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$STACK_NAME" \
+            --regions "$AWS_REGION us-east-1" \
+            -- \
+            npx dotenv run -q -f "../.env.$ENVIRONMENT_NAME" -- \
               npx cdk deploy \
-                ${{ inputs.stack-name }} \
+                "$STACK_NAME" \
                 --exclusively \
                 --require-approval never \
                 --ci true \
                 --no-notices \
                 --concurrency 4 \
                 --asset-parallelism \
-                --outputs-file ../cdk-submit-environment.out/cdk-outputs-${{ inputs.image-name }}.json \
-            && cd .. \
-          ;
+                --outputs-file "../cdk-submit-environment.out/cdk-outputs-$IMAGE_NAME.json"
+          cd ..
         env:
+          STACK_NAME: ${{ inputs.stack-name }}
+          IMAGE_NAME: ${{ inputs.image-name }}
           ENVIRONMENT_NAME: ${{ inputs.environment-name }}
           DEPLOYMENT_NAME: ${{ inputs.environment-name }}
           BASE_IMAGE_TAG: env-${{ inputs.image-name }}-${{ github.sha }}

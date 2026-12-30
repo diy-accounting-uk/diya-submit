@@ -693,6 +693,11 @@ function vatBusinessError(cause, error, next = null) {
   };
 }
 
+const periodNotEndedText = (sendFrom) =>
+  siteText("vat.failure-not-ended", "The VAT period has not ended. You can send the return from {from}, the day after it ends.", {
+    from: sendFrom(),
+  });
+
 // HMRC's codes for a VAT return it refused, with what the person reads and does next. A code
 // that names Submit's own request is a fault in Submit.
 const HMRC_VAT_ERRORS = {
@@ -724,11 +729,13 @@ const HMRC_VAT_ERRORS = {
     ),
     next: { label: siteText("vat.failure-receipts", "See your receipts"), href: VAT_RECEIPTS_HREF },
   }),
-  TAX_PERIOD_NOT_ENDED: (error) =>
-    vatBusinessError(
-      siteText("vat.failure-not-ended", "The VAT period has not ended. Send the return after the period's end date."),
-      error,
-    ),
+  TAX_PERIOD_NOT_ENDED: (error, sendFrom) => vatBusinessError(periodNotEndedText(sendFrom), error),
+  period_not_ended: (error, sendFrom) => ({
+    kind: FAILURE_KINDS.businessError,
+    service: "submit",
+    cause: periodNotEndedText(sendFrom),
+    next: null,
+  }),
   INVALID_MONETARY_AMOUNT: (error) =>
     vatBusinessError(siteText("vat.failure-amount", "HMRC did not accept a box figure. Correct the box it names and send again."), error),
   VAT_TOTAL_VALUE: (error) =>
@@ -763,15 +770,21 @@ export function isRefusedByHmrc(error) {
 
 /**
  * The kind of a VAT return's failure: HMRC's error code where it gave one, Submit's own reason
- * for a period HMRC already has, and otherwise the kinds every filing shares.
+ * for a period HMRC already has or one that has not ended, and otherwise the kinds every filing shares.
  * @param {{status?: number, code?: string, reason?: string, message?: string, body?: object}} error
+ * @param {() => string} sendFrom - the first day the return can be sent, in the reader's language, read only for a period
+ *   that has not ended
  */
-export function classifyHmrcVatFailure(error) {
+export function classifyHmrcVatFailure(error, sendFrom) {
   if (isRefusedPoll(error)) return notAnswered("hmrc");
-  const codeOfReason = { obligation_already_fulfilled: "DUPLICATE_SUBMISSION", submission_in_progress: "submission_in_progress" };
+  const codeOfReason = {
+    obligation_already_fulfilled: "DUPLICATE_SUBMISSION",
+    submission_in_progress: "submission_in_progress",
+    period_not_ended: "period_not_ended",
+  };
   const code = codeOfReason[error?.reason] ?? error?.code;
   const byCode = HMRC_VAT_ERRORS[code];
-  if (byCode) return byCode(error);
+  if (byCode) return byCode(error, sendFrom);
   if (isHmrcFault(error)) {
     return {
       kind: FAILURE_KINDS.serviceUnavailable,

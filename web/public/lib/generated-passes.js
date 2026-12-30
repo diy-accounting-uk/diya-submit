@@ -265,7 +265,8 @@
         data.passes.forEach((pass) => {
           const typeLabel = window.passCard.typeLabel(pass, passCardHelpers);
           const passUrl = `${window.location.origin}/pass.html?pass=${encodeURIComponent(pass.code)}`;
-          const qrPage = pass.passTypeId === "physical-pass" ? "generate-physical.html" : "generate-digital.html";
+          const isPhysical = pass.passTypeId === "physical-pass";
+          const qrPage = isPhysical ? "generate-physical.html" : "generate-digital.html";
           const qrUrl = `${window.location.origin}/passes/${qrPage}?code=${encodeURIComponent(pass.code)}`;
           const qr = window.passCard.qrControls(pass, passUrl, passCardHelpers, { postUrl: window.passCard.marketingPostUrl(pass) });
           const card = domEl(
@@ -301,7 +302,9 @@
                   href: qrUrl,
                   class: "btn btn-small btn-secondary",
                 },
-                siteText("bundles.pass-view-qr", "View QR"),
+                isPhysical
+                  ? siteText("bundles.pass-print-designs", "Designs to print")
+                  : siteText("bundles.pass-print-qr", "QR code to print"),
               ),
               pass.heldForReview && viewerIsOperator
                 ? domEl(

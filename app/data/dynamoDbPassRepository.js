@@ -163,38 +163,6 @@ export async function getPassesByIssuer(issuedBy, { limit = 20 } = {}) {
   }
 }
 
-export async function revokePass(code, now) {
-  logger.info({ message: `revokePass [table: ${getResourceName("PASSES_DYNAMODB_TABLE_NAME")}]` });
-
-  try {
-    const tableName = getResourceName("PASSES_DYNAMODB_TABLE_NAME");
-
-    const result = await executeDynamoDbCommand(
-      (module) =>
-        new module.UpdateCommand({
-          TableName: tableName,
-          Key: { pk: `pass#${code}` },
-          UpdateExpression: "SET revokedAt = :now, updatedAt = :now",
-          ConditionExpression: "attribute_exists(pk) AND attribute_not_exists(revokedAt)",
-          ExpressionAttributeValues: {
-            ":now": now,
-          },
-          ReturnValues: "ALL_NEW",
-        }),
-    );
-
-    logger.info({ message: "Pass revoked in DynamoDB", pk: `pass#${code}` });
-    return result.Attributes;
-  } catch (error) {
-    if (error.name === "ConditionalCheckFailedException") {
-      logger.info({ message: "Pass revocation condition failed (not found or already revoked)", code });
-      return null;
-    }
-    logger.error({ message: "Error revoking pass in DynamoDB", error: error.message });
-    throw error;
-  }
-}
-
 /**
  * Delete a pass its issuer generated: set deletedAt and expire it at once, so a later redemption
  * is refused as expired. The pass record stays for the figures and the redemption history.

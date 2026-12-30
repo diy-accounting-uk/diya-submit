@@ -19,10 +19,18 @@
 [[lifecycle]]
 name = "Lambda Node.js Runtime"
 kind = "runtime"
-current = "24.0"
-end_date = ""  # Node.js 24 LTS lifecycle TBD
-source = "https://nodejs.org/about/releases/"
-action = "Updated from Node.js 22 to 24 in Sept 2026"
+current = "26"
+end_date = "2029-04-30"  # AWS's deprecation date for the nodejs:26 base image, and the end of Node.js 26
+source = "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.html"
+action = "The container functions run the nodejs:26 base image that the Dockerfile names."
+
+[[lifecycle]]
+name = "Lambda Node.js Runtime (zip functions)"
+kind = "runtime"
+current = "nodejs24.x"
+end_date = "2028-04-30"
+source = "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
+action = "The functions that the CDK stacks deploy as zips run Runtime.NODEJS_24_X."
 
 [[lifecycle]]
 name = "Synthetics Puppeteer Runtime"
@@ -30,7 +38,7 @@ kind = "runtime"
 current = "syn-nodejs-puppeteer-13.0"
 end_date = "2027-05-30"  # Lambda ends Node.js 22 support; every syn-nodejs-puppeteer runtime runs on Node.js 22
 source = "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Library_nodejs_puppeteer.html"
-action = "Both canaries run syn-nodejs-puppeteer-13.0 on Node.js 22. No Puppeteer runtime runs on a later Node.js yet (AWS's newest, 19.0, is Node.js 22.x; aws-cdk-lib 2.278.0's newest is 13.0): move the canaries when one does."
+action = "Both canaries run syn-nodejs-puppeteer-13.0 on Node.js 22. No Puppeteer runtime runs on a later Node.js yet (AWS's newest, 19.0, is Node.js 22.x; aws-cdk-lib 2.279.0's newest is 13.0): move the canaries when one does."
 
 [[lifecycle]]
 name = "ACM Certificate (*.submit.diyaccounting.co.uk, prod)"
@@ -61,15 +69,15 @@ action = "Tracks Maven compiler configuration and GitHub Actions JAVA_VERSION en
 [[lifecycle]]
 name = "AWS CDK"
 kind = "dependency"
-current = "2.273.0"
-end_date = ""
+current = "2.279.0"
+end_date = ""  # AWS publishes no end-of-support date for CDK v2
 source = "pom.xml (cdk.version property)"
 action = "CDK major version: 2. No deprecation timeline available."
 
 [[lifecycle]]
 name = "Playwright Test Framework"
 kind = "dependency"
-current = "1.62.1"
+current = "1.66.1"
 end_date = ""
 source = "package.json (@playwright/test)"
 action = "Behaviour tests use Playwright for browser automation. Tracks test framework versions."

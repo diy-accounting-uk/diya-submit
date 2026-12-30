@@ -18,7 +18,7 @@ body { font-family: "Times New Roman", Times, serif; font-size: 11pt; color: #00
 .reference { text-align: center; margin: 1mm 0 4mm 0; }
 h2 { text-align: center; font-size: 12pt; margin: 2mm 0; }
 h3 { font-size: 11pt; margin: 6mm 0 2mm 0; }
-.subtitle { text-align: center; margin: 0 0 6mm 0; }
+.subtitle { text-align: center; max-width: none; margin: 0 0 6mm 0; }
 table.statement { width: 100%; border-collapse: collapse; margin: 4mm 0; }
 table.statement th, table.statement td { padding: 1mm 2mm; vertical-align: bottom; }
 table.statement th.label, table.statement td.label { text-align: left; }
