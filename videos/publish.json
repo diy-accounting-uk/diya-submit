@@ -4565,32 +4565,32 @@
       "videoFile": "target/videos/video-sign-in-prod/sign-in.mp4",
       "captionFile": "target/videos/video-sign-in-prod/sign-in.vtt",
       "title": "Sign in and take out a day pass | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows the part every other activity starts with: signing in through Cognito's Hosted UI (Google sign-in follows the same page) and taking out a day pass so the VAT activities unlock. It's a real recording of the live product, not a mockup or a design draft. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows the part every other activity starts with: signing in with a Google or Microsoft account and taking out a day pass so the VAT activities unlock. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/auth/login.html",
       "localizations": {
         "no": {
           "title": "Logg inn og kjøp et dagspass | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser delen alle andre aktiviteter starter med: innlogging gjennom Cognitos Hosted UI (Google-innlogging bruker samme side) og kjøp av et dagspass slik at VAT-aktivitetene låses opp. Dette er et ekte opptak av det levende produktet, ikke en mockup eller et designutkast. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser delen alle andre aktiviteter starter med: innlogging med en Google- eller Microsoft-konto og kjøp av et dagspass slik at VAT-aktivitetene låses opp. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Inloggen en een dagpas nemen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het deel waarmee elke andere activiteit begint: inloggen via de Hosted UI van Cognito (inloggen met Google volgt dezelfde pagina) en een dagpas nemen zodat de VAT-activiteiten worden ontgrendeld. Het is een echte opname van het live product, geen mockup of ontwerpschets. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het deel waarmee elke andere activiteit begint: inloggen met een Google- of Microsoft-account en een dagpas nemen zodat de VAT-activiteiten worden ontgrendeld. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Iniciar sesión y sacar un pase de un día | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra la parte con la que empieza cualquier otra actividad: iniciar sesión mediante la interfaz alojada de Cognito (el inicio de sesión con Google usa la misma página) y sacar un pase de un día para desbloquear las actividades de VAT. Es una grabación real del producto en vivo, no una maqueta ni un borrador de diseño. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra la parte con la que empieza cualquier otra actividad: iniciar sesión con una cuenta de Google o Microsoft y sacar un pase de un día para desbloquear las actividades de VAT. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "登录并购买日通行证 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示所有其他操作的起点：通过 Cognito 的托管界面（Hosted UI）登录（Google 登录使用同一页面），并购买日通行证以解锁 VAT 功能。这是线上正式产品的真实录制，不是模型演示或设计草图。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示所有其他操作的起点：使用 Google 或 Microsoft 账户登录，并购买日通行证以解锁 VAT 功能。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "سائن اِن کریں اور ڈے پاس لیں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں وہ مرحلہ دکھایا گیا ہے جس سے باقی ہر سرگرمی شروع ہوتی ہے: Cognito کے Hosted UI سے سائن اِن کرنا (Google سائن اِن بھی اسی صفحے پر چلتا ہے) اور ڈے پاس لینا تاکہ VAT کی سرگرمیاں کھل جائیں۔ یہ لائیو پروڈکٹ کی اصل ریکارڈنگ ہے، کوئی ماک اپ یا ڈیزائن کا مسودہ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں وہ مرحلہ دکھایا گیا ہے جس سے باقی ہر سرگرمی شروع ہوتی ہے: Google یا Microsoft اکاؤنٹ سے سائن اِن کرنا اور ڈے پاس لینا تاکہ VAT کی سرگرمیاں کھل جائیں۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Logga in och ta ett dagspass | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar delen som alla andra aktiviteter börjar med: att logga in via Cognitos Hosted UI (inloggning med Google följer samma sida) och ta ett dagspass så att VAT-aktiviteterna låses upp. Det är en riktig inspelning av den skarpa produkten, inte en mockup eller ett designutkast. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar delen som alla andra aktiviteter börjar med: att logga in med ett Google- eller Microsoft-konto och ta ett dagspass så att VAT-aktiviteterna låses upp. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "day pass", "sign in"],
@@ -4600,7 +4600,7 @@
         {
           "scene": "home",
           "headline": "Home",
-          "caption": "Every activity needs an account signed in first.",
+          "caption": "To file with HMRC or Companies House, you need an account and a bundle.",
           "instruction": "Check the header: it says Not signed in until you sign in.",
           "startSeconds": 0,
           "thumb": "videos/sign-in/home-thumb.webp",
@@ -4613,7 +4613,7 @@
         {
           "scene": "sign-in",
           "headline": "Sign in",
-          "caption": "This account signs in through Cognito's Hosted UI. Google sign-in follows this same page. Its consent screen is Google's own.",
+          "caption": "Use the Google or Microsoft account you already have. You are signed in: your address is at the top of the page.",
           "instruction": "Choose Sign in, then sign in with your account and agree on the consent screen if one appears.",
           "startSeconds": 9,
           "thumb": "videos/sign-in/sign-in-thumb.webp",
@@ -4626,7 +4626,7 @@
         {
           "scene": "day-pass",
           "headline": "Day pass",
-          "caption": "Bundles decide which activities you can run. A day pass opens the VAT activities for a day, no subscription needed.",
+          "caption": "Bundles decide which activities you can run. Request the free day pass. It opens the VAT activities for a day, no subscription needed.",
           "instruction": "Choose Request Day pass on the Bundles page.",
           "startSeconds": 44,
           "thumb": "videos/sign-in/day-pass-thumb.webp",
@@ -4661,32 +4661,32 @@
       "videoFile": "target/videos/video-tokens-prod/tokens.mp4",
       "captionFile": "target/videos/video-tokens-prod/tokens.vtt",
       "title": "What a filing costs and what you have left | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows the token balance every account carries: what a bundle grants, what each metered activity spends, and what happens when the balance runs out. It's a real recording of the live product, not a mockup or a design draft. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows the token balance every account carries: what a bundle grants, what each metered activity spends, and what happens when the balance runs out. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/usage.html",
       "localizations": {
         "no": {
           "title": "Hva en innlevering koster og hva du har igjen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser token-saldoen hver konto har: hva en pakke gir, hva hver målte aktivitet bruker, og hva som skjer når saldoen er tom. Dette er et ekte opptak av det levende produktet, ikke en mockup eller et designutkast. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser token-saldoen hver konto har: hva en pakke gir, hva hver målte aktivitet bruker, og hva som skjer når saldoen er tom. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Wat een indiening kost en wat u nog over heeft | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het tokensaldo dat elk account heeft: wat een bundel toekent, wat elke gemeten activiteit uitgeeft en wat er gebeurt als het saldo op is. Het is een echte opname van het live product, geen mockup of ontwerpschets. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het tokensaldo dat elk account heeft: wat een bundel toekent, wat elke gemeten activiteit uitgeeft en wat er gebeurt als het saldo op is. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Lo que cuesta cada presentación y lo que le queda | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra el saldo de tokens que tiene cada cuenta: lo que concede un paquete, lo que gasta cada actividad medida y qué ocurre cuando el saldo se agota. Es una grabación real del producto en vivo, no una maqueta ni un borrador de diseño. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra el saldo de tokens que tiene cada cuenta: lo que concede un paquete, lo que gasta cada actividad medida y qué ocurre cuando el saldo se agota. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "一次申报的费用和你还剩多少 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示每个账户都有的令牌余额：套餐赠送多少令牌，每项计费操作消耗多少，以及余额用完后会怎样。这是线上正式产品的真实录制，不是模型演示或设计草图。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示每个账户都有的令牌余额：套餐赠送多少令牌，每项计费操作消耗多少，以及余额用完后会怎样。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "فائلنگ کی قیمت کیا ہے اور آپ کے پاس کیا بچا ہے | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں ہر اکاؤنٹ کا ٹوکن بیلنس دکھایا گیا ہے: بنڈل کیا دیتا ہے، ہر میٹرڈ سرگرمی کتنا خرچ کرتی ہے، اور بیلنس ختم ہونے پر کیا ہوتا ہے۔ یہ لائیو پروڈکٹ کی اصل ریکارڈنگ ہے، کوئی ماک اپ یا ڈیزائن کا مسودہ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں ہر اکاؤنٹ کا ٹوکن بیلنس دکھایا گیا ہے: بنڈل کیا دیتا ہے، ہر میٹرڈ سرگرمی کتنا خرچ کرتی ہے، اور بیلنس ختم ہونے پر کیا ہوتا ہے۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Vad en inlämning kostar och vad du har kvar | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar token-saldot som varje konto har: vad ett paket ger, vad varje mätt aktivitet förbrukar och vad som händer när saldot tar slut. Det är en riktig inspelning av den skarpa produkten, inte en mockup eller ett designutkast. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar token-saldot som varje konto har: vad ett paket ger, vad varje mätt aktivitet förbrukar och vad som händer när saldot tar slut. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "filing cost", "tokens"],
@@ -4697,72 +4697,38 @@
           "scene": "balance",
           "step": 0,
           "headline": "Your balance, always on screen",
-          "caption": "Every account carries a running token balance, shown in the header.",
-          "instruction": "Read your token balance in the header; each filing uses one token.",
-          "startSeconds": 22,
-          "thumb": "videos/tokens/balance-0-thumb.webp",
-          "full": "videos/tokens/balance-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "The header shows how many tokens you have left.",
+          "instruction": "Read your token balance in the header; each filing uses one token."
         },
         {
           "scene": "balance",
           "step": 2,
           "headline": "Open token usage",
-          "caption": "Click it to see where the tokens came from and where they went.",
-          "instruction": "Choose the token balance in the header to open the token usage page.",
-          "startSeconds": 29,
-          "thumb": "videos/tokens/balance-1-thumb.webp",
-          "full": "videos/tokens/balance-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 346,
-          "fullWidth": 1000,
-          "fullHeight": 722
+          "caption": "Choose it to see where the tokens came from and where they went.",
+          "instruction": "Choose the token balance in the header to open the token usage page."
         },
         {
           "scene": "balance",
           "step": 4,
-          "headline": "What granted them",
-          "caption": "Each bundle you hold grants tokens on its own schedule.",
-          "instruction": "Read the table of bundles that granted you tokens.",
-          "startSeconds": 37,
-          "thumb": "videos/tokens/balance-3-thumb.webp",
-          "full": "videos/tokens/balance-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 346,
-          "fullWidth": 1000,
-          "fullHeight": 722
+          "headline": "What gave you tokens",
+          "caption": "The day pass gave 3 tokens. One is used, so 2 are left.",
+          "instruction": "Read the table of bundles that gave you tokens."
         },
         {
           "scene": "balance",
           "step": 6,
           "headline": "What spent them",
-          "caption": "Every metered activity spends one token when it runs.",
-          "instruction": "Read the list of activities that spent tokens.",
-          "startSeconds": 44,
-          "thumb": "videos/tokens/balance-5-thumb.webp",
-          "full": "videos/tokens/balance-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 346,
-          "fullWidth": 1000,
-          "fullHeight": 722
+          "caption": "The VAT return filed today used 1 token.",
+          "instruction": "Read the list of activities that spent tokens."
         },
         {
-          "scene": "running-out",
-          "headline": "Running out",
-          "caption": "Run out, and the activity says so before it lets you spend nothing.",
-          "instruction": "Check the activity page before you start: it says when you have no tokens left.",
-          "startSeconds": 53,
-          "thumb": "videos/tokens/running-out-thumb.webp",
-          "full": "videos/tokens/running-out.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 346,
-          "fullWidth": 1000,
-          "fullHeight": 722
+          "scene": "cost",
+          "headline": "What a filing costs",
+          "caption": "A VAT return uses 1 token. With too few tokens, the button says Insufficient tokens and links to Bundles.",
+          "instruction": "When the button says Insufficient tokens, go to Bundles to get more."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "subscription-management",
@@ -4774,32 +4740,32 @@
       "videoFile": "target/videos/video-subscription-management-prod/subscription-management.mp4",
       "captionFile": "target/videos/video-subscription-management-prod/subscription-management.vtt",
       "title": "Subscribe, view and cancel a subscription | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows a subscription bundle: what Subscribe starts through Stripe's own checkout, where an active subscription shows once it's running, and how Stripe's billing portal ends it. It's a real recording of the live product, not a mockup or a design draft. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows a subscription bundle: the Subscribe button, where an active subscription shows, and the Manage Subscription button, which opens Stripe's billing portal to end it. Stripe's own pages are not in the video. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/bundles.html",
       "localizations": {
         "no": {
           "title": "Abonner, se og avslutt et abonnement | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser en abonnementspakke: hva Subscribe starter gjennom Stripes egen betalingsside, hvor et aktivt abonnement vises når det er i gang, og hvordan Stripes faktureringsportal avslutter det. Dette er et ekte opptak av det levende produktet, ikke en mockup eller et designutkast. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser en abonnementspakke: Subscribe-knappen, hvor et aktivt abonnement vises, og knappen Manage Subscription, som åpner Stripes faktureringsportal der du avslutter det. Stripes egne sider er ikke med i videoen. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Een abonnement afsluiten, bekijken en opzeggen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont een abonnementsbundel: wat Subscribe start via de eigen checkout van Stripe, waar een actief abonnement verschijnt zodra het loopt, en hoe het factureringsportaal van Stripe het beëindigt. Het is een echte opname van het live product, geen mockup of ontwerpschets. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont een abonnementsbundel: de knop Subscribe, waar een actief abonnement verschijnt, en de knop Manage Subscription, die het factureringsportaal van Stripe opent om het te beëindigen. De pagina’s van Stripe zelf staan niet in de video. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Suscribirse, consultar y cancelar una suscripción | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra un paquete de suscripción: lo que inicia Subscribe en la propia página de pago de Stripe, dónde aparece una suscripción activa una vez en marcha y cómo la termina el portal de facturación de Stripe. Es una grabación real del producto en vivo, no una maqueta ni un borrador de diseño. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra un paquete de suscripción: el botón Subscribe, dónde aparece una suscripción activa y el botón Manage Subscription, que abre el portal de facturación de Stripe para terminarla. Las páginas de Stripe no aparecen en el vídeo. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "订阅、查看和取消订阅 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示订阅套餐：点击订阅后通过 Stripe 自己的结账页面付款，订阅生效后在哪里显示，以及如何通过 Stripe 的账单门户终止订阅。这是线上正式产品的真实录制，不是模型演示或设计草图。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示订阅套餐：Subscribe 按钮，有效订阅在哪里显示，以及用于打开 Stripe 账单门户以终止订阅的 Manage Subscription 按钮。视频中不包含 Stripe 自己的页面。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "سبسکرائب کریں، سبسکرپشن دیکھیں اور منسوخ کریں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں ایک سبسکرپشن بنڈل دکھایا گیا ہے: Subscribe دبانے سے Stripe کا اپنا چیک آؤٹ کیا شروع کرتا ہے، چلنے کے بعد فعال سبسکرپشن کہاں نظر آتی ہے، اور Stripe کا بلنگ پورٹل اسے کیسے ختم کرتا ہے۔ یہ لائیو پروڈکٹ کی اصل ریکارڈنگ ہے، کوئی ماک اپ یا ڈیزائن کا مسودہ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں ایک سبسکرپشن بنڈل دکھایا گیا ہے: Subscribe کا بٹن، فعال سبسکرپشن کہاں نظر آتی ہے، اور Manage Subscription کا بٹن، جو اسے ختم کرنے کے لیے Stripe کا بلنگ پورٹل کھولتا ہے۔ Stripe کے اپنے صفحات ویڈیو میں نہیں ہیں۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Teckna, visa och avsluta en prenumeration | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar ett prenumerationspaket: vad Subscribe startar via Stripes egen kassa, var en aktiv prenumeration visas när den väl är igång och hur Stripes faktureringsportal avslutar den. Det är en riktig inspelning av den skarpa produkten, inte en mockup eller ett designutkast. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar ett prenumerationspaket: knappen Subscribe, var en aktiv prenumeration visas och knappen Manage Subscription, som öppnar Stripes faktureringsportal där du avslutar den. Stripes egna sidor är inte med i videon. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "subscription", "cancel subscription"],
@@ -4809,7 +4775,7 @@
         {
           "scene": "subscribe",
           "headline": "Subscribe",
-          "caption": "A subscription bundle runs every month until you cancel it. Subscribe opens Stripe's own checkout, where a live site takes a card.",
+          "caption": "Subscribe opens Stripe's checkout, where you pay by card. This recording is on a simulator, which takes no card and goes past the payment page.",
           "instruction": "Choose Bundles, find a subscription bundle and choose Subscribe to go to Stripe's checkout.",
           "startSeconds": 14,
           "thumb": "videos/subscription-management/subscribe-thumb.webp",
@@ -4822,7 +4788,7 @@
         {
           "scene": "active",
           "headline": "Once it's active",
-          "caption": "Once active, it shows in your current bundles.",
+          "caption": "An active subscription shows in your current bundles.",
           "instruction": "Read your current bundles to check that the subscription is active.",
           "startSeconds": 33,
           "thumb": "videos/subscription-management/active-thumb.webp",
@@ -4835,7 +4801,7 @@
         {
           "scene": "cancel",
           "headline": "Cancel",
-          "caption": "A real subscription adds a Manage Subscription button. It opens Stripe's own billing portal — Cancel plan ends it.",
+          "caption": "Manage Subscription opens Stripe's billing portal. In the portal, Cancel plan ends the subscription.",
           "instruction": "Choose Manage Subscription, then Cancel plan in Stripe's billing portal, to end it.",
           "startSeconds": 52,
           "thumb": "videos/subscription-management/cancel-thumb.webp",
@@ -5143,7 +5109,7 @@
           "scene": "generate",
           "step": 1,
           "headline": "Open Generate Digital Pass",
-          "caption": "This spends a handful of tokens to mint a shareable pass.",
+          "caption": "This uses 10 tokens to make a pass you can share.",
           "instruction": "Choose Generate Digital Pass on the activities page.",
           "startSeconds": 15,
           "thumb": "videos/generate-pass-digital/generate-0-thumb.webp",
@@ -5208,32 +5174,32 @@
       "videoFile": "target/videos/video-generate-pass-physical-prod/generate-pass-physical.mp4",
       "captionFile": "target/videos/video-generate-pass-physical-prod/generate-pass-physical.vtt",
       "title": "Print a physical pass to give away | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows generating a physical pass: a code for merchandise or print that gives whoever redeems it free VAT submission access. It's a real recording of the live product, not a mockup or a design draft. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows generating a physical pass: a code for merchandise or print that gives whoever redeems it free VAT submission access for a day. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/passes/generate-physical.html",
       "localizations": {
         "no": {
           "title": "Skriv ut et fysisk pass du kan gi bort | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser hvordan du lager et fysisk pass: en kode til varer eller trykksaker som gir den som løser den inn gratis tilgang til VAT-innlevering. Dette er et ekte opptak av det levende produktet, ikke en mockup eller et designutkast. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser hvordan du lager et fysisk pass: en kode til varer eller trykksaker som gir den som løser den inn gratis tilgang til VAT-innlevering i én dag. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Een fysieke pas afdrukken om weg te geven | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het aanmaken van een fysieke pas: een code voor merchandise of drukwerk die wie hem inwisselt gratis toegang geeft tot VAT-indieningen. Het is een echte opname van het live product, geen mockup of ontwerpschets. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het aanmaken van een fysieke pas: een code voor merchandise of drukwerk die wie hem inwisselt een dag gratis toegang geeft tot VAT-indieningen. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Imprimir un pase físico para regalar | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra cómo generar un pase físico: un código para merchandising o impresión que da a quien lo canjee acceso gratuito al envío de VAT. Es una grabación real del producto en vivo, no una maqueta ni un borrador de diseño. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra cómo generar un pase físico: un código para merchandising o impresión que da a quien lo canjee acceso gratuito al envío de VAT durante un día. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "打印实体通行证赠送他人 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示生成实体通行证：一个用于周边商品或印刷品的代码，兑换者可免费使用 VAT 提交功能。这是线上正式产品的真实录制，不是模型演示或设计草图。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示生成实体通行证：一个用于周边商品或印刷品的代码，兑换者可免费使用 VAT 提交功能一天。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "تحفے کے لیے فزیکل پاس پرنٹ کریں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں فزیکل پاس بنانا دکھایا گیا ہے: مرچنڈائز یا پرنٹ کے لیے ایک کوڈ جو اسے استعمال کرنے والے کو VAT جمع کرانے کی مفت رسائی دیتا ہے۔ یہ لائیو پروڈکٹ کی اصل ریکارڈنگ ہے، کوئی ماک اپ یا ڈیزائن کا مسودہ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں فزیکل پاس بنانا دکھایا گیا ہے: مرچنڈائز یا پرنٹ کے لیے ایک کوڈ جو اسے استعمال کرنے والے کو ایک دن کے لیے VAT جمع کرانے کی مفت رسائی دیتا ہے۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Skriv ut ett fysiskt pass att dela ut | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar hur du skapar ett fysiskt pass: en kod för merchandise eller tryck som ger den som löser in den gratis åtkomst till VAT-inlämning. Det är en riktig inspelning av den skarpa produkten, inte en mockup eller ett designutkast. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar hur du skapar ett fysiskt pass: en kod för merchandise eller tryck som ger den som löser in den gratis åtkomst till VAT-inlämning i en dag. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "printed pass", "gift pass"],
@@ -5243,7 +5209,7 @@
         {
           "scene": "generate",
           "headline": "Generate the pass",
-          "caption": "It works the same way whether it ends up on a mug or a leaflet. This is the code, ready to print or engrave.",
+          "caption": "The new pass opens on Bundles, under My generated passes. This is the code. Designs to print opens the artwork for a t-shirt, mug or sticker.",
           "instruction": "Choose Generate Physical Pass, then Generate pass, then read the pass code to print or engrave.",
           "startSeconds": 34,
           "thumb": "videos/generate-pass-physical/generate-thumb.webp",
@@ -12900,32 +12866,32 @@
       "videoFile": "target/videos/bundles/bundles.mp4",
       "captionFile": "target/videos/bundles/bundles.vtt",
       "title": "View and change your bundles | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sends VAT returns to HMRC and files with Companies House for 99p a month each, with a free day pass to try the VAT side. This video shows the Bundles page: the bundles you can add, the box where you redeem a pass from someone else, the bundle your pass added, and removing one you no longer want. It is a recording of the real product, not a mockup. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:14 Open Bundles\n00:29 Redeem a pass\n01:09 Your current bundles\n01:27 Remove a bundle",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sends VAT returns to HMRC and files with Companies House for 99p a month each, with a free day pass to try the VAT side. This video shows the Bundles page: the bundles you can add, the box where you redeem a pass from someone else, the bundle your pass added, and removing one you no longer want. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:14 Open Bundles\n00:29 Redeem a pass\n01:09 Your current bundles\n01:27 Remove a bundle",
       "landingPath": "/bundles.html",
       "localizations": {
         "no": {
           "title": "Se og endre pakkene dine | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sender VAT-meldinger til HMRC og leverer til Companies House for 99p i måneden hver, med et gratis dagspass for å prøve VAT-delen. Videoen viser Bundles-siden: pakkene du kan legge til, feltet der du løser inn et pass fra en annen, pakken passet ditt la til, og hvordan du fjerner en du ikke vil ha lenger. Dette er et opptak av det ekte produktet, ikke en mockup. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:01 Logg inn\n00:14 Åpne Bundles\n00:29 Løs inn et pass\n01:09 Dine nåværende pakker\n01:27 Fjern en pakke"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sender VAT-meldinger til HMRC og leverer til Companies House for 99p i måneden hver, med et gratis dagspass for å prøve VAT-delen. Videoen viser Bundles-siden: pakkene du kan legge til, feltet der du løser inn et pass fra en annen, pakken passet ditt la til, og hvordan du fjerner en du ikke vil ha lenger. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:01 Logg inn\n00:14 Åpne Bundles\n00:29 Løs inn et pass\n01:09 Dine nåværende pakker\n01:27 Fjern en pakke"
         },
         "nl": {
           "title": "Uw bundels bekijken en wijzigen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC en dient in bij Companies House voor 99p per maand per stuk, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont de pagina Bundles: de bundels die u kunt toevoegen, het vak waar u een pas van iemand anders inwisselt, de bundel die uw pas heeft toegevoegd en het verwijderen van een bundel die u niet meer wilt. Het is een opname van het echte product, geen mockup. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:01 Inloggen\n00:14 Bundels openen\n00:29 Een pas inwisselen\n01:09 Uw huidige bundels\n01:27 Een bundel verwijderen"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC en dient in bij Companies House voor 99p per maand per stuk, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont de pagina Bundles: de bundels die u kunt toevoegen, het vak waar u een pas van iemand anders inwisselt, de bundel die uw pas heeft toegevoegd en het verwijderen van een bundel die u niet meer wilt. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:01 Inloggen\n00:14 Bundels openen\n00:29 Een pas inwisselen\n01:09 Uw huidige bundels\n01:27 Een bundel verwijderen"
         },
         "es": {
           "title": "Ver y cambiar sus paquetes | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC y presenta documentos ante Companies House por 99p al mes cada uno, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra la página Paquetes: los paquetes que puede añadir, el cuadro donde se canjea un pase de otra persona, el paquete que añadió su pase y cómo quitar uno que ya no quiere. Es una grabación del producto real, no una maqueta. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:01 Iniciar sesión\n00:14 Abrir Paquetes\n00:29 Canjear un pase\n01:09 Sus paquetes actuales\n01:27 Quitar un paquete"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC y presenta documentos ante Companies House por 99p al mes cada uno, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra la página Paquetes: los paquetes que puede añadir, el cuadro donde se canjea un pase de otra persona, el paquete que añadió su pase y cómo quitar uno que ya no quiere. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:01 Iniciar sesión\n00:14 Abrir Paquetes\n00:29 Canjear un pase\n01:09 Sus paquetes actuales\n01:27 Quitar un paquete"
         },
         "zh-CN": {
           "title": "查看和更改你的套餐 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit 向 HMRC 提交 VAT 申报表并向 Companies House 提交文件，每个套餐每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示套餐页面：可添加的套餐，兑换他人通行证的输入框，通行证添加的套餐，以及删除不再需要的套餐。这是真实产品的录制，不是模型演示。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:01 登录\n00:14 打开套餐\n00:29 兑换通行证\n01:09 你当前的套餐\n01:27 删除套餐"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit 向 HMRC 提交 VAT 申报表并向 Companies House 提交文件，每个套餐每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示套餐页面：可添加的套餐，兑换他人通行证的输入框，通行证添加的套餐，以及删除不再需要的套餐。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:01 登录\n00:14 打开套餐\n00:29 兑换通行证\n01:09 你当前的套餐\n01:27 删除套餐"
         },
         "ur": {
           "title": "اپنے بنڈلز دیکھیں اور بدلیں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit، VAT ریٹرن HMRC کو بھیجتا ہے اور Companies House میں فائلنگ کرتا ہے، ہر ایک 99p ماہانہ میں، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں Bundles کا صفحہ دکھایا گیا ہے: وہ بنڈل جو آپ شامل کر سکتے ہیں، وہ خانہ جہاں آپ کسی دوسرے سے ملا ہوا پاس ریڈیم کرتے ہیں، آپ کے پاس سے شامل ہونے والا بنڈل، اور جو بنڈل نہیں چاہیے اسے ہٹانا۔ یہ اصل پروڈکٹ کی ریکارڈنگ ہے، ماک اپ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:01 سائن اِن\n00:14 Bundles کھولیں\n00:29 پاس ریڈیم کریں\n01:09 آپ کے موجودہ بنڈلز\n01:27 بنڈل ہٹائیں"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit، VAT ریٹرن HMRC کو بھیجتا ہے اور Companies House میں فائلنگ کرتا ہے، ہر ایک 99p ماہانہ میں، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں Bundles کا صفحہ دکھایا گیا ہے: وہ بنڈل جو آپ شامل کر سکتے ہیں، وہ خانہ جہاں آپ کسی دوسرے سے ملا ہوا پاس ریڈیم کرتے ہیں، آپ کے پاس سے شامل ہونے والا بنڈل، اور جو بنڈل نہیں چاہیے اسے ہٹانا۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:01 سائن اِن\n00:14 Bundles کھولیں\n00:29 پاس ریڈیم کریں\n01:09 آپ کے موجودہ بنڈلز\n01:27 بنڈل ہٹائیں"
         },
         "sv": {
           "title": "Visa och ändra dina paket | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC och lämnar in till Companies House för 99p i månaden vardera, med ett gratis dagspass för att prova VAT-delen. Videon visar sidan Bundles (paket): paketen du kan lägga till, rutan där du löser in ett pass från någon annan, paketet som ditt pass lade till och hur du tar bort ett paket du inte längre vill ha. Det är en inspelning av den riktiga produkten, inte en mockup. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:01 Logga in\n00:14 Öppna Bundles\n00:29 Lös in ett pass\n01:09 Dina nuvarande paket\n01:27 Ta bort ett paket"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC och lämnar in till Companies House för 99p i månaden vardera, med ett gratis dagspass för att prova VAT-delen. Videon visar sidan Bundles (paket): paketen du kan lägga till, rutan där du löser in ett pass från någon annan, paketet som ditt pass lade till och hur du tar bort ett paket du inte längre vill ha. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:01 Logga in\n00:14 Öppna Bundles\n00:29 Lös in ett pass\n01:09 Dina nuvarande paket\n01:27 Ta bort ett paket"
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "bundles", "subscription"],
@@ -13031,7 +12997,7 @@
         {
           "scene": "remove",
           "headline": "Remove a bundle",
-          "caption": "The page confirms the bundle is gone. It is back in the list of bundles you can add.",
+          "caption": "The page confirms the bundle is gone. The day pass is back in the list of bundles you can add.",
           "instruction": "Choose Remove beside a current bundle, then check that the page says it was removed.",
           "startSeconds": 81,
           "thumb": "videos/bundles/remove-thumb.webp",
@@ -16498,31 +16464,31 @@
       "videoFile": "target/videos/video-vat-from-excel-self-employed-simulator/vat-from-excel-self-employed.mp4",
       "captionFile": "target/videos/video-vat-from-excel-self-employed-simulator/vat-from-excel-self-employed.vtt",
       "title": "File a VAT return from an Excel spreadsheet, self employed, MTD (sandbox) | DIY Accounting",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nA self-employed builder enters two sales, a purchase and two bank lines in the Self Employed Excel package, saves it, drops the saved package on Submit's VAT return form, checks the nine boxes it fills and files the return with a local simulator of HMRC. The workbooks are shown in Collabora Online, which runs the real .xlsx files. The spreadsheet is the real download, opened in Collabora Online, and the filing runs against the simulator of HMRC's sandbox. It is a real recording, not a mockup. Submit: https://submit.diyaccounting.co.uk/",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nA self-employed builder enters two sales, a purchase and two bank lines in the Self Employed Excel package, saves it, drops the saved package on Submit's VAT return form, checks the nine boxes it fills and files the return with a local simulator of HMRC. The workbooks are shown in Collabora Online, which runs the real .xlsx files. The spreadsheet is the real download, opened in Collabora Online, and the filing runs against a local simulator of HMRC. It is a real recording, not a mockup. Submit: https://submit.diyaccounting.co.uk/",
       "localizations": {
         "no": {
           "title": "Lever en VAT-melding fra Excel, selvstendig næringsdrivende, MTD (sandkasse) | DIY Accounting",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nEn selvstendig byggmester legger inn to salg, et innkjøp og to banklinjer i Excel-pakken Self Employed, lagrer den, slipper den lagrede pakken på Submits skjema for VAT-melding, kontrollerer de ni rutene den fyller ut og leverer meldingen til en lokal simulator av HMRC. Arbeidsbøkene vises i Collabora Online, som kjører de ekte .xlsx-filene. Regnearket er den ekte nedlastingen, åpnet i Collabora Online, og innleveringen kjøres mot simulatoren av HMRCs sandkasse. Dette er et ekte opptak, ikke en mockup. Submit: https://submit.diyaccounting.co.uk/"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nEn selvstendig byggmester legger inn to salg, et innkjøp og to banklinjer i Excel-pakken Self Employed, lagrer den, slipper den lagrede pakken på Submits skjema for VAT-melding, kontrollerer de ni rutene den fyller ut og leverer meldingen til en lokal simulator av HMRC. Arbeidsbøkene vises i Collabora Online, som kjører de ekte .xlsx-filene. Regnearket er den ekte nedlastingen, åpnet i Collabora Online, og innleveringen kjøres mot en lokal simulator av HMRC. Dette er et ekte opptak, ikke en mockup. Submit: https://submit.diyaccounting.co.uk/"
         },
         "nl": {
           "title": "VAT-aangifte indienen vanuit een Excel-spreadsheet, zelfstandige, MTD (sandbox) | DIY Accounting",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nEen zelfstandige aannemer voert twee verkopen, een inkoop en twee bankregels in het Self Employed Excel-pakket in, slaat het op, zet het opgeslagen pakket op het formulier voor de VAT-aangifte van Submit, controleert de negen vakken die het invult en dient de aangifte in bij een lokale simulator van HMRC. De werkmappen worden getoond in Collabora Online, dat de echte .xlsx-bestanden uitvoert. De spreadsheet is de echte download, geopend in Collabora Online, en de indiening loopt tegen de simulator van de sandbox van HMRC. Het is een echte opname, geen mockup. Submit: https://submit.diyaccounting.co.uk/"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nEen zelfstandige aannemer voert twee verkopen, een inkoop en twee bankregels in het Self Employed Excel-pakket in, slaat het op, zet het opgeslagen pakket op het formulier voor de VAT-aangifte van Submit, controleert de negen vakken die het invult en dient de aangifte in bij een lokale simulator van HMRC. De werkmappen worden getoond in Collabora Online, dat de echte .xlsx-bestanden uitvoert. De spreadsheet is de echte download, geopend in Collabora Online, en de indiening loopt tegen een lokale simulator van HMRC. Het is een echte opname, geen mockup. Submit: https://submit.diyaccounting.co.uk/"
         },
         "es": {
           "title": "Presentar una declaración de VAT desde Excel, autónomo, MTD (sandbox) | DIY Accounting",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nUn constructor autónomo introduce dos ventas, una compra y dos líneas bancarias en el paquete de Excel Self Employed, lo guarda, suelta el paquete guardado en el formulario de declaración de VAT de Submit, comprueba las nueve casillas que rellena y presenta la declaración en el simulador local de HMRC. Los archivos de Excel se muestran en Collabora Online, que ejecuta los .xlsx reales. La hoja de cálculo es la descarga real, abierta en Collabora Online, y la presentación se ejecuta contra el simulador del sandbox de HMRC. Es una grabación real, no una maqueta. Submit: https://submit.diyaccounting.co.uk/"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nUn constructor autónomo introduce dos ventas, una compra y dos líneas bancarias en el paquete de Excel Self Employed, lo guarda, suelta el paquete guardado en el formulario de declaración de VAT de Submit, comprueba las nueve casillas que rellena y presenta la declaración en el simulador local de HMRC. Los archivos de Excel se muestran en Collabora Online, que ejecuta los .xlsx reales. La hoja de cálculo es la descarga real, abierta en Collabora Online, y la presentación se ejecuta contra un simulador local de HMRC. Es una grabación real, no una maqueta. Submit: https://submit.diyaccounting.co.uk/"
         },
         "zh-CN": {
           "title": "用 Excel 电子表格提交 VAT 申报表，个体经营者，MTD（沙盒）| DIY Accounting",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\n一位个体经营的建筑工人在 Self Employed Excel 包中录入两笔销售、一笔采购和两条银行明细，保存后，将保存的包拖到 Submit 的 VAT 申报表表单上，核对自动填入的九个栏位，并向 HMRC 本地模拟器提交申报表。这些工作簿在 Collabora Online 中展示，它运行真实的 .xlsx 文件。该电子表格是真实的下载文件，在 Collabora Online 中打开，申报针对 HMRC 沙盒的模拟器运行。这是真实录制，不是模型演示。Submit：https://submit.diyaccounting.co.uk/"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\n一位个体经营的建筑工人在 Self Employed Excel 包中录入两笔销售、一笔采购和两条银行明细，保存后，将保存的包拖到 Submit 的 VAT 申报表表单上，核对自动填入的九个栏位，并向 HMRC 本地模拟器提交申报表。这些工作簿在 Collabora Online 中展示，它运行真实的 .xlsx 文件。该电子表格是真实的下载文件，在 Collabora Online 中打开，申报针对 HMRC 的本地模拟器运行。这是真实录制，不是模型演示。Submit：https://submit.diyaccounting.co.uk/"
         },
         "ur": {
           "title": "Excel اسپریڈ شیٹ سے VAT ریٹرن جمع کرائیں، خود روزگار، MTD (سینڈ باکس) | DIY Accounting",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nایک خود روزگار معمار Self Employed Excel پیکج میں دو فروخت، ایک خریداری اور دو بینک لائنیں درج کرتا ہے، اسے محفوظ کرتا ہے، محفوظ شدہ پیکج کو Submit کے VAT ریٹرن فارم پر ڈالتا ہے، اس کے بھرے ہوئے نو خانے جانچتا ہے اور ریٹرن HMRC کے مقامی سمولیٹر میں جمع کراتا ہے۔ ورک بکس Collabora Online میں دکھائی گئی ہیں، جو اصل .xlsx فائلیں چلاتا ہے۔ اسپریڈ شیٹ اصل ڈاؤن لوڈ ہے، جو Collabora Online میں کھلی ہے، اور فائلنگ HMRC کے سینڈ باکس کے سمولیٹر کے خلاف چلتی ہے۔ یہ اصل ریکارڈنگ ہے، ماک اپ نہیں۔ Submit: https://submit.diyaccounting.co.uk/"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nایک خود روزگار معمار Self Employed Excel پیکج میں دو فروخت، ایک خریداری اور دو بینک لائنیں درج کرتا ہے، اسے محفوظ کرتا ہے، محفوظ شدہ پیکج کو Submit کے VAT ریٹرن فارم پر ڈالتا ہے، اس کے بھرے ہوئے نو خانے جانچتا ہے اور ریٹرن HMRC کے مقامی سمولیٹر میں جمع کراتا ہے۔ ورک بکس Collabora Online میں دکھائی گئی ہیں، جو اصل .xlsx فائلیں چلاتا ہے۔ اسپریڈ شیٹ اصل ڈاؤن لوڈ ہے، جو Collabora Online میں کھلی ہے، اور فائلنگ HMRC کے مقامی سمولیٹر کے خلاف چلتی ہے۔ یہ اصل ریکارڈنگ ہے، ماک اپ نہیں۔ Submit: https://submit.diyaccounting.co.uk/"
         },
         "sv": {
           "title": "VAT-deklaration från ett Excel-kalkylblad, egenföretagare, MTD (sandlåda) | DIY Accounting",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nEn egenföretagande byggare registrerar två försäljningar, ett inköp och två bankrader i Excel-paketet Self Employed, sparar det, släpper det sparade paketet på Submits formulär för VAT-deklaration, kontrollerar de nio rutorna som fylls i och lämnar in deklarationen till en lokal simulator av HMRC. Arbetsböckerna visas i Collabora Online, som kör de riktiga .xlsx-filerna. Kalkylbladet är den riktiga nedladdningen, öppnad i Collabora Online, och inlämningen körs mot simulatorn av HMRC:s sandlåda. Det är en riktig inspelning, inte en mockup. Submit: https://submit.diyaccounting.co.uk/"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/vat-from-excel-self-employed\n\nEn egenföretagande byggare registrerar två försäljningar, ett inköp och två bankrader i Excel-paketet Self Employed, sparar det, släpper det sparade paketet på Submits formulär för VAT-deklaration, kontrollerar de nio rutorna som fylls i och lämnar in deklarationen till en lokal simulator av HMRC. Arbetsböckerna visas i Collabora Online, som kör de riktiga .xlsx-filerna. Kalkylbladet är den riktiga nedladdningen, öppnad i Collabora Online, och inlämningen körs mot en lokal simulator av HMRC. Det är en riktig inspelning, inte en mockup. Submit: https://submit.diyaccounting.co.uk/"
         }
       },
       "tags": ["DIY Accounting", "VAT return", "Making Tax Digital", "Excel", "self employed", "HMRC"],
@@ -16841,7 +16807,7 @@
           "step": 0,
           "headline": "Your VATQtr2 tab",
           "caption": "This example is from the VATQtr2 tab of Vat.xlsx, which works out the boxes.",
-          "instruction": "Look at the picture beside the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers.",
+          "instruction": "Look at the picture under the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers.",
           "startSeconds": 234,
           "thumb": "videos/vat-from-excel-self-employed/import-package-0-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-0.webp",
@@ -18985,7 +18951,7 @@
           "step": 0,
           "headline": "Send the year's figures",
           "caption": "First, the year's income and costs go to HMRC on the update form.",
-          "instruction": "Choose Go to quarterly update on the Self Assessment dashboard.",
+          "instruction": "Choose Go to file a quarterly update on the Income Tax dashboard.",
           "startSeconds": 368,
           "thumb": "videos/itsa-year-from-excel-self-employed/year-figures-0-thumb.webp",
           "full": "videos/itsa-year-from-excel-self-employed/year-figures-0.webp",
@@ -19366,8 +19332,8 @@
         {
           "scene": "tax-calculation",
           "step": 7,
-          "headline": "A sample calculation",
-          "caption": "The simulator gives a sample calculation. HMRC works yours out from your own figures.",
+          "headline": "Tax to pay: £0.00",
+          "caption": "The simulator works the tax out from the figures you sent: £0.00.",
           "instruction": "Read Total Income Tax and National Insurance due for the whole year.",
           "startSeconds": 621,
           "full": "videos/itsa-year-from-excel-self-employed/tax-calculation-5.webp",

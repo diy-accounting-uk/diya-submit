@@ -141,7 +141,9 @@
             "role": "button",
             "name": "Generate Digital Pass"
           },
-          "caption": "This spends a handful of tokens to mint a shareable pass.",
+          "expectsNavigation": true,
+          "waitFor": "#generatePassBtn:not([disabled])",
+          "caption": "This uses 10 tokens to make a pass you can share.",
           "headline": "Open Generate Digital Pass",
           "keyWord": "Generate",
           "instruction": "Choose Generate Digital Pass on the activities page."
@@ -154,7 +156,7 @@
         {
           "action": "type",
           "target": "#passNotes",
-          "text": "Video demo",
+          "text": "Spring trade fair",
           "caption": "A note for your own records, not shown to whoever redeems it.",
           "headline": "Add a note (optional)",
           "keyWord": "note",
