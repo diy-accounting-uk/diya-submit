@@ -61,14 +61,14 @@ test.describe("usage.html - ITSA year token cost summary", () => {
     // browser tests in this repo set sessionStorage ahead of a page load (see
     // itsaDashboard.browser.test.js's synthetic-mode test).
     await page.addInitScript(() => {
-      sessionStorage.setItem("itsaYearTokenCost", JSON.stringify({ yearTokens: 9, businessCount: 2 }));
+      sessionStorage.setItem("itsaYearTokenCost", JSON.stringify({ yearTokens: 11, businessCount: 2 }));
     });
     await loadPage(page);
 
     await page.evaluate(() => window.renderItsaYearCostSummary());
 
     await expect(page.locator("#itsaYearCostSummary")).toBeVisible();
-    await expect(page.locator("#itsaYearCostSummary")).toContainText("9 tokens");
+    await expect(page.locator("#itsaYearCostSummary")).toContainText("11 tokens");
     await expect(page.locator("#itsaYearCostSummary")).toContainText("2 businesses");
   });
 });

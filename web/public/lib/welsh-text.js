@@ -4229,9 +4229,9 @@ window.WELSH_TEXT = {
   "itsa-dashboard.find-failed": "Methwyd â dod o hyd i’ch busnesau: {reason}",
   "itsa-dashboard.finding": "Wrthi’n dod o hyd i’ch busnesau...",
   "itsa-dashboard.year-cost-many":
-    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.",
+    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.",
   "itsa-dashboard.year-cost-one":
-    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.",
+    "Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.",
   "itsa-dashboard.year-to-date-failed": "Methwyd â darllen ffigurau’r flwyddyn hyd yn hyn",
   "itsa-dashboard.year-to-date-loss": "Colled {amount}",
   "itsa-dashboard.year-to-date-none": "Dim diweddariadau ar gyfer y flwyddyn hon eto",

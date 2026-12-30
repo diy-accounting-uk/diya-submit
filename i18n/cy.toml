@@ -7348,12 +7348,12 @@ hash = "c223622c9f13"
 cy = '''Enw masnachu'''
 
 [strings."itsa-dashboard.year-cost-one"]
-hash = "da92f6e41c1f"
-cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.'''
+hash = "1dd26d39a43f"
+cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.'''
 
 [strings."itsa-dashboard.year-cost-many"]
-hash = "a624ae2f71e9"
-cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {each} y busnes ar gyfer y diweddariadau chwarterol, a {final} ar gyfer y datganiad terfynol.'''
+hash = "60753d930e9d"
+cy = '''Mae eleni’n costio {tokens} credyd (tokens) ar gyfer y {count} busnes a restrwyd gan CThEF: {quarterly} y busnes ar gyfer y diweddariadau chwarterol ac {annual} y busnes ar gyfer y cyflwyniad blynyddol, a {final} ar gyfer y datganiad terfynol. Mae pob addasiad, colled neu hawliad a anfonwch yn costio {extra} yn rhagor.'''
 
 [strings."itsa-dashboard.finding"]
 hash = "c0863b241526"
