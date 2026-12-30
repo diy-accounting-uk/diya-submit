@@ -5,7 +5,7 @@
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 // Sign in with one identity provider via Cognito. A ?provider= value on the address, when it
 // is on the allow list, replaces the button's provider.

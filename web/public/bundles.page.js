@@ -9,7 +9,7 @@ if (passForward) window.location.replace(passForward);
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 const unknownError = () => siteText("bundles.unknown-error", "Unknown error");
 const manageSubscriptionText = () => siteText("bundles.manage-subscription", "Manage Subscription");

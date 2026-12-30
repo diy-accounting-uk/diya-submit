@@ -8,7 +8,7 @@
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 // HMRC reads CIS deductions for the current tax year and the four before it.
 window.CarriedIdentifiers.buildTaxYearSelect(document.getElementById("taxYear"), new Date(), 5);

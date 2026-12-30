@@ -5790,6 +5790,33 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.contents-officers": "Cyfarwyddwyr ac ysgrifennydd: {count}, yn Companysecretary.xlsx.",
   "spreadsheets.generate.contents-opening-balance":
     "Mantolen agoriadol ar y ddalen OpenAccounts, o’r cyfrifon a ffeiliwyd ar gyfer y flwyddyn a ddaeth i ben {date}.",
+  "spreadsheets.generate.difference-corporation-tax-owed":
+    "{year}: mae ar y llyfr {bookAmount} o Dreth Gorfforaeth ac ar y ffeil {fileAmount}.",
+  "spreadsheets.generate.difference-corporation-tax-worked":
+    "{year}: mae’r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae’r ffeil yn nodi {fileAmount}. Mae’r cyfrifon a ffeilir yn cadw ffigur y ffeil.",
+  "spreadsheets.generate.difference-current-year": "Y flwyddyn gyfredol",
+  "spreadsheets.generate.difference-depreciation":
+    "{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a ddaliwyd ar ddechrau’r flwyddyn.",
+  "spreadsheets.generate.difference-disposal": "{year}: nid yw gwarediad â gwerth llyfr net o {amount}, heb dderbyniadau, wedi’i bostio.",
+  "spreadsheets.generate.difference-first-period": "Nid yw’r cwmni wedi ffeilio unrhyw gyfrifon, felly mae’r llyfr yn dechrau’n wag.",
+  "spreadsheets.generate.difference-fixed-assets-fall":
+    "{year}: mae asedau sefydlog yn gostwng {amount} yn fwy na’r tâl dibrisiant a’r gwarediadau yn y nodyn asedau sefydlog.",
+  "spreadsheets.generate.difference-fixed-assets-opening":
+    "{year}: mae’r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae’r dyddlyfr agoriadol yn postio’r bwlch o {gap} i’r cyfrif elw a cholled.",
+  "spreadsheets.generate.difference-net-assets": "{year}: {bookAmount} yw asedau net y llyfr a {fileAmount} yw rhai’r ffeil.",
+  "spreadsheets.generate.difference-no-figures":
+    "Mae gan y gofrestr gyfrifon hyd at {date}, ond nid oedd modd darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.",
+  "spreadsheets.generate.difference-no-role": "dim rôl",
+  "spreadsheets.generate.difference-officer-places": "mae {name} ({role}) y tu hwnt i’r {count} lle ar y ddalen swyddogion",
+  "spreadsheets.generate.difference-officer-role": "mae gan {name} ({role}) rôl nad yw’r llyfr yn ei chynnwys",
+  "spreadsheets.generate.difference-officers-left-out": "Mae’r llyfr yn gadael {count} swyddog allan: {officers}.",
+  "spreadsheets.generate.difference-periods-between":
+    "Mae’r llyfr yn dod i ben ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.",
+  "spreadsheets.generate.difference-prior-year": "Y flwyddyn flaenorol",
+  "spreadsheets.generate.difference-profit-and-loss": "{year}: {bookAmount} yw cyfrif elw a cholled y llyfr a {fileAmount} yw un y ffeil.",
+  "spreadsheets.generate.difference-profit-before-tax": "{year}: {bookAmount} yw elw cyn treth y llyfr a {fileAmount} yw un y ffeil.",
+  "spreadsheets.generate.difference-stocks":
+    "{year}: mae’r ffeil yn nodi newid mewn stociau o {change} a’i mantolenni symudiad stoc o {movement}.",
   "spreadsheets.generate.differences-heading": "Gwiriwch y rhain cyn dibynnu ar y pecyn",
   "spreadsheets.generate.download": "Lawrlwytho {package}",
   "spreadsheets.generate.download-again": "Lawrlwytho eto",
@@ -5804,6 +5831,7 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.filled-in": "Eich taenlenni {package}, wedi’u llenwi o’r hyn sydd gan Dŷ’r Cwmnïau.",
   "spreadsheets.generate.generate": "Cynhyrchu",
   "spreadsheets.generate.generate-company": "Cynhyrchu taenlenni {package} gyda rhodd ddewisol",
+  "spreadsheets.generate.generate-company-no-donation": "Cynhyrchu taenlenni {package}",
   "spreadsheets.generate.generating": "Wrthi’n cynhyrchu taenlenni {package}",
   "spreadsheets.generate.loading-builder": "Wrthi’n llwytho’r adeiladwr pecynnau (tua {size}, unwaith)...",
   "spreadsheets.generate.not-twelve-months":

@@ -17,7 +17,7 @@ import { changeLink } from "./review-change.js";
 const siteText = (id, english, values) =>
   globalThis.siteText
     ? globalThis.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 // A few answers of £0 stand with the rest. More than that hide the answers that were given, so they fold under their number.
 const MOST_NIL_ANSWERS = 2;

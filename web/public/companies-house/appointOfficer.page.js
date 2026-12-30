@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // Appoint a director or secretary: companyView -> formView -> reviewView -> resultView. The reader
 // chooses the appointment (a director or a secretary, a person or a corporate body) and the page

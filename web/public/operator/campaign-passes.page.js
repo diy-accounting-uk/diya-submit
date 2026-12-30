@@ -14,7 +14,7 @@
   // The page is in English, as the operator dashboard is.
   const helpers = {
     siteText: (id, english, values) =>
-      english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)),
+      english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)),
     dateText: (date, { month = "long" } = {}) => date.toLocaleDateString("en-GB", { day: "numeric", month, year: "numeric" }),
   };
 

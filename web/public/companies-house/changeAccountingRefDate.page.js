@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // Change the accounting reference date: companyView -> formView -> reviewView -> resultView. The
 // form changes the company's current accounting period or the one before it, so the page reads both

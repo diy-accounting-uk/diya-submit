@@ -9,7 +9,7 @@
 const siteText = (id, english, values) =>
   globalThis.siteText
     ? globalThis.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 const TEXT_PLACE = "{text}";
 

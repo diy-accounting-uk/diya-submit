@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // Tell Companies House a PSC's details have changed: companyView -> formView -> reviewView ->
 // resultView. The reader chooses one of the register's current PSCs, then gives how they now

@@ -5,7 +5,7 @@
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 const PENDING_KEY = "pendingItsaAccountRequest";
 const HMRC_ONLINE_SERVICES = "https://www.gov.uk/log-in-file-self-assessment-tax-return";

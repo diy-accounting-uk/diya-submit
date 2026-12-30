@@ -11,7 +11,7 @@
 
   function siteText(id, english, values) {
     if (typeof window !== "undefined" && window.siteText) return window.siteText(id, english, values);
-    return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
   }
 
   const WHOLE_OR_GROUPED_POUNDS = "(?:\\d+|\\d{1,3}(?:,\\d{3})+)";

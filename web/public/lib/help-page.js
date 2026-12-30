@@ -21,7 +21,7 @@ const BUNDLE_PRICES_FAQ = "bundle-prices";
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 // What a subscription bundle costs and gives, in Welsh, for a bundle that the page's own markup does not hold.
 function welshBundlePrice(bundle) {

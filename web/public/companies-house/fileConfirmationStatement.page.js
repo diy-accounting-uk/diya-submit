@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // File confirmation statement: companyView -> authView -> reviewView -> previewView ->
 // resultView. No Companies House OAuth token: the filing goes through the XML Gateway with
@@ -1137,7 +1138,7 @@ function buildPscFollowUpRow({ director, index, psc }, matches) {
 // The parts of a text with {name} places, for buildParagraph: each place holds its value in bold.
 function valueParts(text, values) {
   return text
-    .split(/\{([a-z]+)\}/)
+    .split(/\{([A-Za-z]+)\}/)
     .map((part, index) => (index % 2 === 1 ? { strong: values[part] } : part))
     .filter((part) => part !== "");
 }
@@ -1379,7 +1380,7 @@ function statementOutcomeNotKnownText() {
 
 // The result line from a text with {name} places: each place holds its value in bold.
 function showSubmissionProgress(text, values) {
-  const parts = text.split(/\{([a-z]+)\}/).map((part, index) => (index % 2 === 1 ? element("strong", {}, String(values[part])) : part));
+  const parts = text.split(/\{([A-Za-z]+)\}/).map((part, index) => (index % 2 === 1 ? element("strong", {}, String(values[part])) : part));
   document.getElementById("filingResult").replaceChildren(element("p", {}, ...parts.filter((part) => part !== "")));
 }
 

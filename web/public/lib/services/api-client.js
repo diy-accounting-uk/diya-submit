@@ -12,7 +12,7 @@ import { getJwtExpiryMs } from "../utils/jwt-utils.js";
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
   if (typeof window !== "undefined" && window.siteText) return window.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 /**

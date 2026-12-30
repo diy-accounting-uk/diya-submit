@@ -15,7 +15,7 @@
 
   function siteText(id, english, values) {
     if (window.siteText) return window.siteText(id, english, values);
-    return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
   }
 
   // The panel that says what a failure left behind: what Companies House holds, where the answers
