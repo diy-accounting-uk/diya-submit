@@ -4,6 +4,8 @@
   "title": "Generate a digital pass to give away",
   "description": "A signed-in walk through generating a digital pass: a shareable link that gives whoever redeems it free VAT submission access for 7 days.",
   "auth": "user",
+  "environments": ["simulator"],
+  "liveAddress": true,
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html", "web/public/passes/generate-digital.html"],
   "viewport": {
     "width": 1920,
@@ -35,7 +37,7 @@
       "sidePct": 12.5
     }
   },
-  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection", ".pass-copy-row:has(#generatedPassUrl)"],
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
   "finalHoldMs": 3000,
   "scenes": [
     {
@@ -161,6 +163,8 @@
         {
           "action": "click",
           "target": "#generatePassBtn",
+          "expectsNavigation": true,
+          "waitFor": "#generatedPassesList [data-pass-code]",
           "caption": "The new pass opens on Bundles, under My generated passes.",
           "headline": "Find the new pass",
           "keyWord": "pass",

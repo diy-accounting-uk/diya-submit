@@ -4,6 +4,8 @@
   "title": "Generate a physical pass to print",
   "description": "A signed-in walk through generating a physical pass: a code for merchandise or print that gives whoever redeems it free VAT submission access.",
   "auth": "user",
+  "environments": ["simulator"],
+  "liveAddress": true,
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html", "web/public/passes/generate-physical.html"],
   "viewport": {
     "width": 1920,
@@ -151,6 +153,8 @@
         {
           "action": "click",
           "target": "#generatePassBtn",
+          "expectsNavigation": true,
+          "waitFor": "#generatedPassesList [data-pass-code]",
           "caption": "It works the same way whether it ends up on a mug or a leaflet.",
           "headline": "Mint the code",
           "keyWord": "code"

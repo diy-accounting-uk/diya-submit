@@ -49,6 +49,26 @@ function baseScript(overrides = {}) {
   };
 }
 
+describe("liveAddress", () => {
+  test("accepts a script that records on the simulator alone", () => {
+    expect(() => validateScript(baseScript({ liveAddress: true, environments: ["simulator"] }))).not.toThrow();
+  });
+
+  test.each([undefined, ["ci"], ["ci", "simulator"]])("refuses it with environments %j", (environments) => {
+    expect(() => validateScript(baseScript({ liveAddress: true, ...(environments ? { environments } : {}) }))).toThrow(
+      /liveAddress.*must be \["simulator"\]/,
+    );
+  });
+
+  test("refuses a value that is not a boolean", () => {
+    expect(() => validateScript(baseScript({ liveAddress: "yes", environments: ["simulator"] }))).toThrow(/liveAddress.*true or false/);
+  });
+
+  test.each(["generate-pass-physical", "generate-pass-digital"])("%s asks for it", (name) => {
+    expect(validateScript(readSceneScript(name)).liveAddress).toBe(true);
+  });
+});
+
 describe("fastForward steps", () => {
   const withStep = (step) =>
     baseScript({ auth: "user", scenes: [{ id: "picker", chapter: "Picker", steps: [{ action: "goto", url: "/" }, step] }] });
