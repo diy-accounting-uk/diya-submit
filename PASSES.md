@@ -170,14 +170,23 @@ Only an operator can make a campaign pass or restrict a pass to an email. A synt
 | Way | Command |
 | --- | --- |
 | Workflow | `gh workflow run generate-pass.yml -f pass-type=day-guest-pass -f environment=prod` |
+| Workflow for ci, with the output of a prod run | `gh workflow run generate-pass.yml -f pass-type=day-guest-test-pass -f environment=ci -f private-output=true` |
 | Script | `node scripts/generate-pass.js invited-guest ci --email user@example.com` |
 
-- `.github/workflows/generate-pass.yml` runs `scripts/generate-pass.js` with `--qr`, writes the codes and links to the step summary, and keeps the QR codes (PNG and annotated SVG) as an artifact for 30 days. `app/lib/qrCodeGenerator.js` draws them. It offers no `digital-pass`, `physical-pass`, `campaign-pass` or `custom-campaign`.
-- The workflow's `request-id` input is required for `invited-guest`, `resident-guest`, `resident-pro-comp` and `operator`. `node scripts/data-subject.js request <ci|prod>` asks for the person's email and prints the id. The run reads the email, uses it once and deletes the request. The step summary, the QR codes and the artifact leave the email out.
-- Anyone can read the run's `notes`, so they name no person. The inputs `max-uses`, `validity-period`, `quantity` and `notes` are optional.
-- The input `generate-hmrc-user` makes an HMRC sandbox test user and is on by default. The input `generate-cognito-user` makes a Cognito native test user and is off by default. The step summary shows the sign-in details of both.
+- `.github/workflows/generate-pass.yml` runs `scripts/generate-pass.js`. `app/lib/qrCodeGenerator.js` draws the QR codes (PNG and annotated SVG). The workflow offers no `digital-pass`, `physical-pass`, `campaign-pass` or `custom-campaign`.
+- For prod, the run shows the pass type and the count. The codes, the links, the QR codes and the sign-in details of the test users go to `generated-passes/<run id>/` in the environment's private exports bucket (`BackupExportsBucket` of `<environment>-env-BackupStack`) for 30 days. No input turns this off for prod. For ci, `private-output=true` turns it on.
+- The run prints the command that copies them to the laptop:
+
+  ```bash
+  aws s3 cp --recursive s3://<bucket>/generated-passes/<run id>/ qr-codes/<run id>/ --profile diya-submit-<ci|prod>
+  ```
+
+- A ci run without `private-output` writes the codes, the links and the sign-in details of the test users to the step summary, and keeps the QR codes as an artifact for 30 days.
+- The workflow's `request-id` input is required for `invited-guest`, `resident-guest`, `resident-pro-comp` and `operator`. `node scripts/data-subject.js request <ci|prod>` asks for the person's email and prints the id. The run reads the email, uses it once and deletes the request. The run, the QR codes and the pass details leave the email out.
+- Anyone can read the `notes` of a ci run without `private-output`, so they name no person. The inputs `max-uses`, `validity-period`, `quantity` and `notes` are optional.
+- The input `generate-hmrc-user` makes an HMRC sandbox test user and is on by default. The input `generate-cognito-user` makes a Cognito native test user and is off by default.
 - The workflow also runs each day at 09:00 UTC, and as `generate-test-pass` in `.github/workflows/deploy.yml`. It runs on a push that changes `submit.passes.toml`, `app/services/passService.js`, `app/lib/emailHash.js` or the workflow file. Those runs make a `day-guest-test-pass`.
-- The script writes to the table `<environment>-env-passes` with your AWS credentials (`main` in `scripts/generate-pass.js`). With `--qr` it also writes the QR codes to `qr-codes/` and the details to `passes-output.json`.
+- The script writes to the table `<environment>-env-passes` with your AWS credentials (`main` in `scripts/generate-pass.js`). With `--qr` it also writes the QR codes to `qr-codes/` and the details to `passes-output.json`. With `--to s3://<bucket>/<folder>` it writes them to the bucket and prints no code. In GitHub Actions a pass for prod needs `--to`.
 
 ## Redeem a pass
 

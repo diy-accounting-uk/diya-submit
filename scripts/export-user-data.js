@@ -43,6 +43,7 @@ import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "node:url";
 import { familyEmailKeys, familyEmailMissing, findLivePasses, lookupRedemptionCodesInLake, ownPassRows } from "./delete-user-data.js";
+import { writeToBucket } from "./lib/privateBucket.js";
 import { isPublicLog, shown } from "./lib/publicLog.js";
 
 // Create DynamoDB Document Client
@@ -170,20 +171,6 @@ async function readPasses({ docClient, environmentName, hashedSubs, lookupRedemp
   return items;
 }
 
-/** The bucket and the key of `s3://<bucket>/<key>`. */
-export function parseS3Uri(uri) {
-  const [, Bucket, Key] = /^s3:\/\/([^/]+)\/(.+)$/.exec(uri) ?? [];
-  if (!Bucket) throw new Error("--to takes s3://<bucket>/<key>");
-  return { Bucket, Key };
-}
-
-async function writeToBucket(uri, body, s3Client) {
-  const { PutObjectCommand, S3Client } = await import("@aws-sdk/client-s3");
-  const client = s3Client ?? new S3Client({ region: process.env.AWS_REGION || "eu-west-2" });
-  await client.send(new PutObjectCommand({ ...parseS3Uri(uri), Body: body, ContentType: "application/json" }));
-  return uri;
-}
-
 function writeToFile(body) {
   const outputDir = process.env.OUTPUT_DIR || ".";
   const outputFile = path.join(outputDir, `user-data-export-${Date.now()}.json`);
@@ -243,7 +230,7 @@ export async function exportUserData(
   totalItems += userData.data.passes.length;
 
   const body = JSON.stringify(userData, null, 2);
-  const written = to ? await writeToBucket(to, body, s3Client) : writeToFile(body);
+  const written = to ? await writeToBucket(to, body, { s3Client }) : writeToFile(body);
   console.log("");
   console.log(`Export complete: ${written}`);
   console.log(`Total items: ${totalItems}`);

@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import software.amazon.awscdk.App;
 import software.amazon.awscdk.Environment;
 import software.amazon.awscdk.assertions.Match;
@@ -321,8 +323,9 @@ class BackupStackCdkResourceTest {
                         Map.of("kms:GrantIsForAWSResource", "true"))));
     }
 
-    @Test
-    void theExportsBucketIsPrivateAndDeletesAPersonsExportAfterThirtyDays() {
+    @ParameterizedTest
+    @ValueSource(strings = {"user-data-exports/", "generated-passes/"})
+    void theExportsBucketIsPrivateAndDeletesTheFilesOfARunAfterThirtyDays(String prefix) {
         Template template = synthBackupStack(Optional.empty());
 
         template.hasResourceProperties(
@@ -341,7 +344,7 @@ class BackupStackCdkResourceTest {
                                 "Rules",
                                 Match.arrayWith(List.of(Match.objectLike(Map.of(
                                         "Prefix",
-                                        "user-data-exports/",
+                                        prefix,
                                         "ExpirationInDays",
                                         30,
                                         "NoncurrentVersionExpiration",

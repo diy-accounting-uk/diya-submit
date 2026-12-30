@@ -205,6 +205,12 @@ public class BackupStack extends Stack {
                                 .prefix("user-data-exports/")
                                 .expiration(Duration.days(30))
                                 .noncurrentVersionExpiration(Duration.days(1))
+                                .build(),
+                        LifecycleRule.builder()
+                                .id("ExpireGeneratedPasses")
+                                .prefix("generated-passes/")
+                                .expiration(Duration.days(30))
+                                .noncurrentVersionExpiration(Duration.days(1))
                                 .build()))
                 .build();
 
