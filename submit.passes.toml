@@ -26,7 +26,7 @@
 # resident-tax-agent-test-pass → resident-tax-agent → No (free, admin-issued, test/sandbox)
 # resident-tax-agent-pass      → resident-tax-agent → No (free, admin-issued, production)
 # campaign               → invited-guest        → User-issued, tokens charged by the generate-pass activity
-# digital-pass           → day-guest            → User-issued, tokens charged by the generate-pass-digital activity
+# digital-pass           → week-guest           → User-issued, tokens charged by the generate-pass-digital activity
 # physical-pass          → day-guest            → User-issued, tokens charged by the generate-pass-physical activity
 #
 # See PASSES.md for full documentation and web/public/submit.catalogue.toml for bundle definitions.
@@ -182,7 +182,7 @@ test = true
 # resident-vat-pass → unlocks "resident-vat" bundle (production)
 # Grants: 100 tokens, refreshing monthly, production HMRC access
 # Tokens: 100 per month
-# Payment: Pass reveals the subscription card, £0.99/mo via Stripe
+# Payment: None (admin-issued via GitHub Actions for real users)
 [[passTypes]]
 id = "resident-vat-pass"
 name = "Resident VAT Pass"

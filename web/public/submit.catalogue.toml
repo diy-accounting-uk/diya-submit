@@ -1062,7 +1062,7 @@ tokenCost = 10
 metered = true
 # generate-pass-physical
 # ======================
-# Usage-limited (10 uses), unlimited time.
+# Usage-limited (1 use), unlimited time.
 # Encourages continued display on merchandise (t-shirts, mugs).
 paths = ["passes/generate-physical.html", "^/api/v1/pass/generate$"]
 accountSetting = "passGeneration"

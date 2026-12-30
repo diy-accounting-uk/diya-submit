@@ -416,6 +416,57 @@ describe("bundleGet ingestHandler", () => {
     expect(Math.abs(nextReset - (before + 7 * 24 * 60 * 60 * 1000))).toBeLessThan(60_000);
   });
 
+  describe("a bundle that names no refresh interval of its own", () => {
+    async function readBundle(bundle) {
+      const userId = "user-token-terms";
+      const event = buildEventWithToken(makeIdToken(userId), {});
+      const bundlesTableName = process.env.BUNDLE_DYNAMODB_TABLE_NAME;
+      const stored = { hashedSub: "hashed-" + userId, ...bundle };
+      mockSend.mockImplementation(async (cmd) => {
+        if (cmd instanceof MockQueryCommand && cmd.input.TableName === bundlesTableName) return { Items: [stored], Count: 1 };
+        if (cmd instanceof MockQueryCommand) return { Items: [], Count: 0 };
+        return {};
+      });
+      const response = await bundleGetHandler(event);
+      expect(response.statusCode).toBe(200);
+      const updates = mockSend.mock.calls
+        .map((call) => call[0])
+        .filter((cmd) => cmd instanceof MockUpdateCommand && cmd.input.TableName === bundlesTableName);
+      return { answered: JSON.parse(response.body).bundles.find((b) => b.bundleId === bundle.bundleId), updates };
+    }
+
+    test.each([
+      ["with no refresh date", null],
+      ["with a refresh date that has passed", "1970-01-01T00:00:00.000Z"],
+    ])("keeps the pass's own tokens and answers no refresh date, %s", async (_name, tokenResetAt) => {
+      const { answered, updates } = await readBundle({
+        bundleId: "resident-vat-comp",
+        tokensGranted: 20,
+        tokensConsumed: 20,
+        tokenResetAt,
+      });
+
+      expect(updates).toHaveLength(0);
+      expect(answered.tokensGranted).toBe(20);
+      expect(answered.tokensRemaining).toBe(0);
+      expect(answered.tokenResetAt).toBeNull();
+    });
+
+    test("refreshes a subscription's tokens to the catalogue's when the stored number is another", async () => {
+      const { answered, updates } = await readBundle({
+        bundleId: "resident-vat",
+        tokensGranted: 60,
+        tokensConsumed: 60,
+        tokenResetAt: "1970-01-01T00:00:00.000Z",
+        stripeSubscriptionId: "sub_1",
+      });
+
+      expect(updates).toHaveLength(1);
+      expect(answered.tokensGranted).toBe(100);
+      expect(answered.tokensRemaining).toBe(100);
+    });
+  });
+
   test("a token refresh that finds the bundle item gone leaves the bundle as read and still answers 200", async () => {
     const userId = "user-token-refresh-gone";
     const event = buildEventWithToken(makeIdToken(userId), {});

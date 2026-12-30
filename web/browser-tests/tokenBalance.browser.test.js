@@ -75,6 +75,58 @@ test.describe("token balance", () => {
     await screenshotAll(page, "balance", "generate-digital-after");
   });
 
+  for (const kind of ["digital", "physical"]) {
+    const openGeneratePage = async (page, bundles) => {
+      await serveRealSite(page, {
+        signedIn: true,
+        apiHandler: (url) => (url.pathname === "/api/v1/bundle" ? { bundles, tokensRemaining: 0 } : undefined),
+      });
+      const bundlesRead = page.waitForResponse((response) => response.url().endsWith("/api/v1/bundle"));
+      await page.goto(`${SITE_ORIGIN}/passes/generate-${kind}.html`, { waitUntil: "domcontentloaded" });
+      await bundlesRead;
+    };
+
+    test(`the holder of an unlimited bundle can make a ${kind} pass and reads no count of tokens`, async ({ page }) => {
+      await openGeneratePage(page, [{ bundleId: "resident-tax-agent", allocated: true, tokensGranted: "unlimited", tokensConsumed: 0 }]);
+
+      await expect(page.locator(".token-balance .token-count")).toHaveText("Unlimited tokens");
+      await expect(page.locator("#generatePassBtn")).toBeEnabled();
+      await expect(page.locator("#tokenInfo")).toBeHidden();
+      await screenshotAll(page, "balance", `generate-${kind}-unlimited`);
+    });
+
+    for (const [name, bundle] of [
+      ["does not open the page", { bundleId: "week-guest" }],
+      ["has ended", { bundleId: "resident-tax-agent", expiry: "2020-01-01T00:00:00.000Z" }],
+    ]) {
+      test(`an unlimited bundle that ${name} makes no ${kind} pass`, async ({ page }) => {
+        await openGeneratePage(page, [{ allocated: true, tokensGranted: "unlimited", tokensConsumed: 0, ...bundle }]);
+
+        await expect(page.locator("#tokenInfo")).toBeVisible();
+        await expect(page.locator("#generatePassBtn")).toBeDisabled();
+      });
+    }
+  }
+
+  test("the bundles page shows no refresh date for tokens that a pass gave once", async ({ page }) => {
+    const bundles = [
+      { bundleId: "resident-vat-comp", allocated: true, tokensGranted: 20, tokensConsumed: 5, tokensRemaining: 15, tokenResetAt: null },
+    ];
+    await serveRealSite(page, {
+      signedIn: true,
+      apiHandler: (url) => {
+        if (url.pathname === "/api/v1/bundle") return { bundles, tokensRemaining: 15 };
+        if (url.pathname === "/api/v1/pass/my-passes") return { passes: [] };
+        return undefined;
+      },
+    });
+    await page.goto(`${SITE_ORIGIN}/bundles.html`, { waitUntil: "domcontentloaded" });
+
+    const held = page.locator(".service-item, .bundle-row").filter({ hasText: "20 tokens allocated" }).first();
+    await expect(held).toContainText("15 remaining");
+    await expect(held).not.toContainText("refreshes");
+  });
+
   test("the header shows the new balance after a payment, when the bundle comes after the page has loaded", async ({ page }) => {
     let bundles = [];
     let reads = 0;

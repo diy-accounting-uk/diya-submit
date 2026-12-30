@@ -10,7 +10,6 @@ vi.mock("@app/data/dynamoDbPassRepository.js", () => ({
   putPass: vi.fn().mockResolvedValue(undefined),
   getPass: vi.fn().mockResolvedValue(null),
   redeemPass: vi.fn().mockResolvedValue(null),
-  revokePass: vi.fn().mockResolvedValue(null),
 }));
 
 vi.mock("@app/lib/emailHash.js", () => ({

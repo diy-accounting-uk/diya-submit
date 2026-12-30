@@ -1789,7 +1789,7 @@ public class DataStack extends Stack {
 
         // Bundle capacity counter table for tracking global cap enforcement
         // PK-only table (no sort key) - counters are looked up by bundleId.
-        // Reconciliation Lambda overwrites with correct count every 5 minutes, so the bundles table
+        // Reconciliation Lambda overwrites with correct count every hour, so the bundles table
         // is the source of truth if this one is ever lost.
         // No ttl: one item per capped bundle id, so the table does not grow with use.
         this.bundleCapacityTable = ensureTable(

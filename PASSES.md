@@ -232,7 +232,7 @@ One worse grant refuses the whole pass.
 | Reason | Cause |
 | --- | --- |
 | `not_found` | no record has this code |
-| `revoked` | `revokedAt` is set |
+| `revoked` | `revokedAt` is set; no route or script sets it |
 | `exhausted` | `useCount` has reached `maxUses` |
 | `held_for_review` | `useCount` has reached `reviewLimit` |
 | `not_yet_valid` | the time is before `validFrom` |
@@ -241,8 +241,6 @@ One worse grant refuses the whole pass.
 An email-restricted pass has two more reasons, and both come before the use is taken (`redeemPass` in `app/services/passService.js`): `wrong_email`, and `email_required` when the sign-in carries no email. `GET /api/v1/pass` cannot check the email. It answers `valid: true` with `emailRestricted: true` (`validatePass` in `app/services/passService.js`).
 
 `hashEmailWithVersion` in `app/lib/emailHash.js` hashes the person's email with the secret version that the pass names in `emailHashSecretVersion`. A pass still works after a rotation of the secret.
-
-`revokePass` in `app/data/dynamoDbPassRepository.js` sets `revokedAt`. No route or script calls it.
 
 ### The grant
 
@@ -320,10 +318,11 @@ The number of tokens after a refresh depends on the item:
 | The bundle item | Tokens after the refresh |
 | --- | --- |
 | has its own `tokenRefreshInterval` (a campaign grant with tokens and an interval) | the same number as before |
-| has none, and the catalogue's bundle has an interval | the catalogue's `tokensGranted` |
-| has none, and the catalogue's bundle has none | no refresh |
+| has none, but has the catalogue's tokens, and the catalogue's bundle has an interval | the catalogue's `tokensGranted` |
+| has none, but has the catalogue's tokens, and the catalogue's bundle has no interval | no refresh |
+| has none, and has its own number of tokens (a campaign grant with tokens and no interval) | no refresh |
 
-The second row also applies to a campaign grant that sets `tokens` with no interval. `resident-vat-comp` with 20 tokens gets a refresh date on its first read, and has 100 tokens after it (`refreshBundleTokens` in `app/functions/account/bundleGet.js`).
+`hasCatalogueTokens` in `app/functions/account/bundleGet.js` tells the rows apart. A bundle from a subscription always has the catalogue's tokens. Any other bundle has them when its `tokensGranted` is the catalogue's number, so a campaign grant of exactly that number with no interval refreshes as the catalogue's bundle does. A bundle that does not refresh answers no `tokenResetAt`, and the pages show no refresh date for it.
 
 ## Passes that a customer made
 

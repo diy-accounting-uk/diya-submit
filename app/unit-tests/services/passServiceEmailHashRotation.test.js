@@ -14,7 +14,6 @@ vi.mock("@app/data/dynamoDbPassRepository.js", () => ({
   putPass: vi.fn().mockResolvedValue(undefined),
   getPass: vi.fn(),
   redeemPass: vi.fn(),
-  revokePass: vi.fn(),
 }));
 
 const { getPass, redeemPass: redeemPassRepo } = await import("@app/data/dynamoDbPassRepository.js");

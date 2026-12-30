@@ -162,52 +162,55 @@ export async function ingestHandler(event) {
   });
 }
 
-// Service adaptor aware of the downstream service but not the consuming Lambda's incoming/outgoing HTTP request/response
+// Whether a bundle's tokens are the catalogue's: a subscription always grants them, and any other
+// bundle has them when it holds the catalogue's number.
+function hasCatalogueTokens(bundle, catBundle) {
+  return Boolean(bundle.stripeSubscriptionId) || bundle.tokensGranted === catBundle?.tokensGranted;
+}
+
 // Lazy token refresh for user bundles: a bundle stored with no refresh date gets one, and a
-// bundle whose refresh date has passed gets its tokens back. Updates the bundles in place.
+// bundle whose refresh date has passed gets its tokens back. A bundle that a pass granted with its
+// own tokens refreshes them on the pass's own interval, and never when the pass set none. Updates
+// the bundles in place.
 async function refreshBundleTokens(userId, userBundles, catalog, isUnlimitedTokenGrant) {
   const now = new Date().toISOString();
   for (const bundle of userBundles) {
-    // A bundle stored with a refresh interval and no refresh date gets its next refresh date now,
-    // so the reader sees it and the refresh below runs when it comes.
-    if (!bundle.tokenResetAt && bundle.tokensGranted !== undefined && !isUnlimitedTokenGrant(bundle.tokensGranted)) {
-      const catBundle = (catalog.bundles || []).find((b) => b.id === bundle.bundleId);
-      const refreshInterval = bundle.tokenRefreshInterval ?? catBundle?.tokenRefreshInterval;
-      if (refreshInterval) {
-        const { scheduleTokenReset, BUNDLE_MISSING } = await import("../../data/dynamoDbBundleRepository.js");
-        const nextReset = parseIsoDurationToDate(new Date(), refreshInterval).toISOString();
-        const scheduled = await scheduleTokenReset(userId, bundle.bundleId, nextReset);
-        if (scheduled.reason !== BUNDLE_MISSING) bundle.tokenResetAt = nextReset;
-      }
+    if (bundle.tokensGranted === undefined || isUnlimitedTokenGrant(bundle.tokensGranted)) continue;
+    const catBundle = (catalog.bundles || []).find((b) => b.id === bundle.bundleId);
+    if (!bundle.tokenRefreshInterval && !hasCatalogueTokens(bundle, catBundle)) {
+      bundle.tokenResetAt = null;
       continue;
     }
-    if (
-      bundle.tokenResetAt &&
-      bundle.tokenResetAt <= now &&
-      bundle.tokensGranted !== undefined &&
-      !isUnlimitedTokenGrant(bundle.tokensGranted)
-    ) {
-      const catBundle = (catalog.bundles || []).find((b) => b.id === bundle.bundleId);
-      // A bundle granted with a pass's own tokens names its own interval and keeps its tokens.
-      const refreshInterval = bundle.tokenRefreshInterval ?? catBundle?.tokenRefreshInterval;
-      if (refreshInterval) {
-        const { resetTokens, BUNDLE_MISSING } = await import("../../data/dynamoDbBundleRepository.js");
-        const nextReset = parseIsoDurationToDate(new Date(), refreshInterval);
-        const tokensGranted = bundle.tokenRefreshInterval ? bundle.tokensGranted : (catBundle?.tokensGranted ?? bundle.tokensGranted);
-        const reset = await resetTokens(userId, bundle.bundleId, tokensGranted, nextReset.toISOString());
-        if (reset.reason === BUNDLE_MISSING) {
-          // The item was deleted after it was read: show the bundle as read, and write nothing.
-          logger.warn({ message: "Token refresh skipped: bundle item missing", userId, bundleId: bundle.bundleId });
-          continue;
-        }
-        bundle.tokensConsumed = 0;
-        bundle.tokensGranted = tokensGranted;
-        bundle.tokenResetAt = nextReset.toISOString();
-      }
+    const refreshInterval = bundle.tokenRefreshInterval ?? catBundle?.tokenRefreshInterval;
+    if (!refreshInterval) continue;
+
+    // A bundle stored with a refresh interval and no refresh date gets its next refresh date now,
+    // so the reader sees it and the refresh below runs when it comes.
+    if (!bundle.tokenResetAt) {
+      const { scheduleTokenReset, BUNDLE_MISSING } = await import("../../data/dynamoDbBundleRepository.js");
+      const nextReset = parseIsoDurationToDate(new Date(), refreshInterval).toISOString();
+      const scheduled = await scheduleTokenReset(userId, bundle.bundleId, nextReset);
+      if (scheduled.reason !== BUNDLE_MISSING) bundle.tokenResetAt = nextReset;
+      continue;
     }
+    if (bundle.tokenResetAt > now) continue;
+
+    const { resetTokens, BUNDLE_MISSING } = await import("../../data/dynamoDbBundleRepository.js");
+    const nextReset = parseIsoDurationToDate(new Date(), refreshInterval);
+    const tokensGranted = bundle.tokenRefreshInterval ? bundle.tokensGranted : (catBundle?.tokensGranted ?? bundle.tokensGranted);
+    const reset = await resetTokens(userId, bundle.bundleId, tokensGranted, nextReset.toISOString());
+    if (reset.reason === BUNDLE_MISSING) {
+      // The item was deleted after it was read: show the bundle as read, and write nothing.
+      logger.warn({ message: "Token refresh skipped: bundle item missing", userId, bundleId: bundle.bundleId });
+      continue;
+    }
+    bundle.tokensConsumed = 0;
+    bundle.tokensGranted = tokensGranted;
+    bundle.tokenResetAt = nextReset.toISOString();
   }
 }
 
+// Service adaptor aware of the downstream service but not the consuming Lambda's incoming/outgoing HTTP request/response
 export async function retrieveUserBundles(userId, requestId = null, userEmail = "") {
   logger.info({ message: "retrieveUserBundles entry", userId, requestId });
   try {
