@@ -671,6 +671,8 @@ function returnSentText(error) {
       "Submit does not know yet whether HMRC has the return. Check your receipts and your VAT obligations before you send it again.",
     );
   }
+  // Submit refuses a period that has not ended before it asks HMRC.
+  if (error?.reason === "period_not_ended") return siteText("vat-submit.nothing-sent", "Nothing has been sent to HMRC.");
   return siteText("vat-submit.failure-sent-refused", "HMRC did not take the return. Nothing was filed.");
 }
 

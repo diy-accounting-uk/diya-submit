@@ -155,7 +155,8 @@ test.describe("A VAT return for a period that has not ended", () => {
     await page.locator("#submitBtn").click();
     const panel = page.locator("#failureDetail");
     await expect(panel).toContainText("The VAT period has not ended. You can send the return from 1 January 2027, the day after it ends.");
-    await expect(panel).toContainText("Nothing was filed.");
+    await expect(panel).toContainText("Nothing has been sent to HMRC.");
+    await expect(panel).not.toContainText("HMRC did not take the return");
     await expect(page.locator("#statusMessagesContainer")).toContainText("Nothing has been sent to HMRC.");
   });
 
