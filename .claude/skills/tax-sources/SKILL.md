@@ -77,7 +77,7 @@ sourcing it elsewhere.
 
 1. `node scripts/verify-tax-sources.mjs` checks every file.
 2. Refresh each file that failed as above, then set `retrieved` to today on the rest.
-3. `npm run build:mtd-calendar`, `npm run build:rates-page` and `npm run build:filing-pages`, then `npx vitest run web/unit-tests/mtdCalendar.test.js web/unit-tests/ratesPage.test.js web/unit-tests/filingPages.test.js`.
+3. `npm run build:mtd-calendar`, `npm run build:rates-page` and `npm run build:filing-pages`, then `npm run build:welsh` and `npm run build:mcp-help-index`, which read those pages. Then `npx vitest run web/unit-tests/mtdCalendar.test.js web/unit-tests/ratesPage.test.js web/unit-tests/filingPages.test.js app/unit-tests/scripts/buildMcpHelpIndex.test.js`.
 4. Commit.
 
 The 30-day limit makes the unit test fail once a source ages out. Refresh all before then.
