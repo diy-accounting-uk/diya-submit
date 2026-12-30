@@ -963,6 +963,13 @@ function lookAgainForPass() {
   loadOpenObligations();
 }
 
+// The day can change while the tab is out of sight, and with it whether the period has ended.
+function judgePeriodAgain() {
+  if (document.visibilityState !== "visible") return;
+  showSubmitOff();
+  showNextStep();
+}
+
 // The VAT registration number of the DIYA-GL book that filled the form, where the book gives one.
 let bookVatNumber = null;
 
@@ -1117,6 +1124,7 @@ async function initializePage() {
   document.getElementById("connectHmrcBtn")?.addEventListener("click", () => connectHmrc());
   document.getElementById("vatNumber")?.addEventListener("input", loadOpenObligations);
   document.addEventListener("visibilitychange", lookAgainForPass);
+  document.addEventListener("visibilitychange", judgePeriodAgain);
   readyForHmrc = true;
   await loadOpenObligations();
 }

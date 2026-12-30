@@ -103,6 +103,37 @@ test.describe("A VAT return for a period that has not ended", () => {
     await expect(page.locator("#submitBtn")).toBeDisabled();
   });
 
+  test("is let through when a tab left open over midnight comes back into sight", async ({ page }) => {
+    const sent = await openForm(page, { now: LAST_DAY });
+    await openVatFormFromFixtureBook(page, { ...PERIOD, boxes: BOXES });
+    await page.fill("#vatNumber", VRN);
+    await page.locator("#vatNumber").blur();
+    await page.check("#declaration");
+    await expect(page.locator("#submitBtn")).toBeDisabled();
+    await expect(page.locator("#handoffArrival")).toContainText("you can send it from 1 January 2027");
+
+    await page.clock.setFixedTime(new Date(DAY_AFTER));
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await expect(page.locator("#submitOffReason")).toHaveText("");
+    await expect(page.locator("#handoffArrival")).toContainText("HMRC expects this return. Check it in the form below, then file it.");
+    await page.locator("#submitBtn").click();
+    await expect(page.locator("#receiptDisplay")).toBeVisible();
+    expect(sent).toEqual([PERIOD.periodEnd]);
+  });
+
+  test("has the day beside it where HMRC expects it in place of the form's period, and an ended one has none", async ({ page }) => {
+    const ended = { ...LISTED, periodKey: "26C3", start: "2026-05-23", end: "2026-08-22" };
+    await openForm(page, { now: LAST_DAY, listed: [ended, LISTED] });
+    await openVatFormFromFixtureBook(page, { periodStart: "2026-01-01", periodEnd: "2026-03-31", boxes: BOXES });
+    await page.fill("#vatNumber", VRN);
+    await page.locator("#vatNumber").blur();
+    await expect(page.locator("#handoffArrival")).toContainText("HMRC is not expecting a return for 1 January to 31 March 2026.");
+    await expect(page.locator("#handoffArrival li")).toHaveText([
+      "23 May to 22 August 2026",
+      "23 August to 31 December 2026, can be sent from 1 January 2027",
+    ]);
+  });
+
   test("refused by Submit gives the day in the panel and says that nothing was sent", async ({ page }) => {
     const refusal = { message: "The VAT period has not ended.", reason: "period_not_ended", periodEnd: PERIOD.periodEnd };
     await openForm(page, { now: DAY_AFTER, refusal });

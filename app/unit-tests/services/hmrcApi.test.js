@@ -403,6 +403,15 @@ describe("services/hmrcApi", () => {
     });
 
     it.each([
+      [{ code: "NOT_SUBSCRIBED" }, "HMRC answered 403 with the code NOT_SUBSCRIBED"],
+      [{}, "HMRC answered 403 with no code"],
+    ])("answers a caller that gives no details of its own with HMRC's code for %j, and names no token", async (data, message) => {
+      const { http403ForbiddenFromHmrcResponse } = await import("@app/services/hmrcApi.js");
+      const response = http403ForbiddenFromHmrcResponse("access-token-123", { status: 403, data }, {});
+      expect(JSON.parse(response.body).message).toBe(message);
+    });
+
+    it.each([
       [{ code: "TAX_PERIOD_NOT_ENDED" }, "HMRC answered 403 with the code TAX_PERIOD_NOT_ENDED"],
       [{ code: "BUSINESS_ERROR", errors: [{ code: "INSOLVENT_TRADER" }] }, "HMRC answered 403 with the code INSOLVENT_TRADER"],
       [{}, "HMRC answered 403 with no code"],

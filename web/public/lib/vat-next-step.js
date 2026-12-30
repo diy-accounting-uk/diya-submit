@@ -17,13 +17,23 @@ function isBookInReach(fill) {
   return fill.route !== "typed" && Boolean(fill.bookId);
 }
 
+// An open period, with the first day its return can be sent while the period has not ended, as the form's list says it.
+function openPeriodText({ start, end }) {
+  const period = window.handoffArrival.periodText(start, end);
+  if (window.vatPeriodEnd.hasPeriodEnded(end, new Date())) return period;
+  return siteText("vat.period-label-send-from", "{period}, can be sent from {from}", {
+    period,
+    from: window.vatPeriodChoice.sendFromText(end),
+  });
+}
+
 // HMRC's open periods as links to the DIYA-GL book on each period, which comes back to this form with its figures. A fill
 // with no book, or one too long for an address, leaves the periods as text.
 async function openPeriodLinks(open, fill) {
   return Promise.all(
     open.map(async ({ start, end }) => {
       const link = isBookInReach(fill) ? await bookLink(fill, { periodStart: start, periodEnd: end }) : null;
-      return { text: window.handoffArrival.periodText(start, end), href: link && !link.download ? link.href : undefined };
+      return { text: openPeriodText({ start, end }), href: link && !link.download ? link.href : undefined };
     }),
   );
 }
