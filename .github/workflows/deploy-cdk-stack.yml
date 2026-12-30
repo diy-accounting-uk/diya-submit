@@ -335,9 +335,15 @@ jobs:
         env:
           STACK_NAME: ${{ needs.params.outputs.stackName }}
         run: |
-          echo "Checking for existing COMPLETE stack: $STACK_NAME"
+          case "$STACK_NAME" in
+            *-app-EdgeStack | *-app-PublishStack | *-env-HoldingStack | *-env-DeveloperSiteStack | *-env-MarketingSiteStack | *-env-ObservabilityUE1Stack | *-env-EcrUE1Stack)
+              STACK_REGION=us-east-1 ;;
+            *)
+              STACK_REGION="$AWS_REGION" ;;
+          esac
+          echo "Checking for existing COMPLETE stack: $STACK_NAME in $STACK_REGION"
           # The CLI pages and applies --query per page; count the names across every page.
-          COUNT=$(aws cloudformation list-stacks \
+          COUNT=$(aws cloudformation list-stacks --region "$STACK_REGION" \
             --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE \
             --query "StackSummaries[?StackName=='${STACK_NAME}'].StackName" \
             --output text | wc -w | tr -d ' ')
