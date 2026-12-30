@@ -82,23 +82,33 @@ export function recordAmount(value, { decimals = 0, deduction = false } = {}) {
  * @param {boolean} [table.notes] - whether the table carries a note column
  * @param {string} [table.noteHeading] - the heading of the note column, in the document's language
  * @param {string} [table.referenceHeading] - the heading of a reference column; the table has one only when given
+ * @param {boolean} [table.blankHeadingsAsCells] - whether a heading with no text is a td, so that a screen reader meets
+ *   no empty header; a page sets it, and a filed document keeps the th it has always had
  * @param {object[]} table.rows
  * @returns {string}
  */
-export function recordTable({ columns, notes = false, noteHeading = "Note", referenceHeading, rows }) {
-  const references = referenceHeading !== undefined;
-  const referenceHeadingHtml = references ? `<th class="label box-reference">${escapeRecordText(referenceHeading)}</th>` : "";
-  const referenceBlankHtml = references ? '<th class="label box-reference"></th>' : "";
-  const noteHeadingHtml = notes ? `<th class="note">${escapeRecordText(noteHeading)}</th>` : "";
-  const headings = columns.map((heading) => `<th class="figure">${escapeRecordText(heading)}</th>`).join("");
-  const pounds = columns.map(() => '<th class="figure">£</th>').join("");
+export function recordTable({ columns, notes = false, noteHeading = "Note", referenceHeading, blankHeadingsAsCells = false, rows }) {
+  const headingCell = (className, text) => {
+    const tag = blankHeadingsAsCells && text === "" ? "td" : "th";
+    return `<${tag} class="${className}">${escapeRecordText(text)}</${tag}>`;
+  };
+  const headingRow = ({ reference, note, figures }) =>
+    [
+      ...(referenceHeading === undefined ? [] : [headingCell("label box-reference", reference)]),
+      headingCell("label", ""),
+      ...(notes ? [headingCell("note", note)] : []),
+      ...figures.map((figure) => headingCell("figure", figure)),
+    ].join("");
+  const headings = headingRow({ reference: referenceHeading, note: noteHeading, figures: columns });
+  const pounds = headingRow({ reference: "", note: "", figures: columns.map(() => "£") });
   const body = rows
     .map((row) => {
       const rowClass = row.style ? ` class="${row.style}"` : "";
       const labelClass = row.indent ? ' class="label indent"' : ' class="label"';
       const noteText = row.note ? escapeRecordText(String(row.note)) : "";
       const noteCell = notes ? `<td class="note">${noteText}</td>` : "";
-      const referenceCell = references ? `<td class="label box-reference">${escapeRecordText(row.reference ?? "")}</td>` : "";
+      const referenceCell =
+        referenceHeading !== undefined ? `<td class="label box-reference">${escapeRecordText(row.reference ?? "")}</td>` : "";
       const cells = (row.cells ?? columns.map(() => null))
         .map((cell) => {
           if (!cell) return '<td class="figure"></td>';
@@ -109,7 +119,7 @@ export function recordTable({ columns, notes = false, noteHeading = "Note", refe
     })
     .join("\n");
   return `<table class="statement">
-<thead><tr>${referenceHeadingHtml}<th class="label"></th>${noteHeadingHtml}${headings}</tr><tr>${referenceBlankHtml}<th class="label"></th>${notes ? '<th class="note"></th>' : ""}${pounds}</tr></thead>
+<thead><tr>${headings}</tr><tr>${pounds}</tr></thead>
 <tbody>
 ${body}
 </tbody>

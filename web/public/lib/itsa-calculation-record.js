@@ -183,6 +183,7 @@ function figureCell(value, kind, valueId) {
 function rowsTable(taxYear, rows) {
   return recordTable({
     columns: [nonEmptyText(taxYear) || siteText("widget.field-amount", "Amount")],
+    blankHeadingsAsCells: true,
     rows: rows.map((row) => ({
       label: String(row.label ?? ""),
       style: row.total ? "total" : undefined,
