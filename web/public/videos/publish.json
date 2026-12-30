@@ -13,11 +13,11 @@
       "catalogueActivity": "vat-obligations",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 39522620280,
+      "pipelineVersion": 13,
+      "sourceRun": 52689092679,
       "sourceArtifact": "video-view-obligations-prod",
-      "videoFile": "/Users/antony/projects/diy-accounting-limited/diya-submit/target/videos-sq1i/view-obligations.mp4",
-      "captionFile": "/Users/antony/projects/diy-accounting-limited/diya-submit/target/videos-sq1i/view-obligations.vtt",
+      "videoFile": "target/videos/video-view-obligations-prod/view-obligations.mp4",
+      "captionFile": "target/videos/video-view-obligations-prod/view-obligations.vtt",
       "title": "View your VAT obligations online, Making Tax Digital for VAT | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/view-obligations\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows asking HMRC which VAT periods are due on a VAT registration number. It's a real recording of the live product, not a mockup or a design draft. The HMRC sign-in and access step is shown in full at {{video:hmrc-authorise}}. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "localizations": {
@@ -49,7 +49,7 @@
       "landingPath": "/hmrc/vat/vatObligations.html",
       "tags": ["DIY Accounting", "VAT obligations", "MTD VAT", "VAT return due date", "HMRC", "Making Tax Digital"],
       "categoryId": "27",
-      "videoId": "7q3RYfGMXIQ",
+      "videoId": "_1PS3S6Wlgg",
       "walkthrough": [
         {
           "scene": "obligations-form",
@@ -61,9 +61,9 @@
           "thumb": "videos/view-obligations/obligations-form-0-thumb.webp",
           "full": "videos/view-obligations/obligations-form-0.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 502,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 1046
         },
         {
           "scene": "obligations-form",
@@ -72,12 +72,9 @@
           "caption": "You are already signed in. See the full sign-in walkthrough in our sign-in video.",
           "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first.",
           "startSeconds": 5,
-          "thumb": "videos/view-obligations/obligations-form-1-thumb.webp",
-          "full": "videos/view-obligations/obligations-form-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
+          "full": "videos/view-obligations/obligations-form-0.webp",
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 1046
         },
         {
           "scene": "obligations-form",
@@ -85,9 +82,9 @@
           "headline": "Open VAT Obligations",
           "caption": "Open VAT Obligations to ask HMRC what is due.",
           "instruction": "Choose VAT Obligations (HMRC) on the Activities page.",
-          "startSeconds": 12,
-          "thumb": "videos/view-obligations/obligations-form-2-thumb.webp",
-          "full": "videos/view-obligations/obligations-form-2.webp",
+          "startSeconds": 16,
+          "thumb": "videos/view-obligations/obligations-form-3-thumb.webp",
+          "full": "videos/view-obligations/obligations-form-3.webp",
           "thumbWidth": 480,
           "thumbHeight": 518,
           "fullWidth": 1000,
@@ -99,9 +96,9 @@
           "headline": "Enter your VAT number",
           "caption": "Type the VAT registration number.",
           "instruction": "Enter your VAT registration number.",
-          "startSeconds": 20,
-          "thumb": "videos/view-obligations/obligations-form-4-thumb.webp",
-          "full": "videos/view-obligations/obligations-form-4.webp",
+          "startSeconds": 25,
+          "thumb": "videos/view-obligations/obligations-form-5-thumb.webp",
+          "full": "videos/view-obligations/obligations-form-5.webp",
           "thumbWidth": 480,
           "thumbHeight": 518,
           "fullWidth": 1000,
@@ -113,9 +110,9 @@
           "headline": "Choose the start date",
           "caption": "Then the stretch of time to look at.",
           "instruction": "Enter a From date and a To date to search between; both are optional.",
-          "startSeconds": 26,
-          "thumb": "videos/view-obligations/obligations-form-5-thumb.webp",
-          "full": "videos/view-obligations/obligations-form-5.webp",
+          "startSeconds": 31,
+          "thumb": "videos/view-obligations/obligations-form-6-thumb.webp",
+          "full": "videos/view-obligations/obligations-form-6.webp",
           "thumbWidth": 480,
           "thumbHeight": 518,
           "fullWidth": 1000,
@@ -127,26 +124,26 @@
           "headline": "Ask HMRC for access",
           "caption": "The first request sends you to HMRC to grant access.",
           "instruction": "Choose Retrieve obligations; the first request sends you to HMRC to give permission.",
-          "startSeconds": 35,
-          "thumb": "videos/view-obligations/obligations-form-8-thumb.webp",
-          "full": "videos/view-obligations/obligations-form-8.webp",
+          "startSeconds": 39,
+          "thumb": "videos/view-obligations/obligations-form-9-thumb.webp",
+          "full": "videos/view-obligations/obligations-form-9.webp",
           "thumbWidth": 480,
-          "thumbHeight": 290,
-          "fullWidth": 1000,
-          "fullHeight": 606
+          "thumbHeight": 194,
+          "fullWidth": 1600,
+          "fullHeight": 646
         },
         {
           "scene": "results",
           "headline": "The answer",
           "caption": "HMRC answers with the periods it is expecting. Each row is a period, its due date and its status.",
           "instruction": "Read each period's due date and status in the obligations table.",
-          "startSeconds": 43,
+          "startSeconds": 49,
           "thumb": "videos/view-obligations/results-thumb.webp",
           "full": "videos/view-obligations/results.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 378,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 790
         }
       ]
     },
@@ -1534,8 +1531,8 @@
       "catalogueActivity": "vat-liabilities",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 48148565497,
+      "pipelineVersion": 13,
+      "sourceRun": 52692478096,
       "sourceArtifact": "video-view-liabilities-prod",
       "videoFile": "target/videos/video-view-liabilities-prod/view-liabilities.mp4",
       "captionFile": "target/videos/video-view-liabilities-prod/view-liabilities.vtt",
@@ -1570,7 +1567,7 @@
       "landingPath": "/hmrc/vat/vatLiabilities.html",
       "tags": ["DIY Accounting", "VAT owed", "VAT liabilities", "MTD VAT", "HMRC"],
       "categoryId": "27",
-      "videoId": "bYOSjVN-0_w",
+      "videoId": "y0hxrJ3YIlY",
       "walkthrough": [
         {
           "scene": "liabilities-form",
@@ -1582,9 +1579,9 @@
           "thumb": "videos/view-liabilities/liabilities-form-0-thumb.webp",
           "full": "videos/view-liabilities/liabilities-form-0.webp",
           "thumbWidth": 480,
-          "thumbHeight": 514,
+          "thumbHeight": 502,
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1046
         },
         {
           "scene": "liabilities-form",
@@ -1595,7 +1592,7 @@
           "startSeconds": 5,
           "full": "videos/view-liabilities/liabilities-form-0.webp",
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1046
         },
         {
           "scene": "liabilities-form",
@@ -1603,9 +1600,9 @@
           "headline": "Open VAT Liabilities",
           "caption": "Open VAT Liabilities to ask what is outstanding.",
           "instruction": "Choose VAT Liabilities (HMRC) on the Activities page.",
-          "startSeconds": 12,
-          "thumb": "videos/view-liabilities/liabilities-form-2-thumb.webp",
-          "full": "videos/view-liabilities/liabilities-form-2.webp",
+          "startSeconds": 17,
+          "thumb": "videos/view-liabilities/liabilities-form-3-thumb.webp",
+          "full": "videos/view-liabilities/liabilities-form-3.webp",
           "thumbWidth": 480,
           "thumbHeight": 448,
           "fullWidth": 1000,
@@ -1617,9 +1614,9 @@
           "headline": "Enter your VAT number",
           "caption": "Type the VAT registration number.",
           "instruction": "Enter your VAT registration number.",
-          "startSeconds": 20,
-          "thumb": "videos/view-liabilities/liabilities-form-4-thumb.webp",
-          "full": "videos/view-liabilities/liabilities-form-4.webp",
+          "startSeconds": 26,
+          "thumb": "videos/view-liabilities/liabilities-form-5-thumb.webp",
+          "full": "videos/view-liabilities/liabilities-form-5.webp",
           "thumbWidth": 480,
           "thumbHeight": 448,
           "fullWidth": 1000,
@@ -1631,9 +1628,9 @@
           "headline": "Choose the start date",
           "caption": "Then the stretch of time to check.",
           "instruction": "Enter a From date and a To date to check between.",
-          "startSeconds": 25,
-          "thumb": "videos/view-liabilities/liabilities-form-5-thumb.webp",
-          "full": "videos/view-liabilities/liabilities-form-5.webp",
+          "startSeconds": 32,
+          "thumb": "videos/view-liabilities/liabilities-form-6-thumb.webp",
+          "full": "videos/view-liabilities/liabilities-form-6.webp",
           "thumbWidth": 480,
           "thumbHeight": 448,
           "fullWidth": 1000,
@@ -1645,20 +1642,20 @@
           "headline": "Ask HMRC for access",
           "caption": "The first request sends you to HMRC to grant access.",
           "instruction": "Choose Retrieve liabilities; the first request sends you to HMRC to give permission.",
-          "startSeconds": 33,
-          "thumb": "videos/view-liabilities/liabilities-form-9-thumb.webp",
-          "full": "videos/view-liabilities/liabilities-form-9.webp",
+          "startSeconds": 40,
+          "thumb": "videos/view-liabilities/liabilities-form-10-thumb.webp",
+          "full": "videos/view-liabilities/liabilities-form-10.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "thumbHeight": 194,
+          "fullWidth": 1600,
+          "fullHeight": 646
         },
         {
           "scene": "results",
           "headline": "The answer",
           "caption": "HMRC answers with whatever it currently has on file. Any outstanding VAT shows here, with its due date.",
           "instruction": "Read each outstanding amount and its due date in the liabilities table.",
-          "startSeconds": 42,
+          "startSeconds": 50,
           "thumb": "videos/view-liabilities/results-thumb.webp",
           "full": "videos/view-liabilities/results.webp",
           "thumbWidth": 480,
@@ -1673,8 +1670,8 @@
       "catalogueActivity": "vat-payments",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 48149738385,
+      "pipelineVersion": 13,
+      "sourceRun": 52693611758,
       "sourceArtifact": "video-view-payments-prod",
       "videoFile": "target/videos/video-view-payments-prod/view-payments.mp4",
       "captionFile": "target/videos/video-view-payments-prod/view-payments.vtt",
@@ -1709,7 +1706,7 @@
       "landingPath": "/hmrc/vat/vatPayments.html",
       "tags": ["DIY Accounting", "VAT payments", "HMRC payments", "MTD VAT", "HMRC"],
       "categoryId": "27",
-      "videoId": "a1aFH2IA8qY",
+      "videoId": "ED73I5Z6yI8",
       "walkthrough": [
         {
           "scene": "payments-form",
@@ -1721,9 +1718,9 @@
           "thumb": "videos/view-payments/payments-form-0-thumb.webp",
           "full": "videos/view-payments/payments-form-0.webp",
           "thumbWidth": 480,
-          "thumbHeight": 514,
+          "thumbHeight": 502,
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1046
         },
         {
           "scene": "payments-form",
@@ -1731,10 +1728,10 @@
           "headline": "Already signed in",
           "caption": "You are already signed in. See the full sign-in walkthrough in our sign-in video.",
           "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first.",
-          "startSeconds": 5,
+          "startSeconds": 6,
           "full": "videos/view-payments/payments-form-0.webp",
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1046
         },
         {
           "scene": "payments-form",
@@ -1742,9 +1739,9 @@
           "headline": "Open VAT Payments",
           "caption": "Open VAT Payments to ask what HMRC has recorded.",
           "instruction": "Choose VAT Payments (HMRC) on the Activities page.",
-          "startSeconds": 12,
-          "thumb": "videos/view-payments/payments-form-2-thumb.webp",
-          "full": "videos/view-payments/payments-form-2.webp",
+          "startSeconds": 17,
+          "thumb": "videos/view-payments/payments-form-3-thumb.webp",
+          "full": "videos/view-payments/payments-form-3.webp",
           "thumbWidth": 480,
           "thumbHeight": 448,
           "fullWidth": 1000,
@@ -1756,9 +1753,9 @@
           "headline": "Enter your VAT number",
           "caption": "Type the VAT registration number.",
           "instruction": "Enter your VAT registration number.",
-          "startSeconds": 20,
-          "thumb": "videos/view-payments/payments-form-4-thumb.webp",
-          "full": "videos/view-payments/payments-form-4.webp",
+          "startSeconds": 26,
+          "thumb": "videos/view-payments/payments-form-5-thumb.webp",
+          "full": "videos/view-payments/payments-form-5.webp",
           "thumbWidth": 480,
           "thumbHeight": 448,
           "fullWidth": 1000,
@@ -1770,9 +1767,9 @@
           "headline": "Choose the start date",
           "caption": "Then the stretch of time to check.",
           "instruction": "Enter a From date and a To date to check between.",
-          "startSeconds": 26,
-          "thumb": "videos/view-payments/payments-form-5-thumb.webp",
-          "full": "videos/view-payments/payments-form-5.webp",
+          "startSeconds": 31,
+          "thumb": "videos/view-payments/payments-form-6-thumb.webp",
+          "full": "videos/view-payments/payments-form-6.webp",
           "thumbWidth": 480,
           "thumbHeight": 448,
           "fullWidth": 1000,
@@ -1784,20 +1781,20 @@
           "headline": "Ask HMRC for access",
           "caption": "The first request sends you to HMRC to grant access.",
           "instruction": "Choose Retrieve payments; the first request sends you to HMRC to give permission.",
-          "startSeconds": 34,
-          "thumb": "videos/view-payments/payments-form-9-thumb.webp",
-          "full": "videos/view-payments/payments-form-9.webp",
+          "startSeconds": 40,
+          "thumb": "videos/view-payments/payments-form-10-thumb.webp",
+          "full": "videos/view-payments/payments-form-10.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "thumbHeight": 194,
+          "fullWidth": 1600,
+          "fullHeight": 646
         },
         {
           "scene": "results",
           "headline": "The answer",
           "caption": "HMRC answers with whatever payments it has on file. Any payment against the account shows here, with its date.",
           "instruction": "Read each payment and its date in the payments table.",
-          "startSeconds": 43,
+          "startSeconds": 49,
           "thumb": "videos/view-payments/results-thumb.webp",
           "full": "videos/view-payments/results.webp",
           "thumbWidth": 480,
@@ -1812,8 +1809,8 @@
       "catalogueActivity": "vat-penalties",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 48150886184,
+      "pipelineVersion": 13,
+      "sourceRun": 52694559952,
       "sourceArtifact": "video-view-penalties-prod",
       "videoFile": "target/videos/video-view-penalties-prod/view-penalties.mp4",
       "captionFile": "target/videos/video-view-penalties-prod/view-penalties.vtt",
@@ -1848,7 +1845,7 @@
       "landingPath": "/hmrc/vat/vatPenalties.html",
       "tags": ["DIY Accounting", "VAT penalty points", "late VAT return", "VAT penalties", "HMRC"],
       "categoryId": "27",
-      "videoId": "E-d4AUHKOXk",
+      "videoId": "_ZtK5IxfeV0",
       "walkthrough": [
         {
           "scene": "penalties-form",
@@ -1860,9 +1857,9 @@
           "thumb": "videos/view-penalties/penalties-form-0-thumb.webp",
           "full": "videos/view-penalties/penalties-form-0.webp",
           "thumbWidth": 480,
-          "thumbHeight": 514,
+          "thumbHeight": 502,
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1046
         },
         {
           "scene": "penalties-form",
@@ -1873,7 +1870,7 @@
           "startSeconds": 6,
           "full": "videos/view-penalties/penalties-form-0.webp",
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1046
         },
         {
           "scene": "penalties-form",
@@ -1881,9 +1878,9 @@
           "headline": "Open VAT Penalties",
           "caption": "Open VAT Penalties to check for penalty points.",
           "instruction": "Choose VAT Penalties (HMRC) on the Activities page.",
-          "startSeconds": 13,
-          "thumb": "videos/view-penalties/penalties-form-2-thumb.webp",
-          "full": "videos/view-penalties/penalties-form-2.webp",
+          "startSeconds": 17,
+          "thumb": "videos/view-penalties/penalties-form-3-thumb.webp",
+          "full": "videos/view-penalties/penalties-form-3.webp",
           "thumbWidth": 480,
           "thumbHeight": 326,
           "fullWidth": 1000,
@@ -1895,9 +1892,9 @@
           "headline": "Enter your VAT number",
           "caption": "Type the VAT registration number. There is no date range to set.",
           "instruction": "Enter your VAT registration number; this page has no dates to set.",
-          "startSeconds": 20,
-          "thumb": "videos/view-penalties/penalties-form-4-thumb.webp",
-          "full": "videos/view-penalties/penalties-form-4.webp",
+          "startSeconds": 26,
+          "thumb": "videos/view-penalties/penalties-form-5-thumb.webp",
+          "full": "videos/view-penalties/penalties-form-5.webp",
           "thumbWidth": 480,
           "thumbHeight": 326,
           "fullWidth": 1000,
@@ -1909,20 +1906,20 @@
           "headline": "Ask HMRC for access",
           "caption": "The first request sends you to HMRC to grant access.",
           "instruction": "Choose Retrieve penalties; the first request sends you to HMRC to give permission.",
-          "startSeconds": 29,
-          "thumb": "videos/view-penalties/penalties-form-7-thumb.webp",
-          "full": "videos/view-penalties/penalties-form-7.webp",
+          "startSeconds": 35,
+          "thumb": "videos/view-penalties/penalties-form-8-thumb.webp",
+          "full": "videos/view-penalties/penalties-form-8.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "thumbHeight": 194,
+          "fullWidth": 1600,
+          "fullHeight": 646
         },
         {
           "scene": "results",
           "headline": "The answer",
           "caption": "HMRC answers for the last 24 months. Any penalty points or charges show here.",
           "instruction": "Read the penalty points and charges that HMRC holds for the last 24 months.",
-          "startSeconds": 37,
+          "startSeconds": 45,
           "thumb": "videos/view-penalties/results-thumb.webp",
           "full": "videos/view-penalties/results.webp",
           "thumbWidth": 480,
@@ -4854,43 +4851,43 @@
       "id": "tour",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": null,
-      "sourceArtifact": null,
-      "videoFile": "target/videos/tour/tour.mp4",
-      "captionFile": "target/videos/tour/tour.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52687953186,
+      "sourceArtifact": "video-tour-prod",
+      "videoFile": "target/videos/video-tour-prod/tour.mp4",
+      "captionFile": "target/videos/video-tour-prod/tour.vtt",
       "title": "A tour of the site | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video is an unauthenticated tour of the site: what it does, how to use it, the bundles that unlock each activity, and where to find help and accessibility information. It's a real recording of the live product, not a mockup or a design draft. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:24 About\n00:45 User guide\n01:11 Help\n01:39 Bundles\n01:59 Accessibility",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video is an unauthenticated tour of the site: what it does, how to use it, the bundles that unlock each activity, and where to find help and accessibility information. It's a real recording of the live product, not a mockup or a design draft. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:28 About\n00:49 User guide\n01:18 Help\n01:45 Bundles\n02:08 Accessibility",
       "landingPath": "/",
       "localizations": {
         "no": {
           "title": "En omvisning på nettstedet | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen er en omvisning på nettstedet uten innlogging: hva det gjør, hvordan du bruker det, pakkene som låser opp hver aktivitet, og hvor du finner hjelp og informasjon om tilgjengelighet. Dette er et ekte opptak av det levende produktet, ikke en mockup eller et designutkast. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:24 Om oss\n00:45 Brukerveiledning\n01:11 Hjelp\n01:39 Pakker\n01:59 Tilgjengelighet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen er en omvisning på nettstedet uten innlogging: hva det gjør, hvordan du bruker det, pakkene som låser opp hver aktivitet, og hvor du finner hjelp og informasjon om tilgjengelighet. Dette er et ekte opptak av det levende produktet, ikke en mockup eller et designutkast. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:28 Om oss\n00:49 Brukerveiledning\n01:18 Hjelp\n01:45 Pakker\n02:08 Tilgjengelighet"
         },
         "nl": {
           "title": "Een rondleiding door de site | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video is een rondleiding door de site zonder in te loggen: wat de site doet, hoe u hem gebruikt, de bundels die elke activiteit ontgrendelen en waar u hulp en toegankelijkheidsinformatie vindt. Het is een echte opname van het live product, geen mockup of ontwerpschets. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:24 Over ons\n00:45 Gebruikershandleiding\n01:11 Help\n01:39 Bundels\n01:59 Toegankelijkheid"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video is een rondleiding door de site zonder in te loggen: wat de site doet, hoe u hem gebruikt, de bundels die elke activiteit ontgrendelen en waar u hulp en toegankelijkheidsinformatie vindt. Het is een echte opname van het live product, geen mockup of ontwerpschets. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:28 Over ons\n00:49 Gebruikershandleiding\n01:18 Help\n01:45 Bundels\n02:08 Toegankelijkheid"
         },
         "es": {
           "title": "Un recorrido por el sitio | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo es un recorrido por el sitio sin iniciar sesión: qué hace, cómo usarlo, los paquetes que desbloquean cada actividad y dónde encontrar ayuda e información de accesibilidad. Es una grabación real del producto en vivo, no una maqueta ni un borrador de diseño. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:24 Acerca de\n00:45 Guía de usuario\n01:11 Ayuda\n01:39 Paquetes\n01:59 Accesibilidad"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo es un recorrido por el sitio sin iniciar sesión: qué hace, cómo usarlo, los paquetes que desbloquean cada actividad y dónde encontrar ayuda e información de accesibilidad. Es una grabación real del producto en vivo, no una maqueta ni un borrador de diseño. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:28 Acerca de\n00:49 Guía de usuario\n01:18 Ayuda\n01:45 Paquetes\n02:08 Accesibilidad"
         },
         "zh-CN": {
           "title": "网站导览 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频是未登录状态下的网站导览：网站的功能、使用方法、解锁各项操作的套餐，以及在哪里找到帮助和无障碍信息。这是线上正式产品的真实录制，不是模型演示或设计草图。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:24 关于\n00:45 用户指南\n01:11 帮助\n01:39 套餐\n01:59 无障碍"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频是未登录状态下的网站导览：网站的功能、使用方法、解锁各项操作的套餐，以及在哪里找到帮助和无障碍信息。这是线上正式产品的真实录制，不是模型演示或设计草图。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:28 关于\n00:49 用户指南\n01:18 帮助\n01:45 套餐\n02:08 无障碍"
         },
         "ur": {
           "title": "سائٹ کا دورہ | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ یہ ویڈیو سائٹ کا ایک ایسا دورہ ہے جس میں سائن اِن نہیں کیا جاتا: سائٹ کیا کرتی ہے، اسے کیسے استعمال کریں، ہر سرگرمی کھولنے والے بنڈل، اور مدد اور رسائی کی معلومات کہاں ملتی ہیں۔ یہ لائیو پروڈکٹ کی اصل ریکارڈنگ ہے، کوئی ماک اپ یا ڈیزائن کا مسودہ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:24 تعارف\n00:45 صارف گائیڈ\n01:11 مدد\n01:39 بنڈلز\n01:59 رسائی"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ یہ ویڈیو سائٹ کا ایک ایسا دورہ ہے جس میں سائن اِن نہیں کیا جاتا: سائٹ کیا کرتی ہے، اسے کیسے استعمال کریں، ہر سرگرمی کھولنے والے بنڈل، اور مدد اور رسائی کی معلومات کہاں ملتی ہیں۔ یہ لائیو پروڈکٹ کی اصل ریکارڈنگ ہے، کوئی ماک اپ یا ڈیزائن کا مسودہ نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:28 تعارف\n00:49 صارف گائیڈ\n01:18 مدد\n01:45 بنڈلز\n02:08 رسائی"
         },
         "sv": {
           "title": "En rundtur på webbplatsen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon är en rundtur på webbplatsen utan inloggning: vad den gör, hur du använder den, paketen som låser upp varje aktivitet och var du hittar hjälp och information om tillgänglighet. Det är en riktig inspelning av den skarpa produkten, inte en mockup eller ett designutkast. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:24 Om oss\n00:45 Användarguide\n01:11 Hjälp\n01:39 Paket\n01:59 Tillgänglighet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/tour\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon är en rundtur på webbplatsen utan inloggning: vad den gör, hur du använder den, paketen som låser upp varje aktivitet och var du hittar hjälp och information om tillgänglighet. Det är en riktig inspelning av den skarpa produkten, inte en mockup eller ett designutkast. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:28 Om oss\n00:49 Användarguide\n01:18 Hjälp\n01:45 Paket\n02:08 Tillgänglighet"
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "tour", "HMRC", "Companies House"],
       "categoryId": "27",
-      "videoId": "tmO_EsHvvFo",
+      "videoId": "VcUMPlvYw9c",
       "walkthrough": [
         {
           "scene": "home",
@@ -4910,65 +4907,91 @@
           "headline": "About",
           "caption": "The info icon is the way in to everything explanatory. Making Tax Digital compliant and recognised by HMRC.",
           "instruction": "Choose the info icon in the header to open the About page.",
-          "startSeconds": 24,
+          "startSeconds": 28,
           "thumb": "videos/tour/about-thumb.webp",
           "full": "videos/tour/about.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 504,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 1050
         },
         {
           "scene": "guide",
           "headline": "User guide",
           "caption": "It also covers obligations, liabilities, payments and penalties. Every submission leaves a receipt you can find again.",
           "instruction": "Choose User Guide, then read the journeys for VAT, liabilities, payments and penalties.",
-          "startSeconds": 45,
+          "startSeconds": 49,
           "thumb": "videos/tour/guide-thumb.webp",
           "full": "videos/tour/guide.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 500,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 1042
         },
         {
           "scene": "help",
           "headline": "Help",
           "caption": "Type a word to filter the questions. If nothing fits, the support form reaches a person.",
           "instruction": "Choose Help & FAQs, enter a word in the search box, then use the support form if no question fits.",
-          "startSeconds": 73,
+          "startSeconds": 76,
           "thumb": "videos/tour/help-thumb.webp",
           "full": "videos/tour/help.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 364,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 760
         },
         {
           "scene": "bundles",
           "headline": "Bundles",
           "caption": "Bundles decide what you can run and how many submissions you get. Got a pass? Redeem it here.",
           "instruction": "Choose Bundles, then enter a pass you have been given on the Bundles page.",
-          "startSeconds": 102,
+          "startSeconds": 105,
           "thumb": "videos/tour/bundles-thumb.webp",
           "full": "videos/tour/bundles.webp",
           "thumbWidth": 480,
-          "thumbHeight": 508,
+          "thumbHeight": 392,
           "fullWidth": 1000,
-          "fullHeight": 1060
+          "fullHeight": 816
         },
         {
           "scene": "accessibility",
           "headline": "Accessibility",
           "caption": "Including what still does not work. Start at submit.diyaccounting.co.uk.",
           "instruction": "Choose accessibility in the footer to read the accessibility statement.",
-          "startSeconds": 120,
+          "startSeconds": 122,
           "thumb": "videos/tour/accessibility-thumb.webp",
           "full": "videos/tour/accessibility.webp",
           "thumbWidth": 480,
           "thumbHeight": 518,
           "fullWidth": 1000,
           "fullHeight": 1080
+        }
+      ],
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Home"
+        },
+        {
+          "startSeconds": 28,
+          "label": "About"
+        },
+        {
+          "startSeconds": 49,
+          "label": "User guide"
+        },
+        {
+          "startSeconds": 78,
+          "label": "Help"
+        },
+        {
+          "startSeconds": 105,
+          "label": "Bundles"
+        },
+        {
+          "startSeconds": 128,
+          "label": "Accessibility"
         }
       ]
     },
