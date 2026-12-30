@@ -915,6 +915,7 @@ async function doSubmitReturn(page, step, ctx) {
   const journey = requireJourney(step, ctx);
   const capturePage = withoutDebugScreenshots(page, ctx.readerViewIgnore);
   const start = Date.now();
+  const pageBeforeFiling = page.url();
 
   await steps.goToHomePageUsingMainNav(capturePage, ctx.stepScreenshotDir);
   await steps.initSubmitVat(capturePage, ctx.stepScreenshotDir);
@@ -936,20 +937,17 @@ async function doSubmitReturn(page, step, ctx) {
 
   await steps.completeVat(capturePage, ctx.baseUrl, null, ctx.stepScreenshotDir);
   await steps.verifyVatSubmission(capturePage, null, ctx.stepScreenshotDir);
-  await disableDeveloperMode(page);
+  await returnWithoutDeveloperMode(page, pageBeforeFiling);
 
   return { waitMs: Date.now() - start, rect: null };
 }
 
-// fillInVat turns developer mode on in sessionStorage so the synthetic obligations option is
-// available, and sessionStorage outlives the scene. Off camera that is fine; the next scene on
-// camera must not show the developer panel and the debug header.
-async function disableDeveloperMode(page) {
-  await page.evaluate(() => {
-    sessionStorage.removeItem("showDeveloperOptions");
-    document.body.classList.remove("developer-mode");
-    window.dispatchEvent(new CustomEvent("developer-mode-changed", { detail: { enabled: false } }));
-  });
+// The next scene opens on the page this action leaves, and a viewer has seen no filing. fillInVat turns
+// developer mode on in sessionStorage, which outlives the scene, and a page already loaded keeps its
+// debug bars and footer links when the flag goes. So the flag goes first and the page then loads afresh.
+async function returnWithoutDeveloperMode(page, url) {
+  await page.evaluate(() => sessionStorage.removeItem("showDeveloperOptions"));
+  await page.goto(url);
 }
 
 // Collabora draws the grid on a canvas, so a cell has no element to locate: the cell cursor's box

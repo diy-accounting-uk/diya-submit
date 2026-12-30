@@ -7,7 +7,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { createRequest, findUser, forgetRequest, parameterName, readRequest } from "../../../scripts/data-subject.js";
 import { deleteUserData } from "../../../scripts/delete-user-data.js";
 import { printErased } from "../../../scripts/erasures-since.js";
-import { exportUserData, parseS3Uri } from "../../../scripts/export-user-data.js";
+import { exportUserData } from "../../../scripts/export-user-data.js";
+import { parseS3Uri } from "../../../scripts/lib/privateBucket.js";
 import { maskInLog } from "../../../scripts/lib/publicLog.js";
 
 const REQUEST = { environmentName: "ci", requestId: "0123456789abcdef" };

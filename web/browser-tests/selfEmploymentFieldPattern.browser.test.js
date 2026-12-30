@@ -32,6 +32,7 @@ const SA103F_NOTES = "https://www.gov.uk/government/publications/self-assessment
 const REAL_MODULES = [
   "lib/field-detail.js",
   "lib/ct600-fields.js",
+  "lib/approval-date-check.js",
   "lib/company-accounts-fields.js",
   "lib/company-tax-loss-fields.js",
   "lib/ct600-refusals.js",

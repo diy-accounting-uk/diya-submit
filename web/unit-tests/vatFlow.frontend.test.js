@@ -185,9 +185,11 @@ describe("VAT Flow Frontend JavaScript", () => {
     new Function("window", "document", formErrorsSource)(window, window.document);
 
     // Execute the page script to define page-specific functions; the books import widget is not under test here,
-    // so its stand-in answers that the boxes filled from a DIYA-GL book for the form's period
+    // so its stand-in heads its card and answers that the boxes filled from a DIYA-GL book for the form's period
     window.booksImport = {
-      mount() {},
+      mount(container) {
+        container.innerHTML = '<h2 id="booksImportHeading"></h2>';
+      },
       restoreVatFill() {},
       vatFillSource: () => ({
         route: "diya-gl-book",

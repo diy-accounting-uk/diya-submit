@@ -2332,10 +2332,10 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### BILL-11 Generate admin passes from CLI or workflow
 
 - **Use when:** an operator needs one or more passes with QR codes, or a scripted equivalent with no QR output.
-- **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. The request id comes from data-subject.js and names the email that may redeem the pass. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
-- **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod> [-f request-id=<id>]`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr]`
+- **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. For prod, and for ci with private-output, the codes, links and QR codes go to generated-passes/<run id>/ of the environment's private exports bucket, which deletes them after 30 days, and the run shows the type and the count. The request id comes from data-subject.js and names the email that may redeem the pass. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
+- **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod> [-f request-id=<id>] [-f private-output=true]`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr] [--to s3://<bucket>/<folder>]`
 - **Entry:** `.github/workflows/generate-pass.yml`; `scripts/generate-pass.js`
-- **Files:** .github/workflows/generate-pass.yml, scripts/generate-pass.js
+- **Files:** .github/workflows/generate-pass.yml, scripts/generate-pass.js, scripts/lib/privateBucket.js, app/unit-tests/generatePassWorkflow.test.js, app/unit-tests/scripts/generatePass.test.js
 - **Keywords:** pass, generate pass, workflow_dispatch, qr code, cli, operator, hmrc sandbox user, cognito test user
 - **Related:** BILL-06, BILL-07, OPS-227
 

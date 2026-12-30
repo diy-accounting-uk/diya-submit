@@ -46,6 +46,7 @@ import {
   repaymentRowNumbers,
   modelProblemOnForm,
 } from "../lib/ct600-fields.js";
+import { todayInLondon } from "../lib/approval-date-check.js";
 import {
   ACCOUNTS_REGIMES,
   ACCOUNTS_REGIME_QUESTION,
@@ -1588,7 +1589,7 @@ function readValues() {
 }
 
 function today() {
-  return new Date().toISOString().slice(0, 10);
+  return todayInLondon(new Date());
 }
 
 // The terms of an advance to a director: a common arrangement while the advance has an amount and

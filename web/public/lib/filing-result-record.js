@@ -251,6 +251,7 @@ export function ctResultCopyHtml({ company, utr, boxes, computation, losses, out
   const table = recordTable({
     columns: [periodEnd.slice(0, 4) || siteText("ch.ct.record-period-column", "Period")],
     referenceHeading: siteText("ch.ct.column-box", "Box"),
+    blankHeadingsAsCells: true,
     rows: [
       { label: siteText("ch.ct.record-computation", "Tax computation"), style: "heading" },
       ...computation.map((line) => ({

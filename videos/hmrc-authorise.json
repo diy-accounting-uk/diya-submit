@@ -122,9 +122,9 @@
       "steps": [
         {
           "action": "caption",
-          "text": "Every activity that talks to HMRC starts with one grant of access.",
+          "text": "An activity that talks to HMRC starts with a grant of access.",
           "holdMs": 1200,
-          "headline": "One grant of access",
+          "headline": "Access comes first",
           "keyWord": "access"
         },
         {
@@ -190,11 +190,11 @@
         },
         {
           "action": "hmrcAuthorise",
-          "caption": "Sign in to HMRC and say yes once. Later requests reuse that access.",
+          "caption": "Sign in to HMRC and say yes. Other VAT views in this tab use that access.",
           "headline": "Grant HMRC access",
           "keyWord": "Grant",
           "timeoutMs": 60000,
-          "instruction": "Choose Retrieve obligations, then sign in to HMRC and give permission once; later requests reuse that permission."
+          "instruction": "Choose Retrieve obligations, then sign in to HMRC and give permission; the other VAT views in this tab use it."
         },
         {
           "action": "hold",
@@ -228,11 +228,11 @@
         {
           "action": "point",
           "target": "#obligationsTable",
-          "caption": "Every other activity now runs without asking again.",
-          "headline": "No second request",
-          "keyWord": "second",
+          "caption": "Here are your periods. HMRC asks again before a return is sent.",
+          "headline": "Your VAT periods",
+          "keyWord": "periods",
           "dwellMs": 600,
-          "instruction": "Read the obligations table that HMRC returns straight away, with no second sign-in."
+          "instruction": "Read the obligations table that HMRC returns straight away; HMRC asks again before a return is sent."
         },
         {
           "action": "hold",

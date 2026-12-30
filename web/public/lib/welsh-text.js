@@ -5216,7 +5216,7 @@ window.WELSH_TEXT = {
   "itsa.record-explain-breakdown":
     "Mae Treth Incwm ac Yswiriant Gwladol yn cael eu dangos ar eu llinellau eu hunain. Treth a ddidynnwyd eisoes yw treth yr ydych chi neu eraill eisoes wedi’i thalu ar yr incwm hwn.",
   "itsa.record-explain-businesses":
-    "Mae un golofn ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.",
+    "Mae un tabl ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.",
   "itsa.record-explain-carry-back":
     "Dyma’r symiau y mae’ch hawliad i gario’n ôl yn gostwng y dreth sy’n ddyledus ar gyfer y flwyddyn gynharach hon. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-carry-back-deleted":
@@ -5767,10 +5767,93 @@ window.WELSH_TEXT = {
   "spreadsheets.delete-named": "Dileu {name} o’r rhestr",
   "spreadsheets.download-again": "Lawrlwytho",
   "spreadsheets.generate-again": "Cynhyrchu eto",
+  "spreadsheets.generate.asking": "Wrthi’n gofyn i Dŷ’r Cwmnïau drwy DIY Accounting Submit...",
+  "spreadsheets.generate.building": "Wrthi’n adeiladu’r pecyn...",
+  "spreadsheets.generate.choose-donation": "Dewiswch swm i’w roi. Ar ôl Stripe, mae’r dudalen hon yn adeiladu’r pecyn i chi ei lawrlwytho.",
+  "spreadsheets.generate.contents-accounts-pdf":
+    "Dim mantolen agoriadol. PDF yw’r cyfrifon diwethaf a ffeiliwyd, ar gyfer y flwyddyn a ddaeth i ben {date}, ac nid yw’n cynnwys ffigurau y gall y dudalen hon eu darllen.",
+  "spreadsheets.generate.contents-accounts-unreadable":
+    "Dim mantolen agoriadol. Nid oedd modd darllen y cyfrifon diwethaf a ffeiliwyd: {reason}",
+  "spreadsheets.generate.contents-company": "Enw, rhif a swyddfa gofrestredig y cwmni, gan Dŷ’r Cwmnïau.",
+  "spreadsheets.generate.contents-heading": "Beth sydd yn y pecyn",
+  "spreadsheets.generate.contents-members":
+    "Cofrestr aelodau: chi sydd i’w llenwi. Nid yw data cyhoeddus Tŷ’r Cwmnïau yn rhestru cyfranddalwyr.",
+  "spreadsheets.generate.contents-no-accounts": "Dim mantolen agoriadol. Nid oes gan Dŷ’r Cwmnïau ffigurau cyfrifon ar gyfer y cwmni hwn.",
+  "spreadsheets.generate.contents-no-officers":
+    "Cyfarwyddwyr ac ysgrifennydd: dim un ar y gofrestr, felly nid yw Companysecretary.xlsx yn enwi neb.",
+  "spreadsheets.generate.contents-officers": "Cyfarwyddwyr ac ysgrifennydd: {count}, yn Companysecretary.xlsx.",
+  "spreadsheets.generate.contents-opening-balance":
+    "Mantolen agoriadol ar y ddalen OpenAccounts, o’r cyfrifon a ffeiliwyd ar gyfer y flwyddyn a ddaeth i ben {date}.",
+  "spreadsheets.generate.differences-heading": "Gwiriwch y rhain cyn dibynnu ar y pecyn",
+  "spreadsheets.generate.download": "Lawrlwytho {package}",
+  "spreadsheets.generate.download-again": "Lawrlwytho eto",
+  "spreadsheets.generate.failure-accounts-too-large":
+    "Mae cyfrifon diwethaf y cwmni hwn a ffeiliwyd yn rhy fawr i’r dudalen hon eu darllen. Lawrlwythwch y pecyn ar gyfer diwedd y flwyddyn o’r rhestr yn lle hynny.",
+  "spreadsheets.generate.failure-build":
+    "Nid oedd modd adeiladu’r pecyn o’r hyn sydd gan Dŷ’r Cwmnïau. Gallwch lawrlwytho pecyn o’r rhestr o hyd.",
+  "spreadsheets.generate.failure-busy":
+    "Mae Tŷ’r Cwmnïau yn brysur. Rhowch gynnig arall arni ymhen ychydig funudau. Gallwch lawrlwytho pecyn o’r rhestr o hyd.",
+  "spreadsheets.generate.failure-not-found": "Nid oes gan Dŷ’r Cwmnïau gwmni â’r rhif hwnnw.",
+  "spreadsheets.generate.failure-unavailable": "Nid yw’r adeiladwr pecynnau ar gael nawr. Gallwch lawrlwytho pecyn o’r rhestr o hyd.",
+  "spreadsheets.generate.filled-in": "Eich taenlenni {package}, wedi’u llenwi o’r hyn sydd gan Dŷ’r Cwmnïau.",
+  "spreadsheets.generate.generate": "Cynhyrchu",
+  "spreadsheets.generate.generate-company": "Cynhyrchu taenlenni {package} gyda rhodd ddewisol",
+  "spreadsheets.generate.generating": "Wrthi’n cynhyrchu taenlenni {package}",
+  "spreadsheets.generate.loading-builder": "Wrthi’n llwytho’r adeiladwr pecynnau (tua {size}, unwaith)...",
+  "spreadsheets.generate.not-twelve-months":
+    "Ni chaiff pecyn ei adeiladu ar gyfer y cyfnod {start} hyd at {end}. Mae pecyn yn cynnwys deuddeg dalen fisol, blwyddyn o gyflogres a blwyddyn o gyfraddau treth, felly mae angen deuddeg mis cyfan arno, o’r cyntaf o’r mis. Dewiswch ddiwedd blwyddyn o’r rhestr i gael pecyn o ddeuddeg mis, neu agorwch lyfr ar gyfer y cyfnod hwn yn DIYA-GL.",
+  "spreadsheets.generate.open-book-link": "Agor llyfr DIYA-GL ar gyfer y cyfnod hwn ar DIY Accounting Submit",
+  "spreadsheets.generate.prompt":
+    "Cynhyrchwch becyn ar gyfer {company}, y flwyddyn a ddaeth i ben {date}, wedi’i lenwi o’r hyn sydd gan Dŷ’r Cwmnïau. Mae’r dudalen yn llwytho’r adeiladwr pecynnau (tua {size}) pan fydd yn adeiladu’r pecyn.",
+  "spreadsheets.generate.ready": "Mae’r pecyn yn barod.",
+  "spreadsheets.generate.skip-donation": "Lawrlwytho heb roi rhodd",
   "spreadsheets.generated-name": "Pecyn cwmni ar gyfer {number}, y flwyddyn a ddaeth i ben {date}",
+  "spreadsheets.linked-note.panel-image":
+    "Panel Workbook Links Excel: The linked workbook is open and will refresh automatically (mae’r gweithlyfr cysylltiedig ar agor a bydd yn adnewyddu’n awtomatig).",
+  "spreadsheets.linked-note.unzip-and-open":
+    "Mae’r pecyn hwn yn sawl gweithlyfr sy’n darllen ffigurau o’i gilydd. Dadsipiwch y pecyn cyfan i un ffolder ac agorwch bob gweithlyfr. Os yw Excel yn dangos Unable to refresh (methu adnewyddu), dewiswch Refresh all (adnewyddu popeth).",
+  "spreadsheets.linked-note.why-link": "Pam mae angen i’r gweithlyfrau fod ar agor gyda’i gilydd (yn Saesneg)",
   "spreadsheets.list-not-changed": "Nid oedd modd darllen na newid y rhestr lawrlwythiadau. Rhowch gynnig arall arni.",
   "spreadsheets.lookup-failed": "Nid oedd modd llwytho’r chwilio am gwmni. Gallwch ddewis diwedd blwyddyn o’r rhestr o hyd.",
+  "spreadsheets.lookup.choose-period": "Dewiswch gyfnod i ddewis ei ddiwedd blwyddyn.",
+  "spreadsheets.lookup.computed-period": "Wedi’i gyfrifo fel y deuddeg mis ar ôl y cyfnod blaenorol",
+  "spreadsheets.lookup.failure-busy":
+    "Mae Tŷ’r Cwmnïau yn brysur. Rhowch gynnig arall arni ymhen ychydig funudau. Gallwch ddewis diwedd blwyddyn o’r rhestr o hyd.",
+  "spreadsheets.lookup.failure-unavailable": "Nid yw’r chwilio am gwmni ar gael nawr. Gallwch ddewis diwedd blwyddyn o’r rhestr o hyd.",
+  "spreadsheets.lookup.looking-up": "Wrthi’n chwilio am {company}...",
+  "spreadsheets.lookup.match-count-many": "Mae {count} cwmni yn cyfateb. Dewiswch un.",
+  "spreadsheets.lookup.match-count-one": "Mae {count} cwmni yn cyfateb. Dewiswch un.",
+  "spreadsheets.lookup.matches-label": "Cwmnïau sy’n cyfateb",
+  "spreadsheets.lookup.no-match": "Nid oes cwmni sy’n cyfateb i’r enw neu’r rhif hwnnw.",
+  "spreadsheets.lookup.no-unfiled-period":
+    "Nid oes gan Dŷ’r Cwmnïau gyfnod cyfrifon heb ei ffeilio ar gyfer {company}. Dewiswch ddiwedd blwyddyn o’r rhestr.",
+  "spreadsheets.lookup.overdue": "Yn hwyr",
+  "spreadsheets.lookup.periods-label": "Cyfnodau â chyfrifon heb eu ffeilio eto",
+  "spreadsheets.lookup.populate": "Llenwi â data Tŷ’r Cwmnïau",
+  "spreadsheets.lookup.populate-no-package": "Llenwi â data Tŷ’r Cwmnïau, dim pecyn parod",
+  "spreadsheets.lookup.query-too-short": "Teipiwch o leiaf {count} nod o enw neu rif y cwmni.",
+  "spreadsheets.lookup.searching": "Wrthi’n chwilio...",
+  "spreadsheets.lookup.year-end-no-package":
+    "Diwedd blwyddyn {date}. Dim pecyn parod ar gyfer y diwedd blwyddyn hwn. Mae Cynhyrchu yn llenwi un â data Tŷ’r Cwmnïau.",
+  "spreadsheets.lookup.year-end-selected":
+    "Diwedd blwyddyn {date}. Wedi’i ddewis yn y rhestr o ddiweddau blwyddyn. Mae Cynhyrchu yn llenwi pecyn â data Tŷ’r Cwmnïau.",
   "spreadsheets.needs-resident-pro": "Mae angen Resident Pro i lawrlwytho taenlenni yma.",
+  "spreadsheets.register.month-april": "Ebrill",
+  "spreadsheets.register.month-august": "Awst",
+  "spreadsheets.register.month-december": "Rhagfyr",
+  "spreadsheets.register.month-february": "Chwefror",
+  "spreadsheets.register.month-january": "Ionawr",
+  "spreadsheets.register.month-july": "Gorffennaf",
+  "spreadsheets.register.month-june": "Mehefin",
+  "spreadsheets.register.month-march": "Mawrth",
+  "spreadsheets.register.month-may": "Mai",
+  "spreadsheets.register.month-november": "Tachwedd",
+  "spreadsheets.register.month-october": "Hydref",
+  "spreadsheets.register.month-september": "Medi",
+  "spreadsheets.register.period": "{start} hyd at {end}",
+  "spreadsheets.register.period-due": "{start} hyd at {end}, dyddiad cau’r cyfrifon {due}",
+  "spreadsheets.register.period-ending": "Cyfnod sy’n dod i ben ar {end}",
+  "spreadsheets.register.period-ending-due": "Cyfnod sy’n dod i ben ar {end}, dyddiad cau’r cyfrifon {due}",
   "std.accountants-icaew": "Geiriad llunio ICAEW",
   "std.accountants-instructions": "O’ch cyfarwyddiadau",
   "std.advance-fixed-rate": "Llog ar gyfradd sefydlog",

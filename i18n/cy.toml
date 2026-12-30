@@ -3097,10 +3097,6 @@ cy = '''Punnoedd cyfan, o’ch cofnodion.'''
 hash = "f627c18f9f71"
 cy = '''Punnoedd cyfan, o’ch cofnodion. Fel arfer 0 ers Brexit.'''
 
-[strings."vat-submit.your-diy-accounting-spreadsheet-0fc466"]
-hash = "0fc46619f7ba"
-cy = '''Eich taenlen DIY Accounting'''
-
 [strings."vat-submit.no-spreadsheet-enter-this-quarter-s-83e78f"]
 hash = "83e78f107d89"
 cy = '''Dim taenlen? Rhowch ffigurau’r chwarter hwn yn yr adran Cyfrifyddu'''
@@ -6184,8 +6180,8 @@ hash = "b05a56079d3f"
 cy = '''Mae lwfansau a didyniadau yn lleihau’r incwm y mae CThEF yn ei drethu. Dewisodd CThEF y llinellau hyn o’r ffigurau yr ydych chi ac eraill wedi’u hanfon. Mae llinell doriad yn golygu na roddodd CThEF ffigur.'''
 
 [strings."itsa.record-explain-businesses"]
-hash = "2bec3244dd84"
-cy = '''Mae un golofn ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.'''
+hash = "7712b728c484"
+cy = '''Mae un tabl ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.'''
 
 [strings."itsa.income-tax-calculation"]
 hash = "1a9901c4adbb"
@@ -21153,10 +21149,6 @@ cy = '''Mae pob pris mewn punnoedd sterling.'''
 [strings."terms.tokens-a039df"]
 hash = "a039dfb9628b"
 cy = '''Credydau (tokens)'''
-
-[strings."terms.a-token-pays-for-one-filing-1674b5"]
-hash = "1674b5fb9974"
-cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol neu ddatganiad terfynol Hunanasesiad, ffeilio gyda Thŷ’r Cwmnïau a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
 
 [strings."terms.creating-a-digital-or-physical-pass-48c465"]
 hash = "48c465576ee6"
@@ -40977,10 +40969,6 @@ cy = '''Eich un tocyn'''
 [strings."itsa-uk-annual.hmrc-s-retrieve-defaults-to-not-09cdd7"]
 hash = "09cdd7095dd1"
 cy = '''Mae adalw CThEF yn ateb ‘heb ei ganfod’ yn ddiofyn, felly mae’r dudalen hon yn anfon un ar gyfer pob dewis ac eithrio Not Found.'''
-[strings."terms.last-updated-26-december-2026-7e58c8"]
-hash = "7e58c8e849d8"
-cy = '''Diweddarwyd ddiwethaf: 26 Rhagfyr 2026'''
-
 [strings."terms.file-accounts-and-confirmation-statements-to-a4efdc"]
 hash = "a4efdc25e841"
 cy = '''Ffeilio cyfrifon a datganiadau cadarnhau gyda Thŷ’r Cwmnïau, a Ffurflenni Treth y Cwmni gyda CThEF. 100 credyd y mis.'''
@@ -41816,3 +41804,279 @@ cy = '''Dyluniadau i’w hargraffu'''
 [strings."bundles.pass-print-qr"]
 hash = "6f772921166b"
 cy = '''Cod QR i’w argraffu'''
+
+[strings."spreadsheets.register.month-january"]
+hash = "37082e68df85"
+cy = '''Ionawr'''
+
+[strings."spreadsheets.register.month-february"]
+hash = "c877c6ff405e"
+cy = '''Chwefror'''
+
+[strings."spreadsheets.register.month-march"]
+hash = "9d95a2cf0d71"
+cy = '''Mawrth'''
+
+[strings."spreadsheets.register.month-april"]
+hash = "4afe6ea150d5"
+cy = '''Ebrill'''
+
+[strings."spreadsheets.register.month-may"]
+hash = "8c78fe5b9936"
+cy = '''Mai'''
+
+[strings."spreadsheets.register.month-june"]
+hash = "d5808c0e0a47"
+cy = '''Mehefin'''
+
+[strings."spreadsheets.register.month-july"]
+hash = "e9cf7a1ca4a7"
+cy = '''Gorffennaf'''
+
+[strings."spreadsheets.register.month-august"]
+hash = "a66d8970e569"
+cy = '''Awst'''
+
+[strings."spreadsheets.register.month-september"]
+hash = "cd559ea0abca"
+cy = '''Medi'''
+
+[strings."spreadsheets.register.month-october"]
+hash = "fdd791787b64"
+cy = '''Hydref'''
+
+[strings."spreadsheets.register.month-november"]
+hash = "9de6fe1d7265"
+cy = '''Tachwedd'''
+
+[strings."spreadsheets.register.month-december"]
+hash = "8fb204ca4609"
+cy = '''Rhagfyr'''
+
+[strings."spreadsheets.register.period-due"]
+hash = "b3ec741b5cdf"
+cy = '''{start} hyd at {end}, dyddiad cau’r cyfrifon {due}'''
+
+[strings."spreadsheets.register.period"]
+hash = "c72e51fdcb01"
+cy = '''{start} hyd at {end}'''
+
+[strings."spreadsheets.register.period-ending-due"]
+hash = "e905f0429978"
+cy = '''Cyfnod sy’n dod i ben ar {end}, dyddiad cau’r cyfrifon {due}'''
+
+[strings."spreadsheets.register.period-ending"]
+hash = "4ace6c0eaed1"
+cy = '''Cyfnod sy’n dod i ben ar {end}'''
+
+[strings."spreadsheets.lookup.failure-busy"]
+hash = "2ba3f732ad55"
+cy = '''Mae Tŷ’r Cwmnïau yn brysur. Rhowch gynnig arall arni ymhen ychydig funudau. Gallwch ddewis diwedd blwyddyn o’r rhestr o hyd.'''
+
+[strings."spreadsheets.lookup.failure-unavailable"]
+hash = "4004820ed106"
+cy = '''Nid yw’r chwilio am gwmni ar gael nawr. Gallwch ddewis diwedd blwyddyn o’r rhestr o hyd.'''
+
+[strings."spreadsheets.lookup.no-unfiled-period"]
+hash = "76141039fad1"
+cy = '''Nid oes gan Dŷ’r Cwmnïau gyfnod cyfrifon heb ei ffeilio ar gyfer {company}. Dewiswch ddiwedd blwyddyn o’r rhestr.'''
+
+[strings."spreadsheets.lookup.periods-label"]
+hash = "dc42ba426408"
+cy = '''Cyfnodau â chyfrifon heb eu ffeilio eto'''
+
+[strings."spreadsheets.lookup.overdue"]
+hash = "d660945bc299"
+cy = '''Yn hwyr'''
+
+[strings."spreadsheets.lookup.computed-period"]
+hash = "98ca98bfcbc4"
+cy = '''Wedi’i gyfrifo fel y deuddeg mis ar ôl y cyfnod blaenorol'''
+
+[strings."spreadsheets.lookup.populate"]
+hash = "7eb657ea56f0"
+cy = '''Llenwi â data Tŷ’r Cwmnïau'''
+
+[strings."spreadsheets.lookup.populate-no-package"]
+hash = "1dd9cfa0e637"
+cy = '''Llenwi â data Tŷ’r Cwmnïau, dim pecyn parod'''
+
+[strings."spreadsheets.lookup.year-end-selected"]
+hash = "2f908335d2e8"
+cy = '''Diwedd blwyddyn {date}. Wedi’i ddewis yn y rhestr o ddiweddau blwyddyn. Mae Cynhyrchu yn llenwi pecyn â data Tŷ’r Cwmnïau.'''
+
+[strings."spreadsheets.lookup.year-end-no-package"]
+hash = "4d403950b9da"
+cy = '''Diwedd blwyddyn {date}. Dim pecyn parod ar gyfer y diwedd blwyddyn hwn. Mae Cynhyrchu yn llenwi un â data Tŷ’r Cwmnïau.'''
+
+[strings."spreadsheets.lookup.choose-period"]
+hash = "da816333cad5"
+cy = '''Dewiswch gyfnod i ddewis ei ddiwedd blwyddyn.'''
+
+[strings."spreadsheets.lookup.no-match"]
+hash = "8e625d0ddadb"
+cy = '''Nid oes cwmni sy’n cyfateb i’r enw neu’r rhif hwnnw.'''
+
+[strings."spreadsheets.lookup.matches-label"]
+hash = "6e2030bcc0d4"
+cy = '''Cwmnïau sy’n cyfateb'''
+
+[strings."spreadsheets.lookup.looking-up"]
+hash = "c9ba5ce16876"
+cy = '''Wrthi’n chwilio am {company}...'''
+
+[strings."spreadsheets.lookup.match-count-one"]
+hash = "f1d8cfd99297"
+cy = '''Mae {count} cwmni yn cyfateb. Dewiswch un.'''
+
+[strings."spreadsheets.lookup.match-count-many"]
+hash = "5bb9df5869a7"
+cy = '''Mae {count} cwmni yn cyfateb. Dewiswch un.'''
+
+[strings."spreadsheets.lookup.query-too-short"]
+hash = "f988b32c6c9d"
+cy = '''Teipiwch o leiaf {count} nod o enw neu rif y cwmni.'''
+
+[strings."spreadsheets.lookup.searching"]
+hash = "78c9d9f6ace0"
+cy = '''Wrthi’n chwilio...'''
+
+[strings."spreadsheets.linked-note.panel-image"]
+hash = "0498f087d251"
+cy = '''Panel Workbook Links Excel: The linked workbook is open and will refresh automatically (mae’r gweithlyfr cysylltiedig ar agor a bydd yn adnewyddu’n awtomatig).'''
+
+[strings."spreadsheets.linked-note.unzip-and-open"]
+hash = "6b434b846d98"
+cy = '''Mae’r pecyn hwn yn sawl gweithlyfr sy’n darllen ffigurau o’i gilydd. Dadsipiwch y pecyn cyfan i un ffolder ac agorwch bob gweithlyfr. Os yw Excel yn dangos Unable to refresh (methu adnewyddu), dewiswch Refresh all (adnewyddu popeth).'''
+
+[strings."spreadsheets.linked-note.why-link"]
+hash = "c7031a16cb63"
+cy = '''Pam mae angen i’r gweithlyfrau fod ar agor gyda’i gilydd (yn Saesneg)'''
+
+[strings."spreadsheets.generate.failure-not-found"]
+hash = "fbcd60c20287"
+cy = '''Nid oes gan Dŷ’r Cwmnïau gwmni â’r rhif hwnnw.'''
+
+[strings."spreadsheets.generate.failure-accounts-too-large"]
+hash = "49bebac5d92f"
+cy = '''Mae cyfrifon diwethaf y cwmni hwn a ffeiliwyd yn rhy fawr i’r dudalen hon eu darllen. Lawrlwythwch y pecyn ar gyfer diwedd y flwyddyn o’r rhestr yn lle hynny.'''
+
+[strings."spreadsheets.generate.failure-busy"]
+hash = "222680ab7ab8"
+cy = '''Mae Tŷ’r Cwmnïau yn brysur. Rhowch gynnig arall arni ymhen ychydig funudau. Gallwch lawrlwytho pecyn o’r rhestr o hyd.'''
+
+[strings."spreadsheets.generate.failure-unavailable"]
+hash = "b20799a3b756"
+cy = '''Nid yw’r adeiladwr pecynnau ar gael nawr. Gallwch lawrlwytho pecyn o’r rhestr o hyd.'''
+
+[strings."spreadsheets.generate.not-twelve-months"]
+hash = "63bdc84d6529"
+cy = '''Ni chaiff pecyn ei adeiladu ar gyfer y cyfnod {start} hyd at {end}. Mae pecyn yn cynnwys deuddeg dalen fisol, blwyddyn o gyflogres a blwyddyn o gyfraddau treth, felly mae angen deuddeg mis cyfan arno, o’r cyntaf o’r mis. Dewiswch ddiwedd blwyddyn o’r rhestr i gael pecyn o ddeuddeg mis, neu agorwch lyfr ar gyfer y cyfnod hwn yn DIYA-GL.'''
+
+[strings."spreadsheets.generate.asking"]
+hash = "24b10f0a0582"
+cy = '''Wrthi’n gofyn i Dŷ’r Cwmnïau drwy DIY Accounting Submit...'''
+
+[strings."spreadsheets.generate.loading-builder"]
+hash = "7bc600e2cc41"
+cy = '''Wrthi’n llwytho’r adeiladwr pecynnau (tua {size}, unwaith)...'''
+
+[strings."spreadsheets.generate.building"]
+hash = "87f26b41469d"
+cy = '''Wrthi’n adeiladu’r pecyn...'''
+
+[strings."spreadsheets.generate.failure-build"]
+hash = "86237ff503bf"
+cy = '''Nid oedd modd adeiladu’r pecyn o’r hyn sydd gan Dŷ’r Cwmnïau. Gallwch lawrlwytho pecyn o’r rhestr o hyd.'''
+
+[strings."spreadsheets.generate.contents-company"]
+hash = "3466a68f65f0"
+cy = '''Enw, rhif a swyddfa gofrestredig y cwmni, gan Dŷ’r Cwmnïau.'''
+
+[strings."spreadsheets.generate.contents-officers"]
+hash = "ebf2f02ea866"
+cy = '''Cyfarwyddwyr ac ysgrifennydd: {count}, yn Companysecretary.xlsx.'''
+
+[strings."spreadsheets.generate.contents-no-officers"]
+hash = "d43ba37a85c1"
+cy = '''Cyfarwyddwyr ac ysgrifennydd: dim un ar y gofrestr, felly nid yw Companysecretary.xlsx yn enwi neb.'''
+
+[strings."spreadsheets.generate.contents-opening-balance"]
+hash = "02bbda21d173"
+cy = '''Mantolen agoriadol ar y ddalen OpenAccounts, o’r cyfrifon a ffeiliwyd ar gyfer y flwyddyn a ddaeth i ben {date}.'''
+
+[strings."spreadsheets.generate.contents-accounts-unreadable"]
+hash = "89ae0cb80dc0"
+cy = '''Dim mantolen agoriadol. Nid oedd modd darllen y cyfrifon diwethaf a ffeiliwyd: {reason}'''
+
+[strings."spreadsheets.generate.contents-accounts-pdf"]
+hash = "0364955935bd"
+cy = '''Dim mantolen agoriadol. PDF yw’r cyfrifon diwethaf a ffeiliwyd, ar gyfer y flwyddyn a ddaeth i ben {date}, ac nid yw’n cynnwys ffigurau y gall y dudalen hon eu darllen.'''
+
+[strings."spreadsheets.generate.contents-no-accounts"]
+hash = "f8d79656f514"
+cy = '''Dim mantolen agoriadol. Nid oes gan Dŷ’r Cwmnïau ffigurau cyfrifon ar gyfer y cwmni hwn.'''
+
+[strings."spreadsheets.generate.contents-members"]
+hash = "ede4df40d880"
+cy = '''Cofrestr aelodau: chi sydd i’w llenwi. Nid yw data cyhoeddus Tŷ’r Cwmnïau yn rhestru cyfranddalwyr.'''
+
+[strings."spreadsheets.generate.open-book-link"]
+hash = "5d8cb88d69e8"
+cy = '''Agor llyfr DIYA-GL ar gyfer y cyfnod hwn ar DIY Accounting Submit'''
+
+[strings."spreadsheets.generate.choose-donation"]
+hash = "6c3246fc8fb1"
+cy = '''Dewiswch swm i’w roi. Ar ôl Stripe, mae’r dudalen hon yn adeiladu’r pecyn i chi ei lawrlwytho.'''
+
+[strings."spreadsheets.generate.skip-donation"]
+hash = "771fb59ed673"
+cy = '''Lawrlwytho heb roi rhodd'''
+
+[strings."spreadsheets.generate.download-again"]
+hash = "54dde5eafd65"
+cy = '''Lawrlwytho eto'''
+
+[strings."spreadsheets.generate.download"]
+hash = "c47edd782f20"
+cy = '''Lawrlwytho {package}'''
+
+[strings."spreadsheets.generate.contents-heading"]
+hash = "c13634d66b75"
+cy = '''Beth sydd yn y pecyn'''
+
+[strings."spreadsheets.generate.differences-heading"]
+hash = "47c52dadef1b"
+cy = '''Gwiriwch y rhain cyn dibynnu ar y pecyn'''
+
+[strings."spreadsheets.generate.generating"]
+hash = "9716838572ce"
+cy = '''Wrthi’n cynhyrchu taenlenni {package}'''
+
+[strings."spreadsheets.generate.filled-in"]
+hash = "b263752dbc6f"
+cy = '''Eich taenlenni {package}, wedi’u llenwi o’r hyn sydd gan Dŷ’r Cwmnïau.'''
+
+[strings."spreadsheets.generate.ready"]
+hash = "9a08e4e75b6e"
+cy = '''Mae’r pecyn yn barod.'''
+
+[strings."spreadsheets.generate.generate-company"]
+hash = "888aa6cc6f1c"
+cy = '''Cynhyrchu taenlenni {package} gyda rhodd ddewisol'''
+
+[strings."spreadsheets.generate.generate"]
+hash = "49e49bb4401e"
+cy = '''Cynhyrchu'''
+
+[strings."spreadsheets.generate.prompt"]
+hash = "1cb223cff2d6"
+cy = '''Cynhyrchwch becyn ar gyfer {company}, y flwyddyn a ddaeth i ben {date}, wedi’i lenwi o’r hyn sydd gan Dŷ’r Cwmnïau. Mae’r dudalen yn llwytho’r adeiladwr pecynnau (tua {size}) pan fydd yn adeiladu’r pecyn.'''
+
+[strings."terms.a-token-pays-for-one-filing-a04361"]
+hash = "a0436152c98c"
+cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol, addasiad, colled, hawliad neu ddatganiad terfynol Hunanasesiad, ffeilio gyda Thŷ’r Cwmnïau a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
+
+[strings."terms.last-updated-30-december-2026-ca62b2"]
+hash = "ca62b2a92e43"
+cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''

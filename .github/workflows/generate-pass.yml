@@ -3,10 +3,10 @@
 
 # @capability BILL-11 Generate admin passes from CLI or workflow
 # - **Use when:** an operator needs one or more passes with QR codes, or a scripted equivalent with no QR output.
-# - **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. The request id comes from data-subject.js and names the email that may redeem the pass. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
-# - **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod> [-f request-id=<id>]`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr]`
+# - **Does:** The generate-pass.yml workflow reads a pass type's defaults from submit.passes.toml and runs scripts/generate-pass.js with --qr. That script creates passes with QR codes. For prod, and for ci with private-output, the codes, links and QR codes go to generated-passes/<run id>/ of the environment's private exports bucket, which deletes them after 30 days, and the run shows the type and the count. The request id comes from data-subject.js and names the email that may redeem the pass. The workflow can also provision an HMRC sandbox or Cognito test user. Run without --qr, scripts/generate-pass.js is the local CLI.
+# - **Run:** `gh workflow run generate-pass.yml -f pass-type=<type> -f environment=<ci|prod> [-f request-id=<id>] [-f private-output=true]`; `node scripts/generate-pass.js <pass-type> <environment> [--email E] [--max-uses N] [--validity-period P7D] [--quantity N] [--notes T] [--qr] [--to s3://<bucket>/<folder>]`
 # - **Entry:** `.github/workflows/generate-pass.yml`; `scripts/generate-pass.js`
-# - **Files:** .github/workflows/generate-pass.yml, scripts/generate-pass.js
+# - **Files:** .github/workflows/generate-pass.yml, scripts/generate-pass.js, scripts/lib/privateBucket.js, app/unit-tests/generatePassWorkflow.test.js, app/unit-tests/scripts/generatePass.test.js
 # - **Keywords:** pass, generate pass, workflow_dispatch, qr code, cli, operator, hmrc sandbox user, cognito test user
 # - **Related:** BILL-06, BILL-07, OPS-227
 # @end-capability
@@ -60,9 +60,14 @@ on:
         type: number
         default: 1
       notes:
-        description: 'Admin notes for this pass. Anyone can read them in the run: name no person'
+        description: 'Admin notes for this pass. Anyone can read them in a run whose output is not private: name no person'
         required: false
         type: string
+      private-output:
+        description: 'Write the codes to the private bucket and show only the type and the count (always so for prod)'
+        type: boolean
+        required: false
+        default: false
       generate-hmrc-user:
         description: 'Generate HMRC sandbox test user (always uses sandbox API)'
         type: boolean
@@ -103,7 +108,7 @@ on:
         default: '1'
       notes:
         type: string
-        description: 'Admin notes for this pass. Anyone can read them in the run: name no person'
+        description: 'Admin notes for this pass. Anyone can read them in the run: name no person. A pass for prod gets none'
         required: false
       generate-hmrc-user:
         type: boolean
@@ -172,7 +177,7 @@ jobs:
         run: ":"
       - name: "inputs.quantity=[${{ inputs.quantity }}]"
         run: ":"
-      - name: "inputs.notes=[${{ inputs.notes }}]"
+      - name: "inputs.private-output=[${{ inputs.private-output }}]"
         run: ":"
       - name: "inputs.generate-hmrc-user=[${{ inputs.generate-hmrc-user }}]"
         run: ":"
@@ -184,7 +189,14 @@ jobs:
           # environment: workflow_dispatch uses 'environment', workflow_call uses 'environment-name', schedule/push default to 'ci'
           ENV='${{ inputs.environment }}'
           ENV_NAME='${{ inputs.environment-name }}'
-          echo "environment=${ENV:-${ENV_NAME:-ci}}" | tee -a "$GITHUB_OUTPUT"
+          ENVIRONMENT="${ENV:-${ENV_NAME:-ci}}"
+          echo "environment=${ENVIRONMENT}" | tee -a "$GITHUB_OUTPUT"
+          # private-output: only a run for ci may show its codes
+          if [ "$ENVIRONMENT" = "ci" ] && [ '${{ inputs.private-output }}' != "true" ]; then
+            echo "private-output=false" | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "private-output=true" | tee -a "$GITHUB_OUTPUT"
+          fi
           # pass-type: default to day-guest-test-pass for schedule/push
           X='${{ inputs.pass-type }}' ; echo "pass-type=${X:-day-guest-test-pass}" | tee -a "$GITHUB_OUTPUT"
           # quantity: default to 1
@@ -193,7 +205,6 @@ jobs:
           echo 'request-id=${{ inputs.request-id }}' | tee -a "$GITHUB_OUTPUT"
           echo 'max-uses=${{ inputs.max-uses }}' | tee -a "$GITHUB_OUTPUT"
           echo 'validity-period=${{ inputs.validity-period }}' | tee -a "$GITHUB_OUTPUT"
-          echo 'notes=${{ inputs.notes }}' | tee -a "$GITHUB_OUTPUT"
           # generate-hmrc-user: default to true
           X='${{ inputs.generate-hmrc-user }}' ; echo "generate-hmrc-user=${X:-true}" | tee -a "$GITHUB_OUTPUT"
           # generate-cognito-user: default to false
@@ -205,7 +216,7 @@ jobs:
       request-id: ${{ steps.normalise.outputs.request-id }}
       max-uses: ${{ steps.normalise.outputs.max-uses }}
       validity-period: ${{ steps.normalise.outputs.validity-period }}
-      notes: ${{ steps.normalise.outputs.notes }}
+      private-output: ${{ steps.normalise.outputs.private-output }}
       generate-hmrc-user: ${{ steps.normalise.outputs.generate-hmrc-user }}
       generate-cognito-user: ${{ steps.normalise.outputs.generate-cognito-user }}
 
@@ -309,8 +320,42 @@ jobs:
           REQUEST_ID: ${{ needs.params.outputs.request-id }}
         run: node scripts/data-subject.js read "${ENV_NAME}" "${REQUEST_ID}" email
 
+      - name: Name the private folder of the run
+        id: private-folder
+        if: ${{ needs.params.outputs.private-output != 'false' }}
+        env:
+          ENV_NAME: ${{ needs.names.outputs.environment-name }}
+        run: |
+          set -euo pipefail
+          BUCKET=$(node scripts/stack-output.js "${ENV_NAME}-env-BackupStack" BackupExportsBucket)
+          FOLDER="generated-passes/${GITHUB_RUN_ID}"
+          echo "uri=s3://${BUCKET}/${FOLDER}/${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+          echo "read-command=aws s3 cp --recursive s3://${BUCKET}/${FOLDER}/ qr-codes/${GITHUB_RUN_ID}/ --profile diya-submit-${ENV_NAME}" >> "$GITHUB_OUTPUT"
+
+      # The event holds the notes of a dispatch. An expression here would print them in the log.
+      - name: Generate passes to the private bucket
+        if: ${{ needs.params.outputs.private-output != 'false' }}
+        env:
+          EMAIL: ${{ steps.subject.outputs.email }}
+          ENV_NAME: ${{ needs.names.outputs.environment-name }}
+          PASS_TYPE: ${{ needs.params.outputs.pass-type }}
+          QUANTITY: ${{ needs.params.outputs.quantity }}
+          MAX_USES: ${{ needs.params.outputs.max-uses || steps.pass-type.outputs.DEFAULT_MAX_USES }}
+          VALIDITY_PERIOD: ${{ needs.params.outputs.validity-period || steps.pass-type.outputs.DEFAULT_VALIDITY_PERIOD }}
+          PASS_URL_HOST: ${{ needs.names.outputs.pass-url-host }}
+          PRIVATE_FOLDER: ${{ steps.private-folder.outputs.uri }}
+        run: |
+          set -euo pipefail
+          NOTES=$(jq -r '.inputs.notes // ""' "$GITHUB_EVENT_PATH")
+          ARGS=(--max-uses "${MAX_USES}" --quantity "${QUANTITY}" --created-by "github-actions-run#${GITHUB_RUN_ID}" --host "${PASS_URL_HOST}")
+          if [[ -n "${VALIDITY_PERIOD}" ]]; then ARGS+=(--validity-period "${VALIDITY_PERIOD}"); fi
+          if [[ -n "${EMAIL}" ]]; then ARGS+=(--email "${EMAIL}"); fi
+          if [[ -n "${NOTES}" ]]; then ARGS+=(--notes "${NOTES}"); fi
+          node scripts/generate-pass.js "${PASS_TYPE}" "${ENV_NAME}" --to "${PRIVATE_FOLDER}" "${ARGS[@]}"
+
       - name: Generate passes with QR codes
         id: generate
+        if: ${{ needs.params.outputs.private-output == 'false' }}
         env:
           EMAIL: ${{ steps.subject.outputs.email }}
         run: |
@@ -320,7 +365,7 @@ jobs:
           MAX_USES="${{ needs.params.outputs.max-uses || steps.pass-type.outputs.DEFAULT_MAX_USES }}"
           VALIDITY_PERIOD="${{ needs.params.outputs.validity-period || steps.pass-type.outputs.DEFAULT_VALIDITY_PERIOD }}"
           QUANTITY="${{ needs.params.outputs.quantity }}"
-          NOTES="${{ needs.params.outputs.notes }}"
+          NOTES="${{ inputs.notes }}"
           CREATED_BY="github-actions-run#${{ github.run_id }}"
 
           echo "Generating ${QUANTITY} ${{ needs.params.outputs.pass-type }} pass(es) with QR codes..."
@@ -339,7 +384,7 @@ jobs:
 
       - name: Create HMRC sandbox test user
         id: hmrc-user
-        if: ${{ needs.params.outputs.generate-hmrc-user == 'true' }}
+        if: ${{ needs.params.outputs.private-output == 'false' && needs.params.outputs.generate-hmrc-user == 'true' }}
         run: |
           # HMRC_SANDBOX_CLIENT_ID is a public test credential (not a secret)
           export HMRC_SANDBOX_CLIENT_ID=$(grep -E '^HMRC_SANDBOX_CLIENT_ID=' .env.ci | cut -d'=' -f2)
@@ -349,13 +394,37 @@ jobs:
 
       - name: Ensure Cognito test user
         id: cognito-user
-        if: ${{ needs.params.outputs.generate-cognito-user == 'true' }}
+        if: ${{ needs.params.outputs.private-output == 'false' && needs.params.outputs.generate-cognito-user == 'true' }}
         run: |
           node scripts/ensure-cognito-test-user.js "${{ needs.names.outputs.environment-name }}" passGeneration
         env:
           AWS_REGION: ${{ env.AWS_REGION }}
 
+      # Both scripts print the sign-in details to stdout and write them to the file of GITHUB_OUTPUT.
+      - name: Create HMRC sandbox test user in the private bucket
+        if: ${{ needs.params.outputs.private-output != 'false' && needs.params.outputs.generate-hmrc-user == 'true' }}
+        env:
+          HMRC_SANDBOX_CLIENT_SECRET: ${{ secrets.HMRC_SANDBOX_CLIENT_SECRET }}
+          PRIVATE_FOLDER: ${{ steps.private-folder.outputs.uri }}
+        run: |
+          set -euo pipefail
+          HMRC_SANDBOX_CLIENT_ID=$(grep -E '^HMRC_SANDBOX_CLIENT_ID=' .env.ci | cut -d'=' -f2)
+          export HMRC_SANDBOX_CLIENT_ID
+          GITHUB_OUTPUT=/dev/null node scripts/create-hmrc-test-user.js > /dev/null
+          aws s3 cp --only-show-errors hmrc-test-user.json "${PRIVATE_FOLDER}/hmrc-test-user.json"
+
+      - name: Ensure Cognito test user in the private bucket
+        if: ${{ needs.params.outputs.private-output != 'false' && needs.params.outputs.generate-cognito-user == 'true' }}
+        env:
+          PRIVATE_FOLDER: ${{ steps.private-folder.outputs.uri }}
+        run: |
+          set -euo pipefail
+          SIGN_IN_FILE="${RUNNER_TEMP}/cognito-test-user.txt"
+          GITHUB_OUTPUT="${SIGN_IN_FILE}" node scripts/ensure-cognito-test-user.js "${{ needs.names.outputs.environment-name }}" passGeneration > /dev/null
+          aws s3 cp --only-show-errors "${SIGN_IN_FILE}" "${PRIVATE_FOLDER}/cognito-test-user.txt"
+
       - name: Upload passes artifact
+        if: ${{ needs.params.outputs.private-output == 'false' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: passes-${{ needs.params.outputs.pass-type }}-${{ github.run_id }}
@@ -365,7 +434,26 @@ jobs:
             qr-codes/*.svg
           retention-days: 30
 
+      - name: Private output summary
+        if: ${{ needs.params.outputs.private-output != 'false' }}
+        env:
+          ENV_NAME: ${{ needs.names.outputs.environment-name }}
+          PASS_TYPE: ${{ needs.params.outputs.pass-type }}
+          QUANTITY: ${{ needs.params.outputs.quantity }}
+          READ_COMMAND: ${{ steps.private-folder.outputs.read-command }}
+        run: |
+          {
+            echo "## Pass Generation Summary"
+            echo ""
+            echo "${QUANTITY} ${PASS_TYPE} for ${ENV_NAME}. Copy the codes, the links and the QR codes to the laptop:"
+            echo ""
+            echo '```bash'
+            echo "${READ_COMMAND}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Summary
+        if: ${{ needs.params.outputs.private-output == 'false' }}
         run: |
           echo "## Pass Generation Summary" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
@@ -378,8 +466,8 @@ jobs:
           if [[ -n "${{ needs.params.outputs.request-id }}" ]]; then
             echo "| Email restricted | Yes |" >> $GITHUB_STEP_SUMMARY
           fi
-          if [[ -n "${{ needs.params.outputs.notes }}" ]]; then
-            echo "| Notes | ${{ needs.params.outputs.notes }} |" >> $GITHUB_STEP_SUMMARY
+          if [[ -n "${{ inputs.notes }}" ]]; then
+            echo "| Notes | ${{ inputs.notes }} |" >> $GITHUB_STEP_SUMMARY
           fi
           echo "" >> $GITHUB_STEP_SUMMARY
 

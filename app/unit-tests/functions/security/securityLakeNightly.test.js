@@ -267,23 +267,37 @@ source = "aws acm describe-certificate"
     expect(rows).toEqual([expect.objectContaining({ name: "ACM Certificate", end_date: "2027-02-06", days_remaining: 151 })]);
   });
 
-  test("buildLifecycleRows fetches a live end date for a known product slug and derives the Lambda deprecation date", async () => {
+  test("buildLifecycleRows fetches a live end date for a known product slug", async () => {
+    const tomlPath = writeTempToml(`
+[[lifecycle]]
+name = "Java Compiler Target"
+kind = "runtime"
+current = "25"
+end_date = "2030-01-01"
+source = "pom.xml"
+`);
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [{ cycle: "25", eol: "2032-10-31" }],
+    });
+    const rows = await buildLifecycleRows(fetchImpl, tomlPath, "2026-09-08", { now: new Date("2026-09-08T00:00:00Z") });
+    expect(fetchImpl).toHaveBeenCalledWith("https://endoflife.date/api/amazon-corretto.json");
+    expect(rows[0].end_date).toBe("2032-10-31");
+  });
+
+  test("buildLifecycleRows takes a Lambda runtime's date from the toml as it stands", async () => {
     const tomlPath = writeTempToml(`
 [[lifecycle]]
 name = "Lambda Node.js Runtime"
 kind = "runtime"
-current = "24.0"
-end_date = ""
-source = "https://nodejs.org/about/releases/"
+current = "26"
+end_date = "2029-04-30"
+source = "https://docs.aws.amazon.com/lambda/latest/dg/nodejs-image.html"
 `);
-    const fetchImpl = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => [{ cycle: "24", eol: "2028-04-30" }],
-    });
-    const rows = await buildLifecycleRows(fetchImpl, tomlPath, "2026-09-08", { now: new Date("2026-09-08T00:00:00Z") });
-    expect(fetchImpl).toHaveBeenCalledWith("https://endoflife.date/api/nodejs.json");
-    // 30-day grace period applied on top of the upstream EOL date.
-    expect(rows[0].end_date).toBe("2028-05-30");
+    const fetchImpl = vi.fn();
+    const rows = await buildLifecycleRows(fetchImpl, tomlPath, "2029-04-20", { now: new Date("2029-04-20T00:00:00Z") });
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(rows[0]).toMatchObject({ end_date: "2029-04-30", days_remaining: 10 });
   });
 
   test("buildLifecycleRows leaves end_date unfilled when endoflife.date 404s", async () => {

@@ -6,6 +6,8 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   PUBLIC_DIR,
+  SPREADSHEETS_SCRIPTS,
+  SPREADSHEETS_SCRIPTS_DIR,
   WELSH_PAGES,
   WELSH_TEXT_PATH,
   catalogueProblems,
@@ -64,6 +66,30 @@ describe("Welsh text of the site's scripts", () => {
       .filter(({ source }) => /\{[^}]*[^a-z}][^}]*\}/.test(source))
       .map(({ id, source }) => `${id}: ${source}`);
     expect(unfilled).toEqual([]);
+  });
+
+  describe.each(SPREADSHEETS_SCRIPTS)("the spreadsheets site's %s", (name) => {
+    const script = fs.readFileSync(path.join(SPREADSHEETS_SCRIPTS_DIR, name), "utf-8");
+    const found = scriptStrings([path.relative(PUBLIC_DIR, path.join(SPREADSHEETS_SCRIPTS_DIR, name))]);
+
+    it("has each of its texts found by the build", () => {
+      const calls = script.match(/(?<!function )\btextForReader\(/g);
+      expect(found).toHaveLength(calls.length);
+    });
+
+    it("has a Welsh text for each id, with the same places for values", () => {
+      const { strings } = loadCatalogue();
+      const places = (text) => (text.match(/\{[a-z]+\}/g) ?? []).sort();
+      for (const { id, source } of found) {
+        expect(strings[id]?.cy, id).toBeTruthy();
+        expect(places(strings[id].cy), id).toEqual(places(source));
+      }
+    });
+  });
+
+  it("copies the scripts of the spreadsheets site that the download page loads", () => {
+    const list = read("spreadsheets/download.page.js").match(/SPREADSHEETS_SCRIPTS = \[([^\]]+)\]/)[1];
+    expect([...list.matchAll(/"lib\/([^"]+)"/g)].map(([, name]) => name)).toEqual(SPREADSHEETS_SCRIPTS);
   });
 
   it("a fragment a script joins to a value keeps the spaces its Welsh entry states, and a whole sentence loses them", async () => {

@@ -282,6 +282,7 @@ function valueCell(entry) {
 function entriesTable(columnHeading, entries, idPrefix) {
   return recordTable({
     columns: [columnHeading],
+    blankHeadingsAsCells: true,
     rows: entries.map((entry) => {
       const cell = valueCell(entry);
       const id = `${idPrefix}-${entry.path.join("-")}`;
@@ -640,6 +641,7 @@ function withKnownKeys(group, keys) {
 function periodTable(columnHeading, entries, idPrefix, overrides) {
   return recordTable({
     columns: [columnHeading],
+    blankHeadingsAsCells: true,
     rows: entries.map((entry) => {
       const cell = valueCell(entry);
       return {

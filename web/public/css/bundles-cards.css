@@ -19,10 +19,6 @@
   margin-bottom: var(--space-5);
 }
 
-.bundles-block > .bundles-catalogue-heading {
-  margin-top: 0;
-}
-
 .bundles-section[hidden],
 #generatedPassesEmpty[hidden],
 #generatedPassesLoadMore[hidden] {

@@ -84,7 +84,8 @@ for (const [language, width, periodEnd, loss] of [
 
 test("the business table ends inside its box at 320 wide", async ({ page }) => {
   await openDeclaration(page, { width: 320 });
-  const sides = await page.locator("#declarationContainer table.statement", { hasText: BUSINESS_ID }).evaluate((table) => {
+  const businessId = page.locator("#declarationContainer .customer-copy-sheet .reference", { hasText: BUSINESS_ID });
+  const sides = await businessId.locator("+ table.statement").evaluate((table) => {
     const sheet = table.closest(".customer-copy-sheet");
     return {
       table: table.getBoundingClientRect().right,

@@ -26,6 +26,11 @@
   min-height: 54.5rem;
 }
 
+.awaits-held-bundles:not(.bundles-settled) > .bundles-section,
+.awaits-held-bundles:not(.bundles-settled) > [data-requires-sign-in] > .hint {
+  visibility: hidden;
+}
+
 .service-item {
   background: var(--c-paper);
   border: 1px solid var(--c-rule-subtle);

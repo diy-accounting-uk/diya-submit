@@ -162,6 +162,32 @@ test.describe("Layout shift while data loads on a phone", () => {
     }
   }
 
+  for (const pagePath of ["bundles.html", "cy/bundles.html"]) {
+    test(`${pagePath} shows what stands under a person's bundles once, in its place, on a phone`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await serveRealSiteWithSlowData(page, {
+        heldBundles: [
+          {
+            bundleId: "resident-pro",
+            allocated: true,
+            tokensGranted: 100,
+            tokensRemaining: 97,
+            tokenResetAt: "2027-01-14T00:00:00.000Z",
+            stripeSubscriptionId: "sub_1",
+          },
+        ],
+      });
+      await page.goto(`http://localhost:3000/${pagePath}`, { waitUntil: "load" });
+      await expect(page.locator(".bundles-block.bundles-settled")).toBeAttached();
+      await expect(page.locator(".bundles-block > .bundles-section > h2")).toBeVisible();
+      await expect(page.locator(".bundles-block > [data-requires-sign-in] > .hint")).toBeVisible();
+      await delay(1000);
+
+      const shifts = await page.evaluate(() => window.__shiftEntries);
+      expect(await page.evaluate(() => window.__cumulativeLayoutShift), JSON.stringify(shifts)).toBeLessThan(0.01);
+    });
+  }
+
   for (const [width, height] of [
     [375, 1000],
     [1280, 900],

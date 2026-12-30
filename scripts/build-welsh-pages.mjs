@@ -11,7 +11,8 @@
 // - **Related:** SITE-14
 // @end-capability
 
-// Usage: node scripts/build-welsh-pages.mjs   (npm run build:welsh)
+// Usage: node scripts/build-welsh-pages.mjs [--copy-spreadsheets-scripts]   (npm run build:welsh)
+// --copy-spreadsheets-scripts copies the spreadsheets site's scripts again before the build.
 // A changed English string makes its catalogue entry stale: translate the new English, then put the hash this script prints in the entry.
 //
 // How a string gets its Welsh:
@@ -26,6 +27,10 @@
 //   family's id ("vat.<name>"); text of a shared widget uses "widget.<name>". A date, a number or an
 //   amount follows the same choice: HmrcDisplayFormat.locale() gives "cy-GB" or "en-GB".
 //   index.page.js keeps its older <template id="pageText"> spans, which follow the page.
+// - Text that the spreadsheets site's scripts write on spreadsheets/download.html: they call textForReader with an id
+//   and its English, which calls the page's siteText. The build reads the calls from the copies of those scripts in
+//   web/browser-tests/fixtures/spreadsheets-scripts/, so a build and a test need no network. When a script changes on
+//   the spreadsheets site, run this script with --copy-spreadsheets-scripts.
 // - Text that HMRC or Companies House sends back shows as received, in its own language.
 // Each id has one [strings."<id>"] entry in i18n/cy.toml, under the section that names its prefix.
 //
@@ -507,14 +512,21 @@ export function siteScriptPaths(dir = PUBLIC_DIR, prefix = "") {
 // The modules under app/ whose words the pages have through the books bundle.
 const SHARED_SCRIPTS = ["../../app/services/propertyMarks.js", "../../app/services/vatFlatRate.js"];
 
-const SITE_TEXT_PATTERN = /\bsiteText\(\s*"([a-z0-9][a-z0-9.-]*)"\s*,\s*"((?:[^"\\\n]|\\.)*)"/g;
+// The spreadsheets site's scripts that spreadsheets/download.page.js loads.
+const SPREADSHEETS_SITE = "https://spreadsheets.diyaccounting.co.uk";
+export const SPREADSHEETS_SCRIPTS_DIR = join(ROOT, "web", "browser-tests", "fixtures", "spreadsheets-scripts");
+export const SPREADSHEETS_SCRIPTS = ["company-register.js", "company-lookup.js", "linked-package-note.js", "generate-package.js"];
+const SPREADSHEETS_SCRIPT_PATHS = SPREADSHEETS_SCRIPTS.map((name) => posix.relative(PUBLIC_DIR, join(SPREADSHEETS_SCRIPTS_DIR, name)));
 
-// Every siteText("<id>", "<English>") call in the site's scripts, as { id, source, file }.
-export function scriptStrings(paths = [...siteScriptPaths(), ...SHARED_SCRIPTS]) {
+const SCRIPT_TEXT_PATTERN = /\b(?:siteText|textForReader)\(\s*"([a-z0-9][a-z0-9.-]*)"\s*,\s*"((?:[^"\\\n]|\\.)*)"/g;
+
+// Every siteText("<id>", "<English>") call in the site's scripts, and every textForReader call in the spreadsheets
+// site's scripts, as { id, source, file }.
+export function scriptStrings(paths = [...siteScriptPaths(), ...SHARED_SCRIPTS, ...SPREADSHEETS_SCRIPT_PATHS]) {
   const found = [];
   for (const file of paths) {
     const text = readFileSync(join(PUBLIC_DIR, file), "utf-8");
-    for (const [, id, raw] of text.matchAll(SITE_TEXT_PATTERN)) found.push({ id, source: JSON.parse(`"${raw}"`), file });
+    for (const [, id, raw] of text.matchAll(SCRIPT_TEXT_PATTERN)) found.push({ id, source: JSON.parse(`"${raw}"`), file });
   }
   return found;
 }
@@ -735,6 +747,19 @@ export async function renderWelshText(catalogue = loadCatalogue(), scripts = scr
   return prettier.format(source, { ...options, parser: "babel" });
 }
 
+async function copySpreadsheetsScripts() {
+  const copies = await Promise.all(
+    SPREADSHEETS_SCRIPTS.map(async (name) => {
+      const url = `${SPREADSHEETS_SITE}/lib/${name}`;
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+      return [name, await response.text()];
+    }),
+  );
+  mkdirSync(SPREADSHEETS_SCRIPTS_DIR, { recursive: true });
+  for (const [name, text] of copies) writeFileSync(join(SPREADSHEETS_SCRIPTS_DIR, name), text);
+}
+
 export async function buildWelshPages() {
   const problems = catalogueProblems();
   if (problems.length > 0) throw new Error(`i18n/cy.toml needs attention:\n${problems.join("\n")}`);
@@ -750,7 +775,8 @@ export async function buildWelshPages() {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  buildWelshPages().catch((error) => {
+  const copied = process.argv.includes("--copy-spreadsheets-scripts") ? copySpreadsheetsScripts() : Promise.resolve();
+  copied.then(buildWelshPages).catch((error) => {
     console.error(error.message);
     process.exit(1);
   });

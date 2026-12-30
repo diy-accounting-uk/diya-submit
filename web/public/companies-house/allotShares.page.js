@@ -434,7 +434,7 @@ async function handleCompanySubmit(event) {
       // Dated today, as the filing route's own read of the register is.
       const data = await window.getConfirmationStatementFilingData(companyNumber, {
         companyAuthCode,
-        madeUpDate: new Date().toISOString().slice(0, 10),
+        madeUpDate: todayInLondon(),
       });
       registerCapitals = registerCapitalsOf(data);
     } catch (error) {

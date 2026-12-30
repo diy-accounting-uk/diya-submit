@@ -5,15 +5,18 @@
 //
 // Generate a pass with assumed AWS credentials, locally or from the generate-pass.yml workflow.
 // With --qr it also writes a QR code PNG and an annotated SVG per pass to qr-codes/ and the pass details to passes-output.json.
+// With --to it writes those files to a private bucket, and prints the pass type and the count alone.
 //
 // Usage: node scripts/generate-pass.js [pass-type] [environment] [options]
 // Example: node scripts/generate-pass.js day-guest-test-pass ci
 //          node scripts/generate-pass.js invited-guest ci --email user@example.com
 //          node scripts/generate-pass.js day-guest-pass prod --max-uses 5 --validity-period P30D
 //          node scripts/generate-pass.js day-guest-pass ci --qr --quantity 3
+//          node scripts/generate-pass.js day-guest-pass prod --to s3://<bucket>/generated-passes/<name>
 //          node scripts/generate-pass.js                  (defaults: day-guest-test-pass, ci)
 //
-// In GitHub Actions the output, the QR codes and passes-output.json leave out the email.
+// In GitHub Actions the output, the QR codes and passes-output.json leave out the email, and a pass for
+// an environment other than ci needs --to.
 //
 // Prerequisites: AWS SSO profile must be selected first:
 //   . ./scripts/aws-use-submit-profile.sh ci (prod for a prod pass)
@@ -34,12 +37,13 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { parse as parseTOML } from "@iarna/toml";
 import { generatePassQrCodeBuffer, generateAnnotatedPassQrCodeSvg, buildPassDetails } from "../app/lib/qrCodeGenerator.js";
-import { isOperatorEmail } from "../app/lib/operators.js";
 import { passGrantsOnlyToOperators } from "../app/services/passGrantRule.js";
+import { parseS3Uri, writeToBucket } from "./lib/privateBucket.js";
 import { isPublicLog, shown } from "./lib/publicLog.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
+const QR_CODES_DIR = "qr-codes";
 
 /**
  * Why a pass for this bundle cannot be restricted to this email, or null: a pass for the operator
@@ -50,8 +54,35 @@ const projectRoot = path.resolve(__dirname, "..");
  */
 export async function operatorRestrictionProblem(bundleId, email) {
   if (!passGrantsOnlyToOperators(bundleId)) return null;
+  const { isOperatorEmail } = await import("../app/lib/operators.js");
   if (email && (await isOperatorEmail(email))) return null;
   return `A pass for the bundle '${bundleId}' must be restricted to an operator's email (--email)`;
+}
+
+/**
+ * Why a run may not write its passes where the arguments say, or null.
+ * @param {string} environment
+ * @param {string|null} to - the bucket folder of --to
+ * @returns {string|null}
+ */
+export function destinationProblem(environment, to) {
+  if (to !== null || !isPublicLog() || environment === "ci") return null;
+  return `In GitHub Actions a pass for '${environment}' goes to a bucket: name it with --to`;
+}
+
+/** Writes each file to the bucket folder `to`, or to qr-codes/ and passes-output.json when it is null. */
+function passFileWriter(to) {
+  if (to !== null) {
+    return {
+      writeQrCode: (name, body, contentType) => writeToBucket(`${to}/${name}`, body, { contentType }),
+      writeDetails: (details) => writeToBucket(`${to}/passes-output.json`, JSON.stringify(details, null, 2)),
+    };
+  }
+  fs.mkdirSync(QR_CODES_DIR, { recursive: true });
+  return {
+    writeQrCode: async (name, body) => fs.writeFileSync(path.join(QR_CODES_DIR, name), body),
+    writeDetails: async (details) => fs.writeFileSync("passes-output.json", JSON.stringify(details, null, 2)),
+  };
 }
 
 // Parse CLI arguments
@@ -65,6 +96,7 @@ function parseArgs(args) {
     quantity: 1,
     notes: null,
     qr: false,
+    to: null,
     host: null,
     createdBy: null,
   };
@@ -85,6 +117,8 @@ function parseArgs(args) {
       result.host = args[++i];
     } else if (args[i] === "--created-by" && args[i + 1]) {
       result.createdBy = args[++i];
+    } else if (args[i] === "--to") {
+      result.to = args[++i] ?? "";
     } else if (args[i] === "--qr") {
       result.qr = true;
     } else if (args[i] === "--help" || args[i] === "-h") {
@@ -114,6 +148,7 @@ Options:
   --quantity N            Number of passes to generate (default: 1)
   --notes TEXT            Admin notes for this pass
   --qr                    Write QR codes to qr-codes/ and the pass details to passes-output.json
+  --to S3_URI             Write the QR codes and the pass details to s3://<bucket>/<folder>, and print no code
   --host HOST             Host in the pass URL (default: submit.diyaccounting.co.uk for prod, <environment>-submit.diyaccounting.co.uk otherwise)
   --created-by TEXT       Creator recorded on the pass (default: local-script#<user>)
   --help, -h              Show this help
@@ -124,6 +159,12 @@ Prerequisites:
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  const toBucket = args.to !== null;
+  if (toBucket) parseS3Uri(args.to);
+  // The application's log lines name each stored pass. The logger reads this when it is first imported.
+  if (toBucket) process.env.LOG_TO_CONSOLE = "false";
+  const problem = destinationProblem(args.environment, args.to);
+  if (problem) throw new Error(problem);
 
   // Check AWS credentials
   if (!process.env.AWS_ACCESS_KEY_ID && !process.env.AWS_PROFILE) {
@@ -157,15 +198,16 @@ async function main() {
   const maxUses = args.maxUses ?? passType.defaultMaxUses ?? 1;
   const validityPeriod = args.validityPeriod ?? passType.defaultValidityPeriod ?? undefined;
   const host = args.host ?? (args.environment === "prod" ? "submit.diyaccounting.co.uk" : `${args.environment}-submit.diyaccounting.co.uk`);
-  const qrCodesDir = "qr-codes";
 
   console.log(`=== Generating ${args.quantity} ${args.passType} pass(es) for ${args.environment} ===`);
-  console.log(`  Bundle: ${passType.bundleId}`);
-  console.log(`  Max uses: ${maxUses}`);
-  console.log(`  Validity: ${validityPeriod || "unlimited"}`);
-  console.log(`  Table: ${tableName}`);
-  if (args.email) console.log(`  Email: ${shown(args.email)}`);
-  console.log("");
+  if (!toBucket) {
+    console.log(`  Bundle: ${passType.bundleId}`);
+    console.log(`  Max uses: ${maxUses}`);
+    console.log(`  Validity: ${validityPeriod || "unlimited"}`);
+    console.log(`  Table: ${tableName}`);
+    if (args.email) console.log(`  Email: ${shown(args.email)}`);
+    console.log("");
+  }
 
   // Set environment variables for passService
   process.env.PASSES_DYNAMODB_TABLE_NAME = tableName;
@@ -180,13 +222,8 @@ async function main() {
       const { initializeEmailHashSecret } = await import("../app/lib/emailHash.js");
       await initializeEmailHashSecret();
     } catch (err) {
-      if (passGrantsOnlyToOperators(passType.bundleId)) {
-        console.error(`ERROR: Could not fetch email hash secret, and an operator pass must be restricted: ${err.message}`);
-        process.exit(1);
-      }
-      console.error(`WARNING: Could not fetch email hash secret: ${err.message}`);
-      console.error("Pass will be created without email restriction.");
-      args.email = null;
+      console.error(`ERROR: Could not fetch email hash secret, and the pass must be restricted to the email: ${err.message}`);
+      process.exit(1);
     }
   }
 
@@ -195,50 +232,65 @@ async function main() {
   const results = [];
   const outputs = [];
   const emailInFiles = isPublicLog() ? undefined : args.email || undefined;
-  if (args.qr) fs.mkdirSync(qrCodesDir, { recursive: true });
+  const files = args.qr || toBucket ? passFileWriter(args.to) : null;
 
-  for (let i = 0; i < args.quantity; i++) {
-    const pass = await createPass({
-      passTypeId: args.passType,
-      bundleId: passType.bundleId,
-      validityPeriod: validityPeriod || undefined,
-      maxUses,
-      restrictedToEmail: args.email || undefined,
-      createdBy: args.createdBy ?? `local-script#${process.env.USER || "unknown"}`,
-      notes: args.notes || undefined,
-      actor: passType.test ? "test-user" : "operator",
-      ...(passType.test ? { testPass: true } : {}),
-    });
-    results.push(pass);
+  try {
+    // A bucket that refuses the write stops the run before it makes a pass.
+    if (toBucket) await files.writeDetails(outputs);
 
-    if (args.qr) {
-      const passUrl = `https://${host}/pass.html?pass=${pass.code}`;
-      const qrBuffer = await generatePassQrCodeBuffer({ code: pass.code, url: passUrl });
-      const qrFileName = `qr-${pass.code}.png`;
-      fs.writeFileSync(path.join(qrCodesDir, qrFileName), qrBuffer);
-      const annotatedSvg = await generateAnnotatedPassQrCodeSvg({
-        code: pass.code,
-        url: passUrl,
-        bundleName: passType.bundleId,
+    for (let i = 0; i < args.quantity; i++) {
+      const pass = await createPass({
+        passTypeId: args.passType,
+        bundleId: passType.bundleId,
+        validityPeriod: validityPeriod || undefined,
         maxUses,
-        email: emailInFiles,
-        validUntil: pass.validUntil || undefined,
+        restrictedToEmail: args.email || undefined,
+        createdBy: args.createdBy ?? `local-script#${process.env.USER || "unknown"}`,
+        notes: args.notes || undefined,
+        actor: passType.test ? "test-user" : "operator",
+        ...(passType.test ? { testPass: true } : {}),
       });
-      const svgFileName = `qr-${pass.code}-annotated.svg`;
-      fs.writeFileSync(path.join(qrCodesDir, svgFileName), annotatedSvg, "utf-8");
-      outputs.push({
-        ...buildPassDetails(pass, passUrl, emailInFiles),
-        qrCodeFile: qrFileName,
-        qrCodeSvgFile: svgFileName,
-        qrCodeBase64: `data:image/png;base64,${qrBuffer.toString("base64")}`,
-      });
+      results.push(pass);
+
+      if (files) {
+        const passUrl = `https://${host}/pass.html?pass=${pass.code}`;
+        const qrBuffer = await generatePassQrCodeBuffer({ code: pass.code, url: passUrl });
+        const annotatedSvg = await generateAnnotatedPassQrCodeSvg({
+          code: pass.code,
+          url: passUrl,
+          bundleName: passType.bundleId,
+          maxUses,
+          email: emailInFiles,
+          validUntil: pass.validUntil || undefined,
+        });
+        // An S3 error and an access log name the object's key, so the key holds no code.
+        const qrName = toBucket ? `pass-${i + 1}` : `qr-${pass.code}`;
+        const qrFileName = `${qrName}.png`;
+        const svgFileName = `${qrName}-annotated.svg`;
+        outputs.push({
+          ...buildPassDetails(pass, passUrl, emailInFiles),
+          qrCodeFile: qrFileName,
+          qrCodeSvgFile: svgFileName,
+          qrCodeBase64: `data:image/png;base64,${qrBuffer.toString("base64")}`,
+        });
+        await files.writeDetails(outputs);
+        await files.writeQrCode(qrFileName, qrBuffer, "image/png");
+        await files.writeQrCode(svgFileName, annotatedSvg, "image/svg+xml");
+      }
     }
+  } catch (err) {
+    if (!toBucket) throw err;
+    // The message of an AWS error can repeat the request, which holds the code.
+    const status = err.$metadata?.httpStatusCode;
+    console.error(`ERROR: ${err.name}${status ? ` (HTTP ${status})` : ""} after ${results.length} of ${args.quantity} pass(es)`);
+    process.exit(1);
   }
 
-  if (args.qr) {
-    fs.writeFileSync("passes-output.json", JSON.stringify(outputs, null, 2));
-    console.log(`QR codes saved to ${qrCodesDir}/ and pass details to passes-output.json`);
+  if (toBucket) {
+    console.log(`Generated ${results.length} ${args.passType} pass(es) for ${args.environment}`);
+    return;
   }
+  if (args.qr) console.log(`QR codes saved to ${QR_CODES_DIR}/ and pass details to passes-output.json`);
 
   // Display results
   console.log("=== Generated Passes ===");

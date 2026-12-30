@@ -3,7 +3,7 @@
 
 // web/unit-tests/ct600-fields.test.js
 
-import { describe, test, expect, beforeAll } from "vitest";
+import { describe, test, expect, beforeAll, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
@@ -517,6 +517,19 @@ describe("the form's own checks", () => {
 
     test("a complete set of answers passes the form's own checks", () => {
       expect(formProblems(repaying(), { today: "2026-11-03" })).toEqual([]);
+    });
+
+    test.each([
+      ["summer time", "2026-06-30T23:30:00Z", "2026-07-01", "2026-07-02"],
+      ["winter", "2026-12-15T00:30:00Z", "2026-12-15", "2026-12-16"],
+    ])("takes today as the day in the UK at half past midnight in %s", (season, now, today, tomorrow) => {
+      vi.useFakeTimers({ now: new Date(now), toFake: ["Date"] });
+      try {
+        expect(formProblems(repaying({ repaymentDate1: today }))).toEqual([]);
+        expect(formProblems(repaying({ repaymentDate1: tomorrow })).map(({ target }) => target)).toEqual(["repaymentDate1"]);
+      } finally {
+        vi.useRealTimers();
+      }
     });
 
     test("shows a repayment after today under its own date field", () => {

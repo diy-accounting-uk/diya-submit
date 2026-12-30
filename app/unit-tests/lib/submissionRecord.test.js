@@ -69,6 +69,24 @@ describe("the record", () => {
     expect(html).toContain('<tr class="total"><td class="label">Profit</td><td class="figure positive">600</td>');
   });
 
+  test("a page's table has a td for each heading with no text, and a filed document's keeps its th", () => {
+    const table = {
+      columns: ["2026", ""],
+      notes: true,
+      referenceHeading: "Box",
+      rows: [{ label: "Sales", cells: [recordAmount(1000), null] }],
+    };
+    const headingRows = (html) => html.slice(html.indexOf("<thead>"), html.indexOf("</thead>"));
+    expect(headingRows(recordTable({ ...table, blankHeadingsAsCells: true }))).toBe(
+      '<thead><tr><th class="label box-reference">Box</th><td class="label"></td><th class="note">Note</th><th class="figure">2026</th><td class="figure"></td></tr>' +
+        '<tr><td class="label box-reference"></td><td class="label"></td><td class="note"></td><th class="figure">£</th><th class="figure">£</th></tr>',
+    );
+    expect(headingRows(recordTable(table))).toBe(
+      '<thead><tr><th class="label box-reference">Box</th><th class="label"></th><th class="note">Note</th><th class="figure">2026</th><th class="figure"></th></tr>' +
+        '<tr><th class="label box-reference"></th><th class="label"></th><th class="note"></th><th class="figure">£</th><th class="figure">£</th></tr>',
+    );
+  });
+
   test("a heading names the entity and each reference on its own line", () => {
     const html = recordHeading({
       nameHtml: "A &amp; B Trading",

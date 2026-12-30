@@ -171,6 +171,12 @@ window.siteText =
     return product && Number.isInteger(index) ? product.periods?.[index] || null : null;
   }
 
+  // The catalogue labels a year end in English, "March 2026".
+  function yearEndLabel(period) {
+    if (window.siteLanguage?.chrome?.() !== "cy") return period.label;
+    return window.longDate.dayText(period.date).replace(/^\d+ /, "");
+  }
+
   function updateLink() {
     const product = selectedProduct();
     const period = selectedPeriod();
@@ -187,7 +193,7 @@ window.siteText =
       ...(product?.periods || []).map((period, index) => {
         const option = document.createElement("option");
         option.value = String(index);
-        option.textContent = period.label + " (" + period.format + ")";
+        option.textContent = yearEndLabel(period) + " (" + period.format + ")";
         return option;
       }),
     );

@@ -16,10 +16,9 @@
 // Nightly job for the security dashboard's data. Writes one JSON-lines file per source per day to
 // curated/security/<source>/dt=<date>/data.json in the analytics lake: Security Hub findings,
 // GuardDuty findings, GitHub alert counts (code scanning, Dependabot, secret scanning), the
-// lifecycle calendar (lifecycle.toml checked against endoflife.date and the AWS Lambda runtime
-// deprecation policy), WAF blocks per rule (from the current deployment's WAF log groups in
-// us-east-1), and the secret rotation record (secrets-rotation.toml against each secret's
-// rotated-at tag).
+// lifecycle calendar (lifecycle.toml, with live end dates from endoflife.date and ACM), WAF blocks
+// per rule (from the current deployment's WAF log groups in us-east-1), and the secret rotation
+// record (secrets-rotation.toml against each secret's rotated-at tag).
 //
 // Every source always writes at least one row for the day, even when there is nothing to report
 // (zero findings, or a lookup that failed): a source-day partition that never exists at all reads
@@ -314,23 +313,16 @@ export async function fetchGithubAlertRows(fetchImpl, token, repo, dateStr) {
 }
 
 // ============================================================================
-// Lifecycle calendar (lifecycle.toml against endoflife.date and the Lambda runtime policy)
+// Lifecycle calendar (lifecycle.toml, with live end dates from endoflife.date and ACM)
 // ============================================================================
 
 // endoflife.date has no product page for every item lifecycle.toml tracks (Playwright and the
 // Synthetics runtime among them); a 404 there is expected and just leaves end_date unfilled
 // rather than failing the whole run.
 const ENDOFLIFE_PRODUCT_SLUGS = {
-  "Lambda Node.js Runtime": "nodejs",
   "AWS CDK": "aws-cdk",
   "Java Compiler Target": "amazon-corretto",
 };
-
-// AWS Lambda publishes no machine-readable deprecation feed. Its stated policy (Lambda runtime
-// support policy) is to block function creation on a runtime approximately 30 days after the
-// runtime's underlying language reaches end-of-life, so the Node.js runtime's Lambda deprecation
-// date is derived from the same endoflife.date lookup rather than a second hardcoded date.
-const LAMBDA_RUNTIME_DEPRECATION_GRACE_DAYS = 30;
 
 export function computeDaysRemaining(endDateStr, now = new Date()) {
   if (!endDateStr) return null;
@@ -338,12 +330,6 @@ export function computeDaysRemaining(endDateStr, now = new Date()) {
   if (Number.isNaN(end.getTime())) return null;
   const msPerDay = 24 * 60 * 60 * 1000;
   return Math.round((end.getTime() - now.getTime()) / msPerDay);
-}
-
-function addDays(dateStr, days) {
-  const date = new Date(dateStr + "T00:00:00Z");
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
 }
 
 async function fetchEndOfLifeDate(fetchImpl, slug, cycle) {
@@ -385,11 +371,11 @@ export function readLifecycleToml(tomlPath) {
 
 /**
  * Builds one row per lifecycle.toml entry: a live end_date lookup against endoflife.date where a
- * product slug is known, the AWS Lambda deprecation policy applied on top of the Node.js runtime
- * entry, ACM's own end date for an entry whose current is an ACM certificate ARN, and the toml's
- * own end_date for everything else (anything endoflife.date doesn't track). An ACM certificate in
- * another account gets no row: only the account that holds a certificate can describe it, so only
- * that account's nightly judges it.
+ * product slug is known, ACM's own end date for an entry whose current is an ACM certificate ARN,
+ * and the toml's own end_date for everything else. The Lambda runtimes are among those, because
+ * Lambda deprecates a runtime on the date in its own table. An ACM certificate in another account
+ * gets no row: only the account that holds a certificate can describe it, so only that account's
+ * nightly judges it.
  * @param {Function} fetchImpl
  * @param {string} tomlPath
  * @param {string} dateStr
@@ -439,19 +425,13 @@ export async function buildLifecycleRows(
       }
     }
 
-    let lambdaDeprecationDate = null;
-    if (entry.name === "Lambda Node.js Runtime" && endDate) {
-      lambdaDeprecationDate = addDays(endDate, LAMBDA_RUNTIME_DEPRECATION_GRACE_DAYS);
-    }
-
-    const effectiveEndDate = lambdaDeprecationDate || endDate;
     rows.push({
       dt: dateStr,
       name: entry.name,
       kind: entry.kind,
       current: entry.current,
-      end_date: effectiveEndDate,
-      days_remaining: computeDaysRemaining(effectiveEndDate, now),
+      end_date: endDate,
+      days_remaining: computeDaysRemaining(endDate, now),
       alarm_days: typeof entry.alarm_days === "number" ? entry.alarm_days : DEFAULT_LIFECYCLE_ALARM_DAYS,
       source: entry.source,
       checked_at: now.toISOString(),

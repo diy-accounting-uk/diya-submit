@@ -55,7 +55,7 @@ export function vatBoxRows(data, first, last) {
 // link can find it. Each body row of the table is one line that starts with "<tr".
 function boxTable(data, first, last, columnHeading) {
   const rows = vatBoxRows(data, first, last);
-  const lines = recordTable({ columns: [columnHeading], rows }).split("\n");
+  const lines = recordTable({ columns: [columnHeading], blankHeadingsAsCells: true, rows }).split("\n");
   let index = 0;
   return lines
     .map((line) => {

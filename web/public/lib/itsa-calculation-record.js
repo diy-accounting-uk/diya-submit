@@ -171,12 +171,6 @@ function businessNameAndId(entry) {
   return { name, id: nonEmptyText(source.incomeSourceId) };
 }
 
-// The heading of a business's column has the id on a line under the name, with no brackets: the column is as wide as the
-// id, and the table is as wide as a narrow phone.
-function businessHeading(entry) {
-  return Object.values(businessNameAndId(entry)).filter(Boolean).join(" ");
-}
-
 function figureCell(value, kind, valueId) {
   let figure;
   if (kind === "percent" && isAmount(value)) figure = { html: `${escapeRecordText(value)}%`, bracketed: false };
@@ -189,6 +183,7 @@ function figureCell(value, kind, valueId) {
 function rowsTable(taxYear, rows) {
   return recordTable({
     columns: [nonEmptyText(taxYear) || siteText("widget.field-amount", "Amount")],
+    blankHeadingsAsCells: true,
     rows: rows.map((row) => ({
       label: String(row.label ?? ""),
       style: row.total ? "total" : undefined,
@@ -197,15 +192,18 @@ function rowsTable(taxYear, rows) {
   });
 }
 
-function businessesTable(businesses) {
-  const entries = businesses.filter((entry) => entry && typeof entry === "object");
-  return recordTable({
-    columns: entries.map(businessHeading),
-    rows: businessFigureRows().map(([key, label]) => ({
-      label,
-      cells: entries.map((entry) => figureCell(entry[key], "money")),
-    })),
-  });
+// One table for each business, with its name and id above it: two businesses' columns side by side, or an id at the
+// head of a column, are wider than a narrow phone.
+function businessTables(taxYear, businesses) {
+  return businesses
+    .filter((entry) => entry && typeof entry === "object")
+    .map((entry) => {
+      const { name, id } = businessNameAndId(entry);
+      const reference = id ? `<p class="reference">${escapeRecordText(id)}</p>\n` : "";
+      const rows = businessFigureRows().map(([key, label]) => ({ label, value: entry[key], kind: "money" }));
+      return `<p class="entity">${escapeRecordText(name)}</p>\n${reference}${rowsTable(taxYear, rows)}`;
+    })
+    .join("\n");
 }
 
 function periodLine(metadata) {
@@ -258,7 +256,7 @@ const explainAllowances = () =>
 const explainBusinesses = () =>
   siteText(
     "itsa.record-explain-businesses",
-    "There is one column for each business that HMRC counted. A brought forward loss shows where HMRC used a loss from an earlier year against this year's profit.",
+    "There is one table for each business that HMRC counted. A brought forward loss shows where HMRC used a loss from an earlier year against this year's profit.",
   );
 
 /**
@@ -325,7 +323,7 @@ export function calculationCopyHtml({ calculation, nino, taxYear, calculationTyp
     sections.push({
       heading: siteText("itsa.record-your-businesses", "Your businesses"),
       explanation: explainBusinesses(),
-      recordHtml: businessesTable(businesses),
+      recordHtml: businessTables(year, businesses),
     });
   }
 

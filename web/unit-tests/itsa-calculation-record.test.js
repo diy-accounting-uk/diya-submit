@@ -101,7 +101,7 @@ describe("calculationCopyHtml", () => {
     },
   );
 
-  test("puts one column in the business table for each business, skipping entries that are not objects", () => {
+  test("gives each business a table of its own, skipping entries that are not objects", () => {
     const html = calculationCopyHtml({
       calculation: {
         calculation: { businessProfitAndLoss: [null, "x", { incomeSourceId: "X1", taxableProfit: -5 }, { taxableProfit: 10 }] },
@@ -109,9 +109,9 @@ describe("calculationCopyHtml", () => {
       breakdownRows: [],
       allowanceRows: [],
     });
-    expect(html).toContain("Business X1</th>");
+    expect(html).toContain('<p class="entity">Business</p>\n<p class="reference">X1</p>');
     expect(html).toContain("(5.00)");
-    expect(html.match(/<th class="figure">Business/g) || []).toHaveLength(2);
+    expect(html.match(/<p class="entity">Business<\/p>/g) || []).toHaveLength(2);
     expect(html).not.toMatch(NEVER_PRINTED);
   });
 
