@@ -5,6 +5,8 @@
 
 package co.uk.diyaccounting.submit.stacks;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import co.uk.diyaccounting.submit.SubmitSharedNames;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
@@ -14,7 +16,10 @@ import software.amazon.awscdk.Environment;
 import software.amazon.awscdk.assertions.Match;
 import software.amazon.awscdk.assertions.Template;
 
-/** An ingest Lambda in HmrcItsaPropertyStack opens an HMRC grant, so it needs the grant table in its environment. */
+/**
+ * An ingest Lambda in HmrcItsaPropertyStack opens an HMRC grant, so it needs the grant table in its environment. A
+ * worker that charges a token needs dynamodb:UpdateItem on the bundles table.
+ */
 class HmrcItsaPropertyStackTest {
 
     private static final SubmitSharedNames SHARED_NAMES = SubmitSharedNames.forDocs();
@@ -59,5 +64,15 @@ class HmrcItsaPropertyStackTest {
                         Map.of(
                                 "Variables",
                                 Match.objectLike(Map.of("MCP_SESSIONS_DYNAMODB_TABLE_NAME", Match.anyValue()))))));
+    }
+
+    @Test
+    void foreignPropertyAdjustmentWorkerCanUpdateBundlesTable() {
+        String workerFunctionName =
+                SHARED_NAMES.hmrcItsaProperty.hmrcItsaBsasForeignPropertyAdjustPostWorkerLambdaFunctionName;
+        assertTrue(
+                BundlesTableIamAssertions.lambdaRoleCanUpdateBundlesTable(TEMPLATE, workerFunctionName),
+                "worker Lambda " + workerFunctionName
+                        + " charges a token on success and must be granted dynamodb:UpdateItem on the bundles table");
     }
 }

@@ -70,6 +70,7 @@ class HmrcItsaStackTest {
                 SHARED_NAMES.hmrcItsa.hmrcItsaForeignPropertyPeriodPutWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrcItsa.hmrcItsaUkPropertyAnnualPutWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrcItsa.hmrcItsaForeignPropertyAnnualPutWorkerLambdaFunctionName,
+                SHARED_NAMES.hmrcItsa.hmrcItsaBsasUkPropertyAdjustPostWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrcItsa.hmrcItsaLossesAndClaimsPutWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrcItsa.hmrcItsaLossesAndClaimsDeleteWorkerLambdaFunctionName,
                 SHARED_NAMES.hmrcItsa.hmrcItsaTaxLiabilityAdjustmentsPutWorkerLambdaFunctionName,

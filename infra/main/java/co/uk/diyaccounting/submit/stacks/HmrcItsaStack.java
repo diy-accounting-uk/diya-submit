@@ -1972,7 +1972,7 @@ public class HmrcItsaStack extends Stack {
                         this.hmrcItsaBsasUkPropertyAdjustPostLambda,
                         hmrcItsaBsasUkPropertyAdjustPostLambdaUrlOrigin.workerLambda)
                 .forEach(fn -> {
-                    bundlesTable.grant(fn, "dynamodb:Query");
+                    bundlesTable.grant(fn, "dynamodb:Query", "dynamodb:GetItem", "dynamodb:UpdateItem");
                     hmrcApiRequestsTable.grant(fn, "dynamodb:PutItem");
                     hmrcItsaBsasUkPropertyAdjustPostAsyncRequestsTable.grant(
                             fn, "dynamodb:GetItem", "dynamodb:UpdateItem");

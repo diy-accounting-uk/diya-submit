@@ -292,7 +292,21 @@ describe("hmrcItsaBsasSelfEmploymentAdjustPost ingestHandler", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
+  function holdBundleWithTokens() {
+    mockSend.mockImplementation(async (cmd) => {
+      const lib = await import("@aws-sdk/lib-dynamodb");
+      if (cmd instanceof lib.QueryCommand) {
+        return { Items: [{ bundleId: "resident-pro", tokensGranted: 100, tokensConsumed: 0 }], Count: 1 };
+      }
+      if (cmd instanceof lib.UpdateCommand) {
+        return { Attributes: { bundleId: "resident-pro", tokensGranted: 100, tokensConsumed: 1 } };
+      }
+      return {};
+    });
+  }
+
   test("returns 202 when x-wait-time-ms=0 (async initiation)", async () => {
+    holdBundleWithTokens();
     const event = buildAdjustEvent({ headers: { "x-wait-time-ms": "0", "x-initial-request": "true" } });
     const response = await hmrcItsaBsasSelfEmploymentAdjustPostHandler(event);
     expect(response.statusCode).toBe(202);
@@ -301,6 +315,7 @@ describe("hmrcItsaBsasSelfEmploymentAdjustPost ingestHandler", () => {
   });
 
   test("returns 200 when processing completes synchronously (large x-wait-time-ms)", async () => {
+    holdBundleWithTokens();
     mockHmrcSuccess(mockFetch, {});
 
     const event = buildAdjustEvent({ headers: { "x-wait-time-ms": "30000", "x-initial-request": "true" } });

@@ -41804,3 +41804,11 @@ cy = '''Mae CThEF yn disgwyl y Ffurflen hon, a gallwch ei hanfon o {from} ymlaen
 [strings."vat-submit.nothing-sent"]
 hash = "ad95dfd8033e"
 cy = '''Nid oes dim wedi’i anfon i CThEF.'''
+
+[strings."usage.itsa-year-cost-one"]
+hash = "a6e3185d2d9d"
+cy = '''Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a ddewiswyd gennych ar y dangosfwrdd.'''
+
+[strings."usage.itsa-year-cost-many"]
+hash = "f816430f7605"
+cy = '''Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer y {count} busnes a ddewiswyd gennych ar y dangosfwrdd.'''

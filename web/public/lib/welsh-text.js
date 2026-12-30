@@ -5809,6 +5809,10 @@ window.WELSH_TEXT = {
   "stripe.narrate-asking-portal": "Yn gofyn i Stripe am eich tudalen danysgrifio...",
   "stripe.narrate-going-checkout": "Yn mynd â chi i Stripe i dalu...",
   "stripe.narrate-going-portal": "Yn mynd â chi i’ch tudalen danysgrifio yn Stripe...",
+  "usage.itsa-year-cost-many":
+    "Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer y {count} busnes a ddewiswyd gennych ar y dangosfwrdd.",
+  "usage.itsa-year-cost-one":
+    "Mae eich blwyddyn Treth Incwm yn costio {tokens} credyd (tokens) ar gyfer yr {count} busnes a ddewiswyd gennych ar y dangosfwrdd.",
   "usage.read-failed": "Nid oedd modd darllen eich bwndeli a’ch credydau (tokens). Ail-lwythwch y dudalen i roi cynnig arall arni.",
   "vat-liabilities.col-due": "Dyddiad dyledus",
   "vat-liabilities.col-original": "Swm gwreiddiol",
