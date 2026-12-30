@@ -175,7 +175,7 @@ jobs:
           path: |
             web/public/tests/accessibility/pa11y-results.json
             web/public/tests/accessibility/pa11y-report.txt
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: ignore
 
   accessibility-axe:
@@ -232,7 +232,7 @@ jobs:
         with:
           name: axe-results
           path: web/public/tests/accessibility/axe-results.json
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: ignore
 
   accessibility-axe-wcag22:
@@ -289,7 +289,7 @@ jobs:
         with:
           name: axe-wcag22-results
           path: web/public/tests/accessibility/axe-wcag22-results.json
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: ignore
 
   accessibility-lighthouse:
@@ -320,7 +320,7 @@ jobs:
           path: |
             web/public/tests/accessibility/lighthouse-multi-results.json
             web/public/tests/accessibility/lighthouse/
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: ignore
 
   # Penetration checks (run in parallel)
@@ -427,7 +427,7 @@ jobs:
         with:
           name: zap-scan
           path: web/public/tests/penetration/zap-*
-          retention-days: 7
+          retention-days: 3
           if-no-files-found: ignore
 
   # Accessibility and fraud-prevention-header findings into the analytics lake, for the

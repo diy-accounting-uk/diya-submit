@@ -75,13 +75,13 @@ describe("the browser test shards", () => {
           [
             "--input-type=module",
             "-e",
-            'const { default: config } = await import("./playwright.config.js"); const { workers, use } = config.projects.find(({ name }) => name === "browser-tests"); console.log(JSON.stringify({ workers, video: use.video, trace: use.trace, screenshot: use.screenshot }));',
+            'const { default: config } = await import("./playwright.config.js"); const project = config.projects.find(({ name }) => name === "browser-tests"); const { video, trace, screenshot } = { ...config.use, ...project.use }; console.log(JSON.stringify({ workers: project.workers, video: video.mode, trace, screenshot }));',
           ],
           { encoding: "utf8", env: { PATH: process.env.PATH, ...env } },
         ),
       );
     const { SHARD, ...recording } = shardStep.env;
     expect(readBrowserProject(recording)).toEqual({ workers: 4, video: "off", trace: "retain-on-failure", screenshot: "only-on-failure" });
-    expect(readBrowserProject({ ...recording, TEST_AUTH_PASSWORD: "x" }).trace).toBeUndefined();
+    expect(readBrowserProject({ ...recording, TEST_AUTH_PASSWORD: "x" }).trace).toBe("off");
   });
 });

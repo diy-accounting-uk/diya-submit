@@ -266,7 +266,7 @@ jobs:
         with:
           name: alarm-outcome-${{ matrix.runner }}-${{ matrix.item.set }}-${{ matrix.item.fixture }}
           path: /tmp/alarm-replay-outcome.json
-          retention-days: 7
+          retention-days: 3
 
   score:
     needs: replay

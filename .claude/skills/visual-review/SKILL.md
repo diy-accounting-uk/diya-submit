@@ -35,7 +35,10 @@ pages the change reaches.
 
 1. **Test screenshots.** Take the screenshots from the passing run: the behaviour suite's
    `target/behaviour-test-results/` locally, or its CI artifact (`gh run download <run-id> -n
-   <artifact>`). Judge every screenshot of a step the change reaches.
+   <artifact>`), which lasts 3 days. Both hold the picture that each step takes. The picture of the page as a
+   passed test ends is kept only when the run sets `PW_SCREENSHOT=on`
+   (`PW_SCREENSHOT=on npm run test:<suite>-simulator`); `PW_VIDEO=on` and `PW_TRACE=on` do the same for the
+   video and the trace. Judge every screenshot of a step the change reaches.
 2. **Refresh the published screenshots.** After the change lands: `npm run video:walkthrough`
    for the guide's journey steps, the site screenshots (`scripts/site-screenshots.mjs`), and, for a major change, re-record the videos that show it
    (`.claude/skills/site-video-capture/SKILL.md`, then `.claude/skills/video-publish/SKILL.md`).
