@@ -451,69 +451,16 @@ jobs:
           CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
           PRIMARY_ACCOUNT_ID: ${{ vars.SUBMIT_ACCOUNT_ID }}
         run: |
-          # The deploy runs in its own process group so the stall watchdog can stop it. A stopped deploy
-          # gets one more try, once CloudFormation has settled: it refuses a deploy of a stack that is
-          # still changing.
-          STACKS="${ENVIRONMENT_NAME}-env-LakeStack ${ENVIRONMENT_NAME}-env-LakeLogsStack"
-          REGIONS="$AWS_REGION us-east-1"
-          STALL_MARKER="$RUNNER_TEMP/stack-stall-marker"
-          deploy() {
-            rm -f "$STALL_MARKER"
-            setsid npx dotenv run -q -f "../.env.${ENVIRONMENT_NAME}" -- \
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$ENVIRONMENT_NAME-env-LakeStack $ENVIRONMENT_NAME-env-LakeLogsStack" \
+            --regions "$AWS_REGION us-east-1" \
+            -- \
+            npx dotenv run -q -f "../.env.${ENVIRONMENT_NAME}" -- \
               npx cdk deploy --all \
                 --require-approval never \
                 --ci true \
                 --no-notices \
-                --outputs-file ../cdk-submit-lake.out/cdk-outputs-lake.json &
-            CDK_PID=$!
-            WATCHDOG_PIDS=()
-            for STACK in $STACKS; do
-              node ../scripts/ci/stack-stall-watchdog.mjs \
-                --stack "$STACK" \
-                --regions "$REGIONS" \
-                --kill-group "$CDK_PID" \
-                --marker "$STALL_MARKER" &
-              WATCHDOG_PIDS+=("$!")
-            done
-            CDK_EXIT=0
-            wait "$CDK_PID" || CDK_EXIT=$?
-            kill "${WATCHDOG_PIDS[@]}" 2>/dev/null || true
-            wait "${WATCHDOG_PIDS[@]}" 2>/dev/null || true
-            # A stopped cdk can still exit 0.
-            if [ -s "$STALL_MARKER" ] && [ "$CDK_EXIT" -eq 0 ]; then CDK_EXIT=1; fi
-            return "$CDK_EXIT"
-          }
-          DEPLOY_EXIT=0
-          deploy || DEPLOY_EXIT=$?
-          if [ -s "$STALL_MARKER" ]; then
-            echo "::warning::cdk deploy stopped by the stall watchdog; one more try follows when its stacks settle"
-            SETTLE_DEADLINE=$((SECONDS + 900))
-            while true; do
-              CHANGING=""
-              for REGION in $REGIONS; do
-                IN_PROGRESS=$(aws cloudformation list-stacks --region "$REGION" \
-                  --stack-status-filter CREATE_IN_PROGRESS ROLLBACK_IN_PROGRESS DELETE_IN_PROGRESS UPDATE_IN_PROGRESS \
-                    UPDATE_COMPLETE_CLEANUP_IN_PROGRESS UPDATE_ROLLBACK_IN_PROGRESS UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS \
-                  --query "StackSummaries[].StackName" --output text)
-                for STACK in $STACKS; do
-                  if tr '\t' '\n' <<< "$IN_PROGRESS" | grep -xF "$STACK" > /dev/null; then CHANGING="$CHANGING $STACK ($REGION)"; fi
-                done
-              done
-              if [ -z "$CHANGING" ]; then break; fi
-              if [ "$SECONDS" -ge "$SETTLE_DEADLINE" ]; then
-                echo "::error::Still changing 15 minutes after the stopped deploy, so there is no second try:$CHANGING"
-                exit 1
-              fi
-              sleep 30
-            done
-            DEPLOY_EXIT=0
-            deploy || DEPLOY_EXIT=$?
-            if [ -s "$STALL_MARKER" ]; then
-              echo "::error::cdk deploy stopped by the stall watchdog on its second try"
-              cat "$STALL_MARKER"
-            fi
-          fi
-          if [ "$DEPLOY_EXIT" -ne 0 ]; then exit "$DEPLOY_EXIT"; fi
+                --outputs-file ../cdk-submit-lake.out/cdk-outputs-lake.json
 
   deploy-analytics:
     name: 'deploy analytics'
@@ -818,74 +765,21 @@ jobs:
         run: |
           ./mvnw --errors clean verify -DskipTests -Dmaven.compiler.source=${{ env.JAVA_VERSION }} -Dmaven.compiler.target=${{ env.JAVA_VERSION }}
           cd cdk-environment
-          cat ../.env.${{ needs.names.outputs.environment-name }}
-          # The deploy runs in its own process group so the stall watchdog can stop it. A stopped deploy
-          # gets one more try, once CloudFormation has settled: it refuses a deploy of a stack that is
-          # still changing.
-          STACKS="${{ needs.names.outputs.environment-name }}-env-IdentityStack"
-          REGIONS="$AWS_REGION"
-          STALL_MARKER="$RUNNER_TEMP/stack-stall-marker"
-          deploy() {
-            rm -f "$STALL_MARKER"
-            setsid npx dotenv run -q -f ../.env.${{ needs.names.outputs.environment-name }} -- \
+          cat "../.env.$ENVIRONMENT_NAME"
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "$ENVIRONMENT_NAME-env-IdentityStack" \
+            --regions "$AWS_REGION" \
+            -- \
+            npx dotenv run -q -f "../.env.$ENVIRONMENT_NAME" -- \
               npx cdk deploy \
-                ${{ needs.names.outputs.environment-name }}-env-IdentityStack \
+                "$ENVIRONMENT_NAME-env-IdentityStack" \
                 --exclusively \
                 --require-approval never \
                 --ci true \
                 --no-notices \
                 --concurrency 4 \
                 --asset-parallelism \
-                --outputs-file ../cdk-submit-environment.out/cdk-outputs-identity.json &
-            CDK_PID=$!
-            WATCHDOG_PIDS=()
-            for STACK in $STACKS; do
-              node ../scripts/ci/stack-stall-watchdog.mjs \
-                --stack "$STACK" \
-                --regions "$REGIONS" \
-                --kill-group "$CDK_PID" \
-                --marker "$STALL_MARKER" &
-              WATCHDOG_PIDS+=("$!")
-            done
-            CDK_EXIT=0
-            wait "$CDK_PID" || CDK_EXIT=$?
-            kill "${WATCHDOG_PIDS[@]}" 2>/dev/null || true
-            wait "${WATCHDOG_PIDS[@]}" 2>/dev/null || true
-            # A stopped cdk can still exit 0.
-            if [ -s "$STALL_MARKER" ] && [ "$CDK_EXIT" -eq 0 ]; then CDK_EXIT=1; fi
-            return "$CDK_EXIT"
-          }
-          DEPLOY_EXIT=0
-          deploy || DEPLOY_EXIT=$?
-          if [ -s "$STALL_MARKER" ]; then
-            echo "::warning::cdk deploy stopped by the stall watchdog; one more try follows when its stacks settle"
-            SETTLE_DEADLINE=$((SECONDS + 900))
-            while true; do
-              CHANGING=""
-              for REGION in $REGIONS; do
-                IN_PROGRESS=$(aws cloudformation list-stacks --region "$REGION" \
-                  --stack-status-filter CREATE_IN_PROGRESS ROLLBACK_IN_PROGRESS DELETE_IN_PROGRESS UPDATE_IN_PROGRESS \
-                    UPDATE_COMPLETE_CLEANUP_IN_PROGRESS UPDATE_ROLLBACK_IN_PROGRESS UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS \
-                  --query "StackSummaries[].StackName" --output text)
-                for STACK in $STACKS; do
-                  if tr '\t' '\n' <<< "$IN_PROGRESS" | grep -xF "$STACK" > /dev/null; then CHANGING="$CHANGING $STACK ($REGION)"; fi
-                done
-              done
-              if [ -z "$CHANGING" ]; then break; fi
-              if [ "$SECONDS" -ge "$SETTLE_DEADLINE" ]; then
-                echo "::error::Still changing 15 minutes after the stopped deploy, so there is no second try:$CHANGING"
-                exit 1
-              fi
-              sleep 30
-            done
-            DEPLOY_EXIT=0
-            deploy || DEPLOY_EXIT=$?
-            if [ -s "$STALL_MARKER" ]; then
-              echo "::error::cdk deploy stopped by the stall watchdog on its second try"
-              cat "$STALL_MARKER"
-            fi
-          fi
-          if [ "$DEPLOY_EXIT" -ne 0 ]; then exit "$DEPLOY_EXIT"; fi
+                --outputs-file ../cdk-submit-environment.out/cdk-outputs-identity.json
           cd ..
         env:
           ENVIRONMENT_NAME: ${{ needs.names.outputs.environment-name }}
@@ -1002,65 +896,12 @@ jobs:
           CDK_DEFAULT_ACCOUNT: ${{ env.COST_ACCOUNT_ID }}
           CDK_DEFAULT_REGION: ${{ env.AWS_REGION }}
         run: |
-          # The deploy runs in its own process group so the stall watchdog can stop it. A stopped deploy
-          # gets one more try, once CloudFormation has settled: it refuses a deploy of a stack that is
-          # still changing.
-          STACKS="cost-CostExportStack"
-          REGIONS="$AWS_REGION"
-          STALL_MARKER="$RUNNER_TEMP/stack-stall-marker"
-          deploy() {
-            rm -f "$STALL_MARKER"
-            setsid npx cdk deploy --all \
+          ../scripts/ci/cdk-deploy-watched.sh \
+            --stacks "cost-CostExportStack" \
+            --regions "$AWS_REGION" \
+            -- \
+            npx cdk deploy --all \
               --require-approval never \
               --ci true \
               --no-notices \
-              --outputs-file ../cdk-submit-cost.out/cdk-outputs-cost.json &
-            CDK_PID=$!
-            WATCHDOG_PIDS=()
-            for STACK in $STACKS; do
-              node ../scripts/ci/stack-stall-watchdog.mjs \
-                --stack "$STACK" \
-                --regions "$REGIONS" \
-                --kill-group "$CDK_PID" \
-                --marker "$STALL_MARKER" &
-              WATCHDOG_PIDS+=("$!")
-            done
-            CDK_EXIT=0
-            wait "$CDK_PID" || CDK_EXIT=$?
-            kill "${WATCHDOG_PIDS[@]}" 2>/dev/null || true
-            wait "${WATCHDOG_PIDS[@]}" 2>/dev/null || true
-            # A stopped cdk can still exit 0.
-            if [ -s "$STALL_MARKER" ] && [ "$CDK_EXIT" -eq 0 ]; then CDK_EXIT=1; fi
-            return "$CDK_EXIT"
-          }
-          DEPLOY_EXIT=0
-          deploy || DEPLOY_EXIT=$?
-          if [ -s "$STALL_MARKER" ]; then
-            echo "::warning::cdk deploy stopped by the stall watchdog; one more try follows when its stacks settle"
-            SETTLE_DEADLINE=$((SECONDS + 900))
-            while true; do
-              CHANGING=""
-              for REGION in $REGIONS; do
-                IN_PROGRESS=$(aws cloudformation list-stacks --region "$REGION" \
-                  --stack-status-filter CREATE_IN_PROGRESS ROLLBACK_IN_PROGRESS DELETE_IN_PROGRESS UPDATE_IN_PROGRESS \
-                    UPDATE_COMPLETE_CLEANUP_IN_PROGRESS UPDATE_ROLLBACK_IN_PROGRESS UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS \
-                  --query "StackSummaries[].StackName" --output text)
-                for STACK in $STACKS; do
-                  if tr '\t' '\n' <<< "$IN_PROGRESS" | grep -xF "$STACK" > /dev/null; then CHANGING="$CHANGING $STACK ($REGION)"; fi
-                done
-              done
-              if [ -z "$CHANGING" ]; then break; fi
-              if [ "$SECONDS" -ge "$SETTLE_DEADLINE" ]; then
-                echo "::error::Still changing 15 minutes after the stopped deploy, so there is no second try:$CHANGING"
-                exit 1
-              fi
-              sleep 30
-            done
-            DEPLOY_EXIT=0
-            deploy || DEPLOY_EXIT=$?
-            if [ -s "$STALL_MARKER" ]; then
-              echo "::error::cdk deploy stopped by the stall watchdog on its second try"
-              cat "$STALL_MARKER"
-            fi
-          fi
-          if [ "$DEPLOY_EXIT" -ne 0 ]; then exit "$DEPLOY_EXIT"; fi
+              --outputs-file ../cdk-submit-cost.out/cdk-outputs-cost.json

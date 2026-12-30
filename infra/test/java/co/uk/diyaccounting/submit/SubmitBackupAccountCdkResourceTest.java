@@ -220,6 +220,30 @@ class SubmitBackupAccountCdkResourceTest {
     }
 
     @Test
+    void theDeploymentRoleMayReadWhatTheStallWatchdogAndItsWaitRead() {
+        Template template = synthAccessStack();
+
+        Matcher readState = Match.objectLike(Map.of(
+                "Sid",
+                "ReadCloudFormationState",
+                "Effect",
+                "Allow",
+                "Action",
+                List.of(
+                        "cloudformation:DescribeStacks",
+                        "cloudformation:DescribeStackEvents",
+                        "cloudformation:GetTemplate",
+                        "cloudformation:ListChangeSets",
+                        "cloudformation:ListStackResources",
+                        "cloudformation:ListStacks")));
+        template.hasResourceProperties(
+                "AWS::IAM::Policy",
+                Match.objectLike(Map.of(
+                        "PolicyDocument",
+                        Match.objectLike(Map.of("Statement", Match.arrayWith(List.of(readState)))))));
+    }
+
+    @Test
     void awsBackupHasARoleToRestoreUnder() {
         Template template = synthAccessStack();
 

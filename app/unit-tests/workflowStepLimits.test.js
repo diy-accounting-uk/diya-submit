@@ -13,7 +13,8 @@ const workflowDirectory = ".github/workflows";
 const isCheckout = (step) => step?.uses?.startsWith("actions/checkout@") ?? false;
 const isCdkDeploy = (step) => /\bcdk deploy\b/.test(step.run ?? "");
 const hasLimit = (step) => typeof step["timeout-minutes"] === "number" && step["timeout-minutes"] > 0;
-const hasStallWatchdog = (step) => /stack-stall-watchdog\.mjs[\s\S]*--kill-group/.test(step.run);
+const isWatched = (step) => /scripts\/ci\/cdk-deploy-watched\.sh\b[\s\S]*\s-- [\s\S]*\bcdk deploy\b/.test(step.run);
+const putsAnInputInShellText = (step) => /\$\{\{\s*(inputs|needs|github\.event)\b/.test(step.run);
 
 // The step after a first try, when it is the same checkout and runs only after the first one failed.
 function isSecondTryOf(first, step) {
@@ -44,12 +45,14 @@ function checkoutProblems(steps) {
 }
 
 function stepProblems(workflow) {
-  return Object.entries(workflow.jobs ?? {}).flatMap(([job, { steps = [] }]) =>
-    [
+  return Object.entries(workflow.jobs ?? {}).flatMap(([job, { steps = [] }]) => {
+    const deploys = steps.filter(isCdkDeploy);
+    return [
       ...checkoutProblems(steps),
-      ...steps.filter((step) => isCdkDeploy(step) && !hasStallWatchdog(step)).map(() => "a cdk deploy has no limit"),
-    ].map((problem) => `${job}: ${problem}`),
-  );
+      ...deploys.filter((step) => !isWatched(step)).map(() => "a cdk deploy has no limit"),
+      ...deploys.filter(putsAnInputInShellText).map(() => "a cdk deploy has an input in its shell text"),
+    ].map((problem) => `${job}: ${problem}`);
+  });
 }
 
 const workflows = readdirSync(workflowDirectory)
@@ -90,10 +93,14 @@ describe("workflow step limits", () => {
     expect(problemsOf(...steps)).toContain("build: a checkout has no second try");
   });
 
-  it("name the job of a cdk deploy with no stall watchdog", () => {
-    const deploy = "npx cdk deploy --all &";
-    const watchdog = 'node ../scripts/ci/stack-stall-watchdog.mjs --stack a --kill-group "$!" --marker m';
-    expect(problemsOf({ run: deploy })).toEqual(["build: a cdk deploy has no limit"]);
-    expect(problemsOf({ run: `${deploy}\n${watchdog}` })).toEqual([]);
+  it("name the job of a cdk deploy that the watchdog does not watch", () => {
+    const watched = '../scripts/ci/cdk-deploy-watched.sh --stacks a --regions eu-west-2 -- npx cdk deploy "$STACK_NAME"';
+    expect(problemsOf({ run: "npx cdk deploy --all" })).toEqual(["build: a cdk deploy has no limit"]);
+    expect(problemsOf({ run: watched })).toEqual([]);
+  });
+
+  it("name the job of a cdk deploy that takes an input as shell text", () => {
+    const run = "../scripts/ci/cdk-deploy-watched.sh --stacks a --regions eu-west-2 -- npx cdk deploy ${{ inputs.stackName }}";
+    expect(problemsOf({ run })).toEqual(["build: a cdk deploy has an input in its shell text"]);
   });
 });

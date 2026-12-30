@@ -63,7 +63,7 @@ jobs:
   plan:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 17
     permissions:
       contents: read
     outputs:
@@ -141,7 +141,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.items != '[]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 27
     environment: ci
     permissions:
       id-token: write
@@ -272,7 +272,7 @@ jobs:
     needs: replay
     if: ${{ !cancelled() && needs.replay.result != 'skipped' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 11
     permissions:
       contents: read
     steps:

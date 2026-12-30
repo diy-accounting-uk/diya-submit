@@ -43,7 +43,7 @@ jobs:
   set:
     name: 'set the kill switch ${{ inputs.state }} on ${{ inputs.environment-name }}'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 11
     environment: ${{ inputs.environment-name }}
     env:
       KILL_SWITCH_PARAMETER: /submit/${{ inputs.environment-name }}/agents/kill-switch

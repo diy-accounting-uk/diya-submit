@@ -61,7 +61,7 @@ jobs:
   # scripts/issue-agent-allowlist.mjs. A dispatch needs write access already and passes.
   gate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 8
     permissions:
       contents: read
     outputs:
@@ -105,7 +105,7 @@ jobs:
       (github.event.action == 'unlabeled' && github.event.label.name == 'maintainer-review' &&
       github.event.sender.login == 'antonycc' && contains(github.event.issue.labels.*.name, 'alarm')))
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 11
     steps:
       # first-pass: the first pass, held for the operator when it needs a second look. escalate: the
       # operator approved the hold, so the second pass runs. blocked: a dispatch on an issue that

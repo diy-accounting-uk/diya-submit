@@ -229,7 +229,7 @@ jobs:
     needs: review
     if: needs.review.outputs.proceed == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 22
     environment: prod
     permissions:
       contents: read
@@ -404,7 +404,7 @@ jobs:
     needs: [review, write]
     if: always() && !cancelled() && inputs.proof != 'leading-keys'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 11
     environment: prod
     permissions:
       id-token: write
