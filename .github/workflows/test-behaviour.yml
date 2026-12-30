@@ -144,11 +144,6 @@ jobs:
       - name: Run behaviour test
         run: npm run ${{ matrix.script }}
 
-      # playwrightTestWithout.js records every test on its own, whatever Playwright's video mode is.
-      - name: Drop the videos of a passed suite
-        if: ${{ success() }}
-        run: find target -name 'page@*.webm' -delete
-
       # The artifact service can refuse finalize after the suite passed
       - name: Upload artifacts
         if: ${{ !cancelled() }}
@@ -246,11 +241,6 @@ jobs:
           TEST_SERVER_TLS_CERT: ${{ runner.temp }}/local-tls.pem
           TEST_SERVER_TLS_KEY: ${{ runner.temp }}/local-tls.key
           TEST_SERVER_HTTPS_PORT: "3443"
-
-      # playwrightTestWithout.js records every test on its own, whatever Playwright's video mode is.
-      - name: Drop the videos of a passed suite
-        if: ${{ success() }}
-        run: find target -name 'page@*.webm' -delete
 
       - name: Upload artifacts (results)
         if: ${{ !cancelled() }}

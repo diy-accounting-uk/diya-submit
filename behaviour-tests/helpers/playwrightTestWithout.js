@@ -82,11 +82,30 @@ export function blockAnalyticsRequests(context) {
   });
 }
 
+const isRetry = ({ retry }) => retry > 0;
+const hasFailed = ({ status, expectedStatus }) => status !== expectedStatus;
+const always = () => true;
+
+// Playwright's modes of its `video` option: which runs of a test record, and which recordings stay.
+const VIDEO_MODES = {
+  "off": { records: () => false, keeps: () => false },
+  "on": { records: always, keeps: always },
+  "retain-on-failure": { records: always, keeps: hasFailed },
+  "on-first-retry": { records: ({ retry }) => retry === 1, keeps: always },
+  "on-all-retries": { records: isRetry, keeps: always },
+  "retain-on-first-failure": { records: (testInfo) => !isRetry(testInfo), keeps: hasFailed },
+  "retain-on-failure-and-retries": { records: always, keeps: (testInfo) => hasFailed(testInfo) || isRetry(testInfo) },
+};
+
 export const test = base.extend({
-  // Respect project/test use: options by applying contextOptions and explicitly enabling recordVideo
-  context: async ({ browser, contextOptions }, use, testInfo) => {
+  // Playwright's own context follows the `video` option, but refuses the beforeAll hooks that take a page.
+  context: async ({ browser, contextOptions, video }, use, testInfo) => {
+    const mode = VIDEO_MODES[video.mode ?? video];
+    if (!mode) throw new Error(`Unknown video mode: ${video.mode ?? video}`);
     const recordVideo = { dir: testInfo.outputPath(""), size: { width: 1280, height: 1024 } };
-    const context = await browser.newContext({ ...contextOptions, recordVideo });
+    const context = await browser.newContext({ ...contextOptions, ...(mode.records(testInfo) ? { recordVideo } : {}) });
+    const pages = [];
+    context.on("page", (page) => pages.push(page));
     await blockAnalyticsRequests(context);
     await use(context);
     try {
@@ -94,5 +113,6 @@ export const test = base.extend({
     } catch (e) {
       console.warn("Error closing context:", e);
     }
+    if (mode.records(testInfo) && !mode.keeps(testInfo)) await Promise.all(pages.map((page) => page.video().delete()));
   },
 });
