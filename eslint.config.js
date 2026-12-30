@@ -242,6 +242,7 @@ export default [
       "build/",
       "coverage/",
       "dist/",
+      "cdk-typescript/dist/",
       "exports/",
       "node_modules/",
       "eslint.config.js",

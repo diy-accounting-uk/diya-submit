@@ -42,7 +42,9 @@ Run the checks in one Bash call from the repository root:
 
 ```bash
 node --version; java -version 2>&1 | grep " version "; test -d node_modules && echo node_modules ok
-ls -d "${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}"/chromium-* 2>/dev/null || echo "no playwright chromium"; echo "CHROME_PATH=${CHROME_PATH:-}"
+npx playwright install --dry-run chromium | sed -n 's/^ *Install location: *//p' |
+  while read -r build; do test -f "$build/INSTALLATION_COMPLETE" && echo "$build ok" || echo "$build missing"; done
+echo "CHROME_PATH=${CHROME_PATH:-}"
 echo "BASH_DEFAULT_TIMEOUT_MS=${BASH_DEFAULT_TIMEOUT_MS:-unset} BASH_MAX_TIMEOUT_MS=${BASH_MAX_TIMEOUT_MS:-unset}"
 git remote get-url origin; git log -1 --oneline origin/main
 age --version; aws --version
@@ -53,7 +55,7 @@ age --version; aws --version
 | `node --version` | `v24.*` (the repository's `engines`) | The VM has Node 22 on `PATH`. The environment's setup script installs Node 24. |
 | `java -version` | 25 (the pom's target) | The VM has OpenJDK 21. The setup script installs JDK 25. |
 | `node_modules` | present | Run `npm ci`. The setup script runs it. |
-| Playwright Chromium | a `chromium-*` folder | Run `npx playwright install chromium`. It needs the Playwright download domains (`cdn.playwright.dev`, `playwright.download.prss.microsoft.com`) on the environment's allowlist. `playwright.config.js` does not read `CHROME_PATH`. |
+| Playwright Chromium | `ok` for each build that the installed Playwright names, the headless shell included; another build does not count | After `npm ci`, run `npx playwright install --with-deps chromium chromium-headless-shell`, which installs those builds. It needs the Playwright download domains (`cdn.playwright.dev`, `playwright.download.prss.microsoft.com`) on the environment's allowlist. `playwright.config.js` does not read `CHROME_PATH`. |
 | The two timeout variables | `3600000` each | Without them a command moves to the background after 10 minutes and stops 30 minutes later. |
 | `age --version` | `v1.3.2` | The setup script installs it. Without it you cannot decrypt AWS credentials, so you take no task that needs AWS. |
 | `aws --version` | `aws-cli/2.*` | `scripts/proxy-secrets.sh` calls the AWS CLI. Without it you take no task that runs that script. |
