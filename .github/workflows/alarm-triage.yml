@@ -69,6 +69,17 @@ jobs:
     steps:
       - name: Checkout the allow list
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: scripts/issue-agent-allowlist.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Checkout the allow list (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: scripts/issue-agent-allowlist.mjs
           sparse-checkout-cone-mode: false
@@ -128,6 +139,17 @@ jobs:
       # directory is fetched, since this job reads nothing else from the tree.
       - name: Checkout the budget action
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          sparse-checkout: .github/actions/agent-run-budget
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Checkout the budget action (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           sparse-checkout: .github/actions/agent-run-budget
           sparse-checkout-cone-mode: false
@@ -251,6 +273,16 @@ jobs:
       - name: Checkout
         if: steps.role.outputs.configured == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
@@ -1095,6 +1127,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           persist-credentials: false
 

@@ -50,6 +50,15 @@ jobs:
       release-tag: ${{ steps.version.outputs.release_tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           fetch-depth: 0
 
@@ -110,6 +119,15 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           fetch-depth: 0
 
@@ -127,6 +145,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           fetch-depth: 0
 
@@ -164,6 +191,16 @@ jobs:
           permission-contents: write
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+          token: ${{ steps.release-token.outputs.token }}
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           fetch-depth: 0
           token: ${{ steps.release-token.outputs.token }}
@@ -227,6 +264,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          ref: ${{ needs.sync-versions.outputs.commit-sha }}
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           ref: ${{ needs.sync-versions.outputs.commit-sha }}
 
@@ -253,6 +299,15 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          ref: ${{ needs.sync-versions.outputs.commit-sha }}
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           ref: ${{ needs.sync-versions.outputs.commit-sha }}
 
@@ -294,6 +349,17 @@ jobs:
           permission-contents: write
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          ref: ${{ needs.sync-versions.outputs.commit-sha }}
+          fetch-depth: 0
+          token: ${{ steps.release-token.outputs.token }}
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           ref: ${{ needs.sync-versions.outputs.commit-sha }}
           fetch-depth: 0

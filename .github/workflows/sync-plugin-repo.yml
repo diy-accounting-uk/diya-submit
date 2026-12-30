@@ -35,9 +35,28 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Check out the plugin repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout-2
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          repository: diy-accounting-uk/diya-submit-plugin
+          ref: main
+          path: plugin-repo
+          ssh-key: ${{ secrets.PLUGIN_REPO_DEPLOY_KEY }}
+      - name: Check out the plugin repository (second try)
+        if: steps.checkout-2.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           repository: diy-accounting-uk/diya-submit-plugin
           ref: main

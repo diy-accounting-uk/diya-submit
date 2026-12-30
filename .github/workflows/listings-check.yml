@@ -50,6 +50,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
@@ -98,9 +105,30 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
 
       - name: Checkout the spreadsheets and DIYA-GL sites
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout-2
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          repository: diy-accounting-uk/diya-spreadsheets
+          path: siblings/diya-spreadsheets
+          persist-credentials: false
+          sparse-checkout: |
+            web/spreadsheets.diyaccounting.co.uk/public
+            web/diya-gl.co.uk/public
+      - name: Checkout the spreadsheets and DIYA-GL sites (second try)
+        if: steps.checkout-2.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           repository: diy-accounting-uk/diya-spreadsheets
           path: siblings/diya-spreadsheets
@@ -111,6 +139,19 @@ jobs:
 
       - name: Checkout the company site
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout-3
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          repository: diy-accounting-uk/diya-www
+          path: siblings/diya-www
+          persist-credentials: false
+          sparse-checkout: |
+            web/www.diyaccounting.co.uk/public
+      - name: Checkout the company site (second try)
+        if: steps.checkout-3.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           repository: diy-accounting-uk/diya-www
           path: siblings/diya-www

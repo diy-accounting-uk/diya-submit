@@ -72,6 +72,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           persist-credentials: false
 
@@ -95,6 +104,19 @@ jobs:
       - name: Check out the private set
         if: inputs.set == 'private' || inputs.set == 'both'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout-2
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          repository: diy-accounting-uk/diya-private
+          token: ${{ steps.private-read-token.outputs.token }}
+          path: private-set
+          sparse-checkout: engineering/submit/alarm-replay
+          persist-credentials: false
+      - name: Check out the private set (second try)
+        if: steps.checkout-2.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           repository: diy-accounting-uk/diya-private
           token: ${{ steps.private-read-token.outputs.token }}
@@ -133,6 +155,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           persist-credentials: false
 
@@ -156,6 +187,19 @@ jobs:
       - name: Check out the private set
         if: matrix.item.set == 'private'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout-2
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          repository: diy-accounting-uk/diya-private
+          token: ${{ steps.private-read-token.outputs.token }}
+          path: private-set
+          sparse-checkout: engineering/submit/alarm-replay
+          persist-credentials: false
+      - name: Check out the private set (second try)
+        if: steps.checkout-2.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           repository: diy-accounting-uk/diya-private
           token: ${{ steps.private-read-token.outputs.token }}
@@ -234,6 +278,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
         with:
           persist-credentials: false
 
