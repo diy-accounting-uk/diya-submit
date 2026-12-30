@@ -34,7 +34,7 @@
     "test:system": "vitest run --config vitest.system.config.js"
   },
   "dependencies": {
-    "@diy-accounting-uk/diya-gl": "1.2.129",
+    "@diy-accounting-uk/diya-gl": "1.2.130",
     "@modelcontextprotocol/sdk": "1.32.3",
     "happy-dom": "21.0.4",
     "zod": "^4.6.7"

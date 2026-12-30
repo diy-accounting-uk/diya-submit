@@ -1678,7 +1678,7 @@
       "section": "DIYA-GL book format",
       "summary": "The MCP server's ledger tool answers three management reports, each a function in app/lib/ledger-reports.js that an engine caller runs the same way.",
       "url": "https://spreadsheets.diyaccounting.co.uk/schema/diya-gl-docs.md",
-      "text": "The MCP server's ledger tool answers three management reports, each a function in app/lib/ledger-reports.js that an engine caller runs the same way. cashFlow gives the receipts, payments and closing balance of the bank accounts month by month (a transfer between the book's own bank accounts, bank code X, is shown apart) and the runway: the closing balance over the average monthly fall in cash across the last months, or nothing when cash did not fall. keyFigures (Company books) gives turnover, cost of sales, gross profit and margin, overheads, and debtor and creditor days: the aged balance at the end of the range over the gross invoiced in it, times the days. budget (Company books) sets the book's budget rows against what the lines posted. A budget row is for one profit and loss account in one calendar month, as the profit and loss account shows it (income and expense both positive), and is a budget unless it says forecast. Each account, month and kind has one row. A rolled book starts without them. The edit is setBudget (set a row, or remove it with a null amount); the edit_lines tool runs it."
+      "text": "The MCP server's ledger tool answers three management reports, each a function in app/lib/ledger-reports.js that an engine caller runs the same way. cashFlow gives the receipts, payments and closing balance of the bank accounts month by month (both sides of a transfer between the book's own bank accounts, bank code X, BB, BC, BS or BD, are shown apart) and the runway: the closing balance over the average monthly fall in cash across the last months, or nothing when cash did not fall. keyFigures (Company books) gives turnover, cost of sales, gross profit and margin, overheads, and debtor and creditor days: the aged balance at the end of the range over the gross invoiced in it, times the days. budget (Company books) sets the book's budget rows against what the lines posted. A budget row is for one profit and loss account in one calendar month, as the profit and loss account shows it (income and expense both positive), and is a budget unless it says forecast. Each account, month and kind has one row. A rolled book starts without them. The edit is setBudget (set a row, or remove it with a null amount); the edit_lines tool runs it."
     },
     {
       "source": "DIY Accounting manual",
@@ -8192,7 +8192,7 @@
     }
   ],
   "bookFormat": {
-    "diyaGlVersion": "1.2.129",
+    "diyaGlVersion": "1.2.130",
     "files": [
       { "name": "book.toml", "holds": "the business, the period, the chart of accounts, the tax settings and the registers, in TOML" },
       { "name": "lines.jsonl", "holds": "the transaction lines, one JSON object a line" },
