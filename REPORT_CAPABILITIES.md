@@ -405,6 +405,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [OPS-112](#ops-112-provision-the-api-gateway-stack) Provision the API Gateway stack: use when the account's API Gateway with its Lambda integrations needs synthesizing or redeploying.
     - [OPS-113](#ops-113-provision-the-dynamodb-and-s3-data-stack) Provision the DynamoDB and S3 data stack: use when the application's DynamoDB tables and S3 buckets need synthesizing with encryption, PITR and TTL policies.
     - [OPS-114](#ops-114-provision-ecr-image-repositories) Provision ECR image repositories: use when the ECR repositories the Lambda Docker images push to need creating with lifecycle policies.
+    - [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact) Store a private npm package in CodeArtifact: use when a private npm package needs a store in the ci or the prod account, or a role that publishes or reads it changes.
     - [OPS-115](#ops-115-provision-the-edgecloudfront-stack) Provision the Edge/CloudFront stack: use when CloudFront distributions, edge functions or caching behaviours for the web app and API need synthesizing.
     - [OPS-116](#ops-116-provision-the-holding-page-stack) Provision the holding-page stack: use when the submit service's own holding page needs its own CloudFront distribution for a failover retarget.
     - [OPS-117](#ops-117-provision-the-observability-stack) Provision the Observability stack: use when an account's CloudTrail, GuardDuty, Security Hub, security SNS topic or shared dashboards need synthesizing.
@@ -2832,7 +2833,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [Environment and accounts](#environment-and-accounts-ops): [OPS-60](#ops-60-guide-github-repository-configuration) Guide GitHub repository configuration · [OPS-61](#ops-61-design-ci-branch-deploys-off-the-apex) Design CI branch deploys off the apex · [OPS-62](#ops-62-report-accessibility-penetration-testing) Report accessibility penetration testing · [OPS-64](#ops-64-runbook-information-security-operations) Runbook information-security operations · [OPS-65](#ops-65-document-security-policy-and-disclosure) Document security policy and disclosure · [OPS-66](#ops-66-create-an-hmrc-sandbox-test-user) Create an HMRC sandbox test user · [OPS-67](#ops-67-apply-google-cloud--ga4-infrastructure) Apply Google Cloud / GA4 infrastructure · [OPS-68](#ops-68-provision-and-assume-roles-for-test-user-provisioning) Provision and assume roles for test-user provisioning · [OPS-69](#ops-69-assume-and-clear-local-aws-deployment-credentials) Assume and clear local AWS deployment credentials · [OPS-103](#ops-103-bootstrap-a-new-aws-account-for-cdk) Bootstrap a new AWS account for CDK
 - [Shared runtime libraries](#shared-runtime-libraries-ops): [OPS-81](#ops-81-mask-and-redact-sensitive-data-from-logs) Mask and redact sensitive data from logs · [OPS-164](#ops-164-record-an-outbound-call-to-hmrc-companies-house-or-stripe) Record an outbound call to HMRC, Companies House or Stripe · [OPS-167](#ops-167-read-a-secrets-manager-secret-with-a-five-minute-cache-and-a-forced-refresh) Read a Secrets Manager secret with a five minute cache and a forced refresh · [OPS-82](#ops-82-provide-a-shared-dynamodb-client) Provide a shared DynamoDB client · [OPS-83](#ops-83-emit-cloudwatch-emf-metrics) Emit CloudWatch EMF metrics · [OPS-84](#ops-84-validate-required-environment-variables-at-startup) Validate required environment variables at startup · [OPS-85](#ops-85-obtain-and-use-github-app-api-tokens) Obtain and use GitHub App API tokens · [OPS-86](#ops-86-provide-structured-pii-redacting-logging) Provide structured PII-redacting logging · [OPS-87](#ops-87-process-sqs-message-batches-in-lambda-workers) Process SQS message batches in Lambda workers
 - [Backup and disaster recovery](#backup-and-disaster-recovery-ops): [OPS-109](#ops-109-disaster-recovery-restore-into-a-new-prod-account) Disaster-recovery restore into a new prod account · [OPS-110](#ops-110-force-logout-all-users-during-a-security-incident) Force logout all users during a security incident
-- [CDK infrastructure stacks](#cdk-infrastructure-stacks-ops): [OPS-111](#ops-111-provision-cross-account-backup-vaults-and-plans) Provision cross-account backup vaults and plans · [OPS-112](#ops-112-provision-the-api-gateway-stack) Provision the API Gateway stack · [OPS-113](#ops-113-provision-the-dynamodb-and-s3-data-stack) Provision the DynamoDB and S3 data stack · [OPS-114](#ops-114-provision-ecr-image-repositories) Provision ECR image repositories · [OPS-115](#ops-115-provision-the-edgecloudfront-stack) Provision the Edge/CloudFront stack · [OPS-116](#ops-116-provision-the-holding-page-stack) Provision the holding-page stack · [OPS-117](#ops-117-provision-the-observability-stack) Provision the Observability stack · [OPS-118](#ops-118-provision-the-observability-stack-in-us-east-1) Provision the Observability stack in us-east-1 · [OPS-119](#ops-119-provision-the-ops-stack) Provision the Ops stack · [OPS-120](#ops-120-provision-the-publish-stack) Provision the Publish stack · [OPS-121](#ops-121-provision-the-security-baseline-stack) Provision the Security Baseline stack · [OPS-122](#ops-122-provision-the-security-detection-stack) Provision the Security Detection stack
+- [CDK infrastructure stacks](#cdk-infrastructure-stacks-ops): [OPS-111](#ops-111-provision-cross-account-backup-vaults-and-plans) Provision cross-account backup vaults and plans · [OPS-112](#ops-112-provision-the-api-gateway-stack) Provision the API Gateway stack · [OPS-113](#ops-113-provision-the-dynamodb-and-s3-data-stack) Provision the DynamoDB and S3 data stack · [OPS-114](#ops-114-provision-ecr-image-repositories) Provision ECR image repositories · [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact) Store a private npm package in CodeArtifact · [OPS-115](#ops-115-provision-the-edgecloudfront-stack) Provision the Edge/CloudFront stack · [OPS-116](#ops-116-provision-the-holding-page-stack) Provision the holding-page stack · [OPS-117](#ops-117-provision-the-observability-stack) Provision the Observability stack · [OPS-118](#ops-118-provision-the-observability-stack-in-us-east-1) Provision the Observability stack in us-east-1 · [OPS-119](#ops-119-provision-the-ops-stack) Provision the Ops stack · [OPS-120](#ops-120-provision-the-publish-stack) Provision the Publish stack · [OPS-121](#ops-121-provision-the-security-baseline-stack) Provision the Security Baseline stack · [OPS-122](#ops-122-provision-the-security-detection-stack) Provision the Security Detection stack
 - [CDK shared constructs and naming](#cdk-shared-constructs-and-naming-ops): [OPS-123](#ops-123-wire-cdk-application-entrypoints-per-account) Wire CDK application entrypoints per account · [OPS-124](#ops-124-define-shared-lambda-cdk-constructs) Define shared Lambda CDK constructs · [OPS-125](#ops-125-name-and-tag-cdk-resources-consistently) Name and tag CDK resources consistently · [OPS-126](#ops-126-provide-config-composition-helpers-for-cdk-code) Provide config-composition helpers for CDK code · [OPS-127](#ops-127-upsert-route53-alias-and-plain-records-via-custom-resource) Upsert Route53 alias and plain records via custom resource · [OPS-128](#ops-128-generate-s3-lifecycle-rules-for-storage-tiering) Generate S3 lifecycle rules for storage tiering · [OPS-129](#ops-129-configure-lambdacdk-application-logging) Configure Lambda/CDK application logging · [OPS-130](#ops-130-track-runtime-and-dependency-lifecycle) Track runtime and dependency lifecycle
 <!-- /generated:area OPS -->
 
@@ -4674,6 +4675,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [OPS-112](#ops-112-provision-the-api-gateway-stack) Provision the API Gateway stack
 - [OPS-113](#ops-113-provision-the-dynamodb-and-s3-data-stack) Provision the DynamoDB and S3 data stack
 - [OPS-114](#ops-114-provision-ecr-image-repositories) Provision ECR image repositories
+- [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact) Store a private npm package in CodeArtifact
 - [OPS-115](#ops-115-provision-the-edgecloudfront-stack) Provision the Edge/CloudFront stack
 - [OPS-116](#ops-116-provision-the-holding-page-stack) Provision the holding-page stack
 - [OPS-117](#ops-117-provision-the-observability-stack) Provision the Observability stack
@@ -4722,6 +4724,15 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `infra/main/java/co/uk/diyaccounting/submit/stacks/EcrStack.java`
 - **Files:** infra/main/java/co/uk/diyaccounting/submit/stacks/EcrStack.java
 - **Keywords:** ecr repository, docker image, lifecycle policy, lambda image
+
+#### OPS-229 Store a private npm package in CodeArtifact
+
+- **Use when:** a private npm package needs a store in the ci or the prod account, or a role that publishes or reads it changes.
+- **Does:** ClosedPackageStack creates the CodeArtifact domain `submit` and its repository `closed-packages`, with no upstream and no external connection. IdentityStack creates the publish role, the ci read role and the deployment role's read.
+- **Run:** `npm run cdk:synth-environment`
+- **Entry:** `infra/main/java/co/uk/diyaccounting/submit/stacks/ClosedPackageStack.java`
+- **Files:** infra/main/java/co/uk/diyaccounting/submit/stacks/ClosedPackageStack.java, infra/main/java/co/uk/diyaccounting/submit/names/ClosedPackageNames.java, infra/main/java/co/uk/diyaccounting/submit/stacks/IdentityStack.java
+- **Keywords:** codeartifact, private npm package, package store, publish role, read role
 
 #### OPS-115 Provision the Edge/CloudFront stack
 
@@ -8175,6 +8186,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - cloudwatch widget image: [DATA-65](#data-65-capture-aws-console-figures-as-images-for-the-operator-dashboard)
 - co-authored-by claude: [DATA-07](#data-07-pull-github-operator-effort-data)
 - code scanning: [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report), [DEV-34](#dev-34-clean-up-stale-deployments-and-branches)
+- codeartifact: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - codeql: [OPS-30](#ops-30-run-codeql-security-scanning), [SS-40](#ss-40-run-codeql-scanning)
 - codes entry: [MCP-20](#mcp-20-take-companies-house-codes-on-a-page-instead-of-in-the-chat)
 - codes link: [MCP-20](#mcp-20-take-companies-house-codes-on-a-page-instead-of-in-the-chat)
@@ -9618,6 +9630,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - pa11y: [DATA-14](#data-14-catalogue-compliance-findings-for-the-dashboard), [DEV-14](#dev-14-start-the-proxy-and-simulator-local-dev-environments), [SS-45](#ss-45-run-compliance-checks)
 - package downloads: [DATA-80](#data-80-pull-the-spreadsheets-sites-zip-downloads-into-the-lake)
 - package manager: [OPS-36](#ops-36-configure-dependabot-dependency-updates)
+- package store: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - package zip: [OPS-140](#ops-140-record-a-real-spreadsheet-workbook-in-collabora-online), [SS-16](#ss-16-write-workbooks-from-diya-gl-data)
 - package zips: [SS-09](#ss-09-build-package-zips-and-the-catalogue)
 - package-updates skill: [SS-19](#ss-19-update-annual-hmrc-tax-rate-data)
@@ -9805,6 +9818,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - privacy: [SITE-10](#site-10-serve-general-site-pages)
 - privacy banner: [SITE-15](#site-15-show-and-persist-cookie-consent)
 - private issue: [OPS-185](#ops-185-open-private-github-issues-from-trusted-aws-and-companies-house-events), [OPS-186](#ops-186-verify-a-trusted-event-issue-against-its-source-record), [OPS-187](#ops-187-check-a-trusted-event-issue-against-its-source-and-label-the-result), [OPS-188](#ops-188-prove-the-trusted-event-path-on-ci-and-prod)
+- private npm package: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - private report: [OPS-193](#ops-193-review-the-operator-dashboard-each-night)
 - private repository: [OPS-141](#ops-141-look-up-the-customer-behind-a-submission-failure-alarm), [OPS-210](#ops-210-scan-every-repository-and-branch-for-secrets)
 - privkey: [DEV-60](#dev-60-fetch-the-local-tls-certificate)
@@ -9856,6 +9870,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - publish artifacts: [OPS-51](#ops-51-publish-build-artifacts-and-documentation)
 - publish diya-gl: [SS-20](#ss-20-publish-diya-gl-to-npm-ghcr-and-the-homebrew-tap)
 - publish filter: [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing)
+- publish role: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - publish sitemap: [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap)
 - publish stack: [OPS-120](#ops-120-provision-the-publish-stack)
 - publish step: [OPS-162](#ops-162-bundle-submitcss-at-publish-time)
@@ -9901,6 +9916,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - re-key: [BILL-40](#bill-40-migrate-the-hashed-sub-salt), [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store)
 - re-record: [OPS-93](#ops-93-publish-demo-videos-to-youtube)
 - read only: [DEV-58](#dev-58-search-community-threads-for-the-campaign-skill)
+- read role: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - read-only: [DATA-44](#data-44-assert-google-oauth-client-configuration)
 - read-only agent: [OPS-194](#ops-194-run-a-read-only-nova-agent)
 - read-only aws query: [DEV-42](#dev-42-look-up-a-vat-submission-failure-alarms-customer)

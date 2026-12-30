@@ -137,6 +137,10 @@ class SubmitEnvironmentCdkResourceTest {
         // 5) Identity stack should create a Cognito User Pool
         Template.fromStack(env.identityStack).resourceCountIs("AWS::Cognito::UserPool", 1);
 
+        // The store of the private npm package is one domain with one repository
+        Template.fromStack(env.closedPackageStack).resourceCountIs("AWS::CodeArtifact::Domain", 1);
+        Template.fromStack(env.closedPackageStack).resourceCountIs("AWS::CodeArtifact::Repository", 1);
+
         // 6) Data stack creates DynamoDB tables + 2 GSIs + TTL via AwsCustomResource, and PITR via
         // a Provider-backed custom resource, for idempotent deployments, including
         // hmrcItsaBusinessDetailsGetAsyncRequests

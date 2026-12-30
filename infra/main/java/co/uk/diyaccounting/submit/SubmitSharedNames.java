@@ -12,6 +12,7 @@ import co.uk.diyaccounting.submit.names.ActivityNames;
 import co.uk.diyaccounting.submit.names.AnalyticsNames;
 import co.uk.diyaccounting.submit.names.AuthNames;
 import co.uk.diyaccounting.submit.names.BillingNames;
+import co.uk.diyaccounting.submit.names.ClosedPackageNames;
 import co.uk.diyaccounting.submit.names.CompaniesHouseNames;
 import co.uk.diyaccounting.submit.names.DataNames;
 import co.uk.diyaccounting.submit.names.DiyaGlNames;
@@ -112,6 +113,7 @@ public class SubmitSharedNames {
     public String billingWebhookStackId;
     public String ecrStackId;
     public String ue1EcrStackId;
+    public String closedPackageStackId;
     public String analyticsStackId;
     public String ingestionStackId;
     public String securityDetectionStackId;
@@ -160,6 +162,7 @@ public class SubmitSharedNames {
     public final DataNames data;
     public final ObservabilityNames observability;
     public final EcrNames ecr;
+    public final ClosedPackageNames closedPackage;
     public final AnalyticsNames analytics;
     public final ActivityNames activity;
     public final EmailNames email;
@@ -261,6 +264,7 @@ public class SubmitSharedNames {
         this.billingWebhookStackId = "%s-env-BillingWebhookStack".formatted(props.envName);
         this.ecrStackId = "%s-env-EcrStack".formatted(props.envName);
         this.ue1EcrStackId = "%s-env-EcrUE1Stack".formatted(props.envName);
+        this.closedPackageStackId = "%s-env-ClosedPackageStack".formatted(props.envName);
         this.analyticsStackId = "%s-env-AnalyticsStack".formatted(props.envName);
         this.ingestionStackId = "%s-env-IngestionStack".formatted(props.envName);
 
@@ -307,6 +311,7 @@ public class SubmitSharedNames {
         this.data = new DataNames(props, this);
         this.observability = new ObservabilityNames(props, this);
         this.ecr = new EcrNames(props, this);
+        this.closedPackage = new ClosedPackageNames(props);
         this.analytics = new AnalyticsNames(props, this);
         this.activity = new ActivityNames(props, this);
         this.email = new EmailNames(props, this);

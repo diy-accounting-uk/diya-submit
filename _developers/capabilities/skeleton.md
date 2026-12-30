@@ -585,6 +585,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- capability OPS-112 -->
 <!-- capability OPS-113 -->
 <!-- capability OPS-114 -->
+<!-- capability OPS-229 -->
 <!-- capability OPS-115 -->
 <!-- capability OPS-116 -->
 <!-- capability OPS-117 -->

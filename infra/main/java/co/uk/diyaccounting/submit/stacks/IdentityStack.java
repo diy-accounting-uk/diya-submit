@@ -50,6 +50,8 @@ import software.amazon.awscdk.services.cognito.UserPoolIdentityProviderGoogle;
 import software.amazon.awscdk.services.cognito.UserPoolIdentityProviderOidc;
 import software.amazon.awscdk.services.cognito.UserPoolOperation;
 import software.amazon.awscdk.services.iam.Effect;
+import software.amazon.awscdk.services.iam.IRole;
+import software.amazon.awscdk.services.iam.Policy;
 import software.amazon.awscdk.services.iam.PolicyStatement;
 import software.amazon.awscdk.services.iam.Role;
 import software.amazon.awscdk.services.iam.WebIdentityPrincipal;
@@ -479,6 +481,14 @@ public class IdentityStack extends Stack {
             cfnOutput(this, "ProdProofRoleArn", prodProofRole.getRoleArn());
         }
 
+        var closedPackagePublishRole = createClosedPackagePublishRole(githubOidcProviderArn, props);
+        cfnOutput(this, "ClosedPackagePublishRoleArn", closedPackagePublishRole.getRoleArn());
+        if (CLOSED_PACKAGE_READ_ENV_NAME.equals(props.envName())) {
+            var closedPackageReadRole = createClosedPackageReadRole(githubOidcProviderArn, props);
+            cfnOutput(this, "ClosedPackageReadRoleArn", closedPackageReadRole.getRoleArn());
+        }
+        grantClosedPackageReadToDeploymentRole(props);
+
         infof(
                 "IdentityStack %s created successfully for %s",
                 this.getNode().getId(), props.sharedNames().dashedDeploymentDomainName);
@@ -515,15 +525,27 @@ public class IdentityStack extends Stack {
     static final String PROD_PROOF_ROLE_NAME = "submit-prod-proof-role";
     static final String PROD_PROOF_WORKFLOW = "prod-proof.yml";
 
-    // A role that only the named workflow on main of a trusted repository can assume, for one hour.
+    // The repository that builds the private npm package, and its workflow that publishes it.
+    static final TrustedRepository CLOSED_PACKAGE_SOURCE =
+            new TrustedRepository("diy-accounting-uk", 283419752L, "diya-private", 1514977520L);
+    static final String CLOSED_PACKAGE_PUBLISH_WORKFLOW = "publish-fraud-prevention.yml";
+
+    // The read role exists in the ci account only: a branch or a pull request reads the ci store.
+    static final String CLOSED_PACKAGE_READ_ENV_NAME = "ci";
+
+    private static final String GITHUB_OIDC_HOST = "token.actions.githubusercontent.com";
+
+    // A role that only the named workflow on main of one of the repositories can assume, for one hour.
     private Role githubMainWorkflowRole(
-            String id, String roleName, String workflowFile, String githubOidcProviderArn, IdentityStackProps props) {
-        var repositories = props.trustedRepositories();
-        var subjects = TrustedRepository.subjectsOf(repositories, "ref:refs/heads/main");
+            String id,
+            String roleName,
+            String workflowFile,
+            String githubOidcProviderArn,
+            List<TrustedRepository> repositories,
+            List<String> subjects) {
         var jobWorkflowRefs = repositories.stream()
                 .map(repository -> repository.mainWorkflowRef(workflowFile))
                 .toList();
-        var oidcHost = "token.actions.githubusercontent.com";
         return Role.Builder.create(this, id)
                 .roleName(roleName)
                 .maxSessionDuration(Duration.hours(1))
@@ -532,11 +554,85 @@ public class IdentityStack extends Stack {
                         Map.of(
                                 "StringEquals",
                                 Map.of(
-                                        oidcHost + ":aud", "sts.amazonaws.com",
-                                        oidcHost + ":sub", TrustedRepository.conditionValue(subjects),
-                                        oidcHost + ":job_workflow_ref",
+                                        GITHUB_OIDC_HOST + ":aud", "sts.amazonaws.com",
+                                        GITHUB_OIDC_HOST + ":sub", TrustedRepository.conditionValue(subjects),
+                                        GITHUB_OIDC_HOST + ":job_workflow_ref",
                                                 TrustedRepository.conditionValue(jobWorkflowRefs)))))
                 .build();
+    }
+
+    private static List<String> mainSubjects(List<TrustedRepository> repositories) {
+        return TrustedRepository.subjectsOf(repositories, "ref:refs/heads/main");
+    }
+
+    // A repository with an id sends the subject that holds the ids, and another repository cannot take it by its name.
+    private static List<String> subjectsWithIds(TrustedRepository repository, String context) {
+        return TrustedRepository.subjectsOf(List.of(repository), context).stream()
+                .filter(subject -> subject.contains("@%d:".formatted(repository.id())))
+                .toList();
+    }
+
+    private Role createClosedPackagePublishRole(String githubOidcProviderArn, IdentityStackProps props) {
+        var names = props.sharedNames().closedPackage;
+        var role = githubMainWorkflowRole(
+                props.resourceNamePrefix() + "-ClosedPackagePublishRole",
+                names.publishRoleName,
+                CLOSED_PACKAGE_PUBLISH_WORKFLOW,
+                githubOidcProviderArn,
+                List.of(CLOSED_PACKAGE_SOURCE),
+                subjectsWithIds(CLOSED_PACKAGE_SOURCE, "ref:refs/heads/main"));
+        closedPackageReadStatements(props).forEach(role::addToPolicy);
+        role.addToPolicy(allow(List.of("codeartifact:PublishPackageVersion"), List.of(names.packageArn)));
+        return role;
+    }
+
+    // A pull request's job sends pull_request as the context of its subject, whoever opened it, and a
+    // push to a branch sends the branch. A job that names a GitHub environment sends that instead, so it
+    // cannot assume this role.
+    private Role createClosedPackageReadRole(String githubOidcProviderArn, IdentityStackProps props) {
+        var subjects = TrustedRepository.subjectsOf(props.trustedRepositories(), "ref:refs/heads/*", "pull_request");
+        var role = Role.Builder.create(this, props.resourceNamePrefix() + "-ClosedPackageReadRole")
+                .roleName(props.sharedNames().closedPackage.readRoleName)
+                .maxSessionDuration(Duration.hours(1))
+                .assumedBy(new WebIdentityPrincipal(
+                        githubOidcProviderArn,
+                        Map.of(
+                                "StringEquals",
+                                Map.of(GITHUB_OIDC_HOST + ":aud", "sts.amazonaws.com"),
+                                "StringLike",
+                                Map.of(GITHUB_OIDC_HOST + ":sub", TrustedRepository.conditionValue(subjects)))))
+                .build();
+        closedPackageReadStatements(props).forEach(role::addToPolicy);
+        return role;
+    }
+
+    private void grantClosedPackageReadToDeploymentRole(IdentityStackProps props) {
+        IRole deploymentRole = Role.fromRoleName(
+                this,
+                props.resourceNamePrefix() + "-DeploymentRole",
+                props.sharedNames().closedPackage.deploymentRoleName);
+        Policy.Builder.create(this, props.resourceNamePrefix() + "-DeploymentRoleClosedPackageRead")
+                .roles(List.of(deploymentRole))
+                .statements(closedPackageReadStatements(props))
+                .build();
+    }
+
+    // What npm needs to install from the store: a token of its domain, and the reads of its one repository.
+    private static List<PolicyStatement> closedPackageReadStatements(IdentityStackProps props) {
+        var names = props.sharedNames().closedPackage;
+        return List.of(
+                allow(List.of("codeartifact:GetAuthorizationToken"), List.of(names.domainArn)),
+                allow(
+                        List.of("codeartifact:GetRepositoryEndpoint", "codeartifact:ReadFromRepository"),
+                        List.of(names.repositoryArn)),
+                // GetAuthorizationToken asks STS for the token. The action takes no resource, so the
+                // condition holds it to CodeArtifact.
+                PolicyStatement.Builder.create()
+                        .effect(Effect.ALLOW)
+                        .actions(List.of("sts:GetServiceBearerToken"))
+                        .resources(List.of("*"))
+                        .conditions(Map.of("StringEquals", Map.of("sts:AWSServiceName", "codeartifact.amazonaws.com")))
+                        .build());
     }
 
     private Role createCloudWorkerRole(String githubOidcProviderArn, IdentityStackProps props) {
@@ -545,7 +641,8 @@ public class IdentityStack extends Stack {
                 CLOUD_WORKER_ROLE_NAME,
                 CLOUD_WORKER_WORKFLOW,
                 githubOidcProviderArn,
-                props);
+                props.trustedRepositories(),
+                mainSubjects(props.trustedRepositories()));
         addCloudWorkerStatements(cloudWorkerRole, props);
         return cloudWorkerRole;
     }
@@ -589,7 +686,8 @@ public class IdentityStack extends Stack {
                 COORDINATOR_ROLE_NAME,
                 COORDINATOR_WORKFLOW,
                 githubOidcProviderArn,
-                props);
+                props.trustedRepositories(),
+                mainSubjects(props.trustedRepositories()));
         addCloudWorkerStatements(role, props);
 
         var region = props.getEnv().getRegion();
@@ -808,7 +906,8 @@ public class IdentityStack extends Stack {
                 PROD_PROOF_ROLE_NAME,
                 PROD_PROOF_WORKFLOW,
                 githubOidcProviderArn,
-                props);
+                props.trustedRepositories(),
+                mainSubjects(props.trustedRepositories()));
         var region = props.getEnv().getRegion();
         var account = props.getEnv().getAccount();
         var env = props.envName();
