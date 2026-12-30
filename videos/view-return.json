@@ -244,8 +244,8 @@
           "until": "#obligationsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "HMRC answers with every period it holds.",
-          "headline": "HMRC sends the answer",
+          "caption": "HMRC's test service answers with example periods, from 2017.",
+          "headline": "The answer comes back",
           "keyWord": "answer"
         },
         {
@@ -448,21 +448,14 @@
           "until": "#returnResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 450000,
-          "caption": "HMRC sends back exactly what was filed.",
-          "headline": "HMRC sends the return",
+          "caption": "HMRC's test service sends back the return it holds.",
+          "headline": "The return comes back",
           "keyWord": "return",
           "instruction": "Wait for HMRC to send back the return it holds."
         },
         {
-          "action": "scroll",
-          "target": "#returnDetails"
-        },
-        {
-          "action": "hold",
-          "ms": 1500
-        },
-        {
           "action": "point",
+          "scrollTo": "#returnDetails .customer-copy-section",
           "target": "#returnDetails",
           "caption": "All nine boxes, just as they were submitted.",
           "headline": "Read all nine boxes",

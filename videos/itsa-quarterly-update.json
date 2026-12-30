@@ -133,7 +133,7 @@
           "text": "This is recorded on a local simulator of HMRC. It is not a live filing.",
           "headline": "A simulator, not a live filing",
           "keyWord": "simulator",
-          "instruction": "Read the notice at the top of the page: nothing you send reaches your real HMRC record."
+          "instruction": "Start from the Activities page. These pictures come from a simulator of HMRC, so nothing in them reached a real HMRC record."
         },
         {
           "action": "caption",
@@ -193,10 +193,11 @@
         },
         {
           "action": "await",
+          "scrollTo": "#businessPickerContainer",
           "until": "#businessPickerResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC answers with every business behind this Self Assessment.",
+          "caption": "The answer lists every business behind this Self Assessment.",
           "headline": "HMRC lists your businesses",
           "keyWord": "businesses",
           "instruction": "Read the businesses that HMRC lists."
@@ -259,7 +260,7 @@
         {
           "action": "click",
           "target": "#retrieveBtn",
-          "caption": "The read:self-assessment access from before still counts.",
+          "caption": "The permission you gave before still counts.",
           "headline": "Same access still counts",
           "keyWord": "access",
           "instruction": "Choose Retrieve obligations; the permission you gave already covers it."
@@ -269,7 +270,7 @@
           "until": "#obligationsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC answers with each quarter's due date and status.",
+          "caption": "The answer gives each quarter's due date and status.",
           "headline": "Due dates and status",
           "keyWord": "status",
           "instruction": "Read each quarter's due date and status in the obligations table."
@@ -451,7 +452,6 @@
           "instruction": "Check each figure and where in your records it came from."
         },
         {
-          "scrollTo": "#checkPage .send-step",
           "action": "click",
           "target": "#itsaCheckConfirmation",
           "caption": "Confirm that the figures match your records.",
@@ -476,10 +476,6 @@
           "headline": "The simulator accepts it",
           "keyWord": "accepts",
           "instruction": "Read the result to check that the quarterly update was accepted."
-        },
-        {
-          "action": "scroll",
-          "target": "#selfEmploymentPeriodResults"
         },
         {
           "action": "hold",
@@ -568,7 +564,7 @@
           "scrollTo": "#periodDetails .customer-copy-header",
           "target": "#periodDetails .customer-copy-header",
           "caption": "The record shows its period ID, its status and the date it was retrieved.",
-          "headline": "Number, status and date",
+          "headline": "Period ID, status and date",
           "keyWord": "status",
           "dwellMs": 600,
           "instruction": "Read the period ID, status and date retrieved at the top of the record."

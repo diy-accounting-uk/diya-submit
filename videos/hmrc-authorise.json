@@ -212,8 +212,8 @@
           "until": "#obligationsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "With access granted, HMRC answers straight away.",
-          "headline": "HMRC sends the answer",
+          "caption": "With access granted, the answer comes back. Here it is HMRC's test service that answers.",
+          "headline": "The answer comes back",
           "keyWord": "answer"
         },
         { "action": "nextVideo" },
@@ -228,8 +228,8 @@
         {
           "action": "point",
           "target": "#obligationsTable",
-          "caption": "Here are your periods. HMRC asks again before a return is sent.",
-          "headline": "Your VAT periods",
+          "caption": "The periods are examples, from 2017. HMRC asks for access again before you send a return.",
+          "headline": "The VAT periods",
           "keyWord": "periods",
           "dwellMs": 600,
           "instruction": "Read the obligations table that HMRC returns straight away; HMRC asks again before a return is sent."

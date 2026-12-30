@@ -100,8 +100,8 @@
         {
           "action": "login",
           "caption": "Your account keeps your submissions in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -477,6 +477,7 @@
         },
         {
           "action": "point",
+          "scrollTo": "#vatFillSourceLine",
           "target": "#hmrcAssistMessages",
           "crop": { "from": "#vatFillSourceDetail", "to": "#submitBtn" },
           "caption": "The simulator of HMRC Assist answers with example messages about the figures.",
@@ -502,7 +503,7 @@
       "chapter": "Submit the return",
       "still": true,
       "steps": [
-        { "action": "point", "target": "#submitBtn", "dwellMs": 300 },
+        { "action": "point", "target": "#submitBtn", "scrollTo": "#vatFillSourceLine", "dwellMs": 300 },
         {
           "action": "click",
           "target": "#submitBtn",
@@ -529,14 +530,6 @@
           "keyWord": "receipt"
         },
         {
-          "action": "scroll",
-          "target": "#receiptDisplay"
-        },
-        {
-          "action": "hold",
-          "ms": 1500
-        },
-        {
           "action": "point",
           "target": "#filedPeriodItem",
           "dwellMs": 600,
@@ -552,8 +545,8 @@
           "crop": { "from": "#receiptDisplay h3", "to": "#filedFigures" },
           "dwellMs": 600,
           "caption": "Form bundle number: the reference HMRC gives a return. This one is an example.",
-          "headline": "HMRC's reference",
-          "keyWord": "reference",
+          "headline": "The form bundle number",
+          "keyWord": "number",
           "instruction": "Check the period and note the form bundle number on the receipt."
         },
         { "action": "rest" },
@@ -649,14 +642,6 @@
           "headline": "The record comes back",
           "keyWord": "record",
           "instruction": "Wait for HMRC to send back the return it holds."
-        },
-        {
-          "action": "scroll",
-          "target": ".customer-copy-section:nth-of-type(2)"
-        },
-        {
-          "action": "hold",
-          "ms": 2500
         },
         {
           "scrollTo": ".customer-copy-section:nth-of-type(2)",

@@ -678,8 +678,8 @@
           "target": ".auth-panel",
           "dwellMs": 600,
           "caption": "On the live site, use a Google or Microsoft account. The simulator has its own sign-in.",
-          "headline": "Google or Microsoft",
-          "keyWord": "Google",
+          "headline": "Choose how to sign in",
+          "keyWord": "sign",
           "instruction": "Sign in with your Google or Microsoft account."
         },
         {
@@ -888,9 +888,9 @@
           "target": "#handoffArrival",
           "scrollTo": "#handoffArrival",
           "dwellMs": 700,
-          "caption": "HMRC answers that it expects this return, for July to September.",
-          "headline": "HMRC expects this return",
-          "keyWord": "expects",
+          "caption": "The simulator of HMRC answers that it expects this return, for July to September.",
+          "headline": "This return is expected",
+          "keyWord": "expected",
           "instruction": "Check that HMRC expects this return."
         },
         {
@@ -987,9 +987,9 @@
           "action": "point",
           "target": ".receipt-item:has(#formBundleNumber)",
           "dwellMs": 600,
-          "caption": "The form bundle number is HMRC's reference for the return. Keep it.",
-          "headline": "HMRC's reference",
-          "keyWord": "reference",
+          "caption": "The form bundle number is the reference HMRC gives a return. This one is an example.",
+          "headline": "The form bundle number",
+          "keyWord": "number",
           "instruction": "Keep the form bundle number, HMRC's reference for the return."
         },
         {
@@ -1005,6 +1005,7 @@
         },
         {
           "action": "point",
+          "headlineBeside": true,
           "target": {
             "role": "heading",
             "name": "Due date and help"
@@ -1015,8 +1016,8 @@
           },
           "dwellMs": 600,
           "caption": "Pay HMRC by the due date. Next quarter, add to the same book and file again.",
-          "headline": "Same book next quarter",
-          "keyWord": "Same"
+          "headline": "Next quarter",
+          "keyWord": "Next"
         },
         {
           "action": "hold",
