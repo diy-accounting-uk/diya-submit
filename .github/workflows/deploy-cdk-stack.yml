@@ -21,13 +21,13 @@ on:
         description: 'Stack name to deploy. e.g. ci-reports-app-AuthStack'
         required: true
       force-stack-deployment:
-        description: 'Force re-deploy of all stacks even if they already exist or pass comparison checks'
+        description: 'Deploy the stack also when it stands already; false skips a standing ci stack'
         type: choice
         options:
           - 'true'
           - 'false'
         required: false
-        default: 'false'
+        default: 'true'
       environment-name:
         type: choice
         description: 'Environment name to use instead of computing from branch, e.g. ci or prod'
@@ -332,8 +332,9 @@ jobs:
       - name: Check if ${{ needs.params.outputs.stackName }} exists
         id: static-skip
         shell: bash
+        env:
+          STACK_NAME: ${{ needs.params.outputs.stackName }}
         run: |
-          STACK_NAME="${{ needs.names.outputs.deployment-name }}-app-${{ needs.params.outputs.stackName }}"
           echo "Checking for existing COMPLETE stack: $STACK_NAME"
           # The CLI pages and applies --query per page; count the names across every page.
           COUNT=$(aws cloudformation list-stacks \
@@ -352,13 +353,18 @@ jobs:
       # "already exists". Remove such a group in either region when no stack of that name stands.
       - name: Remove a provider log group left behind by a previous ${{ needs.params.outputs.stackName }}
         shell: bash
+        env:
+          STACK_NAME: ${{ needs.params.outputs.stackName }}
         run: |
-          STACK_NAME="${{ needs.names.outputs.deployment-name }}-app-${{ needs.params.outputs.stackName }}"
           LOG_GROUP="/aws/lambda/${STACK_NAME}-AwsCustomResourceProvider"
           for REGION in eu-west-2 us-east-1; do
-            STANDING=$(aws cloudformation describe-stacks --region "$REGION" --stack-name "$STACK_NAME" \
-              --query "Stacks[?StackStatus!='DELETE_COMPLETE'] | length(@)" --output text 2>/dev/null || echo 0)
-            if [ "$STANDING" != "0" ]; then
+            if STANDING=$(aws cloudformation describe-stacks --region "$REGION" --stack-name "$STACK_NAME" \
+              --query "Stacks[?StackStatus!='DELETE_COMPLETE'] | length(@)" --output text 2>&1); then
+              if [ "$STANDING" != "0" ]; then
+                continue
+              fi
+            elif ! grep -q 'does not exist' <<< "$STANDING"; then
+              echo "::warning::Left $LOG_GROUP in $REGION as it is, because $STACK_NAME could not be read: $STANDING"
               continue
             fi
             FOUND=$(aws logs describe-log-groups --region "$REGION" --log-group-name-prefix "$LOG_GROUP" \
@@ -509,8 +515,9 @@ jobs:
       - name: Show ${{ needs.params.outputs.stackName }}'s own status after a deploy failure
         if: ${{ failure() }}
         shell: bash
+        env:
+          STACK_NAME: ${{ needs.params.outputs.stackName }}
         run: |
-          STACK_NAME="${{ needs.names.outputs.deployment-name }}-app-${{ needs.params.outputs.stackName }}"
           for REGION in eu-west-2 us-east-1; do
             aws cloudformation describe-stacks --region "$REGION" --stack-name "$STACK_NAME" >/dev/null 2>&1 || continue
             echo "== $STACK_NAME in $REGION"
