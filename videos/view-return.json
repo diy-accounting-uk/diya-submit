@@ -93,8 +93,8 @@
         {
           "action": "login",
           "caption": "Your account keeps your submissions in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -359,10 +359,10 @@
           "until": "#obligationsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The periods on file, after the submission.",
-          "headline": "Periods after filing",
-          "keyWord": "filing",
-          "instruction": "Read the obligations table again to see the period's new status."
+          "caption": "Each period, with its due date and its status.",
+          "headline": "Each period's status",
+          "keyWord": "status",
+          "instruction": "Read the due date and the status of each period in the obligations table."
         },
         {
           "action": "scroll",

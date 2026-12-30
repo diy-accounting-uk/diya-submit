@@ -4,9 +4,9 @@
       "source": "Submit guide",
       "title": "Connect VAT software to HMRC, Making Tax Digital authorisation",
       "section": "VAT",
-      "summary": "Choose Retrieve obligations, then sign in to HMRC and give permission once; later requests reuse that permission. Read the obligations table that HMRC returns straight away, with no second sign-in.",
+      "summary": "Choose Retrieve obligations, then sign in to HMRC and give permission; the other VAT views in this tab use it. Read the obligations table that HMRC returns straight away; HMRC asks again before a return is sent.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#hmrc-authorise",
-      "text": "VAT Authorise with HMRC The answer Choose Retrieve obligations, then sign in to HMRC and give permission once; later requests reuse that permission. Read the obligations table that HMRC returns straight away, with no second sign-in."
+      "text": "VAT Authorise with HMRC The answer Choose Retrieve obligations, then sign in to HMRC and give permission; the other VAT views in this tab use it. Read the obligations table that HMRC returns straight away; HMRC asks again before a return is sent."
     },
     {
       "source": "Submit guide",
@@ -62,7 +62,7 @@
       "section": "VAT",
       "summary": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds. Read the obligations table and find the period you need. Choose Activities to go back to the list of what you can do.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-return",
-      "text": "VAT Ask HMRC The periods on file Back to ask again Ask HMRC again Same number, asked again No sign-in needed Periods after filing Back to view a return Open View VAT Return Same number, to view Choose the period Same access covers this HMRC sends the return Read all nine boxes Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds. Read the obligations table and find the period you need. Choose Activities to go back to the list of what you can do. Choose VAT Obligations (HMRC) to ask HMRC again. Enter the same VAT registration number. Choose Retrieve obligations; HMRC does not ask you to sign in again. Read the obligations table again to see the period's new status. Choose Activities to go back to the list of what you can do. Choose View VAT Return (HMRC). Enter the same VAT registration number. Enter the Period start and Period end of the return you want to read. Choose View return; the permission you gave already covers it. Wait for HMRC to send back the return it holds. Read all nine boxes as you submitted them."
+      "text": "VAT Ask HMRC The periods on file Back to ask again Ask HMRC again Same number, asked again No sign-in needed Each period's status Back to view a return Open View VAT Return Same number, to view Choose the period Same access covers this HMRC sends the return Read all nine boxes Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds. Read the obligations table and find the period you need. Choose Activities to go back to the list of what you can do. Choose VAT Obligations (HMRC) to ask HMRC again. Enter the same VAT registration number. Choose Retrieve obligations; HMRC does not ask you to sign in again. Read the due date and the status of each period in the obligations table. Choose Activities to go back to the list of what you can do. Choose View VAT Return (HMRC). Enter the same VAT registration number. Enter the Period start and Period end of the return you want to read. Choose View return; the permission you gave already covers it. Wait for HMRC to send back the return it holds. Read all nine boxes as you submitted them."
     },
     {
       "source": "Submit guide",
