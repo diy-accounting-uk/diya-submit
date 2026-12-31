@@ -901,7 +901,7 @@ async function publishSubmittedPeriod(page, ctx) {
 // The nine boxes a small business's quarter files, so a later scene that reads the return back
 // shows figures a viewer would recognise as a real return.
 const SUBMITTED_RETURN_BOXES = {
-  vatDueSales: "5508.00",
+  vatDueSales: "5598.00",
   vatDueAcquisitions: "0.00",
   vatReclaimedCurrPeriod: "5364.00",
   totalValueSalesExVAT: "27990",
