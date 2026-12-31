@@ -177,6 +177,13 @@
           "holdMs": 1200,
           "headline": "Check your return first",
           "keyWord": "Check"
+        },
+        {
+          "action": "caption",
+          "text": "For VAT this is a preview: HMRC has not opened it to software yet.",
+          "holdMs": 1200,
+          "headline": "A preview of HMRC Assist",
+          "keyWord": "preview"
         }
       ]
     },
@@ -474,7 +481,7 @@
         {
           "action": "click",
           "target": "#hmrcAssistCheckBtn",
-          "caption": "Before you submit, ask HMRC Assist to check the return.",
+          "caption": "In this preview, ask HMRC Assist to check the return before you submit it.",
           "headline": "Ask HMRC Assist",
           "keyWord": "Assist"
         },

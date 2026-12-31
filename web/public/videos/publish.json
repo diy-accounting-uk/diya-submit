@@ -8717,7 +8717,7 @@
         {
           "scene": "assist-check",
           "headline": "Check with HMRC Assist",
-          "caption": "Before you submit, ask HMRC Assist to check the return. The simulator of HMRC Assist answers with an example message about the figures.",
+          "caption": "In this preview, ask HMRC Assist to check the return before you submit it. The simulator of HMRC Assist answers with an example message about the figures.",
           "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
         },
         {
@@ -14309,7 +14309,7 @@
           "scene": "sales",
           "step": 1,
           "headline": "Your Sales workbook",
-          "caption": "Your VAT return can come from your Excel records. This is the Sales workbook of the Self Employed package.",
+          "caption": "A VAT return from your Excel records starts in the Sales workbook, one sheet a month.",
           "instruction": "Download the Self Employed package from the spreadsheets site and open Sales.xlsx.",
           "startSeconds": 4,
           "thumb": "videos/vat-from-excel-self-employed/sales-1-thumb.webp",

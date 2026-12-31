@@ -91,7 +91,7 @@
         {
           "action": "sheetCell",
           "cell": "Jul!A5",
-          "caption": "Your VAT return can come from your Excel records. This is the Sales workbook of the Self Employed package.",
+          "caption": "A VAT return from your Excel records starts in the Sales workbook, one sheet a month.",
           "headline": "Your Sales workbook",
           "keyWord": "Sales",
           "instruction": "Download the Self Employed package from the spreadsheets site and open Sales.xlsx.",
