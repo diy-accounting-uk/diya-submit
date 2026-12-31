@@ -49,16 +49,28 @@
 
       <section class="harness-panel harness-config" aria-labelledby="configHeading">
         <h2 id="configHeading">MCP configuration</h2>
-        <p>Add the hosted server in Claude Code:</p>
-        <pre id="configHosted" tabindex="0"></pre>
-        <button type="button" class="btn-secondary btn-compact harness-copy" data-copy-target="configHosted">Copy</button>
-        <p>Or run it from a checkout over stdio:</p>
-        <pre id="configStdio" tabindex="0"></pre>
-        <button type="button" class="btn-secondary btn-compact harness-copy" data-copy-target="configStdio">Copy</button>
-        <p>In claude.ai, add a custom connector with this URL:</p>
-        <pre id="configConnector" tabindex="0"></pre>
-        <button type="button" class="btn-secondary btn-compact harness-copy" data-copy-target="configConnector">Copy</button>
-        <p id="toolList" class="hint"></p>
+        <section id="hostedServer" aria-labelledby="hostedHeading">
+          <h3 id="hostedHeading">The hosted connector</h3>
+          <p>
+            It keeps your DIYA-GL books, works out the figures from them and gives links that open each form with the figures filled in. It
+            does not reach HMRC and it files nothing: you check the figures and file in your browser.
+          </p>
+          <p>The connector URL, for claude.ai:</p>
+          <pre id="configConnector" tabindex="0"></pre>
+          <button type="button" class="btn-secondary btn-compact harness-copy" data-copy-target="configConnector">Copy</button>
+          <p>In Claude Code, run:</p>
+          <pre id="configHosted" tabindex="0"></pre>
+          <button type="button" class="btn-secondary btn-compact harness-copy" data-copy-target="configHosted">Copy</button>
+        </section>
+        <section id="ownServer" aria-labelledby="ownHeading">
+          <h3 id="ownHeading">The server on your own computer</h3>
+          <p id="ownServerFiles">
+            This is another server: the submission MCP that you run yourself. It files VAT returns and Companies House accounts.
+          </p>
+          <p>From a checkout of its code, run in Claude Code:</p>
+          <pre id="configStdio" tabindex="0"></pre>
+          <button type="button" class="btn-secondary btn-compact harness-copy" data-copy-target="configStdio">Copy</button>
+        </section>
       </section>
     </main>
 

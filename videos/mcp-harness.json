@@ -56,39 +56,60 @@
         {
           "action": "goto",
           "url": "/mcp-harness.html?script=business-year",
-          "waitFor": "#configHosted",
+          "waitFor": "#toolList"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "This runs on local simulators of HMRC and Companies House. Nothing is filed live.",
           "headline": "A practice run, not live",
           "keyWord": "practice",
-          "instruction": "Copy the command or web address that connects a chat app to the submission server."
+          "headlineBeside": true,
+          "instruction": "Read this chat as a practice run: its server files with local simulators alone."
         },
         {
           "action": "callToAction"
         },
         {
           "action": "point",
-          "target": "#configHosted",
+          "target": "#configConnector",
           "dwellMs": 600,
-          "caption": "One command connects Claude Code to the server. claude.ai takes the web address.",
-          "headline": "One command to connect",
-          "keyWord": "connect",
-          "instruction": "Copy the command or web address that connects a chat app to the submission server."
-        },
-        {
-          "action": "caption",
-          "text": "The web address prepares a return and files nothing: you file it in your browser.",
-          "holdMs": 1200,
+          "caption": "The web address prepares a return and files nothing: you file it in your browser.",
           "headline": "You file in your browser",
           "keyWord": "browser",
+          "headlineBeside": true,
           "instruction": "Use the web address to prepare a return, then check it and file it in your browser."
         },
         {
-          "action": "caption",
-          "text": "This test server can file, so the chat shows each step to the end.",
-          "holdMs": 1200,
-          "headline": "A test server that files",
-          "keyWord": "test",
-          "instruction": "Read this chat as a practice run: its server files with local simulators alone."
+          "action": "point",
+          "target": "#configHosted",
+          "dwellMs": 600,
+          "caption": "In Claude Code, one command adds the same web address.",
+          "headline": "One command to connect",
+          "keyWord": "connect",
+          "headlineBeside": true,
+          "instruction": "Copy the command that adds the web address in Claude Code."
+        },
+        {
+          "action": "point",
+          "target": "#ownServerFiles",
+          "dwellMs": 600,
+          "caption": "The server on your own computer is another one, and it can file.",
+          "headline": "A server that files",
+          "keyWord": "files",
+          "headlineBeside": true,
+          "instruction": "Read what the server on your own computer does: it files VAT returns and accounts."
+        },
+        {
+          "action": "point",
+          "target": "#conversationServer",
+          "dwellMs": 600,
+          "caption": "This chat calls that server, on simulators, and shows each step to the end.",
+          "headline": "The one in this chat",
+          "keyWord": "this",
+          "headlineBeside": true,
+          "instruction": "Read which server the chat calls, and that it runs on simulators."
         }
       ]
     },
@@ -359,9 +380,9 @@
             "selector": "#givePermission"
           },
           "caption": "HMRC asks whether to give Submit permission. The person gives it.",
-          "headline": "Give permission",
+          "headline": "Grant permission",
           "keyWord": "permission",
-          "instruction": "Choose Give permission to let Submit use your HMRC account."
+          "instruction": "Choose Grant permission to let Submit use your HMRC account."
         },
         {
           "action": "await",

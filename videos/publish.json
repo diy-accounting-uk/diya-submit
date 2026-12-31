@@ -6014,7 +6014,7 @@
       "videoFile": "target/videos/video-mcp-harness-simulator/mcp-harness.mp4",
       "captionFile": "target/videos/video-mcp-harness-simulator/mcp-harness.vtt",
       "title": "File a company's year through an MCP server: accounts and tax | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/mcp-harness\n\nDIY Accounting Submit runs as an MCP server, so a chat assistant can file for a company. This video plays a scripted chat that makes real tool calls: it works out a VAT return from the company's DIYA-GL book, asks HMRC for permission on the page, files the return, reads the account back from HMRC, then files the year's accounts. The server in this video is a test server that can file. The web address that you add to claude.ai prepares a return and files nothing: you check the figures and file in your browser. The figures come from an example book and HMRC and Companies House are local simulators. It is a real recording. Try DIY Accounting Submit at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Connect the server\n00:14 The VAT figures\n01:12 HMRC permission\n02:18 File the return\n03:13 Ask HMRC about the account\n04:03 File the accounts",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/mcp-harness\n\nDIY Accounting Submit runs as an MCP server, so a chat assistant can file for a company. This video plays a scripted chat that makes real tool calls: it works out a VAT return from the company's DIYA-GL book, asks HMRC for permission on the page, files the return, reads the account back from a simulator of HMRC, then files the year's accounts. The server in this video is a test server that can file. The web address that you add to claude.ai prepares a return and files nothing: you check the figures and file in your browser. The figures come from an example book and HMRC and Companies House are local simulators. It is a real recording. Try DIY Accounting Submit at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Connect the server\n00:14 The VAT figures\n01:12 HMRC permission\n02:18 File the return\n03:13 Ask HMRC about the account\n04:03 File the accounts",
       "landingPath": "/mcp.html",
       "localizations": {
         "no": {
@@ -6048,17 +6048,10 @@
       "walkthrough": [
         {
           "scene": "configuration",
-          "step": 0,
+          "step": 1,
           "headline": "A practice run, not live",
           "caption": "This runs on local simulators of HMRC and Companies House. Nothing is filed live.",
-          "instruction": "Copy the command or web address that connects a chat app to the submission server."
-        },
-        {
-          "scene": "configuration",
-          "step": 2,
-          "headline": "One command to connect",
-          "caption": "One command connects Claude Code to the server. claude.ai takes the web address.",
-          "instruction": "Copy the command or web address that connects a chat app to the submission server."
+          "instruction": "Read this chat as a practice run: its server files with local simulators alone."
         },
         {
           "scene": "configuration",
@@ -6070,9 +6063,23 @@
         {
           "scene": "configuration",
           "step": 4,
-          "headline": "A test server that files",
-          "caption": "This test server can file, so the chat shows each step to the end.",
-          "instruction": "Read this chat as a practice run: its server files with local simulators alone."
+          "headline": "One command to connect",
+          "caption": "In Claude Code, one command adds the same web address.",
+          "instruction": "Copy the command that adds the web address in Claude Code."
+        },
+        {
+          "scene": "configuration",
+          "step": 5,
+          "headline": "A server that files",
+          "caption": "The server on your own computer is another one, and it can file.",
+          "instruction": "Read what the server on your own computer does: it files VAT returns and accounts."
+        },
+        {
+          "scene": "configuration",
+          "step": 6,
+          "headline": "The one in this chat",
+          "caption": "This chat calls that server, on simulators, and shows each step to the end.",
+          "instruction": "Read which server the chat calls, and that it runs on simulators."
         },
         {
           "scene": "vat-figures",
@@ -6189,9 +6196,9 @@
         {
           "scene": "hmrc-permission",
           "step": 12,
-          "headline": "Give permission",
+          "headline": "Grant permission",
           "caption": "HMRC asks whether to give Submit permission. The person gives it.",
-          "instruction": "Choose Give permission to let Submit use your HMRC account."
+          "instruction": "Choose Grant permission to let Submit use your HMRC account."
         },
         {
           "scene": "hmrc-permission",
