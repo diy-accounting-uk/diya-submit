@@ -9,6 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vit
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { noticeOf } from "../../../scripts/lib/video/youtubeBudget.mjs";
 import { resolveDescription, loadPublishList } from "../../../scripts/youtube-upload.js";
 import {
   captureRecordings,
@@ -21,6 +22,7 @@ import {
   runItems,
   runQueueStep,
   storedAccessToken,
+  withRecording,
 } from "../../../scripts/lib/video/youtubeQueue.mjs";
 
 const RECORDED_AT = "2027-01-05T10:00:00Z";
@@ -166,7 +168,7 @@ describe("the steps of the queue", () => {
   });
 
   const recordings = {
-    find: vi.fn((run, script) => `video-${script}-simulator`),
+    find: (run, script) => `video-${script}-simulator`,
     download: () => ({ pipelineVersion: 13, recordedAt: RECORDED_AT }),
   };
   const fresh = (script, more = {}) => ({ script, run: 7, videoId: null, replaces: null, left: null, proof: false, ...more });
@@ -295,6 +297,38 @@ describe("the steps of the queue", () => {
     expect(channel.calls.filter((name) => name === "POST upload/captions")).toHaveLength(1);
   });
 
+  test("a recording that the list already names is not uploaded again when its item has lost the id", async () => {
+    const [{ videoId }] = (await run("upload", [fresh("tokens")])).items;
+    const merged = { ...list, videos: list.videos.map((video) => (video.id === "tokens" ? { ...video, videoId, sourceRun: 7 } : video)) };
+    const second = await run("upload", [fresh("tokens")], { list: merged, publishList: merged });
+    expect(uploadsOf()).toBe(1);
+    expect(second.items[0]).toMatchObject({ videoId, replaces: null, left: ["public", "unlist", "playlist"], error: null });
+    await run("upload", [fresh("tokens", { run: 8 })], { list: merged, publishList: merged });
+    expect(uploadsOf()).toBe(2);
+  });
+
+  test("captions that are there while the video says it has none are done", async () => {
+    channel.add("newvideo004", { description: list.videos[1].description, caption: "false" });
+    channel.refuse = ({ name }) => (name === "POST upload/captions" ? { reason: "captionExists", status: 409 } : null);
+    const [item] = (await run("upload", [fresh("tokens", { videoId: "newvideo004", replaces: OLD })])).items;
+    expect(item).toMatchObject({ left: ["public", "unlist", "playlist"], error: null });
+    channel.refuse = ({ name }) => (name === "POST upload/captions" ? { reason: "contentRequired", status: 400 } : null);
+    const [other] = (await run("upload", [fresh("tokens", { videoId: "newvideo004", replaces: OLD })])).items;
+    expect(other).toMatchObject({ error: "contentRequired", left: ["captions", "thumbnail", "public", "unlist", "playlist"] });
+  });
+
+  test.each([
+    ["uploadRateLimitExceeded", 429],
+    ["rateLimitExceeded", 403],
+  ])("a refusal for a rate, %s, ends the run and is no error of its item", async (reason, status) => {
+    channel.refuse = ({ name }) => (name === "POST upload/thumbnails/set" ? { reason, status } : null);
+    const result = await run("upload", [fresh("tokens"), fresh("bundles")]);
+    expect(result.stopped).toBe("rateLimit");
+    expect(result.items.map(({ error }) => error)).toEqual([null, null]);
+    expect(result.items[0].left).toEqual(["thumbnail", "public", "unlist", "playlist"]);
+    expect(uploadsOf()).toBe(1);
+  });
+
   test("an earlier recording of the script that no list names is not taken for the lost one", async () => {
     channel.add("oldvideo000", { description: list.videos[1].description, privacyStatus: "unlisted" });
     await run("upload", [fresh("tokens")]);
@@ -374,6 +408,14 @@ describe("the steps of the queue", () => {
 describe("the items of the input", () => {
   const item = { script: "tokens", run: 1, videoId: null, replaces: null, left: null };
 
+  test("of a full run fit on a line of 4,096 characters", () => {
+    const full = Array.from({ length: 20 }, (_, index) => ({ ...item, script: `file-company-tax-return-long-period-${index}` }));
+    expect(parseItems(JSON.stringify(full))).toHaveLength(20);
+    const left = ["captions", "thumbnail", "public", "unlist", "playlist"];
+    const items = full.map(({ script }) => ({ script, videoId: "newvideo001", replaces: OLD, left, units: 1000, error: null }));
+    expect(noticeOf({ step: "upload", used: 10000, items, stopped: "quotaExceeded" }).length).toBeLessThan(4096);
+  });
+
   test("take a run as a number or as its digits", () => {
     expect(parseItems(JSON.stringify([item]))).toEqual([{ ...item, proof: false }]);
     expect(parseItems(JSON.stringify([{ ...item, run: "12" }]))[0].run).toBe(12);
@@ -381,8 +423,9 @@ describe("the items of the input", () => {
 
   test.each([
     ["no JSON", "tokens", /not JSON/],
-    ["no item", "[]", /1 to 50/],
-    ["an object", "{}", /1 to 50/],
+    ["no item", "[]", /1 to 20/],
+    ["an object", "{}", /1 to 20/],
+    ["one item too many", JSON.stringify(Array.from({ length: 21 }, (_, index) => ({ ...item, script: `s${index}` }))), /1 to 20/],
     ["a path as its script", JSON.stringify([{ ...item, script: "../tokens" }]), /wrong script/],
     ["a command as its run", JSON.stringify([{ ...item, run: "1; ls" }]), /wrong run/],
     ["a wrong video id", JSON.stringify([{ ...item, videoId: "short" }]), /wrong videoId/],
@@ -425,7 +468,12 @@ test("a video with no old recording goes after the ones before it on its path", 
 });
 
 describe("the recording of a run", () => {
-  const details = { path: ".github/workflows/video-capture.yml", head_branch: "main", head_repository: { full_name: "o/r" } };
+  const details = {
+    path: ".github/workflows/video-capture.yml",
+    head_branch: "main",
+    head_repository: { full_name: "o/r" },
+    conclusion: "success",
+  };
   const find = (run, ...artifacts) =>
     captureRecordings({
       repository: "o/r",
@@ -446,6 +494,30 @@ describe("the recording of a run", () => {
   ])("is not taken from %s", (name, run) => {
     expect(() => find(run, { name: "video-view-return-ci" })).toThrow("run-is-no-recording-of-main");
   });
+});
+
+test.each(["failure", "cancelled", null])("a recording is not taken from a run whose conclusion is %s", (conclusion) => {
+  const run = { path: ".github/workflows/video-capture.yml", head_branch: "main", head_repository: { full_name: "o/r" }, conclusion };
+  const gh = (args) => JSON.stringify(args[1].includes("/artifacts") ? { artifacts: [{ name: "video-tour-ci" }] } : run);
+  expect(() => captureRecordings({ repository: "o/r", gh }).find(7, "tour")).toThrow("run-did-not-succeed");
+});
+
+test("a recording with fewer than three chapters has none, and not the old recording's", () => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "youtube-queue-chapters-"));
+  const home = process.cwd();
+  process.chdir(directory);
+  try {
+    fs.mkdirSync("target/videos/video-tour-ci", { recursive: true });
+    fs.mkdirSync("videos");
+    fs.writeFileSync("target/videos/video-tour-ci/tour.vtt", "WEBVTT\n");
+    fs.writeFileSync("videos/tour.json", JSON.stringify({ scenes: [] }));
+    const old = entry("tour", OLD, { chapters: [{ startSeconds: 0, label: "Old" }] });
+    const recorded = withRecording(old, { run: 8, artifact: "video-tour-ci", pipelineVersion: 13, videoId: "newvideo001" });
+    expect(JSON.parse(JSON.stringify(recorded))).not.toHaveProperty("chapters");
+  } finally {
+    process.chdir(home);
+    fs.rmSync(directory, { recursive: true });
+  }
 });
 
 describe("the access token", () => {

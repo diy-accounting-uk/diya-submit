@@ -49,7 +49,7 @@ part whose caption upload failed gets it with
 ## The queue
 
 `.github/workflows/youtube-queue.yml` uploads a new recording of a video that `publish.json` already holds, and
-later makes it public, inside the day's quota. A dispatch names the items as JSON:
+later makes it public, inside the day's quota. A dispatch names 1 to 20 items as JSON:
 
 | Field | Value |
 | --- | --- |

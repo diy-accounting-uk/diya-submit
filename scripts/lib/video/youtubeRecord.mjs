@@ -33,6 +33,8 @@ export const PAGE_BUILDERS = [
   "scripts/build-mtd-calendar.mjs",
   "scripts/build-filing-pages.mjs",
   "scripts/build-static-content.mjs",
+  // Its file goes live with a release, so a video whose words change it is held.
+  "scripts/build-mcp-help-index.mjs",
   "scripts/build-go-links.mjs",
   "scripts/build-watch-links.mjs",
   "scripts/build-welsh-pages.mjs",

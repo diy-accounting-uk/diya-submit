@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { isVideoSourceFile } from "../../../scripts/lib/video/videoSiteFiles.mjs";
 import {
   buildVideos,
   changedFiles,
@@ -73,6 +74,7 @@ describe("the files of a run", () => {
     write("videos/publish.json", "{}");
     write("web/public/guide.html", "guide");
     write("web/public/vat-return-from-a-spreadsheet.html", "page");
+    write("mcp/lib/help-index.json", "words");
     write("web/public/videos/publish.json", "{}");
     commit("start");
     git("push", "--quiet", "origin", "main");
@@ -113,14 +115,19 @@ describe("the files of a run", () => {
       write("web/public/videos/publish.json", `${read("web/public/videos/publish.json")} ${script}`);
       write(`web/public/videos/${script}/a.webp`, "frame");
       if (script === "guided") write("web/public/guide.html", "new guide");
+      if (script === "reworded") {
+        write("web/public/guide.html", "new words");
+        write("mcp/lib/help-index.json", "new words");
+      }
       if (script === "paged") write("web/public/vat-return-from-a-spreadsheet.html", "new page");
       if (script === "broken") throw new Error("the picture is blank");
     };
     const log = [];
-    const videos = ["tokens", "guided", "paged", "broken", "tour"].map((script) => ({ script }));
+    const videos = ["tokens", "guided", "reworded", "paged", "broken", "tour"].map((script) => ({ script }));
     expect(buildVideos(videos, { git, build, log: (line) => log.push(line) })).toEqual({
       scripts: ["tokens", "guided", "tour"],
       held: [
+        { script: "reworded", files: ["mcp/lib/help-index.json"] },
         { script: "paged", files: ["web/public/vat-return-from-a-spreadsheet.html"] },
         { script: "broken", files: [] },
       ],
@@ -129,6 +136,7 @@ describe("the files of a run", () => {
     expect(read("web/public/videos/publish.json")).toBe("{} tokens guided tour");
     expect(read("web/public/guide.html")).toBe("new guide");
     expect(read("web/public/vat-return-from-a-spreadsheet.html")).toBe("page");
+    expect(read("mcp/lib/help-index.json")).toBe("words");
     expect(changedFiles({ git }).sort()).toEqual([
       "web/public/guide.html",
       "web/public/videos/guided/a.webp",
@@ -139,8 +147,16 @@ describe("the files of a run", () => {
   });
 });
 
-test("the page builders are scripts of the repository", () => {
-  expect(PAGE_BUILDERS.filter((script) => !fs.existsSync(script))).toEqual([]);
+describe("the page builders", () => {
+  test("are scripts of the repository", () => {
+    expect(PAGE_BUILDERS.filter((script) => !fs.existsSync(script))).toEqual([]);
+  });
+
+  test("build the help index from the guide that was built before it, and that file holds a video", () => {
+    const guide = PAGE_BUILDERS.indexOf("scripts/build-static-content.mjs");
+    expect(PAGE_BUILDERS.indexOf("scripts/build-mcp-help-index.mjs")).toBeGreaterThan(guide);
+    expect(isVideoSourceFile("mcp/lib/help-index.json")).toBe(false);
+  });
 });
 
 test("the commit names its videos and its run", () => {

@@ -242,14 +242,21 @@ gh workflow run youtube-queue.yml -f step=public -f queue-units=<n> \
    video public, gives its new address to the descriptions that link to the old recording, makes the old one
    unlisted, and puts the new one at the old one's place in its playlists.
 
+Give 20 items at most. Start one run at a time: wait until no run is active and the last one ended five minutes
+ago, because Google's count of the units lags by some minutes and a third run cancels one that waits. Never have
+two recordings of one script on their way: make the first public, with nothing left, before the second goes up.
+Do not re-run a job of a run that failed, because it would count the units from before its first attempt. Start
+the workflow again, with the items as the notice gives them.
+
 Each job prints one notice, `youtube-queue`, with a line of JSON. For each item it holds the steps in `left`:
 `captions`, `thumbnail`, `public`, `unlist`, `playlist`. Give the item back as the notice has it, and the next
-run goes on from there. `stopped` says `reserve` (the next item does not fit the day), `uploads` or
-`quotaExceeded`. An error is a code and stays with its item.
+run goes on from there. `stopped` says `reserve` (the next item does not fit the day), `uploads`,
+`quotaExceeded` (the day's units are used) or `rateLimit` (too many calls in a short time: try again in an
+hour). An error is a code and stays with its item.
 
 A video whose recording changes a file that is no file of the videos, such as a page other than `guide.html`
-that shows its pictures, is **held**: its files stay off the branch, the notice names it with those files, and the
-run is red. The upload is done, so put its id, chapters, frames and pages on a branch by hand (Step 5).
+that shows its pictures, or `mcp/lib/help-index.json`, which holds the guide's words, is **held**: its files
+stay off the branch, the notice names it with those files, and the run is red. The upload is done, so put its id, chapters, frames and pages on a branch by hand (Step 5).
 
 `videos/proof.json` is a rehearsal of the whole way: an item with `"proof": true` goes up private, and no page,
 playlist or publish reads that list.

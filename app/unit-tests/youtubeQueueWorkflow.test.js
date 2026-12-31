@@ -5,7 +5,7 @@
 
 import { describe, expect, test } from "vitest";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { load } from "js-yaml";
@@ -14,8 +14,8 @@ const workflow = load(readFileSync(".github/workflows/youtube-queue.yml", "utf8"
 const { budget, youtube, record } = workflow.jobs;
 const stepOf = (job, name) => job.steps.find((step) => step.name === name);
 
-function runStep(step, env) {
-  return spawnSync("bash", ["-e", "-c", step.run], { encoding: "utf8", env: { PATH: process.env.PATH, ...env } });
+function runStep(step, env, cwd) {
+  return spawnSync("bash", ["-e", "-c", step.run], { cwd, encoding: "utf8", env: { PATH: process.env.PATH, ...env } });
 }
 
 function noticeOf(output) {
@@ -42,6 +42,14 @@ describe("youtube-queue.yml", () => {
     expect(record.needs).toEqual(["budget", "youtube"]);
   });
 
+  test("refuses a re-run of the job youtube before it signs in, and says what to do", () => {
+    const [step] = youtube.steps;
+    expect(runStep(step, { GITHUB_RUN_ATTEMPT: "1" }).status).toBe(0);
+    const again = runStep(step, { GITHUB_RUN_ATTEMPT: "2" });
+    expect(again.status).toBe(1);
+    expect(again.stdout).toMatch(/::error::.*Start the workflow again/);
+  });
+
   test("gives each job its own sign-in and no other", () => {
     const text = (job) => JSON.stringify(job);
     expect(text(budget)).not.toMatch(/configure-aws-credentials|create-github-app-token/);
@@ -59,6 +67,40 @@ describe("youtube-queue.yml", () => {
   test("makes the App's token after the files are built", () => {
     const names = record.steps.map((step) => step.name);
     expect(names.indexOf("Generate a token for diya-agent")).toBeGreaterThan(names.indexOf("Put the videos into the lists and the pages"));
+  });
+});
+
+describe("the commit to the day's branch", () => {
+  const step = stepOf(record, "Commit to the day's branch");
+  const commitWith = (script) => {
+    const directory = mkdtempSync(join(tmpdir(), "youtube-queue-commit-"));
+    try {
+      mkdirSync(join(directory, "scripts"));
+      writeFileSync(join(directory, "scripts/github-api-commit.sh"), `#!/usr/bin/env bash\n${script}\n`, { mode: 0o755 });
+      const output = join(directory, "output");
+      writeFileSync(output, "");
+      const env = {
+        GITHUB_OUTPUT: output,
+        RUNNER_TEMP: directory,
+        GITHUB_REPOSITORY: "o/r",
+        BRANCH: "b",
+        BASE_SHA: "c",
+        MESSAGE_FILE: "m",
+      };
+      const { status } = runStep(step, env, directory);
+      return { status, output: readFileSync(output, "utf8") };
+    } finally {
+      rmSync(directory, { recursive: true });
+    }
+  };
+
+  test("gives the lines of its result alone to the next steps", () => {
+    const lines = "echo 'HEAD is now at 0123456 The site shows'; echo commit-oid=abc; echo commit-url=https://u";
+    expect(commitWith(lines)).toEqual({ status: 0, output: "commit-oid=abc\ncommit-url=https://u\n" });
+  });
+
+  test("fails when the script fails", () => {
+    expect(commitWith("exit 1")).toEqual({ status: 1, output: "" });
   });
 });
 
@@ -96,7 +138,7 @@ describe("the notice", () => {
     });
   });
 
-  test("of the job record names the commit, and no video when the commit failed", () => {
+  test("of the job record names the commit, and no video when the commit was not made", () => {
     const step = stepOf(record, "Write the notice");
     const state = { branch: "claude/videos-2027-01-05", commit: null, scripts: ["tour"] };
     const notice = (env) =>
@@ -104,8 +146,11 @@ describe("the notice", () => {
         writeFileSync(file, JSON.stringify(state));
         return noticeOf(runStep(step, { STATE_FILE: file, ...env }).stdout);
       });
-    expect(notice({ COMMIT: "abc", COMMIT_OUTCOME: "success" })).toEqual({ ...state, commit: "abc" });
-    expect(notice({ COMMIT: "", COMMIT_OUTCOME: "skipped" })).toEqual(state);
-    expect(notice({ COMMIT: "", COMMIT_OUTCOME: "failure" })).toEqual({ ...state, scripts: [] });
+    expect(notice({ COMMIT: "abc", COMMIT_OUTCOME: "success", HAS_COMMIT: "true" })).toEqual({ ...state, commit: "abc" });
+    expect(notice({ COMMIT: "", COMMIT_OUTCOME: "failure", HAS_COMMIT: "true" })).toEqual({ ...state, scripts: [] });
+    // The step before it, which makes the App's token, failed.
+    expect(notice({ COMMIT: "", COMMIT_OUTCOME: "skipped", HAS_COMMIT: "true" })).toEqual({ ...state, scripts: [] });
+    // The branch holds the videos already.
+    expect(notice({ COMMIT: "", COMMIT_OUTCOME: "skipped", HAS_COMMIT: "false" })).toEqual(state);
   });
 });

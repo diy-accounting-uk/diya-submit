@@ -13,7 +13,7 @@
 //
 // A step does only what the item's "left" still names, so a second start goes on where the first one ended.
 // An item starts only when all that it still needs fits the day (youtubeBudget.mjs). A call that YouTube
-// refuses for its quota ends the run at once.
+// refuses for its quota or for a rate ends the run at once, and is no error of the item.
 //
 // The repository is public, and so is each log of the workflow: a line holds a script, a step, a video's id,
 // a number of units or the code of an error, and never the text of an answer.
@@ -54,7 +54,9 @@ const CAPTURE_WORKFLOW = ".github/workflows/video-capture.yml";
 const PUBLIC_STEPS = STEPS.filter((step) => !UPLOAD_STEPS.includes(step));
 const QUOTA_REASONS = ["quotaExceeded", "dailyLimitExceeded"];
 const UPLOAD_LIMIT_REASON = "uploadLimitExceeded";
-const MAX_ITEMS = 50;
+const RATE_REASONS = ["rateLimitExceeded", "userRateLimitExceeded", "userRequestsExceedRateLimit", "uploadRateLimitExceeded"];
+// One notice holds every item of a run on one line, and a line of about 4,096 characters is known to arrive whole.
+const MAX_ITEMS = 20;
 
 /** An error that the log and the notice name by its code alone. */
 export class QueueError extends Error {
@@ -156,7 +158,7 @@ export function linkedFrom(list, script) {
   });
 }
 
-/** The entry of a list with a new recording in it: where its files are, its version, and its chapters. */
+/** The entry of a list with a new recording in it: where its files are, its version, and its own chapters or none. */
 export function withRecording(entry, { run, artifact, pipelineVersion, videoId }) {
   const directory = `target/videos/${artifact}`;
   const recorded = {
@@ -167,6 +169,7 @@ export function withRecording(entry, { run, artifact, pipelineVersion, videoId }
     sourceArtifact: artifact,
     videoFile: `${directory}/${entry.id}.mp4`,
     captionFile: `${directory}/${entry.id}.vtt`,
+    chapters: undefined,
   };
   const { list } = withStoredChapters({
     list: { videos: [recorded] },
@@ -184,6 +187,8 @@ export function captureRecordings({ repository, gh = (args) => execFileSync("gh"
       const isCaptureOfMain =
         details.path === CAPTURE_WORKFLOW && details.head_branch === "main" && details.head_repository?.full_name === repository;
       if (!isCaptureOfMain) throw new QueueError("run-is-no-recording-of-main");
+      // A run that failed its checks still uploads what it recorded.
+      if (details.conclusion !== "success") throw new QueueError("run-did-not-succeed");
       const { artifacts } = JSON.parse(gh(["api", `repos/${repository}/actions/runs/${run}/artifacts?per_page=100`]));
       const named = artifacts.filter(({ name }) => new RegExp(`^video-${script}-(?:ci|prod|simulator)?$`).test(name));
       if (named.length !== 1) throw new QueueError("recording-not-found");
@@ -279,7 +284,7 @@ export function placeInPlaylist({ path: scripts, liveItems, list, script, replac
 /**
  * Does one step for each item in turn, and calls `onChange` with the state after each call that changes it.
  *
- * @returns {Promise<{step: string, used: number, items: object[], stopped: null|"reserve"|"uploads"|"quotaExceeded"}>}
+ * @returns {Promise<{step: string, used: number, items: object[], stopped: null|"reserve"|"uploads"|"quotaExceeded"|"rateLimit"}>}
  */
 export async function runItems({
   step,
@@ -304,12 +309,15 @@ export async function runItems({
   const imageOf = (item) => (item.proof ? entryOf(item.script).thumbnail : thumbnails[item.script]?.image);
   const playlistsOf = (item) => (item.proof ? [] : playlists.filter(({ path: scripts }) => scripts.includes(item.script)));
   const stateOf = (item) => {
-    const listed = entryOf(item.script)?.videoId ?? null;
+    const entry = entryOf(item.script);
+    const listed = entry?.videoId ?? null;
+    // A list that names the item's run has its video already.
+    const videoId = item.videoId ?? (item.run !== null && entry?.sourceRun === item.run ? listed : null);
     return {
       item,
       script: item.script,
-      videoId: item.videoId,
-      replaces: item.replaces ?? (step === "upload" && !item.proof && listed !== item.videoId ? listed : null),
+      videoId,
+      replaces: item.replaces ?? (step === "upload" && !item.proof && listed !== videoId ? listed : null),
       left: STEPS.filter((name) => (item.left ?? (step === "upload" ? STEPS : PUBLIC_STEPS)).includes(name)),
       units: 0,
       error: null,
@@ -378,9 +386,7 @@ export async function runItems({
     }
     if (state.left.includes("captions")) {
       // YouTube can take some seconds to list a new video, and it has no captions yet.
-      if (isNew || !(await channel.hasCaptions(state.videoId))) {
-        await uploadCaption({ entry, videoId: state.videoId, ...(sleep ? { sleep } : {}), ...channel.access });
-      }
+      if (isNew || !(await channel.hasCaptions(state.videoId))) await sendCaptions(entry, state.videoId);
       done(state, "captions");
     }
     if (state.left.includes("thumbnail")) {
@@ -395,6 +401,17 @@ export async function runItems({
       done(state, "thumbnail");
     }
     return undefined;
+  }
+
+  // YouTube answers captionExists for a track of the same language and name alone, and the queue sends no other
+  // track. A video can say for a while that it has no captions after they went up.
+  async function sendCaptions(entry, videoId) {
+    try {
+      await uploadCaption({ entry, videoId, ...(sleep ? { sleep } : {}), ...channel.access });
+    } catch (error) {
+      if (counter.refusal !== "captionExists") throw error;
+      counter.refusal = null;
+    }
   }
 
   // A description that links to a video of this same run gives its new address.
@@ -489,6 +506,7 @@ export async function runItems({
       const code = counter.refusal ?? (error instanceof QueueError ? error.code : `failed-${codeOnly(error.code ?? error.name)}`);
       if (QUOTA_REASONS.includes(code)) stopped = "quotaExceeded";
       else if (code === UPLOAD_LIMIT_REASON) stopped = "uploads";
+      else if (RATE_REASONS.includes(code)) stopped = "rateLimit";
       else state.error = code;
       log(`${state.script}: ${code}`);
     }
