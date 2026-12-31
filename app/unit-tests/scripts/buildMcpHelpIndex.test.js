@@ -108,6 +108,12 @@ const COURSE_SIDECAR = {
 };
 
 describe("the hosted connector's help index", () => {
+  test.each(["", "mcp/"])("the diya-gl package that the build reads is the one that %spackage-lock.json names", (folder) => {
+    const lock = JSON.parse(readFileSync(`${folder}package-lock.json`, "utf8"));
+    const locked = lock.packages["node_modules/@diy-accounting-uk/diya-gl"].version;
+    expect(JSON.parse(readFileSync("node_modules/@diy-accounting-uk/diya-gl/package.json", "utf8")).version).toBe(locked);
+  });
+
   test("the committed index is what the build makes from the guide, the pages and the diya-gl package today", async () => {
     expect(await buildHelpIndex()).toBe(readFileSync(OUTPUT_PATH, "utf8"));
   });

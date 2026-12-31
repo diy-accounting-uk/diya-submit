@@ -4,12 +4,29 @@
 // app/unit-tests/scripts/deployApp.test.js
 
 import { describe, test, expect } from "vitest";
-import { webSyncCommands, parseEnvText, blankedSettings, blankedSettingsMessage } from "../../../scripts/deploy-app.js";
+import { webSyncCommands, siteCommitOf, parseEnvText, blankedSettings, blankedSettingsMessage } from "../../../scripts/deploy-app.js";
 import { VIDEO_LIST_CACHE_CONTROL } from "../../../scripts/lib/video/videoSiteFiles.mjs";
 
 const LIVE = ["COGNITO_CLIENT_ID=abc123", "", "GOOGLE_DRIVE_CLIENT_ID=drive-client", "GOOGLE_DRIVE_PICKER_API_KEY=live-key-value", ""].join(
   "\n",
 );
+
+describe("siteCommitOf", () => {
+  const gitSha = "a".repeat(40);
+  const wholeApp = { skipDocker: false, skipLambdas: false, skipWeb: false };
+
+  test("is the commit when the whole app goes out from a tree with no changes", () => {
+    expect(siteCommitOf({ gitSha, treeChanges: "", flags: wholeApp })).toBe(gitSha);
+  });
+
+  test.each([" M web/public/index.html", "?? app/functions/new.js"])("is empty for a tree with a change: %s", (treeChanges) => {
+    expect(siteCommitOf({ gitSha, treeChanges, flags: wholeApp })).toBe("");
+  });
+
+  test.each(["skipDocker", "skipLambdas", "skipWeb"])("is empty when a part keeps what an earlier deploy left: %s", (skipped) => {
+    expect(siteCommitOf({ gitSha, treeChanges: "", flags: { ...wholeApp, [skipped]: true } })).toBe("");
+  });
+});
 
 describe("parseEnvText", () => {
   test("reads each setting by name and skips blank lines and comments", () => {

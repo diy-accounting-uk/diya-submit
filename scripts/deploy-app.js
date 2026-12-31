@@ -24,6 +24,9 @@
 // variable. Before it uploads anything, a run that syncs the web reads the submit.env the deployment
 // serves and stops when its own would blank a setting the live one holds; the second line supplies the key.
 //
+// The site names the commit it holds in submit.version.txt, as a full deploy does. A run names one only when it
+// sends the image, the functions and the web from a tree with no changes; any other run leaves the file empty.
+//
 // Prerequisites:
 //   - AWS SSO profile of the environment: . ./scripts/aws-use-submit-profile.sh ci (or prod)
 //   - Environment variables loaded via dotenv (use npm run deploy:app-ci or deploy:app-prod)
@@ -132,6 +135,12 @@ function parseArgs() {
 
 // --- Step 1: Resolve deployment name ---
 
+/** The commit that the whole site holds after this run, or an empty string when no one commit describes it. */
+export function siteCommitOf({ gitSha, treeChanges, flags }) {
+  const isWholeApp = !flags.skipDocker && !flags.skipLambdas && !flags.skipWeb;
+  return isWholeApp && treeChanges === "" ? gitSha : "";
+}
+
 function resolveDeployment(flags) {
   let deploymentName = flags.deployment || process.env.DEPLOYMENT_NAME;
   let environmentName = process.env.ENVIRONMENT_NAME;
@@ -164,6 +173,7 @@ function resolveDeployment(flags) {
   }
 
   const gitSha = runCapture("git rev-parse HEAD");
+  const siteCommit = siteCommitOf({ gitSha, treeChanges: runCapture("git status --porcelain"), flags });
   const gitShaShort = gitSha.substring(0, 7);
   const appPrefix = `${deploymentName}-app`;
   const envPrefix = `${environmentName}-env`;
@@ -181,8 +191,6 @@ function resolveDeployment(flags) {
   // S3 bucket: lookup from EdgeStack CloudFormation output
   const originBucket = originBucketOf(deploymentName);
 
-  const version = JSON.parse(fs.readFileSync("package.json", "utf-8")).version;
-
   console.log("\n=== Deployment Configuration ===");
   console.log(`  Deployment:   ${deploymentName}`);
   console.log(`  Environment:  ${environmentName}`);
@@ -190,7 +198,7 @@ function resolveDeployment(flags) {
   console.log(`  ECR (eu-w-2): ${ecrUriEuw2}`);
   console.log(`  ECR (us-e-1): ${ecrUriUe1}`);
   console.log(`  S3 bucket:    ${originBucket}`);
-  console.log(`  Version:      ${version}`);
+  console.log(`  Site commit:  ${siteCommit || "none (the tree has changes, or a part of the app is skipped)"}`);
   console.log("");
 
   return {
@@ -206,7 +214,7 @@ function resolveDeployment(flags) {
     ecrUriEuw2,
     ecrUriUe1,
     originBucket,
-    version,
+    siteCommit,
   };
 }
 
@@ -373,7 +381,8 @@ function syncWebAssets(config, submitEnv) {
 
     // Generate metadata files
     console.log("Generating metadata files...");
-    fs.writeFileSync(path.join(tmpWebDir, "submit.version.txt"), config.version);
+    // Written when it is empty too: the sync deletes nothing, so the commit of the last deploy would stay.
+    fs.writeFileSync(path.join(tmpWebDir, "submit.version.txt"), config.siteCommit);
     fs.writeFileSync(path.join(tmpWebDir, "submit.commit-hash.txt"), config.gitSha);
     fs.writeFileSync(path.join(tmpWebDir, "submit.deployment-name.txt"), config.deploymentName);
     fs.writeFileSync(path.join(tmpWebDir, "submit.environment-name.txt"), config.environmentName);
