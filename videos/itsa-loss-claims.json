@@ -238,7 +238,7 @@
           "action": "point",
           "target": "#businessPickerResults",
           "dwellMs": 700,
-          "caption": "HMRC lists each business that it holds for you, with its ID.",
+          "caption": "HMRC's sandbox lists your business with its ID. The figures under it are a sample.",
           "headline": "HMRC lists your businesses",
           "keyWord": "businesses",
           "instruction": "Pick the business that made the loss."
@@ -345,10 +345,10 @@
           "action": "fill",
           "target": "#currentYearGeneralIncome",
           "value": "300",
-          "caption": "The loss is £450. Set £300 of it against this year's other income.",
+          "caption": "This year's other income is £300, so £300 of the £450 loss is set against it.",
           "headline": "Carry the loss sideways",
           "keyWord": "sideways",
-          "instruction": "Under Carry sideways, enter the part of the loss to set against this year's other income."
+          "instruction": "Under Carry sideways, enter as much of the loss as this year's other income takes."
         },
         {
           "scrollTo": {
@@ -358,10 +358,10 @@
           "action": "fill",
           "target": "#previousYearGeneralIncome",
           "value": "150",
-          "caption": "Carry the other £150 back against the income of the year before.",
+          "caption": "The claim takes all it can this year. The other £150 goes back to the year before.",
           "headline": "Carry the loss back",
           "keyWord": "back",
-          "instruction": "In the first box under Carry back, enter the part of the loss to set against the income of the year before."
+          "instruction": "In the first box under Carry back, enter the rest of the loss, up to the income of the year before."
         },
         {
           "scrollTo": "#preferenceOrderSection",
