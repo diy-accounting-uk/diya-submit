@@ -74,6 +74,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A5"
         }
       ]
     },
@@ -205,6 +209,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A5"
         }
       ]
     },
@@ -397,6 +405,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A6"
         }
       ]
     },
@@ -749,7 +761,12 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
+          "waitFor": "#mainContent"
+        },
+        {
+          "action": "await",
+          "until": "#dynamicActivities",
+          "label": "The home page",
           "caption": "Now Submit, on a local simulator of HMRC. Nothing here is a live filing.",
           "headline": "A simulator, not a live filing",
           "keyWord": "simulator"
@@ -822,7 +839,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/dashboard.html",
-          "waitFor": "#businessPickerForm",
+          "waitFor": "#businessPickerForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The dashboard",
           "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
           "headline": "One dashboard for MTD",
           "keyWord": "dashboard",
@@ -892,7 +914,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/selfEmploymentPeriod.html",
-          "waitFor": "#itsaSelfEmploymentPeriodForm",
+          "waitFor": "#itsaSelfEmploymentPeriodForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The update form",
           "caption": "First, the year's income and costs go to HMRC on the update form.",
           "headline": "Send the year's figures",
           "keyWord": "figures",
@@ -1038,7 +1065,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/annualSubmission.html",
-          "waitFor": "#itsaAnnualLoadForm",
+          "waitFor": "#itsaAnnualLoadForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The annual submission page",
           "caption": "The year-end figures start on the annual submission page.",
           "headline": "Year-end steps start",
           "keyWord": "Year-end",
@@ -1226,7 +1258,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxCalculation.html",
-          "waitFor": "#itsaCalculationTriggerForm",
+          "waitFor": "#itsaCalculationTriggerForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The tax calculation page",
           "caption": "With the year-end figures in, the simulator of HMRC can calculate.",
           "headline": "The tax calculation comes next",
           "keyWord": "calculation",
