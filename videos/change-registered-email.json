@@ -173,8 +173,8 @@
       "steps": [
         {
           "action": "companiesHouseAuthorise",
-          "label": "Going to Companies House",
-          "caption": "The authentication code shows who may file for the company.",
+          "label": "Waiting for Companies House",
+          "caption": "The authentication code shows that the filer has the company's authority.",
           "timeoutMs": 60000,
           "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
@@ -210,9 +210,9 @@
         {
           "action": "click",
           "target": "#acceptEmailStatement",
-          "caption": "Confirm the company is likely to notice mail sent there.",
-          "headline": "Confirm the company will notice",
-          "keyWord": "notice"
+          "caption": "Emails sent there are expected to come to the attention of someone who acts for the company.",
+          "headline": "An appropriate email address",
+          "keyWord": "appropriate"
         },
         {
           "action": "click",
@@ -220,7 +220,7 @@
           "caption": "Continue, to check it before anything is filed.",
           "headline": "Continue to the check",
           "keyWord": "Continue",
-          "instruction": "Tick the statement that the company is likely to notice mail sent there, then choose Continue."
+          "instruction": "Tick the statement that emails sent there are expected to come to the attention of someone who acts for the company, then choose Continue."
         },
         {
           "action": "hold",

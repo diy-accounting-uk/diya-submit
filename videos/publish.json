@@ -4467,7 +4467,7 @@
         {
           "scene": "new-address",
           "headline": "The new address",
-          "caption": "Post there must reach someone who acts for the company, with proof of delivery. Continue, to check it before anything is filed.",
+          "caption": "Post there is expected to reach someone acting for the company, with a record of delivery. Continue, to check it before anything is filed.",
           "instruction": "Tick the statement that this is an appropriate address, then choose Continue."
         },
         {
@@ -4479,7 +4479,7 @@
         {
           "scene": "companies-house",
           "headline": "Sign in to Companies House",
-          "caption": "The authentication code shows who may file for the company.",
+          "caption": "The authentication code shows that the filer has the company's authority.",
           "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
         {
@@ -4571,14 +4571,14 @@
         {
           "scene": "companies-house",
           "headline": "Sign in to Companies House",
-          "caption": "The authentication code shows who may file for the company.",
+          "caption": "The authentication code shows that the filer has the company's authority.",
           "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
         {
           "scene": "new-email",
           "headline": "The new address",
-          "caption": "Confirm the company is likely to notice mail sent there. Continue, to check it before anything is filed.",
-          "instruction": "Tick the statement that the company is likely to notice mail sent there, then choose Continue."
+          "caption": "Emails sent there are expected to come to the attention of someone who acts for the company. Continue, to check it before anything is filed.",
+          "instruction": "Tick the statement that emails sent there are expected to come to the attention of someone who acts for the company, then choose Continue."
         },
         {
           "scene": "review",

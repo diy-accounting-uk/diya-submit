@@ -210,7 +210,7 @@
         {
           "action": "click",
           "target": "#acceptOfficeStatement",
-          "caption": "Post there must reach someone who acts for the company, with proof of delivery.",
+          "caption": "Post there is expected to reach someone acting for the company, with a record of delivery.",
           "headline": "An appropriate address",
           "keyWord": "appropriate"
         },
@@ -278,8 +278,8 @@
       "steps": [
         {
           "action": "companiesHouseAuthorise",
-          "label": "Going to Companies House",
-          "caption": "The authentication code shows who may file for the company.",
+          "label": "Waiting for Companies House",
+          "caption": "The authentication code shows that the filer has the company's authority.",
           "timeoutMs": 60000,
           "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
