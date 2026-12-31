@@ -176,9 +176,9 @@
             "name": "Self Assessment (HMRC, sandbox)"
           },
           "expectsNavigation": true,
-          "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
-          "headline": "One dashboard for MTD",
-          "keyWord": "dashboard",
+          "caption": "Open Self Assessment. Making Tax Digital for Income Tax starts there.",
+          "headline": "Open Self Assessment",
+          "keyWord": "Self",
           "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
         },
         {
@@ -256,8 +256,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/dashboard.html",
-          "waitFor": "#businessPickerForm",
-          "caption": "The dashboard leads to each step of the year.",
+          "waitFor": "#businessPickerForm"
+        },
+        {
+          "action": "caption",
+          "text": "The dashboard leads to each step of the year.",
           "headline": "Every step starts here",
           "keyWord": "step",
           "instruction": "Choose Go to business details to list every business."
@@ -350,8 +353,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/selfEmploymentPeriod.html",
-          "waitFor": "#itsaSelfEmploymentPeriodForm",
-          "caption": "First quarter, the self-employment business.",
+          "waitFor": "#itsaSelfEmploymentPeriodForm"
+        },
+        {
+          "action": "caption",
+          "text": "First quarter, the self-employment business.",
           "headline": "The self-employment quarter",
           "keyWord": "self-employment",
           "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard."
@@ -525,8 +531,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyPeriod.html",
-          "waitFor": "#itsaUkPropertyPeriodForm",
-          "caption": "Same quarter, the UK property business - its own form.",
+          "waitFor": "#itsaUkPropertyPeriodForm"
+        },
+        {
+          "action": "caption",
+          "text": "Same quarter, the UK property business - its own form.",
           "headline": "The UK property quarter",
           "keyWord": "property",
           "instruction": "Choose Go to file a quarterly update again, this time for the UK property business."
@@ -665,8 +674,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/annualSubmission.html",
-          "waitFor": "#itsaAnnualLoadForm",
-          "caption": "Once every quarter is in, the year-end steps start here.",
+          "waitFor": "#itsaAnnualLoadForm"
+        },
+        {
+          "action": "caption",
+          "text": "Once every quarter is in, the year-end steps start here.",
           "headline": "Year-end steps start",
           "keyWord": "Year-end",
           "instruction": "Choose Go to annual submission on the Self Assessment dashboard."
@@ -695,7 +707,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load what HMRC holds. It holds nothing yet for this year.",
+          "caption": "Load what HMRC holds for this year.",
           "headline": "Load the year so far",
           "keyWord": "Load",
           "instruction": "Choose Load annual submission.",
@@ -704,7 +716,11 @@
         {
           "action": "await",
           "until": "#annualEditForm",
-          "label": "Loading the annual submission"
+          "label": "Loading the annual submission",
+          "caption": "HMRC holds nothing yet for this year.",
+          "headline": "Nothing held yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
           "action": "testScenario",
@@ -822,8 +838,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/adjustments.html",
-          "waitFor": "#itsaBsasTriggerForm",
-          "caption": "HMRC works out a year-end summary from the quarters filed.",
+          "waitFor": "#itsaBsasTriggerForm"
+        },
+        {
+          "action": "caption",
+          "text": "HMRC works out a year-end summary from the quarters filed.",
           "headline": "A summary of the year",
           "keyWord": "summary",
           "instruction": "Choose Go to year-end adjustments on the dashboard, then ask HMRC for a year-end summary of the quarters you filed."
@@ -858,7 +877,7 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Ask for the summary. HMRC's sandbox answers with a sample.",
+          "caption": "Ask for the summary of the year.",
           "headline": "Ask for the summary",
           "keyWord": "summary",
           "instruction": "Choose Request year-end summary, then read what HMRC calculated."
@@ -984,8 +1003,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/lossesAndClaims.html",
-          "waitFor": "#itsaLossesLoadForm",
-          "caption": "A loss this year, or from an earlier year, is claimed here.",
+          "waitFor": "#itsaLossesLoadForm"
+        },
+        {
+          "action": "caption",
+          "text": "A loss this year, or from an earlier year, is claimed here.",
           "headline": "Claim a loss here",
           "keyWord": "loss",
           "instruction": "Choose Go to losses and claims on the Self Assessment dashboard."
@@ -1076,8 +1098,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxCalculation.html",
-          "waitFor": "#itsaCalculationTriggerForm",
-          "caption": "Once each business has its quarters and year end in, HMRC can calculate.",
+          "waitFor": "#itsaCalculationTriggerForm"
+        },
+        {
+          "action": "caption",
+          "text": "Once each business has its quarters and year end in, HMRC can calculate.",
           "headline": "HMRC can now calculate",
           "keyWord": "calculate",
           "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
