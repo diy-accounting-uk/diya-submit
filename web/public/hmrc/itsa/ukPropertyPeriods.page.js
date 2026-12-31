@@ -212,7 +212,7 @@ async function continuePeriodsRetrieval() {
         pendingRequest.runFraudPreventionHeaderValidation,
         hmrcGrantId,
       );
-      displayPeriods(result.periods || []);
+      displayPeriods(result.submissions);
     }
     document.getElementById("periodsResults").style.display = "block";
     hideStatus();
@@ -300,7 +300,7 @@ async function handleFormSubmission(event) {
         displayCurrentTotal(result);
       } else {
         const result = await fetchPeriods(nino, businessId, taxYear, testScenario, runFraudPreventionHeaderValidation, hmrcGrantId);
-        displayPeriods(result.periods || []);
+        displayPeriods(result.submissions);
       }
       document.getElementById("periodsResults").style.display = "block";
       hideStatus();

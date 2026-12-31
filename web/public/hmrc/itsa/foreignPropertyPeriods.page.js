@@ -101,7 +101,7 @@ async function runRequest(criteria, hmrcGrantId) {
     if (isCumulativeTaxYear(criteria.taxYear)) {
       const { foreignPropertyNames } = await import("../../lib/foreign-property-names.js");
       displayCurrentTotal(result, await foreignPropertyNames(criteria, hmrcGrantId, await getGovClientHeaders()));
-    } else displayPeriods(result.periods || []);
+    } else displayPeriods(result.submissions);
     document.getElementById("periodsResults").style.display = "block";
     hideStatus();
   } catch (error) {

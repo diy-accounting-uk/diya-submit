@@ -71,7 +71,7 @@ const taxYearBounds = (startYear) => ({ from: `${startYear}-04-06`, to: `${start
 function paymentOnAccount(dueDate) {
   const startYear = Number(dueDate.slice(0, 4)) - 1;
   const first = dueDate.slice(5, 7) === "01";
-  return { startYear, taxYear: taxYearStarting(startYear), description: first ? "ITSA- POA 1" : "ITSA- POA 2" };
+  return { startYear, taxYear: taxYearStarting(startYear), description: first ? "ITSA- POA 1" : "ITSA - POA 2" };
 }
 
 /** The first 31 January or 31 July after a day. */
@@ -129,7 +129,7 @@ function accountOn(todayDate) {
     documentType: "4920",
     documentTypeDescription: "Payment on account",
     chargeType: "4920",
-    chargeTypeDescription: "Income Tax payment on account - ITSA",
+    chargeTypeDescription: "Payment on account - ITSA",
   };
 
   const balanceAndTransactions = {
@@ -144,7 +144,7 @@ function accountOn(todayDate) {
       totalBalance: round2(overdueAmount + payableAmount + pendingChargeDueAmount),
       amountCodedOut: CODED_OUT,
       totalBcdBalance: STILL_OWED,
-      totalFormalInformalStandovers: 0,
+      totalFormalAndInformalStandovers: 0,
       unallocatedCredit: 0,
       allocatedCredit: 0,
       totalCredit: 0,
@@ -404,7 +404,6 @@ function lateSubmissionPenalty(
     penaltyOrder,
     penaltyCategory,
     penaltyStatus,
-    frequencyAdjustmentPointIndicator: false,
     penaltyCreationDate,
     penaltyExpiryDate,
     ...(penaltyStatus === "inactive" ? { expiryReason: "natural-expiry" } : {}),
@@ -522,8 +521,8 @@ function penaltyScenarios(account) {
   };
 }
 
-// HMRC gives one coding-out example, whose entries all have source "user"; the other sources
-// differ from it only in each entry's source value.
+// HMRC gives one coding-out example, whose entries all have source "user". Each entry names who the
+// amount came from, hmrcHeld or user, so a read of the latest amounts answers the person's own here.
 function withSource(codingOutUnderpayments, source) {
   const components = codingOutUnderpayments.taxCodeComponents;
   const entries = (list) => list.map((entry) => ({ ...entry, source }));
@@ -586,8 +585,7 @@ export function getChargeHistoryForScenario(scenario, today = new Date()) {
  */
 export function getCodingOutAmountsForScenario(scenario, source, today = new Date()) {
   const { codingOutUnderpayments } = accountOn(today);
-  const chosen = source || "latest";
-  const requested = ok(chosen === "user" ? codingOutUnderpayments : withSource(codingOutUnderpayments, chosen));
+  const requested = ok(source === "hmrcHeld" ? withSource(codingOutUnderpayments, "hmrcHeld") : codingOutUnderpayments);
   return resolve(scenario, requested, {
     NOT_FOUND,
     STATEFUL: source === "hmrcHeld" ? NOT_FOUND : requested,

@@ -6,6 +6,7 @@
 // declaration endpoints
 
 import { ADD_ONS_CALCULATION_SCENARIO } from "./itsa-calculation-add-ons.js";
+import { calculationMetadata, selfEmploymentIncomeSource, startYearOf } from "./itsa-calculation-shape.js";
 
 const triggerErrorScenarios = {
   NO_INCOME_SUBMISSIONS_EXIST: {
@@ -63,42 +64,45 @@ function emptyMessages() {
   return { info: [], warnings: [], errors: [] };
 }
 
-/** The period and timestamp a calculation of the requested tax year carries. */
-function taxYearDates(taxYear) {
-  const startYear = Number(String(taxYear).split("-")[0]);
+/** When a calculation of the requested tax year was made, when no trigger call gave the time. */
+const exampleTimestamp = (taxYear) => `${startYearOf(taxYear)}-06-15T09:30:00.000Z`;
+
+/** The inputs section: whose calculation it is and the business HMRC counted in it. */
+function exampleInputs(nino, taxYear, taxRegime = "uk") {
   return {
-    periodFrom: `${startYear}-04-06`,
-    periodTo: `${startYear + 1}-04-05`,
-    calculationTimestamp: `${startYear}-06-15T09:30:00.000Z`,
+    personalInformation: { identifier: nino, taxRegime },
+    incomeSources: {
+      businessIncomeSources: [
+        selfEmploymentIncomeSource({
+          businessId: "XAIS12345678910",
+          taxYear,
+          latestReceivedDateTime: exampleTimestamp(taxYear),
+        }),
+      ],
+    },
   };
 }
 
 /**
  * Build the UK_SE_SAVINGS_EXAMPLE calculation: self-employment income with savings.
- * calculationType echoes whatever the trigger call asked for (in-year, intent-to-finalise or
+ * calculationType is whatever the trigger call asked for (in-year, intent-to-finalise or
  * intent-to-amend) - HMRC's real retrieve response carries the type the calculation was
  * triggered with, and a customer confirming a final declaration needs to see that reflected.
  */
 function ukSeSavingsExample(nino, taxYear, calculationId, calculationType = "in-year") {
   return {
-    metadata: {
-      calculationId,
-      taxYear,
-      requestedBy: "customer",
-      calculationReason: "customer-request",
-      calculationType,
-      intentToSubmitFinalDeclaration: calculationType === "intent-to-finalise",
-      finalDeclaration: false,
-      ...taxYearDates(taxYear),
-    },
-    inputs: {
-      personalInformation: { identifier: nino, taxRegime: "uk" },
-      incomeSources: [{ incomeSourceType: "self-employment", incomeSourceId: "XAIS12345678910" }],
-    },
+    metadata: calculationMetadata({ calculationId, taxYear, calculationType, calculationTimestamp: exampleTimestamp(taxYear) }),
+    inputs: exampleInputs(nino, taxYear),
     calculation: {
       allowancesAndDeductions: { personalAllowance: 12570 },
       taxCalculation: {
-        incomeTax: { totalIncomeTaxDue: 1400 },
+        incomeTax: {
+          totalIncomeReceivedFromAllSources: 19570,
+          totalAllowancesAndDeductions: 12570,
+          totalTaxableIncome: 7000,
+          incomeTaxCharged: 1400,
+          totalIncomeTaxDue: 1400,
+        },
         nics: { totalNic: 500 },
         totalTaxDeducted: 0,
         totalIncomeTaxAndNicsDue: 1900,
@@ -109,12 +113,18 @@ function ukSeSavingsExample(nino, taxYear, calculationId, calculationType = "in-
   };
 }
 
-/** Build the UK_SE_GIFTAID_EXAMPLE calculation: self-employment income with Gift Aid relief. */
+/** Build the UK_SE_GIFTAID_EXAMPLE calculation: self-employment income with Gift Aid payments. */
 function ukSeGiftaidExample(nino, taxYear, calculationId, calculationType = "in-year") {
   const example = ukSeSavingsExample(nino, taxYear, calculationId, calculationType);
-  example.calculation.allowancesAndDeductions = { personalAllowance: 12570, giftAidRelief: 400 };
+  example.calculation.giftAid = { grossGiftAidPayments: 400, rate: 20, giftAidTax: 80 };
   example.calculation.taxCalculation = {
-    incomeTax: { totalIncomeTaxDue: 1200 },
+    incomeTax: {
+      totalIncomeReceivedFromAllSources: 18570,
+      totalAllowancesAndDeductions: 12570,
+      totalTaxableIncome: 6000,
+      incomeTaxCharged: 1200,
+      totalIncomeTaxDue: 1200,
+    },
     nics: { totalNic: 500 },
     totalTaxDeducted: 0,
     totalIncomeTaxAndNicsDue: 1700,
@@ -125,10 +135,16 @@ function ukSeGiftaidExample(nino, taxYear, calculationId, calculationType = "in-
 /** Build the SCOT_SE_DIVIDENDS_EXAMPLE calculation: Scottish self-employment with dividends. */
 function scotSeDividendsExample(nino, taxYear, calculationId, calculationType = "in-year") {
   const example = ukSeSavingsExample(nino, taxYear, calculationId, calculationType);
-  example.inputs.personalInformation.taxRegime = "scotland";
-  example.calculation.allowancesAndDeductions = { personalAllowance: 12570, dividendAllowance: 500 };
+  example.inputs = exampleInputs(nino, taxYear, "scotland");
   example.calculation.taxCalculation = {
-    incomeTax: { totalIncomeTaxDue: 1600 },
+    incomeTax: {
+      totalIncomeReceivedFromAllSources: 21070,
+      totalAllowancesAndDeductions: 13070,
+      totalTaxableIncome: 8000,
+      dividends: { incomeReceived: 500, allowancesAllocated: 500, taxableIncome: 0, incomeTaxAmount: 0 },
+      incomeTaxCharged: 1600,
+      totalIncomeTaxDue: 1600,
+    },
     nics: { totalNic: 500 },
     totalTaxDeducted: 0,
     totalIncomeTaxAndNicsDue: 2100,
@@ -139,16 +155,8 @@ function scotSeDividendsExample(nino, taxYear, calculationId, calculationType = 
 /** Build the ERROR_MESSAGES_EXIST body: errors exist and no calculation has been generated. */
 function errorMessagesExist(nino, taxYear, calculationId, calculationType = "in-year") {
   return {
-    metadata: {
-      calculationId,
-      taxYear,
-      requestedBy: "customer",
-      calculationReason: "customer-request",
-      calculationType,
-      intentToSubmitFinalDeclaration: calculationType === "intent-to-finalise",
-      finalDeclaration: false,
-      ...taxYearDates(taxYear),
-    },
+    metadata: calculationMetadata({ calculationId, taxYear, calculationType, calculationTimestamp: exampleTimestamp(taxYear) }),
+    inputs: exampleInputs(nino, taxYear),
     messages: {
       info: [],
       warnings: [],

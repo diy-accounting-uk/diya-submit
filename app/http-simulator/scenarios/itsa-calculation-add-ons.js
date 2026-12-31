@@ -38,8 +38,9 @@ function cisSection(nino, taxYear) {
 function dividendsSection(nino, taxYear) {
   const held = getIncomeRecord("dividends", `${nino}:${taxYear}`);
   if (!held) return {};
-  const dividends = held.ukDividends ?? 0;
-  const otherUkDividends = held.otherUkDividends ?? 0;
+  // HMRC's calculation gives dividends in whole pounds.
+  const dividends = Math.floor(held.ukDividends ?? 0);
+  const otherUkDividends = Math.floor(held.otherUkDividends ?? 0);
   const total = sum([dividends, otherUkDividends]);
   return {
     dividendsIncome: {
@@ -298,9 +299,18 @@ export function applyAddOns(calculation, nino, taxYear) {
   if (totals) {
     const incomeTax = roundToPence(amount(totals.incomeTax?.totalIncomeTaxDue) + addOnTax + charge);
     const deducted = sum([totals.totalTaxDeducted, ...Object.values(sections.taxDeductedAtSource ?? {})]);
+    const received = totals.incomeTax.totalIncomeReceivedFromAllSources + Math.floor(addOns.nonSavings + addOns.savings + addOns.dividends);
+    const allowances = totals.incomeTax.totalAllowancesAndDeductions + Math.floor(addOns.deductions);
     calculation.taxCalculation = {
       ...totals,
-      incomeTax: { ...totals.incomeTax, totalIncomeTaxDue: incomeTax },
+      incomeTax: {
+        ...totals.incomeTax,
+        totalIncomeReceivedFromAllSources: received,
+        totalAllowancesAndDeductions: allowances,
+        totalTaxableIncome: Math.max(received - allowances, 0),
+        incomeTaxCharged: roundToPence(totals.incomeTax.incomeTaxCharged + addOnTax),
+        totalIncomeTaxDue: incomeTax,
+      },
       totalTaxDeducted: deducted,
       totalIncomeTaxAndNicsDue: roundToPence(incomeTax + amount(totals.nics?.totalNic) - deducted),
     };

@@ -45,9 +45,9 @@ describe("http-simulator/scenarios/itsa-bsas", () => {
       expect(result.bsas.adjustableSummaryCalculation.expenses).toEqual({ consolidatedExpenses: 4000 });
     });
 
-    test("TRADING_ALLOWANCE answers a trading income allowance", () => {
+    test("TRADING_ALLOWANCE answers a trading allowance among the deductions", () => {
       const result = getBsasSelfEmploymentForScenario("TRADING_ALLOWANCE", NINO, CALCULATION_ID, TAX_YEAR);
-      expect(result.bsas.adjustableSummaryCalculation.tradingIncomeAllowance).toBe(1000);
+      expect(result.bsas.adjustableSummaryCalculation.deductions.tradingAllowance).toBe(1000);
     });
 
     test("SELF_EMPLOYMENT_STATUS_INVALID answers an invalid summary status", () => {
@@ -98,9 +98,9 @@ describe("http-simulator/scenarios/itsa-bsas", () => {
       expect(result.bsas.adjustableSummaryCalculation.netLoss).toBe(6000);
     });
 
-    test("UK_PROPERTY_CONSOLIDATED answers consolidated deductions", () => {
+    test("UK_PROPERTY_CONSOLIDATED answers consolidated expenses", () => {
       const result = getBsasUkPropertyForScenario("UK_PROPERTY_CONSOLIDATED", NINO, CALCULATION_ID, TAX_YEAR);
-      expect(result.bsas.adjustableSummaryCalculation.deductions).toEqual({ consolidatedExpenses: 4000 });
+      expect(result.bsas.adjustableSummaryCalculation.expenses).toEqual({ consolidatedExpenses: 4000 });
     });
 
     test("UK_PROPERTY_ALLOWANCE answers a property income allowance", () => {

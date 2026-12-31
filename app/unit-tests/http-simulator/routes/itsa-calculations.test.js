@@ -56,7 +56,11 @@ describe("the simulated calculation", () => {
         incomeSourceId: BUSINESS,
         incomeSourceType: "self-employment",
         incomeSourceName: DEFAULT_TRADING_NAME,
+        accountingPeriodStartDate: "2026-04-06",
+        accountingPeriodEndDate: "2027-04-05",
+        source: "MTD-SA",
         latestPeriodEndDate: "2027-04-05",
+        latestReceivedDateTime: body.metadata.calculationTimestamp,
       },
     ]);
     expect(body.calculation.businessProfitAndLoss[0]).toMatchObject({ totalIncome: 30000, totalExpenses: 5000, netProfit: 25000 });

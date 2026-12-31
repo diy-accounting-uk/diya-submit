@@ -100,8 +100,7 @@ describe("http-simulator/routes/itsa-reliefs", () => {
       expect((await request(app).get(giving("2025-26"))).status).toBe(404);
       expect((await request(app).put(giving("2025-26")).send(body)).status).toBe(204);
       const read = await request(app).get(giving("2025-26"));
-      expect(read.body).toMatchObject(body);
-      expect(read.body.submittedOn).toBeTruthy();
+      expect(read.body).toEqual(body);
       expect((await request(app).delete(giving("2025-26"))).status).toBe(204);
       expect((await request(app).get(giving("2025-26"))).status).toBe(404);
     });

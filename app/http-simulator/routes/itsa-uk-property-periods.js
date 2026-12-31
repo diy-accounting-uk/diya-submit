@@ -48,6 +48,6 @@ export function apiEndpoint(app) {
 
     res.setHeader("Content-Type", "application/json");
     res.setHeader("x-correlationid", randomUUID());
-    res.json({ periods: result.periods });
+    res.json({ submissions: result.submissions });
   });
 }
