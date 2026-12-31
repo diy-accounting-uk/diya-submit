@@ -432,8 +432,8 @@
           "target": "#filedFillSourceItem",
           "dwellMs": 600,
           "caption": "The receipt keeps the records the figures came from.",
-          "headline": "Figures from",
-          "keyWord": "Figures",
+          "headline": "The source of the figures",
+          "keyWord": "source",
           "instruction": "Read Figures from, then the links to open or download the DIYA-GL book."
         },
         { "action": "rest" },
