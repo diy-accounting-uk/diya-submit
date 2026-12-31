@@ -151,10 +151,10 @@
       "id": "hmrc-authorise",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceArtifact": "video-hmrc-authorise-prod",
-      "videoFile": "/Users/antony/projects/diy-accounting-limited/diya-submit/target/videos-sq1i/hmrc-authorise.mp4",
-      "captionFile": "/Users/antony/projects/diy-accounting-limited/diya-submit/target/videos-sq1i/hmrc-authorise.vtt",
+      "pipelineVersion": 13,
+      "sourceArtifact": "video-hmrc-authorise-ci",
+      "videoFile": "target/videos/video-hmrc-authorise-ci/hmrc-authorise.mp4",
+      "captionFile": "target/videos/video-hmrc-authorise-ci/hmrc-authorise.vtt",
       "title": "Connect VAT software to HMRC, Making Tax Digital authorisation | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/hmrc-authorise\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. Every activity that talks to HMRC starts with the step this video shows: sending the first request, signing in at HMRC and granting access, then returning to the answer. The other videos in this series skip through it and point here. It's a real recording of the live product, not a mockup or a design draft. HMRC's test service answers in it, so the periods are examples. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "localizations": {
@@ -186,34 +186,34 @@
       "landingPath": "/hmrc/vat/vatObligations.html",
       "tags": ["DIY Accounting", "connect software to HMRC", "MTD VAT software", "HMRC authorisation", "Making Tax Digital", "VAT"],
       "categoryId": "27",
-      "sourceRun": 39522085258,
-      "videoId": "kDzLIc37HtM",
+      "sourceRun": 52881355317,
+      "videoId": "G10NqUpoN_w",
       "walkthrough": [
         {
           "scene": "authorise",
           "headline": "Authorise with HMRC",
           "caption": "The first request sends you to HMRC to grant access. Sign in to HMRC and say yes. Other VAT views in this tab use that access.",
           "instruction": "Choose Retrieve obligations, then sign in to HMRC and give permission; the other VAT views in this tab use it.",
-          "startSeconds": 3,
+          "startSeconds": 4,
           "thumb": "videos/hmrc-authorise/authorise-thumb.webp",
           "full": "videos/hmrc-authorise/authorise.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "thumbHeight": 242,
+          "fullWidth": 1600,
+          "fullHeight": 806
         },
         {
           "scene": "results",
           "headline": "The answer",
           "caption": "With access granted, the answer comes back. Here it is HMRC's test service that answers. The periods are examples, from 2017. HMRC asks for access again before you send a return.",
           "instruction": "Read the obligations table that HMRC returns straight away; HMRC asks again before a return is sent.",
-          "startSeconds": 27,
+          "startSeconds": 46,
           "thumb": "videos/hmrc-authorise/results-thumb.webp",
           "full": "videos/hmrc-authorise/results.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 378,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 790
         }
       ]
     },
@@ -666,7 +666,7 @@
       "group": "vat",
       "publish": true,
       "pipelineVersion": 13,
-      "sourceRun": 51915964361,
+      "sourceRun": 52893261299,
       "sourceArtifact": "video-vat-return-from-scratch-simulator",
       "videoFile": "target/videos/video-vat-return-from-scratch-simulator/vat-return-from-scratch.mp4",
       "captionFile": "target/videos/video-vat-return-from-scratch-simulator/vat-return-from-scratch.vtt",
@@ -701,7 +701,7 @@
       "landingPath": "/hmrc/vat/submitVat.html",
       "tags": ["DIY Accounting", "how to submit a VAT return", "VAT return UK", "first VAT return", "making tax digital VAT", "HMRC"],
       "categoryId": "27",
-      "videoId": "kbQJ36Pw81c",
+      "videoId": "SVK2OsoXKkA",
       "walkthrough": [
         {
           "scene": "start",
@@ -736,7 +736,7 @@
           "headline": "Name the business",
           "caption": "Type the name of the business.",
           "instruction": "Type the name of the business.",
-          "startSeconds": 29,
+          "startSeconds": 28,
           "thumb": "videos/vat-return-from-scratch/new-book-1-thumb.webp",
           "full": "videos/vat-return-from-scratch/new-book-1.webp",
           "thumbWidth": 480,
@@ -750,7 +750,7 @@
           "headline": "The year end",
           "caption": "This book runs to 5 April, the end of the tax year.",
           "instruction": "Enter the last day of the year that your DIYA-GL book covers. The tax year ends on 5 April.",
-          "startSeconds": 36,
+          "startSeconds": 35,
           "thumb": "videos/vat-return-from-scratch/new-book-2-thumb.webp",
           "full": "videos/vat-return-from-scratch/new-book-2.webp",
           "thumbWidth": 480,
@@ -792,7 +792,7 @@
           "headline": "The date of the sale",
           "caption": "The first sale. Enter the date on the invoice.",
           "instruction": "The first sale. Enter the date on the invoice.",
-          "startSeconds": 64,
+          "startSeconds": 65,
           "thumb": "videos/vat-return-from-scratch/sales-4-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-4.webp",
           "thumbWidth": 480,
@@ -806,7 +806,7 @@
           "headline": "The invoice number",
           "caption": "Then the invoice number, so the sale can be matched to its invoice.",
           "instruction": "Then the invoice number, so the sale can be matched to its invoice.",
-          "startSeconds": 72,
+          "startSeconds": 73,
           "thumb": "videos/vat-return-from-scratch/sales-5-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-5.webp",
           "thumbWidth": 480,
@@ -834,7 +834,7 @@
           "headline": "The price before VAT",
           "caption": "Then the price before VAT: £600.",
           "instruction": "Then the price before VAT: £600.",
-          "startSeconds": 87,
+          "startSeconds": 88,
           "thumb": "videos/vat-return-from-scratch/sales-7-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-7.webp",
           "thumbWidth": 480,
@@ -848,7 +848,7 @@
           "headline": "VAT: £120",
           "caption": "The book works out the VAT at 20%: £120.",
           "instruction": "Check the VAT that the book works out.",
-          "startSeconds": 93,
+          "startSeconds": 94,
           "thumb": "videos/vat-return-from-scratch/sales-8-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-8.webp",
           "thumbWidth": 480,
@@ -862,7 +862,7 @@
           "headline": "Add the sale",
           "caption": "Add the sale.",
           "instruction": "Choose Add.",
-          "startSeconds": 100,
+          "startSeconds": 101,
           "thumb": "videos/vat-return-from-scratch/sales-9-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-9.webp",
           "thumbWidth": 480,
@@ -876,7 +876,7 @@
           "headline": "A sale in August",
           "caption": "Next, a sale in August. The book files it under its own month.",
           "instruction": "Enter the next sale. Its date puts it under its own month.",
-          "startSeconds": 105,
+          "startSeconds": 106,
           "thumb": "videos/vat-return-from-scratch/sales-11-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-11.webp",
           "thumbWidth": 480,
@@ -890,7 +890,7 @@
           "headline": "A sale in September",
           "caption": "And one in September, for £800 before VAT.",
           "instruction": "Enter the last sale of the quarter.",
-          "startSeconds": 123,
+          "startSeconds": 124,
           "thumb": "videos/vat-return-from-scratch/sales-18-thumb.webp",
           "full": "videos/vat-return-from-scratch/sales-18.webp",
           "thumbWidth": 480,
@@ -904,7 +904,7 @@
           "headline": "Then the purchases",
           "caption": "Purchases go in the same way. VAT you paid comes off what you owe.",
           "instruction": "Choose Purchases.",
-          "startSeconds": 140,
+          "startSeconds": 144,
           "thumb": "videos/vat-return-from-scratch/purchases-0-thumb.webp",
           "full": "videos/vat-return-from-scratch/purchases-0.webp",
           "thumbWidth": 480,
@@ -918,7 +918,7 @@
           "headline": "Clay and glazes: £200",
           "caption": "Clay and glazes, £200 before VAT. Take the figures from the supplier's receipt.",
           "instruction": "Enter the date, the reference and the price before VAT from the supplier's receipt.",
-          "startSeconds": 151,
+          "startSeconds": 153,
           "thumb": "videos/vat-return-from-scratch/purchases-2-thumb.webp",
           "full": "videos/vat-return-from-scratch/purchases-2.webp",
           "thumbWidth": 480,
@@ -932,7 +932,7 @@
           "headline": "Posters: £150",
           "caption": "Then posters for the craft fair, £150 before VAT.",
           "instruction": "Enter each other purchase of the quarter.",
-          "startSeconds": 170,
+          "startSeconds": 172,
           "thumb": "videos/vat-return-from-scratch/purchases-9-thumb.webp",
           "full": "videos/vat-return-from-scratch/purchases-9.webp",
           "thumbWidth": 480,
@@ -946,7 +946,7 @@
           "headline": "The kind of cost",
           "caption": "Choose the kind of cost, so the book sorts it for your accounts.",
           "instruction": "Choose the account that names the kind of cost.",
-          "startSeconds": 183,
+          "startSeconds": 186,
           "thumb": "videos/vat-return-from-scratch/purchases-12-thumb.webp",
           "full": "videos/vat-return-from-scratch/purchases-12.webp",
           "thumbWidth": 480,
@@ -960,7 +960,7 @@
           "headline": "Open Tax and filing",
           "caption": "The book has worked the return out already. Open Tax and filing.",
           "instruction": "The book has worked the return out already. Open Tax and filing.",
-          "startSeconds": 195,
+          "startSeconds": 197,
           "thumb": "videos/vat-return-from-scratch/vat-figures-0-thumb.webp",
           "full": "videos/vat-return-from-scratch/vat-figures-0.webp",
           "thumbWidth": 480,
@@ -974,7 +974,7 @@
           "headline": "Choose VAT returns",
           "caption": "Then VAT returns.",
           "instruction": "Then VAT returns.",
-          "startSeconds": 204,
+          "startSeconds": 207,
           "thumb": "videos/vat-return-from-scratch/vat-figures-2-thumb.webp",
           "full": "videos/vat-return-from-scratch/vat-figures-2.webp",
           "thumbWidth": 480,
@@ -988,7 +988,7 @@
           "headline": "Box 1: £370",
           "caption": "Box 1 is the VAT on your sales: £370.",
           "instruction": "Check box 1, the VAT on your sales.",
-          "startSeconds": 211,
+          "startSeconds": 213,
           "thumb": "videos/vat-return-from-scratch/vat-figures-4-thumb.webp",
           "full": "videos/vat-return-from-scratch/vat-figures-4.webp",
           "thumbWidth": 480,
@@ -1002,7 +1002,7 @@
           "headline": "Box 4: £70",
           "caption": "Box 4 is the VAT you paid on purchases: £70.",
           "instruction": "Check box 4, the VAT on your purchases.",
-          "startSeconds": 219,
+          "startSeconds": 222,
           "full": "videos/vat-return-from-scratch/vat-figures-4.webp",
           "fullWidth": 1000,
           "fullHeight": 720
@@ -1013,7 +1013,7 @@
           "headline": "Box 5: £300",
           "caption": "Box 5 is the difference, and what you pay HMRC: £300.",
           "instruction": "Check box 5, what you pay HMRC or HMRC repays.",
-          "startSeconds": 227,
+          "startSeconds": 229,
           "full": "videos/vat-return-from-scratch/vat-figures-4.webp",
           "fullWidth": 1000,
           "fullHeight": 720
@@ -1024,7 +1024,7 @@
           "headline": "File this VAT return",
           "caption": "Now file it.",
           "instruction": "Choose File this VAT return.",
-          "startSeconds": 237,
+          "startSeconds": 239,
           "thumb": "videos/vat-return-from-scratch/vat-figures-9-thumb.webp",
           "full": "videos/vat-return-from-scratch/vat-figures-9.webp",
           "thumbWidth": 480,
@@ -1037,7 +1037,7 @@
           "headline": "Take the return to Submit",
           "caption": "DIY Accounting Submit opens in a new tab, with the figures from the book. The return is here: July to September, £300 to pay. It waits in this tab while you sign in.",
           "instruction": "Check the period and the amount.",
-          "startSeconds": 241,
+          "startSeconds": 244,
           "thumb": "videos/vat-return-from-scratch/handoff-thumb.webp",
           "full": "videos/vat-return-from-scratch/handoff.webp",
           "thumbWidth": 480,
@@ -1050,7 +1050,7 @@
           "headline": "Sign in",
           "caption": "Choose Sign in. Your first sign-in makes your account. On the live site, use a Google or Microsoft account. The simulator has its own sign-in.",
           "instruction": "Sign in with your Google or Microsoft account.",
-          "startSeconds": 275,
+          "startSeconds": 277,
           "thumb": "videos/vat-return-from-scratch/sign-in-thumb.webp",
           "full": "videos/vat-return-from-scratch/sign-in.webp",
           "thumbWidth": 480,
@@ -1064,13 +1064,13 @@
           "headline": "Next, a pass",
           "caption": "The figures are still here, and the page says what comes next: a pass.",
           "instruction": "Read the next step that the page names.",
-          "startSeconds": 297,
+          "startSeconds": 300,
           "thumb": "videos/vat-return-from-scratch/day-pass-0-thumb.webp",
           "full": "videos/vat-return-from-scratch/day-pass-0.webp",
           "thumbWidth": 480,
-          "thumbHeight": 346,
+          "thumbHeight": 328,
           "fullWidth": 1000,
-          "fullHeight": 720
+          "fullHeight": 682
         },
         {
           "scene": "day-pass",
@@ -1078,10 +1078,10 @@
           "headline": "Get a pass",
           "caption": "Get a pass opens the Bundles page.",
           "instruction": "Choose Get a pass.",
-          "startSeconds": 305,
+          "startSeconds": 308,
           "full": "videos/vat-return-from-scratch/day-pass-0.webp",
           "fullWidth": 1000,
-          "fullHeight": 720
+          "fullHeight": 682
         },
         {
           "scene": "day-pass",
@@ -1089,13 +1089,13 @@
           "headline": "The free day pass",
           "caption": "The day pass is free and lasts a day. It files up to three VAT returns.",
           "instruction": "Request the day pass. It lasts a day and files up to three VAT returns.",
-          "startSeconds": 321,
+          "startSeconds": 323,
           "thumb": "videos/vat-return-from-scratch/day-pass-6-thumb.webp",
           "full": "videos/vat-return-from-scratch/day-pass-6.webp",
           "thumbWidth": 480,
-          "thumbHeight": 312,
+          "thumbHeight": 346,
           "fullWidth": 1000,
-          "fullHeight": 648
+          "fullHeight": 720
         },
         {
           "scene": "day-pass",
@@ -1103,13 +1103,13 @@
           "headline": "Resident VAT, every quarter",
           "caption": "To file every quarter, choose Resident VAT: £9.99 a year or 99p a month.",
           "instruction": "To file every quarter, choose Resident VAT.",
-          "startSeconds": 330,
+          "startSeconds": 333,
           "thumb": "videos/vat-return-from-scratch/day-pass-8-thumb.webp",
           "full": "videos/vat-return-from-scratch/day-pass-8.webp",
           "thumbWidth": 480,
-          "thumbHeight": 338,
+          "thumbHeight": 340,
           "fullWidth": 1000,
-          "fullHeight": 706
+          "fullHeight": 710
         },
         {
           "scene": "day-pass",
@@ -1117,13 +1117,13 @@
           "headline": "Back to the return",
           "caption": "Then go back to the return.",
           "instruction": "Go back to the form.",
-          "startSeconds": 342,
+          "startSeconds": 345,
           "thumb": "videos/vat-return-from-scratch/day-pass-10-thumb.webp",
           "full": "videos/vat-return-from-scratch/day-pass-10.webp",
           "thumbWidth": 480,
-          "thumbHeight": 312,
+          "thumbHeight": 346,
           "fullWidth": 1000,
-          "fullHeight": 648
+          "fullHeight": 720
         },
         {
           "scene": "authorise",
@@ -1131,7 +1131,7 @@
           "headline": "Connect to HMRC",
           "caption": "HMRC needs your permission before any software files for you. Connect to HMRC.",
           "instruction": "Choose Connect to HMRC.",
-          "startSeconds": 350,
+          "startSeconds": 351,
           "thumb": "videos/vat-return-from-scratch/authorise-1-thumb.webp",
           "full": "videos/vat-return-from-scratch/authorise-1.webp",
           "thumbWidth": 480,
@@ -1145,7 +1145,7 @@
           "headline": "Give your permission",
           "caption": "For a live return, sign in with your Government Gateway user ID and give access.",
           "instruction": "Sign in to HMRC with your Government Gateway user ID and grant access.",
-          "startSeconds": 361,
+          "startSeconds": 362,
           "full": "videos/vat-return-from-scratch/authorise-1.webp",
           "fullWidth": 1000,
           "fullHeight": 702
@@ -1156,7 +1156,7 @@
           "headline": "Your VAT number",
           "caption": "Type your VAT registration number. It is nine digits, on your VAT certificate.",
           "instruction": "Type your VAT registration number.",
-          "startSeconds": 375,
+          "startSeconds": 374,
           "thumb": "videos/vat-return-from-scratch/form-1-thumb.webp",
           "full": "videos/vat-return-from-scratch/form-1.webp",
           "thumbWidth": 480,
@@ -1224,7 +1224,7 @@
           "headline": "Your receipt",
           "caption": "The form bundle number is the reference HMRC gives a return. This one is an example. With a Direct Debit, HMRC collects this VAT. Without one, pay HMRC by the due date.",
           "instruction": "Keep the form bundle number, HMRC's reference for the return. Pay HMRC by the due date, unless HMRC collects your VAT by Direct Debit.",
-          "startSeconds": 436,
+          "startSeconds": 437,
           "thumb": "videos/vat-return-from-scratch/receipt-thumb.webp",
           "full": "videos/vat-return-from-scratch/receipt.webp",
           "thumbWidth": 480,
@@ -1250,40 +1250,44 @@
           "label": "Type the sales"
         },
         {
-          "startSeconds": 140,
+          "startSeconds": 144,
           "label": "Type the purchases"
         },
         {
-          "startSeconds": 195,
-          "label": "The VAT return, worked out"
+          "startSeconds": 197,
+          "label": "From your entries to the return"
         },
         {
-          "startSeconds": 242,
-          "label": "What filing costs"
+          "startSeconds": 244,
+          "label": "Take the return to Submit"
         },
         {
-          "startSeconds": 275,
+          "startSeconds": 277,
           "label": "Sign in"
         },
         {
-          "startSeconds": 297,
+          "startSeconds": 300,
           "label": "Get a day pass"
         },
         {
-          "startSeconds": 350,
+          "startSeconds": 351,
           "label": "Connect to HMRC"
         },
         {
-          "startSeconds": 375,
-          "label": "Check the nine boxes"
+          "startSeconds": 374,
+          "label": "Check the return"
         },
         {
           "startSeconds": 412,
           "label": "Submit the return"
         },
         {
-          "startSeconds": 440,
+          "startSeconds": 437,
           "label": "Your receipt"
+        },
+        {
+          "startSeconds": 474,
+          "label": "Next quarter"
         }
       ]
     },
@@ -1292,11 +1296,11 @@
       "catalogueActivity": "view-vat-return",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 37275567958,
-      "sourceArtifact": "video-view-return-prod",
-      "videoFile": "/Users/antony/projects/diy-accounting-limited/diya-submit/target/videos-sq1i/view-return.mp4",
-      "captionFile": "/Users/antony/projects/diy-accounting-limited/diya-submit/target/videos-sq1i/view-return.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52880487810,
+      "sourceArtifact": "video-view-return-ci",
+      "videoFile": "target/videos/video-view-return-ci/view-return.mp4",
+      "captionFile": "target/videos/video-view-return-ci/view-return.vtt",
       "title": "View a submitted VAT return, Making Tax Digital, HMRC | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/view-return\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows signing in, taking out a day pass, and opening a VAT return already on file with HMRC to read back all nine boxes. The return on screen was filed earlier, off camera. It's a real recording of the live product, not a mockup or a design draft. HMRC's test service sends the periods and the return, so they are examples. The HMRC sign-in and access step is shown in full at {{video:hmrc-authorise}}. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "localizations": {
@@ -1328,128 +1332,276 @@
       "landingPath": "/hmrc/vat/viewVatReturn.html",
       "tags": ["DIY Accounting", "view VAT return", "submitted VAT return", "MTD VAT", "HMRC"],
       "categoryId": "27",
-      "videoId": "y-ZcXJ5_k0c",
+      "videoId": "b_FEkskTV6c",
       "walkthrough": [
         {
           "scene": "obligations-form",
           "step": 0,
           "headline": "See a submitted return",
           "caption": "You can look up a VAT return you already sent HMRC.",
-          "instruction": "Start on the Activities page, signed in and with a day pass."
+          "instruction": "Start on the Activities page, signed in and with a day pass.",
+          "startSeconds": 30,
+          "thumb": "videos/view-return/obligations-form-0-thumb.webp",
+          "full": "videos/view-return/obligations-form-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 500,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         },
         {
           "scene": "obligations-form",
           "step": 1,
           "headline": "Ask which periods",
           "caption": "First ask HMRC which periods it holds.",
-          "instruction": "Choose VAT Obligations (HMRC)."
+          "instruction": "Choose VAT Obligations (HMRC).",
+          "startSeconds": 36,
+          "thumb": "videos/view-return/obligations-form-1-thumb.webp",
+          "full": "videos/view-return/obligations-form-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "obligations-form",
           "step": 3,
           "headline": "Enter your VAT number",
           "caption": "Type the VAT registration number.",
-          "instruction": "Enter your VAT registration number."
+          "instruction": "Enter your VAT registration number.",
+          "startSeconds": 45,
+          "thumb": "videos/view-return/obligations-form-3-thumb.webp",
+          "full": "videos/view-return/obligations-form-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "obligations-form",
           "step": 4,
           "headline": "Choose the start date",
           "caption": "Then the stretch of time to look at.",
-          "instruction": "Enter a From date and a To date."
+          "instruction": "Enter a From date and a To date.",
+          "startSeconds": 51,
+          "thumb": "videos/view-return/obligations-form-4-thumb.webp",
+          "full": "videos/view-return/obligations-form-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "results",
           "headline": "The periods on file",
           "caption": "HMRC's test service answers with example periods, from 2017. One of these periods is still open, waiting for a return.",
-          "instruction": "Read the obligations table and find the period you need."
+          "instruction": "Read the obligations table and find the period you need.",
+          "startSeconds": 83,
+          "thumb": "videos/view-return/results-thumb.webp",
+          "full": "videos/view-return/results.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 378,
+          "fullWidth": 1000,
+          "fullHeight": 790
         },
         {
           "scene": "obligations-again",
           "step": 0,
           "headline": "Back to ask again",
           "caption": "Back to the activities, to ask again.",
-          "instruction": "Choose Activities to go back to the list of what you can do."
+          "instruction": "Choose Activities to go back to the list of what you can do.",
+          "startSeconds": 109,
+          "thumb": "videos/view-return/obligations-again-0-thumb.webp",
+          "full": "videos/view-return/obligations-again-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 500,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         },
         {
           "scene": "obligations-again",
           "step": 2,
           "headline": "Ask HMRC again",
           "caption": "Ask HMRC the same question again.",
-          "instruction": "Choose VAT Obligations (HMRC) to ask HMRC again."
+          "instruction": "Choose VAT Obligations (HMRC) to ask HMRC again.",
+          "startSeconds": 117,
+          "thumb": "videos/view-return/obligations-again-2-thumb.webp",
+          "full": "videos/view-return/obligations-again-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "obligations-again",
           "step": 4,
           "headline": "Same number, asked again",
           "caption": "The same VAT registration number.",
-          "instruction": "Enter the same VAT registration number."
+          "instruction": "Enter the same VAT registration number.",
+          "startSeconds": 125,
+          "thumb": "videos/view-return/obligations-again-4-thumb.webp",
+          "full": "videos/view-return/obligations-again-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "obligations-again",
           "step": 8,
           "headline": "No sign-in needed",
           "caption": "This time no HMRC sign-in is needed.",
-          "instruction": "Choose Retrieve obligations; HMRC does not ask you to sign in again."
+          "instruction": "Choose Retrieve obligations; HMRC does not ask you to sign in again.",
+          "startSeconds": 136,
+          "thumb": "videos/view-return/obligations-again-8-thumb.webp",
+          "full": "videos/view-return/obligations-again-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 512,
+          "fullWidth": 1000,
+          "fullHeight": 1068
         },
         {
           "scene": "obligations-again",
           "step": 9,
           "headline": "Each period's status",
           "caption": "Each period, with its due date and its status.",
-          "instruction": "Read the due date and the status of each period in the obligations table."
+          "instruction": "Read the due date and the status of each period in the obligations table.",
+          "startSeconds": 143,
+          "thumb": "videos/view-return/obligations-again-9-thumb.webp",
+          "full": "videos/view-return/obligations-again-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 378,
+          "fullWidth": 1000,
+          "fullHeight": 790
         },
         {
           "scene": "view-return",
           "step": 0,
           "headline": "Back to view a return",
           "caption": "Back to the activities, to view a return.",
-          "instruction": "Choose Activities to go back to the list of what you can do."
+          "instruction": "Choose Activities to go back to the list of what you can do.",
+          "startSeconds": 154,
+          "thumb": "videos/view-return/view-return-0-thumb.webp",
+          "full": "videos/view-return/view-return-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 500,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         },
         {
           "scene": "view-return",
           "step": 2,
           "headline": "Open View VAT Return",
           "caption": "Ask to see a return you've already sent.",
-          "instruction": "Choose View VAT Return (HMRC)."
+          "instruction": "Choose View VAT Return (HMRC).",
+          "startSeconds": 162,
+          "thumb": "videos/view-return/view-return-2-thumb.webp",
+          "full": "videos/view-return/view-return-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 388,
+          "fullWidth": 1000,
+          "fullHeight": 810
         },
         {
           "scene": "view-return",
           "step": 4,
           "headline": "Same number, to view",
           "caption": "The same VAT registration number.",
-          "instruction": "Enter the same VAT registration number."
+          "instruction": "Enter the same VAT registration number.",
+          "startSeconds": 170,
+          "thumb": "videos/view-return/view-return-4-thumb.webp",
+          "full": "videos/view-return/view-return-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 388,
+          "fullWidth": 1000,
+          "fullHeight": 810
         },
         {
           "scene": "view-return",
           "step": 5,
           "headline": "Choose the period",
           "caption": "Then the period you want to read back.",
-          "instruction": "Enter the Period start and Period end of the return you want to read."
+          "instruction": "Enter the Period start and Period end of the return you want to read.",
+          "startSeconds": 176,
+          "thumb": "videos/view-return/view-return-5-thumb.webp",
+          "full": "videos/view-return/view-return-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 388,
+          "fullWidth": 1000,
+          "fullHeight": 810
         },
         {
           "scene": "view-return",
           "step": 8,
           "headline": "Same access covers this",
           "caption": "The same HMRC access already covers this.",
-          "instruction": "Choose View return; the permission you gave already covers it."
+          "instruction": "Choose View return; the permission you gave already covers it.",
+          "startSeconds": 185,
+          "thumb": "videos/view-return/view-return-8-thumb.webp",
+          "full": "videos/view-return/view-return-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 464,
+          "fullWidth": 1000,
+          "fullHeight": 968
         },
         {
           "scene": "view-return",
           "step": 9,
           "headline": "The return comes back",
           "caption": "HMRC's test service sends back the return it holds.",
-          "instruction": "Wait for HMRC to send back the return it holds."
+          "instruction": "Wait for HMRC to send back the return it holds.",
+          "startSeconds": 192,
+          "thumb": "videos/view-return/view-return-9-thumb.webp",
+          "full": "videos/view-return/view-return-9.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "view-return",
           "step": 10,
           "headline": "Read all nine boxes",
           "caption": "All nine boxes, just as they were submitted.",
-          "instruction": "Read all nine boxes as you submitted them."
+          "instruction": "Read all nine boxes as you submitted them.",
+          "startSeconds": 205,
+          "thumb": "videos/view-return/view-return-10-thumb.webp",
+          "full": "videos/view-return/view-return-10.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         }
       ],
-      "awaitingRecording": true
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Sign in"
+        },
+        {
+          "startSeconds": 14,
+          "label": "Day pass"
+        },
+        {
+          "startSeconds": 30,
+          "label": "Ask HMRC"
+        },
+        {
+          "startSeconds": 60,
+          "label": "Authorise with HMRC"
+        },
+        {
+          "startSeconds": 86,
+          "label": "The periods on file"
+        },
+        {
+          "startSeconds": 109,
+          "label": "Ask again"
+        },
+        {
+          "startSeconds": 154,
+          "label": "The return"
+        }
+      ]
     },
     {
       "id": "view-liabilities",
@@ -3340,11 +3492,11 @@
       "id": "sign-in",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 38012406839,
-      "sourceArtifact": "video-sign-in-prod",
-      "videoFile": "target/videos/video-sign-in-prod/sign-in.mp4",
-      "captionFile": "target/videos/video-sign-in-prod/sign-in.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52880441045,
+      "sourceArtifact": "video-sign-in-simulator",
+      "videoFile": "target/videos/video-sign-in-simulator/sign-in.mp4",
+      "captionFile": "target/videos/video-sign-in-simulator/sign-in.vtt",
       "title": "Sign in and take out a day pass | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/sign-in\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows the part every other activity starts with: signing in with a Google or Microsoft account and taking out a day pass so the VAT activities unlock. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/auth/login.html",
@@ -3376,7 +3528,7 @@
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "day pass", "sign in"],
       "categoryId": "27",
-      "videoId": "uxqPHu36aSw",
+      "videoId": "aNr_yGYQtc0",
       "walkthrough": [
         {
           "scene": "home",
@@ -3396,7 +3548,7 @@
           "headline": "Sign in",
           "caption": "Use the Google or Microsoft account you already have. You are signed in: your address is at the top of the page.",
           "instruction": "Choose Sign in, then sign in with your account and agree on the consent screen if one appears.",
-          "startSeconds": 9,
+          "startSeconds": 13,
           "thumb": "videos/sign-in/sign-in-thumb.webp",
           "full": "videos/sign-in/sign-in.webp",
           "thumbWidth": 480,
@@ -3409,7 +3561,7 @@
           "headline": "Day pass",
           "caption": "Bundles decide which activities you can run. Request the free day pass. It opens the VAT activities for a day, no subscription needed.",
           "instruction": "Choose Request Day pass on the Bundles page.",
-          "startSeconds": 44,
+          "startSeconds": 34,
           "thumb": "videos/sign-in/day-pass-thumb.webp",
           "full": "videos/sign-in/day-pass.webp",
           "thumbWidth": 480,
@@ -3422,13 +3574,31 @@
           "headline": "Activities",
           "caption": "Every activity starts from the home page, once you're signed in.",
           "instruction": "Choose Activities to see what your bundles let you do.",
-          "startSeconds": 67,
+          "startSeconds": 59,
           "thumb": "videos/sign-in/activities-thumb.webp",
           "full": "videos/sign-in/activities.webp",
           "thumbWidth": 480,
-          "thumbHeight": 518,
+          "thumbHeight": 500,
           "fullWidth": 1000,
-          "fullHeight": 1080
+          "fullHeight": 1044
+        }
+      ],
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Home"
+        },
+        {
+          "startSeconds": 13,
+          "label": "Sign in"
+        },
+        {
+          "startSeconds": 36,
+          "label": "Day pass"
+        },
+        {
+          "startSeconds": 65,
+          "label": "Activities"
         }
       ]
     },
@@ -3436,11 +3606,11 @@
       "id": "tokens",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 38012804136,
-      "sourceArtifact": "video-tokens-prod",
-      "videoFile": "target/videos/video-tokens-prod/tokens.mp4",
-      "captionFile": "target/videos/video-tokens-prod/tokens.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52882691710,
+      "sourceArtifact": "video-tokens-simulator",
+      "videoFile": "target/videos/video-tokens-simulator/tokens.mp4",
+      "captionFile": "target/videos/video-tokens-simulator/tokens.vtt",
       "title": "What a filing costs and what you have left | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/tokens\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows the token balance every account carries: what a bundle grants, what each metered activity spends, and what happens when the balance runs out. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/usage.html",
@@ -3472,54 +3642,99 @@
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "filing cost", "tokens"],
       "categoryId": "27",
-      "videoId": "kEEZ71v0ZAE",
+      "videoId": "SMz4o-fJAVY",
       "walkthrough": [
         {
           "scene": "balance",
           "step": 0,
           "headline": "Your balance, always on screen",
           "caption": "The header shows how many tokens you have left.",
-          "instruction": "Read your token balance in the header; each filing uses one token."
+          "instruction": "Read your token balance in the header; each filing uses one token.",
+          "startSeconds": 11,
+          "thumb": "videos/tokens/balance-0-thumb.webp",
+          "full": "videos/tokens/balance-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 508,
+          "fullWidth": 1000,
+          "fullHeight": 1060
         },
         {
           "scene": "balance",
           "step": 2,
           "headline": "Open token usage",
           "caption": "Choose it to see where the tokens came from and where they went.",
-          "instruction": "Choose the token balance in the header to open the token usage page."
+          "instruction": "Choose the token balance in the header to open the token usage page.",
+          "startSeconds": 21,
+          "thumb": "videos/tokens/balance-2-thumb.webp",
+          "full": "videos/tokens/balance-2.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 346,
+          "fullWidth": 1000,
+          "fullHeight": 720
         },
         {
           "scene": "balance",
           "step": 4,
           "headline": "What gave you tokens",
           "caption": "The day pass gave 3 tokens. One is used, so 2 are left.",
-          "instruction": "Read the table of bundles that gave you tokens."
+          "instruction": "Read the table of bundles that gave you tokens.",
+          "startSeconds": 30,
+          "thumb": "videos/tokens/balance-4-thumb.webp",
+          "full": "videos/tokens/balance-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 346,
+          "fullWidth": 1000,
+          "fullHeight": 720
         },
         {
           "scene": "balance",
           "step": 6,
           "headline": "What spent them",
           "caption": "The VAT return filed today used 1 token.",
-          "instruction": "Read the list of activities that spent tokens."
+          "instruction": "Read the list of activities that spent tokens.",
+          "startSeconds": 39,
+          "full": "videos/tokens/balance-4.webp",
+          "fullWidth": 1000,
+          "fullHeight": 720
         },
         {
           "scene": "cost",
           "headline": "What a filing costs",
           "caption": "A VAT return uses 1 token. If you had too few tokens, this button would be off, with a link to Bundles.",
-          "instruction": "When you have too few tokens for a filing, follow the link under its button to Bundles to get more."
+          "instruction": "When you have too few tokens for a filing, follow the link under its button to Bundles to get more.",
+          "startSeconds": 48,
+          "thumb": "videos/tokens/cost-thumb.webp",
+          "full": "videos/tokens/cost.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 500,
+          "fullWidth": 1000,
+          "fullHeight": 1044
         }
       ],
-      "awaitingRecording": true
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Home"
+        },
+        {
+          "startSeconds": 11,
+          "label": "Your balance"
+        },
+        {
+          "startSeconds": 54,
+          "label": "What a filing costs"
+        }
+      ]
     },
     {
       "id": "subscription-management",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 38013083725,
-      "sourceArtifact": "video-subscription-management-prod",
-      "videoFile": "target/videos/video-subscription-management-prod/subscription-management.mp4",
-      "captionFile": "target/videos/video-subscription-management-prod/subscription-management.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52882706219,
+      "sourceArtifact": "video-subscription-management-simulator",
+      "videoFile": "target/videos/video-subscription-management-simulator/subscription-management.mp4",
+      "captionFile": "target/videos/video-subscription-management-simulator/subscription-management.vtt",
       "title": "Subscribe, view and cancel a subscription | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/subscription-management\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows a subscription bundle: the Subscribe button, where an active subscription shows, and the Manage Subscription button, which opens Stripe's billing portal to end it. Stripe's own pages are not in the video. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/bundles.html",
@@ -3551,27 +3766,27 @@
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "subscription", "cancel subscription"],
       "categoryId": "27",
-      "videoId": "Gd4VVCrjCSk",
+      "videoId": "nVUNOFeEtWc",
       "walkthrough": [
         {
           "scene": "subscribe",
           "headline": "Subscribe",
           "caption": "Subscribe opens Stripe's checkout, where you pay by card. This recording is on a simulator, which takes no card and goes past the payment page.",
           "instruction": "Choose Bundles, find a subscription bundle and choose Subscribe to go to Stripe's checkout.",
-          "startSeconds": 14,
+          "startSeconds": 3,
           "thumb": "videos/subscription-management/subscribe-thumb.webp",
           "full": "videos/subscription-management/subscribe.webp",
           "thumbWidth": 480,
           "thumbHeight": 514,
           "fullWidth": 1000,
-          "fullHeight": 1072
+          "fullHeight": 1070
         },
         {
           "scene": "active",
           "headline": "Once it's active",
           "caption": "An active subscription shows in your current bundles.",
           "instruction": "Read your current bundles to check that the subscription is active.",
-          "startSeconds": 33,
+          "startSeconds": 40,
           "thumb": "videos/subscription-management/active-thumb.webp",
           "full": "videos/subscription-management/active.webp",
           "thumbWidth": 480,
@@ -3584,13 +3799,24 @@
           "headline": "Cancel",
           "caption": "Manage Subscription opens Stripe's billing portal. In the portal, Cancel plan ends the subscription.",
           "instruction": "Choose Manage Subscription, then Cancel plan in Stripe's billing portal, to end it.",
-          "startSeconds": 52,
-          "thumb": "videos/subscription-management/cancel-thumb.webp",
-          "full": "videos/subscription-management/cancel.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
+          "startSeconds": 50,
+          "full": "videos/subscription-management/active.webp",
           "fullWidth": 1000,
           "fullHeight": 1080
+        }
+      ],
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Subscribe"
+        },
+        {
+          "startSeconds": 40,
+          "label": "Once it's active"
+        },
+        {
+          "startSeconds": 54,
+          "label": "Cancel"
         }
       ]
     },
@@ -3848,92 +4074,126 @@
       "catalogueActivity": "generate-pass-digital",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": null,
-      "sourceArtifact": null,
-      "videoFile": "target/videos/generate-pass-digital-sim/generate-pass-digital.mp4",
-      "captionFile": "target/videos/generate-pass-digital-sim/generate-pass-digital.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52880425898,
+      "sourceArtifact": "video-generate-pass-digital-simulator",
+      "videoFile": "target/videos/video-generate-pass-digital-simulator/generate-pass-digital.mp4",
+      "captionFile": "target/videos/video-generate-pass-digital-simulator/generate-pass-digital.vtt",
       "title": "Give away a digital pass | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows generating a digital pass: a shareable link that gives whoever redeems it free VAT submission access for 7 days. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:00 Sign in\n00:06 Resident VAT\n00:15 Generate the pass",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows generating a digital pass: a shareable link that gives whoever redeems it free VAT submission access for 7 days. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/passes/generate-digital.html",
       "localizations": {
         "no": {
           "title": "Gi bort et digitalt pass | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser hvordan du lager et digitalt pass: en lenke som kan deles og som gir den som løser den inn gratis tilgang til VAT-innlevering i 7 dager. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:00 Logg inn\n00:06 Resident VAT\n00:15 Lag passet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Videoen viser hvordan du lager et digitalt pass: en lenke som kan deles og som gir den som løser den inn gratis tilgang til VAT-innlevering i 7 dager. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Een digitale pas weggeven | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het aanmaken van een digitale pas: een deelbare link die wie hem inwisselt 7 dagen gratis toegang geeft tot VAT-indieningen. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:00 Inloggen\n00:06 Resident VAT\n00:15 De pas aanmaken"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze video toont het aanmaken van een digitale pas: een deelbare link die wie hem inwisselt 7 dagen gratis toegang geeft tot VAT-indieningen. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Regalar un pase digital | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra cómo generar un pase digital: un enlace que se puede compartir y que da a quien lo canjee acceso gratuito al envío de VAT durante 7 días. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:00 Iniciar sesión\n00:06 Resident VAT\n00:15 Generar el pase"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo muestra cómo generar un pase digital: un enlace que se puede compartir y que da a quien lo canjee acceso gratuito al envío de VAT durante 7 días. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "赠送数字通行证 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示生成数字通行证：一个可分享的链接，兑换者可免费使用 VAT 提交功能 7 天。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:00 登录\n00:06 Resident VAT\n00:15 生成通行证"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。本视频演示生成数字通行证：一个可分享的链接，兑换者可免费使用 VAT 提交功能 7 天。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "ڈیجیٹل پاس تحفے میں دیں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں ڈیجیٹل پاس بنانا دکھایا گیا ہے: ایک شیئر کیا جا سکنے والا لنک جو اسے استعمال کرنے والے کو 7 دن کے لیے VAT جمع کرانے کی مفت رسائی دیتا ہے۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:00 سائن اِن\n00:06 Resident VAT\n00:15 پاس بنائیں"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ اس ویڈیو میں ڈیجیٹل پاس بنانا دکھایا گیا ہے: ایک شیئر کیا جا سکنے والا لنک جو اسے استعمال کرنے والے کو 7 دن کے لیے VAT جمع کرانے کی مفت رسائی دیتا ہے۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Dela ut ett digitalt pass | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar hur du skapar ett digitalt pass: en delbar länk som ger den som löser in den gratis åtkomst till VAT-inlämning i 7 dagar. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:00 Logga in\n00:06 Resident VAT\n00:15 Skapa passet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-digital\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Videon visar hur du skapar ett digitalt pass: en delbar länk som ger den som löser in den gratis åtkomst till VAT-inlämning i 7 dagar. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "digital pass", "gift pass"],
       "categoryId": "27",
-      "videoId": "nYATYJWMKVU",
+      "videoId": "lb-Pw9oR3lo",
       "walkthrough": [
         {
           "scene": "generate",
           "step": 1,
           "headline": "Give away a digital pass",
           "caption": "A digital pass gives someone else free VAT access for a week.",
-          "instruction": "Choose Generate Digital Pass on the Activities page."
+          "instruction": "Choose Generate Digital Pass on the Activities page.",
+          "startSeconds": 16,
+          "thumb": "videos/generate-pass-digital/generate-1-thumb.webp",
+          "full": "videos/generate-pass-digital/generate-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 510,
+          "fullWidth": 1000,
+          "fullHeight": 1062
         },
         {
           "scene": "generate",
           "step": 3,
           "headline": "10 tokens a pass",
           "caption": "Generate pass uses 10 tokens to make a pass you can share.",
-          "instruction": "Read how many tokens the pass uses."
+          "instruction": "Read how many tokens the pass uses.",
+          "startSeconds": 26,
+          "thumb": "videos/generate-pass-digital/generate-3-thumb.webp",
+          "full": "videos/generate-pass-digital/generate-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 296,
+          "fullWidth": 1000,
+          "fullHeight": 618
         },
         {
           "scene": "generate",
           "step": 4,
           "headline": "Add a note (optional)",
           "caption": "A note for your own records, not shown to whoever redeems it.",
-          "instruction": "Enter a note for your own records in Notes (optional)."
+          "instruction": "Enter a note for your own records in Notes (optional).",
+          "startSeconds": 32,
+          "thumb": "videos/generate-pass-digital/generate-4-thumb.webp",
+          "full": "videos/generate-pass-digital/generate-4.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 296,
+          "fullWidth": 1000,
+          "fullHeight": 618
         },
         {
           "scene": "generate",
           "step": 6,
           "headline": "Find the new pass",
           "caption": "The new pass is on Bundles, under My generated passes.",
-          "instruction": "Choose Generate pass."
+          "instruction": "Choose Generate pass.",
+          "startSeconds": 43,
+          "thumb": "videos/generate-pass-digital/generate-6-thumb.webp",
+          "full": "videos/generate-pass-digital/generate-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 386,
+          "fullWidth": 1600,
+          "fullHeight": 1290
         },
         {
           "scene": "generate",
           "step": 7,
           "headline": "Share this code",
           "caption": "This is the pass code. Share the code, its link or its QR code.",
-          "instruction": "Under My generated passes, read the pass code and share it with the person who will use it."
+          "instruction": "Under My generated passes, read the pass code and share it with the person who will use it.",
+          "startSeconds": 49,
+          "thumb": "videos/generate-pass-digital/generate-7-thumb.webp",
+          "full": "videos/generate-pass-digital/generate-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         }
-      ],
-      "awaitingRecording": true
+      ]
     },
     {
       "id": "generate-pass-physical",
       "catalogueActivity": "generate-pass-physical",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": 38014747983,
-      "sourceArtifact": "video-generate-pass-physical-prod",
-      "videoFile": "target/videos/video-generate-pass-physical-prod/generate-pass-physical.mp4",
-      "captionFile": "target/videos/video-generate-pass-physical-prod/generate-pass-physical.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52880409644,
+      "sourceArtifact": "video-generate-pass-physical-simulator",
+      "videoFile": "target/videos/video-generate-pass-physical-simulator/generate-pass-physical.mp4",
+      "captionFile": "target/videos/video-generate-pass-physical-simulator/generate-pass-physical.vtt",
       "title": "Print a physical pass to give away | DIY Accounting Submit",
       "description": "Do this now: https://submit.diyaccounting.co.uk/go/generate-pass-physical\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This video shows generating a physical pass: a code for merchandise or print that gives whoever redeems it free VAT submission access for a day. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/passes/generate-physical.html",
@@ -3965,38 +4225,62 @@
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "printed pass", "gift pass"],
       "categoryId": "27",
-      "videoId": "-S3GF_3H090",
+      "videoId": "uytbBKSkNIk",
       "walkthrough": [
         {
           "scene": "generate",
           "step": 1,
           "headline": "Give away a physical pass",
           "caption": "A physical pass is a code you can print on a t-shirt, mug or sticker.",
-          "instruction": "Choose Generate Physical Pass on the Activities page."
+          "instruction": "Choose Generate Physical Pass on the Activities page.",
+          "startSeconds": 17,
+          "thumb": "videos/generate-pass-physical/generate-1-thumb.webp",
+          "full": "videos/generate-pass-physical/generate-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 510,
+          "fullWidth": 1000,
+          "fullHeight": 1062
         },
         {
           "scene": "generate",
           "step": 3,
           "headline": "10 tokens a pass",
           "caption": "Generate pass uses 10 tokens. The pass has no expiry date and works for one scan.",
-          "instruction": "Read how many tokens the pass uses."
+          "instruction": "Read how many tokens the pass uses.",
+          "startSeconds": 27,
+          "thumb": "videos/generate-pass-physical/generate-3-thumb.webp",
+          "full": "videos/generate-pass-physical/generate-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 320,
+          "fullWidth": 1000,
+          "fullHeight": 666
         },
         {
           "scene": "generate",
           "step": 5,
           "headline": "Find the new pass",
           "caption": "The new pass is on Bundles, under My generated passes.",
-          "instruction": "Choose Generate pass."
+          "instruction": "Choose Generate pass.",
+          "startSeconds": 38,
+          "thumb": "videos/generate-pass-physical/generate-5-thumb.webp",
+          "full": "videos/generate-pass-physical/generate-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 366,
+          "fullWidth": 1600,
+          "fullHeight": 1220
         },
         {
           "scene": "generate",
           "step": 6,
           "headline": "Ready to print",
           "caption": "This is the code. Designs to print opens the artwork for a t-shirt, mug or sticker.",
-          "instruction": "Read the pass code to print or engrave."
+          "instruction": "Read the pass code to print or engrave.",
+          "startSeconds": 45,
+          "full": "videos/generate-pass-physical/generate-5.webp",
+          "fullWidth": 1600,
+          "fullHeight": 1220
         }
-      ],
-      "awaitingRecording": true
+      ]
     },
     {
       "id": "company-lookup",
@@ -4392,210 +4676,380 @@
       "catalogueActivity": "change-registered-office",
       "group": "companies-house",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceArtifact": null,
-      "videoFile": "target/videos/change-registered-office/change-registered-office.mp4",
-      "captionFile": "target/videos/change-registered-office/change-registered-office.vtt",
+      "pipelineVersion": 13,
+      "sourceArtifact": "video-change-registered-office-ci",
+      "videoFile": "target/videos/video-change-registered-office-ci/change-registered-office.mp4",
+      "captionFile": "target/videos/video-change-registered-office-ci/change-registered-office.vtt",
       "title": "Change a registered office address, Companies House AD01 | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit files with Companies House and HMRC for 99p a month on Resident Ltd, with a free day pass to try the VAT side. This video shows changing a company's registered office address: look up the current address, enter the new one, review it, then file with Companies House. This is a real recording, filed with the Companies House sandbox, so no live company changed. It ends on the filing result with its Companies House reference. Try it at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:06 Which company?\n00:33 The new address\n01:02 Review\n01:23 The outcome",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit files with Companies House and HMRC for 99p a month on Resident Ltd, with a free day pass to try the VAT side. This video shows changing a company's registered office address: look up the current address, enter the new one, review it, then file with Companies House. This is a real recording, filed with the Companies House sandbox, so no live company changed. It ends on the filing result with its Companies House reference. Try it at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "localizations": {
         "no": {
           "title": "Endre registrert kontoradresse, Companies House AD01 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit leverer til Companies House og HMRC for 99p i måneden på Resident Ltd, med et gratis dagspass for å prøve VAT-delen. Videoen viser hvordan du endrer et selskaps registrerte kontoradresse: slå opp dagens adresse, skriv inn den nye, gå gjennom den og lever til Companies House. Dette er et ekte opptak, levert til Companies Houses sandkasse, så ingen ekte selskaper ble endret. Den slutter på resultatet av innleveringen med referansen fra Companies House. Prøv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:01 Logg inn\n00:06 Hvilket selskap?\n00:33 Den nye adressen\n01:02 Gjennomgang\n01:23 Resultatet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit leverer til Companies House og HMRC for 99p i måneden på Resident Ltd, med et gratis dagspass for å prøve VAT-delen. Videoen viser hvordan du endrer et selskaps registrerte kontoradresse: slå opp dagens adresse, skriv inn den nye, gå gjennom den og lever til Companies House. Dette er et ekte opptak, levert til Companies Houses sandkasse, så ingen ekte selskaper ble endret. Den slutter på resultatet av innleveringen med referansen fra Companies House. Prøv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Het geregistreerde kantooradres wijzigen, Companies House AD01 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit dient in bij Companies House en HMRC voor 99p per maand met Resident Ltd, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont het wijzigen van het adres van het geregistreerde kantoor (registered office) van een bedrijf: het huidige adres opzoeken, het nieuwe invoeren, controleren en dan indienen bij Companies House. Dit is een echte opname, ingediend bij de sandbox van Companies House, dus er is geen echt bedrijf gewijzigd. Hij eindigt op het resultaat van de indiening met de referentie van Companies House. Probeer het op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:01 Inloggen\n00:06 Welk bedrijf?\n00:33 Het nieuwe adres\n01:02 Controleren\n01:23 Het resultaat"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit dient in bij Companies House en HMRC voor 99p per maand met Resident Ltd, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont het wijzigen van het adres van het geregistreerde kantoor (registered office) van een bedrijf: het huidige adres opzoeken, het nieuwe invoeren, controleren en dan indienen bij Companies House. Dit is een echte opname, ingediend bij de sandbox van Companies House, dus er is geen echt bedrijf gewijzigd. Hij eindigt op het resultaat van de indiening met de referentie van Companies House. Probeer het op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Cambiar el domicilio social, Companies House AD01 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit presenta documentos ante Companies House y HMRC por 99p al mes con Resident Ltd, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra cómo cambiar el domicilio social de una empresa: buscar la dirección actual, introducir la nueva, revisarla y presentarla ante Companies House. Es una grabación real, presentada en el sandbox de Companies House, así que ninguna empresa real cambió. Termina en el resultado de la presentación con su referencia de Companies House. Pruébelo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:01 Iniciar sesión\n00:06 ¿Qué empresa?\n00:33 La nueva dirección\n01:02 Revisar\n01:23 El resultado"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit presenta documentos ante Companies House y HMRC por 99p al mes con Resident Ltd, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra cómo cambiar el domicilio social de una empresa: buscar la dirección actual, introducir la nueva, revisarla y presentarla ante Companies House. Es una grabación real, presentada en el sandbox de Companies House, así que ninguna empresa real cambió. Termina en el resultado de la presentación con su referencia de Companies House. Pruébelo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "更改注册办公地址，Companies House AD01 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit 在 Resident Ltd 套餐下向 Companies House 和 HMRC 提交文件，每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示更改公司的注册办公地址：查询当前地址，输入新地址，审阅，然后向 Companies House 提交。这是真实录制，提交到 Companies House 沙盒，因此没有任何真实公司被更改。视频结束于带有 Companies House 参考编号的提交结果。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:01 登录\n00:06 哪家公司？\n00:33 新地址\n01:02 审阅\n01:23 结果"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit 在 Resident Ltd 套餐下向 Companies House 和 HMRC 提交文件，每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示更改公司的注册办公地址：查询当前地址，输入新地址，审阅，然后向 Companies House 提交。这是真实录制，提交到 Companies House 沙盒，因此没有任何真实公司被更改。视频结束于带有 Companies House 参考编号的提交结果。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "رجسٹرڈ آفس ایڈریس تبدیل کریں، Companies House AD01 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit، Resident Ltd پر Companies House اور HMRC کے ساتھ فائلنگ 99p ماہانہ میں کرتا ہے، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں کمپنی کا رجسٹرڈ آفس ایڈریس تبدیل کرنا دکھایا گیا ہے: موجودہ ایڈریس تلاش کریں، نیا درج کریں، اس کا جائزہ لیں، پھر Companies House میں جمع کرائیں۔ یہ اصل ریکارڈنگ ہے، جو Companies House کے سینڈ باکس میں جمع کرائی گئی، اس لیے کوئی حقیقی کمپنی تبدیل نہیں ہوئی۔ یہ فائلنگ کے نتیجے پر ختم ہوتی ہے جس میں اس کا Companies House حوالہ نمبر ہوتا ہے۔ آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:01 سائن اِن\n00:06 کون سی کمپنی؟\n00:33 نیا ایڈریس\n01:02 جائزہ\n01:23 نتیجہ"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit، Resident Ltd پر Companies House اور HMRC کے ساتھ فائلنگ 99p ماہانہ میں کرتا ہے، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں کمپنی کا رجسٹرڈ آفس ایڈریس تبدیل کرنا دکھایا گیا ہے: موجودہ ایڈریس تلاش کریں، نیا درج کریں، اس کا جائزہ لیں، پھر Companies House میں جمع کرائیں۔ یہ اصل ریکارڈنگ ہے، جو Companies House کے سینڈ باکس میں جمع کرائی گئی، اس لیے کوئی حقیقی کمپنی تبدیل نہیں ہوئی۔ یہ فائلنگ کے نتیجے پر ختم ہوتی ہے جس میں اس کا Companies House حوالہ نمبر ہوتا ہے۔ آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Ändra registrerad adress, Companies House AD01 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit lämnar in till Companies House och HMRC för 99p i månaden på Resident Ltd, med ett gratis dagspass för att prova VAT-delen. Videon visar hur du ändrar ett företags registrerade adress: slå upp den nuvarande adressen, ange den nya, granska den och lämna sedan in till Companies House. Det är en riktig inspelning, inlämnad till Companies Houses sandlåda, så inget skarpt företag ändrades. Den slutar på inlämningsresultatet med dess referens hos Companies House. Prova på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:01 Logga in\n00:06 Vilket företag?\n00:33 Den nya adressen\n01:02 Granska\n01:23 Utfallet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-office\n\nDIY Accounting Submit lämnar in till Companies House och HMRC för 99p i månaden på Resident Ltd, med ett gratis dagspass för att prova VAT-delen. Videon visar hur du ändrar ett företags registrerade adress: slå upp den nuvarande adressen, ange den nya, granska den och lämna sedan in till Companies House. Det är en riktig inspelning, inlämnad till Companies Houses sandlåda, så inget skarpt företag ändrades. Den slutar på inlämningsresultatet med dess referens hos Companies House. Prova på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "landingPath": "/companies-house/changeRegisteredOffice.html",
       "tags": ["DIY Accounting", "change registered office address", "AD01", "registered office", "Companies House"],
       "categoryId": "27",
-      "sourceRun": null,
+      "sourceRun": 52920774231,
       "walkthrough": [
         {
           "scene": "company-lookup",
           "step": 0,
           "headline": "Change a registered office",
           "caption": "A company can change its registered office address with Companies House.",
-          "instruction": "Sign in first, then find Change Registered Office Address (Companies House) on the activities page."
+          "instruction": "Sign in first, then find Change Registered Office Address (Companies House) on the activities page.",
+          "startSeconds": 12,
+          "thumb": "videos/change-registered-office/company-lookup-0-thumb.webp",
+          "full": "videos/change-registered-office/company-lookup-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "company-lookup",
           "step": 1,
           "headline": "Open the activity",
           "caption": "Open Change Registered Office Address to find the company.",
-          "instruction": "Choose Change Registered Office Address (Companies House) on the activities page."
+          "instruction": "Choose Change Registered Office Address (Companies House) on the activities page.",
+          "startSeconds": 18,
+          "thumb": "videos/change-registered-office/company-lookup-1-thumb.webp",
+          "full": "videos/change-registered-office/company-lookup-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "company-lookup",
           "step": 5,
           "headline": "Enter the company number",
           "caption": "Type the company number.",
-          "instruction": "Enter your company number."
+          "instruction": "Enter your company number.",
+          "startSeconds": 32,
+          "thumb": "videos/change-registered-office/company-lookup-5-thumb.webp",
+          "full": "videos/change-registered-office/company-lookup-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 292,
+          "fullWidth": 1000,
+          "fullHeight": 610
         },
         {
           "scene": "company-lookup",
           "step": 6,
           "headline": "Look up the address",
           "caption": "This looks up the current address at Companies House.",
-          "instruction": "Choose Look up current address."
+          "instruction": "Choose Look up current address.",
+          "startSeconds": 38,
+          "thumb": "videos/change-registered-office/company-lookup-6-thumb.webp",
+          "full": "videos/change-registered-office/company-lookup-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 336,
+          "fullWidth": 1000,
+          "fullHeight": 698
         },
         {
           "scene": "company-lookup",
           "step": 8,
           "headline": "The address on file",
           "caption": "This is the address on file today.",
-          "instruction": "Check the current registered office address on file."
+          "instruction": "Check the current registered office address on file.",
+          "startSeconds": 49,
+          "thumb": "videos/change-registered-office/company-lookup-8-thumb.webp",
+          "full": "videos/change-registered-office/company-lookup-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 506,
+          "fullWidth": 1000,
+          "fullHeight": 1054
         },
         {
           "scene": "new-address",
           "headline": "The new address",
           "caption": "Post there is expected to reach someone acting for the company, with a record of delivery. Continue, to check it before anything is filed.",
-          "instruction": "Tick the statement that this is an appropriate address, then choose Continue."
+          "instruction": "Tick the statement that this is an appropriate address, then choose Continue.",
+          "startSeconds": 56,
+          "thumb": "videos/change-registered-office/new-address-thumb.webp",
+          "full": "videos/change-registered-office/new-address.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 348,
+          "fullWidth": 1000,
+          "fullHeight": 726
         },
         {
           "scene": "review",
           "headline": "Review",
           "caption": "Companies House asks for a sign-in and the company's authentication code. File the change with Companies House.",
-          "instruction": "Choose File with Companies House."
+          "instruction": "Choose File with Companies House.",
+          "startSeconds": 89,
+          "full": "videos/change-registered-office/new-address.webp",
+          "fullWidth": 1000,
+          "fullHeight": 726
         },
         {
           "scene": "companies-house",
           "headline": "Sign in to Companies House",
           "caption": "The authentication code shows that the filer has the company's authority.",
-          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
+          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission.",
+          "startSeconds": 114,
+          "thumb": "videos/change-registered-office/companies-house-thumb.webp",
+          "full": "videos/change-registered-office/companies-house.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 510,
+          "fullWidth": 1000,
+          "fullHeight": 1062
         },
         {
           "scene": "result",
           "headline": "The outcome",
           "caption": "The Companies House sandbox gives its answer. No real company changes its address. The record shows the submission number, the status, the date and the change as submitted.",
-          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
+          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed.",
+          "startSeconds": 143,
+          "thumb": "videos/change-registered-office/result-thumb.webp",
+          "full": "videos/change-registered-office/result.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 510,
+          "fullWidth": 1000,
+          "fullHeight": 1064
         }
       ],
-      "videoId": "1dLr2i1tzUk",
-      "awaitingRecording": true
+      "videoId": "voDN-g4iERM",
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Home"
+        },
+        {
+          "startSeconds": 12,
+          "label": "Which company?"
+        },
+        {
+          "startSeconds": 56,
+          "label": "The new address"
+        },
+        {
+          "startSeconds": 89,
+          "label": "Review"
+        },
+        {
+          "startSeconds": 132,
+          "label": "Sign in to Companies House"
+        },
+        {
+          "startSeconds": 143,
+          "label": "The outcome"
+        }
+      ]
     },
     {
       "id": "change-registered-email",
       "catalogueActivity": "change-registered-email",
       "group": "companies-house",
       "publish": true,
-      "pipelineVersion": 10,
-      "videoFile": "target/videos/change-registered-email/change-registered-email.mp4",
-      "captionFile": "target/videos/change-registered-email/change-registered-email.vtt",
+      "pipelineVersion": 13,
+      "videoFile": "target/videos/video-change-registered-email-ci/change-registered-email.mp4",
+      "captionFile": "target/videos/video-change-registered-email-ci/change-registered-email.vtt",
       "title": "Change a registered email address, Companies House | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit files with Companies House and HMRC for 99p a month on Resident Ltd, with a free day pass to try the VAT side. This video shows changing a company's registered email address: check eligibility, enter the new address, review it, then file with Companies House. This is a real recording, filed with the Companies House sandbox, so no live company changed. It ends on the filing result with its Companies House reference. Try the VAT side of the product now at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:06 Which company?\n00:32 The new address\n00:53 Review\n01:06 The outcome",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit files with Companies House and HMRC for 99p a month on Resident Ltd, with a free day pass to try the VAT side. This video shows changing a company's registered email address: check eligibility, enter the new address, review it, then file with Companies House. This is a real recording, filed with the Companies House sandbox, so no live company changed. It ends on the filing result with its Companies House reference. Try the VAT side of the product now at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "localizations": {
         "no": {
           "title": "Endre registrert e-postadresse, Companies House | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit leverer til Companies House og HMRC for 99p i måneden på Resident Ltd, med et gratis dagspass for å prøve VAT-delen. Videoen viser hvordan du endrer et selskaps registrerte e-postadresse: sjekk om selskapet kan gjøre det, skriv inn den nye adressen, gå gjennom den og lever til Companies House. Dette er en forhåndsvisning i sandkassen, tatt opp mot en lokal simulator, ikke en ekte innlevering. Den slutter på resultatet av innleveringen med referansen fra Companies House. Prøv VAT-delen av produktet nå på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:01 Logg inn\n00:06 Hvilket selskap?\n00:32 Den nye adressen\n00:53 Gjennomgang\n01:06 Resultatet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit leverer til Companies House og HMRC for 99p i måneden på Resident Ltd, med et gratis dagspass for å prøve VAT-delen. Videoen viser hvordan du endrer et selskaps registrerte e-postadresse: sjekk om selskapet kan gjøre det, skriv inn den nye adressen, gå gjennom den og lever til Companies House. Dette er en forhåndsvisning i sandkassen, tatt opp mot en lokal simulator, ikke en ekte innlevering. Den slutter på resultatet av innleveringen med referansen fra Companies House. Prøv VAT-delen av produktet nå på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Een geregistreerd e-mailadres wijzigen, Companies House | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit dient in bij Companies House en HMRC voor 99p per maand met Resident Ltd, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont het wijzigen van het geregistreerde e-mailadres van een bedrijf: de geschiktheid controleren, het nieuwe adres invoeren, controleren en dan indienen bij Companies House. Dit is een sandbox-preview, opgenomen tegen een lokale simulator, geen live indiening. Hij eindigt op het resultaat van de indiening met de referentie van Companies House. Probeer de VAT-kant van het product nu op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:01 Inloggen\n00:06 Welk bedrijf?\n00:32 Het nieuwe adres\n00:53 Controleren\n01:06 Het resultaat"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit dient in bij Companies House en HMRC voor 99p per maand met Resident Ltd, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont het wijzigen van het geregistreerde e-mailadres van een bedrijf: de geschiktheid controleren, het nieuwe adres invoeren, controleren en dan indienen bij Companies House. Dit is een sandbox-preview, opgenomen tegen een lokale simulator, geen live indiening. Hij eindigt op het resultaat van de indiening met de referentie van Companies House. Probeer de VAT-kant van het product nu op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Cambiar el correo electrónico registrado, Companies House | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit presenta documentos ante Companies House y HMRC por 99p al mes con Resident Ltd, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra cómo cambiar el correo electrónico registrado de una empresa: comprobar la elegibilidad, introducir la nueva dirección, revisarla y presentarla ante Companies House. Es una vista previa en sandbox, grabada contra un simulador local, no una presentación real. Termina en el resultado de la presentación con su referencia de Companies House. Pruebe ahora la parte de VAT del producto en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:01 Iniciar sesión\n00:06 ¿Qué empresa?\n00:32 La nueva dirección\n00:53 Revisar\n01:06 El resultado"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit presenta documentos ante Companies House y HMRC por 99p al mes con Resident Ltd, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra cómo cambiar el correo electrónico registrado de una empresa: comprobar la elegibilidad, introducir la nueva dirección, revisarla y presentarla ante Companies House. Es una vista previa en sandbox, grabada contra un simulador local, no una presentación real. Termina en el resultado de la presentación con su referencia de Companies House. Pruebe ahora la parte de VAT del producto en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "更改注册电子邮箱地址，Companies House | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit 在 Resident Ltd 套餐下向 Companies House 和 HMRC 提交文件，每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示更改公司的注册电子邮箱地址：检查资格，输入新地址，审阅，然后向 Companies House 提交。这是沙盒预览，录制于本地模拟器，不是正式提交。视频结束于带有 Companies House 参考编号的提交结果。现在就试用产品的 VAT 部分：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:01 登录\n00:06 哪家公司？\n00:32 新地址\n00:53 审阅\n01:06 结果"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit 在 Resident Ltd 套餐下向 Companies House 和 HMRC 提交文件，每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示更改公司的注册电子邮箱地址：检查资格，输入新地址，审阅，然后向 Companies House 提交。这是沙盒预览，录制于本地模拟器，不是正式提交。视频结束于带有 Companies House 参考编号的提交结果。现在就试用产品的 VAT 部分：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "رجسٹرڈ ای میل ایڈریس تبدیل کریں، Companies House | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit، Resident Ltd پر Companies House اور HMRC کے ساتھ فائلنگ 99p ماہانہ میں کرتا ہے، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں کمپنی کا رجسٹرڈ ای میل ایڈریس تبدیل کرنا دکھایا گیا ہے: اہلیت جانچیں، نیا ایڈریس درج کریں، اس کا جائزہ لیں، پھر Companies House میں جمع کرائیں۔ یہ سینڈ باکس پری ویو ہے، جو مقامی سمولیٹر کے خلاف ریکارڈ کیا گیا، لائیو فائلنگ نہیں۔ یہ فائلنگ کے نتیجے پر ختم ہوتی ہے جس میں اس کا Companies House حوالہ نمبر ہوتا ہے۔ پروڈکٹ کا VAT والا حصہ ابھی آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:01 سائن اِن\n00:06 کون سی کمپنی؟\n00:32 نیا ایڈریس\n00:53 جائزہ\n01:06 نتیجہ"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit، Resident Ltd پر Companies House اور HMRC کے ساتھ فائلنگ 99p ماہانہ میں کرتا ہے، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں کمپنی کا رجسٹرڈ ای میل ایڈریس تبدیل کرنا دکھایا گیا ہے: اہلیت جانچیں، نیا ایڈریس درج کریں، اس کا جائزہ لیں، پھر Companies House میں جمع کرائیں۔ یہ سینڈ باکس پری ویو ہے، جو مقامی سمولیٹر کے خلاف ریکارڈ کیا گیا، لائیو فائلنگ نہیں۔ یہ فائلنگ کے نتیجے پر ختم ہوتی ہے جس میں اس کا Companies House حوالہ نمبر ہوتا ہے۔ پروڈکٹ کا VAT والا حصہ ابھی آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Ändra registrerad e-postadress, Companies House | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit lämnar in till Companies House och HMRC för 99p i månaden på Resident Ltd, med ett gratis dagspass för att prova VAT-delen. Videon visar hur du ändrar ett företags registrerade e-postadress: kontrollera behörighet, ange den nya adressen, granska den och lämna sedan in till Companies House. Det här är en förhandsvisning i sandlåda, inspelad mot en lokal simulator, inte en skarp inlämning. Den slutar på inlämningsresultatet med dess referens hos Companies House. Prova VAT-delen av produkten nu på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:01 Logga in\n00:06 Vilket företag?\n00:32 Den nya adressen\n00:53 Granska\n01:06 Utfallet"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit lämnar in till Companies House och HMRC för 99p i månaden på Resident Ltd, med ett gratis dagspass för att prova VAT-delen. Videon visar hur du ändrar ett företags registrerade e-postadress: kontrollera behörighet, ange den nya adressen, granska den och lämna sedan in till Companies House. Det här är en förhandsvisning i sandlåda, inspelad mot en lokal simulator, inte en skarp inlämning. Den slutar på inlämningsresultatet med dess referens hos Companies House. Prova VAT-delen av produkten nu på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "landingPath": "/companies-house/changeRegisteredEmail.html",
       "tags": ["DIY Accounting", "change registered email address", "registered email address", "Companies House"],
       "categoryId": "27",
-      "videoId": "a88kbuvhIs4",
+      "videoId": "8ItQ2LS_kl4",
       "walkthrough": [
         {
           "scene": "company-lookup",
           "step": 0,
           "headline": "Change a registered email",
           "caption": "A company can change its registered email address with Companies House.",
-          "instruction": "Sign in first, then find Change Registered Email Address (Companies House) on the activities page."
+          "instruction": "Sign in first, then find Change Registered Email Address (Companies House) on the activities page.",
+          "startSeconds": 16,
+          "thumb": "videos/change-registered-email/company-lookup-0-thumb.webp",
+          "full": "videos/change-registered-email/company-lookup-0.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "company-lookup",
           "step": 1,
           "headline": "Open the activity",
           "caption": "Open Change Registered Email Address to find the company.",
-          "instruction": "Choose Change Registered Email Address (Companies House) on the activities page."
+          "instruction": "Choose Change Registered Email Address (Companies House) on the activities page.",
+          "startSeconds": 22,
+          "thumb": "videos/change-registered-email/company-lookup-1-thumb.webp",
+          "full": "videos/change-registered-email/company-lookup-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "company-lookup",
           "step": 5,
           "headline": "Enter the company number",
           "caption": "Type the company number.",
-          "instruction": "Enter your company number."
+          "instruction": "Enter your company number.",
+          "startSeconds": 36,
+          "thumb": "videos/change-registered-email/company-lookup-5-thumb.webp",
+          "full": "videos/change-registered-email/company-lookup-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 292,
+          "fullWidth": 1000,
+          "fullHeight": 610
         },
         {
           "scene": "company-lookup",
           "step": 6,
           "headline": "Have the code ready",
           "caption": "Companies House asks for a sign-in and the company's authentication code.",
-          "instruction": "Have your Companies House sign-in and the company's authentication code ready."
+          "instruction": "Have your Companies House sign-in and the company's authentication code ready.",
+          "startSeconds": 41,
+          "thumb": "videos/change-registered-email/company-lookup-6-thumb.webp",
+          "full": "videos/change-registered-email/company-lookup-6.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 292,
+          "fullWidth": 1000,
+          "fullHeight": 610
         },
         {
           "scene": "company-lookup",
           "step": 7,
           "headline": "Check eligibility first",
           "caption": "This asks Companies House whether the company can change its email here.",
-          "instruction": "Choose Check eligibility."
+          "instruction": "Choose Check eligibility.",
+          "startSeconds": 49,
+          "full": "videos/change-registered-email/company-lookup-6.webp",
+          "fullWidth": 1000,
+          "fullHeight": 610
         },
         {
           "scene": "companies-house",
           "headline": "Sign in to Companies House",
           "caption": "The authentication code shows that the filer has the company's authority.",
-          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
+          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission.",
+          "startSeconds": 61,
+          "thumb": "videos/change-registered-email/companies-house-thumb.webp",
+          "full": "videos/change-registered-email/companies-house.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 388,
+          "fullWidth": 1000,
+          "fullHeight": 810
         },
         {
           "scene": "new-email",
           "headline": "The new address",
           "caption": "Emails sent there are expected to come to the attention of someone who acts for the company. Continue, to check it before anything is filed.",
-          "instruction": "Tick the statement that emails sent there are expected to come to the attention of someone who acts for the company, then choose Continue."
+          "instruction": "Tick the statement that emails sent there are expected to come to the attention of someone who acts for the company, then choose Continue.",
+          "startSeconds": 102,
+          "thumb": "videos/change-registered-email/new-email-thumb.webp",
+          "full": "videos/change-registered-email/new-email.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 276,
+          "fullWidth": 1000,
+          "fullHeight": 574
         },
         {
           "scene": "review",
           "headline": "Review",
           "caption": "Nothing has gone to Companies House yet. File the change with Companies House.",
-          "instruction": "Read the review, then choose File with Companies House; nothing is filed before this."
+          "instruction": "Read the review, then choose File with Companies House; nothing is filed before this.",
+          "startSeconds": 127,
+          "thumb": "videos/change-registered-email/review-thumb.webp",
+          "full": "videos/change-registered-email/review.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 352,
+          "fullWidth": 1000,
+          "fullHeight": 732
         },
         {
           "scene": "result",
           "headline": "The outcome",
           "caption": "The Companies House sandbox gives its answer. No real company changes its email. The record shows the submission number, the status, the date and the change as submitted.",
-          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
+          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed.",
+          "startSeconds": 141,
+          "thumb": "videos/change-registered-email/result-thumb.webp",
+          "full": "videos/change-registered-email/result.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         }
       ],
-      "sourceRun": null,
-      "sourceArtifact": null,
-      "awaitingRecording": true
+      "sourceRun": 52922212729,
+      "sourceArtifact": "video-change-registered-email-ci",
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Home"
+        },
+        {
+          "startSeconds": 16,
+          "label": "Which company?"
+        },
+        {
+          "startSeconds": 81,
+          "label": "Sign in to Companies House"
+        },
+        {
+          "startSeconds": 102,
+          "label": "The new address"
+        },
+        {
+          "startSeconds": 127,
+          "label": "Review"
+        },
+        {
+          "startSeconds": 141,
+          "label": "The outcome"
+        }
+      ]
     },
     {
       "id": "file-micro-entity-accounts",
@@ -7873,8 +8327,8 @@
       "id": "vat-from-books",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 11,
-      "sourceRun": 51463843593,
+      "pipelineVersion": 13,
+      "sourceRun": 52904098293,
       "sourceArtifact": "video-vat-from-books-ci",
       "videoFile": "target/videos/video-vat-from-books-ci/vat-from-books.mp4",
       "captionFile": "target/videos/video-vat-from-books-ci/vat-from-books.vtt",
@@ -7915,7 +8369,7 @@
           "headline": "Choose the period",
           "caption": "Type the VAT registration number. Choose the period the return covers.",
           "instruction": "Enter your VAT registration number, then enter the Period end date of the return.",
-          "startSeconds": 33,
+          "startSeconds": 37,
           "thumb": "videos/vat-from-books/vat-form-thumb.webp",
           "full": "videos/vat-from-books/vat-form.webp",
           "thumbWidth": 480,
@@ -7929,13 +8383,13 @@
           "headline": "Drop your book",
           "caption": "Drop your DIYA-GL book on the form.",
           "instruction": "Drop your DIYA-GL book, one business's sales, purchases and bank lines, on the box that says Drop a file here.",
-          "startSeconds": 56,
+          "startSeconds": 60,
           "thumb": "videos/vat-from-books/import-book-0-thumb.webp",
           "full": "videos/vat-from-books/import-book-0.webp",
           "thumbWidth": 480,
-          "thumbHeight": 512,
+          "thumbHeight": 514,
           "fullWidth": 1000,
-          "fullHeight": 1068
+          "fullHeight": 1072
         },
         {
           "scene": "import-book",
@@ -7943,7 +8397,7 @@
           "headline": "The boxes fill",
           "caption": "The nine boxes fill from the book's own figures. They cannot be typed in.",
           "instruction": "Read the status line that says the nine boxes are filled from the book.",
-          "startSeconds": 61,
+          "startSeconds": 65,
           "thumb": "videos/vat-from-books/import-book-1-thumb.webp",
           "full": "videos/vat-from-books/import-book-1.webp",
           "thumbWidth": 480,
@@ -7957,13 +8411,13 @@
           "headline": "Box 1 from the book",
           "caption": "Box 1 is the VAT due on the period's sales.",
           "instruction": "Check box 1, the VAT due on sales, against your book.",
-          "startSeconds": 70,
+          "startSeconds": 74,
           "thumb": "videos/vat-from-books/import-book-4-thumb.webp",
           "full": "videos/vat-from-books/import-book-4.webp",
           "thumbWidth": 480,
-          "thumbHeight": 480,
+          "thumbHeight": 512,
           "fullWidth": 1000,
-          "fullHeight": 1002
+          "fullHeight": 1066
         },
         {
           "scene": "import-book",
@@ -7971,10 +8425,10 @@
           "headline": "Box 4 from the book",
           "caption": "Box 4 is the VAT reclaimed on purchases.",
           "instruction": "Check box 4, the VAT you reclaim on purchases, against your book.",
-          "startSeconds": 76,
+          "startSeconds": 80,
           "full": "videos/vat-from-books/import-book-4.webp",
           "fullWidth": 1000,
-          "fullHeight": 1002
+          "fullHeight": 1066
         },
         {
           "scene": "import-book",
@@ -7982,7 +8436,7 @@
           "headline": "Boxes 6 and 7",
           "caption": "Boxes 6 and 7 total sales and purchases.",
           "instruction": "Check box 6, total sales, and box 7, total purchases, both excluding VAT.",
-          "startSeconds": 82,
+          "startSeconds": 87,
           "thumb": "videos/vat-from-books/import-book-6-thumb.webp",
           "full": "videos/vat-from-books/import-book-6.webp",
           "thumbWidth": 480,
@@ -7996,7 +8450,7 @@
           "headline": "Check the figures",
           "caption": "Check every figure before you submit.",
           "instruction": "Check every figure against your records before you submit.",
-          "startSeconds": 89,
+          "startSeconds": 93,
           "full": "videos/vat-from-books/import-book-6.webp",
           "fullWidth": 1000,
           "fullHeight": 1010
@@ -8007,10 +8461,13 @@
           "headline": "From your DIYA-GL book",
           "caption": "The boxes come from your records and cannot be typed (HMRC VAT Notice 700/22, section 3.2.1).",
           "instruction": "Check the line under the boxes: it names the DIYA-GL book they came from. The boxes are read-only; to change a figure, follow the link under that line to your DIYA-GL book.",
-          "startSeconds": 94,
-          "full": "videos/vat-from-books/import-book-6.webp",
+          "startSeconds": 99,
+          "thumb": "videos/vat-from-books/import-book-8-thumb.webp",
+          "full": "videos/vat-from-books/import-book-8.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 454,
           "fullWidth": 1000,
-          "fullHeight": 1010
+          "fullHeight": 944
         },
         {
           "scene": "import-book",
@@ -8018,33 +8475,33 @@
           "headline": "Confirm the declaration",
           "caption": "Tick the declaration to confirm the return is accurate.",
           "instruction": "Tick the declaration that the information is true and complete.",
-          "startSeconds": 107,
+          "startSeconds": 112,
           "thumb": "videos/vat-from-books/import-book-11-thumb.webp",
           "full": "videos/vat-from-books/import-book-11.webp",
           "thumbWidth": 480,
-          "thumbHeight": 398,
+          "thumbHeight": 454,
           "fullWidth": 1000,
-          "fullHeight": 830
+          "fullHeight": 944
         },
         {
           "scene": "submit",
           "headline": "Submit to HMRC",
           "caption": "Submitting sends you to HMRC to grant access. Sign in to HMRC and say yes.",
           "instruction": "Choose Submit VAT return, then sign in to HMRC and give permission.",
-          "startSeconds": 115,
+          "startSeconds": 120,
           "thumb": "videos/vat-from-books/submit-thumb.webp",
           "full": "videos/vat-from-books/submit.webp",
           "thumbWidth": 480,
-          "thumbHeight": 348,
+          "thumbHeight": 250,
           "fullWidth": 1600,
-          "fullHeight": 1158
+          "fullHeight": 830
         },
         {
           "scene": "receipt",
           "headline": "Submitted",
           "caption": "Period: the quarter this return covers. Form bundle number: the reference HMRC gives a return. This one is an example.",
           "instruction": "Check the period and note the form bundle number on the receipt.",
-          "startSeconds": 149,
+          "startSeconds": 153,
           "thumb": "videos/vat-from-books/receipt-thumb.webp",
           "full": "videos/vat-from-books/receipt.webp",
           "thumbWidth": 480,
@@ -8058,13 +8515,13 @@
           "headline": "Read back what you filed",
           "caption": "Back to the activities, to read the return you filed.",
           "instruction": "Choose Activities to go back to the list of what you can do.",
-          "startSeconds": 188,
+          "startSeconds": 201,
           "thumb": "videos/vat-from-books/record-1-thumb.webp",
           "full": "videos/vat-from-books/record-1.webp",
           "thumbWidth": 480,
-          "thumbHeight": 512,
+          "thumbHeight": 500,
           "fullWidth": 1000,
-          "fullHeight": 1068
+          "fullHeight": 1044
         },
         {
           "scene": "record",
@@ -8072,7 +8529,7 @@
           "headline": "Open View VAT Return",
           "caption": "Open the return you have just sent.",
           "instruction": "Choose View VAT Return (HMRC).",
-          "startSeconds": 197,
+          "startSeconds": 209,
           "thumb": "videos/vat-from-books/record-3-thumb.webp",
           "full": "videos/vat-from-books/record-3.webp",
           "thumbWidth": 480,
@@ -8086,7 +8543,7 @@
           "headline": "Choose the period",
           "caption": "Then the period you filed.",
           "instruction": "Enter the Period start and Period end of the period you filed.",
-          "startSeconds": 203,
+          "startSeconds": 215,
           "thumb": "videos/vat-from-books/record-5-thumb.webp",
           "full": "videos/vat-from-books/record-5.webp",
           "thumbWidth": 480,
@@ -8100,7 +8557,7 @@
           "headline": "Ask HMRC for the record",
           "caption": "Ask HMRC for the return on file.",
           "instruction": "Choose View return to ask HMRC for the return on file.",
-          "startSeconds": 210,
+          "startSeconds": 223,
           "thumb": "videos/vat-from-books/record-8-thumb.webp",
           "full": "videos/vat-from-books/record-8.webp",
           "thumbWidth": 480,
@@ -8114,7 +8571,7 @@
           "headline": "The record comes back",
           "caption": "HMRC's test service sends back the return it holds.",
           "instruction": "Wait for HMRC to send back the return it holds.",
-          "startSeconds": 216,
+          "startSeconds": 230,
           "thumb": "videos/vat-from-books/record-9-thumb.webp",
           "full": "videos/vat-from-books/record-9.webp",
           "thumbWidth": 480,
@@ -8128,7 +8585,7 @@
           "headline": "Your record, as submitted",
           "caption": "This is your record: the totals and the declaration, as submitted.",
           "instruction": "Check the totals and the declaration in your copy against what you submitted.",
-          "startSeconds": 228,
+          "startSeconds": 248,
           "thumb": "videos/vat-from-books/record-12-thumb.webp",
           "full": "videos/vat-from-books/record-12.webp",
           "thumbWidth": 480,
@@ -8143,34 +8600,34 @@
           "label": "Sign in"
         },
         {
-          "startSeconds": 24,
+          "startSeconds": 12,
           "label": "Day pass"
         },
         {
-          "startSeconds": 39,
+          "startSeconds": 29,
           "label": "Choose the period"
         },
         {
-          "startSeconds": 59,
+          "startSeconds": 60,
           "label": "Fill from a DIYA-GL book"
         },
         {
-          "startSeconds": 104,
+          "startSeconds": 120,
           "label": "Submit to HMRC"
         },
         {
-          "startSeconds": 143,
+          "startSeconds": 164,
           "label": "Submitted"
         },
         {
-          "startSeconds": 184,
+          "startSeconds": 201,
           "label": "Your record"
         }
       ],
       "sections": {
-        "vatBoxes": 56
+        "vatBoxes": 60
       },
-      "videoId": "GJXkgDAiTAk"
+      "videoId": "frzVljkmKCk"
     },
     {
       "id": "vat-hmrc-assist",
@@ -10419,99 +10876,169 @@
       "catalogueActivity": "bundle",
       "group": "account",
       "publish": true,
-      "pipelineVersion": 10,
-      "sourceRun": null,
-      "sourceArtifact": null,
-      "videoFile": "target/videos/bundles/bundles.mp4",
-      "captionFile": "target/videos/bundles/bundles.vtt",
+      "pipelineVersion": 13,
+      "sourceRun": 52880455530,
+      "sourceArtifact": "video-bundles-simulator",
+      "videoFile": "target/videos/video-bundles-simulator/bundles.mp4",
+      "captionFile": "target/videos/video-bundles-simulator/bundles.vtt",
       "title": "View and change your bundles | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sends VAT returns to HMRC and files with Companies House for 99p a month each, with a free day pass to try the VAT side. This video shows the Bundles page: the bundles you can add, the box where you redeem a pass from someone else, the bundle your pass added, and removing one you no longer want. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:14 Open Bundles\n00:29 Redeem a pass\n01:09 Your current bundles\n01:27 Remove a bundle",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sends VAT returns to HMRC and files with Companies House for 99p a month each, with a free day pass to try the VAT side. This video shows the Bundles page: the bundles you can add, the box where you redeem a pass from someone else, the bundle your pass added, and removing one you no longer want. This is a recording against a local simulator, not a live system. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "landingPath": "/bundles.html",
       "localizations": {
         "no": {
           "title": "Se og endre pakkene dine | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sender VAT-meldinger til HMRC og leverer til Companies House for 99p i måneden hver, med et gratis dagspass for å prøve VAT-delen. Videoen viser Bundles-siden: pakkene du kan legge til, feltet der du løser inn et pass fra en annen, pakken passet ditt la til, og hvordan du fjerner en du ikke vil ha lenger. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:01 Logg inn\n00:14 Åpne Bundles\n00:29 Løs inn et pass\n01:09 Dine nåværende pakker\n01:27 Fjern en pakke"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit sender VAT-meldinger til HMRC og leverer til Companies House for 99p i måneden hver, med et gratis dagspass for å prøve VAT-delen. Videoen viser Bundles-siden: pakkene du kan legge til, feltet der du løser inn et pass fra en annen, pakken passet ditt la til, og hvordan du fjerner en du ikke vil ha lenger. Dette er et opptak mot en lokal simulator, ikke et live system. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Uw bundels bekijken en wijzigen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC en dient in bij Companies House voor 99p per maand per stuk, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont de pagina Bundles: de bundels die u kunt toevoegen, het vak waar u een pas van iemand anders inwisselt, de bundel die uw pas heeft toegevoegd en het verwijderen van een bundel die u niet meer wilt. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:01 Inloggen\n00:14 Bundels openen\n00:29 Een pas inwisselen\n01:09 Uw huidige bundels\n01:27 Een bundel verwijderen"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC en dient in bij Companies House voor 99p per maand per stuk, met een gratis dagpas om de VAT-kant uit te proberen. Deze video toont de pagina Bundles: de bundels die u kunt toevoegen, het vak waar u een pas van iemand anders inwisselt, de bundel die uw pas heeft toegevoegd en het verwijderen van een bundel die u niet meer wilt. Dit is een opname tegen een lokale simulator, geen live systeem. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Ver y cambiar sus paquetes | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC y presenta documentos ante Companies House por 99p al mes cada uno, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra la página Paquetes: los paquetes que puede añadir, el cuadro donde se canjea un pase de otra persona, el paquete que añadió su pase y cómo quitar uno que ya no quiere. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:01 Iniciar sesión\n00:14 Abrir Paquetes\n00:29 Canjear un pase\n01:09 Sus paquetes actuales\n01:27 Quitar un paquete"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC y presenta documentos ante Companies House por 99p al mes cada uno, con un pase de un día gratis para probar la parte de VAT. Este vídeo muestra la página Paquetes: los paquetes que puede añadir, el cuadro donde se canjea un pase de otra persona, el paquete que añadió su pase y cómo quitar uno que ya no quiere. Es una grabación contra un simulador local, no un sistema real. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "查看和更改你的套餐 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit 向 HMRC 提交 VAT 申报表并向 Companies House 提交文件，每个套餐每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示套餐页面：可添加的套餐，兑换他人通行证的输入框，通行证添加的套餐，以及删除不再需要的套餐。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:01 登录\n00:14 打开套餐\n00:29 兑换通行证\n01:09 你当前的套餐\n01:27 删除套餐"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit 向 HMRC 提交 VAT 申报表并向 Companies House 提交文件，每个套餐每月 99p，并提供免费日通行证供试用 VAT 部分。本视频演示套餐页面：可添加的套餐，兑换他人通行证的输入框，通行证添加的套餐，以及删除不再需要的套餐。这是针对本地模拟器的录制，不是正式系统。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "اپنے بنڈلز دیکھیں اور بدلیں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit، VAT ریٹرن HMRC کو بھیجتا ہے اور Companies House میں فائلنگ کرتا ہے، ہر ایک 99p ماہانہ میں، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں Bundles کا صفحہ دکھایا گیا ہے: وہ بنڈل جو آپ شامل کر سکتے ہیں، وہ خانہ جہاں آپ کسی دوسرے سے ملا ہوا پاس ریڈیم کرتے ہیں، آپ کے پاس سے شامل ہونے والا بنڈل، اور جو بنڈل نہیں چاہیے اسے ہٹانا۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:01 سائن اِن\n00:14 Bundles کھولیں\n00:29 پاس ریڈیم کریں\n01:09 آپ کے موجودہ بنڈلز\n01:27 بنڈل ہٹائیں"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit، VAT ریٹرن HMRC کو بھیجتا ہے اور Companies House میں فائلنگ کرتا ہے، ہر ایک 99p ماہانہ میں، اور VAT والا حصہ آزمانے کے لیے مفت ڈے پاس ملتا ہے۔ اس ویڈیو میں Bundles کا صفحہ دکھایا گیا ہے: وہ بنڈل جو آپ شامل کر سکتے ہیں، وہ خانہ جہاں آپ کسی دوسرے سے ملا ہوا پاس ریڈیم کرتے ہیں، آپ کے پاس سے شامل ہونے والا بنڈل، اور جو بنڈل نہیں چاہیے اسے ہٹانا۔ یہ مقامی سمولیٹر کے خلاف ریکارڈنگ ہے، لائیو سسٹم نہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Visa och ändra dina paket | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC och lämnar in till Companies House för 99p i månaden vardera, med ett gratis dagspass för att prova VAT-delen. Videon visar sidan Bundles (paket): paketen du kan lägga till, rutan där du löser in ett pass från någon annan, paketet som ditt pass lade till och hur du tar bort ett paket du inte längre vill ha. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:01 Logga in\n00:14 Öppna Bundles\n00:29 Lös in ett pass\n01:09 Dina nuvarande paket\n01:27 Ta bort ett paket"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/bundles\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC och lämnar in till Companies House för 99p i månaden vardera, med ett gratis dagspass för att prova VAT-delen. Videon visar sidan Bundles (paket): paketen du kan lägga till, rutan där du löser in ett pass från någon annan, paketet som ditt pass lade till och hur du tar bort ett paket du inte längre vill ha. Det är en inspelning mot en lokal simulator, inte ett skarpt system. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "tags": ["DIY Accounting", "DIY Accounting Submit", "bundles", "subscription"],
       "categoryId": "27",
-      "videoId": "YssG7bRjWtc",
+      "videoId": "IC11TZRMj_8",
       "walkthrough": [
         {
           "scene": "open",
           "headline": "Open Bundles",
           "caption": "Bundles decide which activities you can run. Every bundle you can add is listed here.",
-          "instruction": "Choose Bundles, then read the list of bundles you can add."
+          "instruction": "Choose Bundles, then read the list of bundles you can add.",
+          "startSeconds": 3,
+          "thumb": "videos/bundles/open-thumb.webp",
+          "full": "videos/bundles/open.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 514,
+          "fullWidth": 1000,
+          "fullHeight": 1070
         },
         {
           "scene": "pass",
           "step": 1,
           "headline": "Enter your pass",
           "caption": "A pass from someone else goes in this box.",
-          "instruction": "Enter the four words of your pass in the Pass box."
+          "instruction": "Enter the four words of your pass in the Pass box.",
+          "startSeconds": 25,
+          "thumb": "videos/bundles/pass-1-thumb.webp",
+          "full": "videos/bundles/pass-1.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         },
         {
           "scene": "pass",
           "step": 3,
           "headline": "The pass page opens",
           "caption": "The pass page opens. Your account has no new bundle yet.",
-          "instruction": "Choose Redeem pass to open the page that shows what the pass gives you."
+          "instruction": "Choose Redeem pass to open the page that shows what the pass gives you.",
+          "startSeconds": 35,
+          "thumb": "videos/bundles/pass-3-thumb.webp",
+          "full": "videos/bundles/pass-3.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 254,
+          "fullWidth": 1000,
+          "fullHeight": 532
         },
         {
           "scene": "pass",
           "step": 4,
           "headline": "What the pass gives",
           "caption": "The pass page shows the bundle, what it allows and how long it lasts.",
-          "instruction": "Read the bundle, what it allows and how long it lasts."
+          "instruction": "Read the bundle, what it allows and how long it lasts.",
+          "startSeconds": 42,
+          "full": "videos/bundles/pass-3.webp",
+          "fullWidth": 1000,
+          "fullHeight": 532
         },
         {
           "scene": "pass",
           "step": 5,
           "headline": "Redeem the pass",
           "caption": "Redeem pass adds the bundle to your account.",
-          "instruction": "Choose Redeem pass to add the bundle to your account."
+          "instruction": "Choose Redeem pass to add the bundle to your account.",
+          "startSeconds": 50,
+          "thumb": "videos/bundles/pass-5-thumb.webp",
+          "full": "videos/bundles/pass-5.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 196,
+          "fullWidth": 1000,
+          "fullHeight": 408
         },
         {
           "scene": "pass",
           "step": 7,
           "headline": "Pass redeemed",
           "caption": "The page confirms that the pass is redeemed.",
-          "instruction": "Read the message that says the pass is redeemed."
+          "instruction": "Read the message that says the pass is redeemed.",
+          "startSeconds": 57,
+          "thumb": "videos/bundles/pass-7-thumb.webp",
+          "full": "videos/bundles/pass-7.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 276,
+          "fullWidth": 1000,
+          "fullHeight": 574
         },
         {
           "scene": "add",
           "headline": "Your current bundles",
           "caption": "You are back on the Bundles page. The bundle from the pass is now in your current bundles.",
-          "instruction": "Choose See your bundles, then find the new bundle in your current bundles."
+          "instruction": "Choose See your bundles, then find the new bundle in your current bundles.",
+          "startSeconds": 65,
+          "thumb": "videos/bundles/add-thumb.webp",
+          "full": "videos/bundles/add.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 510,
+          "fullWidth": 1000,
+          "fullHeight": 1064
         },
         {
           "scene": "remove",
           "headline": "Remove a bundle",
           "caption": "The page confirms the bundle is gone. The day pass is back in the list of bundles you can add.",
-          "instruction": "Choose Remove beside a current bundle, then check that the page says it was removed."
+          "instruction": "Choose Remove beside a current bundle, then check that the page says it was removed.",
+          "startSeconds": 81,
+          "thumb": "videos/bundles/remove-thumb.webp",
+          "full": "videos/bundles/remove.webp",
+          "thumbWidth": 480,
+          "thumbHeight": 518,
+          "fullWidth": 1000,
+          "fullHeight": 1080
         }
       ],
-      "awaitingRecording": true
+      "chapters": [
+        {
+          "startSeconds": 0,
+          "label": "Open Bundles"
+        },
+        {
+          "startSeconds": 25,
+          "label": "Redeem a pass"
+        },
+        {
+          "startSeconds": 67,
+          "label": "Your current bundles"
+        },
+        {
+          "startSeconds": 85,
+          "label": "Remove a bundle"
+        }
+      ]
     },
     {
       "id": "itsa-foreign-property-year",
@@ -12350,37 +12877,37 @@
       "catalogueActivity": "submit-vat",
       "group": "vat",
       "publish": true,
-      "pipelineVersion": 11,
-      "sourceRun": 51465773440,
+      "pipelineVersion": 13,
+      "sourceRun": 52890384588,
       "sourceArtifact": "video-short-submit-return-simulator",
       "videoFile": "target/videos/video-short-submit-return-simulator/short-submit-return.mp4",
       "captionFile": "target/videos/video-short-submit-return-simulator/short-submit-return.vtt",
       "title": "Submit a VAT return to HMRC online in under 3 minutes | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This short video finds the open VAT period HMRC holds, enters the quarter's totals in Accounting, which fill the nine boxes, and shows the simulator's receipt. It is a real recording of the product, on a local simulator of HMRC, so the figures and periods are examples. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:05 Ask HMRC\n00:21 The open period\n00:31 Fill in the return\n01:00 Submit\n01:08 Submitted",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit sends VAT returns to HMRC under Making Tax Digital for 99p a month, with a free day pass to try it. This short video finds the open VAT period HMRC holds, enters the quarter's totals in Accounting, which fill the nine boxes, and shows the simulator's receipt. It is a real recording of the product, on a local simulator of HMRC, so the figures and periods are examples. Try it yourself at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.",
       "localizations": {
         "no": {
           "title": "Lever en VAT-melding til HMRC på nett på under 3 minutter | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Denne korte videoen finner den åpne VAT-perioden HMRC har registrert, registrerer kvartalets totaler i Accounting, som fyller ut de ni rutene, og viser simulatorens kvittering. Dette er et ekte opptak av produktet, mot en lokal simulator av HMRC, så tallene og periodene er eksempler. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:05 Spør HMRC\n00:21 Den åpne perioden\n00:31 Fyll ut meldingen\n01:00 Lever\n01:08 Levert"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit sender VAT-meldinger til HMRC under Making Tax Digital for 99p i måneden, med et gratis dagspass for å prøve. Denne korte videoen finner den åpne VAT-perioden HMRC har registrert, registrerer kvartalets totaler i Accounting, som fyller ut de ni rutene, og viser simulatorens kvittering. Dette er et ekte opptak av produktet, mot en lokal simulator av HMRC, så tallene og periodene er eksempler. Prøv selv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "nl": {
           "title": "Een VAT-aangifte in minder dan 3 minuten online bij HMRC indienen | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze korte video vindt de openstaande VAT-periode die HMRC heeft, voert de totalen van het kwartaal in Accounting in, die de negen vakken invullen, en toont het ontvangstbewijs van de simulator. Het is een echte opname van het product, op een lokale simulator van HMRC, dus de cijfers en periodes zijn voorbeelden. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:05 Vraag HMRC\n00:21 De openstaande periode\n00:31 De aangifte invullen\n01:00 Indienen\n01:08 Ingediend"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit verstuurt VAT-aangiften naar HMRC onder Making Tax Digital voor 99p per maand, met een gratis dagpas om het uit te proberen. Deze korte video vindt de openstaande VAT-periode die HMRC heeft, voert de totalen van het kwartaal in Accounting in, die de negen vakken invullen, en toont het ontvangstbewijs van de simulator. Het is een echte opname van het product, op een lokale simulator van HMRC, dus de cijfers en periodes zijn voorbeelden. Probeer het zelf op https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "es": {
           "title": "Enviar una declaración de VAT a HMRC en línea en menos de 3 minutos | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo corto encuentra el periodo de VAT abierto que tiene HMRC, introduce los totales del trimestre en Accounting, que rellenan las nueve casillas, y muestra el recibo del simulador. Es una grabación real del producto, en un simulador local de HMRC, así que las cifras y los periodos son ejemplos. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:05 Preguntar a HMRC\n00:21 El periodo abierto\n00:31 Rellenar la declaración\n01:00 Enviar\n01:08 Enviada"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit envía declaraciones de VAT (IVA del Reino Unido) a HMRC con Making Tax Digital por 99p al mes, con un pase de un día gratis para probarlo. Este vídeo corto encuentra el periodo de VAT abierto que tiene HMRC, introduce los totales del trimestre en Accounting, que rellenan las nueve casillas, y muestra el recibo del simulador. Es una grabación real del producto, en un simulador local de HMRC, así que las cifras y los periodos son ejemplos. Pruébelo usted mismo en https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "zh-CN": {
           "title": "不到 3 分钟在线向 HMRC 提交 VAT 申报表 | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。这个短视频找到 HMRC 持有的开放 VAT 期间，在 Accounting 中录入本季度的合计数以填充九个栏位，并显示模拟器的回执。这是产品的真实录制，运行于 HMRC 的本地模拟器，因此数字和期间均为示例。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:05 向 HMRC 查询\n00:21 开放期间\n00:31 填写申报表\n01:00 提交\n01:08 已提交"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit 通过 Making Tax Digital 向 HMRC 提交 VAT（增值税）申报表，每月 99p，并提供免费日通行证供试用。这个短视频找到 HMRC 持有的开放 VAT 期间，在 Accounting 中录入本季度的合计数以填充九个栏位，并显示模拟器的回执。这是产品的真实录制，运行于 HMRC 的本地模拟器，因此数字和期间均为示例。亲自试用：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         },
         "ur": {
           "title": "HMRC کو VAT ریٹرن آن لائن 3 منٹ سے کم میں جمع کرائیں | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ یہ مختصر ویڈیو HMRC کے پاس موجود کھلی VAT مدت تلاش کرتی ہے، Accounting میں سہ ماہی کے کل درج کرتی ہے جن سے نو خانے بھرتے ہیں، اور سمولیٹر کی رسید دکھاتی ہے۔ یہ پروڈکٹ کی اصل ریکارڈنگ ہے، جو HMRC کے مقامی سمولیٹر پر کی گئی ہے، اس لیے اعداد و شمار اور مدتیں مثالیں ہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:05 HMRC سے پوچھیں\n00:21 کھلی مدت\n00:31 ریٹرن بھریں\n01:00 جمع کرائیں\n01:08 جمع ہو گیا"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit، Making Tax Digital کے تحت VAT ریٹرن HMRC کو 99p ماہانہ میں بھیجتا ہے، اور آزمانے کے لیے مفت ڈے پاس بھی ملتا ہے۔ یہ مختصر ویڈیو HMRC کے پاس موجود کھلی VAT مدت تلاش کرتی ہے، Accounting میں سہ ماہی کے کل درج کرتی ہے جن سے نو خانے بھرتے ہیں، اور سمولیٹر کی رسید دکھاتی ہے۔ یہ پروڈکٹ کی اصل ریکارڈنگ ہے، جو HMRC کے مقامی سمولیٹر پر کی گئی ہے، اس لیے اعداد و شمار اور مدتیں مثالیں ہیں۔ خود آزمائیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔"
         },
         "sv": {
           "title": "Lämna in en VAT-deklaration till HMRC online på under 3 minuter | DIY Accounting Submit",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Den här korta videon hittar den öppna VAT-perioden som HMRC har, anger kvartalets summor i Accounting, som fyller i de nio rutorna, och visar simulatorns kvitto. Det är en riktig inspelning av produkten, mot en lokal simulator av HMRC, så siffror och perioder är exempel. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:05 Fråga HMRC\n00:21 Den öppna perioden\n00:31 Fyll i deklarationen\n01:00 Lämna in\n01:08 Inlämnad"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/short-submit-return\n\nDIY Accounting Submit skickar VAT-deklarationer till HMRC enligt Making Tax Digital för 99p i månaden, med ett gratis dagspass för att prova. Den här korta videon hittar den öppna VAT-perioden som HMRC har, anger kvartalets summor i Accounting, som fyller i de nio rutorna, och visar simulatorns kvitto. Det är en riktig inspelning av produkten, mot en lokal simulator av HMRC, så siffror och perioder är exempel. Prova själv på https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video."
         }
       },
       "landingPath": "/hmrc/vat/submitVat.html",
@@ -12404,26 +12931,26 @@
           "headline": "Ask HMRC",
           "caption": "Ask HMRC which periods are open.",
           "instruction": "Enter your VAT registration number and the dates to search between, then choose Retrieve obligations.",
-          "startSeconds": 4,
+          "startSeconds": 5,
           "thumb": "videos/short-submit-return/obligations-form-thumb.webp",
           "full": "videos/short-submit-return/obligations-form.webp",
           "thumbWidth": 480,
-          "thumbHeight": 832,
+          "thumbHeight": 834,
           "fullWidth": 1600,
-          "fullHeight": 2776
+          "fullHeight": 2780
         },
         {
           "scene": "results",
           "headline": "The open period",
           "caption": "An open period needs a return.",
           "instruction": "Read the periods HMRC holds for you: a Fulfilled period already has its return, and an Open period is waiting for one.",
-          "startSeconds": 21,
+          "startSeconds": 22,
           "thumb": "videos/short-submit-return/results-thumb.webp",
           "full": "videos/short-submit-return/results.webp",
           "thumbWidth": 480,
-          "thumbHeight": 732,
+          "thumbHeight": 730,
           "fullWidth": 1600,
-          "fullHeight": 2438
+          "fullHeight": 2436
         },
         {
           "scene": "submit-form",
@@ -12431,7 +12958,7 @@
           "headline": "Start the return",
           "caption": "Start a return for it.",
           "instruction": "Choose Submit return beside the open period.",
-          "startSeconds": 27,
+          "startSeconds": 28,
           "thumb": "videos/short-submit-return/submit-form-0-thumb.webp",
           "full": "videos/short-submit-return/submit-form-0.webp",
           "thumbWidth": 480,
@@ -12445,13 +12972,13 @@
           "headline": "Enter your figures",
           "caption": "The boxes fill from your records. HMRC does not let you type them.",
           "instruction": "The nine boxes fill only from your records (HMRC VAT Notice 700/22 section 3.2.1). With no spreadsheet, choose Enter your figures.",
-          "startSeconds": 33,
+          "startSeconds": 34,
           "thumb": "videos/short-submit-return/submit-form-4-thumb.webp",
           "full": "videos/short-submit-return/submit-form-4.webp",
           "thumbWidth": 480,
-          "thumbHeight": 854,
+          "thumbHeight": 834,
           "fullWidth": 1600,
-          "fullHeight": 2844
+          "fullHeight": 2780
         },
         {
           "scene": "submit-form",
@@ -12463,9 +12990,9 @@
           "thumb": "videos/short-submit-return/submit-form-6-thumb.webp",
           "full": "videos/short-submit-return/submit-form-6.webp",
           "thumbWidth": 480,
-          "thumbHeight": 854,
+          "thumbHeight": 834,
           "fullWidth": 1600,
-          "fullHeight": 2844
+          "fullHeight": 2780
         },
         {
           "scene": "submit-form",
@@ -12473,7 +13000,7 @@
           "headline": "Your quarter's totals",
           "caption": "Enter the quarter's sales and costs, each with its VAT.",
           "instruction": "Enter the net total and the VAT total of the quarter's UK sales, then of its UK costs.",
-          "startSeconds": 50,
+          "startSeconds": 51,
           "thumb": "videos/short-submit-return/submit-form-9-thumb.webp",
           "full": "videos/short-submit-return/submit-form-9.webp",
           "thumbWidth": 480,
@@ -12487,13 +13014,13 @@
           "headline": "Save the book",
           "caption": "Save them as a DIYA-GL book in this browser.",
           "instruction": "Choose Save the book.",
-          "startSeconds": 60,
+          "startSeconds": 61,
           "thumb": "videos/short-submit-return/submit-form-13-thumb.webp",
           "full": "videos/short-submit-return/submit-form-13.webp",
           "thumbWidth": 480,
-          "thumbHeight": 842,
+          "thumbHeight": 810,
           "fullWidth": 1600,
-          "fullHeight": 2808
+          "fullHeight": 2700
         },
         {
           "scene": "submit-form",
@@ -12515,7 +13042,7 @@
           "headline": "The nine boxes",
           "caption": "The nine boxes are filled and read-only.",
           "instruction": "Check the nine boxes and the line that names the records they came from.",
-          "startSeconds": 77,
+          "startSeconds": 76,
           "thumb": "videos/short-submit-return/submit-form-19-thumb.webp",
           "full": "videos/short-submit-return/submit-form-19.webp",
           "thumbWidth": 480,
@@ -12529,7 +13056,7 @@
           "headline": "Confirm the declaration",
           "caption": "Tick the declaration.",
           "instruction": "Tick the declaration that the information is true and complete.",
-          "startSeconds": 84,
+          "startSeconds": 83,
           "thumb": "videos/short-submit-return/submit-form-21-thumb.webp",
           "full": "videos/short-submit-return/submit-form-21.webp",
           "thumbWidth": 480,
@@ -12542,7 +13069,7 @@
           "headline": "Submit",
           "caption": "Submit sends it to HMRC. In this video it goes to a simulator.",
           "instruction": "Choose Submit VAT return, then sign in to HMRC and give permission again, because sending a return needs a wider grant than reading obligations.",
-          "startSeconds": 89,
+          "startSeconds": 88,
           "thumb": "videos/short-submit-return/submit-thumb.webp",
           "full": "videos/short-submit-return/submit.webp",
           "thumbWidth": 480,
@@ -12555,7 +13082,7 @@
           "headline": "Submitted",
           "caption": "Form bundle number: the reference HMRC gives a return. This one is an example. The receipt keeps the records the figures came from.",
           "instruction": "Read Figures from, then the links to open or download the DIYA-GL book.",
-          "startSeconds": 95,
+          "startSeconds": 97,
           "thumb": "videos/short-submit-return/receipt-thumb.webp",
           "full": "videos/short-submit-return/receipt.webp",
           "thumbWidth": 480,
@@ -12567,25 +13094,29 @@
       "chapters": [
         {
           "startSeconds": 0,
+          "label": "Home"
+        },
+        {
+          "startSeconds": 11,
           "label": "Ask HMRC"
         },
         {
-          "startSeconds": 24,
-          "label": "Fill in the return"
+          "startSeconds": 22,
+          "label": "Fill from your records"
         },
         {
-          "startSeconds": 60,
+          "startSeconds": 89,
           "label": "Submit"
         },
         {
-          "startSeconds": 82,
+          "startSeconds": 102,
           "label": "Submitted"
         }
       ],
       "sections": {
-        "vatBoxes": 33
+        "vatBoxes": 34
       },
-      "videoId": "ZLhE8MASnJA"
+      "videoId": "u1Q4EuWYld8"
     },
     {
       "id": "short-file-micro-entity-accounts",
@@ -13802,7 +14333,7 @@
       "group": "vat",
       "publish": true,
       "pipelineVersion": 13,
-      "sourceRun": 52363235737,
+      "sourceRun": 52886650635,
       "sourceArtifact": "video-vat-from-excel-self-employed-simulator",
       "videoFile": "target/videos/video-vat-from-excel-self-employed-simulator/vat-from-excel-self-employed.mp4",
       "captionFile": "target/videos/video-vat-from-excel-self-employed-simulator/vat-from-excel-self-employed.vtt",
@@ -13843,31 +14374,31 @@
           "label": "Sales"
         },
         {
-          "startSeconds": 81,
+          "startSeconds": 79,
           "label": "Purchases"
         },
         {
-          "startSeconds": 119,
+          "startSeconds": 115,
           "label": "Bank"
         },
         {
-          "startSeconds": 191,
-          "label": "Home"
+          "startSeconds": 186,
+          "label": "Day pass"
         },
         {
-          "startSeconds": 203,
+          "startSeconds": 206,
           "label": "The VAT return"
         },
         {
-          "startSeconds": 234,
+          "startSeconds": 225,
           "label": "Fill from your spreadsheet"
         },
         {
-          "startSeconds": 296,
+          "startSeconds": 287,
           "label": "Submit to HMRC"
         },
         {
-          "startSeconds": 314,
+          "startSeconds": 304,
           "label": "Submitted"
         }
       ],
@@ -13920,7 +14451,7 @@
           "headline": "Letter A: sales",
           "caption": "The income letter sorts it. A is your main sales.",
           "instruction": "Enter the income code letter, such as a for your main sales.",
-          "startSeconds": 30,
+          "startSeconds": 29,
           "thumb": "videos/vat-from-excel-self-employed/sales-7-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/sales-7.webp",
           "thumbWidth": 480,
@@ -13934,7 +14465,7 @@
           "headline": "Amount: £1,200",
           "caption": "And the amount with VAT: £1,200.",
           "instruction": "Enter the amount of the sale, including VAT.",
-          "startSeconds": 38,
+          "startSeconds": 37,
           "thumb": "videos/vat-from-excel-self-employed/sales-8-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/sales-8.webp",
           "thumbWidth": 480,
@@ -13948,7 +14479,7 @@
           "headline": "VAT: £200",
           "caption": "The workbook works out the VAT in it: £200.",
           "instruction": "Read the VAT the workbook works out for the sale.",
-          "startSeconds": 45,
+          "startSeconds": 44,
           "thumb": "videos/vat-from-excel-self-employed/sales-9-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/sales-9.webp",
           "thumbWidth": 480,
@@ -13962,7 +14493,7 @@
           "headline": "A sale in August",
           "caption": "A second sale, in August: £600 for bathroom tiling.",
           "instruction": "Enter each sale on its month's sheet.",
-          "startSeconds": 53,
+          "startSeconds": 52,
           "thumb": "videos/vat-from-excel-self-employed/sales-10-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/sales-10.webp",
           "thumbWidth": 480,
@@ -13976,7 +14507,7 @@
           "headline": "Save",
           "caption": "Save the workbook.",
           "instruction": "Save Sales.xlsx in the folder of your package.",
-          "startSeconds": 74,
+          "startSeconds": 72,
           "thumb": "videos/vat-from-excel-self-employed/sales-18-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/sales-18.webp",
           "thumbWidth": 480,
@@ -13990,7 +14521,7 @@
           "headline": "A purchase",
           "caption": "Now the Purchases workbook: timber and tiles for the jobs.",
           "instruction": "Open Purchases.xlsx and choose the month's sheet.",
-          "startSeconds": 81,
+          "startSeconds": 79,
           "thumb": "videos/vat-from-excel-self-employed/purchases-0-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/purchases-0.webp",
           "thumbWidth": 480,
@@ -14004,7 +14535,7 @@
           "headline": "Letter S: materials",
           "caption": "S is for materials you use on jobs.",
           "instruction": "Enter the expense letter, such as s for materials.",
-          "startSeconds": 97,
+          "startSeconds": 94,
           "thumb": "videos/vat-from-excel-self-employed/purchases-6-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/purchases-6.webp",
           "thumbWidth": 480,
@@ -14018,7 +14549,7 @@
           "headline": "Amount: £480",
           "caption": "They cost £480, with £80 of VAT you reclaim.",
           "instruction": "Enter the amount of the purchase, including VAT.",
-          "startSeconds": 103,
+          "startSeconds": 100,
           "thumb": "videos/vat-from-excel-self-employed/purchases-7-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/purchases-7.webp",
           "thumbWidth": 480,
@@ -14032,7 +14563,7 @@
           "headline": "Save",
           "caption": "Save the workbook.",
           "instruction": "Save Purchases.xlsx in the folder of your package.",
-          "startSeconds": 112,
+          "startSeconds": 108,
           "full": "videos/vat-from-excel-self-employed/purchases-7.webp",
           "fullWidth": 1600,
           "fullHeight": 388
@@ -14043,7 +14574,7 @@
           "headline": "Your bank lines",
           "caption": "Enter your bank lines in the Bank workbook.",
           "instruction": "Open Bank.xlsx and enter each receipt and payment from your bank statement.",
-          "startSeconds": 119,
+          "startSeconds": 115,
           "thumb": "videos/vat-from-excel-self-employed/bank-0-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/bank-0.webp",
           "thumbWidth": 480,
@@ -14057,7 +14588,7 @@
           "headline": "DR: a customer paid",
           "caption": "The customer paid: DR is money from a customer.",
           "instruction": "Enter DR for money a customer paid you.",
-          "startSeconds": 133,
+          "startSeconds": 128,
           "thumb": "videos/vat-from-excel-self-employed/bank-5-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/bank-5.webp",
           "thumbWidth": 480,
@@ -14071,7 +14602,7 @@
           "headline": "A payment",
           "caption": "And the payment for the timber and tiles.",
           "instruction": "Enter each payment in the payments columns.",
-          "startSeconds": 142,
+          "startSeconds": 136,
           "thumb": "videos/vat-from-excel-self-employed/bank-7-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/bank-7.webp",
           "thumbWidth": 480,
@@ -14085,7 +14616,7 @@
           "headline": "CR: you paid a supplier",
           "caption": "CR is a payment to a supplier.",
           "instruction": "Enter CR for a payment to a supplier.",
-          "startSeconds": 155,
+          "startSeconds": 149,
           "thumb": "videos/vat-from-excel-self-employed/bank-12-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/bank-12.webp",
           "thumbWidth": 480,
@@ -14099,7 +14630,7 @@
           "headline": "The statement's balance",
           "caption": "Then the balance on your bank statement: £720.",
           "instruction": "Enter the closing balance of your bank statement in Statement Bank Balance.",
-          "startSeconds": 163,
+          "startSeconds": 157,
           "thumb": "videos/vat-from-excel-self-employed/bank-14-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/bank-14.webp",
           "thumbWidth": 480,
@@ -14113,7 +14644,7 @@
           "headline": "The difference is 0.00",
           "caption": "The difference is 0.00: the workbook matches the bank statement.",
           "instruction": "Read the line under the balance: the difference between the workbook and the statement is 0.00.",
-          "startSeconds": 173,
+          "startSeconds": 167,
           "thumb": "videos/vat-from-excel-self-employed/bank-16-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/bank-16.webp",
           "thumbWidth": 480,
@@ -14127,7 +14658,7 @@
           "headline": "Your records are ready",
           "caption": "Save. Your records are ready for the VAT return.",
           "instruction": "Save the workbook.",
-          "startSeconds": 182,
+          "startSeconds": 176,
           "full": "videos/vat-from-excel-self-employed/bank-16.webp",
           "fullWidth": 1192,
           "fullHeight": 396
@@ -14137,7 +14668,7 @@
           "headline": "The VAT return",
           "caption": "Type the VAT registration number. Choose the quarter: July to September.",
           "instruction": "Enter the Period start and Period end dates of the quarter you are filing.",
-          "startSeconds": 213,
+          "startSeconds": 205,
           "thumb": "videos/vat-from-excel-self-employed/vat-form-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/vat-form.webp",
           "thumbWidth": 480,
@@ -14151,7 +14682,7 @@
           "headline": "Example: the VATQtr2 tab",
           "caption": "This example is from the VATQtr2 tab of Vat.xlsx, which works out the boxes.",
           "instruction": "Look at the picture under the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers.",
-          "startSeconds": 234,
+          "startSeconds": 225,
           "thumb": "videos/vat-from-excel-self-employed/import-package-0-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-0.webp",
           "thumbWidth": 480,
@@ -14165,7 +14696,7 @@
           "headline": "Drop your spreadsheet",
           "caption": "Drop your saved package zip on the form.",
           "instruction": "Zip your saved package and drop the zip on the box that says Drop a file here.",
-          "startSeconds": 243,
+          "startSeconds": 235,
           "thumb": "videos/vat-from-excel-self-employed/import-package-1-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-1.webp",
           "thumbWidth": 480,
@@ -14179,13 +14710,13 @@
           "headline": "The boxes fill",
           "caption": "The nine boxes fill from your workbooks. They cannot be typed in.",
           "instruction": "Wait for the nine boxes to fill.",
-          "startSeconds": 249,
+          "startSeconds": 240,
           "thumb": "videos/vat-from-excel-self-employed/import-package-2-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-2.webp",
           "thumbWidth": 480,
-          "thumbHeight": 262,
+          "thumbHeight": 270,
           "fullWidth": 1600,
-          "fullHeight": 874
+          "fullHeight": 900
         },
         {
           "scene": "import-package",
@@ -14193,7 +14724,7 @@
           "headline": "Box 1: £300",
           "caption": "Box 1: £300 of VAT on your sales.",
           "instruction": "Check box 1, the VAT due on sales, against your workbooks.",
-          "startSeconds": 260,
+          "startSeconds": 251,
           "thumb": "videos/vat-from-excel-self-employed/import-package-5-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-5.webp",
           "thumbWidth": 480,
@@ -14207,7 +14738,7 @@
           "headline": "Box 4: £80",
           "caption": "Box 4: £80 you reclaim on purchases.",
           "instruction": "Check box 4, the VAT you reclaim on purchases.",
-          "startSeconds": 266,
+          "startSeconds": 257,
           "full": "videos/vat-from-excel-self-employed/import-package-5.webp",
           "fullWidth": 1600,
           "fullHeight": 894
@@ -14218,7 +14749,7 @@
           "headline": "Box 5: £220 to pay",
           "caption": "Box 5: you pay HMRC £220.",
           "instruction": "Check box 5, the VAT you pay or reclaim.",
-          "startSeconds": 273,
+          "startSeconds": 264,
           "thumb": "videos/vat-from-excel-self-employed/import-package-7-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-7.webp",
           "thumbWidth": 480,
@@ -14232,7 +14763,7 @@
           "headline": "From your records",
           "caption": "From your records: HMRC does not let you type the boxes.",
           "instruction": "Check the line under the boxes: it names the spreadsheet they came from. The boxes are read-only; to change a figure, correct the spreadsheet and load it again.",
-          "startSeconds": 280,
+          "startSeconds": 271,
           "thumb": "videos/vat-from-excel-self-employed/import-package-8-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-8.webp",
           "thumbWidth": 480,
@@ -14246,7 +14777,7 @@
           "headline": "Confirm the declaration",
           "caption": "Tick the declaration to confirm the return is accurate.",
           "instruction": "Tick the declaration that the information is true and complete.",
-          "startSeconds": 289,
+          "startSeconds": 280,
           "thumb": "videos/vat-from-excel-self-employed/import-package-11-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/import-package-11.webp",
           "thumbWidth": 480,
@@ -14259,7 +14790,7 @@
           "headline": "Submit to HMRC",
           "caption": "Submitting sends you to HMRC to grant access. Sign in to HMRC and say yes.",
           "instruction": "Choose Submit VAT return, then sign in to HMRC and give permission.",
-          "startSeconds": 296,
+          "startSeconds": 287,
           "thumb": "videos/vat-from-excel-self-employed/submit-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/submit.webp",
           "thumbWidth": 480,
@@ -14272,7 +14803,7 @@
           "headline": "Submitted",
           "caption": "Period: the quarter this return covers. Form bundle number: the reference HMRC gives a return. This one is an example.",
           "instruction": "Check the period and note the form bundle number on the receipt.",
-          "startSeconds": 314,
+          "startSeconds": 304,
           "thumb": "videos/vat-from-excel-self-employed/receipt-thumb.webp",
           "full": "videos/vat-from-excel-self-employed/receipt.webp",
           "thumbWidth": 480,
@@ -14282,9 +14813,9 @@
         }
       ],
       "sections": {
-        "vatBoxes": 234
+        "vatBoxes": 225
       },
-      "videoId": "AaWO9Z0gdCE"
+      "videoId": "yATV2QRNXCI"
     },
     {
       "id": "vat-from-excel-company",
