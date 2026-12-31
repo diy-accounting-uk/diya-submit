@@ -351,7 +351,7 @@
           "action": "select",
           "target": "#taxYear",
           "value": "2026-27",
-          "caption": "The tax year this loss falls in.",
+          "caption": "The year of the loss. HMRC takes this once the year has ended; the test service takes it now.",
           "headline": "Choose the tax year",
           "keyWord": "year",
           "instruction": "Choose the Tax year of the loss."

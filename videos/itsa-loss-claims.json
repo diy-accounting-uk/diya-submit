@@ -307,7 +307,7 @@
           "action": "select",
           "target": "#taxYear",
           "value": "2026-27",
-          "caption": "HMRC's sandbox needs this tax year for carry-back claims.",
+          "caption": "The sandbox needs this year here. HMRC takes a real claim once the tax year has ended.",
           "headline": "Choose the tax year",
           "keyWord": "year",
           "instruction": "Choose 2026-27 in the Tax year list."
