@@ -1222,7 +1222,7 @@
         {
           "scene": "receipt",
           "headline": "Your receipt",
-          "caption": "The form bundle number is the reference HMRC gives a return. This one is an example. Pay HMRC by the due date. Next quarter, add to the same book and file again.",
+          "caption": "The form bundle number is the reference HMRC gives a return. This one is an example. HMRC collects this VAT by Direct Debit. Next quarter, add to the same book and file again.",
           "instruction": "Keep the form bundle number, HMRC's reference for the return.",
           "startSeconds": 436,
           "thumb": "videos/vat-return-from-scratch/receipt-thumb.webp",
@@ -6050,670 +6050,350 @@
           "scene": "configuration",
           "headline": "Connect the server",
           "caption": "This runs on local simulators of HMRC and Companies House. Nothing is filed live. One command connects Claude Code to the server. claude.ai takes the web address.",
-          "instruction": "Copy the command or web address that connects a chat app to the submission server.",
-          "startSeconds": 0,
-          "thumb": "videos/mcp-harness/configuration-thumb.webp",
-          "full": "videos/mcp-harness/configuration.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Copy the command or web address that connects a chat app to the submission server."
         },
         {
           "scene": "vat-figures",
-          "step": 0,
+          "step": 2,
           "headline": "The request",
           "caption": "The person asks for a VAT return and the year's accounts.",
-          "instruction": "Choose Next turn to show the person's request.",
-          "startSeconds": 22,
-          "thumb": "videos/mcp-harness/vat-figures-0-thumb.webp",
-          "full": "videos/mcp-harness/vat-figures-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to show the person's request."
         },
         {
           "scene": "vat-figures",
-          "step": 1,
+          "step": 5,
           "headline": "Claude's plan",
           "caption": "Claude says what it will do.",
-          "instruction": "Choose Next turn to show what Claude plans to do.",
-          "startSeconds": 29,
-          "thumb": "videos/mcp-harness/vat-figures-1-thumb.webp",
-          "full": "videos/mcp-harness/vat-figures-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to show what Claude plans to do."
         },
         {
           "scene": "vat-figures",
-          "step": 2,
+          "step": 8,
           "headline": "Open the book",
           "caption": "Claude opens the company's DIYA-GL book: its sales, purchases and bank lines.",
-          "instruction": "Choose Next turn to let Claude open the company's DIYA-GL book.",
-          "startSeconds": 35,
-          "thumb": "videos/mcp-harness/vat-figures-2-thumb.webp",
-          "full": "videos/mcp-harness/vat-figures-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to let Claude open the company's DIYA-GL book."
         },
         {
           "scene": "vat-figures",
-          "step": 3,
+          "step": 9,
           "headline": "The book is open",
           "caption": "The server reports the book it opened.",
-          "instruction": "Wait for the server to report the book it opened.",
-          "startSeconds": 44,
-          "thumb": "videos/mcp-harness/vat-figures-3-thumb.webp",
-          "full": "videos/mcp-harness/vat-figures-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Wait for the server to report the book it opened."
         },
         {
           "scene": "vat-figures",
-          "step": 4,
+          "step": 10,
           "headline": "The company's book",
           "caption": "The book is Precision Code Ltd's year, 736 lines.",
-          "instruction": "Read the book that the server opened.",
-          "startSeconds": 48,
-          "full": "videos/mcp-harness/vat-figures-3.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the book that the server opened."
         },
         {
           "scene": "vat-figures",
-          "step": 5,
+          "step": 13,
           "headline": "The VAT boxes",
           "caption": "Claude works out the VAT boxes from the book.",
-          "instruction": "Choose Next turn to let Claude work out the VAT boxes.",
-          "startSeconds": 57,
-          "thumb": "videos/mcp-harness/vat-figures-5-thumb.webp",
-          "full": "videos/mcp-harness/vat-figures-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to let Claude work out the VAT boxes."
         },
         {
           "scene": "vat-figures",
-          "step": 6,
+          "step": 14,
           "headline": "The nine boxes",
           "caption": "The nine boxes come from the book's own figures.",
-          "instruction": "Wait for the server to return the nine boxes.",
-          "startSeconds": 63,
-          "full": "videos/mcp-harness/vat-figures-5.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Wait for the server to return the nine boxes."
         },
         {
           "scene": "vat-figures",
-          "step": 7,
+          "step": 15,
           "headline": "Box 5, the VAT to pay",
           "caption": "Box 5 is the VAT to pay: £10,917.50, worked out by the accounting engine.",
-          "instruction": "Read box 5, the VAT to pay, in the answer.",
-          "startSeconds": 68,
-          "full": "videos/mcp-harness/vat-figures-5.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read box 5, the VAT to pay, in the answer."
         },
         {
           "scene": "hmrc-permission",
-          "step": 0,
+          "step": 2,
           "headline": "Ask for permission",
           "caption": "Claude asks for HMRC's permission link.",
-          "instruction": "Choose Next turn to let Claude ask for HMRC's permission link.",
-          "startSeconds": 80,
-          "thumb": "videos/mcp-harness/hmrc-permission-0-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to let Claude ask for HMRC's permission link."
         },
         {
           "scene": "hmrc-permission",
-          "step": 1,
+          "step": 3,
           "headline": "A link, not a token",
           "caption": "The server answers with a link, not a token. Its page opens beside the chat.",
-          "instruction": "Check that a page opens beside the chat: the server answers with its link, not with a token.",
-          "startSeconds": 87,
-          "thumb": "videos/mcp-harness/hmrc-permission-1-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Check that a page opens beside the chat: the server answers with its link, not with a token."
         },
         {
           "scene": "hmrc-permission",
-          "step": 2,
+          "step": 6,
           "headline": "Claude explains",
           "caption": "Claude tells the person what to do.",
-          "instruction": "Choose Next turn to show what Claude tells the person.",
-          "startSeconds": 92,
-          "thumb": "videos/mcp-harness/hmrc-permission-2-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to show what Claude tells the person."
         },
         {
           "scene": "hmrc-permission",
-          "step": 3,
+          "step": 7,
           "headline": "What Submit asks",
           "caption": "HMRC's permission page says what Submit asks for.",
-          "instruction": "Read what Submit asks for, then choose Continue.",
-          "startSeconds": 98,
-          "thumb": "videos/mcp-harness/hmrc-permission-3-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read what Submit asks for, then choose Continue."
         },
         {
           "scene": "hmrc-permission",
-          "step": 4,
+          "step": 8,
           "headline": "Sign in to HMRC",
           "caption": "The person signs in to the HMRC online service.",
-          "instruction": "Choose Sign in to the HMRC online service.",
-          "startSeconds": 106,
-          "thumb": "videos/mcp-harness/hmrc-permission-4-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Sign in to the HMRC online service."
         },
         {
           "scene": "hmrc-permission",
-          "step": 5,
+          "step": 9,
           "headline": "HMRC user ID",
           "caption": "A test user ID.",
-          "instruction": "Enter the test user ID.",
-          "startSeconds": 113,
-          "thumb": "videos/mcp-harness/hmrc-permission-5-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Enter the test user ID."
         },
         {
           "scene": "hmrc-permission",
-          "step": 6,
+          "step": 10,
           "headline": "HMRC password",
           "caption": "And its password.",
-          "instruction": "Enter the test user's password.",
-          "startSeconds": 118,
-          "thumb": "videos/mcp-harness/hmrc-permission-6-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Enter the test user's password."
         },
         {
           "scene": "hmrc-permission",
-          "step": 7,
+          "step": 11,
           "headline": "Sign in",
-          "caption": "HMRC asks whether to give Submit permission.",
-          "instruction": "Choose Sign in.",
-          "startSeconds": 123,
-          "thumb": "videos/mcp-harness/hmrc-permission-7-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "caption": "Then they choose Sign in.",
+          "instruction": "Choose Sign in."
         },
         {
           "scene": "hmrc-permission",
-          "step": 8,
+          "step": 12,
           "headline": "Give permission",
-          "caption": "The person gives permission.",
-          "instruction": "Choose Give permission to let Submit use your HMRC account.",
-          "startSeconds": 130,
-          "thumb": "videos/mcp-harness/hmrc-permission-8-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "caption": "HMRC asks whether to give Submit permission. The person gives it.",
+          "instruction": "Choose Give permission to let Submit use your HMRC account."
         },
         {
           "scene": "hmrc-permission",
-          "step": 9,
+          "step": 13,
           "headline": "The token stays put",
           "caption": "Submit keeps HMRC's token. It never passes through the chat.",
-          "instruction": "Read the note: Submit keeps HMRC's token and it never passes through the chat.",
-          "startSeconds": 135,
-          "thumb": "videos/mcp-harness/hmrc-permission-9-thumb.webp",
-          "full": "videos/mcp-harness/hmrc-permission-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the note: Submit keeps HMRC's token and it never passes through the chat."
         },
         {
           "scene": "vat-file",
-          "step": 0,
+          "step": 2,
           "headline": "The open periods",
           "caption": "Claude lists the VAT periods that are open.",
-          "instruction": "Choose Next turn to let Claude list the open VAT periods.",
-          "startSeconds": 143,
-          "thumb": "videos/mcp-harness/vat-file-0-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to let Claude list the open VAT periods."
         },
         {
           "scene": "vat-file",
-          "step": 1,
+          "step": 3,
           "headline": "The same period",
           "caption": "October to December 2025 is open: the period of the nine boxes.",
-          "instruction": "Check that the open period is the one that the nine boxes cover.",
-          "startSeconds": 150,
-          "thumb": "videos/mcp-harness/vat-file-1-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Check that the open period is the one that the nine boxes cover."
         },
         {
           "scene": "vat-file",
-          "step": 2,
+          "step": 6,
           "headline": "Shall I file?",
           "caption": "Claude names the VAT to pay and asks for a yes.",
-          "instruction": "Choose Next turn to show the amount that Claude asks you to confirm.",
-          "startSeconds": 158,
-          "thumb": "videos/mcp-harness/vat-file-2-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to show the amount that Claude asks you to confirm."
         },
         {
           "scene": "vat-file",
-          "step": 3,
+          "step": 9,
           "headline": "Yes, file it",
           "caption": "The person says yes.",
-          "instruction": "Choose Next turn to show the person's yes.",
-          "startSeconds": 164,
-          "thumb": "videos/mcp-harness/vat-file-3-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to show the person's yes."
         },
         {
           "scene": "vat-file",
-          "step": 4,
+          "step": 12,
           "headline": "File the return",
           "caption": "Claude files the return.",
-          "instruction": "Choose Next turn to let Claude file the return after your yes.",
-          "startSeconds": 170,
-          "thumb": "videos/mcp-harness/vat-file-4-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to let Claude file the return after your yes."
         },
         {
           "scene": "vat-file",
-          "step": 5,
+          "step": 13,
           "headline": "The simulator accepts it",
           "caption": "The simulator accepts the return, and the server answers with the receipt.",
-          "instruction": "Wait for the server to answer with the receipt.",
-          "startSeconds": 175,
-          "thumb": "videos/mcp-harness/vat-file-5-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Wait for the server to answer with the receipt."
         },
         {
           "scene": "vat-file",
-          "step": 6,
+          "step": 14,
           "headline": "The receipt",
           "caption": "The receipt id and period key come back in the answer.",
-          "instruction": "Read the receipt ID and period key in the answer.",
-          "startSeconds": 182,
-          "full": "videos/mcp-harness/vat-file-5.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the receipt ID and period key in the answer."
         },
         {
           "scene": "vat-file",
-          "step": 7,
+          "step": 17,
           "headline": "Fetch the receipt",
           "caption": "Claude fetches the stored receipt.",
-          "instruction": "Choose Next turn to let Claude fetch the stored receipt.",
-          "startSeconds": 189,
-          "thumb": "videos/mcp-harness/vat-file-7-thumb.webp",
-          "full": "videos/mcp-harness/vat-file-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to let Claude fetch the stored receipt."
         },
         {
           "scene": "vat-file",
-          "step": 8,
+          "step": 18,
           "headline": "The stored receipt",
           "caption": "The stored receipt is the record of the filing.",
-          "instruction": "Read the stored receipt, which is the record of the filing.",
-          "startSeconds": 195,
-          "full": "videos/mcp-harness/vat-file-7.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the stored receipt, which is the record of the filing."
         },
         {
           "scene": "vat-enquiry",
-          "step": 0,
+          "step": 2,
           "headline": "The account",
-          "caption": "Next the person wants to know where the account stands.",
-          "instruction": "Choose Next turn to ask where the account stands.",
-          "startSeconds": 201,
-          "thumb": "videos/mcp-harness/vat-enquiry-0-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "caption": "Next, Claude looks up what HMRC holds for the business.",
+          "instruction": "Choose Next turn to show what Claude looks up at HMRC."
         },
         {
           "scene": "vat-enquiry",
-          "step": 1,
+          "step": 5,
           "headline": "What is owed",
           "caption": "What does HMRC say the business owes?",
-          "instruction": "Choose Next turn to ask what HMRC says the business owes.",
-          "startSeconds": 207,
-          "thumb": "videos/mcp-harness/vat-enquiry-1-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to ask what HMRC says the business owes."
         },
         {
           "scene": "vat-enquiry",
-          "step": 2,
+          "step": 6,
           "headline": "The liabilities",
           "caption": "The simulator lists the liabilities. They are examples, from 2018.",
-          "instruction": "Read the liabilities in the list.",
-          "startSeconds": 214,
-          "thumb": "videos/mcp-harness/vat-enquiry-2-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the liabilities in the list."
         },
         {
           "scene": "vat-enquiry",
-          "step": 3,
+          "step": 9,
           "headline": "What is paid",
           "caption": "What has been paid?",
-          "instruction": "Choose Next turn to ask what has been paid.",
-          "startSeconds": 222,
-          "thumb": "videos/mcp-harness/vat-enquiry-3-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to ask what has been paid."
         },
         {
           "scene": "vat-enquiry",
-          "step": 4,
+          "step": 10,
           "headline": "The payments",
           "caption": "The simulator lists the payments received: examples again, from 2018.",
-          "instruction": "Read the payments in the list.",
-          "startSeconds": 227,
-          "thumb": "videos/mcp-harness/vat-enquiry-4-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the payments in the list."
         },
         {
           "scene": "vat-enquiry",
-          "step": 5,
+          "step": 13,
           "headline": "The filed return",
           "caption": "And the return that was filed a moment ago?",
-          "instruction": "Choose Next turn to ask for the return that you have just filed.",
-          "startSeconds": 234,
-          "thumb": "videos/mcp-harness/vat-enquiry-5-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to ask for the return that you have just filed."
         },
         {
           "scene": "vat-enquiry",
-          "step": 6,
+          "step": 14,
           "headline": "The return, as filed",
           "caption": "The simulator gives back the return that was just filed.",
-          "instruction": "Wait for the simulator to give back the filed return.",
-          "startSeconds": 240,
-          "thumb": "videos/mcp-harness/vat-enquiry-6-thumb.webp",
-          "full": "videos/mcp-harness/vat-enquiry-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Wait for the simulator to give back the filed return."
         },
         {
           "scene": "vat-enquiry",
-          "step": 7,
+          "step": 15,
           "headline": "Read back, not our copy",
           "caption": "The return is read back from the simulator, not from our own copy.",
-          "instruction": "Read the return that the simulator holds, not a copy from Submit.",
-          "startSeconds": 246,
-          "full": "videos/mcp-harness/vat-enquiry-6.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 1,
-          "headline": "The accounts",
-          "caption": "Then the year's accounts, from the same book.",
-          "instruction": "Choose Next turn to move to the year's accounts.",
-          "startSeconds": 259,
-          "thumb": "videos/mcp-harness/accounts-1-thumb.webp",
-          "full": "videos/mcp-harness/accounts-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 2,
-          "headline": "A balance sheet",
-          "caption": "Claude works out the balance sheet lines.",
-          "instruction": "Choose Next turn to let Claude work out the balance sheet lines.",
-          "startSeconds": 265,
-          "thumb": "videos/mcp-harness/accounts-2-thumb.webp",
-          "full": "videos/mcp-harness/accounts-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Read the return that the simulator holds, not a copy from Submit."
         },
         {
           "scene": "accounts",
           "step": 3,
-          "headline": "The seven lines",
-          "caption": "The seven balance sheet lines, this year and last.",
-          "instruction": "Read the seven balance sheet lines for this year and last.",
-          "startSeconds": 271,
-          "full": "videos/mcp-harness/accounts-2.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 4,
-          "headline": "Ask for a code link",
-          "caption": "Claude asks for a link to type the Companies House code.",
-          "instruction": "Choose Next turn to let Claude ask for a link to enter the Companies House code.",
-          "startSeconds": 277,
-          "thumb": "videos/mcp-harness/accounts-4-thumb.webp",
-          "full": "videos/mcp-harness/accounts-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 5,
-          "headline": "A link for the code",
-          "caption": "The server answers with a link. Its page opens beside the chat.",
-          "instruction": "Check that the page for the code opens beside the chat.",
-          "startSeconds": 284,
-          "full": "videos/mcp-harness/accounts-4.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "headline": "The accounts",
+          "caption": "Then the year's accounts, from the same book.",
+          "instruction": "Choose Next turn to move to the year's accounts."
         },
         {
           "scene": "accounts",
           "step": 6,
-          "headline": "Claude explains",
-          "caption": "Claude tells the person what to do.",
-          "instruction": "Choose Next turn to show what Claude tells the person.",
-          "startSeconds": 288,
-          "thumb": "videos/mcp-harness/accounts-6-thumb.webp",
-          "full": "videos/mcp-harness/accounts-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "headline": "A balance sheet",
+          "caption": "Claude works out the balance sheet lines.",
+          "instruction": "Choose Next turn to let Claude work out the balance sheet lines."
         },
         {
           "scene": "accounts",
           "step": 7,
-          "headline": "Type the code",
-          "caption": "The person types the company's authentication code on the page, not in the chat.",
-          "instruction": "Enter the company's authentication code on the page, not in the chat.",
-          "startSeconds": 294,
-          "thumb": "videos/mcp-harness/accounts-7-thumb.webp",
-          "full": "videos/mcp-harness/accounts-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 8,
-          "headline": "Save the code",
-          "caption": "Saving the code puts it behind the link.",
-          "instruction": "Choose Save codes to put the code behind the link.",
-          "startSeconds": 303,
-          "thumb": "videos/mcp-harness/accounts-8-thumb.webp",
-          "full": "videos/mcp-harness/accounts-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 9,
-          "headline": "Now the filing",
-          "caption": "Claude files the accounts. This is not a live filing.",
-          "instruction": "Choose Next turn to let Claude file the accounts.",
-          "startSeconds": 310,
-          "thumb": "videos/mcp-harness/accounts-9-thumb.webp",
-          "full": "videos/mcp-harness/accounts-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "headline": "The seven lines",
+          "caption": "The seven balance sheet lines, this year and last.",
+          "instruction": "Read the seven balance sheet lines for this year and last."
         },
         {
           "scene": "accounts",
           "step": 10,
-          "headline": "A submission number",
-          "caption": "The gateway gives a submission number.",
-          "instruction": "Read the submission number that the gateway returns.",
-          "startSeconds": 318,
-          "thumb": "videos/mcp-harness/accounts-10-thumb.webp",
-          "full": "videos/mcp-harness/accounts-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "headline": "Ask for a code link",
+          "caption": "Claude asks for a link to type the Companies House code.",
+          "instruction": "Choose Next turn to let Claude ask for a link to enter the Companies House code."
         },
         {
           "scene": "accounts",
           "step": 11,
-          "headline": "Accepted or not",
-          "caption": "Claude asks whether Companies House accepted them.",
-          "instruction": "Choose Next turn to ask whether Companies House accepted the accounts.",
-          "startSeconds": 323,
-          "thumb": "videos/mcp-harness/accounts-11-thumb.webp",
-          "full": "videos/mcp-harness/accounts-11.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 12,
-          "headline": "The outcome",
-          "caption": "The simulator reports the outcome.",
-          "instruction": "Wait for the outcome of the accounts.",
-          "startSeconds": 329,
-          "full": "videos/mcp-harness/accounts-11.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
-        },
-        {
-          "scene": "accounts",
-          "step": 13,
-          "headline": "Filing pending",
-          "caption": "The answer reports the filing as pending.",
-          "instruction": "Read the outcome: the filing is pending.",
-          "startSeconds": 334,
-          "full": "videos/mcp-harness/accounts-11.webp",
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "headline": "A link for the code",
+          "caption": "The server answers with a link. Its page opens beside the chat.",
+          "instruction": "Check that the page for the code opens beside the chat."
         },
         {
           "scene": "accounts",
           "step": 14,
+          "headline": "Claude explains",
+          "caption": "Claude tells the person what to do.",
+          "instruction": "Choose Next turn to show what Claude tells the person."
+        },
+        {
+          "scene": "accounts",
+          "step": 15,
+          "headline": "Type the code",
+          "caption": "The person types the company's authentication code on the page, not in the chat.",
+          "instruction": "Enter the company's authentication code on the page, not in the chat."
+        },
+        {
+          "scene": "accounts",
+          "step": 16,
+          "headline": "Save the code",
+          "caption": "Saving the code puts it behind the link.",
+          "instruction": "Choose Save codes to put the code behind the link."
+        },
+        {
+          "scene": "accounts",
+          "step": 19,
+          "headline": "Now the filing",
+          "caption": "Claude files the accounts. This is not a live filing.",
+          "instruction": "Choose Next turn to let Claude file the accounts."
+        },
+        {
+          "scene": "accounts",
+          "step": 20,
+          "headline": "A submission number",
+          "caption": "The gateway gives a submission number.",
+          "instruction": "Read the submission number that the gateway returns."
+        },
+        {
+          "scene": "accounts",
+          "step": 23,
+          "headline": "Accepted or not",
+          "caption": "Claude asks whether Companies House accepted them.",
+          "instruction": "Choose Next turn to ask whether Companies House accepted the accounts."
+        },
+        {
+          "scene": "accounts",
+          "step": 24,
+          "headline": "The outcome",
+          "caption": "The simulator reports the outcome.",
+          "instruction": "Wait for the outcome of the accounts."
+        },
+        {
+          "scene": "accounts",
+          "step": 25,
+          "headline": "Filing pending",
+          "caption": "The answer reports the filing as pending.",
+          "instruction": "Read the outcome: the filing is pending."
+        },
+        {
+          "scene": "accounts",
+          "step": 28,
           "headline": "Claude sums up",
           "caption": "Claude sums up.",
-          "instruction": "Choose Next turn to read Claude's summary.",
-          "startSeconds": 340,
-          "thumb": "videos/mcp-harness/accounts-14-thumb.webp",
-          "full": "videos/mcp-harness/accounts-14.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 270,
-          "fullWidth": 1600,
-          "fullHeight": 900
+          "instruction": "Choose Next turn to read Claude's summary."
         }
       ],
       "sourceRun": 51935237570,
@@ -6743,7 +6423,8 @@
           "startSeconds": 259,
           "label": "File the accounts"
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "mcp-cli",

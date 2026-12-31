@@ -86,41 +86,72 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='ask']",
+          "label": "ask"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='ask'] > div",
+          "dwellMs": 600,
           "caption": "The person asks for a VAT return and the year's accounts.",
           "headline": "The request",
           "keyWord": "request",
-          "instruction": "Choose Next turn to show the person's request.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show the person's request."
         },
         {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='plan']",
+          "label": "plan"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='plan'] > div",
+          "dwellMs": 600,
           "caption": "Claude says what it will do.",
           "headline": "Claude's plan",
           "keyWord": "plan",
-          "instruction": "Choose Next turn to show what Claude plans to do.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show what Claude plans to do."
         },
         {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude opens the company's DIYA-GL book: its sales, purchases and bank lines.",
-          "headline": "Open the book",
-          "keyWord": "book",
-          "instruction": "Choose Next turn to let Claude open the company's DIYA-GL book.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='book'][data-outcome]",
-          "label": "book",
+          "label": "book"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='book'] > div",
+          "dwellMs": 600,
+          "caption": "Claude opens the company's DIYA-GL book: its sales, purchases and bank lines.",
+          "headline": "Open the book",
+          "keyWord": "book",
+          "instruction": "Choose Next turn to let Claude open the company's DIYA-GL book."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='book'] pre",
+          "dwellMs": 600,
           "caption": "The server reports the book it opened.",
           "headline": "The book is open",
           "keyWord": "open",
@@ -140,17 +171,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude works out the VAT boxes from the book.",
-          "headline": "The VAT boxes",
-          "keyWord": "boxes",
-          "instruction": "Choose Next turn to let Claude work out the VAT boxes.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='derived'][data-outcome]",
-          "label": "derived",
+          "label": "derived"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='derived'] > div",
+          "dwellMs": 600,
+          "caption": "Claude works out the VAT boxes from the book.",
+          "headline": "The VAT boxes",
+          "keyWord": "boxes",
+          "instruction": "Choose Next turn to let Claude work out the VAT boxes."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='derived'] pre",
+          "dwellMs": 600,
           "caption": "The nine boxes come from the book's own figures.",
           "headline": "The nine boxes",
           "keyWord": "nine",
@@ -177,17 +219,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude asks for HMRC's permission link.",
-          "headline": "Ask for permission",
-          "keyWord": "permission",
-          "instruction": "Choose Next turn to let Claude ask for HMRC's permission link.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='authorise'][data-outcome]",
-          "label": "authorise",
+          "label": "authorise"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='authorise'] > div",
+          "dwellMs": 600,
+          "caption": "Claude asks for HMRC's permission link.",
+          "headline": "Ask for permission",
+          "keyWord": "permission",
+          "instruction": "Choose Next turn to let Claude ask for HMRC's permission link."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": "#browserStep",
+          "dwellMs": 600,
           "caption": "The server answers with a link, not a token. Its page opens beside the chat.",
           "headline": "A link, not a token",
           "keyWord": "link",
@@ -198,12 +251,22 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='grant']",
+          "label": "grant"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='grant'] > div",
+          "dwellMs": 600,
           "caption": "Claude tells the person what to do.",
           "headline": "Claude explains",
           "keyWord": "explains",
-          "instruction": "Choose Next turn to show what Claude tells the person.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show what Claude tells the person."
         },
         {
           "action": "click",
@@ -267,7 +330,7 @@
             "role": "button",
             "name": "Sign in"
           },
-          "caption": "HMRC asks whether to give Submit permission.",
+          "caption": "Then they choose Sign in.",
           "headline": "Sign in",
           "keyWord": "Sign",
           "instruction": "Choose Sign in."
@@ -279,7 +342,7 @@
             "frame": "#browserStep",
             "selector": "#givePermission"
           },
-          "caption": "The person gives permission.",
+          "caption": "HMRC asks whether to give Submit permission. The person gives it.",
           "headline": "Give permission",
           "keyWord": "permission",
           "instruction": "Choose Give permission to let Submit use your HMRC account."
@@ -305,17 +368,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude lists the VAT periods that are open.",
-          "headline": "The open periods",
-          "keyWord": "open",
-          "instruction": "Choose Next turn to let Claude list the open VAT periods.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='obligations'][data-outcome]",
-          "label": "obligations",
+          "label": "obligations"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='obligations'] > div",
+          "dwellMs": 600,
+          "caption": "Claude lists the VAT periods that are open.",
+          "headline": "The open periods",
+          "keyWord": "open",
+          "instruction": "Choose Next turn to let Claude list the open VAT periods."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='obligations'] pre",
+          "dwellMs": 600,
           "caption": "October to December 2025 is open: the period of the nine boxes.",
           "headline": "The same period",
           "keyWord": "period",
@@ -326,41 +400,72 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='confirm']",
+          "label": "confirm"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='confirm'] > div",
+          "dwellMs": 600,
           "caption": "Claude names the VAT to pay and asks for a yes.",
           "headline": "Shall I file?",
           "keyWord": "file",
-          "instruction": "Choose Next turn to show the amount that Claude asks you to confirm.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show the amount that Claude asks you to confirm."
         },
         {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='yes']",
+          "label": "yes"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='yes'] > div",
+          "dwellMs": 600,
           "caption": "The person says yes.",
           "headline": "Yes, file it",
           "keyWord": "Yes",
-          "instruction": "Choose Next turn to show the person's yes.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show the person's yes."
         },
         {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude files the return.",
-          "headline": "File the return",
-          "keyWord": "file",
-          "instruction": "Choose Next turn to let Claude file the return after your yes.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='filed'][data-outcome]",
-          "label": "filed",
+          "label": "filed"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='filed'] > div",
+          "dwellMs": 600,
+          "caption": "Claude files the return.",
+          "headline": "File the return",
+          "keyWord": "file",
+          "instruction": "Choose Next turn to let Claude file the return after your yes."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='filed'] pre",
+          "dwellMs": 600,
           "caption": "The simulator accepts the return, and the server answers with the receipt.",
           "headline": "The simulator accepts it",
           "keyWord": "accepts",
@@ -380,17 +485,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude fetches the stored receipt.",
-          "headline": "Fetch the receipt",
-          "keyWord": "receipt",
-          "instruction": "Choose Next turn to let Claude fetch the stored receipt.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='receipt'][data-outcome]",
-          "label": "receipt",
+          "label": "receipt"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='receipt'] > div",
+          "dwellMs": 600,
+          "caption": "Claude fetches the stored receipt.",
+          "headline": "Fetch the receipt",
+          "keyWord": "receipt",
+          "instruction": "Choose Next turn to let Claude fetch the stored receipt."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='receipt'] pre",
+          "dwellMs": 600,
           "caption": "The stored receipt is the record of the filing.",
           "headline": "The stored receipt",
           "keyWord": "stored",
@@ -408,29 +524,50 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Next the person wants to know where the account stands.",
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='enquiry']",
+          "label": "enquiry"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='enquiry'] > div",
+          "dwellMs": 600,
+          "caption": "Next, Claude looks up what HMRC holds for the business.",
           "headline": "The account",
           "keyWord": "account",
-          "instruction": "Choose Next turn to ask where the account stands.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show what Claude looks up at HMRC."
         },
         {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "What does HMRC say the business owes?",
-          "headline": "What is owed",
-          "keyWord": "owed",
-          "instruction": "Choose Next turn to ask what HMRC says the business owes.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='liabilities'][data-outcome]",
-          "label": "liabilities",
+          "label": "liabilities"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='liabilities'] > div",
+          "dwellMs": 600,
+          "caption": "What does HMRC say the business owes?",
+          "headline": "What is owed",
+          "keyWord": "owed",
+          "instruction": "Choose Next turn to ask what HMRC says the business owes."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='liabilities'] pre",
+          "dwellMs": 600,
           "caption": "The simulator lists the liabilities. They are examples, from 2018.",
           "headline": "The liabilities",
           "keyWord": "liabilities",
@@ -441,17 +578,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "What has been paid?",
-          "headline": "What is paid",
-          "keyWord": "paid",
-          "instruction": "Choose Next turn to ask what has been paid.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='payments'][data-outcome]",
-          "label": "payments",
+          "label": "payments"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='payments'] > div",
+          "dwellMs": 600,
+          "caption": "What has been paid?",
+          "headline": "What is paid",
+          "keyWord": "paid",
+          "instruction": "Choose Next turn to ask what has been paid."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='payments'] pre",
+          "dwellMs": 600,
           "caption": "The simulator lists the payments received: examples again, from 2018.",
           "headline": "The payments",
           "keyWord": "payments",
@@ -462,17 +610,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "And the return that was filed a moment ago?",
-          "headline": "The filed return",
-          "keyWord": "filed",
-          "instruction": "Choose Next turn to ask for the return that you have just filed.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='pastReturn'][data-outcome]",
-          "label": "pastReturn",
+          "label": "pastReturn"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='pastReturn'] > div",
+          "dwellMs": 600,
+          "caption": "And the return that was filed a moment ago?",
+          "headline": "The filed return",
+          "keyWord": "filed",
+          "instruction": "Choose Next turn to ask for the return that you have just filed."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='pastReturn'] pre",
+          "dwellMs": 600,
           "caption": "The simulator gives back the return that was just filed.",
           "headline": "The return, as filed",
           "keyWord": "filed",
@@ -502,29 +661,50 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='accountsPlan']",
+          "label": "accountsPlan"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsPlan'] > div",
+          "dwellMs": 600,
           "caption": "Then the year's accounts, from the same book.",
           "headline": "The accounts",
           "keyWord": "accounts",
-          "instruction": "Choose Next turn to move to the year's accounts.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to move to the year's accounts."
         },
         {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude works out the balance sheet lines.",
-          "headline": "A balance sheet",
-          "keyWord": "balance",
-          "instruction": "Choose Next turn to let Claude work out the balance sheet lines.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='accountsFigures'][data-outcome]",
-          "label": "accountsFigures",
+          "label": "accountsFigures"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsFigures'] > div",
+          "dwellMs": 600,
+          "caption": "Claude works out the balance sheet lines.",
+          "headline": "A balance sheet",
+          "keyWord": "balance",
+          "instruction": "Choose Next turn to let Claude work out the balance sheet lines."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsFigures'] pre",
+          "dwellMs": 600,
           "caption": "The seven balance sheet lines, this year and last.",
           "headline": "The seven lines",
           "keyWord": "seven",
@@ -535,17 +715,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude asks for a link to type the Companies House code.",
-          "headline": "Ask for a code link",
-          "keyWord": "code",
-          "instruction": "Choose Next turn to let Claude ask for a link to enter the Companies House code.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='codes'][data-outcome]",
-          "label": "codes",
+          "label": "codes"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='codes'] > div",
+          "dwellMs": 600,
+          "caption": "Claude asks for a link to type the Companies House code.",
+          "headline": "Ask for a code link",
+          "keyWord": "code",
+          "instruction": "Choose Next turn to let Claude ask for a link to enter the Companies House code."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": "#browserStep",
+          "dwellMs": 600,
           "caption": "The server answers with a link. Its page opens beside the chat.",
           "headline": "A link for the code",
           "keyWord": "link",
@@ -556,12 +747,22 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='typeCode']",
+          "label": "typeCode"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='typeCode'] > div",
+          "dwellMs": 600,
           "caption": "Claude tells the person what to do.",
           "headline": "Claude explains",
           "keyWord": "explains",
-          "instruction": "Choose Next turn to show what Claude tells the person.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to show what Claude tells the person."
         },
         {
           "action": "fill",
@@ -594,17 +795,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude files the accounts. This is not a live filing.",
-          "headline": "Now the filing",
-          "keyWord": "filing",
-          "instruction": "Choose Next turn to let Claude file the accounts.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='accountsFiled'][data-outcome]",
-          "label": "accountsFiled",
+          "label": "accountsFiled"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsFiled'] > div",
+          "dwellMs": 600,
+          "caption": "Claude files the accounts. This is not a live filing.",
+          "headline": "Now the filing",
+          "keyWord": "filing",
+          "instruction": "Choose Next turn to let Claude file the accounts."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsFiled'] pre",
+          "dwellMs": 600,
           "caption": "The gateway gives a submission number.",
           "headline": "A submission number",
           "keyWord": "number",
@@ -615,17 +827,28 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
-          "caption": "Claude asks whether Companies House accepted them.",
-          "headline": "Accepted or not",
-          "keyWord": "Accepted",
-          "instruction": "Choose Next turn to ask whether Companies House accepted the accounts.",
-          "headlineBeside": true
+          }
         },
         {
           "action": "await",
           "until": ".harness-turn[data-turn-id='accountsOutcome'][data-outcome]",
-          "label": "accountsOutcome",
+          "label": "accountsOutcome"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsOutcome'] > div",
+          "dwellMs": 600,
+          "caption": "Claude asks whether Companies House accepted them.",
+          "headline": "Accepted or not",
+          "keyWord": "Accepted",
+          "instruction": "Choose Next turn to ask whether Companies House accepted the accounts."
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='accountsOutcome'] pre",
+          "dwellMs": 600,
           "caption": "The simulator reports the outcome.",
           "headline": "The outcome",
           "keyWord": "outcome",
@@ -646,12 +869,22 @@
           "target": {
             "role": "button",
             "name": "Next turn"
-          },
+          }
+        },
+        {
+          "action": "await",
+          "until": ".harness-turn[data-turn-id='done']",
+          "label": "done"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": ".harness-turn[data-turn-id='done'] > div",
+          "dwellMs": 600,
           "caption": "Claude sums up.",
           "headline": "Claude sums up",
           "keyWord": "sums",
-          "instruction": "Choose Next turn to read Claude's summary.",
-          "headlineBeside": true
+          "instruction": "Choose Next turn to read Claude's summary."
         },
         {
           "action": "hold",
