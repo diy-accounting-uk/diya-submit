@@ -2692,15 +2692,15 @@
         {
           "scene": "annual-submission",
           "step": 6,
-          "headline": "Load the year so far",
-          "caption": "Load what HMRC holds for this year.",
+          "headline": "Load what HMRC holds",
+          "caption": "Load the annual submission that HMRC holds for this year.",
           "instruction": "Choose Load annual submission."
         },
         {
           "scene": "annual-submission",
           "step": 8,
           "headline": "Nothing held yet",
-          "caption": "HMRC holds nothing yet for this year.",
+          "caption": "HMRC's sandbox holds no annual submission for this year yet.",
           "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
@@ -2783,9 +2783,9 @@
         {
           "scene": "adjustments",
           "step": 10,
-          "headline": "Correct it in the book",
-          "caption": "If HMRC's figure is wrong, correct it with a journal in your book, then drop the book here.",
-          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form."
+          "headline": "Adjust it in the book",
+          "caption": "A year-end adjustment goes in your book as a journal. Then drop the book here.",
+          "instruction": "Enter the year-end adjustment as a journal in your DIYA-GL book, then drop the book on the form. When a record itself is wrong, correct the record and send the last quarterly update again first."
         },
         {
           "scene": "adjustments",
@@ -3305,15 +3305,15 @@
         {
           "scene": "annual-submission",
           "step": 6,
-          "headline": "Load the year so far",
-          "caption": "Load what HMRC holds for this year.",
+          "headline": "Load what HMRC holds",
+          "caption": "Load the annual submission that HMRC holds for this year.",
           "instruction": "Choose Load annual submission."
         },
         {
           "scene": "annual-submission",
           "step": 8,
           "headline": "Nothing held yet",
-          "caption": "HMRC holds nothing yet for this year.",
+          "caption": "HMRC's sandbox holds no annual submission for this year yet.",
           "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
@@ -3410,9 +3410,9 @@
         {
           "scene": "adjustments",
           "step": 11,
-          "headline": "Correct it in the book",
-          "caption": "If HMRC's figure is wrong, correct it with a journal in your book, then drop the book here.",
-          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form."
+          "headline": "Adjust it in the book",
+          "caption": "A year-end adjustment goes in your book as a journal. Then drop the book here.",
+          "instruction": "Enter the year-end adjustment as a journal in your DIYA-GL book, then drop the book on the form. When a record itself is wrong, correct the record and send the last quarterly update again first."
         },
         {
           "scene": "adjustments",
@@ -7773,9 +7773,9 @@
         {
           "scene": "adjustments",
           "step": 11,
-          "headline": "Correct it in the book",
-          "caption": "If HMRC's figure is wrong, correct it with a journal in your book, then drop the book here.",
-          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form."
+          "headline": "Adjust it in the book",
+          "caption": "A year-end adjustment goes in your book as a journal. Then drop the book here.",
+          "instruction": "Enter the year-end adjustment as a journal in your DIYA-GL book, then drop the book on the form. When a record itself is wrong, correct the record and send the last quarterly update again first."
         },
         {
           "scene": "adjustments",
