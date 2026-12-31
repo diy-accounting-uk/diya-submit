@@ -28,7 +28,7 @@ import {
 } from "../../../scripts/lib/video/engagement.js";
 import { loadNextOnPath } from "../../../scripts/lib/video/paths.js";
 import { captionMinMs } from "../../../scripts/lib/video/pacing.js";
-import { validateScript } from "../../../scripts/lib/video/scriptSchema.js";
+import { sceneScriptNames, validateScript } from "../../../scripts/lib/video/scriptSchema.js";
 import { estimateTimeline } from "../../../scripts/check-video-timings.js";
 import { tagOwnSiteLinks, withLandingPath } from "../../../scripts/lib/video/youtubeMetadata.js";
 import { resolveDescription } from "../../../scripts/youtube-upload.js";
@@ -54,10 +54,7 @@ const NO_TASK_PAGE = new Set([
 // It carries no call to action, "Next:" line or end card.
 const COURSE_VIDEOS = new Set(["course-h-618-3583", "course-k-618-3584", "course-r-618-3580", "course-y-618-3581"]);
 
-const sceneScripts = fs
-  .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
-  .map((file) => JSON.parse(fs.readFileSync(path.join(videosDir, file), "utf8")));
+const sceneScripts = sceneScriptNames(videosDir).map((name) => JSON.parse(fs.readFileSync(path.join(videosDir, `${name}.json`), "utf8")));
 
 function script(scenes) {
   return {

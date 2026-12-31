@@ -26,7 +26,7 @@ import fs from "fs";
 import path from "path";
 import { spawnSync } from "child_process";
 import { pathToFileURL } from "url";
-import { effectiveScaleFactor, validateScript } from "./lib/video/scriptSchema.js";
+import { effectiveScaleFactor, sceneScriptNames, validateScript } from "./lib/video/scriptSchema.js";
 import { fillScriptFromCells } from "./lib/video/workbookCells.js";
 import { expandEngagementSteps, needsPath } from "./lib/video/engagement.js";
 import { loadNextOnPath } from "./lib/video/paths.js";
@@ -180,12 +180,7 @@ export function estimateTimeline(script) {
 }
 
 function runStatic(names) {
-  const files = names.length
-    ? names
-    : fs
-        .readdirSync("videos")
-        .filter((n) => n.endsWith(".json") && !["publish.json", "scene-script.schema.json"].includes(n))
-        .map((n) => path.join("videos", n));
+  const files = names.length ? names : sceneScriptNames("videos").map((name) => path.join("videos", `${name}.json`));
   const failures = [];
   for (const file of files) {
     const script = fillScriptFromCells(validateScript(readJson(file)));

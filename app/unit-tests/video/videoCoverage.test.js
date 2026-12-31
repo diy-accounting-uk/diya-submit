@@ -15,6 +15,7 @@ import path from "node:path";
 import { describe, test, expect } from "vitest";
 import { loadCatalogFromRoot, isActivityListedInEnvironment } from "@app/services/productCatalog.js";
 import { VIDEO_COVERAGE_ALLOW_LIST } from "../../../scripts/lib/video/videoCoverageAllowList.js";
+import { sceneScriptNames } from "../../../scripts/lib/video/scriptSchema.js";
 
 const videosDir = path.resolve(process.cwd(), "videos");
 const repoRoot = process.cwd();
@@ -23,11 +24,7 @@ function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
-const sceneScripts = fs
-  .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
-  .map((file) => file.replace(/\.json$/, ""))
-  .map((name) => ({ name, script: readJson(path.join(videosDir, `${name}.json`)) }));
+const sceneScripts = sceneScriptNames(videosDir).map((name) => ({ name, script: readJson(path.join(videosDir, `${name}.json`)) }));
 
 const publishList = readJson(path.join(videosDir, "publish.json"));
 const publishById = new Map(publishList.videos.map((entry) => [entry.id, entry]));

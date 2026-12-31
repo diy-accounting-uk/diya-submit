@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, test, expect } from "vitest";
 import { headlineMoment } from "../../../scripts/lib/video/headlineMoment.js";
+import { sceneScriptNames } from "../../../scripts/lib/video/scriptSchema.js";
 
 const videosDir = path.resolve(process.cwd(), "videos");
 
@@ -27,11 +28,7 @@ function captionTextFor(step) {
 
 // timer-check.json is a local timing fixture for the overlay's timer pill and wait-compression
 // marker, not a published video, so it carries no headlines of its own.
-const scriptNames = fs
-  .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json"))
-  .map((file) => file.replace(/\.json$/, ""))
-  .filter((name) => !["publish", "proof", "timer-check"].includes(name));
+const scriptNames = sceneScriptNames(videosDir).filter((name) => name !== "timer-check");
 
 describe("every scene script's captioned steps", () => {
   test.each(scriptNames)("%s: every step with caption text carries a headline", (name) => {

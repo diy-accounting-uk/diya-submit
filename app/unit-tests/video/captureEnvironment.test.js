@@ -5,6 +5,7 @@
 
 import { describe, test, expect } from "vitest";
 import fs from "node:fs";
+import { sceneScriptNames } from "../../../scripts/lib/video/scriptSchema.js";
 import { resolveCaptureEnvironment, AUTO } from "../../../scripts/video-capture-environment.mjs";
 
 const MAIN = "refs/heads/main";
@@ -84,11 +85,7 @@ describe("video-capture.yml", () => {
   test("offers every scene script in videos/ as a script to record", () => {
     const inputs = workflow.slice(workflow.indexOf("      script:"), workflow.indexOf("      environment-name:"));
     const options = [...inputs.matchAll(/^ {10}- '([a-z0-9-]+)'$/gm)].map((match) => match[1]);
-    const scenes = fs
-      .readdirSync("videos")
-      .filter((file) => file.endsWith(".json") && !["publish.json", "proof.json"].includes(file) && !file.endsWith(".schema.json"))
-      .map((file) => file.replace(/\.json$/, ""));
-    expect(scenes.filter((scene) => !options.includes(scene))).toEqual([]);
+    expect(sceneScriptNames("videos").filter((scene) => !options.includes(scene))).toEqual([]);
   });
 
   test("has no workflow-level concurrency group, which could not read the scene script", () => {

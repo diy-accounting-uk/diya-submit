@@ -4,13 +4,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test, expect } from "vitest";
+import { sceneScriptNames } from "../../../scripts/lib/video/scriptSchema.js";
 
 const videosDir = path.resolve("videos");
-const scripts = fs
-  .readdirSync(videosDir)
-  .filter((name) => name.endsWith(".json") && !["publish.json", "proof.json"].includes(name))
-  .map((name) => ({ name, script: JSON.parse(fs.readFileSync(path.join(videosDir, name), "utf8")) }))
-  .filter(({ script }) => Array.isArray(script.scenes));
+const scripts = sceneScriptNames(videosDir).map((name) => ({
+  name,
+  script: JSON.parse(fs.readFileSync(path.join(videosDir, `${name}.json`), "utf8")),
+}));
 
 describe("text a scene script types", () => {
   test("never names a person by a role such as Director", () => {
