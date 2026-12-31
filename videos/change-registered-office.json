@@ -104,23 +104,33 @@
           "instruction": "Sign in first, then find Change Registered Office Address (Companies House) on the activities page."
         },
         {
-          "action": "click",
+          "action": "point",
           "target": {
             "role": "button",
             "name": "Change Registered Office Address (Companies House)"
           },
-          "expectsNavigation": true,
+          "dwellMs": 600,
           "caption": "Open Change Registered Office Address to find the company.",
           "headline": "Open the activity",
           "keyWord": "activity",
           "instruction": "Choose Change Registered Office Address (Companies House) on the activities page."
         },
         {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Change Registered Office Address (Companies House)"
+          },
+          "expectsNavigation": true
+        },
+        {
           "action": "await",
           "until": "#companyForm",
           "label": "Opening the company lookup form"
         },
-        { "action": "callToAction" },
+        {
+          "action": "callToAction"
+        },
         {
           "action": "type",
           "target": "#companyNumber",
@@ -200,9 +210,9 @@
         {
           "action": "click",
           "target": "#acceptOfficeStatement",
-          "caption": "Confirm the address is one the company can be reached at.",
-          "headline": "Confirm it's reachable",
-          "keyWord": "reachable"
+          "caption": "Post there must reach someone who acts for the company, with proof of delivery.",
+          "headline": "An appropriate address",
+          "keyWord": "appropriate"
         },
         {
           "action": "click",
@@ -210,7 +220,7 @@
           "caption": "Continue, to check it before anything is filed.",
           "headline": "Continue to the check",
           "keyWord": "Continue",
-          "instruction": "Tick the statement that the company can be reached at the address, then choose Continue."
+          "instruction": "Tick the statement that this is an appropriate address, then choose Continue."
         },
         {
           "action": "hold",
@@ -237,24 +247,46 @@
           "dwellMs": 400
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#submitFilingBtn",
-          "expectsNavigation": true,
+          "dwellMs": 600,
+          "caption": "Companies House asks for a sign-in and the company's authentication code.",
+          "headline": "Have the code ready",
+          "keyWord": "code",
+          "instruction": "Have your Companies House sign-in and the company's authentication code ready."
+        },
+        {
+          "action": "point",
+          "target": "#submitFilingBtn",
+          "dwellMs": 600,
           "caption": "File the change with Companies House.",
           "headline": "File the change",
-          "keyWord": "change"
+          "keyWord": "change",
+          "instruction": "Choose File with Companies House."
         },
+        {
+          "action": "click",
+          "target": "#submitFilingBtn",
+          "expectsNavigation": true
+        }
+      ]
+    },
+    {
+      "id": "companies-house",
+      "chapter": "Sign in to Companies House",
+      "still": true,
+      "steps": [
         {
           "action": "companiesHouseAuthorise",
-          "caption": "Sign in to Companies House and say yes once.",
-          "headline": "Grant Companies House access",
-          "keyWord": "Grant",
+          "label": "Going to Companies House",
+          "caption": "The authentication code shows who may file for the company.",
           "timeoutMs": 60000,
-          "instruction": "Choose File with Companies House, then sign in to Companies House and give permission."
+          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
         {
-          "action": "hold",
-          "ms": 500
+          "action": "await",
+          "until": "h1:has-text('Change registered office address')",
+          "label": "Coming back"
         }
       ]
     },
@@ -263,6 +295,13 @@
       "chapter": "The outcome",
       "still": true,
       "steps": [
+        {
+          "action": "caption",
+          "text": "Companies House answers in its own time, and the page waits for it.",
+          "headline": "Wait for the answer",
+          "keyWord": "Wait",
+          "instruction": "Wait while the page asks Companies House for its answer."
+        },
         {
           "action": "companiesHouseAskAgain",
           "until": "#startAgainBtn",
@@ -273,7 +312,9 @@
           "headline": "The filing outcome",
           "keyWord": "outcome"
         },
-        { "action": "nextVideo" },
+        {
+          "action": "nextVideo"
+        },
         {
           "action": "point",
           "target": "#filingResult",
@@ -303,8 +344,12 @@
           "keyWord": "record",
           "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
         },
-        { "action": "subscribeAsk" },
-        { "action": "endCard" }
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
       ]
     }
   ]

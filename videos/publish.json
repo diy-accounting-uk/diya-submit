@@ -4452,21 +4452,21 @@
         },
         {
           "scene": "company-lookup",
-          "step": 4,
+          "step": 5,
           "headline": "Enter the company number",
           "caption": "Type the company number.",
           "instruction": "Enter your company number."
         },
         {
           "scene": "company-lookup",
-          "step": 5,
+          "step": 6,
           "headline": "Look up the address",
           "caption": "This looks up the current address at Companies House.",
           "instruction": "Choose Look up current address."
         },
         {
           "scene": "company-lookup",
-          "step": 7,
+          "step": 8,
           "headline": "The address on file",
           "caption": "This is the address on file today.",
           "instruction": "Check the current registered office address on file."
@@ -4474,14 +4474,20 @@
         {
           "scene": "new-address",
           "headline": "The new address",
-          "caption": "Confirm the address is one the company can be reached at. Continue, to check it before anything is filed.",
-          "instruction": "Tick the statement that the company can be reached at the address, then choose Continue."
+          "caption": "Post there must reach someone who acts for the company, with proof of delivery. Continue, to check it before anything is filed.",
+          "instruction": "Tick the statement that this is an appropriate address, then choose Continue."
         },
         {
           "scene": "review",
           "headline": "Review",
-          "caption": "File the change with Companies House. Sign in to Companies House and say yes once.",
-          "instruction": "Choose File with Companies House, then sign in to Companies House and give permission."
+          "caption": "Companies House asks for a sign-in and the company's authentication code. File the change with Companies House.",
+          "instruction": "Choose File with Companies House."
+        },
+        {
+          "scene": "companies-house",
+          "headline": "Sign in to Companies House",
+          "caption": "The authentication code shows who may file for the company.",
+          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
         {
           "scene": "result",
@@ -4502,7 +4508,7 @@
       "videoFile": "target/videos/change-registered-email/change-registered-email.mp4",
       "captionFile": "target/videos/change-registered-email/change-registered-email.vtt",
       "title": "Change a registered email address, Companies House | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit files with Companies House and HMRC for 99p a month on Resident Ltd, with a free day pass to try the VAT side. This video shows changing a company's registered email address: check eligibility, enter the new address, review it, then file with Companies House. This is a sandbox preview, recorded against a local simulator, not a live filing. It ends on the filing result with its Companies House reference. Try the VAT side of the product now at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:06 Which company?\n00:32 The new address\n00:53 Review\n01:06 The outcome",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/change-registered-email\n\nDIY Accounting Submit files with Companies House and HMRC for 99p a month on Resident Ltd, with a free day pass to try the VAT side. This video shows changing a company's registered email address: check eligibility, enter the new address, review it, then file with Companies House. This is a real recording, filed with the Companies House sandbox, so no live company changed. It ends on the filing result with its Companies House reference. Try the VAT side of the product now at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:01 Sign in\n00:06 Which company?\n00:32 The new address\n00:53 Review\n01:06 The outcome",
       "localizations": {
         "no": {
           "title": "Endre registrert e-postadresse, Companies House | DIY Accounting Submit",
@@ -4537,101 +4543,66 @@
         {
           "scene": "company-lookup",
           "step": 0,
+          "headline": "Change a registered email",
+          "caption": "A company can change its registered email address with Companies House.",
+          "instruction": "Sign in first, then find Change Registered Email Address (Companies House) on the activities page."
+        },
+        {
+          "scene": "company-lookup",
+          "step": 1,
           "headline": "Open the activity",
           "caption": "Open Change Registered Email Address to find the company.",
-          "instruction": "Choose Change Registered Email Address (Companies House) on the activities page.",
-          "startSeconds": 6,
-          "thumb": "videos/change-registered-email/company-lookup-0-thumb.webp",
-          "full": "videos/change-registered-email/company-lookup-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 292,
-          "fullWidth": 1000,
-          "fullHeight": 610
-        },
-        {
-          "scene": "company-lookup",
-          "step": 3,
-          "headline": "Enter the company number",
-          "caption": "Type the company number.",
-          "instruction": "Enter your company number.",
-          "startSeconds": 15,
-          "thumb": "videos/change-registered-email/company-lookup-2-thumb.webp",
-          "full": "videos/change-registered-email/company-lookup-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 292,
-          "fullWidth": 1000,
-          "fullHeight": 610
-        },
-        {
-          "scene": "company-lookup",
-          "step": 4,
-          "headline": "Check eligibility first",
-          "caption": "This checks eligibility at Companies House.",
-          "instruction": "Choose Check eligibility.",
-          "startSeconds": 21,
-          "thumb": "videos/change-registered-email/company-lookup-3-thumb.webp",
-          "full": "videos/change-registered-email/company-lookup-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 376,
-          "fullWidth": 1000,
-          "fullHeight": 784
+          "instruction": "Choose Change Registered Email Address (Companies House) on the activities page."
         },
         {
           "scene": "company-lookup",
           "step": 5,
-          "headline": "Grant Companies House access",
-          "caption": "Sign in to Companies House and say yes once.",
-          "instruction": "Sign in to Companies House and give permission once.",
-          "startSeconds": 28,
-          "thumb": "videos/change-registered-email/company-lookup-4-thumb.webp",
-          "full": "videos/change-registered-email/company-lookup-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 312,
-          "fullWidth": 1000,
-          "fullHeight": 650
+          "headline": "Enter the company number",
+          "caption": "Type the company number.",
+          "instruction": "Enter your company number."
+        },
+        {
+          "scene": "company-lookup",
+          "step": 6,
+          "headline": "Have the code ready",
+          "caption": "Companies House asks for a sign-in and the company's authentication code.",
+          "instruction": "Have your Companies House sign-in and the company's authentication code ready."
+        },
+        {
+          "scene": "company-lookup",
+          "step": 7,
+          "headline": "Check eligibility first",
+          "caption": "This asks Companies House whether the company can change its email here.",
+          "instruction": "Choose Check eligibility."
+        },
+        {
+          "scene": "companies-house",
+          "headline": "Sign in to Companies House",
+          "caption": "The authentication code shows who may file for the company.",
+          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
         },
         {
           "scene": "new-email",
           "headline": "The new address",
-          "caption": "Confirm the company is likely to notice mail sent there. Review before anything is filed.",
-          "instruction": "Tick the statement that the company is likely to notice mail sent there, then choose Continue.",
-          "startSeconds": 36,
-          "thumb": "videos/change-registered-email/new-email-thumb.webp",
-          "full": "videos/change-registered-email/new-email.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 314,
-          "fullWidth": 1000,
-          "fullHeight": 654
+          "caption": "Confirm the company is likely to notice mail sent there. Continue, to check it before anything is filed.",
+          "instruction": "Tick the statement that the company is likely to notice mail sent there, then choose Continue."
         },
         {
           "scene": "review",
           "headline": "Review",
           "caption": "Nothing has gone to Companies House yet. File the change with Companies House.",
-          "instruction": "Read the review, then choose File with Companies House; nothing is filed before this.",
-          "startSeconds": 60,
-          "thumb": "videos/change-registered-email/review-thumb.webp",
-          "full": "videos/change-registered-email/review.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the review, then choose File with Companies House; nothing is filed before this."
         },
         {
           "scene": "result",
           "headline": "The outcome",
-          "caption": "Companies House settles on an outcome. The record shows the submission number, the status, the date and the change as submitted.",
-          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed.",
-          "startSeconds": 74,
-          "thumb": "videos/change-registered-email/result-thumb.webp",
-          "full": "videos/change-registered-email/result.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 488,
-          "fullWidth": 1000,
-          "fullHeight": 1018
+          "caption": "The Companies House sandbox gives its answer. No real company changes its email. The record shows the submission number, the status, the date and the change as submitted.",
+          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
         }
       ],
       "sourceRun": null,
-      "sourceArtifact": null
+      "sourceArtifact": null,
+      "awaitingRecording": true
     },
     {
       "id": "file-micro-entity-accounts",
