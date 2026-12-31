@@ -47,8 +47,12 @@
         {
           "action": "goto",
           "url": "https://diya-gl.co.uk/se.html",
-          "waitFor": "#new-book-btn",
-          "caption": "A practice run: this VAT return goes to a local simulator. It is not a live filing.",
+          "waitFor": "#new-book-btn"
+        },
+        {
+          "action": "caption",
+          "text": "A practice run: this VAT return goes to a local simulator. It is not a live filing.",
+          "holdMs": 1200,
           "headline": "A practice run, not live",
           "keyWord": "practice",
           "instruction": "Open diya-gl.co.uk and choose Sole trader with bank and VAT."
@@ -100,10 +104,10 @@
           "action": "fill",
           "target": "#new-book-year-end",
           "value": "2027-04-05",
-          "caption": "A sole trader's year ends on 5 April.",
+          "caption": "This book runs to 5 April, the end of the tax year.",
           "headline": "The year end",
           "keyWord": "year",
-          "instruction": "Enter the 5 April that ends the year."
+          "instruction": "Enter the last day of the year that your DIYA-GL book covers. The tax year ends on 5 April."
         },
         {
           "action": "click",
@@ -340,6 +344,13 @@
         {
           "action": "hold",
           "ms": 700
+        },
+        {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Purchases"
+          }
         }
       ],
       "viewport": {
@@ -368,11 +379,8 @@
           "instruction": "Choose Purchases."
         },
         {
-          "action": "click",
-          "target": {
-            "role": "button",
-            "name": "Purchases"
-          }
+          "action": "hold",
+          "ms": 300
         },
         {
           "action": "fill",
@@ -493,7 +501,7 @@
     },
     {
       "id": "vat-figures",
-      "chapter": "The VAT return, worked out",
+      "chapter": "From your entries to the return",
       "framePerCaption": true,
       "steps": [
         {
@@ -589,7 +597,7 @@
     },
     {
       "id": "handoff",
-      "chapter": "What filing costs",
+      "chapter": "Take the return to Submit",
       "steps": [
         {
           "action": "await",
@@ -785,17 +793,8 @@
         },
         {
           "action": "click",
-          "target": "#continueToFormLink"
-        },
-        {
-          "action": "await",
-          "until": "#handoffArrivalConnect",
-          "label": "Back on the VAT form",
-          "timeoutMs": 60000
-        },
-        {
-          "action": "hold",
-          "ms": 500
+          "target": "#continueToFormLink",
+          "waitFor": "#handoffArrivalConnect"
         }
       ]
     },
@@ -839,16 +838,12 @@
           "until": "#handoffArrival",
           "label": "Back on the VAT form",
           "timeoutMs": 60000
-        },
-        {
-          "action": "hold",
-          "ms": 500
         }
       ]
     },
     {
       "id": "form",
-      "chapter": "Check the nine boxes",
+      "chapter": "Check the return",
       "framePerCaption": true,
       "steps": [
         {
@@ -967,9 +962,6 @@
       "chapter": "Your receipt",
       "steps": [
         {
-          "action": "nextVideo"
-        },
-        {
           "action": "point",
           "target": "#filedPeriodItem",
           "scrollTo": "#receiptDisplay",
@@ -1008,14 +1000,41 @@
           "headlineBeside": true,
           "target": {
             "role": "heading",
-            "name": "Due date and help"
+            "name": "Pay by Direct Debit"
           },
           "scrollTo": {
             "role": "heading",
             "name": "Ways to pay"
           },
           "dwellMs": 600,
-          "caption": "HMRC collects this VAT by Direct Debit. Next quarter, add to the same book and file again.",
+          "caption": "With a Direct Debit, HMRC collects this VAT. Without one, pay HMRC by the due date.",
+          "headline": "Paying HMRC",
+          "keyWord": "Paying",
+          "instruction": "Keep the form bundle number, HMRC's reference for the return. Pay HMRC by the due date, unless HMRC collects your VAT by Direct Debit."
+        },
+        {
+          "action": "hold",
+          "ms": 1500
+        }
+      ]
+    },
+    {
+      "id": "next-quarter",
+      "chapter": "Next quarter",
+      "walkthrough": false,
+      "steps": [
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "point",
+          "headlineBeside": true,
+          "target": {
+            "role": "heading",
+            "name": "Due date and help"
+          },
+          "dwellMs": 600,
+          "caption": "Next quarter, add to the same book and file again.",
           "headline": "Next quarter",
           "keyWord": "Next"
         },

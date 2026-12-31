@@ -40938,7 +40938,7 @@ cy = '''Dechreuodd y terfynau ar gyfer y gyfradd is ar 1 Ebrill 2023, o fewn eic
 
 [strings."itsa-dashboard.making-tax-digital-for-income-tax-0f6412"]
 hash = "0f64121746c8"
-cy = '''Mae Troi Treth yn Ddigidol ar gyfer Treth Incwm yn rhoi cofnod parhaus yn lle’r Ffurflen Dreth Hunanasesiad flynyddol: mae pobl hunangyflogedig a landlordiaid yn anfon crynodeb o’u hincwm a’u treuliau i CThEF bob chwarter yn lle unwaith y flwyddyn. Rhagolwg (preview) yw hwn sy’n rhedeg yn erbyn amgylchedd prawf (sandbox) CThEF. Nid oes dim a anfonwch ohono yn cyrraedd CThEF fel ffeilio go iawn.'''
+cy = '''Mae Troi Treth yn Ddigidol ar gyfer Treth Incwm yn gofyn i bobl hunangyflogedig a landlordiaid anfon crynodeb o’u hincwm a’u treuliau i CThEF bob chwarter. Mae’r Ffurflen Dreth yn dal i fod yn ddyledus erbyn 31 Ionawr, a’r datganiad terfynol sy’n ei gwneud. Rhagolwg (preview) yw hwn sy’n rhedeg yn erbyn amgylchedd prawf (sandbox) CThEF. Nid oes dim a anfonwch ohono yn cyrraedd CThEF fel ffeilio go iawn.'''
 [strings."field.reference-boxes-and"]
 hash = "c44d818a815c"
 cy = '''Blychau {first} a {second}'''

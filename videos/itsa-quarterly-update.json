@@ -583,8 +583,8 @@
           "scrollTo": "#periodDetails .customer-copy-section",
           "target": "#periodDetails .customer-copy-section",
           "caption": "Below it, the income and expenses the simulator holds for the quarter.",
-          "headline": "The totals it holds",
-          "keyWord": "totals",
+          "headline": "The figures it holds",
+          "keyWord": "figures",
           "dwellMs": 600,
           "instruction": "Check the quarter's income and expenses in the record below its heading."
         },
