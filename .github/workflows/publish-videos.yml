@@ -2,7 +2,7 @@
 # Copyright (C) 2006-2026 DIY Accounting Limited
 
 # @capability OPS-226 Publish the videos from main when a video file changes
-# - **Use when:** a new recording, its frames or a videos page has merged to `main` and must reach the live site without a release.
+# - **Use when:** a new recording, its frames, a videos page or the guide's page has merged to `main` and must reach the live site without a release.
 # - **Does:** publish-videos.yml waits for a deploy.yml run on `main` to end, because a release carries the same list, then checks out `main` and runs scripts/publish-videos.mjs with the role and the GitHub environment of the release's own upload. On prod it then runs video-embed-check.js. A run by hand is a dry run until `dry-run` is cleared.
 # - **Run:** `gh workflow run publish-videos.yml -f environment-name=prod`; `gh workflow run publish-videos.yml -f environment-name=prod -f dry-run=false`
 # - **Entry:** `.github/workflows/publish-videos.yml`
@@ -33,6 +33,7 @@ on:
       - 'web/public/cy/videos-ch.html'
       - 'web/public/cy/videos-hmrc-itsa.html'
       - 'web/public/cy/videos-hmrc-vat.html'
+      - 'web/public/guide.html'
       - 'web/public/go/index.html'
       - 'web/public/watch/index.html'
   workflow_dispatch:

@@ -3,7 +3,7 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 // @capability OPS-225 Publish the videos to the live site without a release
-// - **Use when:** `videos/publish.json` names a new recording, or a video's frames or a videos page changed, and the live site must show it without a release.
+// - **Use when:** `videos/publish.json` names a new recording, or a video's frames, a videos page or the guide's page changed, and the live site must show it without a release.
 // - **Does:** publish-videos.mjs renders the pages of the web root as a release does, and uploads the files that a change of videos reaches (the closed list in videoSiteFiles.mjs) to the bucket of the live deployment. It uploads a file only when the live copy differs, invalidates only what it uploaded, deletes nothing, and reads the live list back. It refuses when the two copies of the list differ, when a published video has no id, or no frames while none is awaited, when the go or the watch page is not built from the list, when the list loses more than three published videos (`--allow-removals` lets it), when a page is new to the live site, or when a page that it uploads needs a script, a stylesheet or a picture that differs on the live site. publish-videos.yml runs it on a push to `main` that changes a video file, after a release in progress has ended.
 // - **Run:** `node scripts/publish-videos.mjs --environment <ci|prod> [--dry-run]`; `node scripts/publish-videos.mjs --environment prod --dry-run --live-folder <folder>`; `gh workflow run publish-videos.yml`
 // - **Entry:** `scripts/publish-videos.mjs:publishVideos`; `.github/workflows/publish-videos.yml`

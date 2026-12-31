@@ -72,6 +72,7 @@ describe("the files of a run", () => {
     git("remote", "add", "origin", path.join(directory, "remote"));
     write("videos/publish.json", "{}");
     write("web/public/guide.html", "guide");
+    write("web/public/vat-return-from-a-spreadsheet.html", "page");
     write("web/public/videos/publish.json", "{}");
     commit("start");
     git("push", "--quiet", "origin", "main");
@@ -107,26 +108,30 @@ describe("the files of a run", () => {
     expect(git("branch", "--show-current").trim()).toBe("main");
   });
 
-  test("keep each video that changes files of the videos alone, and hold one that changes a page", () => {
+  test("keep each video that changes files of the videos alone, the guide with them, and hold one that changes another page", () => {
     const build = ({ script }) => {
       write("web/public/videos/publish.json", `${read("web/public/videos/publish.json")} ${script}`);
       write(`web/public/videos/${script}/a.webp`, "frame");
       if (script === "guided") write("web/public/guide.html", "new guide");
+      if (script === "paged") write("web/public/vat-return-from-a-spreadsheet.html", "new page");
       if (script === "broken") throw new Error("the picture is blank");
     };
     const log = [];
-    const videos = ["tokens", "guided", "broken", "tour"].map((script) => ({ script }));
+    const videos = ["tokens", "guided", "paged", "broken", "tour"].map((script) => ({ script }));
     expect(buildVideos(videos, { git, build, log: (line) => log.push(line) })).toEqual({
-      scripts: ["tokens", "tour"],
+      scripts: ["tokens", "guided", "tour"],
       held: [
-        { script: "guided", files: ["web/public/guide.html"] },
+        { script: "paged", files: ["web/public/vat-return-from-a-spreadsheet.html"] },
         { script: "broken", files: [] },
       ],
     });
     expect(log).toEqual(["broken: the picture is blank"]);
-    expect(read("web/public/videos/publish.json")).toBe("{} tokens tour");
-    expect(read("web/public/guide.html")).toBe("guide");
+    expect(read("web/public/videos/publish.json")).toBe("{} tokens guided tour");
+    expect(read("web/public/guide.html")).toBe("new guide");
+    expect(read("web/public/vat-return-from-a-spreadsheet.html")).toBe("page");
     expect(changedFiles({ git }).sort()).toEqual([
+      "web/public/guide.html",
+      "web/public/videos/guided/a.webp",
       "web/public/videos/publish.json",
       "web/public/videos/tokens/a.webp",
       "web/public/videos/tour/a.webp",

@@ -9,7 +9,7 @@
 // pages that copy them. It leaves the files in the working tree, for scripts/github-api-commit.sh.
 //
 // The branch takes files of the videos and no other (isVideoSourceFile). A video whose recording changes
-// another file, such as the guide's page, is held, and so is one whose build fails: its files go back to what
+// another file, such as another page of the site, is held, and so is one whose build fails: its files go back to what
 // they were, the notice names it with those files, and the run ends red. The other videos go on the branch.
 //
 // Usage: node scripts/lib/video/youtubeRecord.mjs

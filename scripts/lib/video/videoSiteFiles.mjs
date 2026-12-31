@@ -21,10 +21,12 @@ export const VIDEO_PAGES = [
   "videos-hmrc-vat.html",
 ];
 export const SHORT_LINK_PAGES = ["go/index.html", "watch/index.html"];
+// The guide shows the frames of its videos with their sizes, so a new recording changes it.
+export const GUIDE_PAGE = "guide.html";
 export const VIDEO_FILES_DIRECTORY = "videos/";
 
-/** Every page of the list: the videos pages with their Welsh pages, and the pages that lead from a video's address. */
-export const VIDEO_SITE_PAGES = [...VIDEO_PAGES, ...VIDEO_PAGES.map((page) => `cy/${page}`), ...SHORT_LINK_PAGES];
+/** Every page of the list: the videos pages with their Welsh pages, the guide, and the pages that lead from a video's address. */
+export const VIDEO_SITE_PAGES = [...VIDEO_PAGES, ...VIDEO_PAGES.map((page) => `cy/${page}`), GUIDE_PAGE, ...SHORT_LINK_PAGES];
 
 const CONTENT_TYPES = {
   ".html": "text/html",
@@ -40,7 +42,7 @@ export function isVideoSiteFile(path) {
   return path.startsWith(VIDEO_FILES_DIRECTORY) && extname(path) !== ".html" && extname(path) in CONTENT_TYPES;
 }
 
-const WEB_ROOT = "web/public/";
+export const WEB_ROOT = "web/public/";
 
 /** Whether a path from the repository's root is a file of the videos: one of the closed list, or a video's own source. */
 export function isVideoSourceFile(path) {

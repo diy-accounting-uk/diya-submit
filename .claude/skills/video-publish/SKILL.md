@@ -247,8 +247,8 @@ Each job prints one notice, `youtube-queue`, with a line of JSON. For each item 
 run goes on from there. `stopped` says `reserve` (the next item does not fit the day), `uploads` or
 `quotaExceeded`. An error is a code and stays with its item.
 
-A video whose recording changes a file that is no file of the videos, most often a video whose pictures
-`guide.html` shows, is **held**: its files stay off the branch, the notice names it with those files, and the
+A video whose recording changes a file that is no file of the videos, such as a page other than `guide.html`
+that shows its pictures, is **held**: its files stay off the branch, the notice names it with those files, and the
 run is red. The upload is done, so put its id, chapters, frames and pages on a branch by hand (Step 5).
 
 `videos/proof.json` is a rehearsal of the whole way: an item with `"proof": true` goes up private, and no page,
