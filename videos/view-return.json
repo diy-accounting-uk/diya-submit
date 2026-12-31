@@ -54,10 +54,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "You can look up a VAT return you already sent HMRC.",
-          "headline": "See a submitted return",
-          "keyWord": "submitted"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -167,11 +164,19 @@
       "still": true,
       "steps": [
         {
+          "action": "caption",
+          "text": "You can look up a VAT return you already sent HMRC.",
+          "headline": "See a submitted return",
+          "keyWord": "submitted",
+          "instruction": "Start on the Activities page, signed in and with a day pass."
+        },
+        {
           "action": "click",
           "target": "button:has-text('VAT Obligations (HMRC)')",
           "caption": "First ask HMRC which periods it holds.",
           "headline": "Ask which periods",
-          "keyWord": "periods"
+          "keyWord": "periods",
+          "instruction": "Choose VAT Obligations (HMRC)."
         },
         {
           "action": "await",
@@ -185,7 +190,8 @@
           "clear": true,
           "caption": "Type the VAT registration number.",
           "headline": "Enter your VAT number",
-          "keyWord": "number"
+          "keyWord": "number",
+          "instruction": "Enter your VAT registration number."
         },
         {
           "action": "fill",
@@ -194,7 +200,7 @@
           "caption": "Then the stretch of time to look at.",
           "headline": "Choose the start date",
           "keyWord": "start",
-          "instruction": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds."
+          "instruction": "Enter a From date and a To date."
         },
         {
           "action": "fill",

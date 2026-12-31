@@ -50,14 +50,7 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "A physical pass is a code you can print on a t-shirt, mug or sticker.",
-          "headline": "Give away a physical pass",
-          "keyWord": "pass"
-        },
-        {
-          "action": "caption",
-          "text": "See the full sign-in walkthrough in our sign-in video.",
-          "holdMs": 1200,
+          "caption": "See the full sign-in walkthrough in our sign-in video.",
           "headline": "Sign in, faster",
           "keyWord": "faster"
         },
@@ -136,35 +129,49 @@
       "steps": [
         { "action": "callToAction" },
         {
+          "action": "point",
+          "target": {
+            "role": "button",
+            "name": "Generate Physical Pass"
+          },
+          "dwellMs": 600,
+          "caption": "A physical pass is a code you can print on a t-shirt, mug or sticker.",
+          "headline": "Give away a physical pass",
+          "keyWord": "pass",
+          "instruction": "Choose Generate Physical Pass on the Activities page."
+        },
+        {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Generate Physical Pass"
           },
           "expectsNavigation": true,
-          "waitFor": "#generatePassBtn:not([disabled])",
-          "caption": "It uses 10 tokens. The pass has no expiry date and works for one scan.",
-          "headline": "Open Generate Physical Pass",
-          "keyWord": "Generate"
+          "waitFor": "#generatePassBtn:not([disabled])"
         },
         {
           "action": "await",
           "until": "#generatePassBtn:not([disabled])",
-          "label": "Loading the token balance"
+          "label": "Loading the token balance",
+          "caption": "Generate pass uses 10 tokens. The pass has no expiry date and works for one scan.",
+          "headline": "10 tokens a pass",
+          "keyWord": "10",
+          "instruction": "Read how many tokens the pass uses."
         },
         {
           "action": "click",
           "target": "#generatePassBtn",
           "expectsNavigation": true,
-          "waitFor": "#generatedPassesList [data-pass-code]",
-          "caption": "The new pass opens on Bundles, under My generated passes.",
-          "headline": "Generate the pass",
-          "keyWord": "Generate"
+          "waitFor": "#generatedPassesList [data-pass-code]"
         },
         {
           "action": "await",
           "until": "#generatedPassesList [data-pass-code]",
-          "label": "Generating the pass"
+          "label": "Generating the pass",
+          "caption": "The new pass is on Bundles, under My generated passes.",
+          "headline": "Find the new pass",
+          "keyWord": "pass",
+          "instruction": "Choose Generate pass."
         },
         {
           "action": "point",
@@ -173,7 +180,7 @@
           "headline": "Ready to print",
           "keyWord": "print",
           "dwellMs": 500,
-          "instruction": "Choose Generate Physical Pass, then Generate pass, then read the pass code to print or engrave."
+          "instruction": "Read the pass code to print or engrave."
         },
         {
           "action": "hold",

@@ -88,15 +88,15 @@
             "name": "Bundles"
           },
           "expectsNavigation": true,
-          "waitFor": "#catalogBundles .service-item",
-          "caption": "A subscription runs until you cancel it. Resident VAT is £9.99 a year or £0.99 a month.",
-          "headline": "Subscription bundles",
-          "keyWord": "Subscription"
+          "waitFor": "#catalogBundles .service-item"
         },
         {
           "action": "await",
           "until": "#catalogBundles .service-item",
-          "label": "Loading the bundle catalogue"
+          "label": "Loading the bundle catalogue",
+          "caption": "A subscription runs until you cancel it. Resident VAT is £9.99 a year or £0.99 a month.",
+          "headline": "Subscription bundles",
+          "keyWord": "Subscription"
         },
         {
           "action": "scroll",

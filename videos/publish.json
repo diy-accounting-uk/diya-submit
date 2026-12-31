@@ -205,7 +205,7 @@
         {
           "scene": "results",
           "headline": "The answer",
-          "caption": "With access granted, HMRC answers straight away. Here are your periods. HMRC asks again before a return is sent.",
+          "caption": "With access granted, the answer comes back. Here it is HMRC's test service that answers. The periods are examples, from 2017. HMRC asks for access again before you send a return.",
           "instruction": "Read the obligations table that HMRC returns straight away; HMRC asks again before a return is sent.",
           "startSeconds": 27,
           "thumb": "videos/hmrc-authorise/results-thumb.webp",
@@ -1332,9 +1332,31 @@
       "walkthrough": [
         {
           "scene": "obligations-form",
-          "headline": "Ask HMRC",
-          "caption": "Type the VAT registration number. Then the stretch of time to look at.",
-          "instruction": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds."
+          "step": 0,
+          "headline": "See a submitted return",
+          "caption": "You can look up a VAT return you already sent HMRC.",
+          "instruction": "Start on the Activities page, signed in and with a day pass."
+        },
+        {
+          "scene": "obligations-form",
+          "step": 1,
+          "headline": "Ask which periods",
+          "caption": "First ask HMRC which periods it holds.",
+          "instruction": "Choose VAT Obligations (HMRC)."
+        },
+        {
+          "scene": "obligations-form",
+          "step": 3,
+          "headline": "Enter your VAT number",
+          "caption": "Type the VAT registration number.",
+          "instruction": "Enter your VAT registration number."
+        },
+        {
+          "scene": "obligations-form",
+          "step": 4,
+          "headline": "Choose the start date",
+          "caption": "Then the stretch of time to look at.",
+          "instruction": "Enter a From date and a To date."
         },
         {
           "scene": "results",
@@ -4897,18 +4919,34 @@
       "walkthrough": [
         {
           "scene": "generate",
-          "headline": "Generate the pass",
-          "caption": "The new pass opens on Bundles, under My generated passes. This is the code. Designs to print opens the artwork for a t-shirt, mug or sticker.",
-          "instruction": "Choose Generate Physical Pass, then Generate pass, then read the pass code to print or engrave.",
-          "startSeconds": 34,
-          "thumb": "videos/generate-pass-physical/generate-thumb.webp",
-          "full": "videos/generate-pass-physical/generate.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "step": 1,
+          "headline": "Give away a physical pass",
+          "caption": "A physical pass is a code you can print on a t-shirt, mug or sticker.",
+          "instruction": "Choose Generate Physical Pass on the Activities page."
+        },
+        {
+          "scene": "generate",
+          "step": 3,
+          "headline": "10 tokens a pass",
+          "caption": "Generate pass uses 10 tokens. The pass has no expiry date and works for one scan.",
+          "instruction": "Read how many tokens the pass uses."
+        },
+        {
+          "scene": "generate",
+          "step": 5,
+          "headline": "Find the new pass",
+          "caption": "The new pass is on Bundles, under My generated passes.",
+          "instruction": "Choose Generate pass."
+        },
+        {
+          "scene": "generate",
+          "step": 6,
+          "headline": "Ready to print",
+          "caption": "This is the code. Designs to print opens the artwork for a t-shirt, mug or sticker.",
+          "instruction": "Read the pass code to print or engrave."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "company-lookup",
@@ -5344,100 +5382,59 @@
         {
           "scene": "company-lookup",
           "step": 0,
-          "headline": "Open the activity",
-          "caption": "Open Change Registered Office Address to find the company.",
-          "instruction": "Choose Change Registered Office Address (Companies House) on the activities page.",
-          "startSeconds": 7,
-          "thumb": "videos/change-registered-office/company-lookup-0-thumb.webp",
-          "full": "videos/change-registered-office/company-lookup-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 292,
-          "fullWidth": 1000,
-          "fullHeight": 610
+          "headline": "Change a registered office",
+          "caption": "A company can change its registered office address with Companies House.",
+          "instruction": "Sign in first, then find Change Registered Office Address (Companies House) on the activities page."
         },
         {
           "scene": "company-lookup",
-          "step": 3,
-          "headline": "Enter the company number",
-          "caption": "Type the company number.",
-          "instruction": "Enter your company number.",
-          "startSeconds": 16,
-          "thumb": "videos/change-registered-office/company-lookup-2-thumb.webp",
-          "full": "videos/change-registered-office/company-lookup-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 292,
-          "fullWidth": 1000,
-          "fullHeight": 610
+          "step": 1,
+          "headline": "Open the activity",
+          "caption": "Open Change Registered Office Address to find the company.",
+          "instruction": "Choose Change Registered Office Address (Companies House) on the activities page."
         },
         {
           "scene": "company-lookup",
           "step": 4,
-          "headline": "Look up the address",
-          "caption": "This looks up the current address at Companies House.",
-          "instruction": "Choose Look up current address.",
-          "startSeconds": 22,
-          "thumb": "videos/change-registered-office/company-lookup-3-thumb.webp",
-          "full": "videos/change-registered-office/company-lookup-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Enter the company number",
+          "caption": "Type the company number.",
+          "instruction": "Enter your company number."
         },
         {
           "scene": "company-lookup",
-          "step": 6,
+          "step": 5,
+          "headline": "Look up the address",
+          "caption": "This looks up the current address at Companies House.",
+          "instruction": "Choose Look up current address."
+        },
+        {
+          "scene": "company-lookup",
+          "step": 7,
           "headline": "The address on file",
           "caption": "This is the address on file today.",
-          "instruction": "Check the current registered office address on file.",
-          "startSeconds": 30,
-          "thumb": "videos/change-registered-office/company-lookup-5-thumb.webp",
-          "full": "videos/change-registered-office/company-lookup-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check the current registered office address on file."
         },
         {
           "scene": "new-address",
           "headline": "The new address",
-          "caption": "Confirm the address is one the company can be reached at. Review before anything is filed.",
-          "instruction": "Tick the statement that the company can be reached at the address, then choose Continue.",
-          "startSeconds": 37,
-          "thumb": "videos/change-registered-office/new-address-thumb.webp",
-          "full": "videos/change-registered-office/new-address.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 348,
-          "fullWidth": 1000,
-          "fullHeight": 726
+          "caption": "Confirm the address is one the company can be reached at. Continue, to check it before anything is filed.",
+          "instruction": "Tick the statement that the company can be reached at the address, then choose Continue."
         },
         {
           "scene": "review",
           "headline": "Review",
           "caption": "File the change with Companies House. Sign in to Companies House and say yes once.",
-          "instruction": "Choose File with Companies House, then sign in to Companies House and give permission.",
-          "startSeconds": 68,
-          "thumb": "videos/change-registered-office/review-thumb.webp",
-          "full": "videos/change-registered-office/review.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose File with Companies House, then sign in to Companies House and give permission."
         },
         {
           "scene": "result",
           "headline": "The outcome",
-          "caption": "Companies House settles on an outcome. The record shows the submission number, the status, the date and the change as submitted.",
-          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed.",
-          "startSeconds": 91,
-          "thumb": "videos/change-registered-office/result-thumb.webp",
-          "full": "videos/change-registered-office/result.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 514,
-          "fullWidth": 1000,
-          "fullHeight": 1070
+          "caption": "The Companies House sandbox gives its answer. No real company changes its address. The record shows the submission number, the status, the date and the change as submitted.",
+          "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
         }
       ],
-      "videoId": "1dLr2i1tzUk"
+      "videoId": "1dLr2i1tzUk",
+      "awaitingRecording": true
     },
     {
       "id": "change-registered-email",
@@ -10738,7 +10735,7 @@
       "walkthrough": [
         {
           "scene": "in-year-estimate",
-          "step": 0,
+          "step": 1,
           "headline": "Check anytime",
           "caption": "Check what the year owes at any point, not just at the end.",
           "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
@@ -10746,55 +10743,62 @@
         {
           "scene": "in-year-estimate",
           "step": 2,
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
+        },
+        {
+          "scene": "in-year-estimate",
+          "step": 4,
           "headline": "Your NI number",
           "caption": "Your National Insurance number.",
           "instruction": "Enter your National Insurance number."
         },
         {
           "scene": "in-year-estimate",
-          "step": 4,
+          "step": 6,
           "headline": "An in-year estimate",
           "caption": "An in-year estimate, not the calculation a final declaration confirms.",
           "instruction": "Choose In-year estimate in the Calculation type list."
         },
         {
           "scene": "in-year-estimate",
-          "step": 5,
+          "step": 7,
           "headline": "Calculate now",
           "caption": "Ask HMRC to calculate now.",
           "instruction": "Choose Calculate to ask HMRC to work out the figure now."
         },
         {
           "scene": "in-year-estimate",
-          "step": 9,
+          "step": 11,
           "headline": "HMRC's disclaimer first",
           "caption": "HMRC shows this disclaimer before any figure.",
           "instruction": "Read the disclaimer that HMRC shows before the figures."
         },
         {
           "scene": "in-year-estimate",
-          "step": 10,
+          "step": 12,
           "headline": "Still an estimate",
           "caption": "It is an estimate, and it can still change.",
           "instruction": "Read the disclaimer: the figure is an estimate and can still change."
         },
         {
           "scene": "in-year-estimate",
-          "step": 11,
+          "step": 13,
           "headline": "What it owes so far",
           "caption": "What the year owes so far goes here. This figure is HMRC's sample.",
           "instruction": "Read Total Income Tax and National Insurance due so far."
         },
         {
           "scene": "in-year-estimate",
-          "step": 12,
+          "step": 14,
           "headline": "The estimate as made",
           "caption": "This is the estimate as HMRC made it: the calculation ID, its status and the date.",
           "instruction": "Read the record for the calculation ID, its status and the date."
         },
         {
           "scene": "in-year-estimate",
-          "step": 14,
+          "step": 16,
           "headline": "What is due so far",
           "caption": "What is due and how it is made up, as calculated so far.",
           "instruction": "Read the amounts due and how they are made up in the record."

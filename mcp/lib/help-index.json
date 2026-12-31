@@ -60,9 +60,9 @@
       "source": "Submit guide",
       "title": "View a submitted VAT return, Making Tax Digital, HMRC",
       "section": "VAT",
-      "summary": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds. Read the obligations table and find the period you need. Choose Activities to go back to the list of what you can do.",
+      "summary": "Start on the Activities page, signed in and with a day pass. Choose VAT Obligations (HMRC). Enter your VAT registration number. Enter a From date and a To date. Read the obligations table and find the period you need.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-return",
-      "text": "VAT Ask HMRC The periods on file Back to ask again Ask HMRC again Same number, asked again No sign-in needed Each period's status Back to view a return Open View VAT Return Same number, to view Choose the period Same access covers this The return comes back Read all nine boxes Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds. Read the obligations table and find the period you need. Choose Activities to go back to the list of what you can do. Choose VAT Obligations (HMRC) to ask HMRC again. Enter the same VAT registration number. Choose Retrieve obligations; HMRC does not ask you to sign in again. Read the due date and the status of each period in the obligations table. Choose Activities to go back to the list of what you can do. Choose View VAT Return (HMRC). Enter the same VAT registration number. Enter the Period start and Period end of the return you want to read. Choose View return; the permission you gave already covers it. Wait for HMRC to send back the return it holds. Read all nine boxes as you submitted them."
+      "text": "VAT See a submitted return Ask which periods Enter your VAT number Choose the start date The periods on file Back to ask again Ask HMRC again Same number, asked again No sign-in needed Each period's status Back to view a return Open View VAT Return Same number, to view Choose the period Same access covers this The return comes back Read all nine boxes Start on the Activities page, signed in and with a day pass. Choose VAT Obligations (HMRC). Enter your VAT registration number. Enter a From date and a To date. Read the obligations table and find the period you need. Choose Activities to go back to the list of what you can do. Choose VAT Obligations (HMRC) to ask HMRC again. Enter the same VAT registration number. Choose Retrieve obligations; HMRC does not ask you to sign in again. Read the due date and the status of each period in the obligations table. Choose Activities to go back to the list of what you can do. Choose View VAT Return (HMRC). Enter the same VAT registration number. Enter the Period start and Period end of the return you want to read. Choose View return; the permission you gave already covers it. Wait for HMRC to send back the return it holds. Read all nine boxes as you submitted them."
     },
     {
       "source": "Submit guide",
@@ -108,9 +108,9 @@
       "source": "Submit guide",
       "title": "Change a registered office address, Companies House AD01",
       "section": "Companies House",
-      "summary": "Choose Change Registered Office Address (Companies House) on the activities page. Enter your company number. Choose Look up current address. Check the current registered office address on file.",
+      "summary": "Sign in first, then find Change Registered Office Address (Companies House) on the activities page. Choose Change Registered Office Address (Companies House) on the activities page. Enter your company number.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#change-registered-office",
-      "text": "Companies House Open the activity Enter the company number Look up the address The address on file The new address Review The outcome Choose Change Registered Office Address (Companies House) on the activities page. Enter your company number. Choose Look up current address. Check the current registered office address on file. Tick the statement that the company can be reached at the address, then choose Continue. Choose File with Companies House, then sign in to Companies House and give permission. Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
+      "text": "Companies House Change a registered office Open the activity Enter the company number Look up the address The address on file The new address Review The outcome Sign in first, then find Change Registered Office Address (Companies House) on the activities page. Choose Change Registered Office Address (Companies House) on the activities page. Enter your company number. Choose Look up current address. Check the current registered office address on file. Tick the statement that the company can be reached at the address, then choose Continue. Choose File with Companies House, then sign in to Companies House and give permission. Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
     },
     {
       "source": "Submit guide",
@@ -260,9 +260,9 @@
       "source": "Submit guide",
       "title": "Print a physical pass to give away",
       "section": "Passes",
-      "summary": "Choose Generate Physical Pass, then Generate pass, then read the pass code to print or engrave.",
+      "summary": "Choose Generate Physical Pass on the Activities page. Read how many tokens the pass uses. Choose Generate pass. Read the pass code to print or engrave.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#generate-pass-physical",
-      "text": "Passes Generate the pass Choose Generate Physical Pass, then Generate pass, then read the pass code to print or engrave."
+      "text": "Passes Give away a physical pass 10 tokens a pass Find the new pass Ready to print Choose Generate Physical Pass on the Activities page. Read how many tokens the pass uses. Choose Generate pass. Read the pass code to print or engrave."
     },
     {
       "source": "Submit guide",

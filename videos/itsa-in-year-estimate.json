@@ -49,10 +49,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "point",
@@ -131,11 +128,21 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxCalculation.html",
-          "waitFor": "#itsaCalculationTriggerForm",
-          "caption": "Check what the year owes at any point, not just at the end.",
+          "waitFor": "#itsaCalculationTriggerForm"
+        },
+        {
+          "action": "caption",
+          "text": "Check what the year owes at any point, not just at the end.",
           "headline": "Check anytime",
           "keyWord": "anytime",
           "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
+        },
+        {
+          "action": "caption",
+          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "keyWord": "sandbox",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         { "action": "callToAction" },
         {

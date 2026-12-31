@@ -49,10 +49,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "A company can change its registered office address with Companies House.",
-          "headline": "Change a registered office",
-          "keyWord": "office"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -99,6 +96,13 @@
       "chapter": "Which company?",
       "still": true,
       "steps": [
+        {
+          "action": "caption",
+          "text": "A company can change its registered office address with Companies House.",
+          "headline": "Change a registered office",
+          "keyWord": "office",
+          "instruction": "Sign in first, then find Change Registered Office Address (Companies House) on the activities page."
+        },
         {
           "action": "click",
           "target": {
@@ -203,9 +207,9 @@
         {
           "action": "click",
           "target": "#continueBtn",
-          "caption": "Review before anything is filed.",
-          "headline": "Review before filing",
-          "keyWord": "Review",
+          "caption": "Continue, to check it before anything is filed.",
+          "headline": "Continue to the check",
+          "keyWord": "Continue",
           "instruction": "Tick the statement that the company can be reached at the address, then choose Continue."
         },
         {
