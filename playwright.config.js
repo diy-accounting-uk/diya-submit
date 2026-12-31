@@ -455,8 +455,7 @@ export default defineConfig({
       name: "browser-tests",
       testDir: "web/browser-tests",
       // CI and the cloud workers set PW_BROWSER_WORKERS to run more tests at once, with --workers because Playwright
-      // caps a run at half the CPUs. PW_VIDEO, PW_TRACE and PW_SCREENSHOT take a Playwright mode, such as
-      // retain-on-failure, in place of a recording of every test.
+      // caps a run at half the CPUs.
       workers: Number(process.env.PW_BROWSER_WORKERS || 1),
       outputDir: "./target/browser-test-results/",
       use: {
@@ -465,9 +464,6 @@ export default defineConfig({
         locale: "en-GB",
         timezoneId: "Europe/London",
         launchOptions: { env: { ...process.env, LANG: "en_GB.UTF-8" } },
-        ...(process.env.PW_VIDEO ? { video: process.env.PW_VIDEO } : {}),
-        ...(process.env.PW_TRACE && !process.env.TEST_AUTH_PASSWORD ? { trace: process.env.PW_TRACE } : {}),
-        ...(process.env.PW_SCREENSHOT ? { screenshot: process.env.PW_SCREENSHOT } : {}),
       },
     },
   ],
@@ -486,22 +482,23 @@ export default defineConfig({
     // — anyone can send this user agent — see ../diya-private/security/RUNBOOK_INFORMATION_SECURITY.md section 7.5.
     userAgent:
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 DIYAccountingProbe/1",
-    // Save a video for every test
+    // CI uploads what a run keeps, and a passed test's files are nearly all of it, so a failed test alone keeps its
+    // video, trace and pictures. PW_VIDEO, PW_TRACE and PW_SCREENSHOT each take a Playwright mode, such as "on",
+    // for a run that needs the files of a passed test.
     video: {
-      mode: "on", // 'on', 'retain-on-failure', or 'off'
+      mode: process.env.PW_VIDEO || "retain-on-failure-and-retries",
       size: { width: 1280, height: 1446 }, // (optional)
       // Playwright always uses .webm for video
     },
     // Match viewport to video size so screenshots and recordings align
     viewport: { width: 1280, height: 1446 },
-    // Screenshot options
-    screenshot: "on",
+    screenshot: process.env.PW_SCREENSHOT || "only-on-failure",
     // Screenshots are png by default, but jpeg is also possible
     // To get jpeg: page.screenshot({ type: 'jpeg' }) in test code
 
     // Enable detailed logging
     // A trace holds every filled value, and CI uploads it
-    trace: process.env.TEST_AUTH_PASSWORD ? "off" : "on",
+    trace: process.env.TEST_AUTH_PASSWORD ? "off" : process.env.PW_TRACE || "retain-on-failure-and-retries",
 
     // Anti-detection flags for headless Chrome in CI Docker environments.
     // Stripe's checkout SPA may detect automated browsers and silently block payment

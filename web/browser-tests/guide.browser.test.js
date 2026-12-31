@@ -137,12 +137,12 @@ test.describe("guide.html", () => {
   test("a screenshot opens full size in the lightbox and Escape closes it", async ({ page }) => {
     await serveRealSite(page);
     await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
-    const journey = page.locator("details.guide-journey#view-return");
+    const journey = page.locator("details.guide-journey#view-obligations");
     await journey.locator("summary").click();
     await journey.locator(".guide-thumb").first().click();
     const lightbox = page.locator("#lightbox");
     await expect(lightbox).toHaveClass(/active/);
-    await expect(page.locator("#lightbox-image")).toHaveAttribute("src", /videos\/view-return\/.*\.webp$/);
+    await expect(page.locator("#lightbox-image")).toHaveAttribute("src", /videos\/view-obligations\/.*\.webp$/);
     await page.keyboard.press("Escape");
     await expect(lightbox).not.toHaveClass(/active/);
   });
@@ -156,7 +156,7 @@ test.describe("guide.html", () => {
   test("the lightbox is a labelled dialog that takes focus, keeps it, and returns it on close", async ({ page }) => {
     await serveRealSite(page);
     await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
-    const journey = page.locator("details.guide-journey#view-return");
+    const journey = page.locator("details.guide-journey#view-obligations");
     await journey.locator("summary").click();
     const thumb = journey.locator(".guide-thumb").first();
     await thumb.focus();
@@ -214,7 +214,7 @@ test.describe("guide.html", () => {
     await expect(page.locator("details.guide-journey").first()).toBeVisible();
     expect(pictureRequests.length).toBeLessThan(20);
 
-    const journey = page.locator("details.guide-journey#view-return");
+    const journey = page.locator("details.guide-journey#view-obligations");
     await expect(journey.locator(".guide-thumb img[src]")).toHaveCount(0);
     await journey.locator("summary").click();
     const first = journey.locator(".guide-thumb img").first();
@@ -235,7 +235,7 @@ test.describe("guide.html", () => {
   test("the lightbox moves through a journey's frames with buttons and arrow keys and closes with its button", async ({ page }) => {
     await serveRealSite(page);
     await page.goto("http://localhost:3000/guide.html", { waitUntil: "load" });
-    const journey = page.locator("details.guide-journey#view-return");
+    const journey = page.locator("details.guide-journey#view-obligations");
     await journey.locator("summary").click();
     const frameCount = await journey.locator(".guide-thumb").count();
     expect(frameCount).toBeGreaterThan(2);

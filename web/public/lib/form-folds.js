@@ -12,7 +12,7 @@ import { parsePounds } from "./pounds.js";
 // page-chrome.js gives the text in the reader's language; without it the English stands.
 function siteText(id, english, values) {
   if (globalThis.siteText) return globalThis.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 function element(tag, attributes, ...children) {

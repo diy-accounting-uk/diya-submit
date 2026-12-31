@@ -218,7 +218,7 @@ function messageParagraph(className, text) {
 // A site path in the chrome's language: its Welsh copy when the chrome is Welsh and the page has one.
 function inChromeLanguage(path) {
   const welshChrome = window.siteLanguage && window.siteLanguage.chrome() === "cy";
-  return welshChrome && (window.WELSH_COPIES || []).includes(path) ? `cy/${path}` : path;
+  return welshChrome && (window.WELSH_COPIES || []).includes(path.split("?")[0]) ? `cy/${path}` : path;
 }
 
 // One activity row: a button (disabled, or going to href when clicked) and an optional note beneath it,
@@ -418,7 +418,7 @@ async function renderDynamicActivities() {
       return;
     }
 
-    const areaOrder = ["VAT", "Income Tax", "Corporation Tax", "Companies House", "Passes", "More"];
+    const areaOrder = ["VAT", "Income Tax", "Corporation Tax (HMRC)", "Companies House", "Passes", "More"];
     const sections = areaOrder
       .filter((area) => activitiesByArea.has(area))
       .map((area) => {

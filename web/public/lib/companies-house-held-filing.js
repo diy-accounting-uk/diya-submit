@@ -18,7 +18,7 @@ export const FILING_ACCEPTED_CODE = "COMPANIES_HOUSE_FILING_ACCEPTED";
 
 function siteText(id, english, values) {
   if (window.siteText) return window.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 /**

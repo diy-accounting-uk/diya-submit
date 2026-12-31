@@ -4,6 +4,7 @@
   "title": "Sign in and take out a day pass",
   "description": "A signed-in walk through the part every other activity starts with: sign in, then take out a day pass so activities unlock.",
   "auth": "user",
+  "environments": ["simulator"],
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html"],
   "viewport": {
     "width": 1920,
@@ -48,7 +49,7 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "Every activity needs an account signed in first.",
+          "caption": "To file with HMRC or Companies House, you need an account and a bundle.",
           "headline": "Sign in first",
           "keyWord": "Sign",
           "instruction": "Check the header: it says Not signed in until you sign in."
@@ -73,22 +74,22 @@
         {
           "action": "click",
           "target": "a.login-link",
-          "caption": "The Sign in link opens your identity provider.",
+          "caption": "Sign in is at the top of every page.",
           "headline": "Click Sign in",
           "keyWord": "Sign"
         },
         {
           "action": "login",
-          "caption": "This account signs in through Cognito's Hosted UI.",
-          "headline": "Cognito hosts sign-in",
-          "keyWord": "Cognito"
+          "caption": "Use the Google or Microsoft account you already have.",
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "caption",
-          "text": "Google sign-in follows this same page. Its consent screen is Google's own.",
+          "text": "You are signed in: your address is at the top of the page.",
           "holdMs": 3500,
-          "headline": "Google follows the same path",
-          "keyWord": "Google",
+          "headline": "You are signed in",
+          "keyWord": "signed",
           "instruction": "Choose Sign in, then sign in with your account and agree on the consent screen if one appears."
         },
         {
@@ -111,6 +112,8 @@
             "role": "link",
             "name": "Bundles"
           },
+          "expectsNavigation": true,
+          "waitFor": "#catalogBundles .service-item",
           "caption": "Bundles decide which activities you can run.",
           "headline": "Open your bundles",
           "keyWord": "bundles"

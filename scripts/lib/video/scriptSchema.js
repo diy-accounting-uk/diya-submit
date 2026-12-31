@@ -475,6 +475,12 @@ export function validateScript(script) {
       if (!ALLOWED_ENVIRONMENTS.has(environment)) fail("environments", `unknown environment "${environment}"`);
     }
   }
+  if ("liveAddress" in script) {
+    if (typeof script.liveAddress !== "boolean") fail("liveAddress", "must be true or false");
+    if (script.liveAddress && !(script.environments?.length === 1 && script.environments[0] === "simulator")) {
+      fail("liveAddress", 'shows the simulator at the live address, so "environments" must be ["simulator"]');
+    }
+  }
   requireKeys(script.viewport || {}, ["width", "height"], "viewport");
 
   requireKeys(script.pacing || {}, REQUIRED_PACING_KEYS, "pacing");

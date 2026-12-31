@@ -265,7 +265,7 @@
           "button": "#checkAgainBtn",
           "label": "Waiting for Companies House",
           "timeoutMs": 60000,
-          "caption": "Companies House settles on an outcome.",
+          "caption": "The Companies House sandbox gives its answer. No real company changes its address.",
           "headline": "The filing outcome",
           "keyWord": "outcome"
         },

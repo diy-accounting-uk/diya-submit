@@ -67,8 +67,8 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
-          "headline": "A sandbox preview",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
           "keyWord": "sandbox"
         },
         {
@@ -105,8 +105,8 @@
         {
           "action": "login",
           "caption": "Your account keeps a whole year's filings in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -157,15 +157,8 @@
         },
         {
           "action": "await",
-          "until": ".developer-mode-toggle",
-          "label": "Waiting for the developer mode toggle"
-        },
-        {
-          "action": "click",
-          "target": ".developer-mode-toggle",
-          "caption": "One switch, so this run can ask HMRC's sandbox for a property business.",
-          "headline": "Ask for a business",
-          "keyWord": "business"
+          "until": "button:has-text('Self Assessment (HMRC, sandbox)')",
+          "label": "Waiting for the activities"
         },
         {
           "action": "hold",
@@ -237,7 +230,7 @@
     },
     {
       "id": "losses-and-claims",
-      "chapter": "A foreign property loss carries forward",
+      "chapter": "A foreign property loss",
       "still": true,
       "steps": [
         {
@@ -296,15 +289,19 @@
         {
           "action": "checkHidden",
           "target": "#suspendTemporalValidations",
-          "caption": "The sandbox's current tax year hasn't really ended, so suspend that check.",
-          "headline": "Suspend the tax year check",
-          "keyWord": "Suspend",
-          "instruction": "Tick Suspend temporal validations; the sandbox's tax year has not ended."
+          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
+          "headline": "The year has not ended",
+          "keyWord": "ended",
+          "instruction": "Make the claim once the tax year has ended."
+        },
+        {
+          "action": "testScenario",
+          "value": "NOT_FOUND"
         },
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load this business's loss position for the year.",
+          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
           "headline": "Load the loss position",
           "keyWord": "loss",
           "instruction": "Choose Load losses and claims."
@@ -315,11 +312,16 @@
           "label": "Loading losses and claims"
         },
         {
-          "action": "caption",
-          "text": "Carry back is hidden here - it's not on offer for a property business.",
-          "holdMs": 1200,
+          "action": "testScenario",
+          "value": ""
+        },
+        {
+          "action": "point",
+          "target": "#saveBtn",
+          "caption": "This form has no Carry back section. A property business cannot carry a loss back.",
           "headline": "No carry-back for property",
           "keyWord": "No",
+          "dwellMs": 1200,
           "instruction": "Check that the form offers no carry-back box for a property business."
         },
         {

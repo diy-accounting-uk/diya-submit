@@ -119,7 +119,8 @@ export const GROUPS = [
   },
   {
     title: "Company Tax Return (CT600)",
-    intro: "File the corporation tax return from a DIYA-GL book, with the accounts, or for a period over 12 months.",
+    intro:
+      "File the corporation tax return from a DIYA-GL book, with the accounts, or for a period over 12 months. The activities page has two buttons. File Company Tax Return and Accounts (HMRC+Companies House) can send the accounts to Companies House as well. File Company Tax Return (HMRC) sends the return to HMRC alone, when Companies House has the accounts already.",
     journeys: [
       { video: "file-company-tax-return-book" },
       { video: "file-company-tax-return-typed" },

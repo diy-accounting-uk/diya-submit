@@ -16,6 +16,7 @@ import {
   FONT_FILES,
   ICON_SOURCES,
   JSON_FILE,
+  LATE_CONTENT,
   LOGOS_DIR,
   LOGO_SIZES,
   PACKS_DIR,
@@ -426,6 +427,18 @@ describe("brand shots", () => {
         const shot = (theme) => path.join(SHOTS_DIR, section.id, `${fragment.id}-${theme}.png`);
         expect(fs.existsSync(shot("light")), `${section.id} ${fragment.id} light`).toBe(true);
         expect(fs.existsSync(shot("dark")), `${section.id} ${fragment.id} dark`).toBe(section.hasDark);
+      }
+    }
+  });
+
+  it("waits for late content only on pages that a picture shows", () => {
+    const pictured = [...data.sections.flatMap((s) => s.fragments), ...data.listingProducts.flatMap((p) => p.screenshots)];
+    for (const [source, pages] of Object.entries(LATE_CONTENT)) {
+      for (const page of Object.keys(pages)) {
+        expect(
+          pictured.some((picture) => picture.source === source && picture.page === page),
+          `${source} ${page}`,
+        ).toBe(true);
       }
     }
   });

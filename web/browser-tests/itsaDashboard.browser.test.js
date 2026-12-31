@@ -8,7 +8,7 @@ import { test, expect } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import { setTimeout as delay } from "timers/promises";
-import { serveItsaPageScripts, serveCarriedIdentifiers } from "./hmrcFieldTableAssets.js";
+import { serveItsaPageScripts, serveCarriedIdentifiers, serveSiteStyles } from "./hmrcFieldTableAssets.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
@@ -364,6 +364,26 @@ test.describe("ITSA Dashboard", () => {
     await expect(firstRow).toContainText("Loss £2,500.00");
     await expect(firstRow).not.toContainText("Profit");
   });
+
+  for (const width of [390, 320]) {
+    test(`names each year-to-date figure beside it at ${width} wide`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await setupRoutes(page);
+      await serveSiteStyles(page);
+      await loadDashboard(page);
+
+      await showYearToDate(page, {
+        XAIS12345678901: { body: { total: { income: 12000, expenses: 4000.5 }, profit: { net: 7999.5 } } },
+        XAIS12345678902: { status: 404 },
+      });
+
+      const labelsOf = (row) =>
+        row.locator("td").evaluateAll((cells) => cells.map((cell) => getComputedStyle(cell, "::before").content.replaceAll('"', "")));
+      const rows = page.locator("#yearToDateRows tr");
+      expect(await labelsOf(rows.nth(0))).toEqual(["Business", "Income", "Expenses", "Profit or loss"]);
+      expect(await labelsOf(rows.nth(1))).toEqual(["Business", ""]);
+    });
+  }
 
   test("shows no updates for this year yet when HMRC holds none for a business", async ({ page }) => {
     await setupRoutes(page);

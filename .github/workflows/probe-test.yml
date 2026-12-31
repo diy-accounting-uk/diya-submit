@@ -640,6 +640,9 @@ jobs:
           TEST_AUTH_SECOND_PASSWORD: ${{ steps.cognito-test-user-second.outputs.test-auth-password }}
           TEST_AUTH_SECOND_TOTP_SECRET: ${{ steps.cognito-test-user-second.outputs.test-auth-totp-secret }}
           COGNITO_MCP_CLIENT_ID: ${{ steps.mcp-client.outputs.mcp-client-id }}
+          # The published test report and the developer site show the video and the pictures of a passed test.
+          PW_VIDEO: ${{ needs.params.outputs.generate-test-reports == 'true' && 'on' || '' }}
+          PW_SCREENSHOT: ${{ needs.params.outputs.generate-test-reports == 'true' && 'on' || '' }}
           # The two Companies House filing suites sign in to the real sandbox on ci; unused by
           # every other suite.
           COMPANIES_HOUSE_SANDBOX_API_KEY: ${{ secrets.COMPANIES_HOUSE_SANDBOX_API_KEY }}
@@ -677,6 +680,9 @@ jobs:
         if: ${{ !cancelled() && steps.behaviour-test.outcome == 'failure' && steps.wait-before-retry.outputs.deploy-in-progress != 'true' }}
         run: |
           echo "Retrying behaviour test after initial failure..."
+          # Playwright empties its output folder as it starts, and the failed attempt's files are the evidence.
+          [ ! -d target/behaviour-test-results ] || mv target/behaviour-test-results target/first-attempt-results
+          mkdir -p target/behaviour-test-results
           npm run 'test:${{ matrix.suite }}-${{ needs.names.outputs.environment-name }}' || exit_code=$? \
           ; RESULT=${exit_code:-0} \
           ; echo "RESULT=$RESULT" | tee -a "$GITHUB_OUTPUT" \
@@ -696,6 +702,9 @@ jobs:
           TEST_AUTH_SECOND_PASSWORD: ${{ steps.cognito-test-user-second.outputs.test-auth-password }}
           TEST_AUTH_SECOND_TOTP_SECRET: ${{ steps.cognito-test-user-second.outputs.test-auth-totp-secret }}
           COGNITO_MCP_CLIENT_ID: ${{ steps.mcp-client.outputs.mcp-client-id }}
+          # The published test report and the developer site show the video and the pictures of a passed test.
+          PW_VIDEO: ${{ needs.params.outputs.generate-test-reports == 'true' && 'on' || '' }}
+          PW_SCREENSHOT: ${{ needs.params.outputs.generate-test-reports == 'true' && 'on' || '' }}
           # The two Companies House filing suites sign in to the real sandbox on ci; unused by
           # every other suite.
           COMPANIES_HOUSE_SANDBOX_API_KEY: ${{ secrets.COMPANIES_HOUSE_SANDBOX_API_KEY }}
@@ -764,7 +773,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.suite }}-artifacts
-          retention-days: 7
+          retention-days: 3
           path: |
             target/behaviour-test-results/
 
@@ -774,9 +783,18 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.suite }}-reports
-          retention-days: 7
+          retention-days: 3
           path: |
             target/test-reports/
+
+      - name: Upload artifacts (first attempt of a retried suite)
+        if: ${{ !cancelled() && steps.behaviour-test-retry.outcome != 'skipped' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.suite }}-first-attempt
+          retention-days: 3
+          path: target/first-attempt-results/
     outputs:
       result: ${{ steps.behaviour-test-retry.outputs.RESULT || steps.behaviour-test.outputs.RESULT }}
       # 'true' when a deploy on main was gating and this suite ran neither the test nor the

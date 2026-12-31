@@ -247,11 +247,11 @@
         {
           "action": "point",
           "target": "#businessDetailsTable",
-          "caption": "Each row carries a business ID. Every later Self Assessment filing needs it.",
+          "caption": "Each row carries a business ID. The quarterly updates for that business ask for it.",
           "headline": "Note each business ID",
           "keyWord": "ID",
           "dwellMs": 600,
-          "instruction": "Read the business ID in each row of the results table; every later filing needs it."
+          "instruction": "Read the business ID in each row of the results table; the quarterly updates for that business ask for it."
         },
         {
           "action": "hold",

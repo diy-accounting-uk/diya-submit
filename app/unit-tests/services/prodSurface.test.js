@@ -24,6 +24,7 @@ describe("what the catalogue lists in each environment", () => {
 
   test.each([
     "file-company-tax-return",
+    "file-company-tax-return-alone",
     "file-company-tax-return-with-accounts",
     "file-revised-accounts",
     "due-list",

@@ -50,8 +50,8 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
-          "headline": "A sandbox preview",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
           "keyWord": "sandbox"
         },
         {
@@ -81,8 +81,8 @@
         {
           "action": "login",
           "caption": "Your account keeps a whole year's filings in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -179,25 +179,27 @@
         {
           "action": "hmrcAuthorise",
           "timeoutMs": 60000,
-          "fastForward": true
+          "fastForward": true,
+          "caption": "See the full HMRC access walkthrough in our HMRC authorisation video.",
+          "headline": "Grant access, faster",
+          "keyWord": "faster",
+          "instruction": "Give HMRC permission when it asks; the HMRC authorisation video shows this in full."
         },
         {
           "action": "await",
           "until": "#calculationResults",
           "label": "Calculating",
-          "timeoutMs": 60000,
+          "timeoutMs": 60000
+        },
+        {
+          "action": "point",
+          "target": "#calculationDisclaimer",
+          "headlineBeside": true,
           "caption": "HMRC shows this disclaimer before any figure.",
           "headline": "HMRC's disclaimer first",
           "keyWord": "disclaimer",
+          "dwellMs": 700,
           "instruction": "Read the disclaimer that HMRC shows before the figures."
-        },
-        {
-          "action": "caption",
-          "text": "See the full HMRC access walkthrough in our HMRC authorisation video.",
-          "holdMs": 1200,
-          "headline": "Grant access, faster",
-          "keyWord": "faster",
-          "instruction": "Give HMRC permission when it asks; the HMRC authorisation video shows this in full."
         },
         {
           "action": "point",
@@ -210,8 +212,9 @@
         },
         {
           "action": "point",
-          "target": "#totalIncomeTaxAndNicsDue",
-          "caption": "What the year owes so far, based on what's been submitted.",
+          "target": "tr:has(#totalIncomeTaxAndNicsDue)",
+          "headlineBeside": true,
+          "caption": "What the year owes so far goes here. This figure is HMRC's sample.",
           "headline": "What it owes so far",
           "keyWord": "owes",
           "dwellMs": 700,

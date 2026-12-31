@@ -7,7 +7,7 @@ import { calculationCopyHtml, mountCopy } from "../../lib/itsa-calculation-recor
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 window.CarriedIdentifiers.buildTaxYearSelect(document.getElementById("taxYear"));
 window.CarriedIdentifiers.bind("nino", document.getElementById("nino"));

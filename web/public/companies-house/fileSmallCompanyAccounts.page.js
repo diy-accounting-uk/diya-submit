@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // File small company accounts: companyView -> formView -> previewView -> resultView. No
 // Companies House OAuth token: the filing goes through the XML Gateway with the operator's
@@ -868,7 +869,7 @@ function paragraph(...parts) {
 
 // A paragraph from a text with {name} places: each place holds its value in bold.
 function paragraphWithValues(text, values) {
-  const parts = text.split(/\{([a-z]+)\}/).map((part, index) => (index % 2 === 1 ? { strong: values[part] } : part));
+  const parts = text.split(/\{([A-Za-z]+)\}/).map((part, index) => (index % 2 === 1 ? { strong: values[part] } : part));
   return paragraph(...parts.filter((part) => part !== ""));
 }
 

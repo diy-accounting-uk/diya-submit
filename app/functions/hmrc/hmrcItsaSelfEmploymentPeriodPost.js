@@ -25,7 +25,7 @@ import {
   getHeader,
 } from "../../lib/httpResponseHelper.js";
 import { validateEnv } from "../../lib/env.js";
-import { isRetriedByQueue, processSqsRecords, workerFailureOf } from "../../lib/sqsWorkerHelper.js";
+import { isRetriedByQueue, levelOfHmrcFailure, processSqsRecords, workerFailureOf } from "../../lib/sqsWorkerHelper.js";
 import { buildHttpResponseFromLambdaResult, buildLambdaEventFromHttpRequest } from "../../lib/httpServerToLambdaAdaptor.js";
 import {
   UnauthorizedTokenError,
@@ -665,7 +665,7 @@ export async function createSelfEmploymentPeriod(
     hmrcResponse.ok = false;
     hmrcResponse.status = 500;
   } else if (testScenario === "SUBMIT_HMRC_API_HTTP_503") {
-    logger.error({ message: `Simulated server unavailable for testing scenario: ${testScenario}` });
+    logger[levelOfHmrcFailure(503)]({ message: `Simulated server unavailable for testing scenario: ${testScenario}` });
     hmrcResponse.ok = false;
     hmrcResponse.status = 503;
   } else {

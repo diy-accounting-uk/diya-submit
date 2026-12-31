@@ -14,6 +14,7 @@ import co.uk.diyaccounting.submit.names.TrustedRepository;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +22,8 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import software.amazon.awscdk.App;
 import software.amazon.awscdk.Environment;
 import software.amazon.awscdk.assertions.Match;
@@ -719,6 +722,167 @@ class IdentityStackTest {
         var json = template.toJSON().toString();
         assertFalse(json.contains("submit-prod-proof-role"), "the ci identity stack has no prod-proof role");
         assertFalse(json.contains("prod-proof.yml"), "no ci role trusts the prod-proof workflow");
+    }
+
+    private static final String OIDC_HOST = "token.actions.githubusercontent.com";
+
+    private static final String CLOSED_PACKAGE_ARN_PREFIX = "arn:aws:codeartifact:eu-west-2:111111111111:";
+
+    private static final List<Map<String, Object>> CLOSED_PACKAGE_READ_STATEMENTS = List.of(
+            Map.of(
+                    "Effect",
+                    "Allow",
+                    "Action",
+                    "codeartifact:GetAuthorizationToken",
+                    "Resource",
+                    CLOSED_PACKAGE_ARN_PREFIX + "domain/submit"),
+            Map.of(
+                    "Effect",
+                    "Allow",
+                    "Action",
+                    List.of("codeartifact:GetRepositoryEndpoint", "codeartifact:ReadFromRepository"),
+                    "Resource",
+                    CLOSED_PACKAGE_ARN_PREFIX + "repository/submit/closed-packages"),
+            Map.of(
+                    "Effect",
+                    "Allow",
+                    "Action",
+                    "sts:GetServiceBearerToken",
+                    "Resource",
+                    "*",
+                    "Condition",
+                    Map.of("StringEquals", Map.of("sts:AWSServiceName", "codeartifact.amazonaws.com"))));
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> roleProperties(Template template, String roleName) {
+        return (Map<String, Object>) template.findResources("AWS::IAM::Role")
+                .get(roleLogicalId(template, roleName))
+                .get("Properties");
+    }
+
+    private static Map<String, Object> trustOfGithub(Map<String, Object> condition) {
+        return Map.of(
+                "Version",
+                "2012-10-17",
+                "Statement",
+                List.of(Map.of(
+                        "Effect",
+                        "Allow",
+                        "Action",
+                        "sts:AssumeRoleWithWebIdentity",
+                        "Principal",
+                        Map.of("Federated", "arn:aws:iam::111111111111:oidc-provider/" + OIDC_HOST),
+                        "Condition",
+                        condition)));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"ci", "prod"})
+    void closedPackagePublishRoleTrustsOnlyThePublishWorkflowOnMainOfThePrivateRepositoryForOneHour(String envName) {
+        Template template = Template.fromStack(synthIdentityStack(envName));
+
+        var role = roleProperties(template, "submit-%s-closed-package-publish-role".formatted(envName));
+        assertEquals(3600, ((Number) role.get("MaxSessionDuration")).intValue());
+        assertEquals(
+                trustOfGithub(
+                        Map.of(
+                                "StringEquals",
+                                Map.of(
+                                        OIDC_HOST + ":aud",
+                                        "sts.amazonaws.com",
+                                        OIDC_HOST + ":sub",
+                                        "repo:diy-accounting-uk@283419752/diya-private@1514977520:ref:refs/heads/main",
+                                        OIDC_HOST + ":job_workflow_ref",
+                                        "diy-accounting-uk/diya-private/.github/workflows/publish-fraud-prevention.yml@refs/heads/main"))),
+                role.get("AssumeRolePolicyDocument"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"ci", "prod"})
+    void closedPackagePublishRoleReadsTheStoreAndPublishesTheOnePackage(String envName) {
+        Template template = Template.fromStack(synthIdentityStack(envName));
+        var roleLogicalId = roleLogicalId(template, "submit-%s-closed-package-publish-role".formatted(envName));
+
+        var expected = new ArrayList<>(CLOSED_PACKAGE_READ_STATEMENTS);
+        expected.add(Map.of(
+                "Effect",
+                "Allow",
+                "Action",
+                "codeartifact:PublishPackageVersion",
+                "Resource",
+                CLOSED_PACKAGE_ARN_PREFIX + "package/submit/closed-packages/npm/diya-private/fraud-prevention"));
+        assertEquals(expected, statementsOf(template, roleLogicalId));
+        assertEquals(1, policiesAttachedTo(template, roleLogicalId));
+    }
+
+    @Test
+    void ciClosedPackageReadRoleTrustsEveryBranchAndPullRequestOfThisRepositoryAlone() {
+        Template template = Template.fromStack(synthIdentityStack("ci"));
+
+        var role = roleProperties(template, "submit-ci-closed-package-read-role");
+        assertEquals(3600, ((Number) role.get("MaxSessionDuration")).intValue());
+        assertEquals(
+                trustOfGithub(Map.of(
+                        "StringEquals",
+                        Map.of(OIDC_HOST + ":aud", "sts.amazonaws.com"),
+                        "StringLike",
+                        Map.of(
+                                OIDC_HOST + ":sub",
+                                List.of(
+                                        "repo:diy-accounting-uk/diya-submit:ref:refs/heads/*",
+                                        "repo:diy-accounting-uk@283419752/diya-submit@1514976830:ref:refs/heads/*",
+                                        "repo:diy-accounting-uk/diya-submit:pull_request",
+                                        "repo:diy-accounting-uk@283419752/diya-submit@1514976830:pull_request")))),
+                role.get("AssumeRolePolicyDocument"));
+    }
+
+    @Test
+    void ciClosedPackageReadRoleReadsTheOneRepositoryAndNothingElse() {
+        Template template = Template.fromStack(synthIdentityStack("ci"));
+        var roleLogicalId = roleLogicalId(template, "submit-ci-closed-package-read-role");
+
+        assertEquals(CLOSED_PACKAGE_READ_STATEMENTS, statementsOf(template, roleLogicalId));
+        assertEquals(1, policiesAttachedTo(template, roleLogicalId));
+        var role = roleProperties(template, "submit-ci-closed-package-read-role");
+        assertFalse(role.containsKey("ManagedPolicyArns") || role.containsKey("Policies"));
+    }
+
+    @Test
+    void prodHasNoClosedPackageReadRole() {
+        var json = Template.fromStack(synthIdentityStack("prod")).toJSON().toString();
+        assertFalse(json.contains("closed-package-read-role"), "the prod identity stack has no read role");
+        assertFalse(json.contains("pull_request"), "no prod role trusts a pull request");
+        assertFalse(json.contains("refs/heads/*"), "no prod role trusts every branch");
+    }
+
+    @SuppressWarnings("unchecked")
+    @ParameterizedTest
+    @ValueSource(strings = {"ci", "prod"})
+    void theDeploymentRoleOfTheAccountReadsTheStore(String envName) {
+        Template template = Template.fromStack(synthIdentityStack(envName));
+
+        var statements = template.findResources("AWS::IAM::Policy").values().stream()
+                .map(resource -> (Map<String, Object>) resource.get("Properties"))
+                .filter(properties ->
+                        List.of("submit-%s-deployment-role".formatted(envName)).equals(properties.get("Roles")))
+                .map(properties -> ((Map<String, Object>) properties.get("PolicyDocument")).get("Statement"))
+                .toList();
+        assertEquals(List.of(CLOSED_PACKAGE_READ_STATEMENTS), statements);
+    }
+
+    @SuppressWarnings("unchecked")
+    @ParameterizedTest
+    @ValueSource(strings = {"ci", "prod"})
+    void onlyTheClosedPackagePublishRoleTrustsThePrivateRepository(String envName) {
+        Template template = Template.fromStack(synthIdentityStack(envName));
+
+        var trusting = template.findResources("AWS::IAM::Role").values().stream()
+                .map(resource -> (Map<String, Object>) resource.get("Properties"))
+                .filter(properties ->
+                        properties.get("AssumeRolePolicyDocument").toString().contains("diya-private"))
+                .map(properties -> properties.get("RoleName"))
+                .toList();
+        assertEquals(List.of("submit-%s-closed-package-publish-role".formatted(envName)), trusting);
     }
 
     private static String roleLogicalId(Template template, String roleName) {

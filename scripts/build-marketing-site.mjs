@@ -704,6 +704,69 @@ async function showAsLive(context, simulatorUrl) {
   await context.route("**/submit.environment-name.txt", (route) => route.fulfill({ contentType: "text/plain", body: "prod" }));
 }
 
+const STATUS_LINE = { what: "the status line", selector: 'p.hint[data-feature-status="production"]' };
+const ACTIVITIES = { what: "the list of activities", selector: "#dynamicActivities .activity-item" };
+const REPLACES_FILED = { what: "the question whether the accounts replace filed ones", selector: "#replacesFiledGroup label" };
+const PACKAGE_NAME = { what: "the name of the package", selector: "#download-site-package.download-package-name:not(:empty)" };
+const LOADED_BOOK = [
+  { what: "the charts of the example book", selector: "#view-root .headline-pie-svg" },
+  { what: "the message that the example loaded", selector: '#toast:has-text("Loaded")', state: "attached" },
+  { what: "the end of the message that the example loaded", selector: "#toast.is-visible", state: "hidden" },
+];
+
+/** What a script puts on a pictured page after the page's load event, by the page as marketing.toml names it. */
+export const LATE_CONTENT = {
+  "submit": {
+    "index.html": [ACTIVITIES],
+    "bundles.html": [{ what: "the bundles on sale", selector: "#catalogBundles .service-item" }],
+    "hmrc/vat/submitVat.html": [
+      STATUS_LINE,
+      { what: "the example spreadsheet", selector: "#vatWorkbookPictureImage" },
+      { what: "the own spreadsheet card", selector: "#ownSpreadsheet" },
+    ],
+    "hmrc/vat/vatObligations.html": [STATUS_LINE],
+    "companies-house/companySearch.html": [STATUS_LINE],
+    "companies-house/fileMicroEntityAccounts.html": [STATUS_LINE, REPLACES_FILED],
+    "companies-house/fileSmallCompanyAccounts.html": [STATUS_LINE, REPLACES_FILED],
+    "companies-house/fileConfirmationStatement.html": [STATUS_LINE],
+    "companies-house/changeRegisteredOffice.html": [STATUS_LINE],
+  },
+  "spreadsheets": {
+    "download.html?product=BasicSoleTrader": [PACKAGE_NAME],
+    "download.html?product=TaxiDriver": [PACKAGE_NAME],
+    "download.html?product=Payslip05": [PACKAGE_NAME],
+  },
+  "diya-gl": {
+    "taxi.html?example=taxi-scenario-basic&view=summary": LOADED_BOOK,
+    "taxi.html?example=taxi-scenario-sp-sixty&view=summary": LOADED_BOOK,
+    "ltd.html?example=ltd-scenario-full&view=summary": LOADED_BOOK,
+  },
+};
+
+/** Waits until each thing is in its state, an image with its picture loaded, and names the one that is not there in time. */
+export async function waitForContent(page, content, { timeoutMs = 15000 } = {}) {
+  for (const { what, selector, state = "visible" } of content) {
+    let awaited = state;
+    try {
+      await page.locator(selector).first().waitFor({ state, timeout: timeoutMs });
+      if (state !== "visible") continue;
+      awaited = "loaded";
+      await page.waitForFunction(
+        (css) => {
+          const found = document.querySelector(css);
+          if (!(found instanceof HTMLImageElement)) return true;
+          found.loading = "eager";
+          return found.complete && found.naturalWidth > 0;
+        },
+        selector,
+        { timeout: timeoutMs },
+      );
+    } catch (error) {
+      throw new Error(`${page.url()}: ${what} (${selector}) was not ${awaited} after ${timeoutMs} ms`, { cause: error });
+    }
+  }
+}
+
 async function shootFragment(browser, { origin, fragment, theme, storageState, simulatorUrl, file }) {
   const context = await browser.newContext({
     viewport: { width: fragment.width, height: 900 },
@@ -718,6 +781,7 @@ async function shootFragment(browser, { origin, fragment, theme, storageState, s
   try {
     await page.goto(new URL(fragment.page, origin).toString(), { waitUntil: "load", timeout: 30000 });
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+    await waitForContent(page, LATE_CONTENT[fragment.source]?.[fragment.page] ?? []);
     const locator = page.locator(fragment.selector).first();
     await locator.waitFor({ state: "visible", timeout: 15000 });
     await loadAllImages(page);
@@ -763,8 +827,9 @@ async function shootPackScreenshot(browser, { origin, shot, storageState, simula
         await page.locator(shot.click).first().click({ timeout: 15000 });
         await page.mouse.move(0, 0);
         await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
-        await page.waitForTimeout(6000);
       }
+      await waitForContent(page, LATE_CONTENT[shot.source]?.[shot.page] ?? []);
+      await loadAllImages(page);
       if (shot.scrollTo)
         await page
           .locator(shot.scrollTo)
@@ -890,6 +955,8 @@ async function buildScreens() {
         const page = await context.newPage();
         await page.goto(`${server.origin}/index.html`, { waitUntil: "load" });
         await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+        await waitForContent(page, [{ what: "the posts of the last section", selector: "#limited [data-sets] > *" }]);
+        await loadAllImages(page);
         await page.screenshot({ path: path.join(outDir, `${width}-${theme}.png`), fullPage: true });
         await context.close();
       }

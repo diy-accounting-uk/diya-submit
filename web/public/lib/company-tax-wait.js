@@ -9,7 +9,7 @@
 const siteText = (id, english, values) =>
   globalThis.siteText
     ? globalThis.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 // HMRC refused the return, or gave no answer to it in the time that Submit asks for one.
 export const canSendAgain = ({ statusCode }) => statusCode === "REJECT" || statusCode === "NO_ANSWER";

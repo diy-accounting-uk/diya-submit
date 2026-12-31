@@ -4,6 +4,7 @@
   "title": "Subscribe, see it, cancel",
   "description": "A signed-in walk through subscription bundles: what Subscribe starts, where an active subscription shows, and how it ends.",
   "auth": "user",
+  "environments": ["simulator"],
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html"],
   "viewport": {
     "width": 1920,
@@ -86,7 +87,9 @@
             "role": "link",
             "name": "Bundles"
           },
-          "caption": "A subscription bundle runs every month until you cancel it.",
+          "expectsNavigation": true,
+          "waitFor": "#catalogBundles .service-item",
+          "caption": "A subscription runs until you cancel it. Resident VAT is £9.99 a year or £0.99 a month.",
           "headline": "Subscription bundles",
           "keyWord": "Subscription"
         },
@@ -98,15 +101,19 @@
         {
           "action": "scroll",
           "target": "button[data-bundle-id='resident-vat']",
-          "caption": "Subscribe opens Stripe's own checkout, where a live site takes a card.",
+          "caption": "Subscribe opens Stripe's checkout, where you pay by card.",
           "headline": "Subscribe via Stripe",
           "keyWord": "Stripe",
           "instruction": "Choose Bundles, find a subscription bundle and choose Subscribe to go to Stripe's checkout."
         },
         {
-          "action": "point",
-          "target": "button[data-subscribe][data-bundle-id='resident-vat']",
-          "dwellMs": 500
+          "action": "click",
+          "target": "button[data-subscribe][data-bundle-id='resident-vat'][data-interval='monthly']",
+          "expectsNavigation": true,
+          "waitFor": "#currentBundles button[data-manage-subscription]",
+          "caption": "This recording is on a simulator, which takes no card and goes past the payment page.",
+          "headline": "No payment in this recording",
+          "keyWord": "No"
         },
         {
           "action": "hold",
@@ -120,27 +127,14 @@
       "still": true,
       "steps": [
         {
-          "action": "ensureBundle",
-          "bundle": "Resident VAT",
-          "testPass": true,
-          "caption": "Once active, it shows in your current bundles.",
+          "action": "point",
+          "target": "#currentBundles",
+          "scrollTo": "#currentBundlesSection",
+          "dwellMs": 600,
+          "caption": "An active subscription shows in your current bundles.",
           "headline": "See it as a current bundle",
           "keyWord": "current",
           "instruction": "Read your current bundles to check that the subscription is active."
-        },
-        {
-          "action": "await",
-          "until": "#currentBundlesSection",
-          "label": "Loading current bundles"
-        },
-        {
-          "action": "scroll",
-          "target": "#currentBundlesSection"
-        },
-        {
-          "action": "point",
-          "target": "#currentBundles",
-          "dwellMs": 500
         },
         {
           "action": "hold",
@@ -159,15 +153,16 @@
       "steps": [
         { "action": "nextVideo" },
         {
-          "action": "caption",
-          "text": "A real subscription adds a Manage Subscription button.",
-          "holdMs": 2500,
-          "headline": "Cancel in Stripe's portal",
-          "keyWord": "Cancel"
+          "action": "point",
+          "target": "#currentBundles button[data-manage-subscription]",
+          "caption": "Manage Subscription opens Stripe's billing portal.",
+          "headline": "Open Stripe's billing portal",
+          "keyWord": "Stripe's",
+          "dwellMs": 600
         },
         {
           "action": "caption",
-          "text": "It opens Stripe's own billing portal — Cancel plan ends it.",
+          "text": "In the portal, Cancel plan ends the subscription.",
           "holdMs": 2500,
           "headline": "Cancel plan ends it",
           "keyWord": "Cancel",

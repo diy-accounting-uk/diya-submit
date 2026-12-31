@@ -609,7 +609,7 @@
           "caption": "This example is from the VATQtr2 tab of Vat.xlsx, which works out the boxes.",
           "headline": "Your VATQtr2 tab",
           "keyWord": "VATQtr2",
-          "instruction": "Look at the picture beside the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers."
+          "instruction": "Look at the picture under the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers."
         },
         {
           "action": "dropFile",

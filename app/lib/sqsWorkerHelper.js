@@ -33,6 +33,16 @@ export function isRetriedByQueue(status) {
 }
 
 /**
+ * The log level of a failure that HMRC answered. An error line raises an alarm, so a failure that the
+ * queue tries again is a warning: the last try logs its own error.
+ * @param {number} status - HMRC's status
+ * @returns {"warn"|"error"}
+ */
+export function levelOfHmrcFailure(status) {
+  return isRetriedByQueue(status) ? "warn" : "error";
+}
+
+/**
  * HMRC could not take the request now. It holds the result a poll reads, with HMRC's answer in it, for
  * the last try to store.
  */

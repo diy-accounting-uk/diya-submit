@@ -73,6 +73,7 @@ import { captureOverlayConfig } from "./lib/video/captureOverlayConfig.js";
 import { captureBrowserEnv } from "./lib/video/browserLocale.js";
 import { consentAnswerFor } from "./lib/video/consentAnswer.js";
 import { installDiyaGlSubmitOrigin } from "./lib/video/diyaGlHandoff.js";
+import { LIVE_ORIGIN, barredFromLiveSite, localSiteOrigin, openAtLiveAddress } from "./lib/video/liveAddress.js";
 import TOML from "@iarna/toml";
 import { prefetchNarration, ensureNarrationClip, audioDurationMs } from "./lib/video/narration.js";
 
@@ -321,6 +322,9 @@ async function main() {
   if (!args.baseUrl) {
     throw new Error('--base-url <url> is required (or set DIY_SUBMIT_BASE_URL, or declare "localApp" in the scene script)');
   }
+  // From here on the base url is the address the pages open at. The site on this machine answers for it.
+  const localSite = script.liveAddress ? localSiteOrigin(args.baseUrl) : null;
+  if (localSite) args.baseUrl = LIVE_ORIGIN;
 
   const outDir = path.resolve(args.out || path.join("target/videos", args.phone ? `${script.name}-phone` : script.name));
   const framesDir = path.join(outDir, "frames");
@@ -410,7 +414,8 @@ async function main() {
     console.log(`Signing in with the ${journey.authProvider} identity provider as ${journey.authUsername}`);
   }
 
-  const browser = await chromium.launch({ headless: !args.headed, env: captureBrowserEnv(process.env) });
+  const browserEnv = captureBrowserEnv(process.env);
+  const browser = await chromium.launch({ headless: !args.headed, ...(localSite ? barredFromLiveSite(browserEnv) : { env: browserEnv }) });
   const contextOptions = {
     viewport: desktopScript.viewport,
     locale: "en-GB",
@@ -444,12 +449,13 @@ async function main() {
       }
     }, script.vatTestScenario);
   }
+  if (localSite) await openAtLiveAddress(context, localSite);
   await context.route("**/*", (route) => {
     const url = route.request().url();
     if (ANALYTICS_URL_FRAGMENTS.some((fragment) => url.includes(fragment))) {
       return route.fulfill({ status: 204, body: "" });
     }
-    return route.continue();
+    return route.fallback();
   });
 
   // The page the steps act on: the first page, or for the rest of a scene the tab a step followed (newTab.js).
@@ -922,6 +928,8 @@ async function main() {
     throw err;
   } finally {
     if (capture) await capture.stop();
+    // A request the site still answers as the run ends has no page left to take it.
+    await context.unrouteAll({ behavior: "ignoreErrors" });
     await browser.close();
     await localServices.stop();
     await localApp.stop();

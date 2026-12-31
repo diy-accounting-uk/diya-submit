@@ -61,9 +61,9 @@ describe("Welsh text of the site's scripts", () => {
     expect(problems).toContainEqual(expect.stringMatching(/^chrome\.no-such-string: missing/));
   });
 
-  it("every placeholder in a script string is one siteText fills: lowercase letters only", () => {
+  it("every placeholder in a script string is one siteText fills: letters only", () => {
     const unfilled = scriptStrings()
-      .filter(({ source }) => /\{[^}]*[^a-z}][^}]*\}/.test(source))
+      .filter(({ source }) => /\{[^}]*[^A-Za-z}][^}]*\}/.test(source))
       .map(({ id, source }) => `${id}: ${source}`);
     expect(unfilled).toEqual([]);
   });

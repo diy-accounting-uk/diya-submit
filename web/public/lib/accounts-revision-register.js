@@ -12,7 +12,7 @@ export const PERIOD_NOT_ON_REGISTER = "revision-period-not-on-register";
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
   if (globalThis.siteText) return globalThis.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 // Chromium's Intl has no Welsh, so a Welsh date is written from the month names here.

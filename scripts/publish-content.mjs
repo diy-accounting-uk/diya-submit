@@ -194,7 +194,7 @@ export function renderBundlesBlock(catalog, environmentName) {
   return cards.join("");
 }
 
-const HOME_AREA_ORDER = ["VAT", "Income Tax", "Corporation Tax", "Companies House", "Passes", "More"];
+const HOME_AREA_ORDER = ["VAT", "Income Tax", "Corporation Tax (HMRC)", "Companies House", "Passes", "More"];
 const SIGNED_OUT_VIEWER = { preview: false, operatorFeatures: true, account: {} };
 
 /**

@@ -11,7 +11,7 @@ import { longDateText } from "./long-period.js";
 // page-chrome.js gives the text in the reader's language; without it the English stands.
 function siteText(id, english, values) {
   if (globalThis.siteText) return globalThis.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -144,6 +144,8 @@ export function renderFilingResult(container, result) {
 
   const heading = document.createElement("h3");
   heading.tabIndex = -1;
+  // An Income Tax page's container stands straight under the h1; a Companies House page's stands under the h2 of its view.
+  if (!container.parentElement.querySelector(":scope > h2")) heading.setAttribute("aria-level", "2");
   const headingText = document.createElement("span");
   headingText.textContent = result.heading;
   heading.append(tickIcon(document), headingText);

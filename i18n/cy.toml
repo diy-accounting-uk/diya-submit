@@ -5287,10 +5287,6 @@ cy = '''Ni allwch ddefnyddio hwn eto'''
 hash = "a91de76c9f44"
 cy = '''Y cofnod: {label}'''
 
-[strings."widget.record-next"]
-hash = "6164ad73de30"
-cy = '''Beth i’w wneud nesaf'''
-
 [strings."widget.record-status"]
 hash = "920e413c7d41"
 cy = '''Statws'''
@@ -12477,14 +12473,6 @@ cy = '''Enw’r practis (ar gyfer cofnodion CThEF)'''
 [strings."ch-tax-return.up-to-35-characters-it-goes-2c4414"]
 hash = "2c44145cf4eb"
 cy = '''Hyd at 35 nod. Mae’n mynd yn y Ffurflen fel enw’r asiant.'''
-
-[strings."ch-tax-return.company-number-8b121b"]
-hash = "8b121bb59819"
-cy = '''Rhif y cwmni'''
-
-[strings."ch-tax-return.8-characters-for-example-00000001-do-090062"]
-hash = "090062b139be"
-cy = '''8 nod, er enghraifft 00000001. Ddim yn ei wybod? <a href="companySearch.html">Chwilio Tŷ’r Cwmnïau</a>.'''
 
 [strings."ch-tax-return.look-up-company-e9e4a8"]
 hash = "e9e4a8b61283"
@@ -27024,10 +27012,6 @@ cy = '''Mae cwmni’n dychwelyd clustnodiad o fewn mis i’w wneud. Nid yw Tŷ�
 [strings."ch-allot-shares.allotment-dates-06c42c"]
 hash = "06c42c604bbd"
 cy = '''Dyddiadau clustnodi'''
-
-[strings."ch-allot-shares.if-all-shares-were-allotted-on-3c37c6"]
-hash = "3c37c69258d0"
-cy = '''Os clustnodwyd yr holl gyfrannau ar yr un diwrnod, rhowch y dyddiad hwnnw fel y dyddiad o. Os clustnodwyd cyfrannau dros gyfnod o amser, rhowch y ddau ddyddiad.'''
 
 [strings."ch-allot-shares.from-date-3813fd"]
 hash = "3813fd079009"
@@ -42080,3 +42064,119 @@ cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarter
 [strings."terms.last-updated-30-december-2026-ca62b2"]
 hash = "ca62b2a92e43"
 cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''
+
+[strings."ch-tax-return.company-number-or-name-e01fd6"]
+hash = "e01fd6972ec5"
+cy = '''Rhif neu enw’r cwmni'''
+
+[strings."ch-tax-return.a-number-is-8-characters-for-0bcafc"]
+hash = "0bcafcdb04d1"
+cy = '''Mae rhif yn 8 nod, er enghraifft 00000001. Os rhowch enw, byddwch yn dewis y cwmni o restr.'''
+
+[strings."ch-tax-return.enter-the-company-s-number-or-19013a"]
+hash = "19013a59e080"
+cy = '''Nodwch rif y cwmni neu ei enw'''
+
+[strings."ch.company-choice.none"]
+hash = "b40a58311733"
+cy = '''Nid oes gan Dŷ’r Cwmnïau gwmni sy’n cyfateb i “{name}”. Gwiriwch yr enw, neu nodwch y rhif.'''
+
+[strings."ch.company-choice.first"]
+hash = "ac5d49204c76"
+cy = '''Dyma’r {count} cwmni cyntaf sy’n cyfateb i “{name}”. Dewiswch un, neu nodwch fwy o’r enw i ddod o hyd i rai eraill.'''
+
+[strings."ch.company-choice.one"]
+hash = "acddd30d8681"
+cy = '''Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch ef i fynd ymlaen.'''
+
+[strings."ch.company-choice.many"]
+hash = "c0f76661ebae"
+cy = '''Mae {count} cwmni yn cyfateb i “{name}”. Dewiswch un.'''
+
+[strings."ch.company-choice.too-short"]
+hash = "7e45e08efd4a"
+cy = '''Nodwch o leiaf 2 nod o enw’r cwmni, neu ei rif.'''
+
+[strings."widget.record-next"]
+hash = "686608a900e4"
+cy = '''Ble i fynd o’r cofnod hwn'''
+
+[strings."spreadsheets.generate.difference-current-year"]
+hash = "07e958351b97"
+cy = '''Y flwyddyn gyfredol'''
+
+[strings."spreadsheets.generate.difference-prior-year"]
+hash = "ff70f6c507a4"
+cy = '''Y flwyddyn flaenorol'''
+
+[strings."spreadsheets.generate.difference-no-role"]
+hash = "b535d402fe11"
+cy = '''dim rôl'''
+
+[strings."spreadsheets.generate.difference-officer-role"]
+hash = "308dbe14ac8e"
+cy = '''mae gan {name} ({role}) rôl nad yw’r llyfr yn ei chynnwys'''
+
+[strings."spreadsheets.generate.difference-officer-places"]
+hash = "59dd4076b98c"
+cy = '''mae {name} ({role}) y tu hwnt i’r {count} lle ar y ddalen swyddogion'''
+
+[strings."spreadsheets.generate.difference-officers-left-out"]
+hash = "a1fca1c38e18"
+cy = '''Mae’r llyfr yn gadael {count} swyddog allan: {officers}.'''
+
+[strings."spreadsheets.generate.difference-periods-between"]
+hash = "44a20f4e87d7"
+cy = '''Mae’r llyfr yn dod i ben ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.'''
+
+[strings."spreadsheets.generate.difference-no-figures"]
+hash = "7a8c66b8671b"
+cy = '''Mae gan y gofrestr gyfrifon hyd at {date}, ond nid oedd modd darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.'''
+
+[strings."spreadsheets.generate.difference-first-period"]
+hash = "e6e95eb9fc04"
+cy = '''Nid yw’r cwmni wedi ffeilio unrhyw gyfrifon, felly mae’r llyfr yn dechrau’n wag.'''
+
+[strings."spreadsheets.generate.difference-fixed-assets-opening"]
+hash = "16b430550857"
+cy = '''{year}: mae’r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae’r dyddlyfr agoriadol yn postio’r bwlch o {gap} i’r cyfrif elw a cholled.'''
+
+[strings."spreadsheets.generate.difference-fixed-assets-fall"]
+hash = "ab22d0ffe968"
+cy = '''{year}: mae asedau sefydlog yn gostwng {amount} yn fwy na’r tâl dibrisiant a’r gwarediadau yn y nodyn asedau sefydlog.'''
+
+[strings."spreadsheets.generate.difference-depreciation"]
+hash = "bda0156a2aca"
+cy = '''{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a ddaliwyd ar ddechrau’r flwyddyn.'''
+
+[strings."spreadsheets.generate.difference-disposal"]
+hash = "1ed20ca67d7b"
+cy = '''{year}: nid yw gwarediad â gwerth llyfr net o {amount}, heb dderbyniadau, wedi’i bostio.'''
+
+[strings."spreadsheets.generate.difference-stocks"]
+hash = "416c18213aab"
+cy = '''{year}: mae’r ffeil yn nodi newid mewn stociau o {change} a’i mantolenni symudiad stoc o {movement}.'''
+
+[strings."spreadsheets.generate.difference-corporation-tax-owed"]
+hash = "0c49a656cc28"
+cy = '''{year}: mae ar y llyfr {bookAmount} o Dreth Gorfforaeth ac ar y ffeil {fileAmount}.'''
+
+[strings."spreadsheets.generate.difference-profit-and-loss"]
+hash = "c1edc55fcf99"
+cy = '''{year}: {bookAmount} yw cyfrif elw a cholled y llyfr a {fileAmount} yw un y ffeil.'''
+
+[strings."spreadsheets.generate.difference-profit-before-tax"]
+hash = "a70b9c063a97"
+cy = '''{year}: {bookAmount} yw elw cyn treth y llyfr a {fileAmount} yw un y ffeil.'''
+
+[strings."spreadsheets.generate.difference-corporation-tax-worked"]
+hash = "b3f21c76b50c"
+cy = '''{year}: mae’r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae’r ffeil yn nodi {fileAmount}. Mae’r cyfrifon a ffeilir yn cadw ffigur y ffeil.'''
+
+[strings."spreadsheets.generate.difference-net-assets"]
+hash = "ff2a5c7f7d3c"
+cy = '''{year}: {bookAmount} yw asedau net y llyfr a {fileAmount} yw rhai’r ffeil.'''
+
+[strings."spreadsheets.generate.generate-company-no-donation"]
+hash = "3afd718fb202"
+cy = '''Cynhyrchu taenlenni {package}'''

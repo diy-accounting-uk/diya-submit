@@ -21,7 +21,7 @@ import { isIsoDate } from "./long-period.js";
 const siteText = (id, english, values) =>
   globalThis.siteText
     ? globalThis.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 /**
  * What the tax panel says in place of the tax: why Submit refuses the figures, or what the person still has to fill in.

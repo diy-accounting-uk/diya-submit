@@ -5,7 +5,7 @@
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 window.CarriedIdentifiers.bind("nino", document.getElementById("nino"));
 
@@ -243,17 +243,35 @@ function hmrcCodeOf(error) {
   return error?.code || error?.body?.error?.responseBody?.code || "";
 }
 
+// On a phone the stylesheet prints each cell's data-label beside it, because the column headings are out of sight.
+function labelWithColumnHeadings(cells) {
+  const headings = document.querySelectorAll("#yearToDate thead th");
+  cells.forEach((cell, index) => {
+    cell.dataset.label = headings[index].textContent.trim();
+  });
+  return cells;
+}
+
 function yearToDateRow(business, summary, failure) {
   const row = el("tr");
-  row.append(el("td", "", businessName(business) || business.businessId || ""));
+  const nameCell = el("td", "", businessName(business) || business.businessId || "");
   if (failure) {
     const cell = el("td", "", failure.text);
     cell.colSpan = 3;
+    // The text answers for all three columns, so its label is empty, which keeps it in line with the business's name.
+    cell.dataset.label = "";
     row.setAttribute("data-year-to-date-state", failure.none ? "none" : "failed");
-    row.append(cell);
+    row.append(...labelWithColumnHeadings([nameCell]), cell);
     return row;
   }
-  row.append(figureCell(summary?.total?.income), figureCell(summary?.total?.expenses), el("td", "money-column", profitOrLossText(summary)));
+  row.append(
+    ...labelWithColumnHeadings([
+      nameCell,
+      figureCell(summary?.total?.income),
+      figureCell(summary?.total?.expenses),
+      el("td", "money-column", profitOrLossText(summary)),
+    ]),
+  );
   return row;
 }
 

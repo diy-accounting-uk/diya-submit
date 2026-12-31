@@ -15,6 +15,7 @@ import co.uk.diyaccounting.submit.stacks.AnalyticsStack;
 import co.uk.diyaccounting.submit.stacks.BackupStack;
 import co.uk.diyaccounting.submit.stacks.BillingStack;
 import co.uk.diyaccounting.submit.stacks.BillingWebhookStack;
+import co.uk.diyaccounting.submit.stacks.ClosedPackageStack;
 import co.uk.diyaccounting.submit.stacks.CollabRelayStack;
 import co.uk.diyaccounting.submit.stacks.DataStack;
 import co.uk.diyaccounting.submit.stacks.EcrStack;
@@ -61,6 +62,7 @@ public class SubmitEnvironment {
     public final BillingWebhookStack billingWebhookStack;
     public final EcrStack ecrStack;
     public final EcrStack ue1EcrStack;
+    public final ClosedPackageStack closedPackageStack;
     public final CollabRelayStack collabRelayStack;
 
     public static class SubmitEnvironmentProps {
@@ -729,6 +731,21 @@ public class SubmitEnvironment {
                 sharedNames.ue1EcrStackId,
                 EcrStack.EcrStackProps.builder()
                         .env(usEast1Env)
+                        .crossRegionReferences(false)
+                        .envName(envName)
+                        .deploymentName(deploymentName)
+                        .resourceNamePrefix(sharedNames.envResourceNamePrefix)
+                        .cloudTrailEnabled(cloudTrailEnabled)
+                        .sharedNames(sharedNames)
+                        .build());
+
+        // Create ClosedPackageStack, the store of the private npm package
+        infof("Synthesizing stack %s for environment %s", sharedNames.closedPackageStackId, envName);
+        this.closedPackageStack = new ClosedPackageStack(
+                app,
+                sharedNames.closedPackageStackId,
+                ClosedPackageStack.ClosedPackageStackProps.builder()
+                        .env(primaryEnv)
                         .crossRegionReferences(false)
                         .envName(envName)
                         .deploymentName(deploymentName)

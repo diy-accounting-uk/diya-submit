@@ -99,6 +99,7 @@ on:
       # The repositories whose workflows IdentityStack's roles trust
       - 'infra/main/resources/trusted-repositories.json'
       - 'infra/main/java/co/uk/diyaccounting/submit/stacks/EcrStack.java'
+      - 'infra/main/java/co/uk/diyaccounting/submit/stacks/ClosedPackageStack.java'
       - 'infra/main/java/co/uk/diyaccounting/submit/stacks/ScanDetectionStack.java'
       - 'infra/main/java/co/uk/diyaccounting/submit/stacks/SecurityDetectionStack.java'
       - 'infra/main/java/co/uk/diyaccounting/submit/stacks/CollabRelayStack.java'
@@ -587,6 +588,25 @@ jobs:
       pull-requests: read
     with:
       stackName: ${{ needs.names.outputs.environment-name }}-env-EcrUE1Stack
+      force-stack-deployment: true
+      environment-name: ${{ needs.names.outputs.environment-name }}
+      deployment-name: ${{ needs.names.outputs.environment-name }}
+      cdk-application: 'environment'
+
+  deploy-closed-package:
+    name: 'deploy closed package'
+    needs:
+      - names
+      - create-secrets
+    uses: ./.github/workflows/deploy-cdk-stack.yml
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+      pages: write
+      pull-requests: read
+    with:
+      stackName: ${{ needs.names.outputs.environment-name }}-env-ClosedPackageStack
       force-stack-deployment: true
       environment-name: ${{ needs.names.outputs.environment-name }}
       deployment-name: ${{ needs.names.outputs.environment-name }}

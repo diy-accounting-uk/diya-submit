@@ -14,7 +14,7 @@ import { namedCharacters, refusedCharacters } from "./companies-house-gateway-te
 
 function siteText(id, english, values) {
   if (window.siteText) return window.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 const TEXT_BOXES = 'input[type="text"], input:not([type]), textarea';

@@ -31,7 +31,7 @@ import {
   serializeResponseHeaders,
 } from "../../lib/httpResponseHelper.js";
 import { validateEnv } from "../../lib/env.js";
-import { HmrcTemporaryError, isRetriedByQueue, processSqsRecords } from "../../lib/sqsWorkerHelper.js";
+import { HmrcTemporaryError, isRetriedByQueue, levelOfHmrcFailure, processSqsRecords } from "../../lib/sqsWorkerHelper.js";
 import {
   FilingOutcomeUnknownError,
   filingAcceptedAt,
@@ -1124,7 +1124,7 @@ export async function submitVat(
     hmrcResponse.ok = false;
     hmrcResponse.status = 500;
   } else if (govTestScenarioHeader === "SUBMIT_HMRC_API_HTTP_503") {
-    logger.error({ message: `Simulated server unavailable for testing scenario: ${govTestScenarioHeader}` });
+    logger[levelOfHmrcFailure(503)]({ message: `Simulated server unavailable for testing scenario: ${govTestScenarioHeader}` });
     hmrcResponse.ok = false;
     hmrcResponse.status = 503;
   } else {

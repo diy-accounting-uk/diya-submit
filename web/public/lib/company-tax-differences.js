@@ -9,7 +9,7 @@
 // page-chrome.js gives the text in the reader's language; without it the English stands.
 function siteText(id, english, values) {
   if (globalThis.siteText) return globalThis.siteText(id, english, values);
-  return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+  return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
 const PANEL_ID = "companyTaxDifferences";
@@ -200,7 +200,7 @@ const CLAIMS = [
 // The English of a text as a pattern for the start of a sentence, with a group for each value that it takes.
 function englishPattern(textOf) {
   const literal = textOf((id, english) => english).replace(/[.*+?^$()|[\]\\]/g, "\\$&");
-  return new RegExp(`^${literal.replace(/\{([a-z]+)\}/g, "(?<$1>.+?)")}(?= |$)`);
+  return new RegExp(`^${literal.replace(/\{([A-Za-z]+)\}/g, "(?<$1>.+?)")}(?= |$)`);
 }
 
 let patterns = null;

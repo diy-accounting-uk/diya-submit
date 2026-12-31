@@ -310,6 +310,19 @@ describe("productCatalogHelper", () => {
     expect(activity.paths).toContain("^/api/v1/hmrc/ct/return.*");
   });
 
+  it("file-company-tax-return-alone opens the return's page for HMRC alone, with the return's bundles, cost, routes and environments", () => {
+    const catalog = parseCatalog(tomlText);
+    const withAccounts = catalog.activities.find((a) => a.id === "file-company-tax-return");
+    const alone = catalog.activities.find((a) => a.id === "file-company-tax-return-alone");
+    expect(bundlesForActivity(catalog, alone.id)).toEqual(bundlesForActivity(catalog, withAccounts.id));
+    for (const field of ["display", "bundles", "tokenCost", "metered", "environments"])
+      expect(alone[field], field).toEqual(withAccounts[field]);
+    expect(alone.maxTokenCost).toBeUndefined();
+    const [page, ...routes] = withAccounts.paths;
+    expect(alone.paths).toEqual([`${page}?sendTo=hmrc`, ...routes]);
+    expect(routes).toContain("^/api/v1/companies-house/search$");
+  });
+
   it("file-company-tax-return-with-accounts has no page or route, is granted like the return and is listed where the return is", () => {
     const catalog = parseCatalog(tomlText);
     const activity = catalog.activities.find((a) => a.id === "file-company-tax-return-with-accounts");

@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // Change registered office address: companyView -> formView -> reviewView -> resultView,
 // with an authorise round trip through filingCallback.html between reviewView and the

@@ -87,15 +87,15 @@ test.describe("Home page activities for a Resident account", () => {
     await page.goto("http://localhost:3000/", { waitUntil: "domcontentloaded" });
 
     const activities = page.locator("#dynamicActivities");
-    const corporationTax = activities.locator("section.activity-group", { has: page.locator("h2", { hasText: "Corporation Tax" }) });
+    const corporationTax = activities.locator("section.activity-group", { has: page.locator("h2", { hasText: "Corporation Tax (HMRC)" }) });
     await expect(corporationTax).toBeVisible();
     await expect(corporationTax).toContainText("Company Tax Return");
     await expect(
       activities.locator("section.activity-group", { has: page.locator("h2", { hasText: "Companies House" }) }),
     ).not.toContainText("Company Tax Return");
     const headings = await activities.locator("section.activity-group > h2").allTextContents();
-    expect(headings.indexOf("Corporation Tax")).toBeGreaterThan(headings.indexOf("Income Tax"));
-    expect(headings.indexOf("Corporation Tax")).toBeLessThan(headings.indexOf("Companies House"));
+    expect(headings.indexOf("Corporation Tax (HMRC)")).toBeGreaterThan(headings.indexOf("Income Tax"));
+    expect(headings.indexOf("Corporation Tax (HMRC)")).toBeLessThan(headings.indexOf("Companies House"));
   });
 
   test("a catalogue with a paths array written over several lines still gives the activity buttons", async ({ page }) => {
@@ -311,6 +311,64 @@ test.describe("The Company Tax Return's button", () => {
       await expect(button).not.toContainText(cost);
     });
   }
+});
+
+test.describe("The two Company Tax Return buttons, by what the account holds", () => {
+  const WITH_ACCOUNTS = "File Company Tax Return and Accounts (HMRC+Companies House) (1 token, or 2 with the accounts to Companies House)";
+  const ALONE = "File Company Tax Return (HMRC) (1 token)";
+  const PAGE = "/companies-house/fileCompanyTaxReturn.html";
+  const buttonsOf = (page) =>
+    page.locator("#dynamicActivities section.activity-group", {
+      has: page.getByRole("heading", { name: "Corporation Tax (HMRC)", exact: true }),
+    });
+  const holds = (bundleId) => ({
+    status: 200,
+    body: { bundles: bundleId ? [{ bundleId, allocated: true, tokensGranted: 100 }] : [], tokensRemaining: bundleId ? 100 : 0 },
+  });
+
+  for (const [holder, bundleId] of [
+    ["Resident Ltd", "resident-ltd"],
+    ["Resident Pro", "resident-pro"],
+    ["complimentary Resident Ltd", "resident-ltd-comp"],
+    ["complimentary Resident Tax Agent", "resident-pro-comp"],
+  ]) {
+    test(`a ${holder} account on prod sees both under Corporation Tax (HMRC), and each opens the form`, async ({ page }) => {
+      await serveHomeForResident(page, "prod", holds(bundleId));
+      for (const [name, address] of [
+        [WITH_ACCOUNTS, PAGE],
+        [ALONE, `${PAGE}?sendTo=hmrc`],
+      ]) {
+        await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+        await expect(buttonsOf(page).getByRole("button")).toHaveText([WITH_ACCOUNTS, ALONE]);
+        await buttonsOf(page).getByRole("button", { name, exact: true }).click();
+        await page.waitForURL((url) => url.pathname === PAGE);
+        const opened = new URL(page.url());
+        expect(opened.pathname + opened.search).toBe(address);
+      }
+    });
+  }
+
+  for (const [holder, bundleId] of [
+    ["with no bundle", null],
+    ["with Resident VAT", "resident-vat"],
+  ]) {
+    test(`an account ${holder} sees neither`, async ({ page }) => {
+      await serveHomeForResident(page, "prod", holds(bundleId));
+      await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+      await expect(page.locator("#dynamicActivities")).toContainText("Submit VAT (HMRC)");
+      await expect(buttonsOf(page)).toHaveCount(0);
+      await expect(page.locator("#dynamicActivities")).not.toContainText("Company Tax Return");
+    });
+  }
+
+  test("the Welsh button opens the Welsh form for HMRC alone", async ({ page }) => {
+    await serveHomeForResident(page, "prod", holds("resident-ltd"));
+    await page.goto("http://localhost:3000/cy/index.html", { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { name: "Treth Gorfforaeth (CThEF)", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Ffeilio Ffurflen Dreth Cwmni (CThEF) (credyd: 1)", exact: true }).click();
+    await page.waitForURL((url) => url.pathname === `/cy${PAGE}`);
+    expect(new URL(page.url()).search).toBe("?sendTo=hmrc");
+  });
 });
 
 test.describe("The bundles an activity's note names", () => {

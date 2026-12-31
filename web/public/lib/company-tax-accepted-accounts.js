@@ -14,7 +14,7 @@ import { showHeldFiling } from "./companies-house-held-filing.js";
 const siteText = (id, english, values) =>
   globalThis.siteText
     ? globalThis.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 const LINES = { ...MICRO_PAGE_LINES, ...SMALL_PAGE_LINES };
 const TICK_ID = "sendTheseAccounts";

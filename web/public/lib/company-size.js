@@ -113,7 +113,7 @@ export function sizeOfBookCompany(microAccounts) {
 
 // page-chrome.js gives the text in the reader's language; without it the English stands.
 const siteText = (id, english, values = {}) =>
-  globalThis.siteText ? globalThis.siteText(id, english, values) : english.replace(/\{([a-z]+)\}/g, (_, name) => values[name]);
+  globalThis.siteText ? globalThis.siteText(id, english, values) : english.replace(/\{([A-Za-z]+)\}/g, (_, name) => values[name]);
 
 /** Why the book of a larger company fills nothing. The Company Tax form takes a small company's figures itself. */
 export function largerCompanyText(fileName, kind) {

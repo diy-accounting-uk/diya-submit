@@ -9,6 +9,8 @@ import { describe, expect, test } from "vitest";
 import { DEFAULT_TRADING_NAME } from "@app/http-simulator/scenarios/business-details.js";
 import { videoBooks } from "../../../scripts/write-video-books.js";
 
+const INSTALLED_ENGINE = JSON.parse(fs.readFileSync("node_modules/@diy-accounting-uk/diya-gl/package.json", "utf8")).version;
+
 // The stamp of the engine that wrote the file: a new diya-gl release changes these and nothing a video shows.
 const ENGINE_STAMP = [
   "diya-gl:engineVersion",
@@ -39,6 +41,12 @@ describe("the DIYA-GL books the videos drop", () => {
   ])("%s is what the writer writes, in the current format", (bookName) => {
     const committed = fs.readFileSync(`videos/books/${bookName}.json`, "utf8");
     expect(withoutEngineStamp(committed)).toEqual(withoutEngineStamp(written[bookName]));
+  });
+
+  test.each(Object.keys(written))("%s names the installed diya-gl as the engine that wrote it", (bookName) => {
+    const { book } = JSON.parse(fs.readFileSync(`videos/books/${bookName}.json`, "utf8"));
+    const [version] = book.documentInfo["diya-gl:engineVersion"].split("+");
+    expect(version, "run node scripts/write-video-books.js after a diya-gl pin change").toBe(INSTALLED_ENGINE);
   });
 
   test.each(Object.keys(written))("%s names every account by its code on the book's chart, and declares it", (bookName) => {

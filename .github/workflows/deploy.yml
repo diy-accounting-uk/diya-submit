@@ -815,7 +815,7 @@ jobs:
         with:
           name: coverage-reports
           path: coverage/
-          retention-days: 7
+          retention-days: 3
 
   # NOTE: behaviour-test-submit-vat has been moved to test-behaviour.yml as behaviour-test-proxy-submit-vat
   # It runs when runProxyBehaviourTests=true is passed to the test workflow

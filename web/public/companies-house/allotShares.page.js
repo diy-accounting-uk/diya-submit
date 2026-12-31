@@ -5,7 +5,8 @@
 // stubs the chrome) the English stands.
 window.siteText =
   window.siteText ||
-  ((id, english, values) => english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
+  ((id, english, values) =>
+    english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole)));
 
 // Return an allotment of shares: companyView -> formView -> reviewView -> resultView. The return
 // carries the company's statement of capital after the allotment, a table for each currency, so the
@@ -73,10 +74,12 @@ function field({ id, label, hint, value = "", multiline = false, className = "",
   return group;
 }
 
-function rowHolder(container, className, heading, removable) {
+// level is the heading's place in the page's outline; the h4 gives every row's heading one look.
+function rowHolder(container, { className, heading, level, removable }) {
   const row = document.createElement("div");
   row.className = `form-section ${className}`;
   const title = document.createElement("h4");
+  title.setAttribute("aria-level", String(level));
   title.textContent = heading;
   row.appendChild(title);
   if (removable) {
@@ -137,7 +140,12 @@ function firstTableCurrency() {
 function addAllotmentRow() {
   const container = document.getElementById("allotmentRows");
   const n = ++rowNumber;
-  const row = rowHolder(container, "allotment-row", window.siteText("ch.allot.allotment", "Allotment"), true);
+  const row = rowHolder(container, {
+    className: "allotment-row",
+    heading: window.siteText("ch.allot.allotment", "Allotment"),
+    level: 3,
+    removable: true,
+  });
   row.dataset.row = String(n);
   row.append(
     field({
@@ -170,12 +178,12 @@ function addAllotmentRow() {
 function addCapitalTable(capital = {}) {
   const container = document.getElementById("beforeTables");
   const n = ++rowNumber;
-  const table = rowHolder(
-    container,
-    "capital-table",
-    window.siteText("ch.allot.currency-table", "Shares held before, in one currency"),
-    container.children.length > 0,
-  );
+  const table = rowHolder(container, {
+    className: "capital-table",
+    heading: window.siteText("ch.allot.currency-table", "Shares held before, in one currency"),
+    level: 3,
+    removable: container.children.length > 0,
+  });
   table.dataset.table = String(n);
   const classes = document.createElement("div");
   classes.className = "capital-classes";
@@ -205,7 +213,12 @@ function addCapitalTable(capital = {}) {
 
 function addBeforeRow(container, share = {}) {
   const n = ++rowNumber;
-  const row = rowHolder(container, "before-row", window.siteText("ch.allot.before-class", "Class of shares held before"), true);
+  const row = rowHolder(container, {
+    className: "before-row",
+    heading: window.siteText("ch.allot.before-class", "Class of shares held before"),
+    level: 4,
+    removable: true,
+  });
   row.dataset.row = String(n);
   row.append(
     field({ id: `before-class-${n}`, label: window.siteText("ch.allot.class", "Class of shares"), value: share.shareClass }),

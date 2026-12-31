@@ -183,16 +183,16 @@ export function activityPagePath(activity) {
 
 // The Company Tax Return and the joint filing file with HMRC, though their page sits under
 // companies-house/, so they take their group by id and keep their page's path.
-const CORPORATION_TAX_ACTIVITY_IDS = ["file-company-tax-return", "file-company-tax-return-with-accounts"];
+const CORPORATION_TAX_ACTIVITY_IDS = ["file-company-tax-return", "file-company-tax-return-alone", "file-company-tax-return-with-accounts"];
 
 /**
- * The home page group of an activity: Corporation Tax for the Company Tax Return activities, and
+ * The home page group of an activity: Corporation Tax (HMRC) for the Company Tax Return activities, and
  * otherwise the group of the directory of its page path.
  * @param {object} activity - An activity entry from the parsed catalog, with a page
- * @returns {"VAT"|"Income Tax"|"Corporation Tax"|"Companies House"|"Passes"|"More"}
+ * @returns {"VAT"|"Income Tax"|"Corporation Tax (HMRC)"|"Companies House"|"Passes"|"More"}
  */
 export function activityArea(activity) {
-  if (CORPORATION_TAX_ACTIVITY_IDS.includes(activity.id)) return "Corporation Tax";
+  if (CORPORATION_TAX_ACTIVITY_IDS.includes(activity.id)) return "Corporation Tax (HMRC)";
   const pagePath = activityPagePath(activity);
   if (pagePath.startsWith("hmrc/vat")) return "VAT";
   if (pagePath.startsWith("hmrc/itsa")) return "Income Tax";
@@ -204,7 +204,7 @@ export function activityArea(activity) {
 const AREA_NAMES_CY = {
   "VAT": "TAW",
   "Income Tax": "Treth Incwm",
-  "Corporation Tax": "Treth Gorfforaeth",
+  "Corporation Tax (HMRC)": "Treth Gorfforaeth (CThEF)",
   "Companies House": "Tŷ'r Cwmnïau",
   "Passes": "Tocynnau",
   "More": "Rhagor",

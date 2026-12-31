@@ -20,7 +20,7 @@ import {
 } from "../lib/httpResponseHelper.js";
 import { validateEnv } from "../lib/env.js";
 import { refuseOversizedBody } from "../lib/requestBodyLimit.js";
-import { isRetriedByQueue, processSqsRecords } from "../lib/sqsWorkerHelper.js";
+import { isRetriedByQueue, levelOfHmrcFailure, processSqsRecords } from "../lib/sqsWorkerHelper.js";
 import { FilingOutcomeUnknownError, filingAcceptedAt, wasFilingUnanswered } from "./hmrcFiling.js";
 import { polledFiling } from "./hmrcFilingOutcome.js";
 import { processFiling, sendFiling } from "./hmrcFilingSend.js";
@@ -157,8 +157,9 @@ export async function callAddOnApi(payload, { method, path, version, body, mayHo
 
   /* v8 ignore start */
   if (testScenario === "SUBMIT_HMRC_API_HTTP_500" || testScenario === "SUBMIT_HMRC_API_HTTP_503") {
-    logger.error({ message: `Simulated HMRC failure for testing scenario: ${testScenario}` });
-    return { result: { hmrcResponse: { ok: false, status: testScenario.endsWith("500") ? 500 : 503, headers: {} }, data: null }, userSub };
+    const status = testScenario.endsWith("500") ? 500 : 503;
+    logger[levelOfHmrcFailure(status)]({ message: `Simulated HMRC failure for testing scenario: ${testScenario}` });
+    return { result: { hmrcResponse: { ok: false, status, headers: {} }, data: null }, userSub };
   }
   /* v8 ignore stop */
 

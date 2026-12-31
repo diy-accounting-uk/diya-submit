@@ -18,7 +18,7 @@
 
   function siteText(id, english, values) {
     if (window.siteText) return window.siteText(id, english, values);
-    return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
   }
 
   // Chromium's Intl has no Welsh dates, so a Welsh date is written here with HMRC's Welsh month names.

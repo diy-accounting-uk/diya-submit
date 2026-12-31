@@ -896,7 +896,7 @@
           "caption": "First, the year's income and costs go to HMRC on the update form.",
           "headline": "Send the year's figures",
           "keyWord": "figures",
-          "instruction": "Choose Go to quarterly update on the Self Assessment dashboard."
+          "instruction": "Choose Go to file a quarterly update on the Income Tax dashboard."
         },
         {
           "action": "type",
@@ -1279,9 +1279,9 @@
         {
           "action": "point",
           "target": "#totalIncomeTaxAndNicsDue",
-          "caption": "The simulator gives a sample calculation. HMRC works yours out from your own figures.",
-          "headline": "A sample calculation",
-          "keyWord": "sample",
+          "caption": "The simulator works the tax out from the figures you sent: £0.00.",
+          "headline": "Tax to pay: £0.00",
+          "keyWord": "0.00",
           "dwellMs": 700,
           "instruction": "Read Total Income Tax and National Insurance due for the whole year."
         },

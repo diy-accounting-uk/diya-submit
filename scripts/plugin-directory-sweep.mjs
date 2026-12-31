@@ -2,27 +2,28 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
-// @capability MCP-28 Record where Claude's connector directory shows us for each search term
+// @capability MCP-28 Record where Claude's plugin marketplace shows us for each search term
 // - **Use when:** the plugin or connector listing changes and its position in Claude's marketplace must be measured before and after, term by term.
-// - **Does:** plugin-directory-sweep.mjs fetches claude.com/marketplace/connectors-plugins with a plain GET, reads the connector records from the page's self.__next_f.push script chunks (title, slug, oneLiner, author, popularityScore), and for each term counts the records whose title, one-liner or author holds it, gives our position by popularity among them and the first five titles. It writes one CSV (directory, term, matches, our position, first five) to the private repository's plugin-positions folder, or to --out. It throws when the page holds no record, so a changed page never writes an empty CSV.
+// - **Does:** plugin-directory-sweep.mjs fetches claude.com/marketplace/plugins with a plain GET. The page holds every record of the marketplace, plugins and connectors alike, in its self.__next_f.push script chunks. For each term it counts the records whose title, description or maker holds it, as the page's own search does. It gives our position by the page's rank among them, and the first five titles. It writes one CSV (directory, term, matches, our position, first five) to the private repository's plugin-positions folder, or to --out. It throws and names the kind when the page holds no plugin or no connector record, or fewer records than the page says it lists, so a changed page never writes a wrong CSV.
 // - **Run:** `node scripts/plugin-directory-sweep.mjs [--out target/plugin-positions/<date>.csv] [--html <saved page>]`
-// - **Entry:** `scripts/plugin-directory-sweep.mjs:connectorRecords`; `scripts/plugin-directory-sweep.mjs:sweepTerms`
+// - **Entry:** `scripts/plugin-directory-sweep.mjs:marketplaceRecords`; `scripts/plugin-directory-sweep.mjs:sweepTerms`
 // - **Files:** scripts/plugin-directory-sweep.mjs, app/unit-tests/scripts/pluginDirectorySweep.test.js
-// - **Keywords:** plugin directory, claude marketplace, connector listing, search terms, popularity, plugin positions, discovery, csv
+// - **Keywords:** plugin directory, claude marketplace, connector listing, search terms, rank, plugin positions, discovery, csv
 // - **Related:** MCP-27
 // @end-capability
 
 // scripts/plugin-directory-sweep.mjs
 //
 // The marketplace page is a Next.js page: its data arrives as strings pushed to self.__next_f,
-// split across script tags at arbitrary points. The strings are joined in order, then each
-// connector record ({"_id":"…","title":…}) is read as JSON.
+// split across script tags at arbitrary points. The strings are joined in order, then each record
+// ({"_id":"…","title":…}) is read as JSON. A plugin has a subheading and a madeBy, and a connector
+// a oneLiner and an author. The page shows 24 cards at a time, but holds all of them on every page.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const MARKETPLACE_URL = "https://claude.com/marketplace/connectors-plugins";
+export const MARKETPLACE_URL = "https://claude.com/marketplace/plugins";
 export const DIRECTORY = "claude";
 export const OUR_AUTHOR = /diy accounting/i;
 
@@ -53,6 +54,9 @@ export const TERMS = [
   "tax return",
   "diy accounting",
   "declaration",
+  "accounting software",
+  "bookkeeping software",
+  "mtd vat",
 ];
 
 const PUSH_CHUNK = /self\.__next_f\.push\((\[[\s\S]*?\])\)<\/script>/g;
@@ -86,12 +90,23 @@ function objectEnd(text, start) {
   return -1;
 }
 
+const KINDS = [
+  { kind: "plugin", description: "subheading", maker: "madeBy" },
+  { kind: "connector", description: "oneLiner", maker: "author" },
+];
+
+/** How many plugins the page says it lists ("2598 plugins"), or null when it does not say. */
+export function statedCount(html) {
+  const stated = />\s*([\d,]+)(?:<!-- -->)?\s*plugins\s*</.exec(html);
+  return stated ? Number(stated[1].replaceAll(",", "")) : null;
+}
+
 /**
- * The connector records in the marketplace page, one per slug.
+ * Every plugin and connector record of the marketplace page, one per slug.
  * @param {string} html - the page as served
- * @returns {Array<{title: string, slug: string, oneLiner: string, author: string, popularityScore: number}>}
+ * @returns {Array<{kind: "plugin"|"connector", title: string, slug: string, description: string, maker: string, rank: number|null}>}
  */
-export function connectorRecords(html) {
+export function marketplaceRecords(html) {
   const text = nextFlightText(html);
   const bySlug = new Map();
   for (let start = text.indexOf('{"_id":'); start >= 0; start = text.indexOf('{"_id":', start + 1)) {
@@ -103,37 +118,50 @@ export function connectorRecords(html) {
     } catch {
       continue;
     }
-    if (typeof record.title !== "string" || typeof record.slug !== "string" || typeof record.popularityScore !== "number") continue;
-    if (!bySlug.has(record.slug)) {
-      bySlug.set(record.slug, {
-        title: record.title,
-        slug: record.slug,
-        oneLiner: record.oneLiner ?? "",
-        author: record.author ?? "",
-        popularityScore: record.popularityScore,
-      });
+    if (typeof record.title !== "string" || typeof record.slug !== "string") continue;
+    const shape = KINDS.find(({ description, maker }) => description in record && maker in record);
+    if (!shape || bySlug.has(record.slug)) continue;
+    bySlug.set(record.slug, {
+      kind: shape.kind,
+      title: record.title,
+      slug: record.slug,
+      description: record[shape.description] ?? "",
+      maker: record[shape.maker] ?? "",
+      rank: record.rank ?? null,
+    });
+  }
+  const records = [...bySlug.values()];
+  for (const { kind, description, maker } of KINDS) {
+    if (!records.some((record) => record.kind === kind)) {
+      throw new Error(
+        `No ${kind} record found in the marketplace page (no {"_id":…,"title":…,"slug":…,"${description}":…,"${maker}":…} object in its self.__next_f.push chunks); the page's shape has changed`,
+      );
     }
   }
-  if (bySlug.size === 0) {
+  const stated = statedCount(html);
+  if (stated !== null && records.length < stated) {
     throw new Error(
-      `No connector record found in the marketplace page (no {"_id":…,"title":…,"slug":…,"popularityScore":…} object in its self.__next_f.push chunks); the page's shape has changed`,
+      `The marketplace page says that it lists ${stated} plugins, and holds ${records.length} records; it no longer holds them all`,
     );
   }
-  return [...bySlug.values()];
+  return records;
 }
 
+// The page's order: rank 1 first, and a record with no rank after every ranked one.
+const byRank = (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || 0;
+
 /**
- * For each term: the records whose title, one-liner or author holds it (case-insensitive
- * substring), our position among them by popularity (1 is the most popular; null when we are not
- * among them) and the first five titles in that order.
+ * For each term: the records whose title, description or maker holds it (case-insensitive
+ * substring), our position among them by rank (1 is the first; null when we are not among them)
+ * and the first five titles in that order.
  */
 export function sweepTerms(records, terms = TERMS, ours = OUR_AUTHOR) {
   return terms.map((term) => {
     const needle = term.toLowerCase();
     const matched = records
-      .filter((record) => [record.title, record.oneLiner, record.author].some((field) => field.toLowerCase().includes(needle)))
-      .sort((a, b) => b.popularityScore - a.popularityScore);
-    const position = matched.findIndex((record) => ours.test(record.title) || ours.test(record.author));
+      .filter((record) => [record.title, record.description, record.maker].some((field) => field.toLowerCase().includes(needle)))
+      .sort(byRank);
+    const position = matched.findIndex((record) => ours.test(record.title) || ours.test(record.maker));
     return {
       directory: DIRECTORY,
       term,
@@ -175,11 +203,15 @@ async function main() {
     if (!response.ok) throw new Error(`${MARKETPLACE_URL} answered ${response.status}`);
     html = await response.text();
   }
-  const records = connectorRecords(html);
+  const records = marketplaceRecords(html);
   const rows = sweepTerms(records);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out, toCsv(rows));
-  console.log(`${records.length} connector records, ${rows.length} terms: ${out}`);
+  const plugins = records.filter(({ kind }) => kind === "plugin").length;
+  const listed = records.some(({ title, maker }) => OUR_AUTHOR.test(title) || OUR_AUTHOR.test(maker));
+  console.log(
+    `${records.length} records (${plugins} plugins, ${records.length - plugins} connectors), the page states ${statedCount(html) ?? "no count"}; ours is ${listed ? "listed" : "not listed"}; ${rows.length} terms: ${out}`,
+  );
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

@@ -42,6 +42,7 @@ const NON_FILING_ACTIVITIES = [
   "company-watch-list",
   "due-list",
   "company-reports",
+  "file-company-tax-return-alone",
   "file-company-tax-return-with-accounts",
   "file-revised-accounts",
   "my-receipts",

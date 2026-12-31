@@ -14,7 +14,8 @@
 
 // Runs one behaviour suite through its lane script (npm run test:<suite>-<lane>), with two options:
 //   --synthetic  sets HMRC_ACCOUNT=synthetic for the run
-//   --report     after the run, writes the suite's test report and publishes it to web-test-local
+//   --report     after the run, writes the suite's test report and publishes it to web-test-local; the report shows the
+//                video and the pictures of a passed test, so the run keeps them
 // The exit code is the suite's.
 //
 //   npm run test:behaviour -- <suite> <lane> [--synthetic] [--report]
@@ -54,7 +55,11 @@ export function parseArguments(argv) {
 
 export function main(argv = process.argv.slice(2)) {
   const { suite, lane, synthetic, report } = parseArguments(argv);
-  const env = synthetic ? { ...process.env, HMRC_ACCOUNT: "synthetic" } : process.env;
+  const env = {
+    ...(report ? { PW_VIDEO: "on", PW_SCREENSHOT: "on" } : {}),
+    ...process.env,
+    ...(synthetic ? { HMRC_ACCOUNT: "synthetic" } : {}),
+  };
   const run = spawnSync("npm", ["run", `test:${suite}-${lane}`], { stdio: "inherit", env });
   const exitCode = run.status ?? 1;
   if (!report) return exitCode;

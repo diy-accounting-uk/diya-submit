@@ -11,7 +11,7 @@ import { longDateText } from "./long-period.js";
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 /**
  * The total of a set of figures; a blank or non-numeric figure counts as nothing.

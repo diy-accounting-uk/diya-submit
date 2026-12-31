@@ -37,8 +37,15 @@
   },
   "fullWidthFrames": true,
   "consentAnswer": "declined",
-  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
-  "environments": ["ci", "simulator"],
+  "suppress": [
+    "#syntheticIndicator",
+    "#feedbackEngagementBanner",
+    "#feedbackEngagementSection",
+    "#browserStatus:has(+ #browserStep:not([hidden]))",
+    ".harness-turn[data-turn-id='authorise'] pre",
+    ".harness-turn[data-turn-id='codes'] pre"
+  ],
+  "environments": ["simulator"],
   "finalHoldMs": 6000,
   "scenes": [
     {
@@ -181,10 +188,10 @@
           "action": "await",
           "until": ".harness-turn[data-turn-id='authorise'][data-outcome]",
           "label": "authorise",
-          "caption": "The server answers with a link, not a token.",
+          "caption": "The server answers with a link, not a token. Its page opens beside the chat.",
           "headline": "A link, not a token",
           "keyWord": "link",
-          "instruction": "Read the answer: a link, not a token."
+          "instruction": "Check that a page opens beside the chat: the server answers with its link, not with a token."
         },
         {
           "action": "click",
@@ -200,18 +207,20 @@
         },
         {
           "action": "click",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "role": "button",
             "name": "Continue"
           },
-          "caption": "The link opens HMRC's permission page beside the chat.",
-          "headline": "HMRC's page opens",
-          "keyWord": "page",
-          "instruction": "Choose Continue on the page that the link opens beside the chat."
+          "caption": "HMRC's permission page says what Submit asks for.",
+          "headline": "What Submit asks",
+          "keyWord": "asks",
+          "instruction": "Read what Submit asks for, then choose Continue."
         },
         {
           "action": "click",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "role": "button",
@@ -224,6 +233,7 @@
         },
         {
           "action": "fill",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "selector": "#userId"
@@ -231,12 +241,13 @@
           "value": "mcp-grant-user",
           "secret": true,
           "caption": "A test user ID.",
-          "headline": "HMRC user id",
+          "headline": "HMRC user ID",
           "keyWord": "user",
           "instruction": "Enter the test user ID."
         },
         {
           "action": "fill",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "selector": "#password"
@@ -250,6 +261,7 @@
         },
         {
           "action": "click",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "role": "button",
@@ -262,6 +274,7 @@
         },
         {
           "action": "click",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "selector": "#givePermission"
@@ -533,10 +546,10 @@
           "action": "await",
           "until": ".harness-turn[data-turn-id='codes'][data-outcome]",
           "label": "codes",
-          "caption": "The server answers with a link.",
+          "caption": "The server answers with a link. Its page opens beside the chat.",
           "headline": "A link for the code",
           "keyWord": "link",
-          "instruction": "Read the link in the server's answer."
+          "instruction": "Check that the page for the code opens beside the chat."
         },
         {
           "action": "click",
@@ -552,6 +565,7 @@
         },
         {
           "action": "fill",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "selector": "#companyAuthCode"
@@ -559,12 +573,13 @@
           "value": "Sim0123",
           "secret": true,
           "caption": "The person types the company's authentication code on the page, not in the chat.",
-          "headline": "The code goes on the page",
-          "keyWord": "page",
+          "headline": "Type the code",
+          "keyWord": "code",
           "instruction": "Enter the company's authentication code on the page, not in the chat."
         },
         {
           "action": "click",
+          "headlineBeside": true,
           "target": {
             "frame": "#browserStep",
             "selector": "#saveCodesBtn"

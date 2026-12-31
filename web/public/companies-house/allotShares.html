@@ -105,10 +105,8 @@
         <form id="allotmentForm" novalidate>
           <fieldset class="form-group">
             <legend>Allotment dates</legend>
-            <p id="dates-hint" class="hint">
-              If all shares were allotted on the same day, enter that date as the from date. If shares were allotted over a period of time,
-              enter both dates.
-            </p>
+            <!-- companies-house-form-fields.js writes the form's guidance on the dates here. -->
+            <p id="dates-hint" class="hint"></p>
             <div class="form-group">
               <label for="startDate">From date</label>
               <input type="date" id="startDate" name="startDate" required aria-describedby="dates-hint" />

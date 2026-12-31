@@ -12,7 +12,7 @@
   const siteText = (id, english, values) =>
     window.siteText
       ? window.siteText(id, english, values)
-      : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+      : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
   let listRead = null;
 

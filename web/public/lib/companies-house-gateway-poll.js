@@ -19,7 +19,7 @@
   // page-chrome.js gives the text in the chosen language; without it the English stands, with its values.
   function siteText(id, english, values) {
     if (window.siteText) return window.siteText(id, english, values);
-    return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
   }
 
   function isSettled(result) {
@@ -58,7 +58,7 @@
   // acknowledgedSentence's sentence with its values in place, for a page that shows it as plain text.
   function acknowledgedText(submission) {
     const [text, values] = acknowledgedSentence(submission);
-    return text.replace(/\{([a-z]+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
+    return text.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
   }
 
   // What a reader is told when the polls end with the filing still being checked.
@@ -126,7 +126,7 @@
   // pendingProgressSentence's sentence with its values in place, for a page that shows it as plain text.
   function pendingProgressText(template, number, result) {
     const [text, values] = pendingProgressSentence(template, number, result);
-    return text.replace(/\{([a-z]+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
+    return text.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
   }
 
   // The sentence for a status code with no word here, with the code and the submission number in place.
@@ -140,7 +140,7 @@
   // statusSentence's sentence with its values in place, for a page that shows it as plain text.
   function statusText(template, number, statusCode) {
     const [text, values] = statusSentence(template, number, statusCode);
-    return text.replace(/\{([a-z]+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
+    return text.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (name in values ? String(values[name]) : whole));
   }
 
   window.companiesHouseGatewayPoll = {

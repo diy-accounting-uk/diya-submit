@@ -110,7 +110,12 @@ export const loadSchemasFrom = async () => {};
 export const buildBookFromRegister = async ({ periodEnd, officers }) => ({
   book: { directors: officers, documentInfo: { periodCoveredStart: "2025-04-01", periodCoveredEnd: periodEnd } },
   lines: [],
-  differences: [],
+  differences: [
+    { code: "officers-left-out", text: "The book leaves out 1 officer(s): Rowan Pike (llp-member) holds a role the book does not carry." },
+    { code: "filed-accounts", text: "Prior year: fixed assets fall by 1250 more than the charge and the disposals in the fixed asset note." },
+    { code: "filed-accounts", text: "Prior year: the book's net assets are 8200 and the file's 8100." },
+    { code: "no-members", text: "The shareholders were not looked up, so the book lists no members." },
+  ],
 });
 export const isTwelveWholeMonths = () => true;
 export const savePackageZip = async () => ({ zip: new Uint8Array([80, 75]), filename: "GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip" });
@@ -369,9 +374,14 @@ test.describe("Download spreadsheets", () => {
         matches: "1 company matches. Choose one.",
         yearEnd: ["1 April 2025 to 31 March 2026, accounts due 31 December 2026", "Overdue", "Populate with Companies House data"],
         selected: "Year end 31 March 2026. Selected in the year-end list. Generate fills a package with Companies House data.",
-        generate: "Generate HARBOUR LANE JOINERY LIMITED 31 March 2026 spreadsheets with optional donation",
+        generate: "Generate HARBOUR LANE JOINERY LIMITED 31 March 2026 spreadsheets",
         ready: "The package is ready.",
-        contents: "What is in the package",
+        headings: ["What is in the package", "Check these before you rely on the package"],
+        differences: [
+          "The book leaves out 1 officer(s): Rowan Pike (llp-member) holds a role the book does not carry.",
+          "Prior year: fixed assets fall by 1250 more than the charge and the disposals in the fixed asset note.",
+          "Prior year: the book's net assets are 8200 and the file's 8100.",
+        ],
         lastAccounts: "for the year ended 31 March 2025, are a PDF",
         again: "Download again",
       },
@@ -385,9 +395,14 @@ test.describe("Download spreadsheets", () => {
         yearEnd: ["1 Ebrill 2025 hyd at 31 Mawrth 2026, dyddiad cau’r cyfrifon 31 Rhagfyr 2026", "Yn hwyr", "Llenwi â data Tŷ’r Cwmnïau"],
         selected:
           "Diwedd blwyddyn 31 Mawrth 2026. Wedi’i ddewis yn y rhestr o ddiweddau blwyddyn. Mae Cynhyrchu yn llenwi pecyn â data Tŷ’r Cwmnïau.",
-        generate: "Cynhyrchu taenlenni HARBOUR LANE JOINERY LIMITED 31 Mawrth 2026 gyda rhodd ddewisol",
+        generate: "Cynhyrchu taenlenni HARBOUR LANE JOINERY LIMITED 31 Mawrth 2026",
         ready: "Mae’r pecyn yn barod.",
-        contents: "Beth sydd yn y pecyn",
+        headings: ["Beth sydd yn y pecyn", "Gwiriwch y rhain cyn dibynnu ar y pecyn"],
+        differences: [
+          "Mae’r llyfr yn gadael 1 swyddog allan: mae gan Rowan Pike (llp-member) rôl nad yw’r llyfr yn ei chynnwys.",
+          "Y flwyddyn flaenorol: mae asedau sefydlog yn gostwng 1250 yn fwy na’r tâl dibrisiant a’r gwarediadau yn y nodyn asedau sefydlog.",
+          "Y flwyddyn flaenorol: 8200 yw asedau net y llyfr a 8100 yw rhai’r ffeil.",
+        ],
         lastAccounts: "ar gyfer y flwyddyn a ddaeth i ben 31 Mawrth 2025",
         again: "Lawrlwytho eto",
       },
@@ -417,8 +432,40 @@ test.describe("Download spreadsheets", () => {
       await generate.click();
       await expect(page.locator("#company-generate-status")).toHaveText(words.ready);
       await expect(page.locator("#company-generate-download")).toHaveText(words.again);
-      await expect(page.locator("#company-generate-result h4")).toHaveText(words.contents);
+      await expect(page.locator("#company-generate-result h4")).toHaveText(words.headings);
+      await expect(page.locator("#company-generate-result ul").last().locator("li")).toHaveText(words.differences);
       await expect(page.locator("#company-generate-result")).toContainText(words.lastAccounts);
+    });
+  }
+
+  for (const [language, pagePath, generated, stored, again] of [
+    [
+      "English",
+      "/spreadsheets/download.html",
+      "Company package for SC123456, year ended 31 March 2026",
+      "Company March 2026 (Excel 2007)",
+      "Delete Company March 2026 (Excel 2007) from the list",
+    ],
+    [
+      "Welsh",
+      "/cy/spreadsheets/download.html",
+      "Pecyn cwmni ar gyfer SC123456, y flwyddyn a ddaeth i ben 31 Mawrth 2026",
+      "Company Mawrth 2026 (Excel 2007)",
+      "Dileu Company Mawrth 2026 (Excel 2007) o’r rhestr",
+    ],
+  ]) {
+    test(`the ${language} list gives each year end in words, and a package keeps its zip's file name`, async ({ page }) => {
+      const url = `${SPREADSHEETS_ORIGIN}/zips/${encodeURIComponent("GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip")}`;
+      await serveSite(page, {
+        downloads: [
+          { id: "0123456789abcdef", kind: "generated", companyNumber: "SC123456", yearEnd: "2026-03-31" },
+          { id: "fedcba9876543210", kind: "package", url, name: "Company March 2026 (Excel 2007)" },
+        ],
+      });
+      await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+      await expect(page.locator("#downloadsList .downloads-list-name")).toHaveText([generated, stored]);
+      await expect(page.locator("#downloadsList .downloads-list-delete").nth(1)).toHaveAttribute("aria-label", again);
+      await expect(page.locator("#downloadsList .downloads-list-link")).toHaveAttribute("href", url);
     });
   }
 

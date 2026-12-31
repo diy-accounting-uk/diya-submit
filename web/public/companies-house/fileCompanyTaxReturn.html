@@ -145,16 +145,16 @@
             </div>
           </fieldset>
           <div class="form-group">
-            <label for="companyNumber">Company number</label>
+            <label for="companyNumber">Company number or name</label>
             <p id="companyNumber-hint" class="hint">
-              8 characters, for example 00000001. Do not know it? <a href="companySearch.html">Search Companies House</a>.
+              A number is 8 characters, for example 00000001. For a name, you choose the company from a list.
             </p>
             <input
               type="text"
               id="companyNumber"
               name="companyNumber"
-              class="input--code"
               required
+              data-required-message="Enter the company's number or its name"
               value=""
               autocomplete="off"
               aria-describedby="companyNumber-hint"
@@ -162,6 +162,10 @@
             />
           </div>
           <button type="submit" id="companyLookupBtn" class="btn">Look up company</button>
+          <div id="companyChoice" class="company-choice">
+            <p role="status"></p>
+            <ul hidden></ul>
+          </div>
         </form>
       </div>
 
@@ -420,6 +424,7 @@
     <script src="../lib/companies-house-rejections.js"></script>
     <script src="../lib/companies-house-gateway-poll.js"></script>
     <script src="../lib/form-errors.js"></script>
+    <script src="../lib/companies-house-labels.js"></script>
     <script type="module" src="../submit.js"></script>
     <script src="../developer-mode.js"></script>
     <script src="../lib/request-cache.js"></script>

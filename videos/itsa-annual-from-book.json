@@ -56,8 +56,8 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
-          "headline": "A sandbox preview",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
           "keyWord": "sandbox"
         },
         {
@@ -87,8 +87,8 @@
         {
           "action": "login",
           "caption": "Your account keeps a whole year's filings in one place.",
-          "headline": "Confirm your identity",
-          "keyWord": "identity"
+          "headline": "Choose how to sign in",
+          "keyWord": "sign"
         },
         {
           "action": "consent"
@@ -298,7 +298,7 @@
           "target": "#class4NicsExemptionReason",
           "value": "over-state-pension-age",
           "caption": "Then what your records cannot say: a claim, such as no Class 4 National Insurance.",
-          "headline": "Type your own claims",
+          "headline": "Add your own claims",
           "keyWord": "claims",
           "instruction": "Choose the reason in the Class 4 National Insurance exemption reason list, if one applies."
         },
@@ -389,7 +389,7 @@
         {
           "action": "point",
           "scrollTo": "#annualSubmissionCopy .customer-copy-section:nth-of-type(2)",
-          "target": "#annualSubmissionCopy .customer-copy-section:nth-of-type(2)",
+          "target": "#annualSubmissionCopy tr:has-text('Annual investment allowance')",
           "caption": "Every figure you claimed is on the record, ready to keep.",
           "headline": "Keep this copy",
           "keyWord": "keep",

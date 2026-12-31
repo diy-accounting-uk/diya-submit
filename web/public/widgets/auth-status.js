@@ -5,7 +5,7 @@
   // page-chrome.js gives the text in the chosen language; without it the English stands.
   function siteText(id, english, values) {
     if (window.siteText) return window.siteText(id, english, values);
-    return english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
   }
 
   const PERSON_ICON_PATH = "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z";

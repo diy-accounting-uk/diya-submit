@@ -10,7 +10,7 @@
 const siteText = (id, english, values) =>
   typeof window !== "undefined" && window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 const KIND_TITLES = {
   "vat-return": () => siteText("receipts.kind-vat-return", "VAT return"),

@@ -151,8 +151,11 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ matrix.id }}
-          retention-days: 7
-          path: target/behaviour-test-results/
+          retention-days: 3
+          # submitVatBehaviour-simulator writes to a folder that ends with its port.
+          path: |
+            target/behaviour-test-results/
+            target/behaviour-test-results-*/
 
   # Proxy behaviour test - requires Docker and HMRC sandbox secrets
   # Uses manual Playwright install (not container) because Docker is needed for mock-oauth2-server
@@ -245,7 +248,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: behaviour-test-proxy-submit-vat-results
-          retention-days: 7
+          retention-days: 3
           path: |
             target/behaviour-test-results/
 
@@ -255,7 +258,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: behaviour-test-proxy-submit-vat-reports
-          retention-days: 7
+          retention-days: 3
           path: |
             target/test-reports/
 
@@ -265,7 +268,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: behaviour-test-proxy-submit-vat-dynamodb
-          retention-days: 7
+          retention-days: 3
           path: |
             target/behaviour-test-results/**/*.jsonl
 

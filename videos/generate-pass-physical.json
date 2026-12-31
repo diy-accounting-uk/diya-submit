@@ -2,8 +2,10 @@
   "$schema": "./scene-script.schema.json",
   "name": "generate-pass-physical",
   "title": "Generate a physical pass to print",
-  "description": "A signed-in walk through generating a physical pass: a code for merchandise or print that gives whoever redeems it free VAT submission access.",
+  "description": "A signed-in walk through generating a physical pass: a code for merchandise or print that gives whoever redeems it free VAT submission access for a day.",
   "auth": "user",
+  "environments": ["simulator"],
+  "liveAddress": true,
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html", "web/public/passes/generate-physical.html"],
   "viewport": {
     "width": 1920,
@@ -48,7 +50,7 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "A physical pass is a code you can print or put on merchandise.",
+          "caption": "A physical pass is a code you can print on a t-shirt, mug or sticker.",
           "headline": "Give away a physical pass",
           "keyWord": "pass"
         },
@@ -139,7 +141,9 @@
             "role": "button",
             "name": "Generate Physical Pass"
           },
-          "caption": "Unlike the digital pass, this one has no time limit, just a use limit.",
+          "expectsNavigation": true,
+          "waitFor": "#generatePassBtn:not([disabled])",
+          "caption": "It uses 10 tokens. The pass has no expiry date and works for one scan.",
           "headline": "Open Generate Physical Pass",
           "keyWord": "Generate"
         },
@@ -151,9 +155,11 @@
         {
           "action": "click",
           "target": "#generatePassBtn",
-          "caption": "It works the same way whether it ends up on a mug or a leaflet.",
-          "headline": "Mint the code",
-          "keyWord": "code"
+          "expectsNavigation": true,
+          "waitFor": "#generatedPassesList [data-pass-code]",
+          "caption": "The new pass opens on Bundles, under My generated passes.",
+          "headline": "Generate the pass",
+          "keyWord": "Generate"
         },
         {
           "action": "await",
@@ -163,7 +169,7 @@
         {
           "action": "point",
           "target": "#generatedPassesList .pass-code",
-          "caption": "This is the code, ready to print or engrave.",
+          "caption": "This is the code. Designs to print opens the artwork for a t-shirt, mug or sticker.",
           "headline": "Ready to print",
           "keyWord": "print",
           "dwellMs": 500,

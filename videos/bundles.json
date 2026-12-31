@@ -4,6 +4,7 @@
   "title": "View and edit your bundles",
   "description": "A signed-in walk through the bundles page: what you can add, typing a pass into the pass box, the pass page that shows what the pass gives, redeeming it, and removing a bundle you no longer want.",
   "auth": "user",
+  "environments": ["simulator"],
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html", "web/public/pass.html"],
   "viewport": {
     "width": 1920,
@@ -86,6 +87,8 @@
             "role": "link",
             "name": "Bundles"
           },
+          "expectsNavigation": true,
+          "waitFor": "#catalogBundles .service-item",
           "caption": "Bundles decide which activities you can run.",
           "headline": "Open your bundles",
           "keyWord": "bundles"
@@ -252,12 +255,13 @@
         },
         {
           "action": "scroll",
-          "target": "#catalogBundles"
+          "target": "#catalogBundles button[data-bundle-id='day-guest']"
         },
         {
-          "action": "hold",
-          "ms": 1200,
-          "caption": "It is back in the list of bundles you can add.",
+          "action": "point",
+          "target": "#catalogBundles button[data-bundle-id='day-guest']",
+          "dwellMs": 1200,
+          "caption": "The day pass is back in the list of bundles you can add.",
           "headline": "Back in the list",
           "keyWord": "list",
           "instruction": "Choose Remove beside a current bundle, then check that the page says it was removed."

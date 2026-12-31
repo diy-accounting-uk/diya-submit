@@ -378,7 +378,7 @@ const SCENES_WITH_TEXT_ONLY = SCENES.map((s, index) => {
 async function serveWalkthroughManifest(page, scenes = SCENES) {
   await serveRealSite(page);
   const videos = MANIFEST.videos.map((v) => {
-    const { walkthrough: _ignored, ...rest } = v;
+    const { walkthrough: _ignored, awaitingRecording: _waits, ...rest } = v;
     return v.id === WITH_WALKTHROUGH.id ? { ...rest, walkthrough: scenes } : rest;
   });
   await page.route("**/videos/publish.json", (route) =>

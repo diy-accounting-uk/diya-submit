@@ -5,7 +5,7 @@
 const siteText = (id, english, values) =>
   window.siteText
     ? window.siteText(id, english, values)
-    : english.replace(/\{([a-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
+    : english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 
 // Sign in with one identity provider via Cognito. A ?provider= value on the address, when it
 // is on the allow list, replaces the button's provider.
@@ -79,6 +79,19 @@ try {
   if (sessionStorage.getItem("passAddOnReturn")) document.getElementById("pendingPassNote").hidden = false;
 } catch {}
 
+// The activity that opens an address: one whose own query the address carries, or else the one of the page alone.
+function activityAt(address, activities, activityPagePath) {
+  // A Welsh copy's address names the same activity as its English page.
+  const pathname = address.pathname.replace(/^\/cy\//, "/");
+  const opening = activities
+    .filter((activity) => activityPagePath(activity))
+    .map((activity) => ({ activity, page: new URL(activityPagePath(activity), window.location.origin) }))
+    .filter(
+      ({ page }) => page.pathname === pathname && [...page.searchParams].every(([name, value]) => address.searchParams.get(name) === value),
+    );
+  return (opening.find(({ page }) => page.search) ?? opening[0])?.activity;
+}
+
 // A page that sent the visitor here names itself in ?next=. The callback returns to it, and the
 // page names the activity the visitor chose.
 async function noteDestination() {
@@ -92,9 +105,7 @@ async function noteDestination() {
   try {
     const catalogService = await import("/lib/services/catalog-service.js");
     const catalog = catalogService.parseCatalogueText(await catalogService.fetchCatalogText());
-    // A Welsh copy's address names the same activity as its English page.
-    const page = new URL(target, window.location.origin).pathname.replace(/^\/(cy\/)?/, "");
-    const activity = (catalog.activities || []).find((candidate) => catalogService.activityPagePath(candidate) === page);
+    const activity = activityAt(new URL(target, window.location.origin), catalog.activities || [], catalogService.activityPagePath);
     if (!activity) return;
     const note = document.getElementById("signInDestination");
     note.textContent = siteText("login.continue-to", "Sign in to continue to {name}.", {

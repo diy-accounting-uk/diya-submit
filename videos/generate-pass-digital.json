@@ -4,6 +4,8 @@
   "title": "Generate a digital pass to give away",
   "description": "A signed-in walk through generating a digital pass: a shareable link that gives whoever redeems it free VAT submission access for 7 days.",
   "auth": "user",
+  "environments": ["simulator"],
+  "liveAddress": true,
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html", "web/public/passes/generate-digital.html"],
   "viewport": {
     "width": 1920,
@@ -35,7 +37,7 @@
       "sidePct": 12.5
     }
   },
-  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection", ".pass-copy-row:has(#generatedPassUrl)"],
+  "suppress": ["#syntheticIndicator", "#feedbackEngagementBanner", "#feedbackEngagementSection"],
   "finalHoldMs": 3000,
   "scenes": [
     {
@@ -139,7 +141,9 @@
             "role": "button",
             "name": "Generate Digital Pass"
           },
-          "caption": "This spends a handful of tokens to mint a shareable pass.",
+          "expectsNavigation": true,
+          "waitFor": "#generatePassBtn:not([disabled])",
+          "caption": "This uses 10 tokens to make a pass you can share.",
           "headline": "Open Generate Digital Pass",
           "keyWord": "Generate",
           "instruction": "Choose Generate Digital Pass on the activities page."
@@ -152,7 +156,7 @@
         {
           "action": "type",
           "target": "#passNotes",
-          "text": "Video demo",
+          "text": "Spring trade fair",
           "caption": "A note for your own records, not shown to whoever redeems it.",
           "headline": "Add a note (optional)",
           "keyWord": "note",
@@ -161,6 +165,8 @@
         {
           "action": "click",
           "target": "#generatePassBtn",
+          "expectsNavigation": true,
+          "waitFor": "#generatedPassesList [data-pass-code]",
           "caption": "The new pass opens on Bundles, under My generated passes.",
           "headline": "Find the new pass",
           "keyWord": "pass",

@@ -235,7 +235,7 @@
     const text = welsh === undefined ? english : welsh;
     if (welsh !== undefined) englishOfWelsh.set(welsh, english);
     if (!values) return text;
-    return text.replace(/\{([a-z]+)\}/g, function (whole, name) {
+    return text.replace(/\{([A-Za-z]+)\}/g, function (whole, name) {
       return Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : whole;
     });
   }
