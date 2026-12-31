@@ -2,7 +2,7 @@
   "$schema": "./scene-script.schema.json",
   "name": "itsa-in-year-estimate",
   "title": "Check an in-year estimate",
-  "description": "A signed-in walk through Making Tax Digital for Income Tax's tax calculation: ask HMRC for an in-year estimate of what the tax year owes, based on what has been submitted so far.",
+  "description": "A signed-in walk through Making Tax Digital for Income Tax's tax calculation: ask HMRC for its estimate of your tax for the year so far, from what has been sent to it. Nothing is to be paid from the estimate.",
   "auth": "user",
   "pages": ["web/public/index.html", "web/public/auth/login.html", "web/public/bundles.html", "web/public/hmrc/itsa/taxCalculation.html"],
   "hmrcServices": ["mtd-vat", "mtd-income-tax"],
@@ -109,7 +109,12 @@
         {
           "action": "ensureBundle",
           "bundle": "Resident Pro",
-          "testPass": true,
+          "testPass": true
+        },
+        {
+          "action": "point",
+          "target": "#currentBundles .bundle-row:has-text('Resident Pro')",
+          "dwellMs": 500,
           "caption": "Resident Pro opens the Self Assessment activities.",
           "headline": "Unlock Self Assessment",
           "keyWord": "Self"
@@ -131,20 +136,26 @@
           "waitFor": "#itsaCalculationTriggerForm"
         },
         {
-          "action": "caption",
-          "text": "Check what the year owes at any point, not just at the end.",
-          "headline": "Check anytime",
-          "keyWord": "anytime",
+          "action": "point",
+          "target": ".subtitle",
+          "caption": "Ask HMRC for its estimate so far at any point in the tax year.",
+          "headline": "HMRC's estimate so far",
+          "keyWord": "estimate",
+          "dwellMs": 700,
           "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
         },
         {
-          "action": "caption",
-          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "action": "point",
+          "target": "p.hint[data-feature-status='sandbox']",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "headline": "A sandbox example",
           "keyWord": "sandbox",
+          "dwellMs": 700,
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
-        { "action": "callToAction" },
+        {
+          "action": "callToAction"
+        },
         {
           "action": "type",
           "target": "#nino",
@@ -159,7 +170,11 @@
         {
           "action": "select",
           "target": "#taxYear",
-          "value": "2025-26"
+          "value": "2026-27",
+          "caption": "Choose the tax year that runs now.",
+          "headline": "The present tax year",
+          "keyWord": "present",
+          "instruction": "Choose the present tax year in the Tax year list."
         },
         {
           "action": "select",
@@ -172,16 +187,16 @@
         },
         {
           "action": "testScenario",
-          "value": "UK_SE_GIFTAID_EXAMPLE",
-          "caption": "Ask HMRC to calculate now.",
-          "headline": "Calculate now",
-          "keyWord": "Calculate",
-          "instruction": "Choose Calculate to ask HMRC to work out the figure now."
+          "value": "UK_SE_GIFTAID_EXAMPLE"
         },
         {
           "action": "click",
           "target": "#triggerBtn",
-          "expectsNavigation": true
+          "expectsNavigation": true,
+          "caption": "Ask HMRC to calculate now.",
+          "headline": "Calculate now",
+          "keyWord": "Calculate",
+          "instruction": "Choose Calculate to ask HMRC to work out the figure now."
         },
         {
           "action": "hmrcAuthorise",
@@ -202,58 +217,58 @@
           "action": "point",
           "target": "#calculationDisclaimer",
           "headlineBeside": true,
-          "caption": "This note stands before any figure.",
-          "headline": "A note before the figures",
-          "keyWord": "note",
+          "caption": "Nothing is to be paid from an estimate, and it can still change.",
+          "headline": "Nothing to pay now",
+          "keyWord": "Nothing",
           "dwellMs": 700,
-          "instruction": "Read the note that stands before the figures."
-        },
-        {
-          "action": "point",
-          "target": "#calculationDisclaimer",
-          "caption": "It is an estimate, and it can still change.",
-          "headline": "Still an estimate",
-          "keyWord": "estimate",
-          "dwellMs": 700,
-          "instruction": "Read the note: the figure is an estimate and can still change."
+          "instruction": "Read the note above the figures: you do not need to pay any tax from an estimate."
         },
         {
           "action": "point",
           "target": "tr:has(#totalIncomeTaxAndNicsDue)",
           "headlineBeside": true,
-          "caption": "What the year owes so far goes here. The figures are HMRC's sample.",
-          "headline": "What it owes so far",
-          "keyWord": "owes",
+          "caption": "Your estimate stands here. This figure is HMRC's sample.",
+          "headline": "A sample estimate",
+          "keyWord": "sample",
           "dwellMs": 700,
-          "instruction": "Read Total Income Tax and National Insurance due so far."
+          "instruction": "Read Estimated Income Tax and National Insurance."
+        },
+        {
+          "action": "point",
+          "target": "#calculationCopy .customer-copy-section .customer-copy-explanation",
+          "caption": "It leaves out income that HMRC has not been told of yet.",
+          "headline": "What it leaves out",
+          "keyWord": "leaves",
+          "dwellMs": 700,
+          "instruction": "Read HMRC's estimate so far beside the figure: it leaves out income that HMRC has not been told of yet."
         },
         {
           "action": "point",
           "scrollTo": "#calculationCopy .customer-copy-header",
           "target": "#calculationCopy .customer-copy-header",
-          "caption": "This is the estimate as HMRC made it: the calculation ID, its status and the date.",
-          "headline": "The estimate as made",
-          "keyWord": "estimate",
-          "dwellMs": 600,
+          "caption": "The business, the figures and the date in this record are HMRC's sample.",
+          "headline": "HMRC's sample record",
+          "keyWord": "sample",
+          "dwellMs": 700,
           "instruction": "Read the record for the calculation ID, its status and the date."
         },
         {
           "action": "hold",
-          "ms": 2500
+          "ms": 1500
         },
         {
           "action": "point",
-          "scrollTo": "#calculationCopy .customer-copy-section",
-          "target": "#calculationCopy .customer-copy-section",
-          "caption": "HMRC gives each amount a line of its own.",
+          "scrollTo": "#calculationCopy .customer-copy-section[aria-label='Income Tax and National Insurance']",
+          "target": "#calculationCopy .customer-copy-section[aria-label='Income Tax and National Insurance']",
+          "caption": "Each amount in the sample has a line. The record says when one is missing.",
           "headline": "Each amount on a line",
           "keyWord": "amount",
-          "dwellMs": 600,
-          "instruction": "Read each amount in the record."
+          "dwellMs": 700,
+          "instruction": "Read each amount in the record, and the note beside it on any amount that HMRC does not give."
         },
         {
           "action": "hold",
-          "ms": 2500
+          "ms": 1500
         },
         {
           "action": "hold",
@@ -267,9 +282,15 @@
           "action": "hold",
           "ms": 1200
         },
-        { "action": "nextVideo" },
-        { "action": "subscribeAsk" },
-        { "action": "endCard" }
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
       ]
     }
   ]
