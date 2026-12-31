@@ -917,10 +917,10 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Ask for the summary of the year.",
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
           "headline": "Ask for the summary",
           "keyWord": "summary",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "action": "await",

@@ -458,10 +458,10 @@
         {
           "action": "click",
           "target": "#itsaCheckFileBtn",
-          "caption": "File the adjustments.",
+          "caption": "HMRC takes a real adjustment once the tax year has ended.",
           "headline": "File the adjustments",
           "keyWord": "File",
-          "instruction": "Choose File tax liability adjustments."
+          "instruction": "Choose File tax liability adjustments. HMRC takes a real adjustment once the tax year has ended."
         },
         {
           "action": "await",

@@ -2618,8 +2618,8 @@
           "scene": "adjustments",
           "step": 7,
           "headline": "Ask for the summary",
-          "caption": "Ask for the summary of the year.",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "scene": "adjustments",
@@ -2716,8 +2716,8 @@
           "scene": "tax-calculation",
           "step": 4,
           "headline": "Intent to finalise",
-          "caption": "Intent to finalise is the calculation the final declaration confirms.",
-          "instruction": "Choose Intent to finalise in the Calculation type list."
+          "caption": "The final declaration confirms this one. HMRC makes it once the tax year has ended.",
+          "instruction": "Choose Intent to finalise in the Calculation type list. HMRC makes this calculation once the tax year has ended."
         },
         {
           "scene": "tax-calculation",
@@ -2751,8 +2751,8 @@
           "scene": "final-declaration",
           "step": 1,
           "headline": "The final step",
-          "caption": "The last step confirms this calculation and files the return.",
-          "instruction": "Choose Continue to Final Declaration."
+          "caption": "HMRC takes a real declaration once the tax year has ended.",
+          "instruction": "Choose Continue to Final Declaration. HMRC takes a real declaration once the tax year has ended."
         },
         {
           "scene": "final-declaration",
@@ -3245,8 +3245,8 @@
           "scene": "adjustments",
           "step": 8,
           "headline": "Ask for the summary",
-          "caption": "Ask for the summary of the year.",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "scene": "adjustments",
@@ -7306,8 +7306,8 @@
           "scene": "adjustments",
           "step": 8,
           "headline": "Ask for the summary",
-          "caption": "Ask for the summary of the year.",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "scene": "adjustments",
@@ -8877,8 +8877,8 @@
           "scene": "adjustments",
           "step": 22,
           "headline": "File the adjustments",
-          "caption": "File the adjustments.",
-          "instruction": "Choose File tax liability adjustments."
+          "caption": "HMRC takes a real adjustment once the tax year has ended.",
+          "instruction": "Choose File tax liability adjustments. HMRC takes a real adjustment once the tax year has ended."
         },
         {
           "scene": "adjustments",

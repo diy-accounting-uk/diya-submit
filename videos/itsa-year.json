@@ -885,10 +885,10 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Ask for the summary of the year.",
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
           "headline": "Ask for the summary",
           "keyWord": "summary",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "action": "await",
@@ -1120,10 +1120,10 @@
           "action": "select",
           "target": "#calculationType",
           "value": "intent-to-finalise",
-          "caption": "Intent to finalise is the calculation the final declaration confirms.",
+          "caption": "The final declaration confirms this one. HMRC makes it once the tax year has ended.",
           "headline": "Intent to finalise",
           "keyWord": "finalise",
-          "instruction": "Choose Intent to finalise in the Calculation type list."
+          "instruction": "Choose Intent to finalise in the Calculation type list. HMRC makes this calculation once the tax year has ended."
         },
         {
           "action": "testScenario",
@@ -1197,10 +1197,10 @@
             "role": "link",
             "name": "Continue to Final Declaration"
           },
-          "caption": "The last step confirms this calculation and files the return.",
+          "caption": "HMRC takes a real declaration once the tax year has ended.",
           "headline": "The final step",
           "keyWord": "final",
-          "instruction": "Choose Continue to Final Declaration."
+          "instruction": "Choose Continue to Final Declaration. HMRC takes a real declaration once the tax year has ended."
         },
         {
           "action": "await",
