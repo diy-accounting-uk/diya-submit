@@ -1261,6 +1261,7 @@
       forgetBook,
       restoreWorkbookNote,
       workbookNote: () => workbookNote,
+      regimeChanged: () => workbookNote && showWorkbookNote(workbookNote),
     };
     // What stands at the button that files is of the card before this one.
     showWorkbookNote();
@@ -1384,6 +1385,8 @@
     forgetBook: () => mountedCard?.forgetBook(),
     workbookNote: () => mountedCard?.workbookNote(),
     restoreWorkbookNote: (note) => mountedCard?.restoreWorkbookNote(note),
+    // The warning names the lines of the accounts that the form shows.
+    regimeChanged: () => mountedCard?.regimeChanged(),
     showSavedBooksFor,
     showFilingsFor,
     fillMicroEntityFormFromMapped: async (mapped) => (await loadCompanyForms()).fillMicroEntityFormFromMapped(mapped),

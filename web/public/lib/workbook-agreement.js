@@ -145,12 +145,12 @@ function leftOutPart(leftOut, form) {
     () =>
       siteText(
         "workbook.left-out-one",
-        "1 row of your workbook is not in this form, so its figures are too low or too high by that row. Correct the row in your spreadsheet and load it again:",
+        "1 row of your workbook is not in this form, so its figures can be too low or too high. Correct the row in your spreadsheet and load it again:",
       ),
     (values) =>
       siteText(
         "workbook.left-out",
-        "{count} rows of your workbook are not in this form, so its figures are too low or too high by those rows. Correct the rows in your spreadsheet and load it again:",
+        "{count} rows of your workbook are not in this form, so its figures can be too low or too high. Correct the rows in your spreadsheet and load it again:",
         values,
       ),
   ];
@@ -158,12 +158,12 @@ function leftOutPart(leftOut, form) {
     () =>
       siteText(
         "workbook.left-out-book-one",
-        "1 row of your workbook is not in the DIYA-GL book, so its figures are too low or too high by that row. Correct the row in your spreadsheet and load it again:",
+        "1 row of your workbook is not in the DIYA-GL book, so its figures can be too low or too high. Correct the row in your spreadsheet and load it again:",
       ),
     (values) =>
       siteText(
         "workbook.left-out-book",
-        "{count} rows of your workbook are not in the DIYA-GL book, so its figures are too low or too high by those rows. Correct the rows in your spreadsheet and load it again:",
+        "{count} rows of your workbook are not in the DIYA-GL book, so its figures can be too low or too high. Correct the rows in your spreadsheet and load it again:",
         values,
       ),
   ];
@@ -226,21 +226,30 @@ const TAKEN_BY = {
       "This form takes the income and the expenses of its period from the entries, not from these accounts.",
     ),
   "itsa-annual": () => siteText("workbook.taken-annual", "This form takes only your allowances and adjustments from the workbook."),
-  "book": () => siteText("workbook.taken-book", "The DIYA-GL book has the entries."),
+  "book": (hasRowsLeftOut) =>
+    hasRowsLeftOut
+      ? siteText("workbook.taken-book-others", "The DIYA-GL book has the other entries.")
+      : siteText("workbook.taken-book", "The DIYA-GL book has the entries."),
 };
 
+const isOnPage = (regime) => !regime || !document.querySelector(`[data-regime="${regime}"][hidden]`);
+
 /**
- * What the form's own lines hold for the figures that differ, read once the form is filled.
+ * What the form's own lines hold for the figures that differ, read once the form is filled. A fill of the Company Tax Return
+ * fills the lines of both regimes, so each line has its regime, and the warning names the lines of the one on the page.
  * @param {{name: string}[]} differing
- * @returns {{line: string, amount: number}[]} none for a form that has no such line
+ * @returns {{line: string, amount: number, regime?: string}[]} none for a form that has no such line
  */
 export function formLinesOf(differing) {
   return differing.flatMap(({ name }) =>
-    (FORM_LINES[name] ?? []).flatMap(([ids, line]) => {
-      const input = ids.map((id) => document.getElementById(id)).find((field) => field && !field.closest("[data-regime][hidden]"));
-      const amount = Number(input?.value.replaceAll(",", "") || 0);
-      return input && (amount !== 0 || line !== "Other operating income") ? [{ line, amount }] : [];
-    }),
+    (FORM_LINES[name] ?? []).flatMap(([ids, line]) =>
+      ids.flatMap((id) => {
+        const input = document.getElementById(id);
+        const amount = Number(input?.value.replaceAll(",", "") || 0);
+        if (!input || (amount === 0 && line === "Other operating income")) return [];
+        return [{ line, amount, regime: input.closest("[data-regime]")?.dataset.regime }];
+      }),
+    ),
   );
 }
 
@@ -259,13 +268,14 @@ function linesInWords(formLines) {
   return siteText("workbook.list", "{first} and {last}", { first: words.slice(0, -1).join(", "), last: words.at(-1) });
 }
 
-function takenFrom(formLines, form) {
-  if (formLines.length > 0) {
+function takenFrom(formLines, form, hasRowsLeftOut) {
+  const linesOnPage = formLines.filter(({ regime }) => isOnPage(regime));
+  if (linesOnPage.length > 0) {
     return siteText("workbook.form-lines", "This form was filled with {lines}, from the figures that we work out.", {
-      lines: linesInWords(formLines),
+      lines: linesInWords(linesOnPage),
     });
   }
-  return TAKEN_BY[form]?.() ?? siteText("workbook.taken", "This form was filled from the entries, not from these accounts.");
+  return TAKEN_BY[form]?.(hasRowsLeftOut) ?? siteText("workbook.taken", "This form was filled from the entries, not from these accounts.");
 }
 
 // The amounts that a workbook asks for and a DIYA-GL book has no place for, by the package's name for them.
@@ -291,7 +301,7 @@ function interestSentence({ amount, sheet, cell, answer }) {
 }
 
 // Why the figures differ, where the package knows it, and what to look for where it does not know it all.
-function reasonsPart({ interestTax, unread = [], explainsAll = false } = {}, differing) {
+function reasonsPart({ interestTax, unread = [], explainsAll = false } = {}, differing, form) {
   const known = unread.map(({ name, amount, sheet, cell }) =>
     siteText("workbook.unread", "The workbook counts {amount} of {name}, in {place}, and these figures do not have it.", {
       amount: money(amount),
@@ -310,7 +320,15 @@ function reasonsPart({ interestTax, unread = [], explainsAll = false } = {}, dif
   }
   if (!explainsAll && differing.some(({ error }) => error === undefined)) {
     known.push(
-      siteText("workbook.check", "A formula in the workbook may be typed over. Compare these figures with your records before you file."),
+      form === "book"
+        ? siteText(
+            "workbook.check-book",
+            "A formula in the workbook may be typed over. Compare these figures with your records before you use the DIYA-GL book.",
+          )
+        : siteText(
+            "workbook.check",
+            "A formula in the workbook may be typed over. Compare these figures with your records before you file.",
+          ),
     );
   }
   return known.map((words) => create("p", {}, words));
@@ -319,8 +337,9 @@ function reasonsPart({ interestTax, unread = [], explainsAll = false } = {}, dif
 function differingPart(differing, leftOut, formLines, form, causes) {
   if (differing.length === 0) return [];
   const isExplained = isExplainedBy(leftOut, differing);
+  const absent = leftOut.filter((row) => !isInBook(row)).length;
   const byRow =
-    leftOut.filter((row) => !isInBook(row)).length === 1
+    absent === 1
       ? siteText(
           "workbook.differs-by-row",
           "The accounts in your workbook have that row, so they differ from the figures that we work out:",
@@ -335,8 +354,8 @@ function differingPart(differing, leftOut, formLines, form, causes) {
   return [
     create("p", {}, intro),
     listOf(differing.map((figure) => create("li", {}, figureSentence(figure)))),
-    create("p", {}, takenFrom(formLines, form)),
-    ...(isExplained ? [] : reasonsPart(causes, differing)),
+    create("p", {}, takenFrom(formLines, form, absent > 0)),
+    ...(isExplained ? [] : reasonsPart(causes, differing, form)),
   ];
 }
 
@@ -346,7 +365,7 @@ function differingPart(differing, leftOut, formLines, form, causes) {
  * @param {object} [read]
  * @param {object[]} [read.differing] - the figures that differ, as differingFigures of the books bundle gives them
  * @param {object[]} [read.leftOut] - the rows, as the read of the workbook gives them
- * @param {{line: string, amount: number}[]} [read.formLines] - as formLinesOf gives them
+ * @param {{line: string, amount: number, regime?: string}[]} [read.formLines] - as formLinesOf gives them
  * @param {object} [read.causes] - why the figures differ, as the read of the workbook gives them
  * @param {string} [read.form] - the kind of the card, or "book" for a DIYA-GL book saved from the workbook
  */

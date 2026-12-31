@@ -42482,12 +42482,12 @@ hash = "1a2612705dd7"
 cy = '''a {count} arall'''
 
 [strings."workbook.left-out-one"]
-hash = "b14f4067c5e5"
-cy = '''Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhes honno. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:'''
+hash = "2f8177ac5c11"
+cy = '''Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:'''
 
 [strings."workbook.left-out"]
-hash = "a2095b23a6b3"
-cy = '''Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhesi hynny. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:'''
+hash = "fbbab153e9b1"
+cy = '''Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:'''
 
 [strings."workbook.counted-one"]
 hash = "775ca5678ce0"
@@ -42546,12 +42546,12 @@ hash = "fe3ade28669f"
 cy = '''ad-daliad treth o {amount}'''
 
 [strings."workbook.left-out-book-one"]
-hash = "0714c18068a7"
-cy = '''Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhes honno. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:'''
+hash = "77914210794b"
+cy = '''Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:'''
 
 [strings."workbook.left-out-book"]
-hash = "2674b4c5e380"
-cy = '''Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhesi hynny. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:'''
+hash = "6514e3f63af2"
+cy = '''Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:'''
 
 [strings."workbook.taken-vat"]
 hash = "0e7fbc66f16b"
@@ -42716,3 +42716,11 @@ cy = '''Blwyddyn dreth {year}.'''
 [strings."itsa.books-early-april"]
 hash = "5de5cc7665a5"
 cy = '''Mae’ch cofnodion yn dechrau ar {start}, felly mae’r ffigurau hefyd yn cynnwys eich cofnodion dyddiedig {first} hyd at {last}. Ar gyfer cyfrifon hyd at 31 Mawrth, mae’r diwrnodau hynny yn rhan o’r flwyddyn dreth hon. Mae CThEF yn dweud wrthych am ddefnyddio cyfnodau diweddaru calendr ar gyfer cyfrifon o’r fath: maent yn dod i ben ar 30 Mehefin, 30 Medi, 31 Rhagfyr a 31 Mawrth.'''
+
+[strings."workbook.taken-book-others"]
+hash = "aaa9cfd5ccc7"
+cy = '''Y cofnodion eraill sydd yn y llyfr DIYA-GL.'''
+
+[strings."workbook.check-book"]
+hash = "7ce2b0204854"
+cy = '''Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.'''

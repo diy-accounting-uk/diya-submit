@@ -230,6 +230,20 @@ test("a year end that the entries do not fit fills nothing, and is asked for aga
   await expect(status(page)).toBeFocused();
 });
 
+test("the warning names the lines of the accounts that the Company Tax Return shows, after a change of kind too", async ({ page }) => {
+  await openAccountsPage(page, CT600_URL, PRECISION.number);
+  await chooseFile(page, "accounts.zip", await withTurnoverTypedOver(written, 342700));
+  const [, , microLines] = FORMS[2];
+  for (const place of [note(page), atSend(page)]) await expect(place).toContainText(microLines, { timeout: 120_000 });
+  await page.locator("#regimeSmall").check();
+  for (const place of [note(page), atSend(page)]) {
+    await expect(place).toContainText(EVERY_LINE);
+    await expect(place).not.toContainText(microLines);
+  }
+  await page.locator("#regimeMicro").check();
+  await expect(note(page)).toContainText(microLines);
+});
+
 test("the Company Tax Return says it again above the button that files, and after its saved answers are back", async ({ page }) => {
   await openAccountsPage(page, CT600_URL, PRECISION.number);
   await chooseFile(page, "accounts.zip", await withTurnoverTypedOver(written, 342700));

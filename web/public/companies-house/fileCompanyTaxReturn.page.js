@@ -1271,6 +1271,7 @@ function applyRegime() {
   const values = readValues();
   const regime = regimeOf(values);
   for (const node of element("formSections").querySelectorAll("[data-regime]")) node.hidden = node.dataset.regime !== regime;
+  window.booksImport.regimeChanged();
   const both = sendToOf(values) === "both";
   element("companiesHouseCopyGroup").hidden = !(both && regime === "small");
   element("companiesHouseMicroNote").hidden = !(both && regime === "micro");

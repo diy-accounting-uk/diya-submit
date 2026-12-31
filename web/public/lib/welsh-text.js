@@ -6824,6 +6824,8 @@ window.WELSH_TEXT = {
   "workbook.amount-with-vat": "{amount} gan gynnwys TAW",
   "workbook.check":
     "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ffeilio.",
+  "workbook.check-book":
+    "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.",
   "workbook.corporation-tax": "Treth Gorfforaeth o {amount}",
   "workbook.cost-of-sales": "cost gwerthiannau o {amount}",
   "workbook.counted":
@@ -6847,13 +6849,13 @@ window.WELSH_TEXT = {
   "workbook.interest-mark":
     "Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly teipiwch {mark} yn {answer}, cadwch y gweithlyfr a llwythwch ef eto.",
   "workbook.left-out":
-    "Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhesi hynny. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
+    "Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
   "workbook.left-out-book":
-    "Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhesi hynny. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
+    "Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
   "workbook.left-out-book-one":
-    "Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhes honno. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
+    "Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
   "workbook.left-out-one":
-    "Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhes honno. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
+    "Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
   "workbook.list": "{first} a hefyd {last}",
   "workbook.loss": "colled cyn treth o {amount}",
   "workbook.more": "a {count} arall",
@@ -6888,6 +6890,7 @@ window.WELSH_TEXT = {
   "workbook.taken": "O’r cofnodion y llenwyd y ffurflen hon, nid o’r cyfrifon hyn.",
   "workbook.taken-annual": "Dim ond eich lwfansau a’ch addasiadau y mae’r ffurflen hon yn eu cymryd o’r gweithlyfr.",
   "workbook.taken-book": "Y cofnodion sydd yn y llyfr DIYA-GL.",
+  "workbook.taken-book-others": "Y cofnodion eraill sydd yn y llyfr DIYA-GL.",
   "workbook.taken-quarterly": "Mae’r ffurflen hon yn cymryd incwm a threuliau ei chyfnod o’r cofnodion, nid o’r cyfrifon hyn.",
   "workbook.taken-vat": "O’r cofnodion y daw’r naw blwch, nid o’r cyfrifon hyn.",
   "workbook.tax-refund": "ad-daliad treth o {amount}",

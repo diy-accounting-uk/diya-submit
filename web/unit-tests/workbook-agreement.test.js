@@ -100,7 +100,7 @@ describe("the rows that a DIYA-GL book leaves out", () => {
       ],
     });
     expect([...note.querySelectorAll("p")].map((line) => line.textContent)).toEqual([
-      "2 rows of your workbook are not in this form, so its figures are too low or too high by those rows. Correct the rows in your spreadsheet and load it again:",
+      "2 rows of your workbook are not in this form, so its figures can be too low or too high. Correct the rows in your spreadsheet and load it again:",
       "1 row counts in a general account, because its letter is missing or unknown. Correct the letter in your spreadsheet and load it again:",
     ]);
     expect(itemsOf()).toEqual([
@@ -166,6 +166,14 @@ describe("the rows that a DIYA-GL book leaves out", () => {
   ])("says what the %s takes from the workbook", (form, words) => {
     showWorkbookAgreement(note, { differing: [figure("Tax", 5, 1)], form });
     expect(note.textContent).toContain(words);
+  });
+
+  test("a page that saves a book says what the book has and what to do before it is used", () => {
+    showWorkbookAgreement(note, { leftOut: [row("it has no date")], differing: [figure("Net assets", 9, 1)], form: "book" });
+    expect(note.textContent).toContain("not in the DIYA-GL book, so its figures can be too low or too high.");
+    expect(note.textContent).toContain("The DIYA-GL book has the other entries.");
+    expect(note.textContent).toContain("Compare these figures with your records before you use the DIYA-GL book.");
+    expect(note.textContent).not.toContain("before you file");
   });
 
   test("a reason that the page has no text for is marked as English", () => {
