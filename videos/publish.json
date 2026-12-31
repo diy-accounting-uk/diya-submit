@@ -6990,721 +6990,380 @@
       "walkthrough": [
         {
           "scene": "file-uk-property-quarter",
-          "step": 0,
+          "step": 1,
           "headline": "File a property quarter",
           "caption": "File a landlord's quarterly update on this form.",
-          "instruction": "Choose Go to file a UK property update on the Self Assessment dashboard.",
-          "startSeconds": 21,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-0-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "file-uk-property-quarter",
-          "step": 2,
-          "headline": "Your NI number",
-          "caption": "Your National Insurance number.",
-          "instruction": "Enter your National Insurance number.",
-          "startSeconds": 33,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-2-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Go to file a UK property update on the Self Assessment dashboard."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 3,
-          "headline": "The property ID",
-          "caption": "The property business's ID.",
-          "instruction": "Enter the property business ID in Business ID.",
-          "startSeconds": 39,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-3-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Your NI number",
+          "caption": "Your National Insurance number.",
+          "instruction": "Enter your National Insurance number."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 4,
+          "headline": "The property ID",
+          "caption": "The property business's ID.",
+          "instruction": "Enter the property business ID in Business ID."
+        },
+        {
+          "scene": "file-uk-property-quarter",
+          "step": 5,
           "headline": "The year and quarter",
           "caption": "Then the tax year and the quarter's dates.",
-          "instruction": "Choose the tax year, then enter the period start and end dates.",
-          "startSeconds": 44,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-4-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1044
+          "instruction": "Choose the tax year, then enter the period start and end dates."
         },
         {
           "scene": "file-uk-property-quarter",
-          "step": 7,
+          "step": 8,
           "headline": "Load your records",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
-          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here.",
-          "startSeconds": 53,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-7-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1044
-        },
-        {
-          "scene": "file-uk-property-quarter",
-          "step": 9,
-          "headline": "Filled from your records",
-          "caption": "The rent and the expenses fill from the book.",
-          "instruction": "Read the status line that says the figures are filled from your book.",
-          "startSeconds": 64,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-9-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 10,
-          "headline": "Rent from the book",
-          "caption": "The rent for the year so far. You type no figure here.",
-          "instruction": "Check the rental income against your records.",
-          "startSeconds": 70,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-10-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 516,
-          "fullWidth": 1000,
-          "fullHeight": 1078
+          "headline": "Filled from your records",
+          "caption": "The rent and the expenses fill from the book.",
+          "instruction": "Read the status line that says the figures are filled from your book."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 11,
+          "headline": "Rent from the book",
+          "caption": "The rent for the year so far. You type no figure here.",
+          "instruction": "Check the rental income against your records."
+        },
+        {
+          "scene": "file-uk-property-quarter",
+          "step": 12,
           "headline": "Expenses from the book",
           "caption": "Repairs and the agent's fees come from the same book.",
-          "instruction": "Check each expense against your records.",
-          "startSeconds": 78,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-11-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-11.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check each expense against your records."
         },
         {
           "scene": "file-uk-property-quarter",
-          "step": 13,
+          "step": 14,
           "headline": "Check before you file",
           "caption": "Press File quarterly update to check it first.",
-          "instruction": "Choose File quarterly update. The check page opens.",
-          "startSeconds": 86,
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-11.webp",
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "file-uk-property-quarter",
-          "step": 16,
-          "headline": "Nothing is sent yet",
-          "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
-          "startSeconds": 96,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-16-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-16.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose File quarterly update. The check page opens."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 17,
-          "headline": "Where each figure came from",
-          "caption": "Each figure names the account it came from.",
-          "instruction": "Check each figure and the account that it came from.",
-          "startSeconds": 103,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-17-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Nothing is sent yet",
+          "caption": "The check page: nothing has gone to HMRC yet.",
+          "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 18,
-          "headline": "Confirm the figures",
-          "caption": "Confirm that the figures match your records.",
-          "instruction": "Tick the box to confirm that the figures match your records.",
-          "startSeconds": 110,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-18-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Where each figure came from",
+          "caption": "Each figure names the account it came from.",
+          "instruction": "Check each figure and the account that it came from."
         },
         {
           "scene": "file-uk-property-quarter",
           "step": 19,
-          "headline": "File the quarter",
-          "caption": "File it. The first time, HMRC asks you to give permission.",
-          "instruction": "Choose File quarterly update. The first filing sends you to HMRC to give permission.",
-          "startSeconds": 117,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-19-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-19.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 216,
-          "fullWidth": 1600,
-          "fullHeight": 722
+          "headline": "Confirm the figures",
+          "caption": "Confirm that the figures match your records.",
+          "instruction": "Tick the box to confirm that the figures match your records."
         },
         {
           "scene": "file-uk-property-quarter",
-          "step": 21,
+          "step": 20,
+          "headline": "File the quarter",
+          "caption": "File it. The first time, HMRC asks you to give permission.",
+          "instruction": "Choose File quarterly update. The first filing sends you to HMRC to give permission."
+        },
+        {
+          "scene": "file-uk-property-quarter",
+          "step": 22,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the quarterly update.",
-          "instruction": "Read the result to check that HMRC accepted the quarterly update.",
-          "startSeconds": 153,
-          "thumb": "videos/itsa-uk-property-year/file-uk-property-quarter-21-thumb.webp",
-          "full": "videos/itsa-uk-property-year/file-uk-property-quarter-21.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the result to check that HMRC accepted the quarterly update."
         },
         {
           "scene": "list-quarters",
-          "step": 0,
+          "step": 1,
           "headline": "What's filed so far",
           "caption": "Check what you've already told HMRC for this property.",
-          "instruction": "Choose Go to period summaries to list what is filed for a property.",
-          "startSeconds": 164,
-          "thumb": "videos/itsa-uk-property-year/list-quarters-0-thumb.webp",
-          "full": "videos/itsa-uk-property-year/list-quarters-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 476,
-          "fullWidth": 1000,
-          "fullHeight": 990
+          "instruction": "Choose Go to period summaries to list what is filed for a property."
         },
         {
           "scene": "list-quarters",
-          "step": 3,
+          "step": 4,
           "headline": "One running total",
           "caption": "This tax year reports one running total, not a list of quarters.",
-          "instruction": "Read the hint that this tax year has one running total, not a list of quarters.",
-          "startSeconds": 176,
-          "thumb": "videos/itsa-uk-property-year/list-quarters-3-thumb.webp",
-          "full": "videos/itsa-uk-property-year/list-quarters-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 476,
-          "fullWidth": 1000,
-          "fullHeight": 990
+          "instruction": "Read the hint that this tax year has one running total, not a list of quarters."
         },
         {
           "scene": "list-quarters",
-          "step": 5,
+          "step": 6,
           "headline": "Ask HMRC for the total",
           "caption": "Ask HMRC for the current total.",
-          "instruction": "Choose List period summaries to ask HMRC for the total it holds this year.",
-          "startSeconds": 184,
-          "thumb": "videos/itsa-uk-property-year/list-quarters-5-thumb.webp",
-          "full": "videos/itsa-uk-property-year/list-quarters-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 508,
-          "fullWidth": 1000,
-          "fullHeight": 1058
+          "instruction": "Choose List period summaries to ask HMRC for the total it holds this year."
         },
         {
           "scene": "list-quarters",
-          "step": 7,
+          "step": 8,
           "headline": "The sandbox's sample figures",
           "caption": "HMRC's sandbox answers with sample figures, not the ones just filed.",
-          "instruction": "Read the year-to-date total in the results table.",
-          "startSeconds": 196,
-          "thumb": "videos/itsa-uk-property-year/list-quarters-7-thumb.webp",
-          "full": "videos/itsa-uk-property-year/list-quarters-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the year-to-date total in the results table."
         },
         {
           "scene": "view-quarter",
           "headline": "Open it",
           "caption": "Retrieve it from HMRC. The same sample in full: the income, then the expenses.",
-          "instruction": "Choose Retrieve period summary, then read the rental income, other income and repairs for the year to date.",
-          "startSeconds": 207,
-          "thumb": "videos/itsa-uk-property-year/view-quarter-thumb.webp",
-          "full": "videos/itsa-uk-property-year/view-quarter.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Retrieve period summary, then read the rental income, other income and repairs for the year to date."
         },
         {
           "scene": "amend-quarter",
-          "step": 0,
+          "step": 1,
           "headline": "Correct your records first",
           "caption": "A repair was left out. Correct the book first, then send the update again.",
-          "instruction": "Add the missing cost to your DIYA-GL book, then choose Go to amend a period summary.",
-          "startSeconds": 237,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-0-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1046
+          "instruction": "Add the missing cost to your DIYA-GL book, then choose Go to amend a period summary."
         },
         {
           "scene": "amend-quarter",
-          "step": 4,
+          "step": 5,
           "headline": "See what HMRC holds",
-          "caption": "Load what HMRC holds now. In the sandbox it is the same sample.",
-          "instruction": "Choose Load current total from HMRC.",
-          "startSeconds": 252,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-4-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 486,
-          "fullWidth": 1000,
-          "fullHeight": 1012
+          "caption": "Load what HMRC holds now.",
+          "instruction": "Choose Load current total from HMRC."
         },
         {
           "scene": "amend-quarter",
           "step": 6,
+          "headline": "The same sample",
+          "caption": "In the sandbox it is the same sample again.",
+          "instruction": "Read the figures that HMRC holds now."
+        },
+        {
+          "scene": "amend-quarter",
+          "step": 7,
           "headline": "Clear the sample's two boxes",
           "caption": "The sample fills two boxes that this landlord does not use. Clear both.",
-          "instruction": "Clear any amount in the two boxes that you type and that is not your own claim.",
-          "startSeconds": 264,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-6-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1600,
-          "fullHeight": 1294
+          "instruction": "Clear any amount in the two boxes that you type and that is not your own claim."
         },
         {
           "scene": "amend-quarter",
-          "step": 10,
+          "step": 11,
           "headline": "Load the corrected book",
           "caption": "Drop the corrected book on the form.",
-          "instruction": "Drop the corrected DIYA-GL book on the box that says Drop a file here.",
-          "startSeconds": 279,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-10-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1044
-        },
-        {
-          "scene": "amend-quarter",
-          "step": 12,
-          "headline": "The repair is in",
-          "caption": "Repairs now hold the £85 gutter repair, £535.25 for the year so far.",
-          "instruction": "Check that the figure you corrected is right for the year so far.",
-          "startSeconds": 287,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-12-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-12.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 384,
-          "fullWidth": 1000,
-          "fullHeight": 800
+          "instruction": "Drop the corrected DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "amend-quarter",
           "step": 13,
-          "headline": "Check the change",
-          "caption": "Press Amend period summary to check the change.",
-          "instruction": "Choose Amend period summary. The check page opens.",
-          "startSeconds": 299,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-13-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-13.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 398,
-          "fullWidth": 1000,
-          "fullHeight": 830
+          "headline": "The repair is in",
+          "caption": "Repairs now hold the £85 gutter repair, £535.25 for the year so far.",
+          "instruction": "Check that the figure you corrected is right for the year so far."
         },
         {
           "scene": "amend-quarter",
-          "step": 16,
-          "headline": "Nothing is sent yet",
-          "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
-          "startSeconds": 309,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-16-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-16.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "step": 14,
+          "headline": "Check the change",
+          "caption": "Press Amend period summary to check the change.",
+          "instruction": "Choose Amend period summary. The check page opens."
         },
         {
           "scene": "amend-quarter",
           "step": 17,
-          "headline": "The corrected figures",
-          "caption": "The corrected figures, with the account behind each.",
-          "instruction": "Check each corrected figure.",
-          "startSeconds": 316,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-17-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Nothing is sent yet",
+          "caption": "The check page: nothing has gone to HMRC yet.",
+          "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "amend-quarter",
           "step": 18,
-          "headline": "Confirm the change",
-          "caption": "Confirm that these replace the figures you sent before.",
-          "instruction": "Tick the box to confirm that the corrected figures replace the ones you sent before.",
-          "startSeconds": 324,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-18-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The corrected figures",
+          "caption": "The corrected figures, with the account behind each.",
+          "instruction": "Check each corrected figure."
         },
         {
           "scene": "amend-quarter",
           "step": 19,
-          "headline": "Send the correction",
-          "caption": "Send the correction to HMRC.",
-          "instruction": "Choose File amendment.",
-          "startSeconds": 331,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-19-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-19.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 378,
-          "fullWidth": 1600,
-          "fullHeight": 1264
+          "headline": "Confirm the change",
+          "caption": "Confirm that these replace the figures you sent before.",
+          "instruction": "Tick the box to confirm that the corrected figures replace the ones you sent before."
         },
         {
           "scene": "amend-quarter",
-          "step": 21,
+          "step": 20,
+          "headline": "Send the correction",
+          "caption": "Send the correction to HMRC.",
+          "instruction": "Choose File amendment."
+        },
+        {
+          "scene": "amend-quarter",
+          "step": 22,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the amendment.",
-          "instruction": "Read the result to check that HMRC accepted the amendment.",
-          "startSeconds": 343,
-          "thumb": "videos/itsa-uk-property-year/amend-quarter-21-thumb.webp",
-          "full": "videos/itsa-uk-property-year/amend-quarter-21.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 504,
-          "fullWidth": 1000,
-          "fullHeight": 1048
+          "instruction": "Read the result to check that HMRC accepted the amendment."
         },
         {
           "scene": "annual-submission",
-          "step": 0,
+          "step": 1,
           "headline": "The annual submission",
           "caption": "Year end starts with the annual submission: the year's adjustments and allowances.",
-          "instruction": "Choose Go to annual submission on the Self Assessment dashboard.",
-          "startSeconds": 351,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-0-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
+          "instruction": "Choose Go to annual submission on the Self Assessment dashboard."
         },
         {
           "scene": "annual-submission",
-          "step": 5,
+          "step": 6,
           "headline": "Load the year so far",
-          "caption": "Load what HMRC holds. It holds nothing yet for this year.",
-          "instruction": "Choose Load annual submission.",
-          "startSeconds": 365,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-5-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
+          "caption": "Load what HMRC holds for this year.",
+          "instruction": "Choose Load annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 8,
+          "step": 7,
+          "headline": "Nothing held yet",
+          "caption": "HMRC's sandbox holds no annual submission for this year yet.",
+          "instruction": "Read the notice: it says whether HMRC already has an annual submission for the year."
+        },
+        {
+          "scene": "annual-submission",
+          "step": 9,
           "headline": "Allowances from your records",
           "caption": "The adjustments and allowances fill from the same book.",
-          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here.",
-          "startSeconds": 380,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-8-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "annual-submission",
-          "step": 10,
-          "headline": "The shop boiler's allowance",
-          "caption": "The shop's boiler is claimed as an annual investment allowance. One in a home is not.",
-          "instruction": "Check the allowances against your records.",
-          "startSeconds": 389,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-10-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "annual-submission",
           "step": 11,
-          "headline": "Check the year",
-          "caption": "Save it, and the check page opens.",
-          "instruction": "Choose Save annual submission. The check page opens.",
-          "startSeconds": 399,
-          "full": "videos/itsa-uk-property-year/annual-submission-10.webp",
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The shop boiler's allowance",
+          "caption": "The shop's boiler is claimed as an annual investment allowance. One in a home is not.",
+          "instruction": "Check the allowances against your records."
         },
         {
           "scene": "annual-submission",
-          "step": 14,
-          "headline": "Nothing is sent yet",
-          "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
-          "startSeconds": 410,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-14-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-14.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 512,
-          "fullWidth": 1000,
-          "fullHeight": 1068
+          "step": 12,
+          "headline": "Check the year",
+          "caption": "Save it, and the check page opens.",
+          "instruction": "Choose Save annual submission. The check page opens."
         },
         {
           "scene": "annual-submission",
           "step": 15,
-          "headline": "The year's figures",
-          "caption": "Each figure names its account. The two answers are the landlord's own.",
-          "instruction": "Check each adjustment and allowance, and the two answers that you gave.",
-          "startSeconds": 417,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-15-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-15.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1048
+          "headline": "Nothing is sent yet",
+          "caption": "The check page: nothing has gone to HMRC yet.",
+          "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "annual-submission",
           "step": 16,
-          "headline": "Confirm your claims",
-          "caption": "Confirm the adjustments and claims you want to make.",
-          "instruction": "Tick the box to confirm your adjustments and claims.",
-          "startSeconds": 426,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-16-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-16.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1048
+          "headline": "The year's figures",
+          "caption": "Each figure names its account. The two answers are the landlord's own.",
+          "instruction": "Check each adjustment and allowance, and the two answers that you gave."
         },
         {
           "scene": "annual-submission",
           "step": 17,
-          "headline": "File the annual submission",
-          "caption": "File the annual submission.",
-          "instruction": "Choose File annual submission.",
-          "startSeconds": 433,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-17-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1048
+          "headline": "Confirm your claims",
+          "caption": "Confirm the adjustments and claims you want to make.",
+          "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
           "scene": "annual-submission",
           "step": 18,
-          "headline": "The sandbox accepts it",
-          "caption": "HMRC's sandbox accepts the annual submission.",
-          "instruction": "Read the result to check that HMRC accepted the annual submission.",
-          "startSeconds": 438,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-18-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "File the annual submission",
+          "caption": "File the annual submission.",
+          "instruction": "Choose File annual submission."
         },
         {
           "scene": "annual-submission",
           "step": 19,
-          "headline": "The record as submitted",
-          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date.",
-          "startSeconds": 451,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-19-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-19.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the annual submission.",
+          "instruction": "Read the result to check that HMRC accepted the annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 21,
+          "step": 20,
+          "headline": "The record as submitted",
+          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
+          "instruction": "Read the record for its reference, its status and the date."
+        },
+        {
+          "scene": "annual-submission",
+          "step": 22,
           "headline": "Keep this copy",
           "caption": "Every figure you claimed is on the record, ready to keep.",
-          "instruction": "Check every figure you claimed in the record and keep your copy.",
-          "startSeconds": 464,
-          "thumb": "videos/itsa-uk-property-year/annual-submission-21-thumb.webp",
-          "full": "videos/itsa-uk-property-year/annual-submission-21.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check every figure you claimed in the record and keep your copy."
         },
         {
           "scene": "adjustments",
-          "step": 0,
+          "step": 1,
           "headline": "The adjustment comes last",
           "caption": "Then HMRC's year-end summary. Adjust last: a later submission cancels it.",
-          "instruction": "Choose Go to year-end adjustments on the dashboard, then ask HMRC for a year-end summary of the quarters you filed.",
-          "startSeconds": 476,
-          "thumb": "videos/itsa-uk-property-year/adjustments-0-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 504,
-          "fullWidth": 1000,
-          "fullHeight": 1052
+          "instruction": "Choose Go to year-end adjustments on the dashboard, then ask HMRC for a year-end summary of the quarters you filed."
         },
         {
           "scene": "adjustments",
-          "step": 7,
+          "step": 8,
           "headline": "Ask for the summary",
-          "caption": "Ask for the summary. HMRC's sandbox answers with a sample.",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated.",
-          "startSeconds": 500,
-          "thumb": "videos/itsa-uk-property-year/adjustments-7-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 474,
-          "fullWidth": 1000,
-          "fullHeight": 988
-        },
-        {
-          "scene": "adjustments",
-          "step": 9,
-          "headline": "HMRC's sample figures",
-          "caption": "These are HMRC's sample figures. Yours come from the quarters you filed.",
-          "instruction": "Read the rental income, expenses and net profit in HMRC's summary.",
-          "startSeconds": 528,
-          "thumb": "videos/itsa-uk-property-year/adjustments-9-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 502,
-          "fullWidth": 1000,
-          "fullHeight": 1046
+          "caption": "Ask for the summary of the year.",
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
         },
         {
           "scene": "adjustments",
           "step": 10,
-          "headline": "Correct it in the book",
-          "caption": "If HMRC's figure is wrong, correct it with a journal in your book, then drop the book here.",
-          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form.",
-          "startSeconds": 537,
-          "thumb": "videos/itsa-uk-property-year/adjustments-10-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "HMRC's sample figures",
+          "caption": "These are HMRC's sample figures. Yours come from the quarters you filed.",
+          "instruction": "Read the rental income, expenses and net profit in HMRC's summary."
         },
         {
           "scene": "adjustments",
-          "step": 12,
-          "headline": "The change to HMRC's figure",
-          "caption": "A deposit was counted as rent, so the change takes £200 off. The new figure is under it.",
-          "instruction": "Read the change and the new figure under it.",
-          "startSeconds": 548,
-          "thumb": "videos/itsa-uk-property-year/adjustments-12-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-12.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "step": 11,
+          "headline": "Correct it in the book",
+          "caption": "If HMRC's figure is wrong, correct it with a journal in your book, then drop the book here.",
+          "instruction": "Enter a journal in your DIYA-GL book for the correction, then drop the book on the form."
         },
         {
           "scene": "adjustments",
           "step": 13,
-          "headline": "Check the adjustment",
-          "caption": "Press Submit adjustment to check it first.",
-          "instruction": "Choose Submit adjustment. The check page opens.",
-          "startSeconds": 560,
-          "full": "videos/itsa-uk-property-year/adjustments-12.webp",
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The change to HMRC's figure",
+          "caption": "A deposit was counted as rent, so the change takes £200 off. The new figure is under it.",
+          "instruction": "Read the change and the new figure under it."
         },
         {
           "scene": "adjustments",
-          "step": 16,
-          "headline": "The change, once more",
-          "caption": "The change to HMRC's figure, from the journal in your book.",
-          "instruction": "Check the change that HMRC adds to its figure.",
-          "startSeconds": 570,
-          "thumb": "videos/itsa-uk-property-year/adjustments-16-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-16.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 394,
-          "fullWidth": 1000,
-          "fullHeight": 822
+          "step": 14,
+          "headline": "Check the adjustment",
+          "caption": "Press Submit adjustment to check it first.",
+          "instruction": "Choose Submit adjustment. The check page opens."
         },
         {
           "scene": "adjustments",
           "step": 17,
-          "headline": "Confirm the change",
-          "caption": "Confirm that the change matches your journals.",
-          "instruction": "Tick the box to confirm that the changes match the journals in your records.",
-          "startSeconds": 579,
-          "thumb": "videos/itsa-uk-property-year/adjustments-17-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 394,
-          "fullWidth": 1000,
-          "fullHeight": 822
+          "headline": "The change, once more",
+          "caption": "The change to HMRC's figure, from the journal in your book.",
+          "instruction": "Check the change that HMRC adds to its figure."
         },
         {
           "scene": "adjustments",
           "step": 18,
-          "headline": "File the adjustment",
-          "caption": "File it. HMRC takes one adjustment to each summary.",
-          "instruction": "Choose File adjustment. HMRC takes one adjustment to each summary.",
-          "startSeconds": 586,
-          "thumb": "videos/itsa-uk-property-year/adjustments-18-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 296,
-          "fullWidth": 1600,
-          "fullHeight": 984
+          "headline": "Confirm the change",
+          "caption": "Confirm that the change matches your journals.",
+          "instruction": "Tick the box to confirm that the changes match the journals in your records."
         },
         {
           "scene": "adjustments",
-          "step": 20,
+          "step": 19,
+          "headline": "File the adjustment",
+          "caption": "File it. HMRC takes one adjustment to each summary.",
+          "instruction": "Choose File adjustment. HMRC takes one adjustment to each summary."
+        },
+        {
+          "scene": "adjustments",
+          "step": 21,
           "headline": "The return is still to make",
           "caption": "The year is not finished: the final declaration still files the tax return.",
-          "instruction": "Read what is left to do for your tax return.",
-          "startSeconds": 600,
-          "thumb": "videos/itsa-uk-property-year/adjustments-20-thumb.webp",
-          "full": "videos/itsa-uk-property-year/adjustments-20.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read what is left to do for your tax return."
         }
       ],
       "chapters": [
@@ -7736,7 +7395,8 @@
           "startSeconds": 476,
           "label": "Year end: adjustable summary"
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "itsa-annual-from-book",
@@ -10920,7 +10580,14 @@
           "scene": "annual-submission",
           "step": 7,
           "headline": "Load the year so far",
-          "caption": "Load what HMRC already holds for the year. Nothing yet."
+          "caption": "Load what HMRC already holds for the year."
+        },
+        {
+          "scene": "annual-submission",
+          "step": 8,
+          "headline": "Nothing held yet",
+          "caption": "HMRC's sandbox holds no annual submission for this year yet.",
+          "instruction": "Read the notice: it says whether HMRC already has an annual submission for the year."
         },
         {
           "scene": "annual-submission",
@@ -11013,7 +10680,7 @@
           "scene": "adjustments",
           "step": 7,
           "headline": "Ask for HMRC's summary",
-          "caption": "Ask for the summary and read what HMRC calculated."
+          "caption": "Ask HMRC for the summary of the year."
         },
         {
           "scene": "adjustments",
@@ -11038,15 +10705,21 @@
         {
           "scene": "adjustments",
           "step": 13,
-          "headline": "Confirm the figures",
-          "caption": "Confirm that HMRC's figures are right.",
-          "instruction": "Tick the box to confirm that the figures are right."
+          "headline": "A sample, for the step",
+          "caption": "This is HMRC's sample, not this landlord's figures. It is confirmed to show the step."
         },
         {
           "scene": "adjustments",
           "step": 14,
+          "headline": "Check, then tick",
+          "caption": "Check each figure against your own records before you tick the box.",
+          "instruction": "Check each of HMRC's figures against your records, then tick the box to confirm that they are right."
+        },
+        {
+          "scene": "adjustments",
+          "step": 15,
           "headline": "Send it to the sandbox",
-          "caption": "Send it. The sandbox keeps its figures for the year.",
+          "caption": "Send it. The sandbox changes nobody's real tax record.",
           "instruction": "Choose the button that tells HMRC there is nothing to adjust."
         }
       ],

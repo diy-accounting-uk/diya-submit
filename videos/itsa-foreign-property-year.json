@@ -126,7 +126,12 @@
         {
           "action": "ensureBundle",
           "bundle": "Resident Pro",
-          "testPass": true,
+          "testPass": true
+        },
+        {
+          "action": "point",
+          "target": "#currentBundles",
+          "dwellMs": 300,
           "caption": "Resident Pro opens the Self Assessment activities.",
           "headline": "Unlock Self Assessment",
           "keyWord": "Self"
@@ -236,7 +241,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load what HMRC already holds for the year. Nothing yet.",
+          "caption": "Load what HMRC already holds for the year.",
           "headline": "Load the year so far",
           "keyWord": "Load"
         },
@@ -244,7 +249,11 @@
           "action": "await",
           "until": "#annualEditForm",
           "label": "Loading the annual submission",
-          "timeoutMs": 60000
+          "timeoutMs": 60000,
+          "caption": "HMRC's sandbox holds no annual submission for this year yet.",
+          "headline": "Nothing held yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has an annual submission for the year."
         },
         {
           "action": "testScenario",
@@ -442,7 +451,7 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Ask for the summary and read what HMRC calculated.",
+          "caption": "Ask HMRC for the summary of the year.",
           "headline": "Ask for HMRC's summary",
           "keyWord": "summary"
         },
@@ -485,18 +494,27 @@
           "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
+          "scrollTo": "#checkPage",
+          "action": "point",
+          "target": "#itsaCheckHeading",
+          "dwellMs": 600,
+          "caption": "This is HMRC's sample, not this landlord's figures. It is confirmed to show the step.",
+          "headline": "A sample, for the step",
+          "keyWord": "sample"
+        },
+        {
           "scrollTo": "#checkPage .send-step",
           "action": "click",
           "target": "#itsaCheckConfirmation",
-          "caption": "Confirm that HMRC's figures are right.",
-          "headline": "Confirm the figures",
-          "keyWord": "Confirm",
-          "instruction": "Tick the box to confirm that the figures are right."
+          "caption": "Check each figure against your own records before you tick the box.",
+          "headline": "Check, then tick",
+          "keyWord": "Check",
+          "instruction": "Check each of HMRC's figures against your records, then tick the box to confirm that they are right."
         },
         {
           "action": "click",
           "target": "#itsaCheckFileBtn",
-          "caption": "Send it. The sandbox keeps its figures for the year.",
+          "caption": "Send it. The sandbox changes nobody's real tax record.",
           "headline": "Send it to the sandbox",
           "keyWord": "sandbox",
           "instruction": "Choose the button that tells HMRC there is nothing to adjust."
