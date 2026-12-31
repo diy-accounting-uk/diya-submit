@@ -345,7 +345,7 @@
           "action": "fill",
           "target": "#currentYearGeneralIncome",
           "value": "300",
-          "caption": "This year's other income is £300, so £300 of the £450 loss is set against it.",
+          "caption": "An example: a loss of £450, and £300 of other income this year. The claim takes £300.",
           "headline": "Carry the loss sideways",
           "keyWord": "sideways",
           "instruction": "Under Carry sideways, enter as much of the loss as this year's other income takes."
@@ -358,7 +358,7 @@
           "action": "fill",
           "target": "#previousYearGeneralIncome",
           "value": "150",
-          "caption": "The claim takes all it can this year. The other £150 goes back to the year before.",
+          "caption": "It takes all it can this year. The other £150 of the example goes back a year.",
           "headline": "Carry the loss back",
           "keyWord": "back",
           "instruction": "In the first box under Carry back, enter the rest of the loss, up to the income of the year before."

@@ -7642,7 +7642,7 @@
           "scene": "losses-and-claims",
           "step": 5,
           "headline": "Choose the tax year",
-          "caption": "HMRC's sandbox needs this tax year for carry-back claims.",
+          "caption": "The sandbox needs this year here. HMRC takes a real claim once the tax year has ended.",
           "instruction": "Choose 2026-27 in the Tax year list."
         },
         {
@@ -7663,14 +7663,14 @@
           "scene": "losses-and-claims",
           "step": 11,
           "headline": "Carry the loss sideways",
-          "caption": "This year's other income is £300, so £300 of the £450 loss is set against it.",
+          "caption": "An example: a loss of £450, and £300 of other income this year. The claim takes £300.",
           "instruction": "Under Carry sideways, enter as much of the loss as this year's other income takes."
         },
         {
           "scene": "losses-and-claims",
           "step": 12,
           "headline": "Carry the loss back",
-          "caption": "The claim takes all it can this year. The other £150 goes back to the year before.",
+          "caption": "It takes all it can this year. The other £150 of the example goes back a year.",
           "instruction": "In the first box under Carry back, enter the rest of the loss, up to the income of the year before."
         },
         {
