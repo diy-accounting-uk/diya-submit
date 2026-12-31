@@ -55,10 +55,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "point",
@@ -137,14 +134,34 @@
       ]
     },
     {
+      "id": "notice",
+      "chapter": "A sandbox example",
+      "still": true,
+      "walkthrough": false,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/hmrc/vat/submitVat.html",
+          "waitFor": "#vatSubmissionForm"
+        },
+        {
+          "action": "caption",
+          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "holdMs": 1200,
+          "headline": "A sandbox example",
+          "keyWord": "sandbox"
+        }
+      ]
+    },
+    {
       "id": "vat-form",
       "chapter": "Choose the period",
       "still": true,
       "steps": [
         {
-          "action": "goto",
-          "url": "/hmrc/vat/submitVat.html",
-          "waitFor": "#vatSubmissionForm",
+          "action": "point",
+          "target": "h1",
+          "dwellMs": 300,
           "caption": "This is the form a VAT return is filed on.",
           "headline": "The VAT return form",
           "keyWord": "VAT"

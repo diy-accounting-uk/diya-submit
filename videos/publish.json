@@ -9068,91 +9068,98 @@
       "walkthrough": [
         {
           "scene": "losses-and-claims",
-          "step": 0,
+          "step": 1,
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 2,
           "headline": "A foreign rental loss",
           "caption": "A rental loss abroad is claimed here too.",
           "instruction": "Choose Go to losses and claims on the Self Assessment dashboard."
         },
         {
           "scene": "losses-and-claims",
-          "step": 3,
+          "step": 5,
           "headline": "Foreign property business",
           "caption": "Choose foreign property as the business type.",
           "instruction": "Choose Foreign property in the Business type list."
         },
         {
           "scene": "losses-and-claims",
-          "step": 4,
+          "step": 6,
           "headline": "Only carries forward",
           "caption": "Carry-back is only for a sole trade. A landlord's loss carries forward.",
           "instruction": "Read the hint under Business type: only a sole trade can carry a loss back."
         },
         {
           "scene": "losses-and-claims",
-          "step": 5,
+          "step": 7,
           "headline": "The foreign property ID",
           "caption": "This foreign property business's own ID.",
           "instruction": "Enter the foreign property business ID in Business ID."
         },
         {
           "scene": "losses-and-claims",
-          "step": 6,
+          "step": 8,
           "headline": "Choose the tax year",
           "caption": "The tax year this loss falls in.",
           "instruction": "Choose the Tax year of the loss."
         },
         {
           "scene": "losses-and-claims",
-          "step": 7,
+          "step": 9,
           "headline": "The year has not ended",
           "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
           "instruction": "Make the claim once the tax year has ended."
         },
         {
           "scene": "losses-and-claims",
-          "step": 9,
+          "step": 11,
           "headline": "Load the loss position",
           "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
           "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 12,
+          "step": 14,
           "headline": "No carry-back for property",
           "caption": "This form has no Carry back section. A property business cannot carry a loss back.",
           "instruction": "Check that the form offers no carry-back box for a property business."
         },
         {
           "scene": "losses-and-claims",
-          "step": 13,
+          "step": 15,
           "headline": "Carry the loss forward",
           "caption": "This year's loss, carried forward to set against next year's rental income.",
           "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
         },
         {
           "scene": "losses-and-claims",
-          "step": 16,
+          "step": 18,
           "headline": "Save the claim",
           "caption": "Save the claim.",
           "instruction": "Choose Save losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 17,
+          "step": 19,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the claim.",
           "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "scene": "losses-and-claims",
-          "step": 18,
+          "step": 20,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
           "instruction": "Read the record for its reference, its status and the date."
         },
         {
           "scene": "losses-and-claims",
-          "step": 20,
+          "step": 22,
           "headline": "Keep this copy",
           "caption": "The loss the sandbox holds for next year is on the record, ready to keep.",
           "instruction": "Check the loss carried forward in the record and keep your copy."
@@ -9333,7 +9340,7 @@
         {
           "scene": "receipt",
           "headline": "Submitted",
-          "caption": "Period: the quarter this return covers. Form bundle number: HMRC's reference for this return.",
+          "caption": "Period: the quarter this return covers. Form bundle number: the reference HMRC gives a return. This one is an example.",
           "instruction": "Check the period and note the form bundle number on the receipt.",
           "startSeconds": 149,
           "thumb": "videos/vat-from-books/receipt-thumb.webp",
@@ -9402,8 +9409,8 @@
         {
           "scene": "record",
           "step": 9,
-          "headline": "HMRC sends the record",
-          "caption": "HMRC sends back the return as it holds it.",
+          "headline": "The record comes back",
+          "caption": "HMRC's test service sends back the return it holds.",
           "instruction": "Wait for HMRC to send back the return it holds.",
           "startSeconds": 216,
           "thumb": "videos/vat-from-books/record-9-thumb.webp",
@@ -11923,159 +11930,166 @@
       "walkthrough": [
         {
           "scene": "annual-submission",
-          "step": 0,
+          "step": 1,
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
+        },
+        {
+          "scene": "annual-submission",
+          "step": 2,
           "headline": "One submission, each country",
           "caption": "A foreign property landlord files one annual submission, with a section for each country."
         },
         {
           "scene": "annual-submission",
-          "step": 4,
+          "step": 6,
           "headline": "Choose the tax year",
           "caption": "The tax year the submission covers."
         },
         {
           "scene": "annual-submission",
-          "step": 6,
+          "step": 8,
           "headline": "Load the year so far",
           "caption": "Load what HMRC already holds for the year. Nothing yet."
         },
         {
           "scene": "annual-submission",
-          "step": 9,
+          "step": 11,
           "headline": "Load your records",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
           "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "annual-submission",
-          "step": 10,
+          "step": 12,
           "headline": "France from the book",
           "caption": "The form adds France, because the book holds an allowance there.",
           "instruction": "Read the status line that says the figures are filled from your book."
         },
         {
           "scene": "annual-submission",
-          "step": 11,
+          "step": 13,
           "headline": "The fridge in Lyon",
           "caption": "France: the new fridge in the Lyon apartment, from the book.",
           "instruction": "Check each allowance against your records."
         },
         {
           "scene": "annual-submission",
-          "step": 12,
+          "step": 14,
           "headline": "Add the second country",
           "caption": "Add Spain, for the claim you make there.",
           "instruction": "Choose Add another country."
         },
         {
           "scene": "annual-submission",
-          "step": 14,
+          "step": 16,
           "headline": "Itemised for Spain",
           "caption": "Choose itemised allowances for Spain too.",
           "instruction": "Choose Itemised allowances."
         },
         {
           "scene": "annual-submission",
-          "step": 15,
+          "step": 17,
           "headline": "Type your claim",
           "caption": "Claim for the tools you bought for the villa. You type your own claims.",
           "instruction": "Enter the amount you claim in Annual investment allowance."
         },
         {
           "scene": "annual-submission",
-          "step": 16,
+          "step": 18,
           "headline": "Check the year",
           "caption": "Save it, and the check page opens.",
           "instruction": "Choose Save annual submission. The check page opens."
         },
         {
           "scene": "annual-submission",
-          "step": 18,
+          "step": 20,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
           "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "annual-submission",
-          "step": 19,
+          "step": 21,
           "headline": "Figures and claims",
           "caption": "Each figure names its account, and your claim is marked.",
           "instruction": "Check each figure and each claim."
         },
         {
           "scene": "annual-submission",
-          "step": 20,
+          "step": 22,
           "headline": "Confirm your claims",
           "caption": "Confirm the adjustments and claims you want to make.",
           "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
           "scene": "annual-submission",
-          "step": 21,
+          "step": 23,
           "headline": "File the annual submission",
           "caption": "File the annual submission.",
           "instruction": "Choose File annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 22,
+          "step": 24,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 23,
+          "step": 25,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date."
         },
         {
           "scene": "annual-submission",
-          "step": 25,
+          "step": 27,
           "headline": "Keep this copy",
           "caption": "Every country's figures are on the record, ready to keep."
         },
         {
           "scene": "adjustments",
-          "step": 0,
+          "step": 1,
           "headline": "HMRC works out a summary",
           "caption": "HMRC works out an adjustable summary from what was filed."
         },
         {
           "scene": "adjustments",
-          "step": 7,
+          "step": 8,
           "headline": "Ask for HMRC's summary",
           "caption": "Ask for the summary and read what HMRC calculated."
         },
         {
           "scene": "adjustments",
-          "step": 8,
+          "step": 9,
           "headline": "HMRC's summary",
           "caption": "HMRC's summary for the year. Its test service shows sample figures here."
         },
         {
           "scene": "adjustments",
-          "step": 10,
+          "step": 11,
           "headline": "Right as they stand",
           "caption": "If HMRC's figures match your records, choose Nothing to adjust.",
           "instruction": "If HMRC's figures are right, choose Nothing to adjust. The check page opens. If one is wrong, enter a journal in your DIYA-GL book and drop the book on the form."
         },
         {
           "scene": "adjustments",
-          "step": 12,
+          "step": 13,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
           "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "adjustments",
-          "step": 13,
+          "step": 14,
           "headline": "Confirm the figures",
           "caption": "Confirm that HMRC's figures are right.",
           "instruction": "Tick the box to confirm that the figures are right."
         },
         {
           "scene": "adjustments",
-          "step": 14,
+          "step": 15,
           "headline": "Send it to the sandbox",
           "caption": "Send it. The sandbox keeps its figures for the year.",
           "instruction": "Choose the button that tells HMRC there is nothing to adjust."

@@ -66,10 +66,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "point",
@@ -192,8 +189,20 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/foreignPropertyAnnualSubmission.html",
-          "waitFor": "#itsaForeignAnnualLoadForm",
-          "caption": "A foreign property landlord files one annual submission, with a section for each country.",
+          "waitFor": "#itsaForeignAnnualLoadForm"
+        },
+        {
+          "action": "caption",
+          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "holdMs": 1200,
+          "headline": "A sandbox example",
+          "keyWord": "sandbox",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
+        },
+        {
+          "action": "caption",
+          "text": "A foreign property landlord files one annual submission, with a section for each country.",
+          "holdMs": 1200,
           "headline": "One submission, each country",
           "keyWord": "country"
         },
@@ -405,8 +414,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/foreignPropertyAdjustments.html",
-          "waitFor": "#itsaForeignBsasTriggerForm",
-          "caption": "HMRC works out an adjustable summary from what was filed.",
+          "waitFor": "#itsaForeignBsasTriggerForm"
+        },
+        {
+          "action": "caption",
+          "text": "HMRC works out an adjustable summary from what was filed.",
+          "holdMs": 1200,
           "headline": "HMRC works out a summary",
           "keyWord": "summary"
         },
