@@ -791,9 +791,9 @@ class IdentityStackTest {
                                         OIDC_HOST + ":aud",
                                         "sts.amazonaws.com",
                                         OIDC_HOST + ":sub",
-                                        "repo:diy-accounting-uk@283419752/diya-private@1514977520:ref:refs/heads/main",
+                                        "repo:diy-accounting-uk@283419752/diya-fph@1519411964:ref:refs/heads/main",
                                         OIDC_HOST + ":job_workflow_ref",
-                                        "diy-accounting-uk/diya-private/.github/workflows/publish-fraud-prevention.yml@refs/heads/main"))),
+                                        "diy-accounting-uk/diya-fph/.github/workflows/publish-fraud-prevention.yml@refs/heads/main"))),
                 role.get("AssumeRolePolicyDocument"));
     }
 
@@ -873,13 +873,13 @@ class IdentityStackTest {
     @SuppressWarnings("unchecked")
     @ParameterizedTest
     @ValueSource(strings = {"ci", "prod"})
-    void onlyTheClosedPackagePublishRoleTrustsThePrivateRepository(String envName) {
+    void onlyTheClosedPackagePublishRoleTrustsThePackageRepository(String envName) {
         Template template = Template.fromStack(synthIdentityStack(envName));
 
         var trusting = template.findResources("AWS::IAM::Role").values().stream()
                 .map(resource -> (Map<String, Object>) resource.get("Properties"))
                 .filter(properties ->
-                        properties.get("AssumeRolePolicyDocument").toString().contains("diya-private"))
+                        properties.get("AssumeRolePolicyDocument").toString().contains("diya-fph"))
                 .map(properties -> properties.get("RoleName"))
                 .toList();
         assertEquals(List.of("submit-%s-closed-package-publish-role".formatted(envName)), trusting);

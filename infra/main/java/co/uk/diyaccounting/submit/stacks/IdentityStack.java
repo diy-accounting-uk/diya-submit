@@ -527,7 +527,7 @@ public class IdentityStack extends Stack {
 
     // The repository that builds the private npm package, and its workflow that publishes it.
     static final TrustedRepository CLOSED_PACKAGE_SOURCE =
-            new TrustedRepository("diy-accounting-uk", 283419752L, "diya-private", 1514977520L);
+            new TrustedRepository("diy-accounting-uk", 283419752L, "diya-fph", 1519411964L);
     static final String CLOSED_PACKAGE_PUBLISH_WORKFLOW = "publish-fraud-prevention.yml";
 
     // The read role exists in the ci account only: a branch or a pull request reads the ci store.
