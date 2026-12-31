@@ -2553,63 +2553,63 @@
         },
         {
           "scene": "annual-submission",
-          "step": 7,
+          "step": 8,
           "headline": "Nothing held yet",
           "caption": "HMRC holds nothing yet for this year.",
           "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
           "scene": "annual-submission",
-          "step": 9,
+          "step": 10,
           "headline": "Load your records",
           "caption": "The year's allowances come from your records. Drop your DIYA-GL book on the form.",
           "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "annual-submission",
-          "step": 11,
+          "step": 12,
           "headline": "Allowances from your records",
           "caption": "The van bought this year fills as the annual investment allowance.",
           "instruction": "Check the allowances against your records."
         },
         {
           "scene": "annual-submission",
-          "step": 12,
+          "step": 13,
           "headline": "Check the year",
           "caption": "Press Save annual submission to check it first.",
           "instruction": "Choose Save annual submission. The check page opens."
         },
         {
           "scene": "annual-submission",
-          "step": 15,
+          "step": 16,
           "headline": "The year's figures",
           "caption": "The year's figures, and where in your records each came from.",
           "instruction": "Check each figure and each claim."
         },
         {
           "scene": "annual-submission",
-          "step": 16,
+          "step": 17,
           "headline": "Confirm your claims",
           "caption": "Confirm the adjustments and claims you want to make.",
           "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
           "scene": "annual-submission",
-          "step": 17,
+          "step": 18,
           "headline": "File the annual submission",
           "caption": "File the annual submission.",
           "instruction": "Choose File annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 18,
+          "step": 19,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the annual submission.",
           "instruction": "Read the result to check that the sandbox accepted the annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 19,
+          "step": 20,
           "headline": "The return is still to make",
           "caption": "The annual submission is one part of the tax return. The final declaration still files it.",
           "instruction": "Read what is left to do for your tax return."
@@ -3166,77 +3166,77 @@
         },
         {
           "scene": "annual-submission",
-          "step": 7,
+          "step": 8,
           "headline": "Nothing held yet",
           "caption": "HMRC holds nothing yet for this year.",
           "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
           "scene": "annual-submission",
-          "step": 9,
+          "step": 10,
           "headline": "Load your records",
           "caption": "The year's allowances come from your records. Drop your DIYA-GL book on the form.",
           "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "annual-submission",
-          "step": 11,
+          "step": 12,
           "headline": "Allowances from your records",
           "caption": "The van bought this year fills as the annual investment allowance.",
           "instruction": "Check the allowances against your records."
         },
         {
           "scene": "annual-submission",
-          "step": 12,
+          "step": 13,
           "headline": "Check the year",
           "caption": "Press Save annual submission to check it first.",
           "instruction": "Choose Save annual submission. The check page opens."
         },
         {
           "scene": "annual-submission",
-          "step": 15,
+          "step": 16,
           "headline": "The year's figures",
           "caption": "The year's figures, and where in your records each came from.",
           "instruction": "Check each figure and each claim."
         },
         {
           "scene": "annual-submission",
-          "step": 16,
+          "step": 17,
           "headline": "Confirm your claims",
           "caption": "Confirm the adjustments and claims you want to make.",
           "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
           "scene": "annual-submission",
-          "step": 17,
+          "step": 18,
           "headline": "File the annual submission",
           "caption": "File the annual submission.",
           "instruction": "Choose File annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 18,
+          "step": 19,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the annual submission.",
           "instruction": "Read the result to check that the sandbox accepted the annual submission."
         },
         {
           "scene": "annual-submission",
-          "step": 19,
+          "step": 20,
           "headline": "The return is still to make",
           "caption": "The annual submission is one part of the tax return. The final declaration still files it.",
           "instruction": "Read what is left to do for your tax return."
         },
         {
           "scene": "annual-submission",
-          "step": 20,
+          "step": 21,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
           "instruction": "Read the record for its reference, its status and the date."
         },
         {
           "scene": "annual-submission",
-          "step": 22,
+          "step": 23,
           "headline": "Keep this copy",
           "caption": "Every figure you claimed is on the record, ready to keep.",
           "instruction": "Check every figure you claimed in the record and keep your copy."

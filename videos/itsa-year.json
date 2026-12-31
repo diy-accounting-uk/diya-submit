@@ -716,7 +716,13 @@
         {
           "action": "await",
           "until": "#annualEditForm",
-          "label": "Loading the annual submission",
+          "label": "Loading the annual submission"
+        },
+        {
+          "scrollTo": "#annualEditForm [data-records-line]",
+          "action": "point",
+          "target": "#annualEditForm [data-records-line]",
+          "dwellMs": 700,
           "caption": "HMRC holds nothing yet for this year.",
           "headline": "Nothing held yet",
           "keyWord": "Nothing",
