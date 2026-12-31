@@ -15,6 +15,7 @@
 import fs from "fs";
 import path from "path";
 import { frameFileName } from "./encode.js";
+import { paintOnce } from "./settledPage.js";
 
 // Section 4.4: once a wait is compressing, keep only one frame in every `factor` — this thins
 // the frame rate during a long backend wait instead of writing every frame, without touching the
@@ -61,6 +62,8 @@ export class CdpScreencastCapture {
     this.pausedTotalMs = 0;
     this.held = false;
     this.notBeforeMs = 0;
+    this.screenshots = 0;
+    this.guardedPages = new WeakSet();
   }
 
   setCompression(active, factor) {
@@ -84,6 +87,30 @@ export class CdpScreencastCapture {
     this.pausedAtMs = null;
   }
 
+  // Runs take, which takes a screenshot of the recorded page, with no frame written until the page is back at its own
+  // size. Chrome draws the page at another size to take a screenshot, and a frame of it can carry the page's own size
+  // in its metadata, so its picture is not to be told from a right one. The clock runs on, as it does for a held page.
+  async keepOut(take) {
+    this.screenshots += 1;
+    try {
+      return await take();
+    } finally {
+      this.screenshots -= 1;
+      this.notBeforeMs = Math.max(this.notBeforeMs, Date.now());
+      // A page that stands still sends no frame of what changed while the frames were kept out. A page that another
+      // replaces, or that closes, has nothing to send.
+      await this.page.evaluate(paintOnce).catch(() => {});
+    }
+  }
+
+  // A still, a failure's picture and a step shared with the behaviour tests all take their own screenshots of the page.
+  keepScreenshotsOut(page) {
+    if (this.guardedPages.has(page)) return;
+    this.guardedPages.add(page);
+    const screenshot = page.screenshot.bind(page);
+    page.screenshot = (options) => (page === this.page ? this.keepOut(() => screenshot(options)) : screenshot(options));
+  }
+
   // While a page is held (settledPage.js) no frame is written and the clock runs on, so the video
   // stays on the frame before it. A frame painted before the release can arrive after it, so the
   // release names the moment from which a frame counts.
@@ -93,7 +120,7 @@ export class CdpScreencastCapture {
 
   release(fromMs) {
     this.held = false;
-    this.notBeforeMs = fromMs;
+    this.notBeforeMs = Math.max(this.notBeforeMs, fromMs);
   }
 
   async start() {
@@ -114,10 +141,11 @@ export class CdpScreencastCapture {
   }
 
   async attach() {
+    this.keepScreenshotsOut(this.page);
     const session = await this.page.context().newCDPSession(this.page);
     this.session = session;
     session.on("Page.screencastFrame", async ({ data, metadata, sessionId }) => {
-      const onShow = !this.paused && !this.held && (metadata.timestamp ?? Infinity) * 1000 >= this.notBeforeMs;
+      const onShow = !this.paused && !this.held && this.screenshots === 0 && (metadata.timestamp ?? Infinity) * 1000 >= this.notBeforeMs;
       if (onShow && isPageAtItsOwnSize(metadata, this.page.viewportSize()) && this.gate.shouldWrite()) {
         this.writeIndex += 1;
         const filePath = path.join(this.framesDir, frameFileName(this.writeIndex));
