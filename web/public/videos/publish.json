@@ -9011,7 +9011,7 @@
         {
           "scene": "in-year-estimate",
           "step": 11,
-          "headline": "Nothing to pay now",
+          "headline": "Nothing to pay from this",
           "caption": "Nothing is to be paid from an estimate, and it can still change.",
           "instruction": "Read the note above the figures: you do not need to pay any tax from an estimate."
         },
@@ -9033,14 +9033,14 @@
           "scene": "in-year-estimate",
           "step": 14,
           "headline": "HMRC's sample record",
-          "caption": "The business, the figures and the date in this record are HMRC's sample.",
+          "caption": "The business, the figures, the messages and the dates here are HMRC's sample.",
           "instruction": "Read the record for the calculation ID, its status and the date."
         },
         {
           "scene": "in-year-estimate",
           "step": 16,
           "headline": "Each amount on a line",
-          "caption": "Each amount in the sample has a line. The record says when one is missing.",
+          "caption": "Each amount of tax that HMRC gave has a line. A dash means that it gave none.",
           "instruction": "Read each amount in the record, and the note beside it on any amount that HMRC does not give."
         }
       ],
