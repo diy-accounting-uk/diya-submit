@@ -260,13 +260,26 @@
     },
     {
       "entryNumber": "E-7",
+      "sourceJournalID": "purchases",
+      "postingDate": "2025-11-05",
+      "accountMainID": "foreign-property-replacing-domestic-items",
+      "amount": 180,
+      "documentType": "invoice",
+      "documentReference": "R-7",
+      "detailComment": "New washing machine in place of the old one",
+      "taxCode": "OS",
+      "taxRate": 0,
+      "diya-gl:propertyRef": "MALAGA"
+    },
+    {
+      "entryNumber": "E-8",
       "sourceJournalID": "journal",
       "postingDate": "2026-04-05",
       "accountMainID": "foreign-property-rents-and-other-receipts",
       "debitCreditCode": "D",
       "amount": 50,
       "documentType": "journal",
-      "documentReference": "R-7",
+      "documentReference": "R-8",
       "detailComment": "Rent paid back to a tenant",
       "diya-gl:propertyRef": "LYON"
     }

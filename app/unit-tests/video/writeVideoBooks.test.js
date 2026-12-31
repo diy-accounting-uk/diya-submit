@@ -75,7 +75,7 @@ describe("the DIYA-GL books the videos drop", () => {
     const journalsOf = (words) =>
       lines.filter(({ detailComment }) => words.test(detailComment)).map(({ sourceJournalID }) => sourceJournalID);
     expect(journalsOf(/^Rent, /)).toEqual(["sales", "sales", "sales"]);
-    expect(journalsOf(/repair|fridge/)).toEqual(["purchases", "purchases", "purchases"]);
+    expect(journalsOf(/repair|fridge|washing machine/)).toEqual(["purchases", "purchases", "purchases", "purchases"]);
   });
 
   test("the book of the quarterly update has the name of the business that the simulator lists", () => {

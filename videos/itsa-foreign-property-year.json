@@ -178,6 +178,11 @@
           "until": "#annualEditForm",
           "label": "Loading the annual submission",
           "timeoutMs": 60000
+        },
+        {
+          "action": "goto",
+          "url": "/hmrc/itsa/foreignPropertyAnnualSubmission.html",
+          "waitFor": "#itsaForeignAnnualLoadForm"
         }
       ]
     },
@@ -186,11 +191,6 @@
       "chapter": "The annual submission",
       "still": true,
       "steps": [
-        {
-          "action": "goto",
-          "url": "/hmrc/itsa/foreignPropertyAnnualSubmission.html",
-          "waitFor": "#itsaForeignAnnualLoadForm"
-        },
         {
           "action": "caption",
           "text": "This is a sandbox example against HMRC's test service, not a live filing.",
@@ -265,9 +265,9 @@
           "until": "#booksImportStatus:has-text('marlow-lettings-2025-26.json'):not(:has-text('Reading'))",
           "label": "Reading the book",
           "timeoutMs": 30000,
-          "caption": "The form adds France, because the book holds an allowance there.",
-          "headline": "France from the book",
-          "keyWord": "France",
+          "caption": "The book fills two figures, for the Lyon apartment and the Malaga villa.",
+          "headline": "Two figures from the book",
+          "keyWord": "Two",
           "instruction": "Read the status line that says the figures are filled from your book."
         },
         {
@@ -281,35 +281,14 @@
           "instruction": "Check each allowance against your records."
         },
         {
-          "action": "click",
-          "target": "#fa-add",
-          "caption": "Add Spain, for the claim you make there.",
-          "headline": "Add the second country",
-          "keyWord": "country",
-          "instruction": "Choose Add another country."
-        },
-        {
-          "action": "select",
-          "target": "#fa-2-country",
-          "value": "ESP"
-        },
-        {
-          "scrollTo": "#fa-2-allowanceTypeItemised",
-          "action": "click",
-          "target": "#fa-2-allowanceTypeItemised",
-          "caption": "Choose itemised allowances for Spain too.",
-          "headline": "Itemised for Spain",
-          "keyWord": "Itemised",
-          "instruction": "Choose Itemised allowances."
-        },
-        {
-          "action": "fill",
-          "target": "#fa-2-annualInvestmentAllowance",
-          "value": "180",
-          "caption": "Claim for the tools you bought for the villa. You type your own claims.",
-          "headline": "Type your claim",
-          "keyWord": "claim",
-          "instruction": "Enter the amount you claim in Annual investment allowance."
+          "scrollTo": ".form-group:has(#fa-2-costOfReplacingDomesticItems)",
+          "action": "point",
+          "target": "#fa-2-costOfReplacingDomesticItems",
+          "dwellMs": 700,
+          "caption": "Spain: the new washing machine in the Malaga villa, from the book.",
+          "headline": "The washing machine in Malaga",
+          "keyWord": "washing",
+          "instruction": "Check the allowance of the second country in the same way."
         },
         {
           "action": "point",
@@ -339,19 +318,19 @@
           "action": "point",
           "target": "#checkPage .review-table",
           "dwellMs": 900,
-          "caption": "Each figure names its account, and your claim is marked.",
-          "headline": "Figures and claims",
-          "keyWord": "claims",
-          "instruction": "Check each figure and each claim."
+          "caption": "Each figure names its account and the property that it is for.",
+          "headline": "Where each figure came from",
+          "keyWord": "Where",
+          "instruction": "Check each figure against your records."
         },
         {
           "scrollTo": "#checkPage .send-step",
           "action": "click",
           "target": "#itsaCheckConfirmation",
-          "caption": "Confirm the adjustments and claims you want to make.",
-          "headline": "Confirm your claims",
+          "caption": "Confirm that you want to send these allowances to HMRC.",
+          "headline": "Confirm the allowances",
           "keyWord": "Confirm",
-          "instruction": "Tick the box to confirm your adjustments and claims."
+          "instruction": "Tick the box to confirm the allowances you want to claim."
         },
         {
           "action": "click",
@@ -407,15 +386,22 @@
       ]
     },
     {
-      "id": "adjustments",
-      "chapter": "Year end: adjustable summary",
-      "still": true,
+      "id": "open-adjustments",
+      "chapter": "Open the year-end page",
+      "offCamera": true,
       "steps": [
         {
           "action": "goto",
           "url": "/hmrc/itsa/foreignPropertyAdjustments.html",
           "waitFor": "#itsaForeignBsasTriggerForm"
-        },
+        }
+      ]
+    },
+    {
+      "id": "adjustments",
+      "chapter": "Year end: adjustable summary",
+      "still": true,
+      "steps": [
         {
           "action": "caption",
           "text": "HMRC works out an adjustable summary from what was filed.",

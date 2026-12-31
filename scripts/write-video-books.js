@@ -122,6 +122,7 @@ const FOREIGN_POSTINGS = [
   [FOREIGN_REPAIRS, 340, "LYON", "2025-07-12", "Shutter repair"],
   [FOREIGN_REPAIRS, 185, "MALAGA", "2025-09-03", "Pool pump repair"],
   [FOREIGN_REPLACED_ITEMS, 210, "LYON", "2025-10-14", "New fridge in place of the old one"],
+  [FOREIGN_REPLACED_ITEMS, 180, "MALAGA", "2025-11-05", "New washing machine in place of the old one"],
 ];
 const REFUND_TO_TENANT = [FOREIGN_RENT, 50, "LYON", "2026-04-05", "Rent paid back to a tenant"];
 
