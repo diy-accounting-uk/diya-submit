@@ -10,8 +10,8 @@ description: Judge screenshots as a reader sees them (realistic data, not a bug,
 - **Does:** visual-review reads each screenshot with the Read tool and scores it pass or fail on ten criteria (realistic data, not a bug, clean edges, space used, readable, current, nothing in the way, safe, alt text, consistent). It refreshes the guide and site screenshots and the videos after a major change, runs ui-ux-pro-max over the guide, fixes the fails the change caused and raises NEXT.md rows for bugs with their screenshots.
 - **Run:** `/visual-review`
 - **Entry:** `.claude/skills/visual-review/SKILL.md`
-- **Files:** .claude/skills/visual-review/SKILL.md
-- **Keywords:** visual review, screenshot review, look pass, llm as judge, definition of done, realistic data, clipping, guide screenshots, ux review
+- **Files:** .claude/skills/visual-review/SKILL.md, .claude/skills/visual-review/video-brief.md
+- **Keywords:** visual review, video review, reader brief, screenshot review, look pass, llm as judge, definition of done, realistic data, clipping, guide screenshots, ux review
 - **Related:** DEV-19, OPS-139
 @end-capability -->
 
@@ -64,6 +64,22 @@ wrong, in one line.
 | 8 | Safe | A real customer's name, reference, UTR or email; a token, password or secret |
 | 9 | Alt text matches | The image's alt text does not describe what the image shows |
 | 10 | Consistent | Width, theme or zoom differs from the rest of its set without a reason |
+
+## A recorded video
+
+Two readers judge each recorded video before its upload, and neither sees the other's verdict. Give
+each one [video-brief.md](video-brief.md), the video's id and the folder of its artifact
+`video-review-<script>`, which `video-capture.yml` cuts from every recording:
+
+```bash
+gh run download <run-id> -n video-review-<script> -D target/video-review/<script>
+```
+
+- A recording of more than 80 sheets goes out in parts of 80, each to two readers.
+- The video passes when both readers pass it. One fault that must be corrected, from one reader, is
+  a fail.
+- A `picture` fault needs a new recording, or a change of the page or the recorder. A `words` fault
+  needs a change of the scene script first.
 
 ## Results
 

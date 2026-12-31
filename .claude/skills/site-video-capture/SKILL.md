@@ -152,7 +152,8 @@ A still that a `NEXT.md` row, a plan or a report cites goes to
 path under `target/videos/`.
 
 The tour is unauthenticated, so a bare static server is enough: the only backend call is the
-bundles catalogue fetch, served from the static `submit.catalogue.toml` file. A script whose
+bundles catalogue fetch, served from the static `submit.catalogue.toml` file. The simulator variant
+starts the site itself, for a script with or without a sign-in. A script whose
 `auth` is `user` needs a real site behind it. Prove it on the simulator variant instead, which
 runs the whole journey locally with no Docker and no AWS:
 
@@ -300,6 +301,29 @@ stills all travel together. A script whose `auth` is `user` runs against **prod 
 sandbox account**, writing rows as the synthetic test user — never point it at a real customer
 account. The workflow turns Cognito native auth on for the run and off again afterwards, and
 rotates the synthetic user's password and one-time code device first.
+
+Two inputs serve a program that asks for a recording. `needs` lists commits, 40 characters each with
+a space between them: the first job stops the run when the site does not hold every one. A simulator
+run and a tool on the runner are checked by the commit that the run checked out. `request` is a name
+such as `20260501T101500Z-0a1b`, which the run's name shows at its end.
+
+`<name>.manifest.json` names the environment, the commit that the site served (`siteCommit`), the
+commit of the recorder (`recorderCommit`) and the time (`recordedAt`). `siteCommit` is null for a tool
+on the runner, and for a deployment whose `submit.version.txt` names no commit. A site that changes
+during the recording stops the run. The run's notice `video-capture` gives the same facts and the
+count of review sheets, or `stopped` with the reason: `site-without-commit` or `site-changed`.
+
+The run also uploads `video-review-<name>`: the pictures of the recording, four to a sheet, with the
+time and the spoken words of each in `index.txt`. Two readers judge them before the upload
+(`.claude/skills/visual-review/SKILL.md`, "A recorded video"). Cut the same sheets from a local
+recording:
+
+```bash
+node scripts/video-review-sheets.mjs target/videos/tour --out target/video-review/tour
+```
+
+`timer-check` is a run of ten seconds on the simulator that proves the workflow itself:
+`gh workflow run video-capture.yml -f script=timer-check`.
 
 The Companies House filing scripts (`file-confirmation-statement`, `file-micro-entity-accounts`,
 `file-small-company-accounts`, `file-psc-verification-statement`) record on the simulator only.

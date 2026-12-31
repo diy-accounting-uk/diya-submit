@@ -3,16 +3,19 @@
 
 // app/unit-tests/video/pipelineVersion.test.js
 
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
   PIPELINE_VERSION,
   buildCaptureManifest,
+  captureNotice,
   findStaleEntries,
   manifestPathFor,
   readPipelineVersion,
+  recorderCommitFrom,
+  siteCommitReader,
   writeCaptureManifest,
 } from "../../../scripts/lib/video/pipelineVersion.js";
 import { buildDispatchArgs, formatStaleReport } from "../../../scripts/video-stale.js";
@@ -83,6 +86,53 @@ describe("capture manifest", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pipeline-version-"));
     fs.writeFileSync(path.join(dir, "tour.manifest.json"), JSON.stringify({ script: "tour" }));
     expect(() => readPipelineVersion(path.join(dir, "tour.mp4"))).toThrow(/no integer pipelineVersion/);
+  });
+});
+
+describe("the commits of a recording", () => {
+  const SITE = "c".repeat(40);
+  const RECORDER = "d".repeat(40);
+  const answering = (body, status = 200) => vi.fn(async () => new Response(body, { status }));
+  const reader = (fields) =>
+    siteCommitReader({ servesSite: false, recordsTool: false, baseUrl: "https://site.example/", recorderCommit: RECORDER, ...fields });
+
+  test("a deployed site is asked each time", async () => {
+    const fetchImpl = answering(`${SITE}\n`);
+    const siteCommitNow = reader({ fetchImpl });
+    expect(await siteCommitNow()).toBe(SITE);
+    fetchImpl.mockResolvedValueOnce(new Response("e".repeat(40)));
+    expect(await siteCommitNow()).toBe("e".repeat(40));
+    expect(fetchImpl.mock.calls[0][0]).toBe("https://site.example/submit.version.txt");
+  });
+
+  test.each([
+    ["a version number", answering("1.0.2")],
+    ["no version file", answering("not here", 404)],
+  ])("a deployed site with %s has no commit, and the run says so", async (_what, fetchImpl) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect(await reader({ fetchImpl })()).toBeNull();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("names no commit"));
+    warn.mockRestore();
+  });
+
+  test("a site that this machine serves has the recorder's commit, and a tool has none", async () => {
+    const fetchImpl = answering(SITE);
+    expect(await reader({ servesSite: true, fetchImpl })()).toBe(RECORDER);
+    expect(await reader({ servesSite: true, recordsTool: true, fetchImpl })()).toBe(RECORDER);
+    expect(await reader({ recordsTool: true, fetchImpl })()).toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  test("the recorder's commit is the run's own, and on a checkout with no run it is the checkout's", () => {
+    expect(recorderCommitFrom({ GITHUB_SHA: RECORDER })).toBe(RECORDER);
+    expect(recorderCommitFrom({})).toMatch(/^[0-9a-f]{40}$/);
+  });
+
+  test("the notice holds the result on one line", () => {
+    const result = { script: "tour", stopped: "site-changed", siteCommit: SITE, note: "50%\nmore" };
+    const notice = captureNotice(result);
+    expect(notice).toMatch(/^::notice title=video-capture::[^\n]+$/);
+    expect(JSON.parse(notice.replace("::notice title=video-capture::", "").replaceAll("%25", "%"))).toEqual(result);
   });
 });
 

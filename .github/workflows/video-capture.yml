@@ -2,12 +2,16 @@
 # Copyright (C) 2006-2026 DIY Accounting Limited
 
 name: video-capture
-run-name: "record ${{ inputs.script }} video"
+run-name: "record ${{ inputs.script }} video${{ inputs.request && format(' [{0}]', inputs.request) || '' }}"
 
 # Records a scene script (videos/*.json) against a running deployment with
 # scripts/site-video-capture.js and uploads the mp4, vtt, transcript and stills as artifacts.
 # See the site-video-capture skill (.claude/skills/site-video-capture/SKILL.md) for the full
 # procedure — local iteration first, then this workflow for the real recording.
+#
+# It also cuts the recording into the picture sheets that its reviewers read, as the artifact
+# video-review-<script>. A notice titled video-capture gives the commits and the count of sheets, or
+# the reason why nothing was recorded, to the program that asked for the recording.
 
 on:
   workflow_dispatch:
@@ -116,6 +120,16 @@ on:
           - 'prod'
           - 'simulator'
         default: '(auto)'
+      needs:
+        type: string
+        description: 'Commits of 40 characters, with a space between them, that the recorded site must hold'
+        required: false
+        default: ''
+      request:
+        type: string
+        description: 'Name of the request that this run answers, shown at the end of the run name'
+        required: false
+        default: ''
       deployment-name:
         type: string
         description: 'Deployment name to use instead of computing from branch, e.g. ci-lambdas6 or prod-ea373de'
@@ -157,6 +171,8 @@ jobs:
   params:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -170,18 +186,67 @@ jobs:
       - name: Normalise params
         id: normalise
         shell: bash
+        env:
+          REQUESTED_SCRIPT: ${{ inputs.script }}
+          REQUESTED_ENVIRONMENT: ${{ inputs.environment-name }}
+          DEPLOYMENT_NAME: ${{ inputs.deployment-name }}
+          SKIP_NATIVE_AUTH_DISABLE: ${{ inputs.skip-native-auth-disable }}
+          NEEDS: ${{ inputs.needs }}
+          REQUEST: ${{ inputs.request }}
         run: |
-          X='${{ inputs.script }}'; SCRIPT="${X:-tour}"; echo "script=${SCRIPT}" | tee -a "$GITHUB_OUTPUT"
+          SCRIPT="${REQUESTED_SCRIPT:-tour}"
+          [[ "$SCRIPT" =~ ^[a-z0-9-]+$ ]] || { echo "::error::script is not the name of a scene script"; exit 1; }
+          [[ "$DEPLOYMENT_NAME" =~ ^[A-Za-z0-9-]*$ ]] || { echo "::error::deployment-name is not the name of a deployment"; exit 1; }
+          [[ "$NEEDS" =~ ^([0-9a-f]{40}( [0-9a-f]{40})*)?$ ]] || { echo "::error::needs is not a list of commits of 40 characters with a space between them"; exit 1; }
+          [[ "$REQUEST" =~ ^([0-9]{8}T[0-9]{6}Z-[0-9a-f]{4})?$ ]] || { echo "::error::request is not <YYYYMMDD>T<HHMMSS>Z-<4 hex>"; exit 1; }
+          echo "script=${SCRIPT}" | tee -a "$GITHUB_OUTPUT"
           # A scene script that lists environments records only on one of them; (auto) takes the first.
-          ENV_NAME=$(node scripts/video-capture-environment.mjs --script "${SCRIPT}" --requested '${{ inputs.environment-name }}' --ref '${{ github.ref }}')
+          ENV_NAME=$(node scripts/video-capture-environment.mjs --script "${SCRIPT}" --requested "${REQUESTED_ENVIRONMENT}" --ref "${GITHUB_REF}")
           echo "environment-name=${ENV_NAME}" | tee -a "$GITHUB_OUTPUT"
           GH_ENV="${ENV_NAME}"
           # A simulator capture runs on the runner with no deployment. It keeps the ci GitHub
           # environment for the AWS role that the narration's Polly calls need.
           if [ "$GH_ENV" == "simulator" ]; then GH_ENV="ci"; fi
           echo "github-environment=${GH_ENV}" | tee -a "$GITHUB_OUTPUT"
-          echo 'deployment-name=${{ inputs.deployment-name }}' | tee -a "$GITHUB_OUTPUT"
-          X='${{ inputs.skip-native-auth-disable }}'; echo "skip-native-auth-disable=${X:-false}" | tee -a "$GITHUB_OUTPUT"
+          echo "deployment-name=${DEPLOYMENT_NAME}" | tee -a "$GITHUB_OUTPUT"
+          echo "skip-native-auth-disable=${SKIP_NATIVE_AUTH_DISABLE:-false}" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Stop when the site does not hold a commit that the recording needs
+        if: ${{ inputs.needs != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS: ${{ inputs.needs }}
+          SCRIPT: ${{ steps.normalise.outputs.script }}
+          CAPTURE_ENVIRONMENT_NAME: ${{ steps.normalise.outputs.environment-name }}
+        run: |
+          stop_without_commit() {
+            echo "::notice title=video-capture::$(jq -nc --arg script "$SCRIPT" --arg environment "$CAPTURE_ENVIRONMENT_NAME" --arg siteCommit "$1" \
+              '{script: $script, environment: $environment, stopped: "site-without-commit", siteCommit: (if $siteCommit == "" then null else $siteCommit end)}')"
+            echo "::error::$2"
+            exit 1
+          }
+          IS_TOOL=$(node -p "((app) => !!app && !app.besideSite)(require('./videos/' + process.env.SCRIPT + '.json').localApp)")
+          # The simulator and a tool on the runner come from the commit that this run checked out.
+          if [ "$CAPTURE_ENVIRONMENT_NAME" == "simulator" ] || [ "$IS_TOOL" == "true" ]; then
+            SITE_COMMIT="$GITHUB_SHA"
+          else
+            case "$CAPTURE_ENVIRONMENT_NAME" in
+              ci) SITE="https://ci-submit.diyaccounting.co.uk" ;;
+              prod) SITE="https://submit.diyaccounting.co.uk" ;;
+              *) echo "::error::no address is known for the environment ${CAPTURE_ENVIRONMENT_NAME}"; exit 1 ;;
+            esac
+            SITE_COMMIT=$(curl -fsS --retry 3 --max-time 20 "${SITE}/submit.version.txt")
+            [[ "$SITE_COMMIT" =~ ^[0-9a-f]{40}$ ]] || stop_without_commit "" "${SITE}/submit.version.txt names no commit"
+          fi
+          for NEED in $NEEDS; do
+            # ahead: the site's commit comes after NEED and holds it.
+            STATUS=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${NEED}...${SITE_COMMIT}?per_page=1" --jq .status)
+            case "$STATUS" in
+              ahead | identical) echo "${SITE_COMMIT} holds ${NEED}" ;;
+              *) stop_without_commit "$SITE_COMMIT" "the site serves ${SITE_COMMIT}, which does not hold ${NEED} (${STATUS})" ;;
+            esac
+          done
     outputs:
       script: ${{ steps.normalise.outputs.script }}
       environment-name: ${{ steps.normalise.outputs.environment-name }}
@@ -207,11 +272,13 @@ jobs:
         timeout-minutes: 3
       - name: Read scene script localApp
         id: meta
+        env:
+          SCRIPT: ${{ needs.params.outputs.script }}
         run: |
-          HAS_LOCAL_APP=$(node -p "((app) => !!app && !app.besideSite)(require('./videos/${{ needs.params.outputs.script }}.json').localApp)")
+          HAS_LOCAL_APP=$(node -p "((app) => !!app && !app.besideSite)(require('./videos/' + process.env.SCRIPT + '.json').localApp)")
           echo "has-local-app=${HAS_LOCAL_APP}" | tee -a "$GITHUB_OUTPUT"
           # A script whose local app is the spreadsheet host records a workbook in Collabora Online.
-          USES_COLLABORA=$(node -p "String(require('./videos/${{ needs.params.outputs.script }}.json').localApp?.command || '').includes('scripts/collabora-sheet-host.js')")
+          USES_COLLABORA=$(node -p "String(require('./videos/' + process.env.SCRIPT + '.json').localApp?.command || '').includes('scripts/collabora-sheet-host.js')")
           echo "uses-collabora=${USES_COLLABORA}" | tee -a "$GITHUB_OUTPUT"
     outputs:
       has-local-app: ${{ steps.meta.outputs.has-local-app }}
@@ -247,8 +314,10 @@ jobs:
         # it below: the apex only serves the last-known-good deployment, and sign-in only
         # completes on the apex (Cognito's registered redirect_uri), so recording an explicit
         # deployment that the apex does not serve records a broken sign-in.
+        env:
+          GH_ENVIRONMENT: ${{ needs.params.outputs.github-environment }}
         run: |
-          PARAMETER_NAME="/submit/${{ needs.params.outputs.github-environment }}/last-known-good-deployment"
+          PARAMETER_NAME="/submit/${GH_ENVIRONMENT}/last-known-good-deployment"
           LAST_KNOWN_GOOD=$(aws ssm get-parameter --name "$PARAMETER_NAME" --query "Parameter.Value" --output text 2>/dev/null || echo "")
           if [ -n "$LAST_KNOWN_GOOD" ] && [ "$LAST_KNOWN_GOOD" != "None" ]; then
             echo "$LAST_KNOWN_GOOD" > /tmp/last_known_good_deployment.txt
@@ -257,9 +326,10 @@ jobs:
 
       - name: Fail if the named deployment is not the environment's last-known-good
         if: ${{ needs.params.outputs.deployment-name != '' }}
+        env:
+          NAMED: ${{ needs.params.outputs.deployment-name }}
         run: |
           LAST_KNOWN_GOOD=$(cat /tmp/last_known_good_deployment.txt 2>/dev/null || echo "")
-          NAMED="${{ needs.params.outputs.deployment-name }}"
           if [ "$NAMED" != "$LAST_KNOWN_GOOD" ]; then
             echo "::error::deployment-name=${NAMED} is not the environment's last-known-good ${LAST_KNOWN_GOOD:-<none>}; the apex serves ${LAST_KNOWN_GOOD:-<none>} and sign-in only completes on the apex" >&2
             exit 1
@@ -267,9 +337,11 @@ jobs:
 
       - name: Resolve deployment name
         id: deployment-name
+        env:
+          NAMED: ${{ needs.params.outputs.deployment-name }}
         run: |
-          if [ -n "${{ needs.params.outputs.deployment-name }}" ]; then
-            echo "deployment-name=${{ needs.params.outputs.deployment-name }}" | tee -a "$GITHUB_OUTPUT"
+          if [ -n "$NAMED" ]; then
+            echo "deployment-name=${NAMED}" | tee -a "$GITHUB_OUTPUT"
           elif [ -s /tmp/last_known_good_deployment.txt ]; then
             echo "deployment-name=$(cat /tmp/last_known_good_deployment.txt)" | tee -a "$GITHUB_OUTPUT"
           else
@@ -315,6 +387,7 @@ jobs:
         options: --cap-add MKNOD --cap-add SYS_ADMIN
     env:
       CAPTURE_ENVIRONMENT_NAME: ${{ needs.names.outputs.environment-name || needs.params.outputs.environment-name }}
+      SCRIPT: ${{ needs.params.outputs.script }}
     # One capture per environment at a time, keyed on the environment the params job resolved
     # from the scene script (the names job passes it through). The group carries the lane name
     # every job that rotates a lane user queues on. This job toggles Cognito native auth and
@@ -359,7 +432,7 @@ jobs:
       - name: Read scene script auth mode
         id: script-auth
         run: |
-          AUTH=$(node -p "require('./videos/${{ needs.params.outputs.script }}.json').auth")
+          AUTH=$(node -p "require('./videos/' + process.env.SCRIPT + '.json').auth")
           echo "auth=${AUTH}" | tee -a "$GITHUB_OUTPUT"
 
       - name: Assume the AWS actions and deploy roles (for native auth / test user)
@@ -405,8 +478,9 @@ jobs:
         # deployment, Cognito user or HMRC credential. The AWS role above serves the narration.
         run: |
           npx dotenv run -q -f .env.simulator -- node scripts/site-video-capture.js \
-            --script "videos/${{ needs.params.outputs.script }}.json" \
-            --out "target/videos/${{ needs.params.outputs.script }}"
+            --script "videos/${SCRIPT}.json" \
+            --environment "$CAPTURE_ENVIRONMENT_NAME" \
+            --out "target/videos/${SCRIPT}"
         env:
           # The workbook videos' Collabora service container; the host starts no container of its own when this is set.
           COLLABORA_URL: ${{ needs.script-meta.outputs.uses-collabora == 'true' && 'http://collabora:9980' || '' }}
@@ -415,8 +489,9 @@ jobs:
         if: ${{ env.CAPTURE_ENVIRONMENT_NAME != 'simulator' }}
         run: |
           node scripts/site-video-capture.js \
-            --script "videos/${{ needs.params.outputs.script }}.json" \
-            --out "target/videos/${{ needs.params.outputs.script }}"
+            --script "videos/${SCRIPT}.json" \
+            --environment "$CAPTURE_ENVIRONMENT_NAME" \
+            --out "target/videos/${SCRIPT}"
         env:
           # Always the environment's apex/public URL, never a deployment's own subdomain:
           # Cognito's registered redirect_uri is the apex, so sign-in only completes there.
@@ -441,7 +516,21 @@ jobs:
           TEST_AUTH_TOTP_SECRET: ${{ steps.cognito-test-user.outputs.test-auth-totp-secret }}
 
       - name: Check video timings
-        run: node scripts/check-video-timings.js "target/videos/${{ needs.params.outputs.script }}/${{ needs.params.outputs.script }}.timeline.json"
+        run: node scripts/check-video-timings.js "target/videos/${SCRIPT}/${SCRIPT}.timeline.json"
+
+      - name: Cut the review sheets
+        id: review-sheets
+        run: node scripts/video-review-sheets.mjs "target/videos/${SCRIPT}" --out "target/video-review/${SCRIPT}"
+
+      - name: Upload the review sheets
+        if: ${{ !cancelled() && steps.review-sheets.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: 'video-review-${{ needs.params.outputs.script }}'
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            target/video-review/${{ needs.params.outputs.script }}/
 
       - name: Assume the AWS actions and deploy roles (for native auth cleanup)
         if: ${{ !cancelled() && steps.script-auth.outputs.auth == 'user' && env.CAPTURE_ENVIRONMENT_NAME != 'simulator' && needs.params.outputs.skip-native-auth-disable != 'true' }}
@@ -464,7 +553,7 @@ jobs:
 
       - name: List artefacts
         if: ${{ !cancelled() }}
-        run: find "target/videos/${{ needs.params.outputs.script }}" -type f -exec ls -l {} \;
+        run: find "target/videos/${SCRIPT}" -type f -exec ls -l {} \;
 
       - name: Upload artifacts
         if: ${{ !cancelled() }}
@@ -488,6 +577,9 @@ jobs:
     # The chained AWS session ends after 60 minutes, so the recording never outlives this limit.
     timeout-minutes: 75
     environment: ${{ needs.params.outputs.github-environment }}
+    env:
+      CAPTURE_ENVIRONMENT_NAME: ${{ needs.names.outputs.environment-name || needs.params.outputs.environment-name }}
+      SCRIPT: ${{ needs.params.outputs.script }}
     # Shares the capture job's group, so it too records one capture per environment at a time.
     concurrency:
       group: behaviour-test-user-${{ needs.names.outputs.environment-name || needs.params.outputs.environment-name }}-videoCapture
@@ -524,15 +616,30 @@ jobs:
         run: |
           mkdir -p target
           node scripts/site-video-capture.js \
-            --script "videos/${{ needs.params.outputs.script }}.json" \
-            --out "target/videos/${{ needs.params.outputs.script }}"
+            --script "videos/${SCRIPT}.json" \
+            --environment "$CAPTURE_ENVIRONMENT_NAME" \
+            --out "target/videos/${SCRIPT}"
 
       - name: Check video timings
-        run: node scripts/check-video-timings.js "target/videos/${{ needs.params.outputs.script }}/${{ needs.params.outputs.script }}.timeline.json"
+        run: node scripts/check-video-timings.js "target/videos/${SCRIPT}/${SCRIPT}.timeline.json"
+
+      - name: Cut the review sheets
+        id: review-sheets
+        run: node scripts/video-review-sheets.mjs "target/videos/${SCRIPT}" --out "target/video-review/${SCRIPT}"
+
+      - name: Upload the review sheets
+        if: ${{ !cancelled() && steps.review-sheets.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: 'video-review-${{ needs.params.outputs.script }}'
+          retention-days: 30
+          if-no-files-found: error
+          path: |
+            target/video-review/${{ needs.params.outputs.script }}/
 
       - name: List artefacts
         if: ${{ !cancelled() }}
-        run: find "target/videos/${{ needs.params.outputs.script }}" -type f -exec ls -l {} \;
+        run: find "target/videos/${SCRIPT}" -type f -exec ls -l {} \;
 
       - name: Upload artifacts
         if: ${{ !cancelled() }}

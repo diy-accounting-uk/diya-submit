@@ -64,7 +64,13 @@ import { clickOpeningTab, openFollowedTab, returnFromTab } from "./lib/video/new
 import { writeManifest, resolveFfmpegBinary, encodeVideo, buildContactSheet, mixNarrationTrack, muxNarration } from "./lib/video/encode.js";
 import { writeVtt, writeTranscript, writeTimeline, captionTextForStep } from "./lib/video/captions.js";
 import { substituteValues } from "./lib/video/values.js";
-import { buildCaptureManifest, writeCaptureManifest } from "./lib/video/pipelineVersion.js";
+import {
+  buildCaptureManifest,
+  captureNotice,
+  recorderCommitFrom,
+  siteCommitReader,
+  writeCaptureManifest,
+} from "./lib/video/pipelineVersion.js";
 import { collectSecrets, assertNoSecrets } from "./lib/video/secrets.js";
 import { writeCardFreeStill, prepareStillsDir } from "./lib/video/stepStill.js";
 import { viewportForScene, largestViewport, stillClip } from "./lib/video/sceneFrame.js";
@@ -83,6 +89,7 @@ function parseArgs(argv) {
   const args = {
     script: null,
     baseUrl: null,
+    environment: process.env.ENVIRONMENT_NAME || null,
     out: null,
     fps: null,
     speed: 1,
@@ -103,6 +110,9 @@ function parseArgs(argv) {
         break;
       case "--base-url":
         args.baseUrl = argv[++i];
+        break;
+      case "--environment":
+        args.environment = argv[++i];
         break;
       case "--out":
         args.out = argv[++i];
@@ -158,6 +168,7 @@ function printHelp() {
 Options:
   --script <path>      scene script JSON (required)
   --base-url <url>     site to record (required, or DIY_SUBMIT_BASE_URL, unless the script declares "localApp")
+  --environment <name>  environment that the manifest names (default: ENVIRONMENT_NAME)
   --out <dir>           output directory (default: target/videos/<name>, or target/videos/<name>-phone with --phone)
   --fps <n>              override the output frame rate
   --speed <x>           scale all three pacing groups (default 1.0)
@@ -396,6 +407,11 @@ async function main() {
   // loaded for a signed-in script: journey.js already pulls in the same module tree, so this
   // costs nothing extra there, and an unauthenticated script keeps paying nothing for it.
   let addOnPageLogging = null;
+  // A script of the simulator lane that signs nobody in still needs the site to open.
+  if (!needsUser && !script.localApp && args.environment === "simulator") {
+    const journeyModule = await import("./lib/video/journey.js");
+    localServices = await journeyModule.startLocalServices(process.env);
+  }
   if (needsUser) {
     const journeyModule = await import("./lib/video/journey.js");
     installCredentialFieldMask = journeyModule.installCredentialFieldMask;
@@ -413,6 +429,15 @@ async function main() {
     };
     console.log(`Signing in with the ${journey.authProvider} identity provider as ${journey.authUsername}`);
   }
+
+  const recorderCommit = recorderCommitFrom(process.env);
+  const siteCommitNow = siteCommitReader({
+    servesSite: process.env.TEST_SERVER_HTTP === "run",
+    recordsTool: Boolean(script.localApp && !script.localApp.besideSite),
+    baseUrl: args.baseUrl,
+    recorderCommit,
+  });
+  const siteCommit = await siteCommitNow();
 
   const browserEnv = captureBrowserEnv(process.env);
   const browser = await chromium.launch({ headless: !args.headed, ...(localSite ? barredFromLiveSite(browserEnv) : { env: browserEnv }) });
@@ -941,6 +966,16 @@ async function main() {
     await sceneCompany?.release();
   }
 
+  const siteCommitAfter = await siteCommitNow();
+  if (siteCommitAfter !== siteCommit) {
+    if (process.env.GITHUB_ACTIONS) {
+      console.log(
+        captureNotice({ script: script.name, environment: args.environment, stopped: "site-changed", siteCommit: siteCommitAfter }),
+      );
+    }
+    throw new Error(`the site changed from ${siteCommit} to ${siteCommitAfter} during the recording`);
+  }
+
   // Close each caption event still missing an endMs (a caption whose hold never resolved because
   // the run threw) so the vtt/transcript writers below don't choke on a partial record.
   for (const event of captionEvents) {
@@ -952,7 +987,14 @@ async function main() {
   writeVtt(path.join(outDir, `${script.name}.vtt`), captionEvents);
   writeCaptureManifest(
     path.join(outDir, `${script.name}.manifest.json`),
-    buildCaptureManifest({ scriptName: script.name, phone: args.phone }),
+    buildCaptureManifest({
+      scriptName: script.name,
+      phone: args.phone,
+      environment: args.environment,
+      siteCommit,
+      recorderCommit,
+      recordedAt: now.toISOString(),
+    }),
   );
   writeTranscript(path.join(outDir, `${script.name}.transcript.md`), {
     title: script.title,
