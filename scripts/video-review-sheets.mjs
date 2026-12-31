@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
-// @capability OPS-233 Cut a recorded video into review sheets
+// @capability OPS-232 Cut a recorded video into review sheets
 // - **Use when:** a recorded product video needs its look review, by readers who have no mp4 player.
 // - **Does:** video-review-sheets.mjs takes 2 pictures a second from a recording's mp4, keeps each one that differs from the one before, and tiles four to a sheet with ffmpeg-static. It writes 01.jpg and on, an index.txt with the time and the spoken words of each picture, and copies of the vtt and the capture manifest. On GitHub it writes the run's video-capture notice. video-capture.yml uploads the folder as the artifact video-review-<script>.
 // - **Run:** `node scripts/video-review-sheets.mjs target/videos/<name> --out target/video-review/<name>`

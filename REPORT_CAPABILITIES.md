@@ -353,14 +353,17 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
   - [Video, publishing and accessibility](#video-publishing-and-accessibility-ops)
     - [OPS-51](#ops-51-publish-build-artifacts-and-documentation) Publish build artifacts and documentation: use when checking where build artifacts or generated documentation get published.
     - [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy) Auto-record demo videos on prod deploy: use when a prod deploy changes a page and its demo video needs re-recording.
+    - [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch) Start a video workflow from a pushed branch: use when a session that can push a branch and cannot dispatch a workflow must start video-capture.yml or youtube-queue.yml.
     - [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly) Verify YouTube channel consistency weekly: use when checking whether the stored YouTube credentials or channel state have gone stale.
     - [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys) Orchestrate demo-video recording journeys: use when a new or changed product journey needs a recorded demo video driven end to end by Playwright.
     - [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video) Overlay pointer and caption cues on video: use when a recorded scene needs an on-screen pointer, trail, caption or timer overlay that survives page navigation.
     - [OPS-90](#ops-90-encode-captured-video-frames-and-captions) Encode captured video frames and captions: use when a recorded scene's raw frames need encoding to video and its captions need generating to match.
+    - [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets) Cut a recorded video into review sheets: use when a recorded product video needs its look review, by readers who have no mp4 player.
     - [OPS-91](#ops-91-validate-video-scene-scripts-and-timing) Validate video scene scripts and timing: use when a scene script needs schema validation, a recorded timeline needs acceptance checks, or only the affected scenes should re-record.
     - [OPS-92](#ops-92-redact-secrets-from-video-artefacts) Redact secrets from video artefacts: use when a recorded logged-in scene may have typed real credentials into captions, transcript or overlay logs.
     - [OPS-93](#ops-93-publish-demo-videos-to-youtube) Publish demo videos to YouTube: use when a recorded demo video is ready to upload to YouTube, unlisted or public, or its manifest needs syncing.
     - [OPS-94](#ops-94-play-demo-videos-on-the-public-site) Play demo videos on the public site: use when the public site needs a page listing the recorded product demos with working playback controls.
+    - [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units) Upload recordings to YouTube inside the day's units: use when a recording of video-capture.yml is ready for YouTube, an uploaded video is on the live site and must become public, or you need the units used today.
     - [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site) Check every public video is embedded on the site: use when a video was published, replaced or deleted, or a new `publish.json` shipped, and every public channel video must still play from a page linked off videos.html.
     - [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release) Publish the videos to the live site without a release: use when `videos/publish.json` names a new recording, or a video's frames or a videos page changed, and the live site must show it without a release.
     - [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes) Publish the videos from main when a video file changes: use when a new recording, its frames or a videos page has merged to `main` and must reach the live site without a release.
@@ -2828,7 +2831,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [Alarms, triage and probes](#alarms-triage-and-probes-ops): [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing) Redact and gate unattended-agent output before publishing · [OPS-220](#ops-220-alarm-when-the-image-of-the-live-deployment-is-gone) Alarm when the image of the live deployment is gone · [OPS-18](#ops-18-run-alarm-triage) Run alarm triage · [OPS-19](#ops-19-kill-switch-to-stop-unattended-agent-workflows) Kill-switch to stop unattended agent workflows · [OPS-20](#ops-20-enforce-daily-run-budgets-for-agent-paths) Enforce daily run budgets for agent paths · [OPS-21](#ops-21-auto-close-resolved-alarm-issues) Auto-close resolved alarm issues · [OPS-22](#ops-22-verify-a-triage-draft-pr-stays-in-scope) Verify a triage draft-PR stays in scope · [OPS-23](#ops-23-raise-an-issue-from-a-probe-test-failure) Raise an issue from a probe-test failure · [OPS-24](#ops-24-gate-probes-on-the-main-apex-deploy) Gate probes on the main apex deploy · [OPS-25](#ops-25-record-dora-and-probe-metrics) Record DORA and probe metrics · [OPS-26](#ops-26-run-the-automated-test-suite-in-ci) Run the automated test suite in CI · [OPS-159](#ops-159-run-the-unit-system-and-browser-test-tiers-in-ci) Run the unit, system and browser test tiers in CI · [OPS-160](#ops-160-synth-the-cdk-app-for-the-ci-and-prod-environments-in-ci) Synth the CDK app for the ci and prod environments in CI · [OPS-161](#ops-161-run-the-simulator-proxy-and-exploratory-crawl-behaviour-tests-in-ci) Run the simulator, proxy and exploratory crawl behaviour tests in CI · [OPS-162](#ops-162-bundle-submitcss-at-publish-time) Bundle submit.css at publish time · [OPS-163](#ops-163-submit-the-declared-sitemaps-to-search-console-daily) Submit the declared sitemaps to Search Console daily · [OPS-197](#ops-197-check-the-runners-browser-install-in-one-job) Check the runner's browser install in one job · [OPS-27](#ops-27-run-probe-tests-against-deployed-environments) Run probe tests against deployed environments · [OPS-70](#ops-70-forward-operational-activity-events-to-telegram) Forward operational activity events to Telegram · [OPS-71](#ops-71-create-github-issues-from-cloudwatch-alarms) Create GitHub issues from CloudWatch alarms · [OPS-185](#ops-185-open-private-github-issues-from-trusted-aws-and-companies-house-events) Open private GitHub issues from trusted AWS and Companies House events · [OPS-186](#ops-186-verify-a-trusted-event-issue-against-its-source-record) Verify a trusted-event issue against its source record · [OPS-187](#ops-187-check-a-trusted-event-issue-against-its-source-and-label-the-result) Check a trusted-event issue against its source and label the result · [OPS-188](#ops-188-prove-the-trusted-event-path-on-ci-and-prod) Prove the trusted event path on ci and prod · [OPS-191](#ops-191-render-the-operator-dashboard-without-a-browser-session) Render the operator dashboard without a browser session · [OPS-192](#ops-192-judge-the-operator-dashboard-each-night-and-write-the-report) Judge the operator dashboard each night and write the report · [OPS-193](#ops-193-review-the-operator-dashboard-each-night) Review the operator dashboard each night · [OPS-194](#ops-194-run-a-read-only-nova-agent) Run a read-only Nova agent · [OPS-195](#ops-195-replay-the-alarm-triage-prompt-over-invented-alarms) Replay the alarm triage prompt over invented alarms · [OPS-72](#ops-72-forward-bedrock-budget-alerts) Forward Bedrock budget alerts · [OPS-73](#ops-73-detect-404-scan-rate-attacks) Detect 404 scan-rate attacks · [OPS-74](#ops-74-detect-waf-blocked-scan-attacks) Detect WAF-blocked scan attacks · [OPS-75](#ops-75-run-nightly-security-lake-analysis) Run nightly Security Lake analysis · [OPS-76](#ops-76-gather-alarm-evidence-for-investigation) Gather alarm evidence for investigation · [OPS-141](#ops-141-look-up-the-customer-behind-a-submission-failure-alarm) Look up the customer behind a submission-failure alarm · [OPS-77](#ops-77-silence-alarms-during-deployment-teardown) Silence alarms during deployment teardown · [OPS-78](#ops-78-verify-an-alarm-issues-claimed-transition) Verify an alarm issue's claimed transition · [OPS-79](#ops-79-track-an-alarm-familys-daily-remedy-budget) Track an alarm family's daily remedy budget · [OPS-80](#ops-80-build-aws-console-deep-links-for-operators) Build AWS console deep links for operators
 - [Security and compliance](#security-and-compliance-ops): [OPS-28](#ops-28-enforce-commit-identity-allowlist) Enforce commit identity allowlist · [OPS-29](#ops-29-verify-commit-signatures-on-pull-requests) Verify commit signatures on pull requests · [OPS-30](#ops-30-run-codeql-security-scanning) Run CodeQL security scanning · [OPS-32](#ops-32-detect-cloudformation-drift) Detect CloudFormation drift · [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants) Enforce workflow-to-workflow permission grants · [OPS-222](#ops-222-limit-the-size-of-tracked-code-files) Limit the size of tracked code files · [OPS-34](#ops-34-validate-github-actions-workflow-files) Validate GitHub Actions workflow files · [OPS-35](#ops-35-verify-third-party-console-configuration-against-declared-state) Verify third-party console configuration against declared state · [OPS-36](#ops-36-configure-dependabot-dependency-updates) Configure Dependabot dependency updates · [OPS-37](#ops-37-check-https-certificate-expiry) Check HTTPS certificate expiry · [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc) Renew the local TLS certificate by GitHub OIDC · [OPS-38](#ops-38-run-the-weekly-compliance-test-check) Run the weekly compliance-test check · [OPS-39](#ops-39-generate-a-software-bill-of-materials) Generate a software bill of materials · [OPS-218](#ops-218-read-dmarc-aggregate-reports) Read DMARC aggregate reports · [OPS-219](#ops-219-check-the-days-dmarc-reports) Check the day's DMARC reports
 - [Data protection and privacy](#data-protection-and-privacy-ops): [OPS-40](#ops-40-delete-a-customers-data-for-gdpr-erasure) Delete a customer's data for GDPR erasure · [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data) Export a customer's GDPR subject-access data · [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id) Hand a person's address to a workflow with a request id · [OPS-42](#ops-42-guide-icogdpr-compliance) Guide ICO/GDPR compliance · [OPS-43](#ops-43-rotate-stored-email-address-hashes) Rotate stored email-address hashes · [OPS-168](#ops-168-roll-the-mcp-blob-key-without-breaking-sealed-data) Roll the MCP blob key without breaking sealed data · [OPS-183](#ops-183-replace-a-google-refresh-token-or-oauth-client-without-a-gap) Replace a Google refresh token or OAuth client without a gap · [OPS-184](#ops-184-run-a-full-key-rotation-with-the-operator) Run a full key rotation with the operator · [OPS-44](#ops-44-hash-and-rotate-the-subject-id-salt) Hash and rotate the subject-ID salt · [OPS-165](#ops-165-check-every-secret-against-its-rotation-schedule) Check every secret against its rotation schedule · [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme) List every GitHub secret and variable in the README · [OPS-45](#ops-45-manage-aws-secrets-manager-entries-and-rotation-tags) Manage AWS Secrets Manager entries and rotation tags · [OPS-166](#ops-166-roll-one-secret-without-an-environment-deploy) Roll one secret without an environment deploy · [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store) Rotate the user sub hash salt and re-key every store · [OPS-196](#ops-196-clear-test-records-out-of-the-customer-tables) Clear test records out of the customer tables · [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds) Expire the test items a table already holds · [OPS-170](#ops-170-check-public-surfaces-for-keys-in-the-rotation-set) Check public surfaces for keys in the rotation set · [OPS-210](#ops-210-scan-every-repository-and-branch-for-secrets) Scan every repository and branch for secrets · [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report) Report the security state of every repository in one ranked report · [OPS-46](#ops-46-query-and-persist-per-consumer-security-state-records) Query and persist per-consumer security-state records · [OPS-47](#ops-47-check-fraud-prevention-header-record-freshness) Check fraud-prevention header record freshness · [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly) Check the listing register against the bundle catalogue monthly · [OPS-214](#ops-214-write-llmstxt-llms-fulltxt-and-a-markdown-copy-of-each-page-into-the-deployed-web-root) Write llms.txt, llms-full.txt and a Markdown copy of each page into the deployed web root · [OPS-48](#ops-48-verify-backup-health-daily) Verify backup health daily · [OPS-49](#ops-49-request-a-site-or-holding-page-certificate) Request a site or holding-page certificate · [OPS-50](#ops-50-drill-and-test-pitr-database-restoration) Drill and test PITR database restoration
-- [Video, publishing and accessibility](#video-publishing-and-accessibility-ops): [OPS-51](#ops-51-publish-build-artifacts-and-documentation) Publish build artifacts and documentation · [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy) Auto-record demo videos on prod deploy · [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly) Verify YouTube channel consistency weekly · [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys) Orchestrate demo-video recording journeys · [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video) Overlay pointer and caption cues on video · [OPS-90](#ops-90-encode-captured-video-frames-and-captions) Encode captured video frames and captions · [OPS-91](#ops-91-validate-video-scene-scripts-and-timing) Validate video scene scripts and timing · [OPS-92](#ops-92-redact-secrets-from-video-artefacts) Redact secrets from video artefacts · [OPS-93](#ops-93-publish-demo-videos-to-youtube) Publish demo videos to YouTube · [OPS-94](#ops-94-play-demo-videos-on-the-public-site) Play demo videos on the public site · [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site) Check every public video is embedded on the site · [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release) Publish the videos to the live site without a release · [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes) Publish the videos from main when a video file changes · [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video) Build the walkthrough panel under each video · [OPS-140](#ops-140-record-a-real-spreadsheet-workbook-in-collabora-online) Record a real spreadsheet workbook in Collabora Online · [OPS-223](#ops-223-cut-a-course-video-into-one-video-for-each-lesson) Cut a course video into one video for each lesson · [OPS-224](#ops-224-take-the-ladder-walkthroughs-pictures-from-its-workbooks) Take the ladder walkthrough's pictures from its workbooks · [OPS-95](#ops-95-generate-wcag-accessibility-compliance-rows) Generate WCAG accessibility compliance rows · [OPS-96](#ops-96-scan-pages-for-accessibility-violations) Scan pages for accessibility violations · [OPS-97](#ops-97-compile-the-compliance-audit-report) Compile the compliance audit report
+- [Video, publishing and accessibility](#video-publishing-and-accessibility-ops): [OPS-51](#ops-51-publish-build-artifacts-and-documentation) Publish build artifacts and documentation · [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy) Auto-record demo videos on prod deploy · [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch) Start a video workflow from a pushed branch · [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly) Verify YouTube channel consistency weekly · [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys) Orchestrate demo-video recording journeys · [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video) Overlay pointer and caption cues on video · [OPS-90](#ops-90-encode-captured-video-frames-and-captions) Encode captured video frames and captions · [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets) Cut a recorded video into review sheets · [OPS-91](#ops-91-validate-video-scene-scripts-and-timing) Validate video scene scripts and timing · [OPS-92](#ops-92-redact-secrets-from-video-artefacts) Redact secrets from video artefacts · [OPS-93](#ops-93-publish-demo-videos-to-youtube) Publish demo videos to YouTube · [OPS-94](#ops-94-play-demo-videos-on-the-public-site) Play demo videos on the public site · [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units) Upload recordings to YouTube inside the day's units · [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site) Check every public video is embedded on the site · [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release) Publish the videos to the live site without a release · [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes) Publish the videos from main when a video file changes · [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video) Build the walkthrough panel under each video · [OPS-140](#ops-140-record-a-real-spreadsheet-workbook-in-collabora-online) Record a real spreadsheet workbook in Collabora Online · [OPS-223](#ops-223-cut-a-course-video-into-one-video-for-each-lesson) Cut a course video into one video for each lesson · [OPS-224](#ops-224-take-the-ladder-walkthroughs-pictures-from-its-workbooks) Take the ladder walkthrough's pictures from its workbooks · [OPS-95](#ops-95-generate-wcag-accessibility-compliance-rows) Generate WCAG accessibility compliance rows · [OPS-96](#ops-96-scan-pages-for-accessibility-violations) Scan pages for accessibility violations · [OPS-97](#ops-97-compile-the-compliance-audit-report) Compile the compliance audit report
 - [Agent workflows](#agent-workflows-ops): [OPS-54](#ops-54-define-specialized-claude-code-sub-agent-personas) Define specialized Claude Code sub-agent personas · [OPS-55](#ops-55-configure-github-copilot-review-and-workspace-setup) Configure GitHub Copilot review and workspace setup · [OPS-56](#ops-56-structure-github-issues-prs-and-funding-links) Structure GitHub issues, PRs and funding links · [OPS-216](#ops-216-relay-signed-messages-from-cloud-workers-to-the-coordinator) Relay signed messages from cloud workers to the coordinator
 - [Environment and accounts](#environment-and-accounts-ops): [OPS-60](#ops-60-guide-github-repository-configuration) Guide GitHub repository configuration · [OPS-61](#ops-61-design-ci-branch-deploys-off-the-apex) Design CI branch deploys off the apex · [OPS-62](#ops-62-report-accessibility-penetration-testing) Report accessibility penetration testing · [OPS-64](#ops-64-runbook-information-security-operations) Runbook information-security operations · [OPS-65](#ops-65-document-security-policy-and-disclosure) Document security policy and disclosure · [OPS-66](#ops-66-create-an-hmrc-sandbox-test-user) Create an HMRC sandbox test user · [OPS-67](#ops-67-apply-google-cloud--ga4-infrastructure) Apply Google Cloud / GA4 infrastructure · [OPS-68](#ops-68-provision-and-assume-roles-for-test-user-provisioning) Provision and assume roles for test-user provisioning · [OPS-69](#ops-69-assume-and-clear-local-aws-deployment-credentials) Assume and clear local AWS deployment credentials · [OPS-103](#ops-103-bootstrap-a-new-aws-account-for-cdk) Bootstrap a new AWS account for CDK
 - [Shared runtime libraries](#shared-runtime-libraries-ops): [OPS-81](#ops-81-mask-and-redact-sensitive-data-from-logs) Mask and redact sensitive data from logs · [OPS-164](#ops-164-record-an-outbound-call-to-hmrc-companies-house-or-stripe) Record an outbound call to HMRC, Companies House or Stripe · [OPS-167](#ops-167-read-a-secrets-manager-secret-with-a-five-minute-cache-and-a-forced-refresh) Read a Secrets Manager secret with a five minute cache and a forced refresh · [OPS-82](#ops-82-provide-a-shared-dynamodb-client) Provide a shared DynamoDB client · [OPS-83](#ops-83-emit-cloudwatch-emf-metrics) Emit CloudWatch EMF metrics · [OPS-84](#ops-84-validate-required-environment-variables-at-startup) Validate required environment variables at startup · [OPS-85](#ops-85-obtain-and-use-github-app-api-tokens) Obtain and use GitHub App API tokens · [OPS-86](#ops-86-provide-structured-pii-redacting-logging) Provide structured PII-redacting logging · [OPS-87](#ops-87-process-sqs-message-batches-in-lambda-workers) Process SQS message batches in Lambda workers
@@ -4162,14 +4165,17 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- generated:group video-publishing-and-accessibility-ops -->
 - [OPS-51](#ops-51-publish-build-artifacts-and-documentation) Publish build artifacts and documentation
 - [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy) Auto-record demo videos on prod deploy
+- [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch) Start a video workflow from a pushed branch
 - [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly) Verify YouTube channel consistency weekly
 - [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys) Orchestrate demo-video recording journeys
 - [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video) Overlay pointer and caption cues on video
 - [OPS-90](#ops-90-encode-captured-video-frames-and-captions) Encode captured video frames and captions
+- [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets) Cut a recorded video into review sheets
 - [OPS-91](#ops-91-validate-video-scene-scripts-and-timing) Validate video scene scripts and timing
 - [OPS-92](#ops-92-redact-secrets-from-video-artefacts) Redact secrets from video artefacts
 - [OPS-93](#ops-93-publish-demo-videos-to-youtube) Publish demo videos to YouTube
 - [OPS-94](#ops-94-play-demo-videos-on-the-public-site) Play demo videos on the public site
+- [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units) Upload recordings to YouTube inside the day's units
 - [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site) Check every public video is embedded on the site
 - [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release) Publish the videos to the live site without a release
 - [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes) Publish the videos from main when a video file changes
@@ -4199,6 +4205,16 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `scripts/site-video-capture.js`
 - **Files:** .github/workflows/video-capture-on-deploy.yml, .github/workflows/video-capture.yml
 - **Keywords:** video capture, demo video, scene script, post-deploy recording, site-video-capture
+
+#### OPS-230 Start a video workflow from a pushed branch
+
+- **Use when:** a session that can push a branch and cannot dispatch a workflow must start video-capture.yml or youtube-queue.yml.
+- **Does:** video-request.yml runs on a push of a branch claude/video-request-<request>. scripts/video-request.mjs reads video-request.md from the pushed commit, checks the request id, the workflow and each input against its lists, deletes the branch and dispatches the workflow on main. It refuses everything else, and a refused request is a red run.
+- **Run:** push `claude/video-request-<YYYYMMDD>T<HHMMSS>Z-<4 hex>`: main with one commit that adds `video-request.md`
+- **Entry:** `.github/workflows/video-request.yml`; `scripts/video-request.mjs:parseRequest`
+- **Files:** .github/workflows/video-request.yml, scripts/video-request.mjs, app/unit-tests/scripts/videoRequest.test.js
+- **Keywords:** video request, request branch, dispatch from a push, video-capture, youtube-queue, workflow_dispatch
+- **Related:** OPS-139, DEV-40, DEV-41
 
 #### OPS-53 Verify YouTube channel consistency weekly
 
@@ -4239,6 +4255,16 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Keywords:** ffmpeg, video encode, webvtt, transcript, captions, sc 1.2.1, concat demuxer
 - **Related:** OPS-88, OPS-91
 
+#### OPS-232 Cut a recorded video into review sheets
+
+- **Use when:** a recorded product video needs its look review, by readers who have no mp4 player.
+- **Does:** video-review-sheets.mjs takes 2 pictures a second from a recording's mp4, keeps each one that differs from the one before, and tiles four to a sheet with ffmpeg-static. It writes 01.jpg and on, an index.txt with the time and the spoken words of each picture, and copies of the vtt and the capture manifest. On GitHub it writes the run's video-capture notice. video-capture.yml uploads the folder as the artifact video-review-<script>.
+- **Run:** `node scripts/video-review-sheets.mjs target/videos/<name> --out target/video-review/<name>`
+- **Entry:** `scripts/video-review-sheets.mjs`
+- **Files:** scripts/video-review-sheets.mjs, app/unit-tests/video/videoReviewSheets.test.js
+- **Keywords:** video review, review sheets, contact sheet, look review, ffmpeg tile, mpdecimate, two readers
+- **Related:** DEV-40, DEV-46
+
 #### OPS-91 Validate video scene scripts and timing
 
 - **Use when:** a scene script needs schema validation, a recorded timeline needs acceptance checks, or only the affected scenes should re-record.
@@ -4262,7 +4288,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### OPS-93 Publish demo videos to YouTube
 
 - **Use when:** a recorded demo video is ready to upload to YouTube, unlisted or public, or its manifest needs syncing.
-- **Does:** youtube-upload.js uploads a local video file to YouTube, unlisted or public. It reads title, description, tags, landing page, chapters, translations and caption file per video from videos/publish.json, documented in videos/PUBLISH.md, and uses selectPendingUploads to skip videos already published. Each description link to our sites carries utm_campaign=<the video's id>. --list takes another manifest, such as the unlisted lesson parts of videos/lessons/parts.json, and --limit bounds one run's uploads. --sync-metadata plans and writes the snippet and translations; --sync-channel plans and writes the channel description and the family playlists of infra/google/gcp/youtube.toml. youtube-chapters.mjs stores each video's chapters from its caption file. copy-videos-manifest.js keeps the video manifest in sync between source and destination directories.
+- **Does:** youtube-upload.js uploads a local video file to YouTube, unlisted or public. It reads title, description, tags, landing page, chapters, translations and caption file per video from videos/publish.json, documented in videos/PUBLISH.md, and uses selectPendingUploads to skip videos already published. Each description link to our sites carries utm_campaign=<the video's id>. --list takes another manifest, such as the unlisted lesson parts of videos/lessons/parts.json, and --limit bounds one run's uploads. --sync-metadata plans and writes the snippet and translations; --sync-channel plans and writes the channel description and the family playlists of infra/google/gcp/youtube.toml. --queue-step does one step of youtube-queue.yml inside the day's units. youtube-chapters.mjs stores each video's chapters from its caption file. copy-videos-manifest.js keeps the video manifest in sync between source and destination directories.
 - **Run:** `npm run video:publish`; `npm run video:publish -- --list videos/lessons/parts.json --limit <n>`; `npm run video:publish -- --public`; `npm run video:publish -- --check`; `node scripts/youtube-upload.js --sync-metadata`; `node scripts/youtube-upload.js --sync-channel`; `node scripts/youtube-chapters.mjs --check`; `npm run videos:manifest`; `npm run video:stale`; `npm run video:stale -- --dispatch`
 - **Entry:** `scripts/youtube-upload.js`; `scripts/youtube-chapters.mjs`; `scripts/copy-videos-manifest.js`; `scripts/video-stale.js`
 - **Files:** scripts/youtube-upload.js, scripts/youtube-chapters.mjs, scripts/lib/video/youtubeMetadata.js, scripts/video-stale.js, scripts/lib/video/pipelineVersion.js, app/unit-tests/video/pipelineVersion.test.js, app/unit-tests/scripts/youtubeUploads.test.js, app/unit-tests/scripts/youtubeLessonParts.test.js, videos/lessons/parts.json, app/unit-tests/scripts/youtubeTokens.test.js, app/unit-tests/scripts/youtubeStatusSync.test.js, app/unit-tests/scripts/youtubeMetadataSync.test.js, app/unit-tests/scripts/youtubeCaptions.test.js, app/unit-tests/scripts/youtubeChannelSync.test.js, app/unit-tests/scripts/youtubeThumbnails.test.js, app/unit-tests/video/youtubeMetadata.test.js, scripts/copy-videos-manifest.js, videos/PUBLISH.md, web/unit-tests/videos-manifest.test.js
@@ -4278,6 +4304,16 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Files:** web/public/videos.html, web/browser-tests/videos.browser.test.js
 - **Keywords:** videos page, public site, playback controls, captions, fullscreen, product demos
 - **Related:** OPS-93
+
+#### OPS-231 Upload recordings to YouTube inside the day's units
+
+- **Use when:** a recording of video-capture.yml is ready for YouTube, an uploaded video is on the live site and must become public, or you need the units used today.
+- **Does:** youtube-queue.yml runs on main by dispatch, one run at a time. The job budget reads Google's own count of the YouTube units used since midnight Pacific time. The job youtube does the step upload (the video with its translations, its captions and its thumbnail) or public (public, the old recording unlisted, its place in the playlists) for the named items. An item starts only when all it needs fits the day with 1,000 units kept, and a quota refusal ends the run with what is left for each item. The job record puts the ids, chapters, frames and pages on claude/videos-<day> as the agent App, and holds a video that changes a file outside the videos. Each job prints one notice of JSON.
+- **Run:** `gh workflow run youtube-queue.yml -f step=budget`; `gh workflow run youtube-queue.yml -f step=upload -f items='[{"script":"tour","run":123,"videoId":null,"replaces":null,"left":null}]'`
+- **Entry:** `.github/workflows/youtube-queue.yml`
+- **Files:** .github/workflows/youtube-queue.yml, scripts/youtube-upload.js, scripts/lib/video/youtubeBudget.mjs, scripts/lib/video/youtubeQueue.mjs, scripts/lib/video/youtubeRecord.mjs, videos/proof.json, app/unit-tests/youtubeQueueWorkflow.test.js, app/unit-tests/video/youtubeBudget.test.js, app/unit-tests/video/youtubeQueue.test.js, app/unit-tests/video/youtubeRecord.test.js
+- **Keywords:** youtube queue, youtube quota, quota units, upload recording, publish recording, videos branch, translations, captions, thumbnail
+- **Related:** OPS-93, OPS-226
 
 #### OPS-138 Check every public video is embedded on the site
 
@@ -6686,8 +6722,8 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Does:** visual-review reads each screenshot with the Read tool and scores it pass or fail on ten criteria (realistic data, not a bug, clean edges, space used, readable, current, nothing in the way, safe, alt text, consistent). It refreshes the guide and site screenshots and the videos after a major change, runs ui-ux-pro-max over the guide, fixes the fails the change caused and raises NEXT.md rows for bugs with their screenshots.
 - **Run:** `/visual-review`
 - **Entry:** `.claude/skills/visual-review/SKILL.md`
-- **Files:** .claude/skills/visual-review/SKILL.md
-- **Keywords:** visual review, screenshot review, look pass, llm as judge, definition of done, realistic data, clipping, guide screenshots, ux review
+- **Files:** .claude/skills/visual-review/SKILL.md, .claude/skills/visual-review/video-brief.md
+- **Keywords:** visual review, video review, reader brief, screenshot review, look pass, llm as judge, definition of done, realistic data, clipping, guide screenshots, ux review
 - **Related:** DEV-19, OPS-139
 
 #### DEV-47 Capture a screenshot of every site page
@@ -8038,7 +8074,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - capacity counter: [BILL-05](#bill-05-reconcile-bundle-capacity-counters)
 - capped bundle: [BILL-35](#bill-35-load-and-query-the-productactivity-catalogue)
 - caption overlay: [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video)
-- captions: [OPS-90](#ops-90-encode-captured-video-frames-and-captions), [OPS-92](#ops-92-redact-secrets-from-video-artefacts), [OPS-94](#ops-94-play-demo-videos-on-the-public-site)
+- captions: [OPS-90](#ops-90-encode-captured-video-frames-and-captions), [OPS-92](#ops-92-redact-secrets-from-video-artefacts), [OPS-94](#ops-94-play-demo-videos-on-the-public-site), [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - captured graph: [DATA-66](#data-66-serve-a-captured-aws-console-image-to-operators)
 - card hold: [BILL-47](#bill-47-release-held-commission-lines-daily)
 - cash: [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect), [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
@@ -8289,7 +8325,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - consolidate: [DEV-63](#dev-63-find-unused-and-duplicated-workflows-scripts-and-npm-scripts)
 - construction industry scheme: [HMRC-44](#hmrc-44-manage-a-subcontractors-cis-deductions-for-income-tax)
 - consume token: [BILL-33](#bill-33-enforce-and-consume-activity-tokens)
-- contact sheet: [DEV-51](#dev-51-crawl-the-deployed-site-blind-every-sunday), [DEV-52](#dev-52-diff-two-weekly-crawls-page-by-page)
+- contact sheet: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets), [DEV-51](#dev-51-crawl-the-deployed-site-blind-every-sunday), [DEV-52](#dev-52-diff-two-weekly-crawls-page-by-page)
 - context: [CH-16](#ch-16-check-an-accounts-ixbrl-document-as-a-reader-sees-it)
 - context limit: [DEV-62](#dev-62-write-the-handover-file-and-say-whether-a-compaction-a-clear-or-a-restart-is-safe)
 - continue: [DEV-62](#dev-62-write-the-handover-file-and-say-whether-a-compaction-a-clear-or-a-restart-is-safe)
@@ -8535,6 +8571,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - disaster recovery: [OPS-109](#ops-109-disaster-recovery-restore-into-a-new-prod-account)
 - discovery: [MCP-28](#mcp-28-record-where-claudes-plugin-marketplace-shows-us-for-each-search-term)
 - dispatch backlog: [SS-47](#ss-47-work-nextmd-as-dispatched-sub-agents)
+- dispatch from a push: [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch)
 - dispute: [BILL-28](#bill-28-process-stripe-webhook-events), [BILL-46](#bill-46-accrue-and-reverse-referral-commission-lines)
 - dispute auto-accept: [BILL-31](#bill-31-configure-stripe-account-policies)
 - dist bin: [SS-05](#ss-05-run-the-diya-gl-cli)
@@ -8775,6 +8812,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - fetch wrapper: [SITE-17](#site-17-trace-and-secure-client-requests)
 - fetchwithidtoken: [BILL-34](#bill-34-prefetch-and-retry-a-cognito-token-refresh)
 - ffmpeg: [OPS-90](#ops-90-encode-captured-video-frames-and-captions), [DEV-40](#dev-40-record-a-product-demo-video)
+- ffmpeg tile: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets)
 - field mappings: [MCP-14](#mcp-14-document-the-submission-mcps-plan-and-tool-reference)
 - field whitelist: [DATA-04](#data-04-stream-dynamodb-table-changes-into-the-lake)
 - file in the browser: [MCP-24](#mcp-24-hand-the-vat-accounts-and-company-tax-return-figures-to-the-browser-to-file)
@@ -9331,6 +9369,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - logout beacon: [SITE-04](#site-04-track-visits-via-session-beacon)
 - logs insights: [DATA-80](#data-80-pull-the-spreadsheets-sites-zip-downloads-into-the-lake)
 - look pass: [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them)
+- look review: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets)
 - lookup resources: [OPS-03](#ops-03-look-up-aws-resources-by-domain-convention)
 - loopback: [MCP-02](#mcp-02-authenticate-mcp-sessions-via-cognito)
 - loopback consent: [OPS-183](#ops-183-replace-a-google-refresh-token-or-oauth-client-without-a-gap)
@@ -9455,6 +9494,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - move book: [BILL-15](#bill-15-move-a-book-to-a-client)
 - move_book_to_client: [MCP-08](#mcp-08-manage-practice-clients-and-hmrc-agent-authorisation)
 - movebooktoclient: [BILL-15](#bill-15-move-a-book-to-a-client)
+- mpdecimate: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets)
 - msads: [DATA-62](#data-62-read-and-forecast-the-microsoft-advertising-account)
 - msclkid: [DATA-62](#data-62-read-and-forecast-the-microsoft-advertising-account)
 - mtd calendar: [SITE-22](#site-22-source-and-publish-sourced-tax-facts)
@@ -9870,6 +9910,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - publish artifacts: [OPS-51](#ops-51-publish-build-artifacts-and-documentation)
 - publish diya-gl: [SS-20](#ss-20-publish-diya-gl-to-npm-ghcr-and-the-homebrew-tap)
 - publish filter: [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing)
+- publish recording: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - publish role: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - publish sitemap: [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap)
 - publish stack: [OPS-120](#ops-120-provision-the-publish-stack)
@@ -9897,6 +9938,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - queue not cancel: [SS-36](#ss-36-deploy-the-spreadsheets-and-diya-gl-sites)
 - queue processing: [SITE-09](#site-09-track-and-poll-async-api-requests)
 - quick wins: [DEV-59](#dev-59-check-blockers-and-ask-the-operator-what-moves-the-board)
+- quota units: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - quote: [SITE-22](#site-22-source-and-publish-sourced-tax-facts)
 - race: [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys)
 - race condition: [OPS-11](#ops-11-queue-ci-branch-deploys-in-creation-order), [OPS-15](#ops-15-serialize-lane-test-user-rotation-jobs)
@@ -9924,6 +9966,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - read-only merge check: [DEV-33](#dev-33-preview-what-auto-merge-would-do)
 - read-only snapshot: [DATA-33](#data-33-read-the-google-ads-account-inventory)
 - read-workbook: [SS-05](#ss-05-run-the-diya-gl-cli)
+- reader brief: [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them)
 - readme: [DEV-24](#dev-24-document-developer-setup-and-repository-conventions)
 - readme table: [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme)
 - realistic data: [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them)
@@ -10017,6 +10060,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - report_session file: [DEV-37](#dev-37-write-the-session-report)
 - repository contents: [DEV-22](#dev-22-clean-and-update-local-build-state)
 - repository hygiene: [DEV-56](#dev-56-audit-the-workspaces-technical-debt)
+- request branch: [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch)
 - request cache: [SITE-16](#site-16-configure-the-frontend-via-toml-and-env-libraries)
 - request id: [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id)
 - request-site-cert.yml: [OPS-49](#ops-49-request-a-site-or-holding-page-certificate)
@@ -10069,6 +10113,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - review card: [MCP-25](#mcp-25-show-a-vat-return-as-a-card-inside-the-assistant), [MCP-31](#mcp-31-open-a-vat-return-on-diya-glcouk-from-the-hosted-connector)
 - review document: [DEV-50](#dev-50-explore-the-deployed-site-role-by-role)
 - review queue: [DEV-57](#dev-57-run-a-time-boxed-marketing-campaign-session)
+- review sheets: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets)
 - review thread check: [DEV-32](#dev-32-merge-every-pr-that-is-ready)
 - review threads: [SS-51](#ss-51-merge-every-pr-that-is-ready)
 - reviewer sign-in: [MCP-18](#mcp-18-serve-the-submission-mcp-over-http-behind-cloudfront), [MCP-26](#mcp-26-seed-the-demo-reviewer-user-and-its-two-sample-books)
@@ -10578,6 +10623,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - thread discovery: [DEV-58](#dev-58-search-community-threads-for-the-campaign-skill)
 - threat detection: [OPS-75](#ops-75-run-nightly-security-lake-analysis)
 - thresholds: [SITE-22](#site-22-source-and-publish-sourced-tax-facts)
+- thumbnail: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - thumbnails: [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video)
 - tidy repo: [DEV-34](#dev-34-clean-up-stale-deployments-and-branches)
 - tier: [BILL-48](#bill-48-set-an-affiliates-tier-and-state), [BILL-49](#bill-49-read-an-affiliates-tier-and-state), [BILL-46](#bill-46-accrue-and-reverse-referral-commission-lines)
@@ -10627,6 +10673,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - transfer: [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect)
 - transform: [CH-16](#ch-16-check-an-accounts-ixbrl-document-as-a-reader-sees-it)
 - translation: [SITE-30](#site-30-build-the-welsh-pages)
+- translations: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - trend: [DATA-18](#data-18-publish-the-nightly-operator-dashboard-snapshot)
 - trend deep link: [DATA-26](#data-26-render-the-operator-objectives-dashboard)
 - triage: [CH-18](#ch-18-judge-a-companies-house-review-as-the-xml-team-would), [OPS-76](#ops-76-gather-alarm-evidence-for-investigation)
@@ -10642,6 +10689,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - ttl: [BILL-42](#bill-42-parse-iso-8601-durations-for-expiry), [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds)
 - ttl policy: [OPS-113](#ops-113-provision-the-dynamodb-and-s3-data-stack)
 - twistie: [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video)
+- two readers: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets)
 - typeahead: [CH-03](#ch-03-search-the-companies-house-register)
 - typeofbusiness: [HMRC-16](#hmrc-16-trigger-and-adjust-the-business-source-adjustable-summary)
 - typing cadence: [OPS-91](#ops-91-validate-video-scene-scripts-and-timing)
@@ -10683,6 +10731,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - updateuserbundles: [BILL-03](#bill-03-delete-a-bundle)
 - upgrade: [BILL-60](#bill-60-configure-the-stripe-portal-for-a-change-of-bundle)
 - upload book: [BILL-17](#bill-17-upload-a-diya-gl-book)
+- upload recording: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - upsert record: [OPS-127](#ops-127-upsert-route53-alias-and-plain-records-via-custom-resource)
 - url inspection: [DATA-69](#data-69-report-search-console-search-analytics-and-url-inspection)
 - us-east-1: [OPS-118](#ops-118-provision-the-observability-stack-in-us-east-1), [SS-37](#ss-37-request-acm-certificates)
@@ -10764,8 +10813,12 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - video manifest: [OPS-93](#ops-93-publish-demo-videos-to-youtube)
 - video object: [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment)
 - video publish: [DEV-41](#dev-41-publish-videos-to-the-youtube-channel)
+- video request: [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch)
+- video review: [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets), [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them)
 - video sitemap: [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment)
+- video-capture: [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch)
 - videos: [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment)
+- videos branch: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - videos page: [OPS-94](#ops-94-play-demo-videos-on-the-public-site)
 - videos.html: [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site)
 - view vat return: [HMRC-02](#hmrc-02-retrieve-a-submitted-vat-return)
@@ -10852,7 +10905,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - workflow permissions: [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants)
 - workflow references: [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme)
 - workflow_call: [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack), [OPS-157](#ops-157-write-an-environments-secrets-into-aws-secrets-manager), [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment), [OPS-149](#ops-149-finish-a-deployment), [OPS-150](#ops-150-build-a-deployment), [OPS-159](#ops-159-run-the-unit-system-and-browser-test-tiers-in-ci), [OPS-160](#ops-160-synth-the-cdk-app-for-the-ci-and-prod-environments-in-ci), [OPS-161](#ops-161-run-the-simulator-proxy-and-exploratory-crawl-behaviour-tests-in-ci)
-- workflow_dispatch: [BILL-11](#bill-11-generate-admin-passes-from-cli-or-workflow), [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys)
+- workflow_dispatch: [BILL-11](#bill-11-generate-admin-passes-from-cli-or-workflow), [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys), [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch)
 - workload identity: [OPS-67](#ops-67-apply-google-cloud--ga4-infrastructure)
 - workload identity federation: [DATA-06](#data-06-pull-ga4-reports-and-bigquery-event-export), [DATA-59](#data-59-pull-google-ads-daily-cost-into-the-lake), [DATA-37](#data-37-federate-lambda-credentials-to-google-cloud), [DATA-53](#data-53-reach-google-cloud-from-a-local-session-via-aws-sso)
 - workload identity pool: [DATA-42](#data-42-sync-gcp-workload-identity-and-org-policy)
@@ -10892,8 +10945,11 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - youtube check: [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly)
 - youtube client secret: [DATA-44](#data-44-assert-google-oauth-client-configuration)
 - youtube data api: [DATA-46](#data-46-configure-the-youtube-channel-as-code)
+- youtube queue: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
+- youtube quota: [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units)
 - youtube upload: [OPS-93](#ops-93-publish-demo-videos-to-youtube), [DEV-41](#dev-41-publish-videos-to-the-youtube-channel)
 - youtube-check.yml: [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly)
+- youtube-queue: [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch)
 - youtube-upload.js: [DATA-46](#data-46-configure-the-youtube-channel-as-code), [DEV-41](#dev-41-publish-videos-to-the-youtube-channel)
 - zip downloads: [DATA-80](#data-80-pull-the-spreadsheets-sites-zip-downloads-into-the-lake)
 - zip package: [BILL-17](#bill-17-upload-a-diya-gl-book)
