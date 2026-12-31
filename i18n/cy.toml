@@ -7235,9 +7235,9 @@ cy = '''Ewch i’r addasiadau i’r rhwymedigaeth dreth'''
 hash = "193d3c0721cc"
 cy = '''14. Cyfrifiad treth'''
 
-[strings."itsa-dashboard.request-a-calculation-and-see-what-43966a"]
-hash = "43966a244bda"
-cy = '''Gofynnwch am gyfrifiad a gweld beth sy’n ddyledus ar gyfer y flwyddyn dreth, gydag un rhes ar gyfer pob busnes.'''
+[strings."itsa-dashboard.see-what-hmrc-calculates-for-the-cf5f8e"]
+hash = "cf5f8e3bdccd"
+cy = '''Gweld yr hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth o’r hyn a anfonwyd hyd yn hyn, gyda thabl ar gyfer pob busnes. Does dim i’w dalu ar sail amcangyfrif yn ystod y flwyddyn.'''
 
 [strings."itsa-dashboard.go-to-tax-calculation-47e2ab"]
 hash = "47e2ab0103fe"
