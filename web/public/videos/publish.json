@@ -1334,197 +1334,100 @@
           "scene": "obligations-form",
           "headline": "Ask HMRC",
           "caption": "Type the VAT registration number. Then the stretch of time to look at.",
-          "instruction": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds.",
-          "startSeconds": 30,
-          "thumb": "videos/view-return/obligations-form-thumb.webp",
-          "full": "videos/view-return/obligations-form.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose VAT Obligations (HMRC), enter your VAT registration number and a From date, then ask HMRC which periods it holds."
         },
         {
           "scene": "results",
           "headline": "The periods on file",
-          "caption": "HMRC answers with every period it holds. One of these periods is still open, waiting for a return.",
-          "instruction": "Read the obligations table and find the period you need.",
-          "startSeconds": 80,
-          "thumb": "videos/view-return/results-thumb.webp",
-          "full": "videos/view-return/results.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "HMRC's test service answers with example periods, from 2017. One of these periods is still open, waiting for a return.",
+          "instruction": "Read the obligations table and find the period you need."
         },
         {
           "scene": "obligations-again",
           "step": 0,
           "headline": "Back to ask again",
           "caption": "Back to the activities, to ask again.",
-          "instruction": "Choose Activities to go back to the list of what you can do.",
-          "startSeconds": 112,
-          "thumb": "videos/view-return/obligations-again-0-thumb.webp",
-          "full": "videos/view-return/obligations-again-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Activities to go back to the list of what you can do."
         },
         {
           "scene": "obligations-again",
           "step": 2,
           "headline": "Ask HMRC again",
           "caption": "Ask HMRC the same question again.",
-          "instruction": "Choose VAT Obligations (HMRC) to ask HMRC again.",
-          "startSeconds": 124,
-          "thumb": "videos/view-return/obligations-again-2-thumb.webp",
-          "full": "videos/view-return/obligations-again-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose VAT Obligations (HMRC) to ask HMRC again."
         },
         {
           "scene": "obligations-again",
           "step": 4,
           "headline": "Same number, asked again",
           "caption": "The same VAT registration number.",
-          "instruction": "Enter the same VAT registration number.",
-          "startSeconds": 137,
-          "thumb": "videos/view-return/obligations-again-4-thumb.webp",
-          "full": "videos/view-return/obligations-again-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Enter the same VAT registration number."
         },
         {
           "scene": "obligations-again",
           "step": 8,
           "headline": "No sign-in needed",
           "caption": "This time no HMRC sign-in is needed.",
-          "instruction": "Choose Retrieve obligations; HMRC does not ask you to sign in again.",
-          "startSeconds": 152,
-          "thumb": "videos/view-return/obligations-again-8-thumb.webp",
-          "full": "videos/view-return/obligations-again-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Retrieve obligations; HMRC does not ask you to sign in again."
         },
         {
           "scene": "obligations-again",
           "step": 9,
           "headline": "Each period's status",
           "caption": "Each period, with its due date and its status.",
-          "instruction": "Read the due date and the status of each period in the obligations table.",
-          "startSeconds": 162,
-          "thumb": "videos/view-return/obligations-again-9-thumb.webp",
-          "full": "videos/view-return/obligations-again-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the due date and the status of each period in the obligations table."
         },
         {
           "scene": "view-return",
           "step": 0,
           "headline": "Back to view a return",
           "caption": "Back to the activities, to view a return.",
-          "instruction": "Choose Activities to go back to the list of what you can do.",
-          "startSeconds": 176,
-          "thumb": "videos/view-return/view-return-0-thumb.webp",
-          "full": "videos/view-return/view-return-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Activities to go back to the list of what you can do."
         },
         {
           "scene": "view-return",
           "step": 2,
           "headline": "Open View VAT Return",
           "caption": "Ask to see a return you've already sent.",
-          "instruction": "Choose View VAT Return (HMRC).",
-          "startSeconds": 188,
-          "thumb": "videos/view-return/view-return-2-thumb.webp",
-          "full": "videos/view-return/view-return-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1000,
-          "fullHeight": 810
+          "instruction": "Choose View VAT Return (HMRC)."
         },
         {
           "scene": "view-return",
           "step": 4,
           "headline": "Same number, to view",
           "caption": "The same VAT registration number.",
-          "instruction": "Enter the same VAT registration number.",
-          "startSeconds": 200,
-          "thumb": "videos/view-return/view-return-4-thumb.webp",
-          "full": "videos/view-return/view-return-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1000,
-          "fullHeight": 810
+          "instruction": "Enter the same VAT registration number."
         },
         {
           "scene": "view-return",
           "step": 5,
           "headline": "Choose the period",
           "caption": "Then the period you want to read back.",
-          "instruction": "Enter the Period start and Period end of the return you want to read.",
-          "startSeconds": 210,
-          "thumb": "videos/view-return/view-return-5-thumb.webp",
-          "full": "videos/view-return/view-return-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1000,
-          "fullHeight": 810
+          "instruction": "Enter the Period start and Period end of the return you want to read."
         },
         {
           "scene": "view-return",
           "step": 8,
           "headline": "Same access covers this",
           "caption": "The same HMRC access already covers this.",
-          "instruction": "Choose View return; the permission you gave already covers it.",
-          "startSeconds": 221,
-          "thumb": "videos/view-return/view-return-8-thumb.webp",
-          "full": "videos/view-return/view-return-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose View return; the permission you gave already covers it."
         },
         {
           "scene": "view-return",
           "step": 9,
-          "headline": "HMRC sends the return",
-          "caption": "HMRC sends back exactly what was filed.",
-          "instruction": "Wait for HMRC to send back the return it holds.",
-          "startSeconds": 232,
-          "thumb": "videos/view-return/view-return-9-thumb.webp",
-          "full": "videos/view-return/view-return-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The return comes back",
+          "caption": "HMRC's test service sends back the return it holds.",
+          "instruction": "Wait for HMRC to send back the return it holds."
         },
         {
           "scene": "view-return",
-          "step": 12,
+          "step": 10,
           "headline": "Read all nine boxes",
           "caption": "All nine boxes, just as they were submitted.",
-          "instruction": "Read all nine boxes as you submitted them.",
-          "startSeconds": 243,
-          "thumb": "videos/view-return/view-return-12-thumb.webp",
-          "full": "videos/view-return/view-return-12.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read all nine boxes as you submitted them."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "view-liabilities",
@@ -1978,439 +1881,224 @@
           "step": 0,
           "headline": "A simulator, not a live filing",
           "caption": "This is recorded on a local simulator of HMRC. It is not a live filing.",
-          "instruction": "Read the notice at the top of the page: nothing you send reaches your real HMRC record.",
-          "startSeconds": 0,
-          "thumb": "videos/itsa-quarterly-update/business-details-0-thumb.webp",
-          "full": "videos/itsa-quarterly-update/business-details-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Start from the Activities page. These pictures come from a simulator of HMRC, so nothing in them reached a real HMRC record."
         },
         {
           "scene": "business-details",
           "step": 1,
           "headline": "Already signed in",
           "caption": "You are already signed in. See the full sign-in walkthrough in our sign-in video.",
-          "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first.",
-          "startSeconds": 7,
-          "full": "videos/itsa-quarterly-update/business-details-0.webp",
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first."
         },
         {
           "scene": "business-details",
           "step": 3,
           "headline": "One dashboard for MTD",
           "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
-          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page.",
-          "startSeconds": 18,
-          "thumb": "videos/itsa-quarterly-update/business-details-3-thumb.webp",
-          "full": "videos/itsa-quarterly-update/business-details-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 920
+          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
         },
         {
           "scene": "business-details",
           "step": 5,
           "headline": "Enter your NI number",
           "caption": "Type the National Insurance number HMRC asks for.",
-          "instruction": "Enter your National Insurance number.",
-          "startSeconds": 27,
-          "thumb": "videos/itsa-quarterly-update/business-details-5-thumb.webp",
-          "full": "videos/itsa-quarterly-update/business-details-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 920
+          "instruction": "Enter your National Insurance number."
         },
         {
           "scene": "business-details",
           "step": 6,
           "headline": "Ask HMRC for businesses",
           "caption": "Ask HMRC which businesses it holds against that number.",
-          "instruction": "Choose Find my businesses to ask HMRC for the businesses behind that number.",
-          "startSeconds": 35,
-          "thumb": "videos/itsa-quarterly-update/business-details-6-thumb.webp",
-          "full": "videos/itsa-quarterly-update/business-details-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 272,
-          "fullWidth": 1000,
-          "fullHeight": 566
+          "instruction": "Choose Find my businesses to ask HMRC for the businesses behind that number."
         },
         {
           "scene": "business-details",
           "step": 8,
           "headline": "HMRC lists your businesses",
-          "caption": "HMRC answers with every business behind this Self Assessment.",
-          "instruction": "Read the businesses that HMRC lists.",
-          "startSeconds": 49,
-          "thumb": "videos/itsa-quarterly-update/business-details-8-thumb.webp",
-          "full": "videos/itsa-quarterly-update/business-details-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1600,
-          "fullHeight": 1294
+          "caption": "The answer lists every business behind this Self Assessment.",
+          "instruction": "Read the businesses that HMRC lists."
         },
         {
           "scene": "business-details",
           "step": 9,
           "headline": "Note each business ID",
           "caption": "Each business carries an ID. Every later filing needs it.",
-          "instruction": "Note the business ID beside each business; every later filing needs it.",
-          "startSeconds": 56,
-          "thumb": "videos/itsa-quarterly-update/business-details-9-thumb.webp",
-          "full": "videos/itsa-quarterly-update/business-details-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 500,
-          "fullWidth": 1000,
-          "fullHeight": 1042
+          "instruction": "Note the business ID beside each business; every later filing needs it."
         },
         {
           "scene": "obligations",
           "step": 0,
           "headline": "See quarters by business",
           "caption": "Obligations groups the open and fulfilled quarters by business.",
-          "instruction": "Choose Go to obligations.",
-          "startSeconds": 67,
-          "thumb": "videos/itsa-quarterly-update/obligations-0-thumb.webp",
-          "full": "videos/itsa-quarterly-update/obligations-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Go to obligations."
         },
         {
           "scene": "obligations",
           "step": 2,
           "headline": "Same NI number",
           "caption": "The same National Insurance number, every business.",
-          "instruction": "Enter the same National Insurance number.",
-          "startSeconds": 76,
-          "thumb": "videos/itsa-quarterly-update/obligations-2-thumb.webp",
-          "full": "videos/itsa-quarterly-update/obligations-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Enter the same National Insurance number."
         },
         {
           "scene": "obligations",
           "step": 3,
           "headline": "Same access still counts",
-          "caption": "The read:self-assessment access from before still counts.",
-          "instruction": "Choose Retrieve obligations; the permission you gave already covers it.",
-          "startSeconds": 83,
-          "thumb": "videos/itsa-quarterly-update/obligations-3-thumb.webp",
-          "full": "videos/itsa-quarterly-update/obligations-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "The permission you gave before still counts.",
+          "instruction": "Choose Retrieve obligations; the permission you gave already covers it."
         },
         {
           "scene": "obligations",
           "step": 4,
           "headline": "Due dates and status",
-          "caption": "HMRC answers with each quarter's due date and status.",
-          "instruction": "Read each quarter's due date and status in the obligations table.",
-          "startSeconds": 90,
-          "thumb": "videos/itsa-quarterly-update/obligations-4-thumb.webp",
-          "full": "videos/itsa-quarterly-update/obligations-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 326,
-          "fullWidth": 1000,
-          "fullHeight": 680
+          "caption": "The answer gives each quarter's due date and status.",
+          "instruction": "Read each quarter's due date and status in the obligations table."
         },
         {
           "scene": "obligations",
           "step": 7,
           "headline": "Open means still owed",
           "caption": "Open means a quarterly update is still owed.",
-          "instruction": "Find the quarters with status Open; each is a quarterly update you still owe.",
-          "startSeconds": 99,
-          "full": "videos/itsa-quarterly-update/obligations-4.webp",
-          "fullWidth": 1000,
-          "fullHeight": 680
+          "instruction": "Find the quarters with status Open; each is a quarterly update you still owe."
         },
         {
           "scene": "quarterly-update-form",
           "step": 0,
           "headline": "Back to the dashboard",
           "caption": "Back to the dashboard to open the filing form.",
-          "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard.",
-          "startSeconds": 109,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-0-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 920
+          "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard."
         },
         {
           "scene": "quarterly-update-form",
           "step": 1,
           "headline": "File the open quarter",
           "caption": "This is the form an open quarter is filed on.",
-          "instruction": "Check that this is the form that files the open quarter.",
-          "startSeconds": 116,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-1-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 472,
-          "fullWidth": 1000,
-          "fullHeight": 984
+          "instruction": "Check that this is the form that files the open quarter."
         },
         {
           "scene": "quarterly-update-form",
           "step": 3,
           "headline": "NI number carries over",
           "caption": "The National Insurance number carries over.",
-          "instruction": "Check that the National Insurance number is the one you entered before.",
-          "startSeconds": 123,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-3-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 472,
-          "fullWidth": 1000,
-          "fullHeight": 984
+          "instruction": "Check that the National Insurance number is the one you entered before."
         },
         {
           "scene": "quarterly-update-form",
           "step": 4,
           "headline": "Same business ID",
           "caption": "The business you picked carries over with its ID.",
-          "instruction": "Check that Business ID is the business you picked from HMRC's list.",
-          "startSeconds": 129,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-4-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 472,
-          "fullWidth": 1000,
-          "fullHeight": 984
+          "instruction": "Check that Business ID is the business you picked from HMRC's list."
         },
         {
           "scene": "quarterly-update-form",
           "step": 5,
           "headline": "Choose the tax year",
           "caption": "Then the tax year this quarter falls in.",
-          "instruction": "Choose the Tax year of the quarter.",
-          "startSeconds": 136,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-5-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 472,
-          "fullWidth": 1000,
-          "fullHeight": 984
+          "instruction": "Choose the Tax year of the quarter."
         },
         {
           "scene": "quarterly-update-form",
           "step": 8,
           "headline": "Load your records",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
-          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here.",
-          "startSeconds": 145,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-8-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "quarterly-update-form",
           "step": 9,
           "headline": "Filled from your records",
           "caption": "The income and expenses fill from the book.",
-          "instruction": "Read the status line that says the figures are filled from your book.",
-          "startSeconds": 154,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-9-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the status line that says the figures are filled from your book."
         },
         {
           "scene": "quarterly-update-form",
           "step": 10,
           "headline": "Sales from the book",
           "caption": "The quarter's sales. You type no figure here.",
-          "instruction": "Check the turnover against your records.",
-          "startSeconds": 159,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-10-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check the turnover against your records."
         },
         {
           "scene": "quarterly-update-form",
           "step": 11,
           "headline": "Costs from the book",
           "caption": "Materials, wages and the other costs come from the same book.",
-          "instruction": "Check each expense against your records.",
-          "startSeconds": 167,
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-10.webp",
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check each expense against your records."
         },
         {
           "scene": "quarterly-update-form",
           "step": 13,
           "headline": "Check before you file",
           "caption": "Press File quarterly update to check it first.",
-          "instruction": "Choose File quarterly update. The check page opens.",
-          "startSeconds": 175,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-13-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-13.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 346,
-          "fullWidth": 1000,
-          "fullHeight": 720
+          "instruction": "Choose File quarterly update. The check page opens."
         },
         {
           "scene": "quarterly-update-form",
           "step": 15,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
-          "startSeconds": 183,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-15-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-15.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "quarterly-update-form",
           "step": 16,
           "headline": "Where each figure came from",
           "caption": "Each figure, and the part of your records it came from.",
-          "instruction": "Check each figure and where in your records it came from.",
-          "startSeconds": 190,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-16-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-16.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 488,
-          "fullWidth": 1000,
-          "fullHeight": 1016
+          "instruction": "Check each figure and where in your records it came from."
         },
         {
           "scene": "quarterly-update-form",
           "step": 17,
           "headline": "Confirm the figures",
           "caption": "Confirm that the figures match your records.",
-          "instruction": "Tick the box to confirm that the figures match your records.",
-          "startSeconds": 198,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-17-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 512,
-          "fullWidth": 1000,
-          "fullHeight": 1066
+          "instruction": "Tick the box to confirm that the figures match your records."
         },
         {
           "scene": "quarterly-update-form",
           "step": 18,
           "headline": "File the quarter",
           "caption": "File it with HMRC.",
-          "instruction": "Choose File quarterly update on the check page.",
-          "startSeconds": 205,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-18-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 386,
-          "fullWidth": 1600,
-          "fullHeight": 1286
+          "instruction": "Choose File quarterly update on the check page."
         },
         {
           "scene": "quarterly-update-form",
           "step": 19,
-          "headline": "HMRC accepts the quarter",
-          "caption": "HMRC accepts the quarterly update.",
-          "instruction": "Read the result to check that the quarterly update was accepted.",
-          "startSeconds": 211,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-19-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-19.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 506,
-          "fullWidth": 1000,
-          "fullHeight": 1054
+          "headline": "The simulator accepts it",
+          "caption": "The simulator accepts the quarterly update. Nothing real is filed.",
+          "instruction": "Read the result to check that the quarterly update was accepted."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 22,
-          "headline": "The period and HMRC's reference",
-          "caption": "The result shows the period and the HMRC reference.",
-          "instruction": "Check the period and note the HMRC reference on the result.",
-          "startSeconds": 219,
-          "thumb": "videos/itsa-quarterly-update/quarterly-update-form-22-thumb.webp",
-          "full": "videos/itsa-quarterly-update/quarterly-update-form-22.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "step": 21,
+          "headline": "The period and the reference",
+          "caption": "The result shows the period and an example reference.",
+          "instruction": "Check the period and note the HMRC reference on the result."
         },
         {
           "scene": "period-record",
           "step": 0,
           "headline": "Read the record back",
           "caption": "Open the quarter you filed to read its record.",
-          "instruction": "Choose Go to view a period summary, then look up the quarter you filed.",
-          "startSeconds": 233,
-          "thumb": "videos/itsa-quarterly-update/period-record-0-thumb.webp",
-          "full": "videos/itsa-quarterly-update/period-record-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Go to view a period summary, then look up the quarter you filed."
         },
         {
           "scene": "period-record",
           "step": 6,
           "headline": "Retrieve the record",
           "caption": "Retrieve the period summary from HMRC.",
-          "instruction": "Choose Retrieve period summary.",
-          "startSeconds": 249,
-          "thumb": "videos/itsa-quarterly-update/period-record-6-thumb.webp",
-          "full": "videos/itsa-quarterly-update/period-record-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 512,
-          "fullWidth": 1000,
-          "fullHeight": 1068
+          "instruction": "Choose Retrieve period summary."
         },
         {
           "scene": "period-record",
           "step": 8,
-          "headline": "Number, status and date",
+          "headline": "Period ID, status and date",
           "caption": "The record shows its period ID, its status and the date it was retrieved.",
-          "instruction": "Read the period ID, status and date retrieved at the top of the record.",
-          "startSeconds": 256,
-          "thumb": "videos/itsa-quarterly-update/period-record-8-thumb.webp",
-          "full": "videos/itsa-quarterly-update/period-record-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 486,
-          "fullWidth": 1000,
-          "fullHeight": 1014
+          "instruction": "Read the period ID, status and date retrieved at the top of the record."
         },
         {
           "scene": "period-record",
           "step": 10,
-          "headline": "The totals HMRC holds",
-          "caption": "Below it, the income and expenses HMRC holds for the quarter.",
-          "instruction": "Check the quarter's income and expenses in the record below its heading.",
-          "startSeconds": 268,
-          "thumb": "videos/itsa-quarterly-update/period-record-10-thumb.webp",
-          "full": "videos/itsa-quarterly-update/period-record-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The totals it holds",
+          "caption": "Below it, the income and expenses the simulator holds for the quarter.",
+          "instruction": "Check the quarter's income and expenses in the record below its heading."
         }
       ],
       "chapters": [
@@ -2433,7 +2121,8 @@
       ],
       "sections": {
         "recordsFigures": 145
-      }
+      },
+      "awaitingRecording": true
     },
     {
       "id": "itsa-business-details",
@@ -2566,8 +2255,8 @@
         {
           "scene": "results",
           "headline": "The answer",
-          "caption": "HMRC answers with the businesses it holds against that number. Each row carries a business ID. Every later Self Assessment filing needs it.",
-          "instruction": "Read the business ID in each row of the results table; every later filing needs it.",
+          "caption": "HMRC answers with the businesses it holds against that number. Each row carries a business ID. The quarterly updates for that business ask for it.",
+          "instruction": "Read the business ID in each row of the results table; the quarterly updates for that business ask for it.",
           "startSeconds": 68,
           "thumb": "videos/itsa-business-details/results-thumb.webp",
           "full": "videos/itsa-business-details/results.webp",
@@ -2625,8 +2314,8 @@
         {
           "scene": "business-picker",
           "step": 0,
-          "headline": "A sandbox preview",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live.",
           "startSeconds": 0,
           "thumb": "videos/itsa-year/business-picker-0-thumb.webp",
@@ -2750,7 +2439,7 @@
           "step": 3,
           "headline": "Three sample businesses",
           "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
-          "instruction": "Choose the BUSINESS_AND_PROPERTY test scenario in the Test scenario list.",
+          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property.",
           "startSeconds": 102,
           "thumb": "videos/itsa-year/business-details-3-thumb.webp",
           "full": "videos/itsa-year/business-details-3.webp",
@@ -2776,8 +2465,8 @@
         {
           "scene": "business-details",
           "step": 5,
-          "headline": "Same scope covers this",
-          "caption": "The scope granted a moment ago still covers this.",
+          "headline": "Same permission covers this",
+          "caption": "The permission you gave a moment ago still covers this.",
           "instruction": "Choose Retrieve business details; the permission you gave already covers it.",
           "startSeconds": 116,
           "thumb": "videos/itsa-year/business-details-5-thumb.webp",
@@ -2982,7 +2671,7 @@
           "step": 18,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the period summary.",
-          "instruction": "Read the result to check that HMRC accepted the period summary.",
+          "instruction": "Read the result to check that the sandbox accepted the period summary.",
           "startSeconds": 233,
           "thumb": "videos/itsa-year/quarterly-update-self-employment-18-thumb.webp",
           "full": "videos/itsa-year/quarterly-update-self-employment-18.webp",
@@ -3108,7 +2797,7 @@
           "step": 15,
           "headline": "Both in the sandbox",
           "caption": "The sandbox now has this quarter for the self-employment and for the UK property.",
-          "instruction": "Read the result to check that HMRC accepted the property update as well.",
+          "instruction": "Read the result to check that the sandbox accepted the property update as well.",
           "startSeconds": 306,
           "thumb": "videos/itsa-year/quarterly-update-uk-property-15-thumb.webp",
           "full": "videos/itsa-year/quarterly-update-uk-property-15.webp",
@@ -3234,7 +2923,7 @@
           "step": 17,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the annual submission.",
-          "instruction": "Read the result to check that HMRC accepted the annual submission.",
+          "instruction": "Read the result to check that the sandbox accepted the annual submission.",
           "startSeconds": 389,
           "thumb": "videos/itsa-year/annual-submission-17-thumb.webp",
           "full": "videos/itsa-year/annual-submission-17.webp",
@@ -3413,7 +3102,7 @@
           "step": 4,
           "headline": "The year has not ended",
           "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "instruction": "Tick Suspend temporal validations; the sandbox's tax year has not ended.",
+          "instruction": "Make the claim once the tax year has ended.",
           "startSeconds": 532,
           "thumb": "videos/itsa-year/losses-and-claims-4-thumb.webp",
           "full": "videos/itsa-year/losses-and-claims-4.webp",
@@ -3455,7 +3144,7 @@
           "step": 10,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the example claim.",
-          "instruction": "Read the result to check that HMRC accepted the claim.",
+          "instruction": "Read the result to check that the sandbox accepted the claim.",
           "startSeconds": 566,
           "thumb": "videos/itsa-year/losses-and-claims-10-thumb.webp",
           "full": "videos/itsa-year/losses-and-claims-10.webp",
@@ -3617,7 +3306,7 @@
           "step": 11,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the final declaration. No real return is filed.",
-          "instruction": "Read the result to check that HMRC accepted the final declaration.",
+          "instruction": "Read the result to check that the sandbox accepted the final declaration.",
           "startSeconds": 681,
           "thumb": "videos/itsa-year/final-declaration-11-thumb.webp",
           "full": "videos/itsa-year/final-declaration-11.webp",
@@ -3744,8 +3433,8 @@
         {
           "scene": "business-picker",
           "step": 0,
-          "headline": "A sandbox preview",
-          "caption": "This is a sandbox preview against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live.",
           "startSeconds": 0,
           "thumb": "videos/itsa-year-part/business-picker-0-thumb.webp",
@@ -3855,7 +3544,7 @@
           "step": 3,
           "headline": "Three sample businesses",
           "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
-          "instruction": "Choose the BUSINESS_AND_PROPERTY test scenario in the Test scenario list.",
+          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property.",
           "startSeconds": 100,
           "thumb": "videos/itsa-year-part/business-details-3-thumb.webp",
           "full": "videos/itsa-year-part/business-details-3.webp",
@@ -3881,8 +3570,8 @@
         {
           "scene": "business-details",
           "step": 5,
-          "headline": "Same scope covers this",
-          "caption": "The scope granted a moment ago still covers this.",
+          "headline": "Same permission covers this",
+          "caption": "The permission you gave a moment ago still covers this.",
           "instruction": "Choose Retrieve business details; the permission you gave already covers it.",
           "startSeconds": 114,
           "thumb": "videos/itsa-year-part/business-details-5-thumb.webp",
@@ -4087,7 +3776,7 @@
           "step": 18,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the period summary.",
-          "instruction": "Read the result to check that HMRC accepted the period summary.",
+          "instruction": "Read the result to check that the sandbox accepted the period summary.",
           "startSeconds": 231,
           "thumb": "videos/itsa-year-part/quarterly-update-self-employment-18-thumb.webp",
           "full": "videos/itsa-year-part/quarterly-update-self-employment-18.webp",
@@ -4211,9 +3900,9 @@
         {
           "scene": "quarterly-update-uk-property",
           "step": 15,
-          "headline": "Both updates now filed",
+          "headline": "Both in the sandbox",
           "caption": "The sandbox now has this quarter for the self-employment and for the UK property.",
-          "instruction": "Read the result to check that HMRC accepted the property update as well.",
+          "instruction": "Read the result to check that the sandbox accepted the property update as well.",
           "startSeconds": 304,
           "thumb": "videos/itsa-year-part/quarterly-update-uk-property-15-thumb.webp",
           "full": "videos/itsa-year-part/quarterly-update-uk-property-15.webp",
@@ -4339,7 +4028,7 @@
           "step": 17,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the annual submission.",
-          "instruction": "Read the result to check that HMRC accepted the annual submission.",
+          "instruction": "Read the result to check that the sandbox accepted the annual submission.",
           "startSeconds": 385,
           "thumb": "videos/itsa-year-part/annual-submission-17-thumb.webp",
           "full": "videos/itsa-year-part/annual-submission-17.webp",
@@ -7437,8 +7126,8 @@
           "scene": "hmrc-permission",
           "step": 1,
           "headline": "A link, not a token",
-          "caption": "The server answers with a link, not a token.",
-          "instruction": "Read the answer: a link, not a token.",
+          "caption": "The server answers with a link, not a token. Its page opens beside the chat.",
+          "instruction": "Check that a page opens beside the chat: the server answers with its link, not with a token.",
           "startSeconds": 87,
           "thumb": "videos/mcp-harness/hmrc-permission-1-thumb.webp",
           "full": "videos/mcp-harness/hmrc-permission-1.webp",
@@ -7464,9 +7153,9 @@
         {
           "scene": "hmrc-permission",
           "step": 3,
-          "headline": "HMRC's page opens",
-          "caption": "The link opens HMRC's permission page beside the chat.",
-          "instruction": "Choose Continue on the page that the link opens beside the chat.",
+          "headline": "HMRC's permission page",
+          "caption": "HMRC's permission page says what Submit asks for.",
+          "instruction": "Read what Submit asks for, then choose Continue.",
           "startSeconds": 98,
           "thumb": "videos/mcp-harness/hmrc-permission-3-thumb.webp",
           "full": "videos/mcp-harness/hmrc-permission-3.webp",
@@ -7492,7 +7181,7 @@
         {
           "scene": "hmrc-permission",
           "step": 5,
-          "headline": "HMRC user id",
+          "headline": "HMRC user ID",
           "caption": "A test user ID.",
           "instruction": "Enter the test user ID.",
           "startSeconds": 113,
@@ -7845,8 +7534,8 @@
           "scene": "accounts",
           "step": 5,
           "headline": "A link for the code",
-          "caption": "The server answers with a link.",
-          "instruction": "Read the link in the server's answer.",
+          "caption": "The server answers with a link. Its page opens beside the chat.",
+          "instruction": "Check that the page for the code opens beside the chat.",
           "startSeconds": 284,
           "full": "videos/mcp-harness/accounts-4.webp",
           "fullWidth": 1600,
@@ -7869,7 +7558,7 @@
         {
           "scene": "accounts",
           "step": 7,
-          "headline": "The code goes on the page",
+          "headline": "Type the code",
           "caption": "The person types the company's authentication code on the page, not in the chat.",
           "instruction": "Enter the company's authentication code on the page, not in the chat.",
           "startSeconds": 294,
@@ -9643,184 +9332,94 @@
           "step": 0,
           "headline": "A loss, three ways",
           "caption": "A loss can carry forward, sideways, or back to an earlier year.",
-          "instruction": "Read the three claims this page offers: carry forward, carry sideways and carry back to an earlier year.",
-          "startSeconds": 30,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-0-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the three claims this page offers: carry forward, carry sideways and carry back to an earlier year."
         },
         {
           "scene": "losses-and-claims",
           "step": 3,
           "headline": "The self-employment ID",
           "caption": "The self-employment business's own ID.",
-          "instruction": "Enter the self-employment business ID in Business ID.",
-          "startSeconds": 40,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-2-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Enter the self-employment business ID in Business ID."
         },
         {
           "scene": "losses-and-claims",
           "step": 4,
           "headline": "Choose the tax year",
           "caption": "HMRC's sandbox needs this tax year for carry-back claims.",
-          "instruction": "Choose 2026-27 in the Tax year list.",
-          "startSeconds": 47,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-3-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose 2026-27 in the Tax year list."
         },
         {
           "scene": "losses-and-claims",
           "step": 5,
-          "headline": "Suspend the tax year check",
-          "caption": "The sandbox's current tax year hasn't really ended, so suspend that check.",
-          "instruction": "Tick Suspend temporal validations; the sandbox's tax year has not ended.",
-          "startSeconds": 54,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-4-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The year has not ended",
+          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
+          "instruction": "Make the claim once the tax year has ended."
         },
         {
           "scene": "losses-and-claims",
-          "step": 6,
+          "step": 7,
           "headline": "Load the loss position",
-          "caption": "Load this business's loss position for the year.",
-          "instruction": "Choose Load losses and claims.",
-          "startSeconds": 61,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-5-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 8,
-          "headline": "Carry the loss sideways",
-          "caption": "Carry sideways: set this year's loss against this year's other income.",
-          "instruction": "Enter the loss to set against this year's other income in Loss set against this year's other income.",
-          "startSeconds": 68,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-7-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 494,
-          "fullWidth": 1000,
-          "fullHeight": 1030
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 9,
-          "headline": "Carry the loss back",
-          "caption": "Carry back: set the rest against an earlier year's general income.",
-          "instruction": "Enter the loss to set against an earlier year's general income in Set against an earlier year's general income.",
-          "startSeconds": 76,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-8-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
           "step": 10,
-          "headline": "Which claim goes first",
-          "caption": "Claiming both at once means saying which one HMRC applies first.",
-          "instruction": "Read the Which claim applies first section, which appears when you claim both.",
-          "startSeconds": 84,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-9-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 436,
-          "fullWidth": 1000,
-          "fullHeight": 908
+          "headline": "Carry the loss sideways",
+          "caption": "Carry sideways: set this year's loss against this year's other income.",
+          "instruction": "Enter the loss to set against this year's other income in Loss set against this year's other income."
         },
         {
           "scene": "losses-and-claims",
           "step": 11,
+          "headline": "Carry the loss back",
+          "caption": "Carry back: set the rest against an earlier year's general income.",
+          "instruction": "Enter the loss to set against an earlier year's general income in Set against an earlier year's general income."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 12,
+          "headline": "Which claim goes first",
+          "caption": "Claiming both at once means saying which one HMRC applies first.",
+          "instruction": "Read the Which claim applies first section, which appears when you claim both."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 13,
           "headline": "Sideways applies first",
           "caption": "Sideways first, then whatever is left carries back.",
-          "instruction": "Choose Carry sideways in the Which claim applies first list.",
-          "startSeconds": 93,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-10-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 436,
-          "fullWidth": 1000,
-          "fullHeight": 908
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 14,
-          "headline": "Save the claim",
-          "caption": "Save the claim.",
-          "instruction": "Choose Save losses and claims.",
-          "startSeconds": 102,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-13-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-13.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 15,
-          "headline": "HMRC accepts the claim",
-          "caption": "HMRC accepts the claim.",
-          "instruction": "Read the result to check that the sandbox accepted the claim.",
-          "startSeconds": 107,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-14-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-14.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Carry sideways first in the Which claim applies first list."
         },
         {
           "scene": "losses-and-claims",
           "step": 16,
-          "headline": "The record as submitted",
-          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date.",
-          "startSeconds": 112,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-15-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-15.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Save the claim",
+          "caption": "Save the claim.",
+          "instruction": "Choose Save losses and claims."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 17,
+          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the claim.",
+          "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "scene": "losses-and-claims",
           "step": 18,
+          "headline": "The record as submitted",
+          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
+          "instruction": "Read the record for its reference, its status and the date."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 20,
           "headline": "Keep this copy",
           "caption": "Every loss and claim you sent is on the record, with which applies first.",
-          "instruction": "Check each loss and claim in the record, and which applies first, and keep your copy.",
-          "startSeconds": 125,
-          "thumb": "videos/itsa-loss-claims/losses-and-claims-17-thumb.webp",
-          "full": "videos/itsa-loss-claims/losses-and-claims-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check each loss and claim in the record, and which applies first, and keep your copy."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "itsa-foreign-property-losses",
@@ -9871,184 +9470,94 @@
           "step": 0,
           "headline": "A foreign rental loss",
           "caption": "A rental loss abroad is claimed here too.",
-          "instruction": "Choose Go to losses and claims on the Self Assessment dashboard.",
-          "startSeconds": 53,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-0-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Go to losses and claims on the Self Assessment dashboard."
         },
         {
           "scene": "losses-and-claims",
           "step": 3,
           "headline": "Foreign property business",
           "caption": "Choose foreign property as the business type.",
-          "instruction": "Choose Foreign property in the Business type list.",
-          "startSeconds": 66,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-2-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Foreign property in the Business type list."
         },
         {
           "scene": "losses-and-claims",
           "step": 4,
           "headline": "Only carries forward",
           "caption": "Carry-back is only for a sole trade. A landlord's loss carries forward.",
-          "instruction": "Read the hint under Business type: only a sole trade can carry a loss back.",
-          "startSeconds": 74,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-3-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the hint under Business type: only a sole trade can carry a loss back."
         },
         {
           "scene": "losses-and-claims",
           "step": 5,
           "headline": "The foreign property ID",
           "caption": "This foreign property business's own ID.",
-          "instruction": "Enter the foreign property business ID in Business ID.",
-          "startSeconds": 86,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-4-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Enter the foreign property business ID in Business ID."
         },
         {
           "scene": "losses-and-claims",
           "step": 6,
           "headline": "Choose the tax year",
           "caption": "The tax year this loss falls in.",
-          "instruction": "Choose the Tax year of the loss.",
-          "startSeconds": 94,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-5-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose the Tax year of the loss."
         },
         {
           "scene": "losses-and-claims",
           "step": 7,
-          "headline": "Suspend the tax year check",
-          "caption": "The sandbox's current tax year hasn't really ended, so suspend that check.",
-          "instruction": "Tick Suspend temporal validations; the sandbox's tax year has not ended.",
-          "startSeconds": 102,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-6-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "The year has not ended",
+          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
+          "instruction": "Make the claim once the tax year has ended."
         },
         {
           "scene": "losses-and-claims",
-          "step": 8,
+          "step": 9,
           "headline": "Load the loss position",
-          "caption": "Load this business's loss position for the year.",
-          "instruction": "Choose Load losses and claims.",
-          "startSeconds": 112,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-7-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 10,
+          "step": 12,
           "headline": "No carry-back for property",
           "caption": "Carry back is hidden here - it's not on offer for a property business.",
-          "instruction": "Check that the form offers no carry-back box for a property business.",
-          "startSeconds": 122,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-9-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check that the form offers no carry-back box for a property business."
         },
         {
           "scene": "losses-and-claims",
-          "step": 11,
+          "step": 13,
           "headline": "Carry the loss forward",
           "caption": "This year's loss, carried forward to set against next year's rental income.",
-          "instruction": "Enter the loss to carry forward in This year's loss to carry forward.",
-          "startSeconds": 131,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-10-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 14,
-          "headline": "Save the claim",
-          "caption": "Save the claim.",
-          "instruction": "Choose Save losses and claims.",
-          "startSeconds": 144,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-13-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-13.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 15,
-          "headline": "HMRC accepts the claim",
-          "caption": "HMRC accepts the claim.",
-          "instruction": "Read the result to check that the sandbox accepted the claim.",
-          "startSeconds": 152,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-14-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-14.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
         },
         {
           "scene": "losses-and-claims",
           "step": 16,
-          "headline": "The record as submitted",
-          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date.",
-          "startSeconds": 159,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-15-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-15.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Save the claim",
+          "caption": "Save the claim.",
+          "instruction": "Choose Save losses and claims."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 17,
+          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the claim.",
+          "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "scene": "losses-and-claims",
           "step": 18,
+          "headline": "The record as submitted",
+          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
+          "instruction": "Read the record for its reference, its status and the date."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 20,
           "headline": "Keep this copy",
-          "caption": "The loss HMRC holds for next year is on the record, ready to keep.",
-          "instruction": "Check the loss carried forward in the record and keep your copy.",
-          "startSeconds": 174,
-          "thumb": "videos/itsa-foreign-property-losses/losses-and-claims-17-thumb.webp",
-          "full": "videos/itsa-foreign-property-losses/losses-and-claims-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "The loss the sandbox holds for next year is on the record, ready to keep.",
+          "instruction": "Check the loss carried forward in the record and keep your copy."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "vat-from-books",
@@ -10400,233 +9909,114 @@
           "scene": "vat-form",
           "headline": "Open the VAT return",
           "caption": "The nine boxes fill from your records. HMRC does not let you type them in. Type the VAT registration number.",
-          "instruction": "Enter your VAT registration number.",
-          "startSeconds": 15,
-          "thumb": "videos/vat-hmrc-assist/vat-form-thumb.webp",
-          "full": "videos/vat-hmrc-assist/vat-form.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Enter your VAT registration number."
         },
         {
           "scene": "open-period",
           "headline": "The open period",
           "caption": "The simulator of HMRC supplies the open period to file for. Already keep a DIYA-GL book? Open it in Accounting.",
-          "instruction": "If you keep a DIYA-GL book, choose Open it in Accounting.",
-          "startSeconds": 50,
-          "thumb": "videos/vat-hmrc-assist/open-period-thumb.webp",
-          "full": "videos/vat-hmrc-assist/open-period.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "If you keep a DIYA-GL book, choose Open it in Accounting."
         },
         {
           "scene": "book",
           "step": 0,
           "headline": "Open your DIYA-GL book",
           "caption": "In Accounting, open your DIYA-GL book: one business's sales, purchases and bank lines.",
-          "instruction": "Go to Accounting and open your DIYA-GL book.",
-          "startSeconds": 67,
-          "thumb": "videos/vat-hmrc-assist/book-0-thumb.webp",
-          "full": "videos/vat-hmrc-assist/book-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1520,
-          "fullHeight": 1638
+          "instruction": "Go to Accounting and open your DIYA-GL book."
         },
         {
           "scene": "book",
           "step": 3,
           "headline": "Filing and downloads",
           "caption": "In the Tax and filing menu, choose Filing and downloads.",
-          "instruction": "Choose Tax and filing, then Filing and downloads.",
-          "startSeconds": 79,
-          "thumb": "videos/vat-hmrc-assist/book-3-thumb.webp",
-          "full": "videos/vat-hmrc-assist/book-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 506,
-          "fullWidth": 1000,
-          "fullHeight": 1054
+          "instruction": "Choose Tax and filing, then Filing and downloads."
         },
         {
           "scene": "book",
           "step": 5,
           "headline": "File the VAT return",
           "caption": "File with DIY Accounting Submit: VAT return.",
-          "instruction": "Under File from this book, choose File with DIY Accounting Submit: VAT return.",
-          "startSeconds": 89,
-          "thumb": "videos/vat-hmrc-assist/book-5-thumb.webp",
-          "full": "videos/vat-hmrc-assist/book-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 292,
-          "fullWidth": 1052,
-          "fullHeight": 640
+          "instruction": "Under File from this book, choose File with DIY Accounting Submit: VAT return."
         },
         {
           "scene": "book",
           "step": 7,
           "headline": "Choose the period",
           "caption": "Enter the last day of the open period. The book works out what you pay: £216.",
-          "instruction": "Enter the last day of the open period that HMRC listed on the VAT form.",
-          "startSeconds": 96,
-          "thumb": "videos/vat-hmrc-assist/book-7-thumb.webp",
-          "full": "videos/vat-hmrc-assist/book-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 424,
-          "fullWidth": 1052,
-          "fullHeight": 928
+          "instruction": "Enter the last day of the open period that HMRC listed on the VAT form."
         },
         {
           "scene": "book",
           "step": 8,
           "headline": "Open the form",
           "caption": "The VAT form opens with the figures from the book.",
-          "instruction": "Choose Open the form. The VAT form opens in a new tab with the nine boxes filled.",
-          "startSeconds": 107,
-          "thumb": "videos/vat-hmrc-assist/book-8-thumb.webp",
-          "full": "videos/vat-hmrc-assist/book-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Open the form. The VAT form opens in a new tab with the nine boxes filled."
         },
         {
           "scene": "filled",
           "headline": "The boxes from your book",
           "caption": "The VAT registration number comes from your DIYA-GL book too. The boxes are read-only. This line names the DIYA-GL book they came from.",
-          "instruction": "Enter your VAT registration number on the form that opened, then check the nine boxes and the line under them, which names your DIYA-GL book. To change a figure, change the book in Accounting.",
-          "startSeconds": 118,
-          "thumb": "videos/vat-hmrc-assist/filled-thumb.webp",
-          "full": "videos/vat-hmrc-assist/filled.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 520,
-          "fullWidth": 1452,
-          "fullHeight": 1570
+          "instruction": "Enter your VAT registration number on the form that opened, then check the nine boxes and the line under them, which names your DIYA-GL book. To change a figure, change the book in Accounting."
         },
         {
           "scene": "assist-check",
           "headline": "Check with HMRC Assist",
           "caption": "Before you submit, ask HMRC Assist to check the return. The simulator of HMRC Assist answers with example messages about the figures.",
-          "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words.",
-          "startSeconds": 145,
-          "thumb": "videos/vat-hmrc-assist/assist-check-thumb.webp",
-          "full": "videos/vat-hmrc-assist/assist-check.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 496,
-          "fullWidth": 1452,
-          "fullHeight": 1500
+          "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
         },
         {
           "scene": "submit",
           "headline": "Submit the return",
           "caption": "The messages are advice. You decide whether to submit.",
-          "instruction": "Decide whether to act on the messages, then choose Submit VAT return.",
-          "startSeconds": 184,
-          "thumb": "videos/vat-hmrc-assist/submit-thumb.webp",
-          "full": "videos/vat-hmrc-assist/submit.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 400,
-          "fullWidth": 1000,
-          "fullHeight": 834
+          "instruction": "Decide whether to act on the messages, then choose Submit VAT return."
         },
         {
           "scene": "receipt",
           "headline": "Submitted",
           "caption": "Period: the quarter this return covers. Form bundle number: the reference HMRC gives a return. This one is an example.",
-          "instruction": "Check the period and note the form bundle number on the receipt.",
-          "startSeconds": 193,
-          "thumb": "videos/vat-hmrc-assist/receipt-thumb.webp",
-          "full": "videos/vat-hmrc-assist/receipt.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 508,
-          "fullWidth": 1452,
-          "fullHeight": 1534
+          "instruction": "Check the period and note the form bundle number on the receipt."
         },
         {
           "scene": "record",
           "step": 2,
           "headline": "Read back what you filed",
           "caption": "Back to the activities, to read the return you filed.",
-          "instruction": "Choose Activities to go back to the list of what you can do.",
-          "startSeconds": 235,
-          "thumb": "videos/vat-hmrc-assist/record-2-thumb.webp",
-          "full": "videos/vat-hmrc-assist/record-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 500,
-          "fullWidth": 1000,
-          "fullHeight": 1044
+          "instruction": "Choose Activities to go back to the list of what you can do."
         },
         {
           "scene": "record",
           "step": 4,
           "headline": "Open View VAT Return",
           "caption": "Open the return you have just sent.",
-          "instruction": "Choose View VAT Return (HMRC).",
-          "startSeconds": 244,
-          "thumb": "videos/vat-hmrc-assist/record-4-thumb.webp",
-          "full": "videos/vat-hmrc-assist/record-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1000,
-          "fullHeight": 810
+          "instruction": "Choose View VAT Return (HMRC)."
         },
         {
           "scene": "record",
           "step": 6,
           "headline": "Choose the period",
           "caption": "Then the period you filed.",
-          "instruction": "Enter the Period start and Period end of the period you filed.",
-          "startSeconds": 252,
-          "thumb": "videos/vat-hmrc-assist/record-6-thumb.webp",
-          "full": "videos/vat-hmrc-assist/record-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 388,
-          "fullWidth": 1000,
-          "fullHeight": 810
+          "instruction": "Enter the Period start and Period end of the period you filed."
         },
         {
           "scene": "record",
           "step": 9,
           "headline": "Ask HMRC for the record",
           "caption": "Ask HMRC for the return on file.",
-          "instruction": "Choose View return to ask HMRC for the return on file.",
-          "startSeconds": 260,
-          "thumb": "videos/vat-hmrc-assist/record-9-thumb.webp",
-          "full": "videos/vat-hmrc-assist/record-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 170,
-          "fullWidth": 1452,
-          "fullHeight": 514
+          "instruction": "Choose View return to ask HMRC for the return on file."
         },
         {
           "scene": "record",
           "step": 11,
           "headline": "The record comes back",
           "caption": "The simulator sends back the return it holds.",
-          "instruction": "Wait for HMRC to send back the return it holds.",
-          "startSeconds": 267,
-          "thumb": "videos/vat-hmrc-assist/record-11-thumb.webp",
-          "full": "videos/vat-hmrc-assist/record-11.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Wait for HMRC to send back the return it holds."
         },
         {
           "scene": "record",
-          "step": 14,
+          "step": 12,
           "headline": "Your record, as submitted",
           "caption": "This is your record: the totals and the declaration, as submitted.",
-          "instruction": "Check the totals and the declaration in your copy against what you submitted.",
-          "startSeconds": 278,
-          "thumb": "videos/vat-hmrc-assist/record-14-thumb.webp",
-          "full": "videos/vat-hmrc-assist/record-14.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check the totals and the declaration in your copy against what you submitted."
         }
       ],
       "chapters": [
@@ -10666,7 +10056,8 @@
       "sections": {
         "vatBoxes": 26
       },
-      "videoId": "TR0VMm0aFAA"
+      "videoId": "TR0VMm0aFAA",
+      "awaitingRecording": true
     },
     {
       "id": "itsa-quarterly-from-books",
@@ -11350,142 +10741,66 @@
           "step": 0,
           "headline": "Check anytime",
           "caption": "Check what the year owes at any point, not just at the end.",
-          "instruction": "Choose Go to tax calculation on the Self Assessment dashboard.",
-          "startSeconds": 27,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-0-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
+          "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
         },
         {
           "scene": "in-year-estimate",
           "step": 2,
           "headline": "Your NI number",
           "caption": "Your National Insurance number.",
-          "instruction": "Enter your National Insurance number.",
-          "startSeconds": 37,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-1-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
+          "instruction": "Enter your National Insurance number."
         },
         {
           "scene": "in-year-estimate",
           "step": 4,
           "headline": "An in-year estimate",
           "caption": "An in-year estimate, not the calculation a final declaration confirms.",
-          "instruction": "Choose In-year estimate in the Calculation type list.",
-          "startSeconds": 47,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-3-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
+          "instruction": "Choose In-year estimate in the Calculation type list."
         },
         {
           "scene": "in-year-estimate",
           "step": 5,
           "headline": "Calculate now",
           "caption": "Ask HMRC to calculate now.",
-          "instruction": "Choose Calculate to ask HMRC to work out the figure now.",
-          "startSeconds": 56,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-4-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
-        },
-        {
-          "scene": "in-year-estimate",
-          "step": 8,
-          "headline": "HMRC's disclaimer first",
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "instruction": "Read the disclaimer that HMRC shows before the figures.",
-          "startSeconds": 77,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-7-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Choose Calculate to ask HMRC to work out the figure now."
         },
         {
           "scene": "in-year-estimate",
           "step": 9,
-          "headline": "Grant access, faster",
-          "caption": "See the full HMRC access walkthrough in our HMRC authorisation video.",
-          "instruction": "Give HMRC permission when it asks; the HMRC authorisation video shows this in full.",
-          "startSeconds": 92,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-8-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "HMRC's disclaimer first",
+          "caption": "HMRC shows this disclaimer before any figure.",
+          "instruction": "Read the disclaimer that HMRC shows before the figures."
         },
         {
           "scene": "in-year-estimate",
           "step": 10,
           "headline": "Still an estimate",
           "caption": "It is an estimate, and it can still change.",
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change.",
-          "startSeconds": 102,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-9-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
         },
         {
           "scene": "in-year-estimate",
           "step": 11,
           "headline": "What it owes so far",
-          "caption": "What the year owes so far, based on what's been submitted.",
-          "instruction": "Read Total Income Tax and National Insurance due so far.",
-          "startSeconds": 111,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-10-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "caption": "What the year owes so far goes here. This figure is HMRC's sample.",
+          "instruction": "Read Total Income Tax and National Insurance due so far."
         },
         {
           "scene": "in-year-estimate",
           "step": 12,
           "headline": "The estimate as made",
           "caption": "This is the estimate as HMRC made it: the calculation ID, its status and the date.",
-          "instruction": "Read the record for the calculation ID, its status and the date.",
-          "startSeconds": 121,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-11-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-11.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the record for the calculation ID, its status and the date."
         },
         {
           "scene": "in-year-estimate",
           "step": 14,
           "headline": "What is due so far",
           "caption": "What is due and how it is made up, as calculated so far.",
-          "instruction": "Read the amounts due and how they are made up in the record.",
-          "startSeconds": 136,
-          "thumb": "videos/itsa-in-year-estimate/in-year-estimate-13-thumb.webp",
-          "full": "videos/itsa-in-year-estimate/in-year-estimate-13.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read the amounts due and how they are made up in the record."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "accounting-diya-gl-profit",
