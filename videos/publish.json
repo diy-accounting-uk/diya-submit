@@ -2329,10 +2329,10 @@
         },
         {
           "scene": "business-picker",
-          "step": 10,
-          "headline": "Your businesses show here",
-          "caption": "Your businesses show here, with their year so far. These are sample figures.",
-          "instruction": "Note the business ID beside each business."
+          "step": 11,
+          "headline": "A sample year so far",
+          "caption": "Each business has its year so far here. The sandbox's figures are samples.",
+          "instruction": "Read the year so far of each business: income, expenses, and profit or loss."
         },
         {
           "scene": "business-details",
@@ -2347,13 +2347,6 @@
           "headline": "List businesses by type",
           "caption": "Business Details lists every business by type.",
           "instruction": "Choose Go to business details."
-        },
-        {
-          "scene": "business-details",
-          "step": 4,
-          "headline": "Three sample businesses",
-          "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
-          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property."
         },
         {
           "scene": "business-details",
@@ -2372,9 +2365,9 @@
         {
           "scene": "business-details",
           "step": 7,
-          "headline": "Each business has an ID",
-          "caption": "HMRC answers with each business and its ID.",
-          "instruction": "Read each business and its business ID in the results table."
+          "headline": "Three sample businesses",
+          "caption": "HMRC's sandbox answers with three samples: one trade and two kinds of property.",
+          "instruction": "Read each business, its type and its business ID in the results table."
         },
         {
           "scene": "business-details",
@@ -2570,7 +2563,7 @@
           "step": 12,
           "headline": "Allowances from your records",
           "caption": "The van bought this year fills as the annual investment allowance.",
-          "instruction": "Check the allowances against your records."
+          "instruction": "Check the allowances against your records. On the cash basis, you can claim a capital allowance for a car only."
         },
         {
           "scene": "annual-submission",
@@ -2693,14 +2686,7 @@
         },
         {
           "scene": "losses-and-claims",
-          "step": 5,
-          "headline": "The year has not ended",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "instruction": "Make the claim once the tax year has ended."
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 6,
+          "step": 7,
           "headline": "Load the loss position",
           "caption": "Load this business's loss position for the year.",
           "instruction": "Choose Load losses and claims."
@@ -2708,16 +2694,16 @@
         {
           "scene": "losses-and-claims",
           "step": 8,
-          "headline": "If a year makes a loss",
-          "caption": "Type here what carries forward. £200 is an example; the other figures are samples.",
-          "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
+          "headline": "Nothing recorded yet",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
         },
         {
           "scene": "losses-and-claims",
-          "step": 11,
-          "headline": "The sandbox accepts it",
-          "caption": "HMRC's sandbox accepts the example claim.",
-          "instruction": "Read the result to check that the sandbox accepted the claim."
+          "step": 10,
+          "headline": "No loss this year",
+          "caption": "This trade made a profit, so it has no loss to claim. A loss would go here.",
+          "instruction": "If the year made a loss, enter it here and save. With no loss, leave the page as it is."
         },
         {
           "scene": "tax-calculation",
@@ -2743,16 +2729,23 @@
         {
           "scene": "tax-calculation",
           "step": 8,
-          "headline": "Still an estimate",
-          "caption": "It is an estimate, and it can still change.",
-          "instruction": "Read the note: the figure is an estimate and can still change."
+          "headline": "Not confirmed yet",
+          "caption": "Nothing is to be paid from this calculation until it is confirmed.",
+          "instruction": "Read the note: nothing is to be paid from this calculation until it is confirmed."
         },
         {
           "scene": "tax-calculation",
           "step": 9,
           "headline": "A sample tax bill",
           "caption": "The tax for the year goes here. This is HMRC's sample, not a sum of the filings.",
-          "instruction": "Read Total Income Tax and National Insurance due for the whole year."
+          "instruction": "Read Total Income Tax and National Insurance for the whole year."
+        },
+        {
+          "scene": "tax-calculation",
+          "step": 10,
+          "headline": "Read HMRC's messages",
+          "caption": "HMRC's messages stand below. Any here belong to the sample. Put your own right.",
+          "instruction": "Read any message from HMRC under the figures. Put right what an error names, and calculate again before you declare."
         },
         {
           "scene": "final-declaration",
@@ -2772,8 +2765,8 @@
           "scene": "final-declaration",
           "step": 5,
           "headline": "The same sample figures",
-          "caption": "The same note, over the same sample figures.",
-          "instruction": "Read the note again."
+          "caption": "The same calculation, with HMRC's sample figures.",
+          "instruction": "Check each figure against your own records before you go on."
         },
         {
           "scene": "final-declaration",
@@ -2785,34 +2778,41 @@
         {
           "scene": "final-declaration",
           "step": 8,
-          "headline": "Confirm it's correct",
-          "caption": "I declare that the information and tax return I have submitted are correct and complete.",
-          "instruction": "Tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
+          "headline": "Read the declaration",
+          "caption": "The declaration: the information and tax return I have submitted are, taken together,.",
+          "instruction": "Read the whole declaration before you tick it."
         },
         {
           "scene": "final-declaration",
-          "step": 10,
-          "headline": "File the whole year",
-          "caption": "File the return for the whole year.",
-          "instruction": "Choose Submit final declaration."
+          "step": 9,
+          "headline": "Confirm it's correct",
+          "caption": "correct and complete to the best of my knowledge. Tick it when that is true for you.",
+          "instruction": "Check each figure against your own records first. Then tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
         },
         {
           "scene": "final-declaration",
           "step": 11,
+          "headline": "File the whole year",
+          "caption": "File the return for the whole year. Here it confirms HMRC's sample, to show the step.",
+          "instruction": "Choose Submit final declaration."
+        },
+        {
+          "scene": "final-declaration",
+          "step": 12,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the final declaration. No real return is filed.",
           "instruction": "Read the result to check that the sandbox accepted the final declaration."
         },
         {
           "scene": "final-declaration",
-          "step": 12,
+          "step": 13,
           "headline": "The declaration as made",
           "caption": "This is the declaration as made: the calculation ID, its status and the date.",
           "instruction": "Read the record for the calculation ID, its status and the date."
         },
         {
           "scene": "final-declaration",
-          "step": 14,
+          "step": 15,
           "headline": "Total and confirmation",
           "caption": "The sample total and the statement you confirmed are on the record.",
           "instruction": "Check the total and the statement you confirmed in the record, and keep your copy."
@@ -2942,10 +2942,10 @@
         },
         {
           "scene": "business-picker",
-          "step": 10,
-          "headline": "Your businesses show here",
-          "caption": "Your businesses show here, with their year so far. These are sample figures.",
-          "instruction": "Note the business ID beside each business."
+          "step": 11,
+          "headline": "A sample year so far",
+          "caption": "Each business has its year so far here. The sandbox's figures are samples.",
+          "instruction": "Read the year so far of each business: income, expenses, and profit or loss."
         },
         {
           "scene": "business-details",
@@ -2960,13 +2960,6 @@
           "headline": "List businesses by type",
           "caption": "Business Details lists every business by type.",
           "instruction": "Choose Go to business details."
-        },
-        {
-          "scene": "business-details",
-          "step": 4,
-          "headline": "Three sample businesses",
-          "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
-          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property."
         },
         {
           "scene": "business-details",
@@ -2985,9 +2978,9 @@
         {
           "scene": "business-details",
           "step": 7,
-          "headline": "Each business has an ID",
-          "caption": "HMRC answers with each business and its ID.",
-          "instruction": "Read each business and its business ID in the results table."
+          "headline": "Three sample businesses",
+          "caption": "HMRC's sandbox answers with three samples: one trade and two kinds of property.",
+          "instruction": "Read each business, its type and its business ID in the results table."
         },
         {
           "scene": "business-details",
@@ -3183,7 +3176,7 @@
           "step": 12,
           "headline": "Allowances from your records",
           "caption": "The van bought this year fills as the annual investment allowance.",
-          "instruction": "Check the allowances against your records."
+          "instruction": "Check the allowances against your records. On the cash basis, you can claim a capital allowance for a car only."
         },
         {
           "scene": "annual-submission",
@@ -7822,7 +7815,7 @@
           "step": 12,
           "headline": "The allowance from your records",
           "caption": "The van bought this year fills as the annual investment allowance.",
-          "instruction": "Check the allowances against your records."
+          "instruction": "Check the allowances against your records. On the cash basis, you can claim a capital allowance for a car only."
         },
         {
           "scene": "annual-submission-from-book",

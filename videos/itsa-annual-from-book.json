@@ -167,11 +167,11 @@
           "scrollTo": "#booksImport",
           "action": "dropFile",
           "target": "#booksImportDrop",
-          "file": "videos/books/brickwork-pro-se-vat-2026-27.json"
+          "file": "videos/books/brickwork-pro-income-tax-2026-27.json"
         },
         {
           "action": "await",
-          "until": "#booksImportStatus:has-text('brickwork-pro-se-vat-2026-27.json'):not(:has-text('Reading'))",
+          "until": "#booksImportStatus:has-text('brickwork-pro-income-tax-2026-27.json'):not(:has-text('Reading'))",
           "label": "Reading the book",
           "timeoutMs": 30000
         },
@@ -295,7 +295,7 @@
           "scrollTo": "#booksImport",
           "action": "dropFile",
           "target": "#booksImportDrop",
-          "file": "videos/books/brickwork-pro-se-vat-2026-27.json",
+          "file": "videos/books/brickwork-pro-income-tax-2026-27.json",
           "caption": "The year's allowances come from your records. Drop your DIYA-GL book on the form.",
           "headline": "Load your records",
           "keyWord": "records",
@@ -303,7 +303,7 @@
         },
         {
           "action": "await",
-          "until": "#booksImportStatus:has-text('brickwork-pro-se-vat-2026-27.json'):not(:has-text('Reading'))",
+          "until": "#booksImportStatus:has-text('brickwork-pro-income-tax-2026-27.json'):not(:has-text('Reading'))",
           "label": "Reading the book",
           "timeoutMs": 30000
         },
@@ -315,7 +315,7 @@
           "caption": "The van bought this year fills as the annual investment allowance.",
           "headline": "The allowance from your records",
           "keyWord": "records",
-          "instruction": "Check the allowances against your records."
+          "instruction": "Check the allowances against your records. On the cash basis, you can claim a capital allowance for a car only."
         },
         {
           "action": "select",

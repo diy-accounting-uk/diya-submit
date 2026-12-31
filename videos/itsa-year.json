@@ -232,13 +232,19 @@
           "scrollTo": "#businessPickerForm"
         },
         {
+          "action": "await",
+          "until": "#yearToDateRows tr",
+          "label": "Reading the year so far",
+          "timeoutMs": 60000
+        },
+        {
           "action": "point",
-          "target": "#businessPickerList",
+          "target": "#yearToDate",
           "dwellMs": 500,
-          "caption": "Your businesses show here, with their year so far. These are sample figures.",
-          "headline": "Your businesses show here",
-          "keyWord": "businesses",
-          "instruction": "Note the business ID beside each business.",
+          "caption": "Each business has its year so far here. The sandbox's figures are samples.",
+          "headline": "A sample year so far",
+          "keyWord": "sample",
+          "instruction": "Read the year so far of each business: income, expenses, and profit or loss.",
           "headlineBeside": true,
           "scrollTo": "#businessPickerForm"
         },
@@ -284,11 +290,7 @@
         {
           "action": "testScenario",
           "target": "#testScenario",
-          "value": "BUSINESS_AND_PROPERTY",
-          "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
-          "headline": "Three sample businesses",
-          "keyWord": "sample",
-          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property."
+          "value": "BUSINESS_AND_PROPERTY"
         },
         {
           "action": "type",
@@ -315,10 +317,10 @@
           "until": "#businessDetailsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC answers with each business and its ID.",
-          "headline": "Each business has an ID",
-          "keyWord": "ID",
-          "instruction": "Read each business and its business ID in the results table."
+          "caption": "HMRC's sandbox answers with three samples: one trade and two kinds of property.",
+          "headline": "Three sample businesses",
+          "keyWord": "sample",
+          "instruction": "Read each business, its type and its business ID in the results table."
         },
         {
           "action": "scroll",
@@ -402,7 +404,7 @@
           "scrollTo": "#booksImport",
           "action": "dropFile",
           "target": "#booksImportDrop",
-          "file": "videos/books/brickwork-pro-se-vat-2026-27.json",
+          "file": "videos/books/brickwork-pro-income-tax-2026-27.json",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
           "headline": "Load your records",
           "keyWord": "records",
@@ -410,7 +412,7 @@
         },
         {
           "action": "await",
-          "until": "#booksImportStatus:has-text('brickwork-pro-se-vat-2026-27.json'):not(:has-text('Reading'))",
+          "until": "#booksImportStatus:has-text('brickwork-pro-income-tax-2026-27.json'):not(:has-text('Reading'))",
           "label": "Reading the book",
           "timeoutMs": 30000
         },
@@ -759,7 +761,7 @@
           "caption": "The van bought this year fills as the annual investment allowance.",
           "headline": "Allowances from your records",
           "keyWord": "records",
-          "instruction": "Check the allowances against your records.",
+          "instruction": "Check the allowances against your records. On the cash basis, you can claim a capital allowance for a car only.",
           "headlineBeside": true
         },
         {
@@ -1037,11 +1039,11 @@
         },
         {
           "action": "checkHidden",
-          "target": "#suspendTemporalValidations",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "headline": "The year has not ended",
-          "keyWord": "ended",
-          "instruction": "Make the claim once the tax year has ended."
+          "target": "#suspendTemporalValidations"
+        },
+        {
+          "action": "testScenario",
+          "value": "NOT_FOUND"
         },
         {
           "action": "click",
@@ -1055,39 +1057,28 @@
         {
           "action": "await",
           "until": "#lossesEditForm",
-          "label": "Loading losses and claims"
+          "label": "Loading losses and claims",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "headline": "Nothing recorded yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
+        },
+        {
+          "action": "testScenario",
+          "value": ""
         },
         {
           "scrollTo": {
             "role": "heading",
             "name": "Carry forward"
           },
-          "action": "fill",
-          "target": "#currentYearLosses",
-          "value": "200",
-          "caption": "Type here what carries forward. £200 is an example; the other figures are samples.",
-          "headline": "If a year makes a loss",
-          "keyWord": "loss",
-          "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
-        },
-        {
-          "action": "click",
-          "target": "#saveBtn"
-        },
-        {
-          "action": "await",
-          "until": "#lossesResults",
-          "label": "Waiting for HMRC",
-          "timeoutMs": 60000
-        },
-        {
           "action": "point",
-          "target": "#lossesResults",
-          "caption": "HMRC's sandbox accepts the example claim.",
-          "headline": "The sandbox accepts it",
-          "keyWord": "accepts",
-          "instruction": "Read the result to check that the sandbox accepted the claim.",
-          "dwellMs": 600,
+          "target": "#currentYearLosses",
+          "dwellMs": 900,
+          "caption": "This trade made a profit, so it has no loss to claim. A loss would go here.",
+          "headline": "No loss this year",
+          "keyWord": "loss",
+          "instruction": "If the year made a loss, enter it here and save. With no loss, leave the page as it is.",
           "headlineBeside": true
         },
         {
@@ -1155,11 +1146,11 @@
         {
           "action": "point",
           "target": "#calculationDisclaimer",
-          "caption": "It is an estimate, and it can still change.",
-          "headline": "Still an estimate",
-          "keyWord": "estimate",
+          "caption": "Nothing is to be paid from this calculation until it is confirmed.",
+          "headline": "Not confirmed yet",
+          "keyWord": "confirmed",
           "dwellMs": 700,
-          "instruction": "Read the note: the figure is an estimate and can still change."
+          "instruction": "Read the note: nothing is to be paid from this calculation until it is confirmed."
         },
         {
           "action": "point",
@@ -1168,7 +1159,18 @@
           "headline": "A sample tax bill",
           "keyWord": "sample",
           "dwellMs": 700,
-          "instruction": "Read Total Income Tax and National Insurance due for the whole year.",
+          "instruction": "Read Total Income Tax and National Insurance for the whole year.",
+          "headlineBeside": true
+        },
+        {
+          "scrollTo": "#continueToFinalDeclaration",
+          "action": "point",
+          "target": "#continueToFinalDeclarationLink",
+          "dwellMs": 600,
+          "caption": "HMRC's messages stand below. Any here belong to the sample. Put your own right.",
+          "headline": "Read HMRC's messages",
+          "keyWord": "messages",
+          "instruction": "Read any message from HMRC under the figures. Put right what an error names, and calculate again before you declare.",
           "headlineBeside": true
         },
         {
@@ -1224,10 +1226,10 @@
           "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The same note, over the same sample figures.",
+          "caption": "The same calculation, with HMRC's sample figures.",
           "headline": "The same sample figures",
           "keyWord": "sample",
-          "instruction": "Read the note again."
+          "instruction": "Check each figure against your own records before you go on."
         },
         {
           "action": "scroll",
@@ -1244,12 +1246,21 @@
           "headlineBeside": true
         },
         {
+          "action": "point",
+          "target": "label[for=declarationTick]",
+          "dwellMs": 600,
+          "caption": "The declaration: the information and tax return I have submitted are, taken together,",
+          "headline": "Read the declaration",
+          "keyWord": "declaration",
+          "instruction": "Read the whole declaration before you tick it."
+        },
+        {
           "action": "click",
           "target": "#declarationTick",
-          "caption": "I declare that the information and tax return I have submitted are correct and complete.",
+          "caption": "correct and complete to the best of my knowledge. Tick it when that is true for you.",
           "headline": "Confirm it's correct",
           "keyWord": "correct",
-          "instruction": "Tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
+          "instruction": "Check each figure against your own records first. Then tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
         },
         {
           "action": "hold",
@@ -1258,7 +1269,7 @@
         {
           "action": "click",
           "target": "#submitDeclarationBtn",
-          "caption": "File the return for the whole year.",
+          "caption": "File the return for the whole year. Here it confirms HMRC's sample, to show the step.",
           "headline": "File the whole year",
           "keyWord": "File",
           "instruction": "Choose Submit final declaration.",
