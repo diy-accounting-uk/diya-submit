@@ -175,8 +175,11 @@
         </div>
 
         <h2 data-i18n="itsa-losses.carry-forward-6a8881">Cario ymlaen</h2>
-        <p data-i18n="itsa-losses.the-ordinary-first-year-of-trading-5575cb" class="hint">
-          Yr achos arferol ym mlwyddyn gyntaf masnachu, ac unrhyw flwyddyn wael. Hefyd sut mae colled rhent landlord yn cael ei chario.
+        <p data-i18n="itsa-losses.the-ordinary-first-year-of-trading-873bb9" class="hint" data-loss-of="trade">
+          Yr achos arferol ym mlwyddyn gyntaf masnachu, ac unrhyw flwyddyn wael.
+        </p>
+        <p data-i18n="itsa-losses.a-property-loss-carries-forward-against-49a32f" class="hint" data-loss-of="property" hidden>
+          Mae colled eiddo’n cael ei chario ymlaen yn erbyn elw diweddarach yr un busnes eiddo, am gyhyd ag y bydd angen.
         </p>
         <div class="form-group">
           <label data-i18n="itsa-losses.this-year-s-loss-to-carry-8d4f38" for="currentYearLosses"
@@ -199,8 +202,8 @@
           </div>
         </div>
         <div class="form-group">
-          <label data-i18n="itsa-losses.previous-years-losses-used-this-year-d0f897" for="previousYearsLosses"
-            >Colledion blynyddoedd blaenorol a ddefnyddiwyd eleni</label
+          <label data-i18n="itsa-losses.earlier-years-losses-to-carry-forward-54a7d5" for="previousYearsLosses"
+            >Colledion blynyddoedd cynharach i’w cario ymlaen</label
           >
           <p data-i18n="itsa-losses.for-example-600-or-193-54-59a197" id="previousYearsLosses-money-hint" class="hint">
             Er enghraifft, £600 neu £193.54
@@ -219,29 +222,51 @@
           </div>
         </div>
 
-        <h2 data-i18n="itsa-losses.carry-sideways-3ba8a7">Cario i’r ochr</h2>
-        <p data-i18n="itsa-losses.set-this-year-s-trading-loss-edf8aa" class="hint">
-          Gwrthbwyso colled fasnachu’r flwyddyn hon yn erbyn incwm arall y flwyddyn hon. Mae hyn yn berthnasol i unig fasnachwr sydd hefyd â
-          swydd.
-        </p>
-        <div class="form-group">
-          <label data-i18n="itsa-losses.loss-set-against-this-year-s-e3d696" for="currentYearGeneralIncome"
-            >Colled a wrthbwyswyd yn erbyn incwm arall y flwyddyn hon</label
-          >
-          <p data-i18n="itsa-losses.for-example-600-or-193-54-59a197" id="currentYearGeneralIncome-money-hint" class="hint">
-            Er enghraifft, £600 neu £193.54
+        <div class="form-group" data-loss-of="property" hidden>
+          <div class="choice">
+            <input type="checkbox" id="lossFromAllowances" aria-describedby="lossFromAllowances-hint" /><label
+              data-i18n="itsa-losses.this-loss-includes-capital-allowances-or-e04def"
+              for="lossFromAllowances"
+              >Mae’r golled hon yn cynnwys lwfansau cyfalaf neu dreuliau amaethyddol</label
+            >
+          </div>
+          <p data-i18n="itsa-losses.only-that-part-of-a-property-65c813" id="lossFromAllowances-hint" class="hint">
+            Dim ond y rhan honno o golled eiddo y gellir ei gosod yn erbyn incwm arall.
+            <a href="https://www.gov.uk/hmrc-internal-manuals/property-income-manual/pim4220" target="_blank" rel="noopener"
+              >Rheol CThEF ar golledion eiddo</a
+            >
           </p>
-          <div class="input-prefix input-prefix--amount">
-            <span class="prefix">£</span>
-            <input
-              type="text"
-              id="currentYearGeneralIncome"
-              name="currentYearGeneralIncome"
-              value="0"
-              aria-describedby="currentYearGeneralIncome-money-hint"
-              inputmode="decimal"
-              data-money="pounds-and-pence"
-            />
+        </div>
+
+        <div id="carrySidewaysSection">
+          <h2 data-i18n="itsa-losses.carry-sideways-3ba8a7">Cario i’r ochr</h2>
+          <p data-i18n="itsa-losses.set-this-year-s-trading-loss-4760a3" class="hint" data-loss-of="trade">
+            Gosodwch golled fasnachu’r flwyddyn hon yn erbyn incwm arall y flwyddyn hon. Defnyddiwch hyn pan fydd gennych incwm arall eleni,
+            fel cyflog o swydd.
+          </p>
+          <p data-i18n="itsa-losses.set-the-part-of-the-loss-5b6054" class="hint" data-loss-of="property" hidden>
+            Gosodwch y rhan o’r golled sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol yn erbyn incwm arall y flwyddyn hon. Cariwch
+            y gweddill ymlaen.
+          </p>
+          <div class="form-group">
+            <label data-i18n="itsa-losses.loss-set-against-this-year-s-e3d696" for="currentYearGeneralIncome"
+              >Colled a wrthbwyswyd yn erbyn incwm arall y flwyddyn hon</label
+            >
+            <p data-i18n="itsa-losses.for-example-600-or-193-54-59a197" id="currentYearGeneralIncome-money-hint" class="hint">
+              Er enghraifft, £600 neu £193.54
+            </p>
+            <div class="input-prefix input-prefix--amount">
+              <span class="prefix">£</span>
+              <input
+                type="text"
+                id="currentYearGeneralIncome"
+                name="currentYearGeneralIncome"
+                value="0"
+                aria-describedby="currentYearGeneralIncome-money-hint"
+                inputmode="decimal"
+                data-money="pounds-and-pence"
+              />
+            </div>
           </div>
         </div>
 
@@ -251,8 +276,8 @@
             Yn cario colled yn ôl i flwyddyn gynharach. Nid yw ar gael ar gyfer busnes eiddo.
           </p>
           <div class="form-group">
-            <label data-i18n="itsa-losses.set-against-an-earlier-year-s-0d19ab" for="previousYearGeneralIncome"
-              >Wedi’i gwrthbwyso yn erbyn incwm cyffredinol blwyddyn gynharach</label
+            <label data-i18n="itsa-losses.set-against-the-previous-year-s-eb410a" for="previousYearGeneralIncome"
+              >Wedi’i gosod yn erbyn incwm y flwyddyn flaenorol</label
             >
             <p data-i18n="itsa-losses.for-example-600-or-193-54-59a197" id="previousYearGeneralIncome-money-hint" class="hint">
               Er enghraifft, £600 neu £193.54

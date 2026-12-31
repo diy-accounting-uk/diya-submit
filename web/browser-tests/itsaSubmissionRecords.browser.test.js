@@ -380,11 +380,15 @@ test.describe("ITSA losses and claims saved as a record", () => {
     await page.evaluate((details) => window.showSavedRecord(details, null), {
       ...LOSSES_SENT,
       typeOfBusiness: "foreign-property",
+      losses: {},
       claims: { carryForward: { currentYearLosses: 800 } },
     });
     const text = await page.locator("#lossesResults").innerText();
     expect(text).toContain("Foreign property losses and claims");
     expect(text).toContain("This year's loss carried forward");
+    expect(text).toContain("You sent no losses brought forward for this year.");
+    expect(text).toContain("A property loss carries forward against later profits of the same property business.");
+    expect(text).not.toContain("carried back to an earlier year");
     expect(text).not.toContain("HMRC correlation ID");
     expect(text).not.toMatch(/undefined|NaN|null|\[object|Invalid/);
   });

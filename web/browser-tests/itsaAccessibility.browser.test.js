@@ -238,7 +238,7 @@ test.describe("ITSA pages - WCAG 2.1 AA (populated state)", () => {
     await page.evaluate(() => {
       document.getElementById("loadCriteriaForm").style.display = "none";
       document.getElementById("lossesEditForm").style.display = "block";
-      window.updateCarryBackVisibility();
+      window.showClaimsOfKind();
       window.populateEditForm({
         losses: { broughtForwardLosses: 500 },
         claims: { carryForward: { currentYearLosses: 500 } },

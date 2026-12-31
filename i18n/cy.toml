@@ -6799,17 +6799,13 @@ cy = '''Dyma’r treuliau y mae CThEF yn eu cadw ar gyfer y cyfnod. Mae CThEF yn
 hash = "b99f5942536a"
 cy = '''Nid yw CThEF yn cadw unrhyw dreuliau ar gyfer y cyfnod hwn.'''
 
-[strings."itsa.losses"]
-hash = "5bf03f14da68"
-cy = '''Colledion'''
-
 [strings."itsa.record-explain-losses"]
-hash = "9767408dc7e3"
-cy = '''Dyma’r colledion y gwnaethoch roi gwybod i CThEF amdanynt ar gyfer y flwyddyn. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.'''
+hash = "b61fd5d867c3"
+cy = '''Dyma golledion y blynyddoedd cynharach y gwnaethoch roi gwybod i CThEF eich bod wedi’u defnyddio eleni. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.'''
 
 [strings."itsa.record-no-losses"]
-hash = "d03251429036"
-cy = '''Ni wnaethoch anfon unrhyw golledion ar gyfer y flwyddyn hon.'''
+hash = "f851ec5bca4b"
+cy = '''Ni wnaethoch anfon unrhyw golledion a ddygwyd ymlaen ar gyfer y flwyddyn hon.'''
 
 [strings."itsa.claims"]
 hash = "1c85c12229a4"
@@ -6818,6 +6814,10 @@ cy = '''Hawliadau'''
 [strings."itsa.record-explain-claims"]
 hash = "c3e9eec6c0fb"
 cy = '''Dyma’r hawliadau a wnaed gennych ar gyfer y flwyddyn. Gall colled gael ei chario ymlaen, ei gwrthbwyso yn erbyn incwm arall y flwyddyn hon, neu ei chario’n ôl i flwyddyn gynharach.'''
+
+[strings."itsa.record-explain-property-claims"]
+hash = "5dc052d69df0"
+cy = '''Dyma’r hawliadau a wnaed gennych ar gyfer y flwyddyn. Mae colled eiddo’n cael ei chario ymlaen yn erbyn elw diweddarach yr un busnes eiddo. Dim ond y rhan sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol y gellir ei gosod yn erbyn incwm arall.'''
 
 [strings."itsa.record-no-claims"]
 hash = "313e55cc8ebe"
@@ -10327,25 +10327,41 @@ cy = '''Er enghraifft, £600 neu £193.54'''
 hash = "6a8881c2ad86"
 cy = '''Cario ymlaen'''
 
-[strings."itsa-losses.the-ordinary-first-year-of-trading-5575cb"]
-hash = "5575cb22629c"
-cy = '''Yr achos arferol ym mlwyddyn gyntaf masnachu, ac unrhyw flwyddyn wael. Hefyd sut mae colled rhent landlord yn cael ei chario.'''
+[strings."itsa-losses.the-ordinary-first-year-of-trading-873bb9"]
+hash = "873bb9803367"
+cy = '''Yr achos arferol ym mlwyddyn gyntaf masnachu, ac unrhyw flwyddyn wael.'''
+
+[strings."itsa-losses.a-property-loss-carries-forward-against-49a32f"]
+hash = "49a32f7fc0ee"
+cy = '''Mae colled eiddo’n cael ei chario ymlaen yn erbyn elw diweddarach yr un busnes eiddo, am gyhyd ag y bydd angen.'''
 
 [strings."itsa-losses.this-year-s-loss-to-carry-8d4f38"]
 hash = "8d4f384975f2"
 cy = '''Colled y flwyddyn hon i’w chario ymlaen'''
 
-[strings."itsa-losses.previous-years-losses-used-this-year-d0f897"]
-hash = "d0f897aae9a6"
-cy = '''Colledion blynyddoedd blaenorol a ddefnyddiwyd eleni'''
+[strings."itsa-losses.earlier-years-losses-to-carry-forward-54a7d5"]
+hash = "54a7d59d41b9"
+cy = '''Colledion blynyddoedd cynharach i’w cario ymlaen'''
+
+[strings."itsa-losses.this-loss-includes-capital-allowances-or-e04def"]
+hash = "e04def87c4f0"
+cy = '''Mae’r golled hon yn cynnwys lwfansau cyfalaf neu dreuliau amaethyddol'''
+
+[strings."itsa-losses.only-that-part-of-a-property-65c813"]
+hash = "65c8131f93a0"
+cy = '''Dim ond y rhan honno o golled eiddo y gellir ei gosod yn erbyn incwm arall. <a href="https://www.gov.uk/hmrc-internal-manuals/property-income-manual/pim4220" target="_blank" rel="noopener">Rheol CThEF ar golledion eiddo</a>'''
 
 [strings."itsa-losses.carry-sideways-3ba8a7"]
 hash = "3ba8a7167ea3"
 cy = '''Cario i’r ochr'''
 
-[strings."itsa-losses.set-this-year-s-trading-loss-edf8aa"]
-hash = "edf8aa7733c1"
-cy = '''Gwrthbwyso colled fasnachu’r flwyddyn hon yn erbyn incwm arall y flwyddyn hon. Mae hyn yn berthnasol i unig fasnachwr sydd hefyd â swydd.'''
+[strings."itsa-losses.set-this-year-s-trading-loss-4760a3"]
+hash = "4760a3d50565"
+cy = '''Gosodwch golled fasnachu’r flwyddyn hon yn erbyn incwm arall y flwyddyn hon. Defnyddiwch hyn pan fydd gennych incwm arall eleni, fel cyflog o swydd.'''
+
+[strings."itsa-losses.set-the-part-of-the-loss-5b6054"]
+hash = "5b60546a4176"
+cy = '''Gosodwch y rhan o’r golled sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol yn erbyn incwm arall y flwyddyn hon. Cariwch y gweddill ymlaen.'''
 
 [strings."itsa-losses.loss-set-against-this-year-s-e3d696"]
 hash = "e3d696e0cb0d"
@@ -10359,9 +10375,9 @@ cy = '''Cario’n ôl'''
 hash = "4ec316dbb84d"
 cy = '''Yn cario colled yn ôl i flwyddyn gynharach. Nid yw ar gael ar gyfer busnes eiddo.'''
 
-[strings."itsa-losses.set-against-an-earlier-year-s-0d19ab"]
-hash = "0d19ab39f781"
-cy = '''Wedi’i gwrthbwyso yn erbyn incwm cyffredinol blwyddyn gynharach'''
+[strings."itsa-losses.set-against-the-previous-year-s-eb410a"]
+hash = "eb410a062e03"
+cy = '''Wedi’i gosod yn erbyn incwm y flwyddyn flaenorol'''
 
 [strings."itsa-losses.early-years-losses-866694"]
 hash = "8666942f992d"
@@ -30241,36 +30257,52 @@ hash = "ec05868d9817"
 cy = '''Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.'''
 
 [strings."itsa-losses.brought-forward-note"]
-hash = "0b7c595eb010"
-cy = '''Colledion o flynyddoedd cynharach a osodir yn erbyn elw eleni.'''
+hash = "2f9d26f6eabe"
+cy = '''Colledion o flynyddoedd cynharach rydych yn eu defnyddio eleni. Maent yn dod oddi ar elw eleni.'''
 
 [strings."itsa-losses.current-year-losses-note"]
 hash = "5db108eb188b"
 cy = '''Colled fasnachu eleni wedi’i chario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.'''
 
 [strings."itsa-losses.previous-years-losses-note"]
-hash = "fc37da829f23"
-cy = '''Colledion masnachu o flynyddoedd cynharach wedi’u cario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.'''
+hash = "3a3b350d6f70"
+cy = '''Colledion masnachu o flynyddoedd cynharach nad ydych wedi’u defnyddio eto. Maent yn dal i gael eu cario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.'''
 
 [strings."itsa-losses.current-year-general-income-note"]
 hash = "eab0352715f1"
 cy = '''Colled fasnachu eleni wedi’i gosod yn erbyn eich incwm arall eleni.'''
 
 [strings."itsa-losses.previous-year-general-income-note"]
-hash = "3f10cf6c9a3f"
-cy = '''Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn incwm arall blwyddyn gynharach.'''
+hash = "acdd5e4b3879"
+cy = '''Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn eich incwm yn y flwyddyn dreth cyn hon.'''
 
 [strings."itsa-losses.early-year-losses-note"]
-hash = "ef912bae6aec"
-cy = '''Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn incwm arall blynyddoedd cynharach.'''
+hash = "f3704ced6faf"
+cy = '''Colled ym mhedair blynedd dreth gyntaf y fasnach, wedi’i gosod yn erbyn eich incwm yn y tair blynedd dreth cyn y golled, gan ddechrau gyda’r flwyddyn gynharaf.'''
 
 [strings."itsa-losses.terminal-losses-note"]
 hash = "ed3a4ff0df67"
 cy = '''Colled fasnachu eleni wedi’i chario’n ôl yn erbyn elw’r tair blynedd cynt, gan ddechrau gyda’r flwyddyn ddiweddaraf.'''
 
 [strings."itsa-losses.apply-first-note"]
-hash = "aa11002c70d2"
-cy = '''Pa hawliad y mae CThEF yn ei gymhwyso gyntaf pan osodir colled eleni yn erbyn incwm arall eleni ac incwm arall blwyddyn gynharach.'''
+hash = "de5c71d99d03"
+cy = '''Pa hawliad y mae CThEF yn ei gymhwyso gyntaf pan osodir colled eleni yn erbyn incwm eleni ac incwm y flwyddyn flaenorol.'''
+
+[strings."itsa-losses.property-brought-forward-note"]
+hash = "24aa23ec9bd6"
+cy = '''Colledion rhent o flynyddoedd cynharach rydych yn eu defnyddio eleni. Maent yn dod oddi ar elw eleni yr un busnes eiddo.'''
+
+[strings."itsa-losses.property-current-year-losses-note"]
+hash = "ed69535e5e6f"
+cy = '''Colled rhent eleni wedi’i chario ymlaen, i’w gosod yn erbyn elw diweddarach yr un busnes eiddo.'''
+
+[strings."itsa-losses.property-previous-years-losses-note"]
+hash = "121003ee9cf5"
+cy = '''Colledion rhent o flynyddoedd cynharach nad ydych wedi’u defnyddio eto. Maent yn dal i gael eu cario ymlaen, i’w gosod yn erbyn elw diweddarach yr un busnes eiddo.'''
+
+[strings."itsa-losses.property-current-year-general-income-note"]
+hash = "c07625ea2848"
+cy = '''Y rhan o golled rhent eleni sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol, wedi’i gosod yn erbyn eich incwm arall eleni.'''
 
 # == The self-employment pages' stages, failure panel and SA103F field notes ==
 

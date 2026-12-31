@@ -18,6 +18,18 @@ const HELD = {
   claims: { carryBack: { previousYearGeneralIncome: 300 } },
 };
 
+const HELD_AGAINST_OTHER_INCOME = {
+  losses: {},
+  claims: { carryForward: { currentYearLosses: 700 }, carrySideways: { currentYearGeneralIncome: 90 } },
+};
+
+async function loadAs(page, typeOfBusiness) {
+  await identify(page);
+  await page.locator("#typeOfBusiness").selectOption(typeOfBusiness);
+  await page.locator("#loadBtn").click();
+  await expect(page.locator("#lossesEditForm")).toBeVisible();
+}
+
 async function identify(page) {
   await page.locator("#nino").fill("QQ123456C");
   await page.locator("#businessId").fill("XBIS12345678901");
@@ -53,6 +65,59 @@ for (const [language, folder] of [
       await page.locator("#loadBtn").click();
       await expect(page.locator("#lossesEditForm")).toBeVisible();
       await expect(page.locator("#carryBackSection")).toBeHidden();
+    });
+
+    for (const typeOfBusiness of ["uk-property", "foreign-property"]) {
+      test(`a ${typeOfBusiness} business is offered other income only for a loss with allowances`, async ({ page }) => {
+        const sent = await openLosses(page);
+        await loadAs(page, typeOfBusiness);
+        await expect(page.locator("#carrySidewaysSection")).toBeHidden();
+        await expect(page.locator("#lossFromAllowances")).not.toBeChecked();
+
+        await page.locator("#currentYearLosses").fill("250");
+        await page.locator("#lossFromAllowances").check();
+        await expect(page.locator("#carrySidewaysSection")).toBeVisible();
+        await page.locator("#currentYearGeneralIncome").fill("60");
+        await page.locator("#saveBtn").click();
+        await expect.poll(() => sent.length).toBe(1);
+        expect(sent[0].body.claims).toEqual({
+          carryForward: { currentYearLosses: 250 },
+          carrySideways: { currentYearGeneralIncome: 60 },
+        });
+      });
+
+      test(`a ${typeOfBusiness} claim that is put out of sight again is not sent and shows no error`, async ({ page }) => {
+        const sent = await openLosses(page);
+        await loadAs(page, typeOfBusiness);
+        await page.locator("#currentYearLosses").fill("250");
+        await page.locator("#lossFromAllowances").check();
+        await page.locator("#currentYearGeneralIncome").fill("sixty");
+        await page.locator("#lossFromAllowances").uncheck();
+        await expect(page.locator("#carrySidewaysSection")).toBeHidden();
+        await page.locator("#saveBtn").click();
+        await expect.poll(() => sent.length).toBe(1);
+        expect(sent[0].body.claims).toEqual({ carryForward: { currentYearLosses: 250 } });
+      });
+
+      test(`a ${typeOfBusiness} claim that HMRC holds is in sight, and is sent again`, async ({ page }) => {
+        const sent = await openSignedInPage(page, `${folder}lossesAndClaims.html`, {
+          answers: { [LOSSES_API]: HELD_AGAINST_OTHER_INCOME },
+        });
+        await loadAs(page, typeOfBusiness);
+        await expect(page.locator("#lossFromAllowances")).toBeChecked();
+        await expect(page.locator("#currentYearGeneralIncome")).toBeVisible();
+        await expect(page.locator("#currentYearGeneralIncome")).toHaveValue("90");
+        await page.locator("#saveBtn").click();
+        await expect.poll(() => sent.length).toBe(1);
+        expect(sent[0].body.claims).toEqual(HELD_AGAINST_OTHER_INCOME.claims);
+      });
+    }
+
+    test("a sole trader is offered other income with no question about allowances", async ({ page }) => {
+      await openLosses(page);
+      await loadAs(page, "self-employment");
+      await expect(page.locator("#carrySidewaysSection")).toBeVisible();
+      await expect(page.locator("#lossFromAllowances")).toBeHidden();
     });
 
     for (const { typeOfBusiness, showsCarryBack } of [

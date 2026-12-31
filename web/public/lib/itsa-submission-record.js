@@ -791,14 +791,16 @@ export function periodCopyHtml({
   });
 }
 
+const PROPERTY_KINDS = ["uk-property", "foreign-property"];
+
 const LOSSES_SECTIONS = [
   {
-    heading: siteText("itsa.losses", "Losses"),
+    heading: siteText("itsa.field-losses-brought-forward", "Losses brought forward"),
     explanation: siteText(
       "itsa.record-explain-losses",
-      "These are the losses you told HMRC about for the year. A figure you left at 0 was not sent, so it does not appear.",
+      "These are the earlier years' losses you told HMRC you used this year. A figure you left at 0 was not sent, so it does not appear.",
     ),
-    none: siteText("itsa.record-no-losses", "You sent no losses for this year."),
+    none: siteText("itsa.record-no-losses", "You sent no losses brought forward for this year."),
     prefix: "losses",
   },
   {
@@ -806,6 +808,10 @@ const LOSSES_SECTIONS = [
     explanation: siteText(
       "itsa.record-explain-claims",
       "These are the claims you made for the year. A loss can carry forward, be set against this year's other income, or be carried back to an earlier year.",
+    ),
+    explanationOfProperty: siteText(
+      "itsa.record-explain-property-claims",
+      "These are the claims you made for the year. A property loss carries forward against later profits of the same property business. Only the part from capital allowances or agricultural expenses can be set against other income.",
     ),
     none: siteText("itsa.record-no-claims", "You sent no claims for this year."),
     prefix: "claims",
@@ -852,7 +858,7 @@ export function lossesCopyHtml({ kind, nino, businessId, taxYear, savedAt, corre
         : `<p class="no-data">${escapeRecordText(section.none)}</p>`;
     return {
       heading: section.heading,
-      explanation: section.explanation,
+      explanation: (PROPERTY_KINDS.includes(kind) && section.explanationOfProperty) || section.explanation,
       recordHtml: (index === 0 ? recordHead : "") + body,
     };
   });

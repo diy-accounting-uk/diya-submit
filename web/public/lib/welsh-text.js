@@ -4509,15 +4509,16 @@ window.WELSH_TEXT = {
   "itsa-income.untaxed": "Llog a dalwyd heb dynnu treth",
   "itsa-income.year-heading": "Incwm arall ar gyfer {year}",
   "itsa-losses.apply-first-note":
-    "Pa hawliad y mae CThEF yn ei gymhwyso gyntaf pan osodir colled eleni yn erbyn incwm arall eleni ac incwm arall blwyddyn gynharach.",
-  "itsa-losses.brought-forward-note": "Colledion o flynyddoedd cynharach a osodir yn erbyn elw eleni.",
+    "Pa hawliad y mae CThEF yn ei gymhwyso gyntaf pan osodir colled eleni yn erbyn incwm eleni ac incwm y flwyddyn flaenorol.",
+  "itsa-losses.brought-forward-note": "Colledion o flynyddoedd cynharach rydych yn eu defnyddio eleni. Maent yn dod oddi ar elw eleni.",
   "itsa-losses.claim-back": "ei chario’n ôl i flwyddyn gynharach",
   "itsa-losses.claim-forward": "cario’r golled ymlaen",
   "itsa-losses.claim-sideways": "ei gwrthbwyso i’r ochr yn erbyn incwm arall y flwyddyn hon",
   "itsa-losses.claim-summary": "Bydd y cadw hwn yn {claims}.",
   "itsa-losses.current-year-general-income-note": "Colled fasnachu eleni wedi’i gosod yn erbyn eich incwm arall eleni.",
   "itsa-losses.current-year-losses-note": "Colled fasnachu eleni wedi’i chario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.",
-  "itsa-losses.early-year-losses-note": "Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn incwm arall blynyddoedd cynharach.",
+  "itsa-losses.early-year-losses-note":
+    "Colled ym mhedair blynedd dreth gyntaf y fasnach, wedi’i gosod yn erbyn eich incwm yn y tair blynedd dreth cyn y golled, gan ddechrau gyda’r flwyddyn gynharaf.",
   "itsa-losses.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
   "itsa-losses.failure-not-sent": "Nid yw CThEF wedi cael y colledion a’r hawliadau.",
   "itsa-losses.load-failed": "Methwyd â llwytho’r colledion a’r hawliadau: {reason}",
@@ -4526,9 +4527,17 @@ window.WELSH_TEXT = {
   "itsa-losses.no-claim": "Nid oes hawliad wedi’i nodi eto.",
   "itsa-losses.none-held": "Nid oes gan CThEF golledion na hawliadau ar ffeil eto ar gyfer y busnes hwn a’r flwyddyn dreth hon.",
   "itsa-losses.previous-year-general-income-note":
-    "Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn incwm arall blwyddyn gynharach.",
+    "Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn eich incwm yn y flwyddyn dreth cyn hon.",
   "itsa-losses.previous-years-losses-note":
-    "Colledion masnachu o flynyddoedd cynharach wedi’u cario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.",
+    "Colledion masnachu o flynyddoedd cynharach nad ydych wedi’u defnyddio eto. Maent yn dal i gael eu cario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.",
+  "itsa-losses.property-brought-forward-note":
+    "Colledion rhent o flynyddoedd cynharach rydych yn eu defnyddio eleni. Maent yn dod oddi ar elw eleni yr un busnes eiddo.",
+  "itsa-losses.property-current-year-general-income-note":
+    "Y rhan o golled rhent eleni sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol, wedi’i gosod yn erbyn eich incwm arall eleni.",
+  "itsa-losses.property-current-year-losses-note":
+    "Colled rhent eleni wedi’i chario ymlaen, i’w gosod yn erbyn elw diweddarach yr un busnes eiddo.",
+  "itsa-losses.property-previous-years-losses-note":
+    "Colledion rhent o flynyddoedd cynharach nad ydych wedi’u defnyddio eto. Maent yn dal i gael eu cario ymlaen, i’w gosod yn erbyn elw diweddarach yr un busnes eiddo.",
   "itsa-losses.save-failed": "Methwyd â chadw’r colledion a’r hawliadau: {reason}",
   "itsa-losses.terminal-losses-note":
     "Colled fasnachu eleni wedi’i chario’n ôl yn erbyn elw’r tair blynedd cynt, gan ddechrau gyda’r flwyddyn ddiweddaraf.",
@@ -5128,7 +5137,6 @@ window.WELSH_TEXT = {
   "itsa.link-obligations": "Gweld eich rhwymedigaethau",
   "itsa.link-other-periods": "Gweld y crynodebau eraill o gyfnodau",
   "itsa.list-period-summaries": "Rhestru crynodebau o gyfnodau",
-  "itsa.losses": "Colledion",
   "itsa.money-example": "Er enghraifft, £600 neu £193.54",
   "itsa.narrate-requesting-summary": "Wrthi’n gofyn i CThEF am y crynodeb diwedd blwyddyn...",
   "itsa.narrate-sending-adjustment": "Wrthi’n anfon yr addasiad at CThEF...",
@@ -5247,9 +5255,11 @@ window.WELSH_TEXT = {
     "Dyma’r incwm y mae CThEF yn ei gadw ar gyfer y cyfnod. Mae llinell doriad yn golygu nad yw CThEF yn cadw ffigur. Mae blwyddyn gronnus yn dangos y cyfanswm cyfredol o ddechrau’r flwyddyn dreth.",
   "itsa.record-explain-income-and-expenses": "Dyma’r incwm a’r treuliau y mae CThEF yn eu cadw ar gyfer y cyfnod.",
   "itsa.record-explain-losses":
-    "Dyma’r colledion y gwnaethoch roi gwybod i CThEF amdanynt ar gyfer y flwyddyn. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
+    "Dyma golledion y blynyddoedd cynharach y gwnaethoch roi gwybod i CThEF eich bod wedi’u defnyddio eleni. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-other-details":
     "Nid yw’r manylion hyn yn newid y symiau. Mae CThEF yn eu defnyddio i roi’r rheolau cywir ar waith ar gyfer y flwyddyn.",
+  "itsa.record-explain-property-claims":
+    "Dyma’r hawliadau a wnaed gennych ar gyfer y flwyddyn. Mae colled eiddo’n cael ei chario ymlaen yn erbyn elw diweddarach yr un busnes eiddo. Dim ond y rhan sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol y gellir ei gosod yn erbyn incwm arall.",
   "itsa.record-explain-sent":
     "Dyma’r ffigurau a anfonwyd gennych ac a dderbyniwyd gan CThEF. O flwyddyn dreth 2025-26 ymlaen, pob ffigur yw’r cyfanswm o ddechrau’r flwyddyn dreth.",
   "itsa.record-explain-total":
@@ -5271,7 +5281,7 @@ window.WELSH_TEXT = {
   "itsa.record-no-expenses-for": "Nid yw CThEF yn cadw unrhyw dreuliau ar gyfer {name}.",
   "itsa.record-no-figures": "Nid yw CThEF yn cadw unrhyw ffigurau ar gyfer y cyfnod hwn.",
   "itsa.record-no-income-for": "Nid yw CThEF yn cadw unrhyw incwm ar gyfer {name}.",
-  "itsa.record-no-losses": "Ni wnaethoch anfon unrhyw golledion ar gyfer y flwyddyn hon.",
+  "itsa.record-no-losses": "Ni wnaethoch anfon unrhyw golledion a ddygwyd ymlaen ar gyfer y flwyddyn hon.",
   "itsa.record-no-other-details": "Ni wnaethoch anfon unrhyw fanylion eraill ar gyfer y flwyddyn hon.",
   "itsa.record-not-given": "Ni roddwyd gan CThEF",
   "itsa.record-not-recorded": "Heb ei gofnodi",
