@@ -11,6 +11,12 @@ function siteText(id, english, values) {
   return english.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 }
 
+// A book that does not say how many people the company had empties the field, so the form's check asks for the number.
+function fillAverageEmployees(page, { averageNumberOfEmployees }) {
+  page.setField("averageEmployees", String(averageNumberOfEmployees ?? ""));
+  return averageNumberOfEmployees === undefined ? 0 : 1;
+}
+
 /** Fills the micro-entity form from the accounts a book derives, read by the card or sent in a link. */
 export function microEntityFill(page, accounts, fileName, size) {
   let filled = 0;
@@ -27,8 +33,7 @@ export function microEntityFill(page, accounts, fileName, size) {
     window.priorYearColumn.markPriorYearLoaded(fileName);
     clearedSentence = window.priorYearColumn.clearedPriorSentence(typed);
   }
-  page.setField("averageEmployees", String(accounts.averageNumberOfEmployees));
-  filled += 1;
+  filled += fillAverageEmployees(page, accounts);
   if (accounts.directorName) {
     page.setField("directorName", accounts.directorName);
     filled += 1;
@@ -114,8 +119,7 @@ export function smallCompanyFill(page, accounts, fileName) {
       filled += 1;
     }
   }
-  page.setField("averageEmployees", String(accounts.averageNumberOfEmployees));
-  filled += 1;
+  filled += fillAverageEmployees(page, accounts);
   if (accounts.directors.length > 0) {
     page.setField("directors", accounts.directors.join("\n"));
     filled += 1;

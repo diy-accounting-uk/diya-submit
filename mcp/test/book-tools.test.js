@@ -14,8 +14,11 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 
 import { buildFileReportDocument } from "@diy-accounting-uk/diya-gl/dist/app/bin/export.js";
 import { canonicalLinesJsonl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-canonical.js";
-import { productOf } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
+import { loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
+import { productOf, savePackageZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { productModule } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
+import { leftOutInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
+import { agreementInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
 import { calculateFromDiyaGl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-calculator.js";
 
 vi.mock("@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-calculator.js", async (importOriginal) => {
@@ -23,6 +26,7 @@ vi.mock("@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-calculator.js", async (
   return { ...engine, calculateFromDiyaGl: vi.fn(engine.calculateFromDiyaGl) };
 });
 
+import { asAnyPackage, withUndatedSales } from "../../app/test-helpers/workbookPackages.js";
 import { createSession, listBooks, openBook, restoreCloudBook, saveBook, SAVE_FORMATS } from "../lib/book-tools.js";
 import { createServer, TOOLS } from "../lib/server.js";
 
@@ -120,6 +124,45 @@ describe("open_book", () => {
     expect(session.book.accounts.sales["sales-product-a"]["diya-gl:accountClass"]).toBe("income");
     expect(session.book["diya-gl:filings"]).toHaveLength(1);
     expect(figures(session.book, session.lines)).toEqual(figures(original.book, original.lines));
+  });
+
+  describe("a Company package", () => {
+    let directory;
+    let written;
+    beforeAll(async () => {
+      directory = mkdtempSync(join(tmpdir(), "company-package-"));
+      const { book, lines } = loadDiyaGlData(resolve(FIXTURES, "precision-code-ltd-full"));
+      written = Buffer.from((await savePackageZip(book, lines, {})).zip);
+    }, 120_000);
+    afterAll(() => rmSync(directory, { recursive: true, force: true }));
+    const opened = async (name, bytes, params = {}) => {
+      const file = join(directory, name);
+      writeFileSync(file, bytes);
+      return openBook(createSession(), { path: file, ...params });
+    };
+
+    it("answers its accounts that agree, and no row left out", async () => {
+      const { agreement, leftOut } = await opened("agrees.zip", written);
+      expect(agreement).toMatchObject({ state: "agrees", summary: agreementInWords(agreement) });
+      expect(leftOut).toEqual([]);
+    }, 120_000);
+
+    it("answers each figure that differs and each row left out", async () => {
+      const { agreement, leftOut, leftOutSummary } = await opened("undated.zip", await withUndatedSales(written));
+      expect(agreement.state).toBe("differs");
+      expect(agreement.figures.find(({ name }) => name === "Turnover").workbook).toBeGreaterThan(
+        agreement.figures.find(({ name }) => name === "Turnover").ours,
+      );
+      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", sheet: "Apr", row: 5, reason: "it has no date" })]);
+      expect(leftOutSummary).toBe(leftOutInWords(leftOut));
+    }, 120_000);
+
+    it("asks which year end is right, and opens with the one confirmed", async () => {
+      const bytes = await asAnyPackage(written, { yearEnd: "2026-06-30" });
+      await expect(opened("any.zip", bytes)).rejects.toMatchObject({ name: "YearEndQuestionError", suggested: "2026-03-31" });
+      const { period } = await opened("any.zip", bytes, { yearEnd: "2026-03-31" });
+      expect(period.end).toBe("2026-03-31");
+    }, 120_000);
   });
 
   it("refuses a path that does not exist", async () => {

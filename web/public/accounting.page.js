@@ -27,6 +27,8 @@ import {
 } from "./lib/account-save.js";
 import { isUnsaved, newerCopyOf, placeOf } from "./lib/book-places.js";
 import { isLaterFormatError, laterFormatText, notReadReason } from "./lib/later-format.js";
+import { showWorkbookAgreement } from "./lib/workbook-agreement.js";
+import { askYearEnd, readWithYearEnd, yearEndQuestionOf } from "./lib/year-end-question.js";
 import { bundleChangeNotes } from "./lib/bundle-change-notes.js";
 import { residentProSendsIncomeTax } from "./lib/bundle-description.js";
 import { booksToSave, forgetBooksToSave, noteBooksToSave, notePayment } from "./lib/save-after-purchase.js";
@@ -1763,9 +1765,7 @@ function prepareFile() {
   byId("noBooksFile").addEventListener("click", choose);
   byId("noBooksNew").addEventListener("click", () => byId("newBookProduct").focus());
 
-  input.addEventListener("change", async () => {
-    const [file] = input.files;
-    if (!file) return;
+  async function readFile(file, answers) {
     const choice = ++choices;
     found = null;
     byId("fromFileFound").hidden = true;
@@ -1774,7 +1774,8 @@ function prepareFile() {
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const bundle = await import("./lib/books-bundle.js");
-      const { kind, product, book, lines } = await readBookFile(bundle, bytes, file.name);
+      const read = () => readBookFile(bundle, bytes, file.name, answers);
+      const { kind, product, book, lines, agreement, leftOut } = await readWithYearEnd(read, answers);
       if (choice !== choices) return;
       if (!BOOK_PRODUCTS.includes(product))
         throw new Error(siteText("accounting.file-no-book", "This file holds no DIYA-GL book that this site opens."));
@@ -1785,19 +1786,35 @@ function prepareFile() {
       byId("fromFileDetails").textContent = [productName(product), periodText(copy.periodStart, copy.periodEnd), linesText(lines.length)]
         .filter(Boolean)
         .join(", ");
+      showWorkbookAgreement(byId("fromFileAgreement"), {
+        differing: agreement && bundle.differingFigures(agreement),
+        causes: agreement?.causes,
+        leftOut,
+        form: "book",
+      });
+      byId("fromFileStatus").replaceChildren();
       byId("fromFileFound").hidden = false;
       byId("fromFileName").focus();
     } catch (error) {
       if (choice !== choices) return;
+      const question = yearEndQuestionOf(error);
+      if (question) {
+        askYearEnd(byId("fromFileStatus"), question, (given) => readFile(file, given));
+        return;
+      }
+      byId("fromFileStatus").replaceChildren();
       showProblem(
         byId("fromFileProblem"),
         siteText("accounting.file-not-read", "{file} was not read: {reason}", { file: file.name, reason: notReadReason(error) }),
       );
       byId("fromFileChoose").focus();
-    } finally {
-      if (choice === choices) byId("fromFileStatus").textContent = "";
-      input.value = "";
     }
+  }
+
+  input.addEventListener("change", async () => {
+    const [file] = input.files;
+    if (file) await readFile(file);
+    input.value = "";
   });
 
   byId("fromFileOpen").addEventListener("click", async () => {

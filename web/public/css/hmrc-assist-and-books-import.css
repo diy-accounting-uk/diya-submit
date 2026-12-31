@@ -139,6 +139,13 @@ input.hmrc-assist-highlight {
   margin-top: var(--space-3);
 }
 
+.books-import-status > .records-note:not([hidden]),
+.books-import-status > .records-question {
+  margin: var(--space-3) 0;
+  color: var(--c-ink);
+  white-space: normal;
+}
+
 /* The two companies of the question about a DIYA-GL book that gives no company number, beside each other */
 .book-company-names {
   display: grid;

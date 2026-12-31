@@ -16,6 +16,7 @@ import { writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/a
 import { loadTaxDataForBook, savePackageZip, saveWorkbook } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { ACCOUNT_CODES } from "@diy-accounting-uk/diya-gl/dist/app/lib/account-codes.js";
 import { withAccountsRenamed } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-v5.js";
+import { asAnyPackage, withUndatedSales, writtenPackage } from "@app/test-helpers/workbookPackages.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 import { serveRealSite, SITE_ORIGIN } from "./serveRealSite.js";
 
@@ -1121,6 +1122,26 @@ test.describe("a DIYA-GL book started from a file", () => {
     await chooseFile(page, (await taxiFiles()).book);
     await expect(page.locator("#fromFileName")).toHaveText("Marsh Cabs");
     await expect(page.locator("#fromFileProblem")).toBeHidden();
+  });
+
+  test("a workbook with a row that the book leaves out is named with the warning, after the question of its year end", async ({ page }) => {
+    test.setTimeout(180_000);
+    const buffer = await asAnyPackage(await withUndatedSales(await writtenPackage()), { yearEnd: "2026-06-30" });
+    await openAccounting(page);
+
+    await chooseFile(page, { name: "accounts.zip", buffer });
+    await expect(page.locator("#fromFileStatus legend")).toHaveText("What is the year end?", { timeout: 120_000 });
+    await expect(page.locator("#fromFileFound")).toBeHidden();
+    await page.getByLabel("31 March 2026").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.locator("#fromFileName")).toBeFocused({ timeout: 120_000 });
+    await expect(page.locator("#fromFileStatus")).toBeEmpty();
+    await expect(page.locator("#fromFileDetails")).toContainText("1 Apr 2025 to 31 Mar 2026");
+    await expect(page.locator("#fromFileAgreement")).toContainText("1 row of your workbook is not in the DIYA-GL book,");
+    await expect(page.locator("#fromFileAgreement")).toHaveCSS("border-left-width", "4px");
+    await chooseFile(page, (await taxiFiles()).book);
+    await expect(page.locator("#fromFileName")).toHaveText("Marsh Cabs", { timeout: 30_000 });
+    await expect(page.locator("#fromFileAgreement")).toBeHidden();
   });
 
   test("a browser that keeps nothing says so and opens nothing", async ({ page }) => {

@@ -318,6 +318,16 @@ window.WELSH_TEXT = {
   "accounts-line.trade-debtors-hint": "Y rhan o’r dyledwyr sydd gan gwsmeriaid yn ddyledus am werthiannau.",
   "books.later-format":
     "Gwnaed y llyfr DIYA-GL hwn gyda fersiwn mwy newydd o DIYA-GL nag y mae’r dudalen hon yn ei darllen. Ail-lwythwch y dudalen ac agorwch y llyfr eto. Os gwelwch y neges hon eto, ysgrifennwch at support@diyaccounting.co.uk",
+  "books.package-part":
+    "Un gweithlyfr o becyn yw’r ffeil hon. Rhowch holl weithlyfrau’r pecyn mewn un ffeil zip, a dewiswch y ffeil honno.",
+  "books.unknown":
+    "Nid un o’n taenlenni ni yw hon. Mae’r dudalen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
+  "books.unknown-company":
+    "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecyn Company, llyfr DIYA-GL a ffeil gyfrifon iXBRL.",
+  "books.unknown-sole-trader":
+    "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
+  "books.unknown-vat":
+    "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
   "bundles.active-subscription": "Tanysgrifiad gweithredol",
   "bundles.added": "Wedi’i ychwanegu ✓",
   "bundles.added-name": "Wedi’i ychwanegu ✓ {name}",
@@ -3512,13 +3522,13 @@ window.WELSH_TEXT = {
   "ch.tax-difference.column-figure": "Ffigur",
   "ch.tax-difference.column-form": "Y ffurflen hon",
   "ch.tax-difference.column-reason": "Pam",
-  "ch.tax-difference.column-spreadsheet": "Taenlen",
+  "ch.tax-difference.column-spreadsheet": "Rheolau’r daenlen",
   "ch.tax-difference.corporation-tax": "Treth Gorfforaeth",
   "ch.tax-difference.deferred-tax": "Darpariaeth treth ohiriedig",
   "ch.tax-difference.donations": "Rhoddion i elusen a ychwanegwyd yn ôl",
   "ch.tax-difference.heading": "Lle nad yw’r Dreth Gorfforaeth yr un fath ag yn y daenlen",
   "ch.tax-difference.intro":
-    "Mae’r ffurflen yn defnyddio cyfrifiad treth Submit. Mae taenlen Company yn rhoi swm arall ar gyfer pob ffigur isod. Yna mae ffigur ar gyfer CThEF neu Dŷ’r Cwmnïau yn cael ei dalgrynnu i bunnoedd cyfan lle maent yn gofyn am hynny.",
+    "Mae’r ffurflen yn defnyddio cyfrifiad treth Submit. Mae rheolau taenlen Company yn rhoi swm arall ar gyfer pob ffigur isod, o’r un cofnodion. Yna mae ffigur ar gyfer CThEF neu Dŷ’r Cwmnïau yn cael ei dalgrynnu i bunnoedd cyfan lle maent yn gofyn am hynny.",
   "ch.tax-difference.list": "{first}, {last}",
   "ch.tax-difference.loss-against-profits": "Colled fasnachu a osodwyd yn erbyn elw arall",
   "ch.tax-difference.loss-on-assets-sold": "Colled neu elw ar asedau a werthwyd",
@@ -6547,11 +6557,13 @@ window.WELSH_TEXT = {
   "widget.books-company-not-this": "Nid yw {file} ar gyfer y cwmni ar y ffurflen hon. Ni lenwyd dim.",
   "widget.books-company-package": "Yn y zip pecyn",
   "widget.books-company-question": "Nid yw {file} yn rhoi rhif cwmni. Ai ar gyfer y cwmni ar y ffurflen hon y mae?",
+  "widget.books-company-records":
+    "Cofnodion cwmni sydd yn {file}. Mae’r ffurflen hon yn cymryd pecyn Self Employed, Basic Sole Trader neu Taxi Driver, neu lyfr DIYA-GL o un ohonynt. Dim wedi’i lenwi.",
   "widget.books-company-spreadsheet": "Yn y daenlen",
   "widget.books-company-unnamed": "Dim enw cwmni",
   "widget.books-company-yes": "Ie, llenwch y ffurflen",
   "widget.books-could-not-fill": "Methu llenwi o {file}: {reason}.",
-  "widget.books-could-not-import": "Methu mewnforio {file}: {reason}.",
+  "widget.books-could-not-import": "Methu mewnforio {file}. {reason}. Dim wedi’i lenwi.",
   "widget.books-count-field-one": "1 maes",
   "widget.books-count-fields": "{count} maes",
   "widget.books-count-figure-one": "1 ffigur",
@@ -6806,6 +6818,102 @@ window.WELSH_TEXT = {
   "widget.working": "Wrthi’n gweithio",
   "widget.write-to-support": "Ysgrifennwch at y tîm cymorth",
   "widget.yes": "Ie",
+  "workbook.account-direct-costs": "costau uniongyrchol eraill",
+  "workbook.account-first-sales": "y math cyntaf o werthiant",
+  "workbook.account-other-expenses": "treuliau eraill",
+  "workbook.amount-with-vat": "{amount} gan gynnwys TAW",
+  "workbook.check":
+    "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ffeilio.",
+  "workbook.corporation-tax": "Treth Gorfforaeth o {amount}",
+  "workbook.cost-of-sales": "cost gwerthiannau o {amount}",
+  "workbook.counted":
+    "Mae {count} o resi yn cyfrif mewn cyfrif cyffredinol, oherwydd bod y llythyren ar goll neu’n anhysbys. Cywirwch y llythrennau yn eich taenlen a llwythwch hi eto:",
+  "workbook.counted-one":
+    "Mae 1 rhes yn cyfrif mewn cyfrif cyffredinol, oherwydd bod ei llythyren ar goll neu’n anhysbys. Cywirwch y llythyren yn eich taenlen a llwythwch hi eto:",
+  "workbook.differs": "Nid yw’r cyfrifon yn eich gweithlyfr yr un fath â’r ffigurau y mae ei gofnodion yn eu rhoi:",
+  "workbook.differs-by-row":
+    "Mae’r rhes honno yn y cyfrifon yn eich gweithlyfr, felly maent yn wahanol i’r ffigurau yr ydym ni’n eu cyfrifo:",
+  "workbook.differs-by-rows":
+    "Mae’r rhesi hynny yn y cyfrifon yn eich gweithlyfr, felly maent yn wahanol i’r ffigurau yr ydym ni’n eu cyfrifo:",
+  "workbook.error-advice":
+    "Ar gyfer gwall, chwiliwch am eiriau a deipiwyd lle dylai swm fod, neu am res, dalen neu ffeil a gafodd ei dileu.",
+  "workbook.expenses": "treuliau o {amount}",
+  "workbook.figure-differs": "Mae eich gweithlyfr yn dangos {workbook}. Ein ffigur ni yw {ours}.",
+  "workbook.figure-error": "Mae eich gweithlyfr yn dangos y gwall {error} yn lle {name}. Ein ffigur ni yw {ours}.",
+  "workbook.form-lines": "Llenwyd y ffurflen hon o’r ffigurau yr ydym ni’n eu cyfrifo, gyda: {lines}.",
+  "workbook.income-tax": "Treth Incwm ac Yswiriant Gwladol o {amount}",
+  "workbook.interest-clear":
+    "Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly cliriwch {answer}, cadwch y gweithlyfr a llwythwch ef eto.",
+  "workbook.interest-mark":
+    "Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly teipiwch {mark} yn {answer}, cadwch y gweithlyfr a llwythwch ef eto.",
+  "workbook.left-out":
+    "Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhesi hynny. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
+  "workbook.left-out-book":
+    "Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhesi hynny. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
+  "workbook.left-out-book-one":
+    "Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhes honno. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
+  "workbook.left-out-one":
+    "Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly mae ei ffigurau’n rhy isel neu’n rhy uchel o’r rhes honno. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
+  "workbook.list": "{first} a hefyd {last}",
+  "workbook.loss": "colled cyn treth o {amount}",
+  "workbook.more": "a {count} arall",
+  "workbook.name-corporation-tax": "y Dreth Gorfforaeth",
+  "workbook.name-cost-of-sales": "y gost gwerthiannau",
+  "workbook.name-expenses": "y treuliau",
+  "workbook.name-income-tax": "y Dreth Incwm a’r Yswiriant Gwladol",
+  "workbook.name-net-assets": "yr asedau net",
+  "workbook.name-other-direct-costs": "y costau uniongyrchol eraill",
+  "workbook.name-profit": "yr elw cyn treth",
+  "workbook.name-turnover": "y trosiant",
+  "workbook.net-assets": "asedau net o {amount}",
+  "workbook.net-liabilities": "rhwymedigaethau net o {amount}",
+  "workbook.other-direct-costs": "costau uniongyrchol eraill o {amount}",
+  "workbook.other-operating-income": "incwm gweithredu arall o {amount}",
+  "workbook.profit": "elw cyn treth o {amount}",
+  "workbook.read-above": "Darllenwch y rhybudd am eich gweithlyfr uchod.",
+  "workbook.reason-amount-words": "ei swm yw “{words}”, ac nid rhif yw hwnnw",
+  "workbook.reason-below": "mae o dan res {last}, y rhes olaf y mae’r ddalen yn ei hadio",
+  "workbook.reason-column-words": "mae colofn {column} yn dal “{words}”, ac nid rhif yw hwnnw",
+  "workbook.reason-date-words": "ei dyddiad yw “{words}”, ac nid dyddiad yw hwnnw",
+  "workbook.reason-final-date": "nid yw ei dyddiad masnachu olaf, {date}, yn y llyfr",
+  "workbook.reason-letter": "ei llythyren yw “{words}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}",
+  "workbook.reason-no-amount": "mae ganddi ddyddiad ond dim swm",
+  "workbook.reason-no-date": "nid oes dyddiad ganddi",
+  "workbook.reason-no-day": "nid oes diwrnod yng ngholofn B y rhes hon ar y ddalen",
+  "workbook.reason-no-letter": "nid oes llythyren ganddi, felly mae’n cyfrif yn: {account}",
+  "workbook.reason-no-place": "nid oes lle i ffigur yn y golofn hon yn y rhes “{words}”",
+  "workbook.reason-total": "mae ei swm yn adio rhesi eraill y golofn",
+  "workbook.row": "{file}, dalen {sheet}, rhes {row}: ",
+  "workbook.row-amount": "{file}, dalen {sheet}, rhes {row}, {amount}: ",
+  "workbook.taken": "O’r cofnodion y llenwyd y ffurflen hon, nid o’r cyfrifon hyn.",
+  "workbook.taken-annual": "Dim ond eich lwfansau a’ch addasiadau y mae’r ffurflen hon yn eu cymryd o’r gweithlyfr.",
+  "workbook.taken-book": "Y cofnodion sydd yn y llyfr DIYA-GL.",
+  "workbook.taken-quarterly": "Mae’r ffurflen hon yn cymryd incwm a threuliau ei chyfnod o’r cofnodion, nid o’r cyfrifon hyn.",
+  "workbook.taken-vat": "O’r cofnodion y daw’r naw blwch, nid o’r cyfrifon hyn.",
+  "workbook.tax-refund": "ad-daliad treth o {amount}",
+  "workbook.turnover": "trosiant o {amount}",
+  "workbook.unread": "Mae’r gweithlyfr yn cyfrif {amount} o {name}, yn {place}, ac nid yw’r ffigurau hyn yn ei gynnwys.",
+  "workbook.unread-losses": "golledion a ddygwyd ymlaen",
+  "workbook.unread-other-income": "incwm busnes arall",
+  "workbook.unread-own-use": "nwyddau a gwasanaethau at eich defnydd eich hun",
+  "workbook.year-end-ask": "Pa ddiwedd blwyddyn sy’n gywir?",
+  "workbook.year-end-ask-any": "Beth yw diwedd y flwyddyn?",
+  "workbook.year-end-differs":
+    "Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ond mae dyddiadau ei gofnodion yn perthyn i flwyddyn hyd at {suggested}.",
+  "workbook.year-end-in-month": "Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ond misoedd cyfan sydd mewn pecyn Company.",
+  "workbook.year-end-missing":
+    "Nid oes diwedd blwyddyn yn y gweithlyfr hwn. Mae dyddiadau ei gofnodion yn perthyn i flwyddyn hyd at {suggested}.",
+  "workbook.year-end-needed": "Nodwch y dyddiad cyfan, er enghraifft 31 Mawrth 2026.",
+  "workbook.year-end-no-dates":
+    "Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ac nid oes gan yr un o’i gofnodion ddyddiad y gallwn ei ddarllen.",
+  "workbook.year-end-other": "Diwedd blwyddyn arall",
+  "workbook.year-end-other-date": "Diwedd y flwyddyn",
+  "workbook.year-end-refused":
+    "Mae’r cofnodion wedi’u dyddio o {first} i {last}, felly nid ydynt yn ffitio blwyddyn hyd at {given}. Dewiswch y diwedd blwyddyn eto, neu cywirwch y dyddiadau yn y gweithlyfr.",
+  "workbook.year-end-refused-in-month":
+    "Misoedd cyfan sydd mewn pecyn Company, felly nid yw ei flwyddyn yn dod i ben ar {given}. Dewiswch y diwedd blwyddyn eto, er enghraifft {suggested}.",
+  "workbook.year-end-refused-one-day":
+    "Mae’r cofnodion wedi’u dyddio {first}, felly nid ydynt yn ffitio blwyddyn hyd at {given}. Dewiswch y diwedd blwyddyn eto, neu cywirwch y dyddiadau yn y gweithlyfr.",
 };
 
 window.WELSH_COPIES = [

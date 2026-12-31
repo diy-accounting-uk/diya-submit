@@ -7,6 +7,7 @@
 // pages have this module through the books bundle; its words are in i18n/cy.toml.
 
 import { detectBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
+import { SUPPORTED_WORKBOOK_LAYOUTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-layouts.js";
 import { workbookSetFromWorkbook, workbookSetFromZipBytes } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-set.js";
 import { buildSheetMap, loadSharedStrings, readCellValue } from "@diy-accounting-uk/diya-gl/dist/app/lib/xlsx-parts.js";
 
@@ -92,7 +93,18 @@ export function vatPaymentDatesNote() {
   );
 }
 
-const MONTH_TABS = new Set(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]);
+// The names of the month tabs in each layout of the two products that have a sales workbook, as the engine lists them. A
+// layout that the engine does not read is refused by its own name later.
+const MONTH_TAB_PATTERNS = [
+  ...new Set(
+    SUPPORTED_WORKBOOK_LAYOUTS.filter(({ product, reads, knownBy }) => reads && knownBy.tabs && ["se", "ltd"].includes(product)).map(
+      ({ knownBy }) => knownBy.tabs,
+    ),
+  ),
+].map(
+  (template) => new RegExp(`^${template.replace("{mon}", "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)").replace("{nn}", "\\d\\d")}$`),
+);
+const isMonthTab = (sheet) => MONTH_TAB_PATTERNS.some((pattern) => pattern.test(sheet));
 const SCHEME_WORDS = /flat rate scheme applied/i;
 
 // The sheets of one workbook, and a reader of the cells of each.
@@ -124,7 +136,7 @@ function isFilledIn(value) {
 
 // Each month's sales tab, because a business can join the scheme during the year. It holds the VAT rate in row 2 and the flat rate in row 4: column G for a Company, H for Self Employed.
 async function salesTabs(workbook) {
-  const cells = await Promise.all(workbook.sheets.filter((sheet) => MONTH_TABS.has(sheet)).map(workbook.cellsOf));
+  const cells = await Promise.all(workbook.sheets.filter(isMonthTab).map(workbook.cellsOf));
   return cells.map((cell) => {
     const isCompany = typeof cell("G2") === "number";
     const rate = cell(isCompany ? "G4" : "H4");

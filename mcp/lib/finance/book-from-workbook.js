@@ -23,7 +23,7 @@
 import { accountOfLongCode } from "@diy-accounting-uk/diya-gl/dist/app/lib/account-codes.js";
 import { migrateToV5 } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-v5.js";
 import { workbookSetFromDirectory } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-set.js";
-import { sniffProduct } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
+import { openWorkbookPackage } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { extractBook, extractLines } from "@diy-accounting-uk/diya-gl/dist/app/lib/xlsx-exporter.js";
 import { validateBook, validateLines } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-schema.js";
 import { stampBook } from "@diy-accounting-uk/diya-gl/dist/app/lib/provenance.js";
@@ -59,10 +59,9 @@ function restoreLeadingZero(book) {
 export async function bookFromWorkbookSet({ dir } = {}) {
   if (!dir) throw new Error("bookFromWorkbookSet requires a dir");
 
-  const set = await workbookSetFromDirectory(dir);
-  const product = await sniffProduct(set, dir);
+  const { product, set } = await openWorkbookPackage(await workbookSetFromDirectory(dir));
   if (product !== "ltd") {
-    throw new Error(`${dir} sniffs as a "${product}" package, not a Company ("ltd") package`);
+    throw new Error(`${dir} opens as a "${product}" package, not a Company ("ltd") package`);
   }
 
   const lines = await extractLines(set, product);

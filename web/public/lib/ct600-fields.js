@@ -1750,7 +1750,8 @@ export function formEntriesFromBook(figures, accounts, microAccounts) {
     ...accountsEntries({
       periodStart: accounts.periodStart,
       periodEnd: accounts.periodEnd,
-      averageEmployees: accounts.averageNumberOfEmployees,
+      // A book that does not say how many people the company had empties the field, and the form's check asks for the number.
+      averageEmployees: accounts.averageNumberOfEmployees ?? "",
       // A book holds no approval date, so the field stays empty and the form's check asks for it.
       director: { name: accounts.directorName },
       smallCompany: {

@@ -53,7 +53,8 @@
             </p>
             <label data-i18n="records.file-to-upload-ce2925" for="uploadFile">Ffeil i’w huwchlwytho</label>
             <input type="file" id="uploadFile" accept=".xlsx,.zip,.json" />
-            <p class="hint" id="uploadResult" role="status" aria-live="polite"></p>
+            <div class="hint" id="uploadResult" role="status" aria-live="polite" tabindex="-1"></div>
+            <div class="records-note" id="uploadAgreement" role="status" hidden></div>
           </section>
 
           <section class="settings-group" aria-labelledby="booksHeading">

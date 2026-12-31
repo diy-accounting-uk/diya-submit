@@ -1412,11 +1412,12 @@
       </details>
       <details class="tool" id="tool-open_book">
         <summary><code>open_book</code> <span class="tag">hosted, production</span></summary>
-        <p>Open a DIYA-GL book from the filesystem: a directory holding book.toml and lines.jsonl, or a single file (a DIY Accounting workbook, a package zip, a diya-gl zip, or a diya-gl JSON file). With cloud: true, opens bookId from the DIY Accounting Submit account instead (a practice client's own book with clientId), signed in as the session's credentials idToken(). Answers the product, the entity, the period covered, the line count and the book checks summary. Replaces the session's loaded book.</p>
+        <p>Open a DIYA-GL book from the filesystem: a directory holding book.toml and lines.jsonl, or a single file (a DIY Accounting workbook, a package zip, a diya-gl zip, or a diya-gl JSON file). With cloud: true, opens bookId from the DIY Accounting Submit account instead (a practice client's own book with clientId), signed in as the session's credentials idToken(). Answers the product, the entity, the period covered, the line count and the book checks summary. For a workbook, agreement compares the workbook's own accounts with the figures worked out from its entries: workbook is the workbook's figure, ours is the one worked out, and state is agrees, differs, not-worked-out (no spreadsheet program worked it out since the last change) or not-compared. When state is differs, tell the person each figure that differs before you use the figures. leftOut lists each row of the workbook that is not in the DIYA-GL book, with the file, the sheet, the row, the amount and the reason; an entry with counted is in the book, in a general account. Tell the person each one. When the call is refused with a question about the year end, ask the person and call again with yearEnd. Replaces the session's loaded book.</p>
         <table>
           <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead>
           <tbody>
             <tr><td><code>path</code></td><td>string</td><td>no</td><td>Path to the book: a directory of book.toml + lines.jsonl, or one file the engine reads; unused with cloud</td></tr>
+            <tr><td><code>yearEnd</code></td><td>string</td><td>no</td><td>YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with path only</td></tr>
             <tr><td><code>cloud</code></td><td>boolean</td><td>no</td><td>Open bookId from the DIY Accounting Submit account instead of the filesystem</td></tr>
             <tr><td><code>bookId</code></td><td>string</td><td>no</td><td>The cloud book's id; required with cloud: true</td></tr>
             <tr><td><code>clientId</code></td><td>string</td><td>no</td><td>A practice client's id, to open that client's book instead of the practice's own</td></tr>
@@ -1429,6 +1430,10 @@
   &quot;properties&quot;: {
     &quot;path&quot;: {
       &quot;description&quot;: &quot;Path to the book: a directory of book.toml + lines.jsonl, or one file the engine reads; unused with cloud&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;yearEnd&quot;: {
+      &quot;description&quot;: &quot;YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with path only&quot;,
       &quot;type&quot;: &quot;string&quot;
     },
     &quot;cloud&quot;: {

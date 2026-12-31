@@ -155,11 +155,11 @@ test.describe("annualSubmission.html imports a book's derived figures", () => {
     await openEditForm(page, "2025-26");
 
     await importFile(page, "notes.json", "not json at all");
-    await expect(page.locator("#booksImportStatus")).toHaveText("Could not import notes.json: the file is not JSON.");
+    await expect(page.locator("#booksImportStatus")).toHaveText("Could not import notes.json. The file is not JSON. Nothing filled.");
 
     await importFile(page, "empty.json", JSON.stringify({ taxYear: "2025-26", omitted: [] }));
     await expect(page.locator("#booksImportStatus")).toHaveText(
-      "Could not import empty.json: the file carries no allowances and no adjustments.",
+      "Could not import empty.json. The file carries no allowances and no adjustments. Nothing filled.",
     );
     await expect(page.locator("#annualInvestmentAllowance")).toHaveValue("");
   });

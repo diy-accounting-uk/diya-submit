@@ -312,7 +312,7 @@ export function showTaxDifferences(differences = []) {
   const reasons = reasonsWithEachClaimOnce(differences);
   const columns = [
     siteText("ch.tax-difference.column-figure", "Figure"),
-    siteText("ch.tax-difference.column-spreadsheet", "Spreadsheet"),
+    siteText("ch.tax-difference.column-spreadsheet", "Spreadsheet's rules"),
     siteText("ch.tax-difference.column-form", "This form"),
     siteText("ch.tax-difference.column-reason", "Why"),
   ];
@@ -320,15 +320,15 @@ export function showTaxDifferences(differences = []) {
     create("th", { scope: "col", ...(index === 1 || index === 2 ? { class: "amount" } : {}) }, column),
   );
   const panel = create(
-    "section",
-    { "id": PANEL_ID, "class": "tax-differences", "aria-labelledby": `${PANEL_ID}Heading` },
-    create("h4", { id: `${PANEL_ID}Heading` }, siteText("ch.tax-difference.heading", "Where the Corporation Tax is not the spreadsheet's")),
+    "div",
+    { id: PANEL_ID, class: "tax-differences" },
+    create("h3", { id: `${PANEL_ID}Heading` }, siteText("ch.tax-difference.heading", "Where the Corporation Tax is not the spreadsheet's")),
     create(
       "p",
       { class: "hint" },
       siteText(
         "ch.tax-difference.intro",
-        "The form uses Submit's working of the tax. The Company spreadsheet gives another amount for each figure below. A figure for HMRC or Companies House is then rounded to whole pounds where they ask for it.",
+        "The form uses Submit's working of the tax. The rules of the Company spreadsheet give another amount for each figure below, from the same entries. A figure for HMRC or Companies House is then rounded to whole pounds where they ask for it.",
       ),
     ),
     create(
