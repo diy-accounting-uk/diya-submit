@@ -66,10 +66,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -236,11 +233,25 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/lossesAndClaims.html",
-          "waitFor": "#itsaLossesLoadForm",
+          "waitFor": "p.hint[data-feature-status='sandbox']"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "A loss can carry forward, sideways, or back to an earlier year.",
           "headline": "A loss, three ways",
           "keyWord": "loss",
           "instruction": "Read the three claims this page offers: carry forward, carry sideways and carry back to an earlier year."
+        },
+        {
+          "action": "point",
+          "target": "p.hint[data-feature-status='sandbox']",
+          "dwellMs": 600,
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "keyWord": "sandbox",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         { "action": "callToAction" },
         {
@@ -283,7 +294,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "caption": "Load this business's loss position for the year.",
           "headline": "Load the loss position",
           "keyWord": "loss",
           "instruction": "Choose Load losses and claims."
@@ -291,7 +302,11 @@
         {
           "action": "await",
           "until": "#lossesEditForm",
-          "label": "Loading losses and claims"
+          "label": "Loading losses and claims",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "headline": "Nothing recorded yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
         },
         {
           "action": "testScenario",

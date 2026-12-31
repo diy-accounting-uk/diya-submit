@@ -8882,91 +8882,105 @@
       "walkthrough": [
         {
           "scene": "losses-and-claims",
-          "step": 0,
+          "step": 1,
           "headline": "A loss, three ways",
           "caption": "A loss can carry forward, sideways, or back to an earlier year.",
           "instruction": "Read the three claims this page offers: carry forward, carry sideways and carry back to an earlier year."
         },
         {
           "scene": "losses-and-claims",
-          "step": 3,
+          "step": 2,
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 5,
           "headline": "The self-employment ID",
           "caption": "The self-employment business's own ID.",
           "instruction": "Enter the self-employment business ID in Business ID."
         },
         {
           "scene": "losses-and-claims",
-          "step": 4,
+          "step": 6,
           "headline": "Choose the tax year",
           "caption": "HMRC's sandbox needs this tax year for carry-back claims.",
           "instruction": "Choose 2026-27 in the Tax year list."
         },
         {
           "scene": "losses-and-claims",
-          "step": 5,
+          "step": 7,
           "headline": "The year has not ended",
           "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
           "instruction": "Make the claim once the tax year has ended."
         },
         {
           "scene": "losses-and-claims",
-          "step": 7,
+          "step": 9,
           "headline": "Load the loss position",
-          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "caption": "Load this business's loss position for the year.",
           "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
           "step": 10,
+          "headline": "Nothing recorded yet",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 12,
           "headline": "Carry the loss sideways",
           "caption": "Carry sideways: set this year's loss against this year's other income.",
           "instruction": "Enter the loss to set against this year's other income in Loss set against this year's other income."
         },
         {
           "scene": "losses-and-claims",
-          "step": 11,
+          "step": 13,
           "headline": "Carry the loss back",
           "caption": "Carry back: set the rest against an earlier year's general income.",
           "instruction": "Enter the loss to set against an earlier year's general income in Set against an earlier year's general income."
         },
         {
           "scene": "losses-and-claims",
-          "step": 12,
+          "step": 14,
           "headline": "Which claim goes first",
           "caption": "Claiming both at once means saying which one HMRC applies first.",
           "instruction": "Read the Which claim applies first section, which appears when you claim both."
         },
         {
           "scene": "losses-and-claims",
-          "step": 13,
+          "step": 15,
           "headline": "Sideways applies first",
           "caption": "Sideways first, then whatever is left carries back.",
           "instruction": "Choose Carry sideways first in the Which claim applies first list."
         },
         {
           "scene": "losses-and-claims",
-          "step": 16,
+          "step": 18,
           "headline": "Save the claim",
           "caption": "Save the claim.",
           "instruction": "Choose Save losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 17,
+          "step": 19,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the claim.",
           "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "scene": "losses-and-claims",
-          "step": 18,
+          "step": 20,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
           "instruction": "Read the record for its reference, its status and the date."
         },
         {
           "scene": "losses-and-claims",
-          "step": 20,
+          "step": 22,
           "headline": "Keep this copy",
           "caption": "Every loss and claim you sent is on the record, with which applies first.",
           "instruction": "Check each loss and claim in the record, and which applies first, and keep your copy."
@@ -10041,196 +10055,108 @@
       "walkthrough": [
         {
           "scene": "adjustments",
-          "step": 0,
+          "step": 1,
           "headline": "The second half",
           "caption": "This is the second half of a carry-back claim. The first half recorded a loss of £5,000.",
-          "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard.",
-          "startSeconds": 63,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-0-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 394,
-          "fullWidth": 1000,
-          "fullHeight": 822
+          "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard."
         },
         {
           "scene": "adjustments",
-          "step": 3,
-          "headline": "The earlier tax year",
-          "caption": "Choose the earlier tax year, which the loss goes back to.",
-          "instruction": "Choose the earlier tax year in the Tax year the claim decreases list.",
-          "startSeconds": 79,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-3-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 394,
-          "fullWidth": 1000,
-          "fullHeight": 822
+          "step": 2,
+          "headline": "A sandbox example",
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "scene": "adjustments",
           "step": 5,
+          "headline": "The earlier tax year",
+          "caption": "Choose the earlier tax year, which the loss goes back to.",
+          "instruction": "Choose the earlier tax year in the Tax year the claim decreases list."
+        },
+        {
+          "scene": "adjustments",
+          "step": 7,
           "headline": "Load the earlier year",
           "caption": "Load what HMRC already holds for that year.",
-          "instruction": "Choose Load tax liability adjustments.",
-          "startSeconds": 85,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-5-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 394,
-          "fullWidth": 1000,
-          "fullHeight": 822
+          "instruction": "Choose Load tax liability adjustments."
         },
         {
           "scene": "adjustments",
-          "step": 8,
+          "step": 10,
           "headline": "That year's calculation",
           "caption": "Retrieve the sandbox's calculation for that year.",
-          "instruction": "Choose Show that year's calculated liability.",
-          "startSeconds": 98,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-8-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
-        },
-        {
-          "scene": "adjustments",
-          "step": 9,
-          "headline": "Before this claim",
-          "caption": "The total Income Tax and National Insurance due, before this claim.",
-          "instruction": "Read the total Income Tax and National Insurance due before this claim.",
-          "startSeconds": 104,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-9-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-9.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 508,
-          "fullWidth": 1000,
-          "fullHeight": 1060
+          "instruction": "Choose Show that year's calculated liability."
         },
         {
           "scene": "adjustments",
           "step": 11,
+          "headline": "Before this claim",
+          "caption": "The total Income Tax and National Insurance due, before this claim.",
+          "instruction": "Read the total Income Tax and National Insurance due before this claim."
+        },
+        {
+          "scene": "adjustments",
+          "step": 13,
           "headline": "What the claim saves",
           "caption": "At 45%, the £5,000 loss saves £2,250 of Income Tax.",
-          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease. A £5,000 loss saves £2,250 at 45%.",
-          "startSeconds": 123,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-11-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-11.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 508,
-          "fullWidth": 1000,
-          "fullHeight": 1060
+          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease. A £5,000 loss saves £2,250 at 45%."
         },
         {
           "scene": "adjustments",
-          "step": 12,
+          "step": 14,
           "headline": "Class 4 as well",
           "caption": "At 2%, it saves £100 of Class 4 National Insurance.",
-          "instruction": "Enter the Class 4 National Insurance that the claim saves. A £5,000 loss saves £100 at 2%.",
-          "startSeconds": 133,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-12-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-12.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 420,
-          "fullWidth": 1000,
-          "fullHeight": 876
+          "instruction": "Enter the Class 4 National Insurance that the claim saves. A £5,000 loss saves £100 at 2%."
         },
         {
           "scene": "adjustments",
-          "step": 15,
+          "step": 17,
           "headline": "Check before you file",
           "caption": "Press Save tax liability adjustments to check them first.",
-          "instruction": "Choose Save tax liability adjustments. The check page opens.",
-          "startSeconds": 144,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-15-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-15.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 420,
-          "fullWidth": 1000,
-          "fullHeight": 876
-        },
-        {
-          "scene": "adjustments",
-          "step": 18,
-          "headline": "What the claim saves",
-          "caption": "What the claim saves, worked out from the earlier year. Nothing has gone to HMRC yet.",
-          "instruction": "Check each decrease. HMRC gets nothing until you file from this page.",
-          "startSeconds": 154,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-18-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 392,
-          "fullWidth": 1000,
-          "fullHeight": 816
-        },
-        {
-          "scene": "adjustments",
-          "step": 19,
-          "headline": "Confirm what it saves",
-          "caption": "Confirm that these are the amounts your claim saves.",
-          "instruction": "Tick the box to confirm what your claim saves for the year.",
-          "startSeconds": 164,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-19-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-19.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 392,
-          "fullWidth": 1000,
-          "fullHeight": 816
+          "instruction": "Choose Save tax liability adjustments. The check page opens."
         },
         {
           "scene": "adjustments",
           "step": 20,
-          "headline": "File the adjustments",
-          "caption": "File the adjustments.",
-          "instruction": "Choose File tax liability adjustments.",
-          "startSeconds": 171,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-20-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-20.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 398,
-          "fullWidth": 1000,
-          "fullHeight": 830
+          "headline": "What the claim saves",
+          "caption": "What the claim saves, worked out from the earlier year. Nothing has gone to HMRC yet.",
+          "instruction": "Check each decrease. HMRC gets nothing until you file from this page."
         },
         {
           "scene": "adjustments",
           "step": 21,
-          "headline": "Adjustment accepted",
-          "caption": "HMRC's sandbox accepts the adjustment.",
-          "instruction": "Read the result to check that the sandbox accepted the adjustment.",
-          "startSeconds": 175,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-21-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-21.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 500,
-          "fullWidth": 1000,
-          "fullHeight": 1040
+          "headline": "Confirm what it saves",
+          "caption": "Confirm that these are the amounts your claim saves.",
+          "instruction": "Tick the box to confirm what your claim saves for the year."
         },
         {
           "scene": "adjustments",
           "step": 22,
-          "headline": "The record as submitted",
-          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date.",
-          "startSeconds": 187,
-          "thumb": "videos/itsa-carry-back-adjustments/adjustments-22-thumb.webp",
-          "full": "videos/itsa-carry-back-adjustments/adjustments-22.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "File the adjustments",
+          "caption": "File the adjustments.",
+          "instruction": "Choose File tax liability adjustments."
+        },
+        {
+          "scene": "adjustments",
+          "step": 23,
+          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the adjustment.",
+          "instruction": "Read the result to check that the sandbox accepted the adjustment."
         },
         {
           "scene": "adjustments",
           "step": 24,
+          "headline": "The record as submitted",
+          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
+          "instruction": "Read the record for its reference, its status and the date."
+        },
+        {
+          "scene": "adjustments",
+          "step": 26,
           "headline": "Keep this copy",
           "caption": "Each decrease you claimed is on the record, ready to keep.",
-          "instruction": "Check each decrease in the record and keep your copy.",
-          "startSeconds": 199,
-          "full": "videos/itsa-carry-back-adjustments/adjustments-22.webp",
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check each decrease in the record and keep your copy."
         }
       ],
       "chapters": [
@@ -10250,7 +10176,8 @@
           "startSeconds": 63,
           "label": "What the claim saves"
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "itsa-in-year-estimate",

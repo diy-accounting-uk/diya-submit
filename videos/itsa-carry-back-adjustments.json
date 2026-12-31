@@ -67,10 +67,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -299,11 +296,25 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxLiabilityAdjustments.html",
-          "waitFor": "#itsaAdjustmentsLoadForm",
+          "waitFor": "p.hint[data-feature-status='sandbox']"
+        },
+        {
+          "action": "point",
+          "target": "#loadCriteriaForm > p.hint",
+          "dwellMs": 600,
           "caption": "This is the second half of a carry-back claim. The first half recorded a loss of £5,000.",
           "headline": "The second half",
           "keyWord": "second",
           "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard."
+        },
+        {
+          "action": "point",
+          "target": "p.hint[data-feature-status='sandbox']",
+          "dwellMs": 600,
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "keyWord": "sandbox",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "action": "callToAction"
