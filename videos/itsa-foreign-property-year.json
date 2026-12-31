@@ -443,8 +443,8 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Trigger the summary and read what HMRC calculated.",
-          "headline": "Trigger HMRC's summary",
+          "caption": "Ask for the summary and read what HMRC calculated.",
+          "headline": "Ask for HMRC's summary",
           "keyWord": "summary"
         },
         {

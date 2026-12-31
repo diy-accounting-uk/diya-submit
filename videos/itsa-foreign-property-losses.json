@@ -316,11 +316,12 @@
           "value": ""
         },
         {
-          "action": "caption",
-          "text": "Carry back is hidden here - it's not on offer for a property business.",
-          "holdMs": 1200,
+          "action": "point",
+          "target": "#saveBtn",
+          "caption": "This form has no Carry back section. A property business cannot carry a loss back.",
           "headline": "No carry-back for property",
           "keyWord": "No",
+          "dwellMs": 1200,
           "instruction": "Check that the form offers no carry-back box for a property business."
         },
         {

@@ -214,8 +214,8 @@
             "name": "Continue"
           },
           "caption": "HMRC's permission page says what Submit asks for.",
-          "headline": "HMRC's permission page",
-          "keyWord": "page",
+          "headline": "What Submit asks",
+          "keyWord": "asks",
           "instruction": "Read what Submit asks for, then choose Continue."
         },
         {
