@@ -164,8 +164,8 @@
           "action": "caption",
           "text": "In the portal, Cancel plan ends the subscription.",
           "holdMs": 2500,
-          "headline": "Cancel plan ends it",
-          "keyWord": "Cancel",
+          "headline": "Cancel it in the portal",
+          "keyWord": "portal",
           "instruction": "Choose Manage Subscription, then Cancel plan in Stripe's billing portal, to end it."
         },
         {

@@ -61,10 +61,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "HMRC Assist checks a VAT return before you send it.",
-          "headline": "Check your return first",
-          "keyWord": "Check"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -165,6 +162,21 @@
         {
           "action": "hold",
           "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "chapter": "What HMRC Assist does",
+      "still": true,
+      "walkthrough": false,
+      "steps": [
+        {
+          "action": "caption",
+          "text": "HMRC Assist checks a VAT return before you send it.",
+          "holdMs": 1200,
+          "headline": "Check your return first",
+          "keyWord": "Check"
         }
       ]
     },
@@ -292,7 +304,12 @@
           "action": "goto",
           "url": "/accounting/se.html",
           "note": "The simulator has no store of an account's DIYA-GL books, so the lines that say that it cannot be read are suppressed.",
-          "waitFor": "label[for='file-picker']",
+          "waitFor": "label[for='file-picker']"
+        },
+        {
+          "action": "point",
+          "target": "label[for='file-picker']",
+          "dwellMs": 500,
           "crop": ".empty-state",
           "caption": "In Accounting, open your DIYA-GL book: one business's sales, purchases and bank lines.",
           "headline": "Open your DIYA-GL book",
@@ -480,8 +497,8 @@
           "scrollTo": "#vatFillSourceLine",
           "target": "#hmrcAssistMessages",
           "crop": { "from": "#vatFillSourceDetail", "to": "#submitBtn" },
-          "caption": "The simulator of HMRC Assist answers with example messages about the figures.",
-          "headline": "Messages about the figures",
+          "caption": "The simulator of HMRC Assist answers with an example message about the figures.",
+          "headline": "A message about the figures",
           "keyWord": "figures",
           "dwellMs": 600,
           "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
@@ -508,7 +525,7 @@
           "action": "click",
           "target": "#submitBtn",
           "frame": { "step": 0 },
-          "caption": "The messages are advice. You decide whether to submit.",
+          "caption": "The message is advice. You decide whether to submit.",
           "headline": "You decide",
           "keyWord": "decide",
           "instruction": "Decide whether to act on the messages, then choose Submit VAT return."

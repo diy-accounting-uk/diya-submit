@@ -4011,7 +4011,7 @@
         {
           "scene": "cost",
           "headline": "What a filing costs",
-          "caption": "A VAT return uses 1 token. With too few tokens for a filing, its button is off and a link leads to Bundles.",
+          "caption": "A VAT return uses 1 token. If you had too few tokens, this button would be off, with a link to Bundles.",
           "instruction": "When you have too few tokens for a filing, follow the link under its button to Bundles to get more."
         }
       ],
@@ -9493,35 +9493,35 @@
         },
         {
           "scene": "book",
-          "step": 0,
+          "step": 1,
           "headline": "Open your DIYA-GL book",
           "caption": "In Accounting, open your DIYA-GL book: one business's sales, purchases and bank lines.",
           "instruction": "Go to Accounting and open your DIYA-GL book."
         },
         {
           "scene": "book",
-          "step": 3,
+          "step": 4,
           "headline": "Filing and downloads",
           "caption": "In the Tax and filing menu, choose Filing and downloads.",
           "instruction": "Choose Tax and filing, then Filing and downloads."
         },
         {
           "scene": "book",
-          "step": 5,
+          "step": 6,
           "headline": "File the VAT return",
           "caption": "File with DIY Accounting Submit: VAT return.",
           "instruction": "Under File from this book, choose File with DIY Accounting Submit: VAT return."
         },
         {
           "scene": "book",
-          "step": 7,
+          "step": 8,
           "headline": "Choose the period",
           "caption": "Enter the last day of the open period. The book works out what you pay: £216.",
           "instruction": "Enter the last day of the open period that HMRC listed on the VAT form."
         },
         {
           "scene": "book",
-          "step": 8,
+          "step": 9,
           "headline": "Open the form",
           "caption": "The VAT form opens with the figures from the book.",
           "instruction": "Choose Open the form. The VAT form opens in a new tab with the nine boxes filled."
@@ -9535,13 +9535,13 @@
         {
           "scene": "assist-check",
           "headline": "Check with HMRC Assist",
-          "caption": "Before you submit, ask HMRC Assist to check the return. The simulator of HMRC Assist answers with example messages about the figures.",
+          "caption": "Before you submit, ask HMRC Assist to check the return. The simulator of HMRC Assist answers with an example message about the figures.",
           "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
         },
         {
           "scene": "submit",
           "headline": "Submit the return",
-          "caption": "The messages are advice. You decide whether to submit.",
+          "caption": "The message is advice. You decide whether to submit.",
           "instruction": "Decide whether to act on the messages, then choose Submit VAT return."
         },
         {
