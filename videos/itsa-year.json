@@ -1141,10 +1141,10 @@
           "until": "#calculationResults",
           "label": "Calculating",
           "timeoutMs": 60000,
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "headline": "HMRC's disclaimer first",
-          "keyWord": "disclaimer",
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "caption": "This note stands before any figure.",
+          "headline": "A note before the figures",
+          "keyWord": "note",
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "action": "point",
@@ -1153,7 +1153,7 @@
           "headline": "Still an estimate",
           "keyWord": "estimate",
           "dwellMs": 700,
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "instruction": "Read the note: the figure is an estimate and can still change."
         },
         {
           "action": "point",
@@ -1218,10 +1218,10 @@
           "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The same disclaimer, over the same sample figures.",
+          "caption": "The same note, over the same sample figures.",
           "headline": "The same sample figures",
           "keyWord": "sample",
-          "instruction": "Read the disclaimer again."
+          "instruction": "Read the note again."
         },
         {
           "action": "scroll",

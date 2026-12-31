@@ -2736,16 +2736,16 @@
         {
           "scene": "tax-calculation",
           "step": 7,
-          "headline": "HMRC's disclaimer first",
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "headline": "A note before the figures",
+          "caption": "This note stands before any figure.",
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "scene": "tax-calculation",
           "step": 8,
           "headline": "Still an estimate",
           "caption": "It is an estimate, and it can still change.",
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "instruction": "Read the note: the figure is an estimate and can still change."
         },
         {
           "scene": "tax-calculation",
@@ -2772,8 +2772,8 @@
           "scene": "final-declaration",
           "step": 5,
           "headline": "The same sample figures",
-          "caption": "The same disclaimer, over the same sample figures.",
-          "instruction": "Read the disclaimer again."
+          "caption": "The same note, over the same sample figures.",
+          "instruction": "Read the note again."
         },
         {
           "scene": "final-declaration",
@@ -9762,22 +9762,22 @@
         {
           "scene": "in-year-estimate",
           "step": 11,
-          "headline": "HMRC's disclaimer first",
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "headline": "A note before the figures",
+          "caption": "This note stands before any figure.",
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "scene": "in-year-estimate",
           "step": 12,
           "headline": "Still an estimate",
           "caption": "It is an estimate, and it can still change.",
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "instruction": "Read the note: the figure is an estimate and can still change."
         },
         {
           "scene": "in-year-estimate",
           "step": 13,
           "headline": "What it owes so far",
-          "caption": "What the year owes so far goes here. This figure is HMRC's sample.",
+          "caption": "What the year owes so far goes here. The figures are HMRC's sample.",
           "instruction": "Read Total Income Tax and National Insurance due so far."
         },
         {
@@ -9790,9 +9790,9 @@
         {
           "scene": "in-year-estimate",
           "step": 16,
-          "headline": "What is due so far",
-          "caption": "What is due and how it is made up, as calculated so far.",
-          "instruction": "Read the amounts due and how they are made up in the record."
+          "headline": "Each amount on a line",
+          "caption": "HMRC gives each amount a line of its own.",
+          "instruction": "Read each amount in the record."
         }
       ],
       "awaitingRecording": true

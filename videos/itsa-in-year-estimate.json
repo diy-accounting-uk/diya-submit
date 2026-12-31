@@ -159,7 +159,7 @@
         {
           "action": "select",
           "target": "#taxYear",
-          "value": "2026-27"
+          "value": "2025-26"
         },
         {
           "action": "select",
@@ -202,11 +202,11 @@
           "action": "point",
           "target": "#calculationDisclaimer",
           "headlineBeside": true,
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "headline": "HMRC's disclaimer first",
-          "keyWord": "disclaimer",
+          "caption": "This note stands before any figure.",
+          "headline": "A note before the figures",
+          "keyWord": "note",
           "dwellMs": 700,
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "action": "point",
@@ -215,13 +215,13 @@
           "headline": "Still an estimate",
           "keyWord": "estimate",
           "dwellMs": 700,
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "instruction": "Read the note: the figure is an estimate and can still change."
         },
         {
           "action": "point",
           "target": "tr:has(#totalIncomeTaxAndNicsDue)",
           "headlineBeside": true,
-          "caption": "What the year owes so far goes here. This figure is HMRC's sample.",
+          "caption": "What the year owes so far goes here. The figures are HMRC's sample.",
           "headline": "What it owes so far",
           "keyWord": "owes",
           "dwellMs": 700,
@@ -245,11 +245,11 @@
           "action": "point",
           "scrollTo": "#calculationCopy .customer-copy-section",
           "target": "#calculationCopy .customer-copy-section",
-          "caption": "What is due and how it is made up, as calculated so far.",
-          "headline": "What is due so far",
-          "keyWord": "due",
+          "caption": "HMRC gives each amount a line of its own.",
+          "headline": "Each amount on a line",
+          "keyWord": "amount",
           "dwellMs": 600,
-          "instruction": "Read the amounts due and how they are made up in the record."
+          "instruction": "Read each amount in the record."
         },
         {
           "action": "hold",
