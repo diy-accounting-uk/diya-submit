@@ -877,13 +877,13 @@ export function lossesCopyHtml({ kind, nino, businessId, taxYear, savedAt, corre
 
 /**
  * The customer copy of a tax liability adjustments save: the amounts by which a carry-back
- * claim decreases the earlier year's liability, the year and the date HMRC accepted them.
+ * claim decreases the liability of the year of the loss, the year and the date HMRC accepted them.
  * HMRC answers the save with no body and no id of its own, so the tax year is the reference
  * and HMRC's correlation ID, when it sent one, is the last reference line.
  *
  * @param {object} input
  * @param {string} [input.nino]
- * @param {string} [input.taxYear] - the earlier year the claim decreases, e.g. "2025-26"
+ * @param {string} [input.taxYear] - the year of the loss, whose tax the claim decreases, e.g. "2026-27"
  * @param {string} [input.savedAt] - ISO timestamp of the save
  * @param {string|null} [input.correlationId] - HMRC's X-CorrelationId for the save
  * @param {object} [input.carryBackLossesDecrease] - empty when the claim saves nothing, for which HMRC deletes what it held
@@ -925,7 +925,7 @@ export function adjustmentsCopyHtml({ nino, taxYear, savedAt, correlationId, car
             )
           : siteText(
               "itsa.record-explain-carry-back",
-              "These are the amounts by which your carry-back claim decreases the tax due for this earlier year. A figure you left at 0 was not sent, so it does not appear.",
+              "These are the amounts that your carry-back claim saves. They are worked out from an earlier year's tax, and HMRC takes them off your tax for this year, the year of the loss. A figure you left at 0 was not sent, so it does not appear.",
             ),
         recordHtml: recordHead + body,
       },

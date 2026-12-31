@@ -422,6 +422,7 @@ test.describe("ITSA tax liability adjustments saved as a record", () => {
         "Tax liability adjustments",
         "Tax year 2025-26",
         "Income tax decreased",
+        "HMRC takes them off your tax for this year, the year of the loss.",
         "National Insurance number AB\u00a012\u00a034\u00a056\u00a0C",
       ]) {
         expect(text).toContain(fragment);

@@ -28,7 +28,7 @@
     <header>
       <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
       <h1>Tax liability adjustments</h1>
-      <p class="subtitle">Tell HMRC what a carry-back claim saves, so this year's liability is credited</p>
+      <p class="subtitle">Tell HMRC what a carry-back claim saves, to take off your tax for the year of the loss</p>
     </header>
 
     <main id="mainContent">
@@ -47,7 +47,7 @@
         class="form-container"
         data-requires-sign-in
         data-sign-in-title="Sign in to adjust your tax liability"
-        data-sign-in-text="Sign in to tell HMRC what a carry-back claim saves, so this year's liability is credited."
+        data-sign-in-text="Sign in to tell HMRC what a carry-back claim saves, to take off your tax for the year of the loss."
       >
         <h2>Load a year's tax liability adjustments</h2>
         <p class="hint">
@@ -75,8 +75,10 @@
           </div>
 
           <div class="form-group">
-            <label for="taxYear">Tax year the claim decreases</label>
-            <p id="taxYear-hint" class="hint">The earlier tax year the carry-back claim reduces the liability for.</p>
+            <label for="taxYear">Tax year of the loss</label>
+            <p id="taxYear-hint" class="hint">
+              The tax year that you made the loss in. HMRC takes what the claim saves off your tax for this year.
+            </p>
             <select id="taxYear" name="taxYear" required aria-describedby="taxYear-hint"></select>
           </div>
 
@@ -90,7 +92,9 @@
             </select>
             <div class="form-group">
               <label for="calculationTestScenario">Calculation test scenario (Developer/Sandbox only)</label>
-              <p id="calculationTestScenario-hint" class="hint">The HMRC sandbox example used for that year's calculated liability</p>
+              <p id="calculationTestScenario-hint" class="hint">
+                The HMRC sandbox example used for the earlier year's calculated liability
+              </p>
               <select
                 id="calculationTestScenario"
                 name="calculationTestScenario"
@@ -122,12 +126,13 @@
 
       <!-- Edit form, shown once adjustments have been loaded (or for a first-time entry) -->
       <div id="adjustmentsEditForm" class="form-container" style="display: none">
-        <h2>What HMRC calculated for that year</h2>
+        <h2>What HMRC calculated for the year before the loss</h2>
+        <p id="earlierYear" class="hint"></p>
         <p class="hint">
           Retrieved fresh from HMRC's own calculation, so the figure in front of you while you enter the decrease is theirs, not ours. We
           add nothing to it and subtract nothing from it.
         </p>
-        <button type="button" id="showEarlierYearBtn" class="secondary-button">Show that year's calculated liability</button>
+        <button type="button" id="showEarlierYearBtn" class="secondary-button">Show the earlier year's calculated liability</button>
         <dl>
           <dt>Total Income Tax and National Insurance due, before this claim</dt>
           <dd id="earlierYearFigure">Not yet retrieved</dd>
@@ -135,8 +140,8 @@
 
         <h2>What the carry-back claim saves</h2>
         <p class="hint">
-          The amount by which the carry-back claim decreases this year's liability, from your own or your accountant's computation. Leave a
-          field at 0 if it does not apply.
+          Work out the earlier year's tax without the loss, and again with it. The difference is what the claim saves, and HMRC takes it off
+          your tax for the year of the loss. Leave a field at 0 if it does not apply.
         </p>
         <div class="form-group">
           <label for="incomeTax">Income Tax decrease</label>

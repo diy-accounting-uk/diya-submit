@@ -113,9 +113,18 @@ function openEditForm({ nino, taxYear }, held) {
   if (!held) showStatus(siteText("itsa-tla.none-held", "HMRC has no tax liability adjustments on file yet for this tax year."), "info");
 }
 
+/** The tax year before a tax year such as "2026-27". */
+function taxYearBefore(taxYear) {
+  const startYear = Number(taxYear.slice(0, 4)) - 1;
+  return `${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
+}
+
 function showFigures({ nino, taxYear }, figures) {
   loadedNino = nino;
   loadedTaxYear = taxYear;
+  document.getElementById("earlierYear").textContent = siteText("itsa-tla.earlier-year", "Tax year {year}.", {
+    year: taxYearBefore(taxYear),
+  });
   populateEditForm(figures);
   document.getElementById("loadCriteriaForm").style.display = "none";
   document.getElementById("adjustmentsEditForm").style.display = "block";
@@ -171,12 +180,12 @@ function answersInForm() {
   return siteText("itsa-tla.failure-answers-form", "Your figures are still in the form.");
 }
 
-// Retrieves HMRC's own calculation for the year the claim decreases, so the customer has
-// HMRC's figure in front of them while they enter the decrease. Nothing here is
+// Retrieves HMRC's own calculation for the year before the loss, which the decrease is worked out
+// from, so the customer has HMRC's figure in front of them while they enter the decrease. Nothing here is
 // subtracted or computed - the page shows the figure and the customer enters their own.
 async function showEarlierYearFigure() {
   const nino = loadedNino;
-  const taxYear = loadedTaxYear;
+  const taxYear = taxYearBefore(loadedTaxYear);
   const hmrcGrantId = window.hmrcScopeCheck.storedGrantId();
   const calculationTestScenario = document.getElementById("calculationTestScenario").value || null;
   const button = document.getElementById("showEarlierYearBtn");

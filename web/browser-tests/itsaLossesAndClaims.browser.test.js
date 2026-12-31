@@ -282,7 +282,7 @@ test.describe("ITSA year-end forms - field notes, stages and the failure panel",
 
     const note = page.locator("#class4-hint");
     await expect(note).toHaveText(
-      "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total. HMRC's description of this field.",
+      "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss. HMRC's description of this field.",
     );
     await expect(note.locator("a")).toHaveAttribute(
       "href",

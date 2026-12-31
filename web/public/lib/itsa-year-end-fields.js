@@ -26,7 +26,7 @@ function taxLiabilityAdjustmentsFields() {
       termSource: TAX_LIABILITY_ADJUSTMENTS_API,
       hint: siteText(
         "itsa-tla.income-tax-note",
-        "The decrease in Income Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total.",
+        "The decrease in Income Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss.",
       ),
     },
     {
@@ -34,7 +34,7 @@ function taxLiabilityAdjustmentsFields() {
       termSource: TAX_LIABILITY_ADJUSTMENTS_API,
       hint: siteText(
         "itsa-tla.class4-note",
-        "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total.",
+        "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss.",
       ),
     },
     {
@@ -42,7 +42,7 @@ function taxLiabilityAdjustmentsFields() {
       termSource: TAX_LIABILITY_ADJUSTMENTS_API,
       hint: siteText(
         "itsa-tla.capital-gains-tax-note",
-        "The decrease in Capital Gains Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total.",
+        "The decrease in Capital Gains Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss.",
       ),
     },
   ];

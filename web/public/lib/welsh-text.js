@@ -4667,18 +4667,19 @@ window.WELSH_TEXT = {
   "itsa-reliefs.service-save-state-benefit-amounts": "Methwyd â chadw symiau budd-dal y wladwriaeth.",
   "itsa-se-amend.current-total-none": "Nid oes gan CThEF gyfanswm ar ffeil eto ar gyfer y flwyddyn dreth hon.",
   "itsa-tla.capital-gains-tax-note":
-    "Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.",
+    "Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.check-deletes":
     "Mae gan CThEF ostyngiad drwy gario’n ôl ar gyfer y flwyddyn dreth hon. Pan fyddwch yn ffeilio, bydd CThEF yn ei ddileu, ac ni fydd gan y flwyddyn yr un.",
   "itsa-tla.class4-note":
-    "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.",
+    "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
+  "itsa-tla.earlier-year": "Blwyddyn dreth {year}.",
   "itsa-tla.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
   "itsa-tla.failure-figure-not-calculated": "Nid yw CThEF wedi cyfrifo ffigur y flwyddyn honno.",
   "itsa-tla.failure-not-deleted": "Mae’r addasiadau i’r rhwymedigaeth dreth gan CThEF o hyd.",
   "itsa-tla.failure-not-sent": "Nid yw CThEF wedi cael yr addasiadau i’r rhwymedigaeth dreth.",
   "itsa-tla.figure-failed": "Nid oedd modd adalw cyfrifiad CThEF ar gyfer y flwyddyn honno.",
   "itsa-tla.income-tax-note":
-    "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.",
+    "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.load-failed": "Methwyd â llwytho’r addasiadau i’r rhwymedigaeth dreth: {reason}",
   "itsa-tla.loading": "Wrthi’n llwytho’r addasiadau i’r rhwymedigaeth dreth...",
   "itsa-tla.narrate-asking-figure": "Wrthi’n gofyn i CThEF am gyfrifiad y flwyddyn honno...",
@@ -5232,7 +5233,7 @@ window.WELSH_TEXT = {
   "itsa.record-explain-businesses":
     "Mae un tabl ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.",
   "itsa.record-explain-carry-back":
-    "Dyma’r symiau y mae’ch hawliad i gario’n ôl yn gostwng y dreth sy’n ddyledus ar gyfer y flwyddyn gynharach hon. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
+    "Dyma’r symiau y mae’ch hawliad i gario’n ôl yn eu harbed. Cânt eu cyfrifo o dreth blwyddyn gynharach, ac mae CThEF yn eu tynnu oddi ar eich treth ar gyfer y flwyddyn hon, sef blwyddyn y golled. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-carry-back-deleted":
     "Nid yw’ch hawliad i gario’n ôl yn arbed dim ar gyfer y flwyddyn hon, felly nid oes gan CThEF ostyngiad ar ei chyfer.",
   "itsa.record-explain-claims":

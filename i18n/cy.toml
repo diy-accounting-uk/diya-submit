@@ -6852,8 +6852,8 @@ hash = "a36e6d26313d"
 cy = '''Gostyngiad drwy gario’n ôl'''
 
 [strings."itsa.record-explain-carry-back"]
-hash = "4c9bc0d9c2d0"
-cy = '''Dyma’r symiau y mae’ch hawliad i gario’n ôl yn gostwng y dreth sy’n ddyledus ar gyfer y flwyddyn gynharach hon. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.'''
+hash = "9a05334e4cf0"
+cy = '''Dyma’r symiau y mae’ch hawliad i gario’n ôl yn eu harbed. Cânt eu cyfrifo o dreth blwyddyn gynharach, ac mae CThEF yn eu tynnu oddi ar eich treth ar gyfer y flwyddyn hon, sef blwyddyn y golled. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.'''
 
 [strings."itsa.se-disallowable-part"]
 hash = "16a03792dae3"
@@ -10103,9 +10103,9 @@ cy = '''Addasiadau i’r rhwymedigaeth dreth - DIY Accounting Submit'''
 hash = "eecfd326b2e3"
 cy = '''Addasiadau i’r rhwymedigaeth dreth'''
 
-[strings."itsa-tla.tell-hmrc-what-a-carry-back-ee4643"]
-hash = "ee46437e49aa"
-cy = '''Dweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, fel bod rhwymedigaeth y flwyddyn hon yn cael ei chredydu'''
+[strings."itsa-tla.tell-hmrc-what-a-carry-back-19e313"]
+hash = "19e313721b5a"
+cy = '''Dweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, i’w dynnu oddi ar eich treth ar gyfer blwyddyn y golled'''
 
 [strings."itsa-tla.synthetic-mode-calls-go-to-hmrc-efa44d"]
 hash = "efa44dee9611"
@@ -10127,13 +10127,13 @@ cy = '''Rhif Yswiriant Gwladol'''
 hash = "795a8f3f3fdd"
 cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 12 34 56 C. Mae i’w weld ar eich cerdyn Yswiriant Gwladol, eich slip cyflog neu’ch P60.'''
 
-[strings."itsa-tla.tax-year-the-claim-decreases-77c578"]
-hash = "77c5782cff9b"
-cy = '''Y flwyddyn dreth y mae’r hawliad yn ei gostwng'''
+[strings."itsa-tla.tax-year-of-the-loss-299d5f"]
+hash = "299d5f752b06"
+cy = '''Blwyddyn dreth y golled'''
 
-[strings."itsa-tla.the-earlier-tax-year-the-carry-f493d8"]
-hash = "f493d8669626"
-cy = '''Y flwyddyn dreth gynharach y mae’r hawliad i gario’n ôl yn gostwng y rhwymedigaeth ar ei chyfer.'''
+[strings."itsa-tla.the-tax-year-that-you-made-c80c67"]
+hash = "c80c670d5d24"
+cy = '''Y flwyddyn dreth y gwnaethoch y golled ynddi. Mae CThEF yn tynnu’r hyn y mae’r hawliad yn ei arbed oddi ar eich treth ar gyfer y flwyddyn hon.'''
 
 [strings."itsa-tla.test-scenario-developer-sandbox-only-966c72"]
 hash = "966c7252e138"
@@ -10147,9 +10147,9 @@ cy = '''Profi senarios gwahanol yn amgylchedd prawf (sandbox) CThEF wrth lwytho 
 hash = "851bbb03ae4e"
 cy = '''Senario prawf y cyfrifiad (Datblygwr/amgylchedd prawf yn unig)'''
 
-[strings."itsa-tla.the-hmrc-sandbox-example-used-for-1713bc"]
-hash = "1713bc70e709"
-cy = '''Yr enghraifft o amgylchedd prawf (sandbox) CThEF a ddefnyddir ar gyfer rhwymedigaeth gyfrifedig y flwyddyn honno'''
+[strings."itsa-tla.the-hmrc-sandbox-example-used-for-601b47"]
+hash = "601b473797e6"
+cy = '''Yr enghraifft o amgylchedd prawf (sandbox) CThEF a ddefnyddir ar gyfer rhwymedigaeth gyfrifedig y flwyddyn gynharach'''
 
 [strings."itsa-tla.suspend-temporal-validations-sandbox-tax-year-a827ba"]
 hash = "a827ba00a602"
@@ -10163,17 +10163,17 @@ cy = '''Dilysu’r penawdau atal twyll'''
 hash = "d9f4cd5a1ec6"
 cy = '''Llwytho’r addasiadau i’r rhwymedigaeth dreth'''
 
-[strings."itsa-tla.what-hmrc-calculated-for-that-year-f6e996"]
-hash = "f6e9968bf7b7"
-cy = '''Beth a gyfrifodd CThEF ar gyfer y flwyddyn honno'''
+[strings."itsa-tla.what-hmrc-calculated-for-the-year-ef3f8e"]
+hash = "ef3f8eebe221"
+cy = '''Beth a gyfrifodd CThEF ar gyfer y flwyddyn cyn y golled'''
 
 [strings."itsa-tla.retrieved-fresh-from-hmrc-s-own-696264"]
 hash = "696264070baa"
 cy = '''Wedi’i adalw o’r newydd o gyfrifiad CThEF ei hun, felly’r ffigur o’ch blaen wrth i chi nodi’r gostyngiad yw ffigur CThEF, nid ein ffigur ni. Nid ydym yn ychwanegu dim ato nac yn tynnu dim ohono.'''
 
-[strings."itsa-tla.show-that-year-s-calculated-liability-02b7de"]
-hash = "02b7de115412"
-cy = '''Dangos rhwymedigaeth gyfrifedig y flwyddyn honno'''
+[strings."itsa-tla.show-the-earlier-year-s-calculated-cc3108"]
+hash = "cc31085eb17b"
+cy = '''Dangos rhwymedigaeth gyfrifedig y flwyddyn gynharach'''
 
 [strings."itsa-tla.total-income-tax-and-national-insurance-6eb3e9"]
 hash = "6eb3e92ca245"
@@ -10187,9 +10187,9 @@ cy = '''Heb ei adalw eto'''
 hash = "21365111889c"
 cy = '''Beth mae’r hawliad i gario’n ôl yn ei arbed'''
 
-[strings."itsa-tla.the-amount-by-which-the-carry-42cc5c"]
-hash = "42cc5c0b3eaf"
-cy = '''Y swm y mae’r hawliad i gario’n ôl yn gostwng rhwymedigaeth y flwyddyn hon, o’ch cyfrifiad chi neu gyfrifiad eich cyfrifydd. Gadewch faes ar 0 os nad yw’n berthnasol.'''
+[strings."itsa-tla.work-out-the-earlier-year-s-7e166a"]
+hash = "7e166a1dcaa6"
+cy = '''Cyfrifwch dreth y flwyddyn gynharach heb y golled, ac eto gyda hi. Y gwahaniaeth yw’r hyn y mae’r hawliad yn ei arbed, ac mae CThEF yn ei dynnu oddi ar eich treth ar gyfer blwyddyn y golled. Gadewch faes ar 0 os nad yw’n berthnasol.'''
 
 [strings."itsa-tla.income-tax-decrease-3afe4b"]
 hash = "3afe4bcd329d"
@@ -10219,9 +10219,9 @@ cy = '''Llwytho un arall'''
 hash = "460f653faae2"
 cy = '''Mewngofnodwch i addasu’ch rhwymedigaeth dreth'''
 
-[strings."itsa-tla.sign-in-to-tell-hmrc-what-d5ed73"]
-hash = "d5ed73ddc0bb"
-cy = '''Mewngofnodwch i ddweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, fel bod rhwymedigaeth y flwyddyn hon yn cael ei chredydu.'''
+[strings."itsa-tla.sign-in-to-tell-hmrc-what-0b81c2"]
+hash = "0b81c2b48400"
+cy = '''Mewngofnodwch i ddweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, i’w dynnu oddi ar eich treth ar gyfer blwyddyn y golled.'''
 
 [strings."itsa-losses.title"]
 hash = "8154ae89e732"
@@ -30245,16 +30245,16 @@ hash = "bbae1a3922a4"
 cy = '''Disgrifiad CThEF o’r maes hwn'''
 
 [strings."itsa-tla.income-tax-note"]
-hash = "c0ba728d32da"
-cy = '''Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.'''
+hash = "94a5ef0c1ce7"
+cy = '''Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.'''
 
 [strings."itsa-tla.class4-note"]
-hash = "1600c8afb931"
-cy = '''Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.'''
+hash = "87b44e492a07"
+cy = '''Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.'''
 
 [strings."itsa-tla.capital-gains-tax-note"]
-hash = "ec05868d9817"
-cy = '''Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.'''
+hash = "bb4ad44d3120"
+cy = '''Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.'''
 
 [strings."itsa-losses.brought-forward-note"]
 hash = "2f9d26f6eabe"
@@ -42212,3 +42212,7 @@ cy = '''{year}: {bookAmount} yw asedau net y llyfr a {fileAmount} yw rhai’r ff
 [strings."spreadsheets.generate.generate-company-no-donation"]
 hash = "3afd718fb202"
 cy = '''Cynhyrchu taenlenni {package}'''
+
+[strings."itsa-tla.earlier-year"]
+hash = "2aa3934d6e06"
+cy = '''Blwyddyn dreth {year}.'''
