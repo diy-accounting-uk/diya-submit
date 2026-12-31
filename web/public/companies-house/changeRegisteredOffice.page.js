@@ -101,6 +101,12 @@ async function handleCompanySubmit(event) {
   }
 }
 
+function showReview() {
+  document.getElementById("reviewCompanyNumber").textContent = filing.companyNumber;
+  renderAddressList(document.getElementById("reviewAddress"), filing);
+  showView("reviewView");
+}
+
 function handleFormSubmit(event) {
   event.preventDefault();
   if (!window.formErrors.requireFormFields(event.currentTarget)) return;
@@ -123,10 +129,8 @@ function handleFormSubmit(event) {
     acceptAppropriateOfficeAddressStatement: true,
   };
 
-  document.getElementById("reviewCompanyNumber").textContent = filing.companyNumber;
-  renderAddressList(document.getElementById("reviewAddress"), filing);
   hideStatus();
-  showView("reviewView");
+  showReview();
 }
 
 function newAddressFromFiling() {
@@ -406,6 +410,7 @@ function resumePendingFilingIfReady() {
   const scope = window.companiesHouseScope(filing.companyNumber, RESOURCE);
   if (window.hasUsableCompaniesHouseToken(scope)) {
     sessionStorage.removeItem("currentActivity");
+    showReview();
     runFilingSequence();
   }
 }

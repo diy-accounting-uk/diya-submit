@@ -883,8 +883,21 @@ async function doCompaniesHouseAuthorise(page, step, ctx) {
     );
   }
   const credentials = steps.resolveCompaniesHouseSignInCredentials(ctx.values.companiesHouseAuthCode, process.env.DIY_SUBMIT_ENV_FILEPATH);
-  if (ctx.readBeforeLeaving) await ctx.readBeforeLeaving();
-  await steps.authoriseWithCompaniesHouse(capturePage, credentials, ctx.stepScreenshotDir);
+  let hasAskedForCompanyAuthCode = false;
+  await steps.authoriseWithCompaniesHouse(capturePage, credentials, ctx.stepScreenshotDir, {
+    waiting: ctx.waitPhase,
+    onCompanyAuthCodePage: async () => {
+      hasAskedForCompanyAuthCode = true;
+      if (ctx.readBeforeLeaving) await ctx.readBeforeLeaving();
+    },
+  });
+  if (step.caption && !hasAskedForCompanyAuthCode) {
+    throw new SceneStepError(
+      `scene "${ctx.sceneId}" step ${ctx.stepIndex} (companiesHouseAuthorise): Companies House never asked for the company's authentication code, ` +
+        "so the caption that is spoken on that page was not spoken",
+      { sceneId: ctx.sceneId, stepIndex: ctx.stepIndex, target: null },
+    );
+  }
   return { waitMs: Date.now() - start, rect: null };
 }
 

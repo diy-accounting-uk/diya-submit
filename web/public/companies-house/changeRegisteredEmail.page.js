@@ -72,6 +72,9 @@ async function checkEligibilityAndProceed() {
   showLoading();
   hideStatus();
   try {
+    window.narrateStage(
+      window.siteText("ch.email.narrate-eligibility", "Asking Companies House about company {number}...", { number: filing.companyNumber }),
+    );
     const eligibility = await window.getRegisteredEmailEligibility(filing.companyNumber);
     if (eligibility.eligibilityStatusCode !== "COMPANY_VALID_FOR_SERVICE") {
       const message =
@@ -120,6 +123,12 @@ async function handleCompanySubmit(event) {
   await checkEligibilityAndProceed();
 }
 
+function showReview() {
+  document.getElementById("reviewCompanyNumber").textContent = filing.companyNumber;
+  document.getElementById("reviewEmailAddress").textContent = filing.registeredEmailAddress;
+  showView("reviewView");
+}
+
 function handleFormSubmit(event) {
   event.preventDefault();
   const emailInput = document.getElementById("registeredEmailAddress");
@@ -149,10 +158,8 @@ function handleFormSubmit(event) {
     acceptAppropriateEmailAddressStatement: true,
   };
 
-  document.getElementById("reviewCompanyNumber").textContent = filing.companyNumber;
-  document.getElementById("reviewEmailAddress").textContent = filing.registeredEmailAddress;
   hideStatus();
-  showView("reviewView");
+  showReview();
 }
 
 // Each poll reads the transaction from Companies House's filing API, so polls are two seconds apart.
@@ -428,8 +435,11 @@ async function resumePendingFilingIfReady() {
   sessionStorage.removeItem("currentActivity");
 
   if (filing.registeredEmailAddress) {
+    showReview();
     runFilingSequence();
   } else {
+    document.getElementById("companyNumber").value = filing.companyNumber;
+    document.getElementById("companyView").style.display = "none";
     await checkEligibilityAndProceed();
   }
 }

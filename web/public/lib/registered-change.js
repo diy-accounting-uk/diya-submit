@@ -41,7 +41,7 @@ function officeFields() {
       termSource: companiesActSection(86),
       hint: siteText(
         "ch.office.statement-hint",
-        "The notice of the change must include this statement. Post delivered to the address must reach someone acting for the company, and its delivery must be capable of being recorded.",
+        "The notice of the change must include this statement. Post delivered to the address would be expected to come to the attention of a person acting for the company, and its delivery can be recorded by an acknowledgement.",
       ),
     },
   ];
@@ -67,7 +67,7 @@ function emailFields() {
       termSource: companiesActSection("88A"),
       hint: siteText(
         "ch.email.statement-hint",
-        "The notice of the change must include this statement. Emails Companies House sends to the address must reach someone acting for the company.",
+        "The notice of the change must include this statement. Emails Companies House sends to the address would be expected to come to the attention of a person acting for the company.",
       ),
     },
   ];

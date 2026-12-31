@@ -11,6 +11,7 @@ import { describe, test, expect, vi } from "vitest";
 import { EventEmitter } from "node:events";
 
 vi.mock("../../../scripts/lib/video/overlay.js", () => ({
+  timerArm: vi.fn().mockResolvedValue(undefined),
   timerStart: vi.fn().mockResolvedValue(undefined),
   timerSetCompressing: vi.fn().mockResolvedValue(undefined),
   timerStop: vi.fn().mockResolvedValue(undefined),
@@ -61,7 +62,8 @@ describe("createWaitPhase", () => {
     const wp = createWaitPhase(page, { action: "click", caption: "Look up the company." }, pacing, null, true);
     await wp.run(() => wait(pacing.timerThresholdMs * 3));
     expect(wp.shown).toBe(true);
-    expect(overlay.timerStart).toHaveBeenCalledTimes(1);
+    expect(overlay.timerArm).toHaveBeenCalledTimes(1);
+    expect(overlay.timerStart).not.toHaveBeenCalled();
     expect(overlay.timerStop).toHaveBeenCalledTimes(1);
   });
 
@@ -88,14 +90,26 @@ describe("createWaitPhase", () => {
     vi.clearAllMocks();
     const wp = createWaitPhase(page, { action: "await", label: "Loading activities" }, pacing, null, true);
     await wp.run(() => wait(pacing.timerThresholdMs * 3));
-    expect(overlay.timerStart).toHaveBeenCalledWith(page, "Loading activities", pacing.timerFullScaleMs);
+    expect(overlay.timerArm).toHaveBeenCalledWith(
+      page,
+      "Loading activities",
+      pacing.timerFullScaleMs,
+      pacing.timerThresholdMs,
+      pacing.waitCompressionAfterMs,
+    );
   });
 
   test("a step with no label shows its caption on the pill", async () => {
     vi.clearAllMocks();
     const wp = createWaitPhase(page, { action: "click", caption: "Look up the company." }, pacing, null, true);
     await wp.run(() => wait(pacing.timerThresholdMs * 3));
-    expect(overlay.timerStart).toHaveBeenCalledWith(page, "Look up the company.", pacing.timerFullScaleMs);
+    expect(overlay.timerArm).toHaveBeenCalledWith(
+      page,
+      "Look up the company.",
+      pacing.timerFullScaleMs,
+      pacing.timerThresholdMs,
+      pacing.waitCompressionAfterMs,
+    );
   });
 
   test("a step with neither label nor caption shows no pill, and its long wait is still compressed", async () => {
@@ -118,8 +132,35 @@ describe("createWaitPhase", () => {
       page.emit("load"); // the wait phase's own same-URL reload finishing
       await wait(5);
     });
-    // Once for the threshold firing, once more for the reload's load event.
-    expect(overlay.timerStart).toHaveBeenCalledTimes(2);
+    expect(overlay.timerStart).toHaveBeenCalledTimes(1);
+  });
+
+  test("the page is armed before the wrapped call starts, because a posted form answers no call until the next page", async () => {
+    vi.clearAllMocks();
+    const wp = createWaitPhase(page, { action: "click", label: "Waiting" }, pacing, null, true);
+    await wp.run(async () => expect(overlay.timerArm).toHaveBeenCalledTimes(1));
+  });
+
+  test("a page that opens before the threshold gets the pill when the threshold comes", async () => {
+    vi.clearAllMocks();
+    const wp = createWaitPhase(page, { action: "click", label: "Waiting" }, pacing, null, true);
+    await wp.run(async () => {
+      page.emit("framenavigated", { parentFrame: () => null });
+      await wait(pacing.timerThresholdMs * 2);
+    });
+    expect(overlay.timerStart).toHaveBeenCalledTimes(1);
+  });
+
+  test("a short wait after a long one of the same step shows no pill on the page it opens", async () => {
+    vi.clearAllMocks();
+    const wp = createWaitPhase(page, { action: "companiesHouseAuthorise", label: "Waiting" }, pacing, null, true);
+    await wp.run(() => wait(pacing.timerThresholdMs * 3));
+    await wp.run(async () => {
+      page.emit("load");
+      await wait(5);
+    });
+    expect(wp.shown).toBe(true);
+    expect(overlay.timerStart).not.toHaveBeenCalled();
   });
 
   test("a load event before the threshold does not arm the pill early", async () => {

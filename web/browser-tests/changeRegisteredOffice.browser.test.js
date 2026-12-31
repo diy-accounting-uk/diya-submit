@@ -160,6 +160,29 @@ test.describe("Change Registered Office Address page", () => {
     await delay(200);
   }
 
+  test("back from the Companies House sign-in, the page shows the address it is filing while Companies House answers", async ({ page }) => {
+    await setupRoutes(page);
+    await page.addInitScript(
+      (filing) => {
+        sessionStorage.setItem("companiesHousePendingFiling", JSON.stringify(filing));
+        const close = window.closeCompaniesHouseTransaction;
+        window.closeCompaniesHouseTransaction = () => new Promise((resolve) => (window.answerClose = () => resolve(close())));
+      },
+      { companyNumber: TEIFI.number, referenceEtag: "test-etag-1", ...NEW_ADDRESS, acceptAppropriateOfficeAddressStatement: true },
+    );
+    await loadPage(page);
+
+    await expect(page.locator("#companyView")).toBeHidden();
+    await expect(page.locator("#reviewCompanyNumber")).toHaveText(TEIFI.number);
+    await expect(page.locator("#reviewAddress")).toContainText("Bedford Road");
+    await expect(page.locator("#submitFilingBtn")).toBeDisabled();
+    expect(await page.evaluate(() => window.__statusMessages.at(-1).message)).toBe("Sending the change to Companies House...");
+
+    await page.evaluate(() => window.answerClose());
+    await expect(page.locator("#resultView")).toBeVisible();
+    await expect(page.locator("#reviewView")).toBeHidden();
+  });
+
   async function lookUpCompany(page, companyNumber = TEIFI.number) {
     await page.fill("#companyNumber", companyNumber);
     await page.click("#companyLookupBtn");

@@ -642,6 +642,19 @@
   let timerRaf = null;
   let timerStartedAt = 0;
   let timerFullScaleMs = 5000;
+  let timerArmed = [];
+
+  function timerDisarm() {
+    timerArmed.forEach(clearTimeout);
+    timerArmed = [];
+  }
+
+  // The page keeps the time to its own pill: once a form is posted, no call from the recorder is
+  // answered until the next page comes, and the page on show stands still for that whole wait.
+  function timerArm(label, fullScaleMs, showAfterMs, fastAfterMs) {
+    timerDisarm();
+    timerArmed = [setTimeout(() => timerStart(label, fullScaleMs), showAfterMs), setTimeout(() => timerSetCompressing(true), fastAfterMs)];
+  }
 
   // A pointer beside the headline would put the pill over its words; the pill then stands right of it.
   function keepTimerOffHeadline() {
@@ -656,6 +669,7 @@
   function timerStart(label, fullScaleMs) {
     ensureDom();
     if (!root) return log("timerStart-skipped-not-ready", { label });
+    if (timerRaf) cancelAnimationFrame(timerRaf);
     timerFullScaleMs = fullScaleMs || 5000;
     timerStartedAt = performance.now();
     timerLabelEl.textContent = label || "";
@@ -687,7 +701,10 @@
   async function timerStop() {
     ensureDom();
     if (!root) return log("timerStop-skipped-not-ready", {});
-    if (timerRaf) cancelAnimationFrame(timerRaf);
+    timerDisarm();
+    if (!timerRaf) return;
+    cancelAnimationFrame(timerRaf);
+    timerRaf = null;
     timerBarEl.style.background = SUCCESS;
     log("timerStop", {});
     await new Promise((r) => setTimeout(r, 400));
@@ -848,6 +865,7 @@
     picture,
     endCard,
     chapter,
+    timerArm,
     timerStart,
     timerSetCompressing,
     timerStop,

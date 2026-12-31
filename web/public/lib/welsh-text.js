@@ -2481,6 +2481,7 @@ window.WELSH_TEXT = {
   "ch.email.eligibility-failed": "Methwyd â gwirio a yw’r cwmni’n gymwys i newid ei gyfeiriad e-bost cofrestredig.",
   "ch.email.enter-address": "Rhowch y cyfeiriad e-bost cofrestredig newydd",
   "ch.email.format": "Rhowch gyfeiriad e-bost yn y fformat enw@example.com",
+  "ch.email.narrate-eligibility": "Yn holi Tŷ’r Cwmnïau am gwmni {number}...",
   "ch.email.new-address-hint": "Daw’r newid i rym pan fydd Tŷ’r Cwmnïau yn ei gofrestru.",
   "ch.email.new-address-label": "Cyfeiriad e-bost cofrestredig newydd",
   "ch.email.no-address-yet":
@@ -2494,7 +2495,7 @@ window.WELSH_TEXT = {
   "ch.email.refused-statement": "nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.",
   "ch.email.statement-field": "Y datganiad cyfeiriad e-bost priodol",
   "ch.email.statement-hint":
-    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni.",
+    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Byddai disgwyl i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad ddod i sylw person sy’n gweithredu ar ran y cwmni.",
   "ch.email.status-blocks": "Mae statws y cwmni hwn yn atal newid i’r cyfeiriad e-bost cofrestredig.",
   "ch.email.type-not-covered": "Nid yw’r ffeilio hwn yn cynnwys y math hwn o gwmni.",
   "ch.failure-company-kind":
@@ -2830,7 +2831,7 @@ window.WELSH_TEXT = {
   "ch.office.refused-postcode": "nid yw Tŷ’r Cwmnïau yn derbyn {postcode} fel cod post. Gwiriwch ef, yna dechreuwch ffeilio newydd.",
   "ch.office.statement-field": "Y datganiad cyfeiriad priodol",
   "ch.office.statement-hint":
-    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i bost a ddanfonir i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni, a rhaid bod modd cofnodi ei ddanfon.",
+    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Byddai disgwyl i bost a ddanfonir i’r cyfeiriad ddod i sylw person sy’n gweithredu ar ran y cwmni, a gellir cofnodi ei ddanfon drwy gydnabyddiaeth.",
   "ch.prior.column-source": "Ffigurau’r llynedd: o’r cyfrifon a ffeiliwyd yn Nhŷ’r Cwmnïau ar gyfer y flwyddyn hyd at {date}.",
   "ch.prior.filing-history": "hanes ffeilio’r cwmni",
   "ch.prior.last-were-micro": "Cyfrifon micro-endid oedd cyfrifon diwethaf y cwmni: ffeiliwch rai eleni ar",

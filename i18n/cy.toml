@@ -13166,9 +13166,9 @@ cy = '''Y Deyrnas Unedig'''
 hash = "dc12bec5d71f"
 cy = '''Heb ei nodi'''
 
-[strings."ch-registered-office.i-confirm-this-is-an-appropriate-89ef3b"]
-hash = "89ef3ba710e8"
-cy = '''Rwy’n cadarnhau bod hwn yn gyfeiriad priodol o dan adran 86(2) o Ddeddf Cwmnïau 2006 - rhywle y gellir cysylltu â swyddogion y cwmni a lle y gellir cofnodi dogfennau a ddanfonir iddynt.'''
+[strings."ch-registered-office.i-confirm-this-is-an-appropriate-c5deeb"]
+hash = "c5deebfc85e5"
+cy = '''Rwy’n cadarnhau bod hwn yn gyfeiriad priodol o dan adran 86(2) o Ddeddf Cwmnïau 2006: byddai disgwyl i ddogfen a anfonir at y cwmni yno ddod i sylw person sy’n gweithredu ar ran y cwmni, a gellir cofnodi ei danfon drwy gydnabyddiaeth.'''
 
 [strings."ch-registered-office.continue-31fbef"]
 hash = "31fbef162594"
@@ -13238,9 +13238,9 @@ cy = '''Gwirio cymhwysedd'''
 hash = "165d34bf7cf4"
 cy = '''Cyfeiriad e-bost cofrestredig newydd'''
 
-[strings."ch-registered-email.i-confirm-this-is-an-appropriate-b0ed48"]
-hash = "b0ed486d8795"
-cy = '''Rwy’n cadarnhau bod hwn yn gyfeiriad e-bost priodol o dan adran 88A(2) o Ddeddf Cwmnïau 2006 - un lle mae’n debygol y bydd y cwmni’n sylwi ar negeseuon a anfonir ato.'''
+[strings."ch-registered-email.i-confirm-this-is-an-appropriate-701e46"]
+hash = "701e4642cc82"
+cy = '''Rwy’n cadarnhau bod hwn yn gyfeiriad e-bost priodol o dan adran 88A(2) o Ddeddf Cwmnïau 2006: byddai disgwyl i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon yno ddod i sylw person sy’n gweithredu ar ran y cwmni.'''
 
 [strings."ch-registered-email.continue-31fbef"]
 hash = "31fbef162594"
@@ -29773,8 +29773,8 @@ hash = "99f10789e84f"
 cy = '''Daw’r newid i rym pan fydd Tŷ’r Cwmnïau yn ei gofrestru. Am 14 diwrnod ar ôl hynny, gellir dal i gyflwyno dogfennau i’r cwmni yn yr hen gyfeiriad.'''
 
 [strings."ch.office.statement-hint"]
-hash = "b9d2d3d9a036"
-cy = '''Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i bost a ddanfonir i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni, a rhaid bod modd cofnodi ei ddanfon.'''
+hash = "332f6567b3ca"
+cy = '''Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Byddai disgwyl i bost a ddanfonir i’r cyfeiriad ddod i sylw person sy’n gweithredu ar ran y cwmni, a gellir cofnodi ei ddanfon drwy gydnabyddiaeth.'''
 
 [strings."ch.email.new-address-label"]
 hash = "165d34bf7cf4"
@@ -29784,9 +29784,13 @@ cy = '''Cyfeiriad e-bost cofrestredig newydd'''
 hash = "624d53e16b5a"
 cy = '''Daw’r newid i rym pan fydd Tŷ’r Cwmnïau yn ei gofrestru.'''
 
+[strings."ch.email.narrate-eligibility"]
+hash = "50b825c15f2b"
+cy = '''Yn holi Tŷ’r Cwmnïau am gwmni {number}...'''
+
 [strings."ch.email.statement-hint"]
-hash = "47546a43414a"
-cy = '''Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni.'''
+hash = "7db96ef228f1"
+cy = '''Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Byddai disgwyl i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad ddod i sylw person sy’n gweithredu ar ran y cwmni.'''
 
 [strings."ch.change.failure-sent-nothing"]
 hash = "18a589df925f"

@@ -231,6 +231,10 @@ export async function chapter(page, text) {
   return svcCall(page, "chapter", text);
 }
 
+export async function timerArm(page, label, fullScaleMs, showAfterMs, fastAfterMs) {
+  return svcCall(page, "timerArm", label, fullScaleMs, showAfterMs, fastAfterMs);
+}
+
 export async function timerStart(page, label, fullScaleMs) {
   return svcCall(page, "timerStart", label, fullScaleMs);
 }

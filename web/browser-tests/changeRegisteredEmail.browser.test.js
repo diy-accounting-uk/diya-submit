@@ -94,6 +94,43 @@ test.describe("Change Registered Email Address page", () => {
     await delay(200);
   }
 
+  test("back from the Companies House sign-in, the page shows the address it is filing while Companies House answers", async ({ page }) => {
+    await setupRoutes(page);
+    await page.addInitScript(
+      (filing) => {
+        sessionStorage.setItem("companiesHousePendingFiling", JSON.stringify(filing));
+        window.closeCompaniesHouseTransaction = () => new Promise(() => {});
+      },
+      { companyNumber: "00000001", registeredEmailAddress: NEW_EMAIL, acceptAppropriateEmailAddressStatement: true },
+    );
+    await loadPage(page);
+
+    await expect(page.locator("#companyView")).toBeHidden();
+    await expect(page.locator("#reviewCompanyNumber")).toHaveText("00000001");
+    await expect(page.locator("#reviewEmailAddress")).toHaveText(NEW_EMAIL);
+    await expect(page.locator("#submitFilingBtn")).toBeDisabled();
+  });
+
+  test("back from the sign-in for the eligibility check, the page names the company it checks in place of the first form", async ({
+    page,
+  }) => {
+    await setupRoutes(page);
+    await page.addInitScript(() => {
+      sessionStorage.setItem("companiesHousePendingFiling", JSON.stringify({ companyNumber: "00000001" }));
+      window.showStatus = (message) => (window.lastStatus = message);
+      window.getRegisteredEmailEligibility = () =>
+        new Promise((_, reject) => (window.failCheck = () => reject(new Error("Companies House did not answer"))));
+    });
+    await loadPage(page);
+
+    await expect(page.locator("#companyView")).toBeHidden();
+    expect(await page.evaluate(() => window.lastStatus)).toBe("Asking Companies House about company 00000001...");
+
+    await page.evaluate(() => window.failCheck());
+    await expect(page.locator("#companyView")).toBeVisible();
+    await expect(page.locator("#companyNumber")).toHaveValue("00000001");
+  });
+
   test("a double press of Submit opens one transaction", async ({ page }) => {
     await setupRoutes(page);
     await loadPage(page);
@@ -205,7 +242,9 @@ test.describe("Change Registered Email Address page", () => {
     await expect(addressNote.locator("a")).toHaveAttribute("href", "https://www.legislation.gov.uk/ukpga/2006/46/section/88B");
     await expect(page.locator("#registeredEmailAddress")).toHaveAttribute("aria-describedby", "registeredEmailAddress-hint");
     const statementNote = page.locator("#acceptEmailStatement-hint");
-    await expect(statementNote).toContainText("Emails Companies House sends to the address must reach someone acting for the company.");
+    await expect(statementNote).toContainText(
+      "Emails Companies House sends to the address would be expected to come to the attention of a person acting for the company.",
+    );
     await expect(statementNote.locator("a")).toHaveAttribute("href", "https://www.legislation.gov.uk/ukpga/2006/46/section/88A");
   });
 
