@@ -9,7 +9,7 @@
 // of a capture hanging on a page.screenshot() call that never resolves.
 
 import { describe, test, expect, vi } from "vitest";
-import { withoutDebugScreenshots } from "../../../scripts/lib/video/actions.js";
+import { endingAtTheReturn, withoutDebugScreenshots } from "../../../scripts/lib/video/actions.js";
 
 function fakePage() {
   const page = {
@@ -52,5 +52,30 @@ describe("withoutDebugScreenshots", () => {
   test("carries the elements the scene script names for the reader-view check to skip", () => {
     expect(withoutDebugScreenshots(fakePage(), ["#mcpClientConfig"]).readerViewIgnore).toEqual(["#mcpClientConfig"]);
     expect(withoutDebugScreenshots(fakePage()).readerViewIgnore).toEqual([]);
+  });
+});
+
+describe("endingAtTheReturn", () => {
+  const pageAt = (address) => ({
+    url: () => address,
+    waitForLoadState: vi.fn().mockResolvedValue(undefined),
+    waitForURL: vi.fn().mockResolvedValue(undefined),
+  });
+  const APP = "https://app.example.test";
+
+  test("waits for the load of the app's page after the callback, and not for a quiet network", async () => {
+    const page = pageAt(`${APP}/companies-house/filingCallback.html`);
+    await endingAtTheReturn(page, APP).waitForLoadState("networkidle", { timeout: 5 });
+    expect(page.waitForLoadState).not.toHaveBeenCalled();
+    const [isOver, options] = page.waitForURL.mock.calls[0];
+    expect(options).toEqual({ timeout: 5, waitUntil: "load" });
+    expect(isOver(new URL(`${APP}/companies-house/filingCallback.html?code=1`))).toBe(false);
+    expect(isOver(new URL(`${APP}/companies-house/changeRegisteredOffice.html`))).toBe(true);
+  });
+
+  test("waits for a quiet network on the sign-in's own pages", async () => {
+    const page = pageAt("https://identity.example.test/oauth2/authorise");
+    await endingAtTheReturn(page, APP).waitForLoadState("networkidle");
+    expect(page.waitForLoadState).toHaveBeenCalledWith("networkidle", undefined);
   });
 });

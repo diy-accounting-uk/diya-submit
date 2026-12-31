@@ -52,6 +52,51 @@ describe("CdpScreencastCapture", () => {
     sessionId,
   });
 
+  describe("a compressed wait", () => {
+    let nowMs;
+    beforeEach(() => {
+      nowMs = 0;
+      vi.spyOn(performance, "now").mockImplementation(() => nowMs);
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    const startedCapture = async () => {
+      const capture = new CdpScreencastCapture({ page, framesDir: dir });
+      await capture.start();
+      return capture;
+    };
+
+    test("runs as many times faster in the video as its factor, and leaves the time after it at its own speed", async () => {
+      const capture = await startedCapture();
+      nowMs = 6000;
+      capture.setCompression(true, 8);
+      nowMs = 14000;
+      expect(capture.savedMs()).toBe(7000);
+      nowMs = 38000;
+      capture.setCompression(false);
+      expect(capture.savedMs()).toBe(28000);
+      nowMs = 40000;
+      await sendFrame(frame("after the wait", 1920, 1080, 1));
+      expect(capture.frames).toEqual([{ index: 1, tMs: 12000 }]);
+    });
+
+    test("saves nothing in a capture that is paused, whose time is left out already", async () => {
+      const capture = await startedCapture();
+      nowMs = 1000;
+      capture.pause();
+      nowMs = 7000;
+      capture.setCompression(true, 8);
+      nowMs = 15000;
+      capture.setCompression(false);
+      nowMs = 16000;
+      capture.resume();
+      expect(capture.savedMs()).toBe(0);
+      nowMs = 18000;
+      await sendFrame(frame("on camera again", 1920, 1080, 1));
+      expect(capture.frames).toEqual([{ index: 1, tMs: 3000 }]);
+    });
+  });
+
   test("writes no frame of a held page, nor one painted before the release that arrives after it", async () => {
     const capture = new CdpScreencastCapture({ page, framesDir: dir });
     await capture.start();

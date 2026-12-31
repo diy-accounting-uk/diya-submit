@@ -69,6 +69,25 @@ export function withoutDebugScreenshots(page, readerViewIgnore = []) {
   });
 }
 
+// The app's page can file as soon as the sign-in returns to it, and keeps the network busy for as long as Companies House
+// takes to answer. The sign-in is over when that page has loaded, after the callback page that sends the browser on to it:
+// the steps after the sign-in say and time the wait.
+export function endingAtTheReturn(page, appOrigin) {
+  return new Proxy(page, {
+    get(target, prop) {
+      if (prop === "waitForLoadState") {
+        return (state, options) => {
+          const isBack = new URL(target.url()).origin === appOrigin;
+          if (!isBack || state !== "networkidle") return target.waitForLoadState(state, options);
+          return target.waitForURL((url) => !url.pathname.endsWith("Callback.html"), { ...options, waitUntil: "load" });
+        };
+      }
+      const value = target[prop];
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+}
+
 export class SceneStepError extends Error {
   constructor(message, { sceneId, stepIndex, target }) {
     super(message);
@@ -850,9 +869,9 @@ async function doHmrcAuthorise(page, step, ctx) {
 // authentication code, which a company-scoped request asks for after sign-in.
 async function doCompaniesHouseAuthorise(page, step, ctx) {
   const steps = await behaviourSteps();
-  const capturePage = withoutDebugScreenshots(page, ctx.readerViewIgnore);
   const start = Date.now();
   const appOrigin = new URL(ctx.baseUrl).origin;
+  const capturePage = withoutDebugScreenshots(endingAtTheReturn(page, appOrigin), ctx.readerViewIgnore);
   try {
     await ctx.waitPhase(() => page.waitForURL((url) => new URL(url).origin !== appOrigin, { timeout: step.timeoutMs || ctx.timeoutMs }));
   } catch (err) {

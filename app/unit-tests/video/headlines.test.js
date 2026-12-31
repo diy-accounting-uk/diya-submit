@@ -6,11 +6,12 @@
 // A step with no caption text shows nothing on screen, so it needs no headline. A step that
 // does show caption text always shows a burned-in headline too (overlay-runtime.js), so a
 // script that adds a captioned step without one leaves that step silently blank on screen
-// instead of failing here, named.
+// instead of failing here, named. A step that walks another site's pages has none drawn (headlineMoment.js).
 
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test, expect } from "vitest";
+import { headlineMoment } from "../../../scripts/lib/video/headlineMoment.js";
 
 const videosDir = path.resolve(process.cwd(), "videos");
 
@@ -38,7 +39,7 @@ describe("every scene script's captioned steps", () => {
     const missing = [];
     for (const scene of script.scenes) {
       scene.steps.forEach((step, stepIndex) => {
-        if (captionTextFor(step) && !step.headline) {
+        if (captionTextFor(step) && !step.headline && headlineMoment(step.action) !== "never") {
           missing.push(`scene "${scene.id}" step ${stepIndex} (${step.action})`);
         }
       });

@@ -537,9 +537,10 @@ async function main() {
   // An off-camera scene (scriptSchema's "offCamera") is paused out of the capture, but the real
   // time it takes still passes on the wall clock. pausedMs is the running total of that time,
   // subtracted everywhere the timeline measures elapsed time so the recording and the timeline
-  // both skip forward as if the scene took no time at all — see capture.js's own pause/resume.
+  // both skip forward as if the scene took no time at all — see capture.js's own pause/resume. The time that a
+  // compressed wait leaves out of the video is subtracted in the same way (capture.js's savedMs).
   let pausedMs = 0;
-  const elapsed = () => Date.now() - wallStart - pausedMs;
+  const elapsed = () => Date.now() - wallStart - pausedMs - (capture?.savedMs() ?? 0);
   // The overlay only exists once a document has actually loaded — addInitScript does not run
   // against the initial about:blank page. Every overlay call before the tour's first `goto` is
   // deferred to just after that navigation instead of guarded with a timeout, so a scene script
