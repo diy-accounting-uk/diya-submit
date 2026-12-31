@@ -16433,7 +16433,7 @@
           "scene": "year-figures",
           "step": 15,
           "headline": "File the year's figures",
-          "caption": "File it with HMRC.",
+          "caption": "File it with the simulator of HMRC.",
           "instruction": "Choose File quarterly update on the check page."
         },
         {
@@ -16503,7 +16503,7 @@
           "scene": "annual-submission-from-package",
           "step": 16,
           "headline": "File the annual submission",
-          "caption": "File the annual submission.",
+          "caption": "File the annual submission with the simulator.",
           "instruction": "Choose File annual submission."
         },
         {
@@ -16551,23 +16551,23 @@
         {
           "scene": "tax-calculation",
           "step": 6,
-          "headline": "The disclaimer first",
-          "caption": "This disclaimer comes before any figure.",
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "headline": "A note before the figures",
+          "caption": "This note comes before any figure.",
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "scene": "tax-calculation",
           "step": 7,
-          "headline": "Still an estimate",
-          "caption": "It is an estimate, and it can still change.",
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "headline": "Nothing to pay yet",
+          "caption": "Nothing is to be paid from this until you send the final declaration.",
+          "instruction": "Read the note: this is the calculation that you confirm in your final declaration, and nothing is to be paid from it until then."
         },
         {
           "scene": "tax-calculation",
           "step": 8,
-          "headline": "Tax to pay: £0.00",
+          "headline": "Total to confirm: £0.00",
           "caption": "The simulator works the tax out from the figures you sent: £0.00.",
-          "instruction": "Read Total Income Tax and National Insurance due for the whole year."
+          "instruction": "Read Total Income Tax and National Insurance for the whole year."
         },
         {
           "scene": "final-declaration",
@@ -16586,9 +16586,9 @@
         {
           "scene": "final-declaration",
           "step": 4,
-          "headline": "Same disclaimer",
-          "caption": "The same disclaimer.",
-          "instruction": "Read the disclaimer again."
+          "headline": "The same note",
+          "caption": "The same note, over the same calculation.",
+          "instruction": "Read the note again."
         },
         {
           "scene": "final-declaration",
@@ -16600,34 +16600,41 @@
         {
           "scene": "final-declaration",
           "step": 7,
-          "headline": "Confirm it's correct",
-          "caption": "I declare that the information and tax return I have submitted are correct and complete.",
+          "headline": "Check, then confirm",
+          "caption": "Check each figure against your own records first.",
+          "instruction": "Check each figure in the calculation against your own records."
+        },
+        {
+          "scene": "final-declaration",
+          "step": 8,
+          "headline": "An example, confirmed",
+          "caption": "An example is confirmed here, to show the step.",
           "instruction": "Tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
         },
         {
           "scene": "final-declaration",
-          "step": 9,
+          "step": 10,
           "headline": "File the whole year",
-          "caption": "File the return for the whole year.",
+          "caption": "File the example return for the whole year.",
           "instruction": "Choose Submit final declaration."
         },
         {
           "scene": "final-declaration",
-          "step": 10,
+          "step": 11,
           "headline": "The simulator accepts it",
           "caption": "The simulator of HMRC accepts the final declaration. No real return is filed.",
           "instruction": "Read the result to check that HMRC accepted the final declaration."
         },
         {
           "scene": "final-declaration",
-          "step": 11,
+          "step": 12,
           "headline": "The declaration as made",
           "caption": "This is the declaration as made: the calculation ID, its status and the date.",
           "instruction": "Read the record for the calculation ID, its status and the date."
         },
         {
           "scene": "final-declaration",
-          "step": 13,
+          "step": 14,
           "headline": "Total and confirmation",
           "caption": "The total you declared and the statement you confirmed are on the record.",
           "instruction": "Check the total and the statement you confirmed in the record, and keep your copy."
