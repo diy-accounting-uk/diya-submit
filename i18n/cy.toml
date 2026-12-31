@@ -42364,3 +42364,7 @@ cy = '''Cynhyrchu taenlenni {package}'''
 [strings."itsa-tla.earlier-year"]
 hash = "2aa3934d6e06"
 cy = '''Blwyddyn dreth {year}.'''
+
+[strings."itsa.books-early-april"]
+hash = "5de5cc7665a5"
+cy = '''Mae’ch cofnodion yn dechrau ar {start}, felly mae’r ffigurau hefyd yn cynnwys eich cofnodion dyddiedig {first} hyd at {last}. Ar gyfer cyfrifon hyd at 31 Mawrth, mae’r diwrnodau hynny yn rhan o’r flwyddyn dreth hon. Mae CThEF yn dweud wrthych am ddefnyddio cyfnodau diweddaru calendr ar gyfer cyfrifon o’r fath: maent yn dod i ben ar 30 Mehefin, 30 Medi, 31 Rhagfyr a 31 Mawrth.'''

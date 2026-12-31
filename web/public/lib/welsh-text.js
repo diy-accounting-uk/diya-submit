@@ -4721,6 +4721,8 @@ window.WELSH_TEXT = {
   "itsa.books-answer-question": "Atebwch y cwestiwn am {file} a bydd y ffigurau’n cael eu llenwi. Ni lenwyd dim eto.",
   "itsa.books-choose-period":
     "Rhowch ddyddiad gorffen y cyfnod ac mae’r ffigurau’n llenwi o {file}. Mae cyfnodau’r cofnodion hyn yn dod i ben ar {ends}.",
+  "itsa.books-early-april":
+    "Mae’ch cofnodion yn dechrau ar {start}, felly mae’r ffigurau hefyd yn cynnwys eich cofnodion dyddiedig {first} hyd at {last}. Ar gyfer cyfrifon hyd at 31 Mawrth, mae’r diwrnodau hynny yn rhan o’r flwyddyn dreth hon. Mae CThEF yn dweud wrthych am ddefnyddio cyfnodau diweddaru calendr ar gyfer cyfrifon o’r fath: maent yn dod i ben ar 30 Mehefin, 30 Medi, 31 Rhagfyr a 31 Mawrth.",
   "itsa.books-filled-adjustments": "Llenwyd {figures} o gofnodion dyddlyfr {year} yn {file}. Gwiriwch nhw, yna cyflwynwch.",
   "itsa.books-filled-annual": "Llenwyd {figures} o {file} ar gyfer {year}.",
   "itsa.books-filled-period": "Llenwyd {figures} o {file} ar gyfer y cyfnod {start} hyd at {end}. Gwiriwch nhw, yna cyflwynwch.",

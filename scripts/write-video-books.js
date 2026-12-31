@@ -20,15 +20,58 @@ import { shiftBookYears } from "./lib/video/bookYears.js";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fixturesDirectory = path.join(repoRoot, "mcp/test/fixtures");
 const outputDirectory = path.join(repoRoot, "videos/books");
-const FIXTURE_BOOKS = ["brickwork-pro-ltd-vat", "brickwork-pro-se-vat"];
+const BUILDER_FIXTURE = "brickwork-pro-se-vat";
 // The same business a year on, for a video that files the period HMRC holds open now.
-const LATER_YEAR_BOOKS = [{ fixtureName: "brickwork-pro-se-vat", years: 1, bookName: "brickwork-pro-se-vat-2026-27" }];
+const LATER_YEAR_BOOKS = [{ fixtureName: BUILDER_FIXTURE, years: 1, bookName: "brickwork-pro-se-vat-2026-27" }];
+const FIXED_ASSET_PURCHASES = accountOfLongCode("se", "fixed-asset-purchases");
+// The van is paid for with the bills of October in the fixture, and with those of May here.
+const VAN = { bought: "04-08", payment: "BNK-CR-002", paymentInFixture: "BNK-CR-007" };
+
+const dayOf = (value) => (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
+
+/**
+ * The builder's book as the Income Tax videos show it. A trader who claims the annual investment allowance keeps
+ * traditional accounts, because the cash basis has no capital allowance for a van. The year is the tax year, so each
+ * quarter holds its own days, and the van is bought in the first quarter, because the book spreads its depreciation over
+ * all four.
+ */
+function incomeTaxBook(years, load) {
+  const { book, lines } = shiftBookYears(load(BUILDER_FIXTURE), years);
+  const startYear = Number(dayOf(book.documentInfo.periodCoveredStart).slice(0, 4));
+  const firstDay = `${startYear}-04-06`;
+  const vanBought = `${startYear}-${VAN.bought}`;
+  const van = lines.find(({ accountMainID }) => accountMainID === FIXED_ASSET_PURCHASES);
+  const amountPaid = ({ documentReference, amount }) => {
+    if (documentReference === VAN.payment) return amount + van.amount;
+    if (documentReference === VAN.paymentInFixture) return amount - van.amount;
+    return amount;
+  };
+  const dayInTheYear = (line) => {
+    if (line === van) return vanBought;
+    return dayOf(line.postingDate) < firstDay ? firstDay : line.postingDate;
+  };
+  return {
+    book: {
+      ...book,
+      documentInfo: {
+        ...book.documentInfo,
+        creationDate: `${startYear + 1}-04-06`,
+        periodCoveredStart: firstDay,
+        periodCoveredEnd: `${startYear + 1}-04-05`,
+      },
+      entityInformation: { ...book.entityInformation, "diya-gl:basisOfAccounting": "accrual" },
+      fixedAssets: book.fixedAssets.map((asset) => ({ ...asset, acquiredDate: vanBought })),
+    },
+    lines: lines.map((line) => ({ ...line, postingDate: dayInTheYear(line), amount: amountPaid(line) })),
+  };
+}
+
 // The builder's book a year before, for a video whose HMRC holds the quarters of 2024-25 open. The video picks the business
 // from HMRC's list first, so the book has the name on that list.
 const HMRC_LISTED_BUSINESS = "Hill Street Builders";
 
 function hmrcListedBusinessBook(load) {
-  const { book, lines } = shiftBookYears(load("brickwork-pro-se-vat"), -1);
+  const { book, lines } = incomeTaxBook(-1, load);
   const entityInformation = { ...book.entityInformation, organizationIdentifier: HMRC_LISTED_BUSINESS };
   return { bookName: "hill-street-builders-2024-25", data: { book: { ...book, entityInformation }, lines } };
 }
@@ -62,8 +105,9 @@ const INVOICE_LEFT_OUT = {
 };
 
 function builderBooks(load) {
-  const { book, lines } = shiftBookYears(load("brickwork-pro-se-vat"), 1);
+  const { book, lines } = incomeTaxBook(1, load);
   return [
+    { bookName: "brickwork-pro-income-tax-2026-27", data: { book, lines } },
     { bookName: "brickwork-pro-se-vat-2026-27-corrected", data: { book, lines: [...lines, LEFT_OUT_BRICKS] } },
     { bookName: "brickwork-pro-se-vat-2026-27-year-end", data: { book, lines: [...lines, LEFT_OUT_BRICKS, INVOICE_LEFT_OUT] } },
   ];
@@ -158,7 +202,8 @@ function foreignPropertyBook() {
 export function videoBooks() {
   const load = (fixtureName) => loadDiyaGlData(path.join(fixturesDirectory, fixtureName));
   const books = [
-    ...FIXTURE_BOOKS.map((fixtureName) => ({ bookName: fixtureName, data: load(fixtureName) })),
+    { bookName: "brickwork-pro-ltd-vat", data: load("brickwork-pro-ltd-vat") },
+    { bookName: BUILDER_FIXTURE, data: incomeTaxBook(0, load) },
     ...LATER_YEAR_BOOKS.map(({ fixtureName, years, bookName }) => ({
       bookName,
       data: shiftBookYears(load(fixtureName), years),

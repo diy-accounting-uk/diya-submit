@@ -5,6 +5,7 @@
 
 import fs from "node:fs";
 import { ACCOUNT_CODES, chartOfBook, isOnChart } from "@diy-accounting-uk/diya-gl/dist/app/lib/account-codes.js";
+import { deriveItsaAnnualSubmission } from "@diy-accounting-uk/diya-gl/dist/app/lib/derivations/itsa.js";
 import { describe, expect, test } from "vitest";
 import { DEFAULT_TRADING_NAME } from "@app/http-simulator/scenarios/business-details.js";
 import { videoBooks } from "../../../scripts/write-video-books.js";
@@ -31,6 +32,7 @@ describe("the DIYA-GL books the videos drop", () => {
     "brickwork-pro-ltd-vat",
     "brickwork-pro-se-vat",
     "brickwork-pro-se-vat-2026-27",
+    "brickwork-pro-income-tax-2026-27",
     "hill-street-builders-2024-25",
     "brickwork-pro-se-vat-2026-27-corrected",
     "brickwork-pro-se-vat-2026-27-year-end",
@@ -57,6 +59,44 @@ describe("the DIYA-GL books the videos drop", () => {
       expect(isOnChart(chart, accountMainID), accountMainID).toBe(true);
       expect(declared, accountMainID).toContain(accountMainID);
     }
+  });
+
+  describe.each([
+    "brickwork-pro-se-vat",
+    "brickwork-pro-income-tax-2026-27",
+    "hill-street-builders-2024-25",
+    "brickwork-pro-se-vat-2026-27-corrected",
+    "brickwork-pro-se-vat-2026-27-year-end",
+  ])("%s, a book of the Income Tax videos", (bookName) => {
+    const { book, lines } = JSON.parse(written[bookName]);
+    const { periodCoveredStart, periodCoveredEnd } = book.documentInfo;
+
+    test("keeps traditional accounts, because the cash basis has no annual investment allowance for its van", async () => {
+      expect(book.entityInformation["diya-gl:basisOfAccounting"]).toBe("accrual");
+      const { allowances } = await deriveItsaAnnualSubmission(book, lines);
+      expect(allowances.annualInvestmentAllowance).toBe(12000);
+    });
+
+    test("covers the tax year, and dates every entry in it", () => {
+      expect([periodCoveredStart.slice(5), periodCoveredEnd.slice(5)]).toEqual(["04-06", "04-05"]);
+      const outside = lines.filter(({ postingDate }) => postingDate < periodCoveredStart || postingDate > periodCoveredEnd);
+      expect(outside).toEqual([]);
+    });
+
+    test("buys its asset in the first quarter, so no quarter has depreciation before it", () => {
+      const firstQuarterEnd = `${periodCoveredStart.slice(0, 4)}-07-05`;
+      const purchase = lines.find((line) => line["diya-gl:assetID"] === "FA-VAN-001");
+      expect(book.fixedAssets.map(({ acquiredDate }) => acquiredDate)).toEqual([purchase.postingDate]);
+      expect(purchase.postingDate < firstQuarterEnd).toBe(true);
+    });
+
+    test("never overdraws its bank account", () => {
+      const bank = lines.filter(({ sourceJournalID }) => sourceJournalID === "bank");
+      const balances = bank
+        .toSorted((a, b) => a.postingDate.localeCompare(b.postingDate))
+        .reduce((all, { amount, debitCreditCode }) => [...all, (all.at(-1) ?? 0) + (debitCreditCode === "D" ? amount : -amount)], []);
+      expect(Math.min(...balances)).toBeGreaterThanOrEqual(0);
+    });
   });
 
   test("each sale and purchase is in the journal of the table that its chart has the account in", () => {
