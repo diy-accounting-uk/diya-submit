@@ -378,7 +378,7 @@ export async function verifyReturnAcceptedByEtsWithItsReceipt(page, { utr, evide
     await expect(page.locator("#irmarkMismatchWarning")).toHaveCount(0);
     await expect(page.locator("#receiptProof")).toContainText("proof that it filed this return");
     await expect(page.locator("#returnRecord")).toContainText("IRmark receipt");
-    await expect(page.locator("#returnRecord")).toContainText("proof that it filed the return");
+    await expect(page.locator("#returnRecord")).toContainText("The IRmark receipt shows HMRC received the return unchanged.");
     const irmark = (await page.locator("#returnIrmark code").first().textContent()).trim();
     fs.mkdirSync(ETS_EVIDENCE_DIRECTORY, { recursive: true });
     await page.locator("#receiptProof").screenshot({ path: etsEvidencePath(evidenceName, "01-receipt-proof.png") });
