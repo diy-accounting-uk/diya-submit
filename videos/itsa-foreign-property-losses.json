@@ -1,7 +1,7 @@
 {
   "$schema": "./scene-script.schema.json",
   "name": "itsa-foreign-property-losses",
-  "title": "A foreign property loss: carried forward only",
+  "title": "A foreign property loss, carried forward",
   "description": "A signed-in walk through Making Tax Digital for Income Tax's losses and claims for a foreign property business: sign in, take out Resident Pro, get HMRC's access for the year, then set a landlord's loss to carry forward, since carry-back is not on offer for a property business.",
   "auth": "user",
   "pages": [
@@ -9,6 +9,7 @@
     "web/public/auth/login.html",
     "web/public/bundles.html",
     "web/public/hmrc/itsa/dashboard.html",
+    "web/public/hmrc/itsa/businessDetails.html",
     "web/public/hmrc/itsa/lossesAndClaims.html"
   ],
   "hmrcServices": ["mtd-vat", "mtd-income-tax"],
@@ -165,7 +166,7 @@
     },
     {
       "id": "business-picker",
-      "chapter": "The dashboard's business picker",
+      "chapter": "HMRC's list of businesses",
       "still": true,
       "fastForward": true,
       "steps": [
@@ -186,6 +187,26 @@
           "label": "Opening the ITSA dashboard"
         },
         {
+          "action": "click",
+          "target": {
+            "role": "link",
+            "name": "Go to Business Details"
+          },
+          "caption": "Business Details lists every business by type.",
+          "headline": "List businesses by type",
+          "keyWord": "type"
+        },
+        {
+          "action": "await",
+          "until": "#itsaBusinessDetailsForm",
+          "label": "Opening the business details form"
+        },
+        {
+          "action": "testScenario",
+          "value": "BUSINESS_AND_PROPERTY",
+          "note": "HMRC's test service lists one trade by default; this scenario lists a foreign property business too."
+        },
+        {
           "action": "type",
           "target": "#nino",
           "text": "{{hmrcNino}}",
@@ -197,7 +218,7 @@
         },
         {
           "action": "click",
-          "target": "#findBusinessesBtn",
+          "target": "#retrieveBtn",
           "expectsNavigation": true,
           "caption": "Ask HMRC which businesses it holds against that number.",
           "headline": "Ask HMRC for businesses",
@@ -212,12 +233,9 @@
         },
         {
           "action": "await",
-          "until": "#businessPickerResults",
+          "until": "#businessDetailsResults",
           "label": "Waiting for HMRC",
-          "timeoutMs": 60000,
-          "caption": "HMRC answers with the businesses behind this Self Assessment.",
-          "headline": "HMRC lists your businesses",
-          "keyWord": "businesses"
+          "timeoutMs": 60000
         },
         {
           "action": "hold",
@@ -226,25 +244,53 @@
       ]
     },
     {
-      "id": "losses-and-claims",
-      "chapter": "A foreign property loss",
+      "id": "business-list",
+      "chapter": "The businesses HMRC lists",
       "still": true,
+      "steps": [
+        {
+          "scrollTo": "h1",
+          "action": "point",
+          "target": "#businessDetailsTable",
+          "dwellMs": 700,
+          "caption": "HMRC's sandbox lists three sample businesses, each with its own ID.",
+          "headline": "HMRC lists the businesses",
+          "keyWord": "businesses",
+          "instruction": "On the Income Tax dashboard, choose Go to Business Details, then Retrieve business details."
+        },
+        {
+          "action": "point",
+          "target": "#businessDetailsTable tr:has-text('foreign-property')",
+          "headlineBeside": true,
+          "dwellMs": 700,
+          "caption": "The loss is from the foreign property business. This is its ID.",
+          "headline": "Its business ID",
+          "keyWord": "ID",
+          "instruction": "On the Income Tax dashboard, choose Go to Business Details, then Retrieve business details. Note the ID of the foreign property business."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "open-losses",
+      "chapter": "Open the losses page",
+      "offCamera": true,
       "steps": [
         {
           "action": "goto",
           "url": "/hmrc/itsa/lossesAndClaims.html",
           "waitFor": "p.hint[data-feature-status='sandbox']"
-        },
-        {
-          "action": "select",
-          "target": "#typeOfBusiness",
-          "value": "foreign-property"
-        },
-        {
-          "action": "fill",
-          "target": "#businessId",
-          "value": "XFIS00000000003"
-        },
+        }
+      ]
+    },
+    {
+      "id": "losses-and-claims",
+      "chapter": "A foreign property loss",
+      "still": true,
+      "steps": [
         {
           "action": "point",
           "target": ".subtitle",
@@ -274,10 +320,10 @@
           "secret": true
         },
         {
-          "action": "point",
+          "action": "select",
           "target": "#typeOfBusiness",
-          "dwellMs": 600,
-          "caption": "The business type is Foreign property.",
+          "value": "foreign-property",
+          "caption": "Choose Foreign property as the business type.",
           "headline": "Foreign property business",
           "keyWord": "Foreign",
           "instruction": "Choose Foreign property in the Business type list."
@@ -286,19 +332,20 @@
           "action": "point",
           "target": "#typeOfBusiness-hint",
           "caption": "Carry-back is only for a sole trade. A landlord's loss carries forward.",
-          "headline": "Only carries forward",
+          "headline": "It carries forward",
           "keyWord": "forward",
           "dwellMs": 700,
           "instruction": "Read the hint under Business type: only a sole trade can carry a loss back."
         },
         {
-          "action": "point",
+          "action": "type",
           "target": "#businessId",
-          "dwellMs": 600,
-          "caption": "This foreign property business has its own ID.",
+          "text": "XFIS12345678901",
+          "clear": true,
+          "caption": "Enter the ID that HMRC listed for the foreign property business.",
           "headline": "The foreign property ID",
           "keyWord": "ID",
-          "instruction": "Enter the foreign property business ID in Business ID."
+          "instruction": "Enter the ID of the foreign property business in Business ID."
         },
         {
           "action": "select",
@@ -320,10 +367,17 @@
         {
           "action": "click",
           "target": "#loadBtn",
+          "expectsNavigation": true,
           "caption": "Load this business's loss position for the year.",
           "headline": "Load the loss position",
           "keyWord": "loss",
           "instruction": "Choose Load losses and claims."
+        },
+        {
+          "action": "hmrcAuthorise",
+          "fastForward": true,
+          "timeoutMs": 60000,
+          "note": "Business Details asks HMRC only to read, and this page also sends claims, so HMRC asks for its permission here."
         },
         {
           "action": "await",
@@ -351,7 +405,7 @@
           "action": "fill",
           "target": "#currentYearLosses",
           "value": "250",
-          "caption": "The loss is set against later profits of the same foreign property business, until used up.",
+          "caption": "This year's loss is £250. It is set against later profits of the same business.",
           "headline": "Carry the loss forward",
           "keyWord": "forward",
           "instruction": "Enter the loss to carry forward in This year's loss to carry forward."

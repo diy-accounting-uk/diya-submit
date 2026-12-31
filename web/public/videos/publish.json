@@ -8139,99 +8139,105 @@
       "videoId": "rhBMCwIdH1I",
       "walkthrough": [
         {
+          "scene": "business-list",
+          "headline": "The businesses HMRC lists",
+          "caption": "HMRC's sandbox lists three sample businesses, each with its own ID. The loss is from the foreign property business. This is its ID.",
+          "instruction": "On the Income Tax dashboard, choose Go to Business Details, then Retrieve business details. Note the ID of the foreign property business."
+        },
+        {
           "scene": "losses-and-claims",
-          "step": 3,
+          "step": 0,
           "headline": "A foreign rental loss",
           "caption": "A rental loss abroad is claimed here too.",
           "instruction": "Choose Go to losses and claims on the Income Tax dashboard."
         },
         {
           "scene": "losses-and-claims",
-          "step": 4,
+          "step": 1,
           "headline": "A sandbox example",
           "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "scene": "losses-and-claims",
-          "step": 7,
+          "step": 4,
           "headline": "Foreign property business",
-          "caption": "The business type is Foreign property.",
+          "caption": "Choose Foreign property as the business type.",
           "instruction": "Choose Foreign property in the Business type list."
         },
         {
           "scene": "losses-and-claims",
-          "step": 8,
-          "headline": "Only carries forward",
+          "step": 5,
+          "headline": "It carries forward",
           "caption": "Carry-back is only for a sole trade. A landlord's loss carries forward.",
           "instruction": "Read the hint under Business type: only a sole trade can carry a loss back."
         },
         {
           "scene": "losses-and-claims",
-          "step": 9,
+          "step": 6,
           "headline": "The foreign property ID",
-          "caption": "This foreign property business has its own ID.",
-          "instruction": "Enter the foreign property business ID in Business ID."
+          "caption": "Enter the ID that HMRC listed for the foreign property business.",
+          "instruction": "Enter the ID of the foreign property business in Business ID."
         },
         {
           "scene": "losses-and-claims",
-          "step": 10,
+          "step": 7,
           "headline": "Choose the tax year",
           "caption": "The tax year this loss falls in.",
           "instruction": "Choose the Tax year of the loss."
         },
         {
           "scene": "losses-and-claims",
-          "step": 13,
+          "step": 10,
           "headline": "Load the loss position",
           "caption": "Load this business's loss position for the year.",
           "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 14,
+          "step": 12,
           "headline": "Nothing recorded yet",
           "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
           "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
         },
         {
           "scene": "losses-and-claims",
-          "step": 16,
+          "step": 14,
           "headline": "No carry-back for property",
           "caption": "This form has no Carry back section. A property business cannot carry a loss back.",
           "instruction": "Check that the form offers no carry-back box for a property business."
         },
         {
           "scene": "losses-and-claims",
-          "step": 17,
+          "step": 15,
           "headline": "Carry the loss forward",
-          "caption": "The loss is set against later profits of the same foreign property business, until used up.",
+          "caption": "This year's loss is £250. It is set against later profits of the same business.",
           "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
         },
         {
           "scene": "losses-and-claims",
-          "step": 20,
+          "step": 18,
           "headline": "Save the claim",
           "caption": "Save the claim.",
           "instruction": "Choose Save losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 21,
+          "step": 19,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the claim.",
           "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "scene": "losses-and-claims",
-          "step": 22,
+          "step": 20,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
           "instruction": "Read the record for its reference, its status and the date."
         },
         {
           "scene": "losses-and-claims",
-          "step": 24,
+          "step": 22,
           "headline": "Keep this copy",
           "caption": "The record shows the loss you sent, carried forward. Keep your copy.",
           "instruction": "Check the loss carried forward in the record and keep your copy."
@@ -9127,32 +9133,32 @@
       "captionFile": "target/videos/video-itsa-carry-back-adjustments-ci/itsa-carry-back-adjustments.vtt",
       "activity": "self-employed",
       "title": "Carry back a loss and see the tax it saves, MTD Income Tax (sandbox)",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nIncome Tax under Making Tax Digital is in the sandbox on DIY Accounting Submit while HMRC's recognition is awaited, so nothing in this video is a live filing. A signed-in walk through Making Tax Digital for Income Tax's tax liability adjustments: sign in, take out Resident Pro, get HMRC's access for the year, make a carry-back loss claim off camera, then record what that claim saves against the earlier tax year it reduces. This is a sandbox example, recorded against HMRC's test environment, not a live filing. The HMRC sign-in and access step is shown in full at {{video:hmrc-authorise}}. On Submit today you can send a VAT return to HMRC or file company accounts with Companies House, each for 99p a month, and a free day pass lets you try a VAT return: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:03 Sign in\n00:14 Resident Pro\n00:32 The dashboard's business picker\n00:54 What the claim saves",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nIncome Tax under Making Tax Digital is in the sandbox on DIY Accounting Submit while HMRC's recognition is awaited, so nothing in this video is a live filing. A signed-in walk through Making Tax Digital for Income Tax's tax liability adjustments: sign in, take out Resident Pro, get HMRC's access for the year, make a carry-back loss claim off camera, then record what that claim saves, which comes off the tax for the year of the loss. This is a sandbox example, recorded against HMRC's test environment, not a live filing. The HMRC sign-in and access step is shown in full at {{video:hmrc-authorise}}. On Submit today you can send a VAT return to HMRC or file company accounts with Companies House, each for 99p a month, and a free day pass lets you try a VAT return: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Home\n00:03 Sign in\n00:14 Resident Pro\n00:32 The dashboard's business picker\n00:54 What the claim saves",
       "landingPath": "/hmrc/itsa/lossesAndClaims.html",
       "localizations": {
         "no": {
           "title": "Før et underskudd tilbake og se skatten det sparer, MTD Income Tax (sandkasse)",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nInntektsskatt (Income Tax) under Making Tax Digital er i sandkassen på DIY Accounting Submit mens vi venter på HMRCs anerkjennelse, så ingenting i videoen er en ekte innlevering. En gjennomgang etter innlogging av justeringer av skatteansvar i Making Tax Digital for Income Tax: logg inn, kjøp Resident Pro, få HMRCs tilgang for året, fremsett et krav om tilbakeføring av underskudd utenfor kamera, og registrer så hva kravet sparer for det tidligere skatteåret det reduserer. Dette er et sandkasseeksempel, tatt opp mot HMRCs testmiljø, ikke en ekte innlevering. Trinnet der du logger inn hos HMRC og gir tilgang vises i sin helhet i {{video:hmrc-authorise}}. På Submit kan du i dag sende en VAT-melding til HMRC eller levere selskapsregnskap til Companies House, hver for 99p i måneden, og med et gratis dagspass kan du prøve en VAT-melding: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:03 Logg inn\n00:14 Resident Pro\n00:32 Virksomhetsvelgeren på oversikten\n00:54 Hva kravet sparer"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nInntektsskatt (Income Tax) under Making Tax Digital er i sandkassen på DIY Accounting Submit mens vi venter på HMRCs anerkjennelse, så ingenting i videoen er en ekte innlevering. En gjennomgang etter innlogging av justeringer av skatteansvar i Making Tax Digital for Income Tax: logg inn, kjøp Resident Pro, få HMRCs tilgang for året, fremsett et krav om tilbakeføring av underskudd utenfor kamera, og registrer så hva kravet sparer, som trekkes fra skatten for året da underskuddet oppsto. Dette er et sandkasseeksempel, tatt opp mot HMRCs testmiljø, ikke en ekte innlevering. Trinnet der du logger inn hos HMRC og gir tilgang vises i sin helhet i {{video:hmrc-authorise}}. På Submit kan du i dag sende en VAT-melding til HMRC eller levere selskapsregnskap til Companies House, hver for 99p i måneden, og med et gratis dagspass kan du prøve en VAT-melding: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hjem\n00:03 Logg inn\n00:14 Resident Pro\n00:32 Virksomhetsvelgeren på oversikten\n00:54 Hva kravet sparer"
         },
         "nl": {
           "title": "Een verlies terugschuiven en zien welke belasting het bespaart, MTD inkomstenbelasting (sandbox)",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nInkomstenbelasting (Income Tax) onder Making Tax Digital staat bij DIY Accounting Submit in de sandbox zolang de erkenning door HMRC wordt afgewacht, dus niets in deze video is een live indiening. Een rondgang met ingelogd account door de aanpassingen van de belastingschuld in Making Tax Digital voor inkomstenbelasting: inloggen, Resident Pro nemen, de toegang van HMRC voor het jaar verkrijgen, buiten beeld een claim voor het terugschuiven van een verlies doen en dan vastleggen wat die claim bespaart in het eerdere belastingjaar dat hij verlaagt. Dit is een sandbox-voorbeeld, opgenomen tegen de testomgeving van HMRC, geen live indiening. De HMRC-aanmelding en de toegangsstap staan volledig in {{video:hmrc-authorise}}. Met Submit kunt u vandaag een VAT-aangifte naar HMRC sturen of een jaarrekening indienen bij Companies House, elk voor 99p per maand, en met een gratis dagpas probeert u een VAT-aangifte uit: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:03 Inloggen\n00:14 Resident Pro\n00:32 De bedrijfskeuze op het dashboard\n00:54 Wat de claim bespaart"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nInkomstenbelasting (Income Tax) onder Making Tax Digital staat bij DIY Accounting Submit in de sandbox zolang de erkenning door HMRC wordt afgewacht, dus niets in deze video is een live indiening. Een rondgang met ingelogd account door de aanpassingen van de belastingschuld in Making Tax Digital voor inkomstenbelasting: inloggen, Resident Pro nemen, de toegang van HMRC voor het jaar verkrijgen, buiten beeld een claim voor het terugschuiven van een verlies doen en dan vastleggen wat die claim bespaart, wat van de belasting over het jaar van het verlies afgaat. Dit is een sandbox-voorbeeld, opgenomen tegen de testomgeving van HMRC, geen live indiening. De HMRC-aanmelding en de toegangsstap staan volledig in {{video:hmrc-authorise}}. Met Submit kunt u vandaag een VAT-aangifte naar HMRC sturen of een jaarrekening indienen bij Companies House, elk voor 99p per maand, en met een gratis dagpas probeert u een VAT-aangifte uit: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Startpagina\n00:03 Inloggen\n00:14 Resident Pro\n00:32 De bedrijfskeuze op het dashboard\n00:54 Wat de claim bespaart"
         },
         "es": {
           "title": "Trasladar una pérdida hacia atrás y ver el impuesto que ahorra, MTD (sandbox)",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nEl Impuesto sobre la Renta (Income Tax) con Making Tax Digital está en el sandbox de DIY Accounting Submit mientras se espera el reconocimiento de HMRC, así que nada de este vídeo es una presentación real. Un recorrido con la sesión iniciada por los ajustes de la deuda tributaria de Making Tax Digital para el Impuesto sobre la Renta: iniciar sesión, contratar Resident Pro, obtener el acceso de HMRC para el ejercicio, hacer fuera de cámara una reclamación de pérdida hacia atrás, y después registrar lo que esa reclamación ahorra en el ejercicio fiscal anterior que reduce. Es un ejemplo en sandbox, grabado contra el entorno de pruebas de HMRC, no una presentación real. El paso de inicio de sesión y acceso en HMRC se muestra completo en {{video:hmrc-authorise}}. Hoy en Submit puede enviar una declaración de VAT a HMRC o presentar las cuentas de una empresa ante Companies House, cada cosa por 99p al mes, y un pase de un día gratis le permite probar una declaración de VAT: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:03 Iniciar sesión\n00:14 Resident Pro\n00:32 El selector de negocio del panel\n00:54 Lo que ahorra la reclamación"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nEl Impuesto sobre la Renta (Income Tax) con Making Tax Digital está en el sandbox de DIY Accounting Submit mientras se espera el reconocimiento de HMRC, así que nada de este vídeo es una presentación real. Un recorrido con la sesión iniciada por los ajustes de la deuda tributaria de Making Tax Digital para el Impuesto sobre la Renta: iniciar sesión, contratar Resident Pro, obtener el acceso de HMRC para el ejercicio, hacer fuera de cámara una reclamación de pérdida hacia atrás, y después registrar lo que ahorra esa reclamación, que se descuenta del impuesto del ejercicio de la pérdida. Es un ejemplo en sandbox, grabado contra el entorno de pruebas de HMRC, no una presentación real. El paso de inicio de sesión y acceso en HMRC se muestra completo en {{video:hmrc-authorise}}. Hoy en Submit puede enviar una declaración de VAT a HMRC o presentar las cuentas de una empresa ante Companies House, cada cosa por 99p al mes, y un pase de un día gratis le permite probar una declaración de VAT: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Inicio\n00:03 Iniciar sesión\n00:14 Resident Pro\n00:32 El selector de negocio del panel\n00:54 Lo que ahorra la reclamación"
         },
         "zh-CN": {
           "title": "向前抵扣亏损并查看节省的税款，MTD Income Tax（沙盒）",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\n在 DIY Accounting Submit 上，Making Tax Digital for Income Tax（所得税）仍处于沙盒阶段，正在等待 HMRC 的认可，因此本视频中没有任何一步是正式申报。登录后演示 Making Tax Digital for Income Tax 的税务负债调整：登录、购买 Resident Pro、获取 HMRC 对该年度的访问授权，在镜头外提出向前抵扣亏损申请，然后记录该申请为被抵减的较早税务年度节省了多少税款。这是沙盒示例，录制于 HMRC 测试环境，不是正式申报。HMRC 登录与授权步骤的完整演示见 {{video:hmrc-authorise}}。目前你可以用 Submit 向 HMRC 提交 VAT 申报表，或向 Companies House 提交公司账目，各为每月 99p，并可用免费日通行证试用 VAT 申报：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:03 登录\n00:14 Resident Pro\n00:32 控制台的业务选择器\n00:54 申请节省的税款"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\n在 DIY Accounting Submit 上，Making Tax Digital for Income Tax（所得税）仍处于沙盒阶段，正在等待 HMRC 的认可，因此本视频中没有任何一步是正式申报。登录后演示 Making Tax Digital for Income Tax 的税务负债调整：登录、购买 Resident Pro、获取 HMRC 对该年度的访问授权，在镜头外提出向前抵扣亏损申请，然后记录该申请节省了多少税款，这笔金额从亏损年度的税款中扣减。这是沙盒示例，录制于 HMRC 测试环境，不是正式申报。HMRC 登录与授权步骤的完整演示见 {{video:hmrc-authorise}}。目前你可以用 Submit 向 HMRC 提交 VAT 申报表，或向 Companies House 提交公司账目，各为每月 99p，并可用免费日通行证试用 VAT 申报：https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 首页\n00:03 登录\n00:14 Resident Pro\n00:32 控制台的业务选择器\n00:54 申请节省的税款"
         },
         "ur": {
           "title": "نقصان پیچھے لے جائیں اور ٹیکس کی بچت دیکھیں، MTD انکم ٹیکس (سینڈ باکس)",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nDIY Accounting Submit پر Making Tax Digital کے تحت انکم ٹیکس ابھی سینڈ باکس میں ہے کیونکہ HMRC کی منظوری کا انتظار ہے، اس لیے اس ویڈیو میں کچھ بھی لائیو فائلنگ نہیں۔ Making Tax Digital for Income Tax کی ٹیکس ذمہ داری کی ایڈجسٹمنٹس کا سائن اِن کر کے دورہ: سائن اِن کریں، Resident Pro لیں، سال کے لیے HMRC کی رسائی حاصل کریں، کیمرے سے باہر carry-back نقصان کا کلیم کریں، پھر درج کریں کہ وہ کلیم جس پچھلے ٹیکس سال کو کم کرتا ہے اس میں کتنی بچت کرتا ہے۔ یہ سینڈ باکس کی مثال ہے، جو HMRC کے ٹیسٹ ماحول کے خلاف ریکارڈ کی گئی ہے، لائیو فائلنگ نہیں۔ HMRC میں سائن اِن اور رسائی کا مرحلہ مکمل طور پر {{video:hmrc-authorise}} پر دکھایا گیا ہے۔ آج Submit پر آپ HMRC کو VAT ریٹرن بھیج سکتے ہیں یا Companies House میں کمپنی کے اکاؤنٹس جمع کرا سکتے ہیں، ہر ایک 99p ماہانہ میں، اور مفت ڈے پاس سے VAT ریٹرن آزما سکتے ہیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:03 سائن اِن\n00:14 Resident Pro\n00:32 ڈیش بورڈ کا کاروبار منتخب کرنے والا\n00:54 کلیم سے کیا بچت ہوتی ہے"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nDIY Accounting Submit پر Making Tax Digital کے تحت انکم ٹیکس ابھی سینڈ باکس میں ہے کیونکہ HMRC کی منظوری کا انتظار ہے، اس لیے اس ویڈیو میں کچھ بھی لائیو فائلنگ نہیں۔ Making Tax Digital for Income Tax کی ٹیکس ذمہ داری کی ایڈجسٹمنٹس کا سائن اِن کر کے دورہ: سائن اِن کریں، Resident Pro لیں، سال کے لیے HMRC کی رسائی حاصل کریں، کیمرے سے باہر carry-back نقصان کا کلیم کریں، پھر درج کریں کہ وہ کلیم کتنی بچت کرتا ہے، جو نقصان والے سال کے ٹیکس سے منہا ہوتی ہے۔ یہ سینڈ باکس کی مثال ہے، جو HMRC کے ٹیسٹ ماحول کے خلاف ریکارڈ کی گئی ہے، لائیو فائلنگ نہیں۔ HMRC میں سائن اِن اور رسائی کا مرحلہ مکمل طور پر {{video:hmrc-authorise}} پر دکھایا گیا ہے۔ آج Submit پر آپ HMRC کو VAT ریٹرن بھیج سکتے ہیں یا Companies House میں کمپنی کے اکاؤنٹس جمع کرا سکتے ہیں، ہر ایک 99p ماہانہ میں، اور مفت ڈے پاس سے VAT ریٹرن آزما سکتے ہیں: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video ۔\n\n00:00 ہوم\n00:03 سائن اِن\n00:14 Resident Pro\n00:32 ڈیش بورڈ کا کاروبار منتخب کرنے والا\n00:54 کلیم سے کیا بچت ہوتی ہے"
         },
         "sv": {
           "title": "Rulla en förlust bakåt och se skatten den sparar, MTD Income Tax (sandlåda)",
-          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nInkomstskatt (Income Tax) enligt Making Tax Digital ligger i sandlådan på DIY Accounting Submit i väntan på HMRC:s erkännande, så ingenting i videon är en skarp inlämning. En inloggad genomgång av skatteskuldsjusteringar i Making Tax Digital för Income Tax: logga in, ta Resident Pro, få HMRC:s åtkomst för året, gör ett yrkande om förlustavdrag bakåt utanför bild och registrera sedan vad yrkandet sparar för det tidigare skatteår som det minskar. Det här är ett sandlådeexempel, inspelat mot HMRC:s testmiljö, inte en skarp inlämning. Inloggningen och åtkomststeget hos HMRC visas i sin helhet i {{video:hmrc-authorise}}. På Submit kan du i dag skicka en VAT-deklaration till HMRC eller lämna in ett företags bokslut till Companies House, vardera för 99p i månaden, och med ett gratis dagspass kan du prova en VAT-deklaration: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:03 Logga in\n00:14 Resident Pro\n00:32 Instrumentpanelens verksamhetsväljare\n00:54 Vad yrkandet sparar"
+          "description": "Do this now: https://submit.diyaccounting.co.uk/go/itsa-carry-back-adjustments\n\nInkomstskatt (Income Tax) enligt Making Tax Digital ligger i sandlådan på DIY Accounting Submit i väntan på HMRC:s erkännande, så ingenting i videon är en skarp inlämning. En inloggad genomgång av skatteskuldsjusteringar i Making Tax Digital för Income Tax: logga in, ta Resident Pro, få HMRC:s åtkomst för året, gör ett yrkande om förlustavdrag bakåt utanför bild och registrera sedan vad yrkandet sparar, vilket dras av från skatten för förlustens år. Det här är ett sandlådeexempel, inspelat mot HMRC:s testmiljö, inte en skarp inlämning. Inloggningen och åtkomststeget hos HMRC visas i sin helhet i {{video:hmrc-authorise}}. På Submit kan du i dag skicka en VAT-deklaration till HMRC eller lämna in ett företags bokslut till Companies House, vardera för 99p i månaden, och med ett gratis dagspass kan du prova en VAT-deklaration: https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Hem\n00:03 Logga in\n00:14 Resident Pro\n00:32 Instrumentpanelens verksamhetsväljare\n00:54 Vad yrkandet sparar"
         }
       },
       "tags": ["DIY Accounting", "carry back loss", "loss relief", "MTD Income Tax", "HMRC"],
@@ -9161,59 +9167,66 @@
       "walkthrough": [
         {
           "scene": "adjustments",
-          "step": 1,
+          "step": 0,
           "headline": "The second half",
-          "caption": "This is the second half of a carry-back claim. The first half recorded a loss of £5,000.",
+          "caption": "The first half of this claim recorded a £5,000 loss for 2026-27. This is the second half.",
           "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard."
         },
         {
           "scene": "adjustments",
-          "step": 2,
+          "step": 1,
           "headline": "A sandbox example",
           "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "scene": "adjustments",
-          "step": 5,
-          "headline": "The earlier tax year",
-          "caption": "Choose the earlier tax year, which the loss goes back to.",
-          "instruction": "Choose the earlier tax year in the Tax year the claim decreases list."
+          "step": 4,
+          "headline": "The year of the loss",
+          "caption": "Choose 2026-27, the year of the loss. The saving comes off the tax for that year.",
+          "instruction": "Choose the tax year that you made the loss in, in the Tax year of the loss list."
         },
         {
           "scene": "adjustments",
           "step": 7,
-          "headline": "Load the earlier year",
+          "headline": "Load the year",
           "caption": "Load what HMRC already holds for that year.",
           "instruction": "Choose Load tax liability adjustments."
         },
         {
           "scene": "adjustments",
-          "step": 10,
-          "headline": "That year's calculation",
-          "caption": "Retrieve the sandbox's calculation for that year.",
-          "instruction": "Choose Show that year's calculated liability."
+          "step": 8,
+          "headline": "Nothing recorded yet",
+          "caption": "HMRC's sandbox holds no adjustment for this year yet.",
+          "instruction": "Read the notice: it says whether HMRC already has adjustments for the year."
         },
         {
           "scene": "adjustments",
           "step": 11,
-          "headline": "Before this claim",
-          "caption": "The total Income Tax and National Insurance due, before this claim.",
-          "instruction": "Read the total Income Tax and National Insurance due before this claim."
+          "headline": "From the year before",
+          "caption": "The saving is worked out from the year before, 2025-26. Ask HMRC for that year.",
+          "instruction": "Choose Show the earlier year's calculated liability."
         },
         {
           "scene": "adjustments",
-          "step": 13,
-          "headline": "What the claim saves",
-          "caption": "At 45%, the £5,000 loss saves £2,250 of Income Tax.",
-          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease. A £5,000 loss saves £2,250 at 45%."
+          "step": 12,
+          "headline": "A sample total",
+          "caption": "HMRC's test service answers with a sample total, not a person's own tax.",
+          "instruction": "Read the total Income Tax and National Insurance due before this claim. HMRC's test service shows a sample total."
         },
         {
           "scene": "adjustments",
           "step": 14,
+          "headline": "The Income Tax it saves",
+          "caption": "If your top £5,000 was taxed at 45%, the claim saves £2,250 of Income Tax.",
+          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease: the earlier year's tax without the loss, less the tax with it."
+        },
+        {
+          "scene": "adjustments",
+          "step": 15,
           "headline": "Class 4 as well",
-          "caption": "At 2%, it saves £100 of Class 4 National Insurance.",
-          "instruction": "Enter the Class 4 National Insurance that the claim saves. A £5,000 loss saves £100 at 2%."
+          "caption": "If it was trading profit above £50,270, Class 4 at 2% goes down by £100 too.",
+          "instruction": "Enter the Class 4 National Insurance that the claim saves. Class 4 goes down as far as the loss is set against trading profit."
         },
         {
           "scene": "adjustments",
@@ -9226,7 +9239,7 @@
           "scene": "adjustments",
           "step": 20,
           "headline": "What the claim saves",
-          "caption": "What the claim saves, worked out from the earlier year. Nothing has gone to HMRC yet.",
+          "caption": "What the claim saves, worked out from the year before. HMRC has none of it yet.",
           "instruction": "Check each decrease. HMRC gets nothing until you file from this page."
         },
         {
@@ -9246,9 +9259,9 @@
         {
           "scene": "adjustments",
           "step": 23,
-          "headline": "The sandbox accepts it",
-          "caption": "HMRC's sandbox accepts the adjustment.",
-          "instruction": "Read the result to check that the sandbox accepted the adjustment."
+          "headline": "The sandbox accepts them",
+          "caption": "HMRC's sandbox accepts the adjustments.",
+          "instruction": "Read the result to check that the sandbox accepted the adjustments."
         },
         {
           "scene": "adjustments",
