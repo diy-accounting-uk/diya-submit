@@ -55,10 +55,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "point",
@@ -211,15 +208,34 @@
       ]
     },
     {
+      "id": "sandbox-notice",
+      "chapter": "A sandbox example",
+      "still": true,
+      "walkthrough": false,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/hmrc/itsa/annualSubmission.html",
+          "waitFor": "#itsaAnnualLoadForm"
+        },
+        {
+          "action": "caption",
+          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "holdMs": 1200,
+          "headline": "A sandbox example",
+          "keyWord": "sandbox"
+        }
+      ]
+    },
+    {
       "id": "annual-submission-from-book",
       "chapter": "Year end: annual submission",
       "still": true,
       "steps": [
         {
-          "action": "goto",
-          "url": "/hmrc/itsa/annualSubmission.html",
-          "waitFor": "#itsaAnnualLoadForm",
-          "caption": "Once the year's quarters are in, the year-end steps start here.",
+          "action": "caption",
+          "text": "Once the year's quarters are in, the year-end steps start here.",
+          "holdMs": 1200,
           "headline": "Year-end steps start",
           "keyWord": "Year-end",
           "instruction": "Choose Go to annual submission on the Self Assessment dashboard."

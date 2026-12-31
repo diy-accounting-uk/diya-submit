@@ -2195,99 +2195,51 @@
           "step": 0,
           "headline": "See your businesses",
           "caption": "HMRC keeps a list of the businesses behind your Self Assessment.",
-          "instruction": "Read what this page does: it lists the businesses HMRC holds for your Self Assessment.",
-          "startSeconds": 0,
-          "thumb": "videos/itsa-business-details/business-details-form-0-thumb.webp",
-          "full": "videos/itsa-business-details/business-details-form-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Read what this page does: it lists the businesses HMRC holds for your Self Assessment."
         },
         {
           "scene": "business-details-form",
           "step": 1,
           "headline": "Already signed in",
           "caption": "You are already signed in. See the full sign-in walkthrough in our sign-in video.",
-          "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first.",
-          "startSeconds": 8,
-          "thumb": "videos/itsa-business-details/business-details-form-1-thumb.webp",
-          "full": "videos/itsa-business-details/business-details-form-1.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Check that the header shows you signed in; if it does not, choose Sign in first."
         },
         {
           "scene": "business-details-form",
-          "step": 3,
+          "step": 4,
           "headline": "One dashboard for MTD",
           "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
-          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page.",
-          "startSeconds": 17,
-          "thumb": "videos/itsa-business-details/business-details-form-2-thumb.webp",
-          "full": "videos/itsa-business-details/business-details-form-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 430,
-          "fullWidth": 1000,
-          "fullHeight": 896
+          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
         },
         {
           "scene": "business-details-form",
           "step": 5,
           "headline": "Start with Business Details",
           "caption": "Business Details is the first step: which businesses does HMRC know about?",
-          "instruction": "Choose Go to business details to see the businesses HMRC holds for you.",
-          "startSeconds": 30,
-          "thumb": "videos/itsa-business-details/business-details-form-4-thumb.webp",
-          "full": "videos/itsa-business-details/business-details-form-4.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 310,
-          "fullWidth": 1000,
-          "fullHeight": 646
+          "instruction": "Choose Go to business details to see the businesses HMRC holds for you."
         },
         {
           "scene": "business-details-form",
           "step": 7,
           "headline": "Enter your NI number",
           "caption": "Type the National Insurance number HMRC asks for.",
-          "instruction": "Enter your National Insurance number.",
-          "startSeconds": 44,
-          "thumb": "videos/itsa-business-details/business-details-form-6-thumb.webp",
-          "full": "videos/itsa-business-details/business-details-form-6.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 310,
-          "fullWidth": 1000,
-          "fullHeight": 646
+          "instruction": "Enter your National Insurance number."
         },
         {
           "scene": "business-details-form",
           "step": 9,
           "headline": "Ask HMRC for access",
           "caption": "The first request sends you to HMRC to grant access.",
-          "instruction": "Choose the retrieve button; the first request sends you to HMRC to give permission.",
-          "startSeconds": 56,
-          "thumb": "videos/itsa-business-details/business-details-form-8-thumb.webp",
-          "full": "videos/itsa-business-details/business-details-form-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 290,
-          "fullWidth": 1000,
-          "fullHeight": 606
+          "instruction": "Choose the retrieve button; the first request sends you to HMRC to give permission."
         },
         {
           "scene": "results",
           "headline": "The answer",
           "caption": "HMRC answers with the businesses it holds against that number. Each row carries a business ID. The quarterly updates for that business ask for it.",
-          "instruction": "Read the business ID in each row of the results table; the quarterly updates for that business ask for it.",
-          "startSeconds": 68,
-          "thumb": "videos/itsa-business-details/results-thumb.webp",
-          "full": "videos/itsa-business-details/results.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 294,
-          "fullWidth": 1000,
-          "fullHeight": 612
+          "instruction": "Read the business ID in each row of the results table; the quarterly updates for that business ask for it."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "itsa-year",
@@ -8728,7 +8680,7 @@
         {
           "scene": "annual-submission-from-book",
           "step": 11,
-          "headline": "Type your own claims",
+          "headline": "Add your own claims",
           "caption": "Then what your records cannot say: a claim, such as no Class 4 National Insurance.",
           "instruction": "Choose the reason in the Class 4 National Insurance exemption reason list, if one applies.",
           "startSeconds": 91,
@@ -8812,8 +8764,8 @@
         {
           "scene": "annual-submission-from-book",
           "step": 18,
-          "headline": "HMRC accepts the year",
-          "caption": "HMRC accepts the annual submission.",
+          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the annual submission.",
           "instruction": "Read the result to check that the sandbox accepted the annual submission.",
           "startSeconds": 135,
           "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-18-thumb.webp",
