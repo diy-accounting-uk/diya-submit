@@ -130,7 +130,10 @@ describe("the guide page", () => {
   });
 
   test("a journey whose frames show periods carries the line about HMRC's test periods, and hmrc-authorise does not", () => {
-    const html = renderGuideJourneys(loadManifest(), catalog);
+    // An entry that waits for its recording has no frames, so none waits here.
+    const loaded = loadManifest();
+    const videos = loaded.videos.map((video) => ({ ...video, awaitingRecording: undefined }));
+    const html = renderGuideJourneys({ ...loaded, videos }, catalog);
     const journey = (id) => html.slice(html.indexOf(`<details class="guide-journey" id="${id}"`)).split("</details>")[0];
     expect(journey("hmrc-authorise")).not.toContain("guide-test-note");
     expect(journey("view-obligations")).toContain("guide-test-note");
@@ -141,7 +144,7 @@ describe("the guide page", () => {
   });
 
   test("a journey whose video waits for its recording shows no picture and no line about HMRC's test periods", () => {
-    // No entry waits for its recording now, so submit-return is made to wait, holding its steps as text.
+    // submit-return is made to wait, holding its steps as text.
     const loaded = loadManifest();
     const waiting = (video) => ({
       ...video,
