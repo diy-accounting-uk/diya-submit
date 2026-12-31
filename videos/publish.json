@@ -7816,210 +7816,105 @@
           "step": 0,
           "headline": "Year-end steps start",
           "caption": "Once the year's quarters are in, the year-end steps start here.",
-          "instruction": "Choose Go to annual submission on the Self Assessment dashboard.",
-          "startSeconds": 38,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-0-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
+          "instruction": "Choose Go to annual submission on the Self Assessment dashboard."
         },
         {
           "scene": "annual-submission-from-book",
-          "step": 5,
+          "step": 6,
           "headline": "Load the year so far",
-          "caption": "Load what HMRC already holds for the year.",
-          "instruction": "Choose Load annual submission.",
-          "startSeconds": 55,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-5-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 442,
-          "fullWidth": 1000,
-          "fullHeight": 922
-        },
-        {
-          "scene": "annual-submission-from-book",
-          "step": 7,
-          "headline": "Clear a claim not yours",
-          "caption": "HMRC's test service loads an example claim. Clear one that is not yours.",
-          "instruction": "Clear any claim on the form that is not yours.",
-          "startSeconds": 64,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-7-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-7.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 504,
-          "fullWidth": 1000,
-          "fullHeight": 1050
+          "caption": "Load what HMRC holds for this year.",
+          "instruction": "Choose Load annual submission."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 8,
-          "headline": "Load your records",
-          "caption": "The year's allowances come from your records. Drop your DIYA-GL book on the form.",
-          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here.",
-          "startSeconds": 74,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-8-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-8.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 498,
-          "fullWidth": 1000,
-          "fullHeight": 1040
+          "headline": "No annual submission yet",
+          "caption": "HMRC holds no annual submission yet for this tax year.",
+          "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 10,
-          "headline": "Allowances from your records",
-          "caption": "The van bought this year fills as the annual investment allowance.",
-          "instruction": "Check the allowances against your records.",
-          "startSeconds": 83,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-10-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-10.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 510,
-          "fullWidth": 1000,
-          "fullHeight": 1062
-        },
-        {
-          "scene": "annual-submission-from-book",
-          "step": 11,
-          "headline": "Add your own claims",
-          "caption": "Then what your records cannot say: a claim, such as no Class 4 National Insurance.",
-          "instruction": "Choose the reason in the Class 4 National Insurance exemption reason list, if one applies.",
-          "startSeconds": 91,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-11-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-11.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 398,
-          "fullWidth": 1000,
-          "fullHeight": 830
+          "headline": "Load your records",
+          "caption": "The year's allowances come from your records. Drop your DIYA-GL book on the form.",
+          "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 12,
-          "headline": "Check the year",
-          "caption": "Press Save annual submission to check it first.",
-          "instruction": "Choose Save annual submission. The check page opens.",
-          "startSeconds": 100,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-12-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-12.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 398,
-          "fullWidth": 1000,
-          "fullHeight": 830
+          "headline": "The allowance from your records",
+          "caption": "The van bought this year fills as the annual investment allowance.",
+          "instruction": "Check the allowances against your records."
+        },
+        {
+          "scene": "annual-submission-from-book",
+          "step": 13,
+          "headline": "Add your own claim",
+          "caption": "Then what your records cannot say: a claim, such as no Class 4 National Insurance.",
+          "instruction": "Choose the reason in the Class 4 National Insurance exemption reason list, if one applies. Over State Pension age applies from the 6 April after you reach it."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 14,
-          "headline": "Nothing is sent yet",
-          "caption": "The check page: nothing has gone to HMRC yet.",
-          "instruction": "Read the check page. HMRC gets nothing until you file from it.",
-          "startSeconds": 107,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-14-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-14.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 512,
-          "fullWidth": 1000,
-          "fullHeight": 1068
-        },
-        {
-          "scene": "annual-submission-from-book",
-          "step": 15,
-          "headline": "Figures and claims",
-          "caption": "The year's figures from your records, with each claim marked as a claim.",
-          "instruction": "Check each figure and each claim.",
-          "startSeconds": 115,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-15-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-15.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Check the year",
+          "caption": "Press Save annual submission to check it first.",
+          "instruction": "Choose Save annual submission. The check page opens."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 16,
-          "headline": "Confirm your claims",
-          "caption": "Confirm the adjustments and claims you want to make.",
-          "instruction": "Tick the box to confirm your adjustments and claims.",
-          "startSeconds": 123,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-16-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-16.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 506,
-          "fullWidth": 1000,
-          "fullHeight": 1056
+          "headline": "Nothing is sent yet",
+          "caption": "The check page: nothing has gone to HMRC yet.",
+          "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 17,
-          "headline": "File the annual submission",
-          "caption": "File the annual submission.",
-          "instruction": "Choose File annual submission.",
-          "startSeconds": 130,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-17-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-17.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 506,
-          "fullWidth": 1000,
-          "fullHeight": 1056
+          "headline": "The figure and the claim",
+          "caption": "The figure from your records, and your own claim, marked as a claim.",
+          "instruction": "Check each figure and each claim."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 18,
-          "headline": "The sandbox accepts it",
-          "caption": "HMRC's sandbox accepts the annual submission.",
-          "instruction": "Read the result to check that the sandbox accepted the annual submission.",
-          "startSeconds": 135,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-18-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-18.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 516,
-          "fullWidth": 1000,
-          "fullHeight": 1076
+          "headline": "Confirm your claims",
+          "caption": "Confirm the adjustments and claims you want to make.",
+          "instruction": "Tick the box to confirm your adjustments and claims."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 19,
-          "headline": "The return is still to make",
-          "caption": "The annual submission is one part of the tax return. The final declaration still files it.",
-          "instruction": "Read what is left to do for your tax return.",
-          "startSeconds": 143,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-19-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-19.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "File the annual submission",
+          "caption": "File the annual submission.",
+          "instruction": "Choose File annual submission."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 20,
-          "headline": "The record as submitted",
-          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
-          "instruction": "Read the record for its reference, its status and the date.",
-          "startSeconds": 154,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-20-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-20.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 514,
-          "fullWidth": 1000,
-          "fullHeight": 1072
+          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the annual submission.",
+          "instruction": "Read the result to check that the sandbox accepted the annual submission."
+        },
+        {
+          "scene": "annual-submission-from-book",
+          "step": 21,
+          "headline": "The return is still to make",
+          "caption": "The annual submission is one part of the tax return. The final declaration still files it.",
+          "instruction": "Read what is left to do for your tax return."
         },
         {
           "scene": "annual-submission-from-book",
           "step": 22,
+          "headline": "The record as submitted",
+          "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
+          "instruction": "Read the record for its reference, its status and the date."
+        },
+        {
+          "scene": "annual-submission-from-book",
+          "step": 24,
           "headline": "Keep this copy",
-          "caption": "Every figure you claimed is on the record, ready to keep.",
-          "instruction": "Check every figure you claimed in the record and keep your copy.",
-          "startSeconds": 166,
-          "thumb": "videos/itsa-annual-from-book/annual-submission-from-book-22-thumb.webp",
-          "full": "videos/itsa-annual-from-book/annual-submission-from-book-22.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 512,
-          "fullWidth": 1000,
-          "fullHeight": 1068
+          "caption": "The allowance and the claim are on the record, ready to keep.",
+          "instruction": "Check each allowance and claim on the record and keep your copy."
         }
       ],
       "chapters": [
@@ -8038,7 +7933,8 @@
       ],
       "sections": {
         "recordsFigures": 44
-      }
+      },
+      "awaitingRecording": true
     },
     {
       "id": "itsa-loss-claims",
@@ -8085,109 +7981,108 @@
       "videoId": "iMTKA__3TZk",
       "walkthrough": [
         {
+          "scene": "business-list",
+          "headline": "The business HMRC lists",
+          "caption": "HMRC lists each business that it holds for you, with its ID.",
+          "instruction": "Pick the business that made the loss."
+        },
+        {
           "scene": "losses-and-claims",
-          "step": 1,
+          "step": 0,
           "headline": "A loss, three ways",
           "caption": "A loss can carry forward, sideways, or back to an earlier year.",
           "instruction": "Read the three claims this page offers: carry forward, carry sideways and carry back to an earlier year."
         },
         {
           "scene": "losses-and-claims",
-          "step": 2,
+          "step": 1,
           "headline": "A sandbox example",
           "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "scene": "losses-and-claims",
-          "step": 5,
-          "headline": "The self-employment ID",
-          "caption": "The self-employment business's own ID.",
-          "instruction": "Enter the self-employment business ID in Business ID."
+          "step": 4,
+          "headline": "The business ID is filled in",
+          "caption": "The form holds the ID of the business that you picked from HMRC's list.",
+          "instruction": "Check that Business ID holds the ID of the business that you picked on the dashboard."
         },
         {
           "scene": "losses-and-claims",
-          "step": 6,
+          "step": 5,
           "headline": "Choose the tax year",
           "caption": "HMRC's sandbox needs this tax year for carry-back claims.",
           "instruction": "Choose 2026-27 in the Tax year list."
         },
         {
           "scene": "losses-and-claims",
-          "step": 7,
-          "headline": "The year has not ended",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "instruction": "Make the claim once the tax year has ended."
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 9,
+          "step": 8,
           "headline": "Load the loss position",
           "caption": "Load this business's loss position for the year.",
           "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 10,
+          "step": 9,
           "headline": "Nothing recorded yet",
           "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
           "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
         },
         {
           "scene": "losses-and-claims",
-          "step": 12,
+          "step": 11,
           "headline": "Carry the loss sideways",
-          "caption": "Carry sideways: set this year's loss against this year's other income.",
-          "instruction": "Enter the loss to set against this year's other income in Loss set against this year's other income."
+          "caption": "The loss is £450. Set £300 of it against this year's other income.",
+          "instruction": "Under Carry sideways, enter the part of the loss to set against this year's other income."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 12,
+          "headline": "Carry the loss back",
+          "caption": "Carry the other £150 back against the income of the year before.",
+          "instruction": "In the first box under Carry back, enter the part of the loss to set against the income of the year before."
         },
         {
           "scene": "losses-and-claims",
           "step": 13,
-          "headline": "Carry the loss back",
-          "caption": "Carry back: set the rest against an earlier year's general income.",
-          "instruction": "Enter the loss to set against an earlier year's general income in Set against an earlier year's general income."
+          "headline": "Which claim goes first",
+          "caption": "Claiming both at once means saying which one HMRC applies first.",
+          "instruction": "Read the section on which claim applies first. It appears when you claim both."
         },
         {
           "scene": "losses-and-claims",
           "step": 14,
-          "headline": "Which claim goes first",
-          "caption": "Claiming both at once means saying which one HMRC applies first.",
-          "instruction": "Read the Which claim applies first section, which appears when you claim both."
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 15,
           "headline": "Sideways applies first",
-          "caption": "Sideways first, then whatever is left carries back.",
-          "instruction": "Choose Carry sideways first in the Which claim applies first list."
+          "caption": "HMRC applies the £300 sideways first, then the £150 carried back.",
+          "instruction": "In that section, choose to carry sideways first."
         },
         {
           "scene": "losses-and-claims",
-          "step": 18,
-          "headline": "Save the claim",
-          "caption": "Save the claim.",
+          "step": 17,
+          "headline": "Save both claims",
+          "caption": "Save both claims.",
           "instruction": "Choose Save losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 19,
-          "headline": "The sandbox accepts it",
-          "caption": "HMRC's sandbox accepts the claim.",
-          "instruction": "Read the result to check that the sandbox accepted the claim."
+          "step": 18,
+          "headline": "The sandbox accepts them",
+          "caption": "HMRC's sandbox accepts both claims.",
+          "instruction": "Read the result to check that the sandbox accepted both claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 20,
+          "step": 19,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
           "instruction": "Read the record for its reference, its status and the date."
         },
         {
           "scene": "losses-and-claims",
-          "step": 22,
+          "step": 21,
           "headline": "Keep this copy",
-          "caption": "Every loss and claim you sent is on the record, with which applies first.",
-          "instruction": "Check each loss and claim in the record, and which applies first, and keep your copy."
+          "caption": "Both claims are on the record, with which one applies first.",
+          "instruction": "Check each claim in the record, and which applies first, and keep your copy."
         }
       ],
       "awaitingRecording": true
@@ -8238,100 +8133,100 @@
       "walkthrough": [
         {
           "scene": "losses-and-claims",
-          "step": 1,
+          "step": 3,
+          "headline": "A foreign rental loss",
+          "caption": "A rental loss abroad is claimed here too.",
+          "instruction": "Choose Go to losses and claims on the Income Tax dashboard."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 4,
           "headline": "A sandbox example",
           "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "scene": "losses-and-claims",
-          "step": 2,
-          "headline": "A foreign rental loss",
-          "caption": "A rental loss abroad is claimed here too.",
-          "instruction": "Choose Go to losses and claims on the Self Assessment dashboard."
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 5,
+          "step": 7,
           "headline": "Foreign property business",
-          "caption": "Choose foreign property as the business type.",
+          "caption": "The business type is Foreign property.",
           "instruction": "Choose Foreign property in the Business type list."
         },
         {
           "scene": "losses-and-claims",
-          "step": 6,
+          "step": 8,
           "headline": "Only carries forward",
           "caption": "Carry-back is only for a sole trade. A landlord's loss carries forward.",
           "instruction": "Read the hint under Business type: only a sole trade can carry a loss back."
         },
         {
           "scene": "losses-and-claims",
-          "step": 7,
+          "step": 9,
           "headline": "The foreign property ID",
-          "caption": "This foreign property business's own ID.",
+          "caption": "This foreign property business has its own ID.",
           "instruction": "Enter the foreign property business ID in Business ID."
         },
         {
           "scene": "losses-and-claims",
-          "step": 8,
+          "step": 10,
           "headline": "Choose the tax year",
           "caption": "The tax year this loss falls in.",
           "instruction": "Choose the Tax year of the loss."
         },
         {
           "scene": "losses-and-claims",
-          "step": 9,
-          "headline": "The year has not ended",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "instruction": "Make the claim once the tax year has ended."
-        },
-        {
-          "scene": "losses-and-claims",
-          "step": 11,
+          "step": 13,
           "headline": "Load the loss position",
-          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "caption": "Load this business's loss position for the year.",
           "instruction": "Choose Load losses and claims."
         },
         {
           "scene": "losses-and-claims",
           "step": 14,
+          "headline": "Nothing recorded yet",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
+        },
+        {
+          "scene": "losses-and-claims",
+          "step": 16,
           "headline": "No carry-back for property",
           "caption": "This form has no Carry back section. A property business cannot carry a loss back.",
           "instruction": "Check that the form offers no carry-back box for a property business."
         },
         {
           "scene": "losses-and-claims",
-          "step": 15,
+          "step": 17,
           "headline": "Carry the loss forward",
-          "caption": "This year's loss, carried forward to set against next year's rental income.",
+          "caption": "The loss is set against later profits of the same foreign property business, until used up.",
           "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
         },
         {
           "scene": "losses-and-claims",
-          "step": 18,
+          "step": 20,
           "headline": "Save the claim",
           "caption": "Save the claim.",
           "instruction": "Choose Save losses and claims."
         },
         {
           "scene": "losses-and-claims",
-          "step": 19,
+          "step": 21,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the claim.",
           "instruction": "Read the result to check that the sandbox accepted the claim."
         },
         {
           "scene": "losses-and-claims",
-          "step": 20,
+          "step": 22,
           "headline": "The record as submitted",
           "caption": "Saved. This is the record as submitted: its reference, its status and the date.",
           "instruction": "Read the record for its reference, its status and the date."
         },
         {
           "scene": "losses-and-claims",
-          "step": 22,
+          "step": 24,
           "headline": "Keep this copy",
-          "caption": "The loss the sandbox holds for next year is on the record, ready to keep.",
+          "caption": "The record shows the loss you sent, carried forward. Keep your copy.",
           "instruction": "Check the loss carried forward in the record and keep your copy."
         }
       ],

@@ -261,9 +261,13 @@
           "value": "2026-27"
         },
         {
+          "action": "testScenario",
+          "value": "NOT_FOUND"
+        },
+        {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load what HMRC already holds for the year.",
+          "caption": "Load what HMRC holds for this year.",
           "headline": "Load the year so far",
           "keyWord": "Load",
           "instruction": "Choose Load annual submission."
@@ -274,14 +278,18 @@
           "label": "Loading the annual submission"
         },
         {
-          "scrollTo": ".form-group:has(#basisAdjustment)",
-          "action": "fill",
-          "target": "#basisAdjustment",
-          "value": "",
-          "caption": "HMRC's test service loads an example claim. Clear one that is not yours.",
-          "headline": "Clear a claim not yours",
-          "keyWord": "Clear",
-          "instruction": "Clear any claim on the form that is not yours."
+          "scrollTo": "#annualEditForm [data-records-line]",
+          "action": "point",
+          "target": "#annualEditForm [data-records-line]",
+          "dwellMs": 700,
+          "caption": "HMRC holds no annual submission yet for this tax year.",
+          "headline": "No annual submission yet",
+          "keyWord": "yet",
+          "instruction": "Read the line that says what HMRC holds for the year."
+        },
+        {
+          "action": "testScenario",
+          "value": ""
         },
         {
           "scrollTo": "#booksImport",
@@ -305,7 +313,7 @@
           "target": "#annualInvestmentAllowance",
           "dwellMs": 700,
           "caption": "The van bought this year fills as the annual investment allowance.",
-          "headline": "Allowances from your records",
+          "headline": "The allowance from your records",
           "keyWord": "records",
           "instruction": "Check the allowances against your records."
         },
@@ -314,9 +322,9 @@
           "target": "#class4NicsExemptionReason",
           "value": "over-state-pension-age",
           "caption": "Then what your records cannot say: a claim, such as no Class 4 National Insurance.",
-          "headline": "Add your own claims",
-          "keyWord": "claims",
-          "instruction": "Choose the reason in the Class 4 National Insurance exemption reason list, if one applies."
+          "headline": "Add your own claim",
+          "keyWord": "claim",
+          "instruction": "Choose the reason in the Class 4 National Insurance exemption reason list, if one applies. Over State Pension age applies from the 6 April after you reach it."
         },
         {
           "action": "point",
@@ -346,9 +354,9 @@
           "action": "point",
           "target": "#checkPage .review-table",
           "dwellMs": 900,
-          "caption": "The year's figures from your records, with each claim marked as a claim.",
-          "headline": "Figures and claims",
-          "keyWord": "claims",
+          "caption": "The figure from your records, and your own claim, marked as a claim.",
+          "headline": "The figure and the claim",
+          "keyWord": "claim",
           "instruction": "Check each figure and each claim."
         },
         {
@@ -406,11 +414,11 @@
           "action": "point",
           "scrollTo": "#annualSubmissionCopy .customer-copy-section:nth-of-type(2)",
           "target": "#annualSubmissionCopy tr:has-text('Annual investment allowance')",
-          "caption": "Every figure you claimed is on the record, ready to keep.",
+          "caption": "The allowance and the claim are on the record, ready to keep.",
           "headline": "Keep this copy",
           "keyWord": "keep",
           "dwellMs": 600,
-          "instruction": "Check every figure you claimed in the record and keep your copy."
+          "instruction": "Check each allowance and claim on the record and keep your copy."
         },
         {
           "action": "hold",

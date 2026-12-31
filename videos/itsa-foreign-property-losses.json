@@ -233,25 +233,39 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/lossesAndClaims.html",
-          "waitFor": "#itsaLossesLoadForm"
+          "waitFor": "p.hint[data-feature-status='sandbox']"
         },
         {
-          "action": "caption",
-          "text": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "holdMs": 1200,
+          "action": "select",
+          "target": "#typeOfBusiness",
+          "value": "foreign-property"
+        },
+        {
+          "action": "fill",
+          "target": "#businessId",
+          "value": "XFIS00000000003"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
+          "caption": "A rental loss abroad is claimed here too.",
+          "headline": "A foreign rental loss",
+          "keyWord": "foreign",
+          "instruction": "Choose Go to losses and claims on the Income Tax dashboard."
+        },
+        {
+          "action": "point",
+          "target": "p.hint[data-feature-status='sandbox']",
+          "dwellMs": 600,
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
           "headline": "A sandbox example",
           "keyWord": "sandbox",
           "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
-          "action": "caption",
-          "text": "A rental loss abroad is claimed here too.",
-          "holdMs": 1200,
-          "headline": "A foreign rental loss",
-          "keyWord": "foreign",
-          "instruction": "Choose Go to losses and claims on the Self Assessment dashboard."
+          "action": "callToAction"
         },
-        { "action": "callToAction" },
         {
           "action": "type",
           "target": "#nino",
@@ -260,10 +274,10 @@
           "secret": true
         },
         {
-          "action": "select",
+          "action": "point",
           "target": "#typeOfBusiness",
-          "value": "foreign-property",
-          "caption": "Choose foreign property as the business type.",
+          "dwellMs": 600,
+          "caption": "The business type is Foreign property.",
           "headline": "Foreign property business",
           "keyWord": "Foreign",
           "instruction": "Choose Foreign property in the Business type list."
@@ -278,10 +292,10 @@
           "instruction": "Read the hint under Business type: only a sole trade can carry a loss back."
         },
         {
-          "action": "fill",
+          "action": "point",
           "target": "#businessId",
-          "value": "XFIS00000000003",
-          "caption": "This foreign property business's own ID.",
+          "dwellMs": 600,
+          "caption": "This foreign property business has its own ID.",
           "headline": "The foreign property ID",
           "keyWord": "ID",
           "instruction": "Enter the foreign property business ID in Business ID."
@@ -297,11 +311,7 @@
         },
         {
           "action": "checkHidden",
-          "target": "#suspendTemporalValidations",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "headline": "The year has not ended",
-          "keyWord": "ended",
-          "instruction": "Make the claim once the tax year has ended."
+          "target": "#suspendTemporalValidations"
         },
         {
           "action": "testScenario",
@@ -310,7 +320,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "caption": "Load this business's loss position for the year.",
           "headline": "Load the loss position",
           "keyWord": "loss",
           "instruction": "Choose Load losses and claims."
@@ -318,7 +328,11 @@
         {
           "action": "await",
           "until": "#lossesEditForm",
-          "label": "Loading losses and claims"
+          "label": "Loading losses and claims",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "headline": "Nothing recorded yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
         },
         {
           "action": "testScenario",
@@ -337,7 +351,7 @@
           "action": "fill",
           "target": "#currentYearLosses",
           "value": "250",
-          "caption": "This year's loss, carried forward to set against next year's rental income.",
+          "caption": "The loss is set against later profits of the same foreign property business, until used up.",
           "headline": "Carry the loss forward",
           "keyWord": "forward",
           "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
@@ -387,7 +401,7 @@
           "action": "point",
           "scrollTo": "#lossesCopy .customer-copy-section:nth-of-type(2)",
           "target": "#lossesCopy .customer-copy-section:nth-of-type(2)",
-          "caption": "The loss the sandbox holds for next year is on the record, ready to keep.",
+          "caption": "The record shows the loss you sent, carried forward. Keep your copy.",
           "headline": "Keep this copy",
           "keyWord": "keep",
           "dwellMs": 600,
@@ -405,9 +419,15 @@
           "action": "hold",
           "ms": 1200
         },
-        { "action": "nextVideo" },
-        { "action": "subscribeAsk" },
-        { "action": "endCard" }
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
       ]
     }
   ]
