@@ -1984,140 +1984,140 @@
         },
         {
           "scene": "quarterly-update-form",
-          "step": 0,
+          "step": 1,
           "headline": "Back to the dashboard",
           "caption": "Back to the dashboard to open the filing form.",
-          "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard."
+          "instruction": "Go back to the Self Assessment dashboard."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 1,
+          "step": 2,
           "headline": "File the open quarter",
-          "caption": "This is the form an open quarter is filed on.",
-          "instruction": "Check that this is the form that files the open quarter."
+          "caption": "Choose to file a quarterly update, for the open quarter.",
+          "instruction": "Choose Go to file a quarterly update."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 3,
+          "step": 4,
           "headline": "NI number carries over",
           "caption": "The National Insurance number carries over.",
           "instruction": "Check that the National Insurance number is the one you entered before."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 4,
+          "step": 5,
           "headline": "Same business ID",
           "caption": "The business you picked carries over with its ID.",
           "instruction": "Check that Business ID is the business you picked from HMRC's list."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 5,
+          "step": 6,
           "headline": "Choose the tax year",
           "caption": "Then the tax year this quarter falls in.",
           "instruction": "Choose the Tax year of the quarter."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 8,
+          "step": 9,
           "headline": "Load your records",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
           "instruction": "Drop your DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 9,
+          "step": 10,
           "headline": "Filled from your records",
           "caption": "The income and expenses fill from the book.",
           "instruction": "Read the status line that says the figures are filled from your book."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 10,
+          "step": 11,
           "headline": "Sales from the book",
           "caption": "The quarter's sales. You type no figure here.",
           "instruction": "Check the turnover against your records."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 11,
+          "step": 12,
           "headline": "Costs from the book",
           "caption": "Materials, wages and the other costs come from the same book.",
           "instruction": "Check each expense against your records."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 13,
+          "step": 14,
           "headline": "Check before you file",
           "caption": "Press File quarterly update to check it first.",
           "instruction": "Choose File quarterly update. The check page opens."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 15,
+          "step": 16,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
           "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 16,
+          "step": 17,
           "headline": "Where each figure came from",
           "caption": "Each figure, and the part of your records it came from.",
           "instruction": "Check each figure and where in your records it came from."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 17,
+          "step": 18,
           "headline": "Confirm the figures",
           "caption": "Confirm that the figures match your records.",
           "instruction": "Tick the box to confirm that the figures match your records."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 18,
+          "step": 19,
           "headline": "File the quarter",
           "caption": "File it with HMRC.",
           "instruction": "Choose File quarterly update on the check page."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 19,
+          "step": 20,
           "headline": "The simulator accepts it",
           "caption": "The simulator accepts the quarterly update. Nothing real is filed.",
           "instruction": "Read the result to check that the quarterly update was accepted."
         },
         {
           "scene": "quarterly-update-form",
-          "step": 21,
+          "step": 22,
           "headline": "The period and the reference",
           "caption": "The result shows the period and an example reference.",
           "instruction": "Check the period and note the HMRC reference on the result."
         },
         {
           "scene": "period-record",
-          "step": 0,
+          "step": 1,
           "headline": "Read the record back",
           "caption": "Open the quarter you filed to read its record.",
           "instruction": "Choose Go to view a period summary, then look up the quarter you filed."
         },
         {
           "scene": "period-record",
-          "step": 6,
+          "step": 7,
           "headline": "Retrieve the record",
           "caption": "Retrieve the period summary from HMRC.",
           "instruction": "Choose Retrieve period summary."
         },
         {
           "scene": "period-record",
-          "step": 8,
+          "step": 9,
           "headline": "Period ID, status and date",
           "caption": "The record shows its period ID, its status and the date it was retrieved.",
           "instruction": "Read the period ID, status and date retrieved at the top of the record."
         },
         {
           "scene": "period-record",
-          "step": 10,
+          "step": 11,
           "headline": "The totals it holds",
           "caption": "Below it, the income and expenses the simulator holds for the quarter.",
           "instruction": "Check the quarter's income and expenses in the record below its heading."
@@ -6014,7 +6014,7 @@
       "videoFile": "target/videos/video-mcp-harness-simulator/mcp-harness.mp4",
       "captionFile": "target/videos/video-mcp-harness-simulator/mcp-harness.vtt",
       "title": "File a company's year through an MCP server: accounts and tax | DIY Accounting Submit",
-      "description": "Do this now: https://submit.diyaccounting.co.uk/go/mcp-harness\n\nDIY Accounting Submit runs as an MCP server, so a chat assistant can file for a company. This video plays a scripted chat that makes real tool calls: it works out a VAT return from the company's DIYA-GL book, asks HMRC for permission on the page, files the return, reads the account back from HMRC, then files the year's accounts. The figures come from an example book and HMRC and Companies House are local simulators. It is a real recording. Try DIY Accounting Submit at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Connect the server\n00:14 The VAT figures\n01:12 HMRC permission\n02:18 File the return\n03:13 Ask HMRC about the account\n04:03 File the accounts",
+      "description": "Do this now: https://submit.diyaccounting.co.uk/go/mcp-harness\n\nDIY Accounting Submit runs as an MCP server, so a chat assistant can file for a company. This video plays a scripted chat that makes real tool calls: it works out a VAT return from the company's DIYA-GL book, asks HMRC for permission on the page, files the return, reads the account back from HMRC, then files the year's accounts. The server in this video is a test server that can file. The web address that you add to claude.ai prepares a return and files nothing: you check the figures and file in your browser. The figures come from an example book and HMRC and Companies House are local simulators. It is a real recording. Try DIY Accounting Submit at https://submit.diyaccounting.co.uk/?utm_source=youtube&utm_medium=video.\n\n00:00 Connect the server\n00:14 The VAT figures\n01:12 HMRC permission\n02:18 File the return\n03:13 Ask HMRC about the account\n04:03 File the accounts",
       "landingPath": "/mcp.html",
       "localizations": {
         "no": {
@@ -6048,9 +6048,31 @@
       "walkthrough": [
         {
           "scene": "configuration",
-          "headline": "Connect the server",
-          "caption": "This runs on local simulators of HMRC and Companies House. Nothing is filed live. One command connects Claude Code to the server. claude.ai takes the web address.",
+          "step": 0,
+          "headline": "A practice run, not live",
+          "caption": "This runs on local simulators of HMRC and Companies House. Nothing is filed live.",
           "instruction": "Copy the command or web address that connects a chat app to the submission server."
+        },
+        {
+          "scene": "configuration",
+          "step": 2,
+          "headline": "One command to connect",
+          "caption": "One command connects Claude Code to the server. claude.ai takes the web address.",
+          "instruction": "Copy the command or web address that connects a chat app to the submission server."
+        },
+        {
+          "scene": "configuration",
+          "step": 3,
+          "headline": "You file in your browser",
+          "caption": "The web address prepares a return and files nothing: you file it in your browser.",
+          "instruction": "Use the web address to prepare a return, then check it and file it in your browser."
+        },
+        {
+          "scene": "configuration",
+          "step": 4,
+          "headline": "A test server that files",
+          "caption": "This test server can file, so the chat shows each step to the end.",
+          "instruction": "Read this chat as a practice run: its server files with local simulators alone."
         },
         {
           "scene": "vat-figures",
@@ -8717,8 +8739,8 @@
         {
           "scene": "assist-check",
           "headline": "Check with HMRC Assist",
-          "caption": "In this preview, ask HMRC Assist to check the return before you submit it. The simulator of HMRC Assist answers with an example message about the figures.",
-          "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
+          "caption": "In this preview, ask HMRC Assist to check the return before you submit it. The simulator answers with an example message. It does not judge these figures.",
+          "instruction": "Choose Check this return with HMRC Assist, then read each message. In this preview the messages are examples."
         },
         {
           "scene": "submit",
@@ -12945,7 +12967,7 @@
         {
           "scene": "submit-form",
           "step": 19,
-          "headline": "From your records",
+          "headline": "The nine boxes",
           "caption": "The nine boxes are filled and read-only.",
           "instruction": "Check the nine boxes and the line that names the records they came from.",
           "startSeconds": 77,

@@ -344,12 +344,12 @@
         },
         {
           "action": "point",
-          "target": "#vatFillSourceLine",
+          "target": "#vatBoxes",
           "dwellMs": 600,
           "caption": "The nine boxes are filled and read-only.",
           "instruction": "Check the nine boxes and the line that names the records they came from.",
-          "headline": "From your records",
-          "keyWord": "records"
+          "headline": "The nine boxes",
+          "keyWord": "nine"
         },
         {
           "action": "type",

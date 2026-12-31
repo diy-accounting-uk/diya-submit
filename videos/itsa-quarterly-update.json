@@ -314,11 +314,14 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/dashboard.html",
-          "waitFor": "#businessPickerForm",
-          "caption": "Back to the dashboard to open the filing form.",
+          "waitFor": "#businessPickerForm"
+        },
+        {
+          "action": "caption",
+          "text": "Back to the dashboard to open the filing form.",
           "headline": "Back to the dashboard",
           "keyWord": "dashboard",
-          "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard."
+          "instruction": "Go back to the Self Assessment dashboard."
         },
         {
           "action": "click",
@@ -326,10 +329,10 @@
             "role": "link",
             "name": "Go to File a Quarterly Update"
           },
-          "caption": "This is the form an open quarter is filed on.",
+          "caption": "Choose to file a quarterly update, for the open quarter.",
           "headline": "File the open quarter",
           "keyWord": "quarter",
-          "instruction": "Check that this is the form that files the open quarter."
+          "instruction": "Choose Go to file a quarterly update."
         },
         {
           "action": "await",
@@ -337,11 +340,9 @@
           "label": "Opening the quarterly update form"
         },
         {
-          "action": "type",
+          "action": "point",
           "target": "#nino",
-          "text": "{{hmrcNino}}",
-          "clear": true,
-          "secret": true,
+          "dwellMs": 500,
           "caption": "The National Insurance number carries over.",
           "headline": "NI number carries over",
           "keyWord": "NI",
@@ -515,8 +516,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/selfEmploymentPeriodView.html",
-          "waitFor": "#itsaSelfEmploymentPeriodViewForm",
-          "caption": "Open the quarter you filed to read its record.",
+          "waitFor": "#itsaSelfEmploymentPeriodViewForm"
+        },
+        {
+          "action": "caption",
+          "text": "Open the quarter you filed to read its record.",
           "headline": "Read the record back",
           "keyWord": "record",
           "instruction": "Choose Go to view a period summary, then look up the quarter you filed."
@@ -557,7 +561,8 @@
           "action": "await",
           "until": "#periodViewResults .customer-copy-header",
           "label": "Waiting for HMRC",
-          "timeoutMs": 60000
+          "timeoutMs": 60000,
+          "scrollTo": "#periodDetails .customer-copy-header"
         },
         {
           "action": "point",

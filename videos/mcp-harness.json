@@ -73,6 +73,22 @@
           "headline": "One command to connect",
           "keyWord": "connect",
           "instruction": "Copy the command or web address that connects a chat app to the submission server."
+        },
+        {
+          "action": "caption",
+          "text": "The web address prepares a return and files nothing: you file it in your browser.",
+          "holdMs": 1200,
+          "headline": "You file in your browser",
+          "keyWord": "browser",
+          "instruction": "Use the web address to prepare a return, then check it and file it in your browser."
+        },
+        {
+          "action": "caption",
+          "text": "This test server can file, so the chat shows each step to the end.",
+          "holdMs": 1200,
+          "headline": "A test server that files",
+          "keyWord": "test",
+          "instruction": "Read this chat as a practice run: its server files with local simulators alone."
         }
       ]
     },

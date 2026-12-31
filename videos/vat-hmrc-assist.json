@@ -504,11 +504,11 @@
           "scrollTo": "#vatFillSourceLine",
           "target": "#hmrcAssistMessages",
           "crop": { "from": "#vatFillSourceDetail", "to": "#submitBtn" },
-          "caption": "The simulator of HMRC Assist answers with an example message about the figures.",
-          "headline": "A message about the figures",
-          "keyWord": "figures",
+          "caption": "The simulator answers with an example message. It does not judge these figures.",
+          "headline": "An example message",
+          "keyWord": "example",
           "dwellMs": 600,
-          "instruction": "Choose Check this return with HMRC Assist, then read the messages about your figures in HMRC's own words."
+          "instruction": "Choose Check this return with HMRC Assist, then read each message. In this preview the messages are examples."
         },
         {
           "action": "hold",
