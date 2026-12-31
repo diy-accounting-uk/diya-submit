@@ -24,7 +24,7 @@
       "taxAuthorityIdentifier": "HMRC",
       "diya-gl:product": "SelfEmployed",
       "diya-gl:vatRegistered": false,
-      "diya-gl:basisOfAccounting": "cash",
+      "diya-gl:basisOfAccounting": "accrual",
       "diya-gl:nino": "EF112233B"
     },
     "accounts": {

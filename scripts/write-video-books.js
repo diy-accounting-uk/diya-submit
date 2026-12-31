@@ -143,7 +143,9 @@ const DEPOSIT_OUT_OF_RENT = {
 };
 
 function landlordBooks(load) {
-  const { book, lines } = shiftBookYears(load(LANDLORD_FIXTURE), 1);
+  const { book: cashBook, lines } = shiftBookYears(load(LANDLORD_FIXTURE), 1);
+  // The year-end book claims an allowance for a boiler, which a landlord on the cash basis cannot.
+  const book = { ...cashBook, entityInformation: { ...cashBook.entityInformation, "diya-gl:basisOfAccounting": "accrual" } };
   return [
     { bookName: "hollis-lettings-2026-27", data: { book, lines } },
     { bookName: "hollis-lettings-2026-27-corrected", data: { book, lines: [...lines, LEFT_OUT_REPAIR] } },
