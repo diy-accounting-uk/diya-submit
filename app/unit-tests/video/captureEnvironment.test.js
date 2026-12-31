@@ -86,7 +86,7 @@ describe("video-capture.yml", () => {
     const options = [...inputs.matchAll(/^ {10}- '([a-z0-9-]+)'$/gm)].map((match) => match[1]);
     const scenes = fs
       .readdirSync("videos")
-      .filter((file) => file.endsWith(".json") && file !== "publish.json" && !file.endsWith(".schema.json"))
+      .filter((file) => file.endsWith(".json") && !["publish.json", "proof.json"].includes(file) && !file.endsWith(".schema.json"))
       .map((file) => file.replace(/\.json$/, ""));
     expect(scenes.filter((scene) => !options.includes(scene))).toEqual([]);
   });

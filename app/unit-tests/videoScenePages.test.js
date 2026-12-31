@@ -26,7 +26,7 @@ const repoRoot = process.cwd();
 
 const scriptNames = fs
   .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
+  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
   .map((file) => file.replace(/\.json$/, ""));
 
 function readSceneScript(name) {

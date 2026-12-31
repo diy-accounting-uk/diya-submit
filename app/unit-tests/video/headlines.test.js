@@ -31,7 +31,7 @@ const scriptNames = fs
   .readdirSync(videosDir)
   .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json"))
   .map((file) => file.replace(/\.json$/, ""))
-  .filter((name) => name !== "publish" && name !== "timer-check");
+  .filter((name) => !["publish", "proof", "timer-check"].includes(name));
 
 describe("every scene script's captioned steps", () => {
   test.each(scriptNames)("%s: every step with caption text carries a headline", (name) => {

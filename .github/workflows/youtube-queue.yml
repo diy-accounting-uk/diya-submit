@@ -1,0 +1,295 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-231 Upload recordings to YouTube inside the day's units
+# - **Use when:** a recording of video-capture.yml is ready for YouTube, an uploaded video is on the live site and must become public, or you need the units used today.
+# - **Does:** youtube-queue.yml runs on main by dispatch, one run at a time. The job budget reads Google's own count of the YouTube units used since midnight Pacific time. The job youtube does the step upload (the video with its translations, its captions and its thumbnail) or public (public, the old recording unlisted, its place in the playlists) for the named items. An item starts only when all it needs fits the day with 1,000 units kept, and a quota refusal ends the run with what is left for each item. The job record puts the ids, chapters, frames and pages on claude/videos-<day> as the agent App, and holds a video that changes a file outside the videos. Each job prints one notice of JSON.
+# - **Run:** `gh workflow run youtube-queue.yml -f step=budget`; `gh workflow run youtube-queue.yml -f step=upload -f items='[{"script":"tour","run":123,"videoId":null,"replaces":null,"left":null}]'`
+# - **Entry:** `.github/workflows/youtube-queue.yml`
+# - **Files:** .github/workflows/youtube-queue.yml, scripts/youtube-upload.js, scripts/lib/video/youtubeBudget.mjs, scripts/lib/video/youtubeQueue.mjs, scripts/lib/video/youtubeRecord.mjs, videos/proof.json, app/unit-tests/youtubeQueueWorkflow.test.js, app/unit-tests/video/youtubeBudget.test.js, app/unit-tests/video/youtubeQueue.test.js, app/unit-tests/video/youtubeRecord.test.js
+# - **Keywords:** youtube queue, youtube quota, quota units, upload recording, publish recording, videos branch, translations, captions, thumbnail
+# - **Related:** OPS-93, OPS-226
+# @end-capability
+
+# The jobs hold one sign-in each: budget has Google's, youtube has the AWS role that reads the two YouTube
+# secrets, and record has the agent App. The role trusts this file on main alone, so no job names a GitHub
+# environment: that would change the subject of the token. Each log is public.
+
+name: youtube queue
+run-name: "youtube ${{ inputs.step }}${{ inputs.request && format(' [{0}]', inputs.request) || '' }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: 'What to do: read the budget, upload recordings, or make uploaded videos public'
+        type: choice
+        required: true
+        options:
+          - budget
+          - upload
+          - public
+      items:
+        description: 'A JSON array of {"script", "run", "videoId", "replaces", "left"}, with null for what is not known'
+        type: string
+        required: false
+        default: '[]'
+      queue-units:
+        description: 'The units that the queue has spent today'
+        type: string
+        required: false
+        default: '0'
+      queue-uploads:
+        description: 'The uploads that the queue has made today'
+        type: string
+        required: false
+        default: '0'
+      used:
+        description: 'The units used today, by hand; it can only raise the figure that is read'
+        type: string
+        required: false
+        default: '0'
+      request:
+        description: 'The id of the request that started this run, for the name of the run'
+        type: string
+        required: false
+        default: ''
+
+concurrency:
+  group: youtube-queue
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  AWS_REGION: 'eu-west-2'
+  PROD_ACCOUNT_ID: '972912397388'
+  QUEUE_ROLE_NAME: 'submit-prod-youtube-queue-role'
+
+jobs:
+  budget:
+    name: budget
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+    outputs:
+      day: ${{ steps.budget.outputs.day }}
+      used: ${{ steps.budget.outputs.used }}
+      uploads: ${{ steps.budget.outputs.uploads }}
+    steps:
+      - name: Check the ref and the request
+        env:
+          REQUEST: ${{ inputs.request }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::youtube-queue runs on main only"
+            exit 1
+          fi
+          if [ -n "$REQUEST" ] && [[ ! $REQUEST =~ ^[0-9]{8}T[0-9]{6}Z-[0-9a-f]{4}$ ]]; then
+            echo "::error::request is not the id of a request"
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+
+      - name: Read the GitHub provider from infra/google/gcp/identity.toml
+        id: identity
+        run: |
+          node -e '
+            const TOML = require("@iarna/toml");
+            const fs = require("node:fs");
+            const c = TOML.parse(fs.readFileSync("infra/google/gcp/identity.toml", "utf-8"));
+            const provider = c.workload_identity_pool.provider.find((p) => p.type === "oidc");
+            console.log(`provider=projects/${c.project.number}/locations/global/workloadIdentityPools/${c.workload_identity_pool.id}/providers/${provider.id}`);
+            console.log(`service-account=${c.service_account.email}`);
+          ' | tee -a "$GITHUB_OUTPUT"
+
+      # Without a sign-in the next step says so and uses the queue's own sum.
+      - name: Authenticate to Google by federation
+        continue-on-error: true
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ steps.identity.outputs.provider }}
+          service_account: ${{ steps.identity.outputs.service-account }}
+
+      - name: Read the units used today
+        id: budget
+        env:
+          QUEUE_UNITS: ${{ inputs.queue-units }}
+          QUEUE_UPLOADS: ${{ inputs.queue-uploads }}
+          USED: ${{ inputs.used }}
+        run: node scripts/lib/video/youtubeBudget.mjs
+
+  youtube:
+    name: youtube
+    needs: budget
+    if: ${{ inputs.step != 'budget' }}
+    runs-on: ubuntu-24.04
+    # Google's access token lasts an hour.
+    timeout-minutes: 55
+    permissions:
+      id-token: write
+      contents: read
+      actions: read
+    outputs:
+      recordable: ${{ steps.queue.outputs.recordable }}
+    env:
+      STEP: ${{ inputs.step }}
+      ITEMS: ${{ inputs.items }}
+      USED: ${{ needs.budget.outputs.used }}
+      UPLOADS: ${{ needs.budget.outputs.uploads }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+
+      - name: Assume the YouTube queue's role via GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT_ID }}:role/${{ env.QUEUE_ROLE_NAME }}
+          role-session-name: youtube-queue-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+          audience: sts.amazonaws.com
+          role-skip-session-tagging: true
+          retry-max-attempts: 3
+
+      - name: Do the step for each item
+        id: queue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_FILE: ${{ runner.temp }}/youtube-queue.json
+        run: node scripts/youtube-upload.js --queue-step "$STEP"
+
+      # The items as they came, when the job ended before it had a state of its own.
+      - name: Write the notice
+        if: ${{ always() }}
+        env:
+          STATE_FILE: ${{ runner.temp }}/youtube-queue.json
+        run: |
+          set -euo pipefail
+          if [ ! -s "$STATE_FILE" ]; then
+            jq -cn --arg step "$STEP" --argjson used "${USED:-0}" --arg items "$ITEMS" '
+              {step: $step, used: $used, items: [($items | fromjson? // [])[]? | objects |
+                {script, videoId, replaces, left, units: 0, error: "not-started"}], stopped: null}' >"$STATE_FILE"
+          fi
+          jq -rj '"::notice title=youtube-queue::" + (tojson | gsub("%"; "%25")) + "\n"' "$STATE_FILE"
+
+  record:
+    name: record
+    needs:
+      - budget
+      - youtube
+    if: ${{ !cancelled() && inputs.step == 'upload' && needs.youtube.outputs.recordable != '' && needs.youtube.outputs.recordable != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      # The whole history, because the day's branch is compared with the commit it left main at.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A full npm ci: the install script of ffmpeg-static downloads the binary that cuts the frames.
+      - name: Set up the toolchain
+        timeout-minutes: 6
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: scripts
+
+      - name: Put the videos into the lists and the pages
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECORDABLE: ${{ needs.youtube.outputs.recordable }}
+          DAY: ${{ needs.budget.outputs.day }}
+          STATE_FILE: ${{ runner.temp }}/youtube-record.json
+          MESSAGE_FILE: ${{ runner.temp }}/youtube-record-message.txt
+        run: node scripts/lib/video/youtubeRecord.mjs
+
+      - name: Generate a token for diya-agent
+        if: ${{ steps.build.outputs.has-commit == 'true' }}
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      # The App's push starts the checks of the branch, which a push with the workflow's own token does not.
+      - name: Commit to the day's branch
+        if: ${{ steps.build.outputs.has-commit == 'true' }}
+        id: commit
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: ${{ steps.build.outputs.branch }}
+          BASE_SHA: ${{ steps.build.outputs.base }}
+          MESSAGE_FILE: ${{ runner.temp }}/youtube-record-message.txt
+        run: |
+          set -euo pipefail
+          scripts/github-api-commit.sh --repo "$GITHUB_REPOSITORY" --branch "$BRANCH" \
+            --base-sha "$BASE_SHA" --message-file "$MESSAGE_FILE" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Write the notice
+        if: ${{ always() }}
+        env:
+          COMMIT: ${{ steps.commit.outputs.commit-oid }}
+          COMMIT_OUTCOME: ${{ steps.commit.outcome }}
+          STATE_FILE: ${{ runner.temp }}/youtube-record.json
+        run: |
+          set -euo pipefail
+          if [ ! -s "$STATE_FILE" ]; then echo '{"branch":null,"commit":null,"scripts":[]}' >"$STATE_FILE"; fi
+          jq -rj --arg commit "$COMMIT" --arg outcome "$COMMIT_OUTCOME" '
+            .commit = (if $commit == "" then null else $commit end)
+            | if $outcome == "failure" then .scripts = [] else . end
+            | "::notice title=youtube-queue::" + (tojson | gsub("%"; "%25")) + "\n"' "$STATE_FILE"
+
+      - name: Fail when a video is held
+        if: ${{ steps.build.outputs.held != '' && steps.build.outputs.held != '0' }}
+        run: |
+          echo "::error::A video is held, because its build failed or changes a file that is no file of the videos. The notice names it."
+          exit 1

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developers.google.com/youtube/v3/docs/videos/insert",
+  "channel": "https://www.youtube.com/@DIYAccountingSubmit",
+  "status": {
+    "embeddable": false,
+    "publicStatsViewable": false,
+    "selfDeclaredMadeForKids": false,
+    "license": "youtube",
+    "privacyStatus": "private"
+  },
+  "videos": [
+    {
+      "id": "timer-check",
+      "publish": true,
+      "videoId": null,
+      "sourceRun": null,
+      "sourceArtifact": null,
+      "videoFile": null,
+      "captionFile": null,
+      "pipelineVersion": null,
+      "title": "Timer check of the recorder | DIY Accounting Submit",
+      "description": "A rehearsal of the upload, with one slow page load. It is private, and no page or playlist shows it. https://submit.diyaccounting.co.uk/",
+      "tags": ["DIY Accounting"],
+      "categoryId": "27",
+      "thumbnail": "web/marketing/images/thumbnails/tour.jpg"
+    }
+  ]
+}

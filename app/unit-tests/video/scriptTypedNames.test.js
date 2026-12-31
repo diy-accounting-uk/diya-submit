@@ -8,7 +8,7 @@ import { describe, test, expect } from "vitest";
 const videosDir = path.resolve("videos");
 const scripts = fs
   .readdirSync(videosDir)
-  .filter((name) => name.endsWith(".json") && name !== "publish.json")
+  .filter((name) => name.endsWith(".json") && !["publish.json", "proof.json"].includes(name))
   .map((name) => ({ name, script: JSON.parse(fs.readFileSync(path.join(videosDir, name), "utf8")) }))
   .filter(({ script }) => Array.isArray(script.scenes));
 

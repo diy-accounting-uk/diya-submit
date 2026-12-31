@@ -191,7 +191,7 @@ describe("dropFile steps", () => {
 describe("every scene script in the repo", () => {
   const names = fs
     .readdirSync(videosDir)
-    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
+    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
     .map((file) => file.replace(/\.json$/, ""));
 
   test.each(names)("%s validates", (name) => {
@@ -429,7 +429,7 @@ describe("environments", () => {
 
   const allScriptNames = fs
     .readdirSync(videosDir)
-    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
+    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
     .map((file) => file.replace(/\.json$/, ""));
 
   test.each(allScriptNames)("%s declares only known environment values", (name) => {

@@ -56,7 +56,7 @@ const COURSE_VIDEOS = new Set(["course-h-618-3583", "course-k-618-3584", "course
 
 const sceneScripts = fs
   .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
+  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
   .map((file) => JSON.parse(fs.readFileSync(path.join(videosDir, file), "utf8")));
 
 function script(scenes) {

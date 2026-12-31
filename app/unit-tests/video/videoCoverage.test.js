@@ -25,7 +25,7 @@ function readJson(filePath) {
 
 const sceneScripts = fs
   .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
+  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && !["publish.json", "proof.json"].includes(file))
   .map((file) => file.replace(/\.json$/, ""))
   .map((name) => ({ name, script: readJson(path.join(videosDir, `${name}.json`)) }));
 
