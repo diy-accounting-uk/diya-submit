@@ -5500,8 +5500,8 @@ hash = "74c58757285c"
 cy = '''Yn darllen {file}...'''
 
 [strings."widget.books-could-not-import"]
-hash = "5bfd81210a2f"
-cy = '''Methu mewnforio {file}: {reason}.'''
+hash = "6a471589cebd"
+cy = '''Methu mewnforio {file}. {reason}. Dim wedi’i lenwi.'''
 
 [strings."widget.books-handoff-sign-in"]
 hash = "18044f42ff77"
@@ -40260,16 +40260,16 @@ hash = "fcaaa034b5ff"
 cy = '''Lle nad yw’r Dreth Gorfforaeth yr un fath ag yn y daenlen'''
 
 [strings."ch.tax-difference.intro"]
-hash = "1c3a26985d2c"
-cy = '''Mae’r ffurflen yn defnyddio cyfrifiad treth Submit. Mae taenlen Company yn rhoi swm arall ar gyfer pob ffigur isod. Yna mae ffigur ar gyfer CThEF neu Dŷ’r Cwmnïau yn cael ei dalgrynnu i bunnoedd cyfan lle maent yn gofyn am hynny.'''
+hash = "bbb1bd0ee8c8"
+cy = '''Mae’r ffurflen yn defnyddio cyfrifiad treth Submit. Mae rheolau taenlen Company yn rhoi swm arall ar gyfer pob ffigur isod, o’r un cofnodion. Yna mae ffigur ar gyfer CThEF neu Dŷ’r Cwmnïau yn cael ei dalgrynnu i bunnoedd cyfan lle maent yn gofyn am hynny.'''
 
 [strings."ch.tax-difference.column-figure"]
 hash = "1f5be66894e5"
 cy = '''Ffigur'''
 
 [strings."ch.tax-difference.column-spreadsheet"]
-hash = "f3befcc6b14e"
-cy = '''Taenlen'''
+hash = "32c2ae1d6a2a"
+cy = '''Rheolau’r daenlen'''
 
 [strings."ch.tax-difference.column-form"]
 hash = "cf704bbfff31"
@@ -42365,6 +42365,350 @@ cy = '''{year}: {bookAmount} yw asedau net y llyfr a {fileAmount} yw rhai’r ff
 hash = "3afd718fb202"
 cy = '''Cynhyrchu taenlenni {package}'''
 
+[strings."workbook.turnover"]
+hash = "f88be10f9d60"
+cy = '''trosiant o {amount}'''
+
+[strings."workbook.cost-of-sales"]
+hash = "f377ab955cf1"
+cy = '''cost gwerthiannau o {amount}'''
+
+[strings."workbook.other-direct-costs"]
+hash = "5cb0fdd463cf"
+cy = '''costau uniongyrchol eraill o {amount}'''
+
+[strings."workbook.expenses"]
+hash = "37eb073ace4d"
+cy = '''treuliau o {amount}'''
+
+[strings."workbook.loss"]
+hash = "d92f6df7ed54"
+cy = '''colled cyn treth o {amount}'''
+
+[strings."workbook.profit"]
+hash = "364f2aec9af9"
+cy = '''elw cyn treth o {amount}'''
+
+[strings."workbook.income-tax"]
+hash = "6437f25e1ffc"
+cy = '''Treth Incwm ac Yswiriant Gwladol o {amount}'''
+
+[strings."workbook.corporation-tax"]
+hash = "97cbe6e10390"
+cy = '''Treth Gorfforaeth o {amount}'''
+
+[strings."workbook.net-liabilities"]
+hash = "51c3526ae1a5"
+cy = '''rhwymedigaethau net o {amount}'''
+
+[strings."workbook.net-assets"]
+hash = "9717795dcfa7"
+cy = '''asedau net o {amount}'''
+
+[strings."workbook.figure-differs"]
+hash = "2b1419a768f7"
+cy = '''Mae eich gweithlyfr yn dangos {workbook}. Ein ffigur ni yw {ours}.'''
+
+[strings."workbook.account-other-expenses"]
+hash = "b00cc3144561"
+cy = '''treuliau eraill'''
+
+[strings."workbook.account-first-sales"]
+hash = "ee5627cc63ce"
+cy = '''y math cyntaf o werthiant'''
+
+[strings."workbook.account-direct-costs"]
+hash = "830e24f513dd"
+cy = '''costau uniongyrchol eraill'''
+
+[strings."workbook.reason-total"]
+hash = "e6257c6ba8a9"
+cy = '''mae ei swm yn adio rhesi eraill y golofn'''
+
+[strings."workbook.reason-below"]
+hash = "b925c3607cd3"
+cy = '''mae o dan res {last}, y rhes olaf y mae’r ddalen yn ei hadio'''
+
+[strings."workbook.reason-date-words"]
+hash = "40a444707d45"
+cy = '''ei dyddiad yw “{words}”, ac nid dyddiad yw hwnnw'''
+
+[strings."workbook.reason-no-date"]
+hash = "aae33737264c"
+cy = '''nid oes dyddiad ganddi'''
+
+[strings."workbook.reason-amount-words"]
+hash = "dea6ee0d555f"
+cy = '''ei swm yw “{words}”, ac nid rhif yw hwnnw'''
+
+[strings."workbook.reason-no-amount"]
+hash = "f1249674c3df"
+cy = '''mae ganddi ddyddiad ond dim swm'''
+
+[strings."workbook.reason-letter"]
+hash = "597433cf1f0f"
+cy = '''ei llythyren yw “{words}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}'''
+
+[strings."workbook.reason-no-letter"]
+hash = "cacd8b241776"
+cy = '''nid oes llythyren ganddi, felly mae’n cyfrif yn: {account}'''
+
+[strings."workbook.reason-column-words"]
+hash = "1dcfcbd59ad9"
+cy = '''mae colofn {column} yn dal “{words}”, ac nid rhif yw hwnnw'''
+
+[strings."workbook.reason-no-place"]
+hash = "9861d4dcfce0"
+cy = '''nid oes lle i ffigur yn y golofn hon yn y rhes “{words}”'''
+
+[strings."workbook.reason-no-day"]
+hash = "8ae13f04d8d7"
+cy = '''nid oes diwrnod yng ngholofn B y rhes hon ar y ddalen'''
+
+[strings."workbook.reason-final-date"]
+hash = "6678b6d25ae6"
+cy = '''nid yw ei dyddiad masnachu olaf, {date}, yn y llyfr'''
+
+[strings."workbook.row"]
+hash = "de45007f1147"
+cy = '''{file}, dalen {sheet}, rhes {row}: '''
+
+[strings."workbook.row-amount"]
+hash = "00b9b0bd5f39"
+cy = '''{file}, dalen {sheet}, rhes {row}, {amount}: '''
+
+[strings."workbook.more"]
+hash = "1a2612705dd7"
+cy = '''a {count} arall'''
+
+[strings."workbook.left-out-one"]
+hash = "2f8177ac5c11"
+cy = '''Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:'''
+
+[strings."workbook.left-out"]
+hash = "fbbab153e9b1"
+cy = '''Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:'''
+
+[strings."workbook.counted-one"]
+hash = "775ca5678ce0"
+cy = '''Mae 1 rhes yn cyfrif mewn cyfrif cyffredinol, oherwydd bod ei llythyren ar goll neu’n anhysbys. Cywirwch y llythyren yn eich taenlen a llwythwch hi eto:'''
+
+[strings."workbook.counted"]
+hash = "95d0f48cb202"
+cy = '''Mae {count} o resi yn cyfrif mewn cyfrif cyffredinol, oherwydd bod y llythyren ar goll neu’n anhysbys. Cywirwch y llythrennau yn eich taenlen a llwythwch hi eto:'''
+
+[strings."workbook.year-end-differs"]
+hash = "5e862d7f13f2"
+cy = '''Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ond mae dyddiadau ei gofnodion yn perthyn i flwyddyn hyd at {suggested}.'''
+
+[strings."workbook.year-end-missing"]
+hash = "3f43fee5cd9e"
+cy = '''Nid oes diwedd blwyddyn yn y gweithlyfr hwn. Mae dyddiadau ei gofnodion yn perthyn i flwyddyn hyd at {suggested}.'''
+
+[strings."workbook.year-end-other-date"]
+hash = "5a0531765208"
+cy = '''Diwedd y flwyddyn'''
+
+[strings."workbook.year-end-ask"]
+hash = "74375da2c4f9"
+cy = '''Pa ddiwedd blwyddyn sy’n gywir?'''
+
+[strings."workbook.year-end-other"]
+hash = "91ddd2d12699"
+cy = '''Diwedd blwyddyn arall'''
+
+[strings."workbook.year-end-needed"]
+hash = "8e29b5be953a"
+cy = '''Nodwch y dyddiad cyfan, er enghraifft 31 Mawrth 2026.'''
+
+[strings."books.package-part"]
+hash = "65212e970741"
+cy = '''Un gweithlyfr o becyn yw’r ffeil hon. Rhowch holl weithlyfrau’r pecyn mewn un ffeil zip, a dewiswch y ffeil honno.'''
+
+[strings."workbook.amount-with-vat"]
+hash = "3cbaecbbd4f3"
+cy = '''{amount} gan gynnwys TAW'''
+
+[strings."workbook.other-operating-income"]
+hash = "86e926ed84db"
+cy = '''incwm gweithredu arall o {amount}'''
+
+[strings."workbook.list"]
+hash = "1c088992cac5"
+cy = '''{first} a hefyd {last}'''
+
+[strings."workbook.form-lines"]
+hash = "ffa48a040878"
+cy = '''Llenwyd y ffurflen hon o’r ffigurau yr ydym ni’n eu cyfrifo, gyda: {lines}.'''
+
+[strings."workbook.tax-refund"]
+hash = "fe3ade28669f"
+cy = '''ad-daliad treth o {amount}'''
+
+[strings."workbook.left-out-book-one"]
+hash = "77914210794b"
+cy = '''Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:'''
+
+[strings."workbook.left-out-book"]
+hash = "6514e3f63af2"
+cy = '''Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:'''
+
+[strings."workbook.taken-vat"]
+hash = "0e7fbc66f16b"
+cy = '''O’r cofnodion y daw’r naw blwch, nid o’r cyfrifon hyn.'''
+
+[strings."workbook.taken-quarterly"]
+hash = "e861de1ea62c"
+cy = '''Mae’r ffurflen hon yn cymryd incwm a threuliau ei chyfnod o’r cofnodion, nid o’r cyfrifon hyn.'''
+
+[strings."workbook.taken-annual"]
+hash = "d0a6f51f409b"
+cy = '''Dim ond eich lwfansau a’ch addasiadau y mae’r ffurflen hon yn eu cymryd o’r gweithlyfr.'''
+
+[strings."workbook.taken-book"]
+hash = "2dc1dc384fbf"
+cy = '''Y cofnodion sydd yn y llyfr DIYA-GL.'''
+
+[strings."workbook.taken"]
+hash = "15fc4be37419"
+cy = '''O’r cofnodion y llenwyd y ffurflen hon, nid o’r cyfrifon hyn.'''
+
+[strings."workbook.differs-by-row"]
+hash = "9ac278d1333a"
+cy = '''Mae’r rhes honno yn y cyfrifon yn eich gweithlyfr, felly maent yn wahanol i’r ffigurau yr ydym ni’n eu cyfrifo:'''
+
+[strings."workbook.differs-by-rows"]
+hash = "e2cc2a7525d8"
+cy = '''Mae’r rhesi hynny yn y cyfrifon yn eich gweithlyfr, felly maent yn wahanol i’r ffigurau yr ydym ni’n eu cyfrifo:'''
+
+[strings."workbook.differs"]
+hash = "24437826532b"
+cy = '''Nid yw’r cyfrifon yn eich gweithlyfr yr un fath â’r ffigurau y mae ei gofnodion yn eu rhoi:'''
+
+[strings."workbook.check"]
+hash = "55fc64e48dc6"
+cy = '''Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ffeilio.'''
+
+[strings."books.unknown-company"]
+hash = "33a9d1bf7b43"
+cy = '''Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecyn Company, llyfr DIYA-GL a ffeil gyfrifon iXBRL.'''
+
+[strings."books.unknown-vat"]
+hash = "cfa5498989e8"
+cy = '''Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.'''
+
+[strings."books.unknown-sole-trader"]
+hash = "aeb9ec55726c"
+cy = '''Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.'''
+
+[strings."books.unknown"]
+hash = "1c7f291a5f4d"
+cy = '''Nid un o’n taenlenni ni yw hon. Mae’r dudalen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.'''
+
+[strings."widget.books-company-records"]
+hash = "e2dd15ed301f"
+cy = '''Cofnodion cwmni sydd yn {file}. Mae’r ffurflen hon yn cymryd pecyn Self Employed, Basic Sole Trader neu Taxi Driver, neu lyfr DIYA-GL o un ohonynt. Dim wedi’i lenwi.'''
+
+[strings."workbook.name-turnover"]
+hash = "10de4146d82c"
+cy = '''y trosiant'''
+
+[strings."workbook.name-cost-of-sales"]
+hash = "827199b1f72d"
+cy = '''y gost gwerthiannau'''
+
+[strings."workbook.name-other-direct-costs"]
+hash = "830e24f513dd"
+cy = '''y costau uniongyrchol eraill'''
+
+[strings."workbook.name-expenses"]
+hash = "16d3bd8439c7"
+cy = '''y treuliau'''
+
+[strings."workbook.name-profit"]
+hash = "2bbd0bf7fe50"
+cy = '''yr elw cyn treth'''
+
+[strings."workbook.name-income-tax"]
+hash = "f58a2059e937"
+cy = '''y Dreth Incwm a’r Yswiriant Gwladol'''
+
+[strings."workbook.name-corporation-tax"]
+hash = "2390d7d778d3"
+cy = '''y Dreth Gorfforaeth'''
+
+[strings."workbook.name-net-assets"]
+hash = "85723156112a"
+cy = '''yr asedau net'''
+
+[strings."workbook.figure-error"]
+hash = "b9ca617616e6"
+cy = '''Mae eich gweithlyfr yn dangos y gwall {error} yn lle {name}. Ein ffigur ni yw {ours}.'''
+
+[strings."workbook.unread-losses"]
+hash = "6bd59a4e6275"
+cy = '''golledion a ddygwyd ymlaen'''
+
+[strings."workbook.unread-own-use"]
+hash = "d5c518c66faf"
+cy = '''nwyddau a gwasanaethau at eich defnydd eich hun'''
+
+[strings."workbook.unread-other-income"]
+hash = "d30ce47bfc82"
+cy = '''incwm busnes arall'''
+
+[strings."workbook.interest-mark"]
+hash = "b19fef35acc0"
+cy = '''Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly teipiwch {mark} yn {answer}, cadwch y gweithlyfr a llwythwch ef eto.'''
+
+[strings."workbook.interest-clear"]
+hash = "ffeeb36adb08"
+cy = '''Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly cliriwch {answer}, cadwch y gweithlyfr a llwythwch ef eto.'''
+
+[strings."workbook.unread"]
+hash = "e75c08b721c0"
+cy = '''Mae’r gweithlyfr yn cyfrif {amount} o {name}, yn {place}, ac nid yw’r ffigurau hyn yn ei gynnwys.'''
+
+[strings."workbook.error-advice"]
+hash = "b58c49416ad0"
+cy = '''Ar gyfer gwall, chwiliwch am eiriau a deipiwyd lle dylai swm fod, neu am res, dalen neu ffeil a gafodd ei dileu.'''
+
+[strings."workbook.year-end-no-dates"]
+hash = "4d2982e77002"
+cy = '''Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ac nid oes gan yr un o’i gofnodion ddyddiad y gallwn ei ddarllen.'''
+
+[strings."workbook.year-end-in-month"]
+hash = "e5f7f8eeb65c"
+cy = '''Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ond misoedd cyfan sydd mewn pecyn Company.'''
+
+[strings."workbook.year-end-refused"]
+hash = "ce50b8231da9"
+cy = '''Mae’r cofnodion wedi’u dyddio o {first} i {last}, felly nid ydynt yn ffitio blwyddyn hyd at {given}. Dewiswch y diwedd blwyddyn eto, neu cywirwch y dyddiadau yn y gweithlyfr.'''
+
+[strings."workbook.year-end-refused-one-day"]
+hash = "e50165c61ad2"
+cy = '''Mae’r cofnodion wedi’u dyddio {first}, felly nid ydynt yn ffitio blwyddyn hyd at {given}. Dewiswch y diwedd blwyddyn eto, neu cywirwch y dyddiadau yn y gweithlyfr.'''
+
+[strings."workbook.year-end-refused-in-month"]
+hash = "96a3e4c382fc"
+cy = '''Misoedd cyfan sydd mewn pecyn Company, felly nid yw ei flwyddyn yn dod i ben ar {given}. Dewiswch y diwedd blwyddyn eto, er enghraifft {suggested}.'''
+
+[strings."workbook.year-end-ask-any"]
+hash = "07b5943a3063"
+cy = '''Beth yw diwedd y flwyddyn?'''
+
+[strings."itsa-se-period.figures-of-the-period-74f12b"]
+hash = "74f12b3b36f6"
+cy = '''Ffigurau’r cyfnod'''
+
+[strings."itsa-se-amend.figures-of-the-period-74f12b"]
+hash = "74f12b3b36f6"
+cy = '''Ffigurau’r cyfnod'''
+
+[strings."workbook.read-above"]
+hash = "1716220de533"
+cy = '''Darllenwch y rhybudd am eich gweithlyfr uchod.'''
+
 [strings."itsa-tla.earlier-year"]
 hash = "2aa3934d6e06"
 cy = '''Blwyddyn dreth {year}.'''
@@ -42372,3 +42716,11 @@ cy = '''Blwyddyn dreth {year}.'''
 [strings."itsa.books-early-april"]
 hash = "5de5cc7665a5"
 cy = '''Mae’ch cofnodion yn dechrau ar {start}, felly mae’r ffigurau hefyd yn cynnwys eich cofnodion dyddiedig {first} hyd at {last}. Ar gyfer cyfrifon hyd at 31 Mawrth, mae’r diwrnodau hynny yn rhan o’r flwyddyn dreth hon. Mae CThEF yn dweud wrthych am ddefnyddio cyfnodau diweddaru calendr ar gyfer cyfrifon o’r fath: maent yn dod i ben ar 30 Mehefin, 30 Medi, 31 Rhagfyr a 31 Mawrth.'''
+
+[strings."workbook.taken-book-others"]
+hash = "aaa9cfd5ccc7"
+cy = '''Y cofnodion eraill sydd yn y llyfr DIYA-GL.'''
+
+[strings."workbook.check-book"]
+hash = "7ce2b0204854"
+cy = '''Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.'''

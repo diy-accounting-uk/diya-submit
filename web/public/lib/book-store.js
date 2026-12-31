@@ -155,11 +155,20 @@ export function deleteBook(bookId) {
  * @param {{readBookSource: Function, flatRateWorkbookOf: Function, withFlatRateScheme: Function}} bundle - the books bundle
  * @param {Uint8Array} bytes
  * @param {string} name - the file's name
- * @returns {Promise<{kind: string, product?: string, book: object, lines: object[]}>} no product: a book that this site does not read
+ * @param {{yearEnd?: string}} [answers] - the year end that the person gave after the read asked for it
+ * @returns {Promise<{kind: string, product?: string, book: object, lines: object[], agreement?: object, leftOut?: object[]}>}
+ *   no product: a book that this site does not read; agreement and leftOut are a workbook's
  */
-export async function readBookFile(bundle, bytes, name) {
-  const { kind, product, book, lines } = await bundle.readBookSource(bytes, name);
-  return { kind, product, lines, book: (await bundle.flatRateWorkbookOf(bytes)) ? bundle.withFlatRateScheme(book) : book };
+export async function readBookFile(bundle, bytes, name, { yearEnd } = {}) {
+  const { kind, product, book, lines, agreement, leftOut } = await bundle.readBookSource(bytes, name, { yearEnd });
+  return {
+    kind,
+    product,
+    lines,
+    agreement,
+    leftOut,
+    book: (await bundle.flatRateWorkbookOf(bytes)) ? bundle.withFlatRateScheme(book) : book,
+  };
 }
 
 /**

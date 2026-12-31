@@ -229,9 +229,9 @@ async function beforeStartText(bundle, { book, lines }, { periodStart, periodEnd
  * The records of a file for the VAT form. Spreadsheets on the VAT Flat Rate Scheme come back with no book to derive from:
  * fillVat refuses them, with the workbook that holds the person's own figures.
  */
-export async function readVatSource(bundle, bytes, fileName) {
+export async function readVatSource(bundle, bytes, fileName, answers) {
   const flatRate = await bundle.flatRateWorkbookOf(bytes);
-  return flatRate ? { flatRate } : bundle.readBookSource(bytes, fileName);
+  return flatRate ? { flatRate } : bundle.readBookSource(bytes, fileName, answers);
 }
 
 const VAT_NUMBER = /^\d{9}$/;

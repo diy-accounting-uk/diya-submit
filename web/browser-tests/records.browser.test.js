@@ -10,6 +10,7 @@ import { test, expect } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import JSZip from "jszip";
+import { asAnyPackage, writtenPackage, withTurnoverTypedOver } from "@app/test-helpers/workbookPackages.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
@@ -291,5 +292,36 @@ test.describe("the records page", () => {
 
     await page.waitForURL(SIGNED_LINK);
     expect(calls.downloads).toEqual([`/api/v1/books/${STORED_BOOK.bookId}/versions/latest/download?format=diya-gl-zip&clientId=client-1`]);
+  });
+});
+
+test.describe("a workbook saved to the account", () => {
+  test.beforeEach(() => test.setTimeout(180_000));
+  const upload = (page, buffer) => page.locator("#uploadFile").setInputFiles({ name: "accounts.zip", mimeType: "application/zip", buffer });
+
+  test("is saved with a warning when its accounts are not the figures of its entries", async ({ page }) => {
+    const calls = await serveSite(page);
+    await page.goto(RECORDS_URL);
+    await upload(page, await withTurnoverTypedOver(await writtenPackage(), 342700));
+    await expect(page.locator("#uploadResult")).toContainText("Saved", { timeout: 120_000 });
+    await expect(page.locator("#uploadAgreement")).toContainText("The DIYA-GL book has the entries.");
+    await expect(page.locator("#uploadAgreement li").first()).toHaveText(
+      "Your workbook shows turnover of £342,700.00. We work it out as £341,700.00.",
+    );
+    expect(calls.puts).toHaveLength(1);
+  });
+
+  test("asks for the year end that its entries do not agree with, and saves with the answer", async ({ page }) => {
+    const calls = await serveSite(page);
+    await page.goto(RECORDS_URL);
+    await upload(page, await asAnyPackage(await writtenPackage(), { yearEnd: "2026-06-30" }));
+    await expect(page.locator("#uploadResult legend")).toHaveText("What is the year end?", { timeout: 120_000 });
+    expect(calls.puts).toHaveLength(0);
+    await page.getByLabel("31 March 2026").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.locator("#uploadResult")).toContainText("Saved", { timeout: 120_000 });
+    await expect(page.locator("#uploadResult")).toBeFocused();
+    await expect(page.locator("#uploadAgreement")).toBeHidden();
+    expect(calls.puts[0].body.periodCoveredEnd).toBe("2026-03-31");
   });
 });

@@ -63,14 +63,25 @@ function askSideUnclear(container, { lines, count = lines.length, dateText }, an
  * @param {Object<string, () => string|void>} answers - by choice; the text that one gives back stands under the answers
  */
 export function ask(container, { intro, legend, choices, problem = "" }, answers) {
-  const fieldset = element("fieldset", { "class": "records-question-answers", "aria-describedby": "recordsQuestionIntro" });
+  const fieldset = element("fieldset", {
+    "class": "records-question-answers",
+    "aria-describedby": "recordsQuestionIntro recordsQuestionProblem",
+  });
   fieldset.append(element("legend", {}, legend));
   choices.forEach(([value, text]) => {
     const label = element("label", { class: "records-question-choice" });
     label.append(element("input", { type: "radio", name: "recordsQuestionAnswer", value }), ` ${text}`);
     fieldset.append(label);
   });
-  const problemLine = element("p", { id: "recordsQuestionProblem", role: "alert" }, problem);
+  const problemLine = element("p", { id: "recordsQuestionProblem", class: "error-message", role: "alert" });
+  const showProblem = (text) => {
+    problemLine.textContent = text;
+    for (const input of fieldset.querySelectorAll("input")) {
+      if (text) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+  };
+  showProblem(problem);
   const button = element(
     "button",
     { type: "button", id: "recordsQuestionContinue", class: "secondary-button" },
@@ -79,11 +90,11 @@ export function ask(container, { intro, legend, choices, problem = "" }, answers
   button.addEventListener("click", () => {
     const chosen = fieldset.querySelector("input:checked")?.value;
     if (!chosen) {
-      problemLine.textContent = siteText("vat.question-choose", "Choose an answer.");
+      showProblem(siteText("vat.question-choose", "Choose an answer."));
       fieldset.querySelector("input").focus();
       return;
     }
-    problemLine.textContent = answers[chosen]() ?? "";
+    showProblem(answers[chosen]() ?? "");
   });
   container.replaceChildren(...intro, fieldset, problemLine, button);
   container.hidden = false;

@@ -5,9 +5,11 @@
 // The books card's part in the questions that a VAT return (lib/vat-whole-return.js) or a quarterly update
 // (lib/self-employment-fill.js) leaves open: it holds the open question, gives it to the page to ask, and goes on with the fill when the person answers. The page shows
 // it through the card's hooks: onFillWaits() takes the figures before it out, and onQuestion(question, { answer, chooseFile })
-// shows the question, or takes it away when question is null.
+// shows the question, or takes it away when question is null. The year end of a workbook is the question of every form, so
+// the card asks it in its own line, and the answer reads the file again.
 
 import { otherFileAnswer, sha256OfOne } from "./vat-fill.js";
+import { askYearEnd } from "./year-end-question.js";
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
@@ -22,6 +24,7 @@ function siteText(id, english, values) {
  * @param {{onFillWaits?: () => void, onQuestion?: (question: object|null, act?: object) => void}} card.hooks
  * @param {object} card.page - the form's helpers, as lib/vat-fill.js takes them
  * @param {[string, string]} card.periodFields - the ids of the form's start and end of the period
+ * @param {(files: File[], answers: {yearEnd: string, question: object}) => Promise<void>} card.readAgain - reads files that the person chose
  * @param {(answers: object) => Promise<void>} card.fillAgain - fills from the book that the card holds
  * @param {(handoff: object, keptFragment: object, answers: object) => Promise<void>} card.fillFromHandoff
  */
@@ -49,10 +52,17 @@ export function questionsOfCard(card) {
   /**
    * Asks what a refused fill needs to know.
    * @param {{message: string, question: object}} refusal
-   * @param {{handoff?: object, keptFragment?: object, answers?: object}} fill - what was filling, and the answers before this one
+   * @param {{files?: File[], handoff?: object, keptFragment?: object, answers?: object}} fill - what was read or filling, and the
+   *   answers before this one
    */
-  function ask({ message, question }, { handoff, keptFragment, answers }) {
+  function ask({ message, question }, { files, handoff, keptFragment, answers }) {
     hooks.onFillWaits?.();
+    if (question.kind === "year-end") {
+      card.say("");
+      statusLine.dataset.nothingFilled = "true";
+      askYearEnd(statusLine, question, (given) => card.readAgain(files, given));
+      return;
+    }
     card.say(message);
     statusLine.dataset.nothingFilled = "true";
     asked = { question, handoff, keptFragment, answers: { ...answers, ...question.period } };
@@ -88,9 +98,9 @@ export function questionsOfCard(card) {
       const [bundle, { source }, fileSha256] = await Promise.all([card.loadBundle(), card.readFile(file), sha256OfOne([file])]);
       other = await otherFileAnswer({ bundle, source, fileName: file.name, fileSha256 }, open.question.period, page);
     } catch (error) {
-      problem = siteText("widget.books-could-not-import", "Could not import {file}: {reason}.", {
+      problem = siteText("widget.books-could-not-import", "Could not import {file}. {reason}. Nothing filled.", {
         file: file.name,
-        reason: page.withoutFinalStop(error.message),
+        reason: page.withoutFinalStop(error.message).replace(/^./, (first) => first.toUpperCase()),
       });
     } finally {
       card.endWork();

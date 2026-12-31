@@ -30,6 +30,8 @@ import { runBookChecks, bookChecksJson } from "@diy-accounting-uk/diya-gl/dist/a
 import { canonicalBookToml, canonicalLinesJsonl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-canonical.js";
 import { calculateFromDiyaGl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-calculator.js";
 import { readBookSource, writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
+import { leftOutInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
+import { agreementInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
 import { diyaGlToScenario, loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
 import { validateBook, validateLines } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-schema.js";
 import { loadTaxDataForBook, productOf, savePackageZip, saveWorkbook } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
@@ -353,10 +355,11 @@ export function withNewerVersionNotice(handler) {
  * engine's kinds it sniffs as. With cloud: true, reads bookId from the DIYA
  * cloud instead (a practice client's own book with clientId). Replaces the
  * session's loaded book.
+ * A workbook answers its own accounts against the figures worked out from its entries, and the rows that the book leaves out.
  * @param {Object} session
- * @param {{path: string} | {cloud: true, bookId: string, clientId?: string}} params
+ * @param {{path: string, yearEnd?: string} | {cloud: true, bookId: string, clientId?: string}} params
  */
-export async function openBook(session, { path, cloud, bookId, clientId } = {}) {
+export async function openBook(session, { path, cloud, bookId, clientId, yearEnd } = {}) {
   if (cloud) {
     const summary = await openCloudBook(session, { bookId, clientId });
     session.newerVersionOf = null;
@@ -369,6 +372,8 @@ export async function openBook(session, { path, cloud, bookId, clientId } = {}) 
   let kind;
   let book;
   let lines;
+  let agreement;
+  let leftOut;
   if (statSync(resolved).isDirectory()) {
     for (const name of ["book.toml", "lines.jsonl"]) {
       if (!existsSync(resolvePath(resolved, name))) throw new Error(`${resolved} has no ${name}`);
@@ -376,7 +381,7 @@ export async function openBook(session, { path, cloud, bookId, clientId } = {}) 
     ({ book, lines } = loadDiyaGlData(resolved));
     kind = "diya-gl-dir";
   } else {
-    ({ book, lines } = await extractBookFromFile(resolved));
+    ({ book, lines, agreement, leftOut } = await extractBookFromFile(resolved, { yearEnd }));
     if (await flatRateWorkbookOf(readFileSync(resolved))) book = withFlatRateScheme(book);
     kind = "file";
   }
@@ -389,8 +394,19 @@ export async function openBook(session, { path, cloud, bookId, clientId } = {}) 
   session.product = product;
   session.sourcePath = resolved;
 
-  return { kind, sourcePath: resolved, ...(await summarise(session)) };
+  return {
+    kind,
+    sourcePath: resolved,
+    ...(await summarise(session)),
+    ...workbookAnswer({ agreement, leftOut }),
+  };
 }
+
+/** What the read says of a workbook, for an answer: whether its accounts agree with its entries, and the rows left out. */
+export const workbookAnswer = ({ agreement, leftOut }) => ({
+  ...(agreement && { agreement: { ...agreement, summary: agreementInWords(agreement) } }),
+  ...(leftOut && { leftOut, leftOutSummary: leftOutInWords(leftOut) }),
+});
 
 function refuseUnlessValid(book, lines) {
   const stamped = stampBook(book);

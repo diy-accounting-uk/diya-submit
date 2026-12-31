@@ -10,6 +10,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import JSZip from "jszip";
+import { leftOutInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
+import { agreementInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
 
 import { createSession } from "../lib/book-tools.js";
 import { HOSTED_OVERRIDES } from "../lib/hosted-tools.js";
@@ -20,6 +22,7 @@ import {
   KEEPS_A_BOOK_TOOL_NAMES,
   withAttachedRecords,
 } from "../lib/hosted-storage-tools.js";
+import { asAnyPackage, withUndatedSales, writtenPackage } from "../../app/test-helpers/workbookPackages.js";
 import { fakeBookStore } from "./helpers/fake-book-store.js";
 
 const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), "fixtures");
@@ -183,6 +186,34 @@ describe("records attached to the VAT return and accounts tools", () => {
     expect(session.book).toBeFalsy();
   });
 
+  describe("a package zip given as base64", () => {
+    const derive = (bytes, change = {}) =>
+      HOSTED_OVERRIDES.derive_vat_return.handler(newSession(), {
+        periodEnd: "2025-06-30",
+        base64: Buffer.from(bytes).toString("base64"),
+        fileName: "accounts.zip",
+        ...change,
+      });
+
+    it("answers what the read says of the workbook, beside the tool's own lines left out", async () => {
+      const answer = await derive(await withUndatedSales(await writtenPackage()));
+      const { agreement, leftOut, leftOutSummary } = answer.workbook;
+      expect(agreement).toMatchObject({ state: "differs", summary: agreementInWords(agreement) });
+      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", row: 5, reason: "it has no date" })]);
+      expect(leftOutSummary).toBe(leftOutInWords(leftOut));
+      expect(answer.leftOut).not.toEqual(leftOut);
+    }, 120_000);
+
+    it("asks for the year end, and works out the return with the one confirmed", async () => {
+      const bytes = await asAnyPackage(await writtenPackage(), { yearEnd: "2026-06-30" });
+      await expect(derive(bytes)).rejects.toMatchObject({ name: "YearEndQuestionError", suggested: "2026-03-31" });
+      await expect(derive(bytes, { yearEnd: "2025-08-31" })).rejects.toMatchObject({ name: "YearEndNotUsableError" });
+      const { hmrc, workbook } = await derive(bytes, { yearEnd: "2026-03-31" });
+      expect(hmrc.vatDueSales).toBe(16920);
+      expect(workbook.leftOut).toEqual([]);
+    }, 120_000);
+  });
+
   it("keeps an HMRC grant a handler sets while it works on the attached records", async () => {
     const session = newSession();
     const grant = { grantId: "grant-1", hmrcAccount: "live" };
@@ -202,7 +233,7 @@ describe("records attached to the VAT return and accounts tools", () => {
   it("takes the records in each of the four tools' inputs", () => {
     for (const name of ATTACHED_RECORDS_TOOL_NAMES) {
       expect(Object.keys(HOSTED_OVERRIDES[name].inputSchema), name).toEqual(
-        expect.arrayContaining(["bookToml", "linesJsonl", "base64", "fileName"]),
+        expect.arrayContaining(["bookToml", "linesJsonl", "base64", "fileName", "yearEnd"]),
       );
     }
   });

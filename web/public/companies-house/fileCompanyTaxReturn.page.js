@@ -1271,6 +1271,7 @@ function applyRegime() {
   const values = readValues();
   const regime = regimeOf(values);
   for (const node of element("formSections").querySelectorAll("[data-regime]")) node.hidden = node.dataset.regime !== regime;
+  window.booksImport.regimeChanged();
   const both = sendToOf(values) === "both";
   element("companiesHouseCopyGroup").hidden = !(both && regime === "small");
   element("companiesHouseMicroNote").hidden = !(both && regime === "micro");
@@ -1333,7 +1334,12 @@ function saveAnswers() {
   const storage = browserStorage();
   if (!storage || !company || sending.taxReturnSent) return;
   const values = readValues();
-  saveDraft(storage, { ...draftScope(), period: { periodStart: values.periodStart, periodEnd: values.periodEnd }, values });
+  saveDraft(storage, {
+    ...draftScope(),
+    period: { periodStart: values.periodStart, periodEnd: values.periodEnd },
+    values,
+    workbook: window.booksImport.workbookNote(),
+  });
 }
 
 const answersSaver = draftSaver(saveAnswers);
@@ -1374,7 +1380,7 @@ function restoreNotice(storage, record) {
     { type: "button", id: "draftDiscardBtn", class: "secondary-button" },
     siteText("ch.ct.draft-discard", "Start again"),
   );
-  restore.addEventListener("click", () => putAnswersBack(record.values));
+  restore.addEventListener("click", () => putAnswersBack(record.values, record.workbook));
   discard.addEventListener("click", () => {
     deleteDraft(storage, draftScope());
     element("draftRestore").remove();
@@ -2403,13 +2409,14 @@ function companyToKeep() {
 }
 
 // Puts back answers this browser kept, but for the statements and the declaration, which go with one return.
-async function putAnswersBack(values) {
+async function putAnswersBack(values, workbook) {
   const { askForStatementsAgain } = await bundleTrip;
   fillValues({ ...values, ...Object.fromEntries(STATEMENT_IDS.map((id) => [id, false])) });
   setDefaults();
   refresh();
   askForStatementsAgain(element("returnForm"));
   element("draftRestore")?.remove();
+  await window.booksImport.restoreWorkbookNote(workbook);
   window.showStatus(
     siteText("ch.ct.back-from-bundles", "Your answers are back. Check them, tick the statements and the declaration, then preview."),
     "info",
@@ -2423,7 +2430,7 @@ async function returnFromBundles() {
   if (draft?.companyNumber !== company.companyNumber) return;
   state.workingSheet = draft.workingSheet;
   dropDraft();
-  await putAnswersBack(draft.values);
+  await putAnswersBack(draft.values, draft.workbook);
 }
 
 function mountBooksCard() {
@@ -3354,7 +3361,10 @@ function savedSending() {
 
 function persistJoint() {
   try {
-    sessionStorage.setItem(JOINT_STORAGE_KEY, JSON.stringify({ company, values: readValues(), sending: savedSending() }));
+    sessionStorage.setItem(
+      JOINT_STORAGE_KEY,
+      JSON.stringify({ company, values: readValues(), workbook: window.booksImport.workbookNote(), sending: savedSending() }),
+    );
   } catch {
     // Storage can be unavailable; the filing carries on without a resume point.
   }
@@ -3433,6 +3443,7 @@ async function resumeJoint() {
     element("formCompanyName").textContent = company.companyName;
     element("formCompanyNumber").textContent = company.companyNumber;
     fillValues(saved.values);
+    await window.booksImport.restoreWorkbookNote(saved.workbook);
     await ensureBundle();
     refresh();
     previewRequest = ct600RequestFromValues(saved.values, company, state.workingSheet);
@@ -4374,7 +4385,11 @@ const loadOpened = loneReceiptName
   ? () => loadLoneReturn(lonePart, loneReceiptName, openedWith.get("clientId"))
   : amendReceiptName && (() => loadAmendment(amendReceiptName));
 bundleTrip.then(({ keepOnTheWayToBundles, resumeDraft }) => {
-  keepOnTheWayToBundles(companyToKeep, () => ({ values: readValues(), workingSheet: state.workingSheet }));
+  keepOnTheWayToBundles(companyToKeep, () => ({
+    values: readValues(),
+    workingSheet: state.workingSheet,
+    workbook: window.booksImport.workbookNote(),
+  }));
   if (!loadOpened && !readSavedJoint()) resumeDraft(lookUpCompany);
 });
 if (!loadOpened) {

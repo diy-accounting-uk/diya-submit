@@ -14,6 +14,8 @@
 import { smallCompanyPriorYearFromPublishedAccount, smallCompanyProfitAndLossFromResults } from "./ct600Figures.js";
 import { accountsFacts } from "@diy-accounting-uk/diya-gl/dist/app/lib/accounts-facts.js";
 import {
+  averageEmployeesNote,
+  averageEmployeesOfBook,
   directorsAdvancesFrom,
   directorsLoanNotes,
   factValues,
@@ -518,12 +520,13 @@ export function smallCompanyAccountsFromResults(book, results, scenario, { prior
   const scheduleOne = scheduleOneNotesFromRegisters(book, currentYear, periodStart, periodEnd, {
     dividendsDueAtPeriodEnd: -(results.TrialBalance?.EJ31 ?? 0),
   });
+  const averageNumberOfEmployees = averageEmployeesOfBook(book);
   const capitalReserve = scenario.opening_balance?.capital_reserves || 0;
   const notes = [
     "Whole pounds: capital and reserves is derived from the rounded sub-lines, and the profit and loss account is the remainder after share capital.",
     "Each profit and loss line is rounded alone, and the administrative expenses take the pounds that rounding leaves, so every subtotal holds.",
     "Other operating income is the book's grants received, out of turnover, and interest payable its bank interest paid, out of administrative expenses. Distribution costs are 0: the book holds its selling and delivery costs, and any loan interest coded to legal and professional fees, in administrative expenses. Move an amount onto its own line when the company shows it apart.",
-    "The average number of employees is the count of the book's employees table; confirm it before filing.",
+    averageEmployeesNote(averageNumberOfEmployees),
     priorYearProfitAndLossNote(priorYearProfitAndLoss, bookPriorYearProfitAndLoss),
     "The principal activity and the accounting policies text are typed on the page; the book holds neither.",
   ];
@@ -545,7 +548,7 @@ export function smallCompanyAccountsFromResults(book, results, scenario, { prior
     periodStart,
     periodEnd,
     priorBalanceSheetDate: dayBefore(periodStart),
-    averageNumberOfEmployees: (book.employees ?? []).length,
+    averageNumberOfEmployees,
     ...priorYearOfBook(book),
     directors: (book.directors ?? []).map((director) => director.name).filter(Boolean),
     directorName: book.directors?.[0]?.name ?? null,

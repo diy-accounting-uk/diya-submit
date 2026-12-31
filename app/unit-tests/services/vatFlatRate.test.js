@@ -6,6 +6,7 @@ import fs from "node:fs";
 import JSZip from "jszip";
 
 import { flatRateRefusal, flatRateWorkbookOf } from "@app/services/vatFlatRate.js";
+import { asAnyPackage } from "@app/test-helpers/workbookPackages.js";
 import { FLAT_RATE_PRODUCTS, packageWithFlatRate, workbookOf } from "@app/test-helpers/flatRatePackage.js";
 
 // The first test of each product writes its package.
@@ -49,6 +50,14 @@ describe.each(Object.entries(FLAT_RATE_PRODUCTS))("the VAT Flat Rate Scheme in a
     expect(await flatRateWorkbookOf(flat)).toMatchObject({ workbook: vatWorkbook });
     expect(await flatRateWorkbookOf(await workbookOf(await packageWithFlatRate(product), vatWorkbook))).toBeNull();
   });
+});
+
+test.each([
+  ["a percentage", { rate: 12.5 }, "Vatreturns.xlsx"],
+  ["no percentage", {}, undefined],
+])("the VAT Flat Rate Scheme in a package with the tabs Month 01 to Month 12 and %s", async (_kind, options, workbook) => {
+  const records = await flatRateWorkbookOf(await asAnyPackage(await packageWithFlatRate("ltd", options)));
+  expect(records?.workbook).toBe(workbook);
 });
 
 test("a workbook whose months hold different rates says to check boxes 6 and 7, and another says nothing of them", () => {

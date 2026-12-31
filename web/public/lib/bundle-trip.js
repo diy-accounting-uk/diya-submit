@@ -67,7 +67,7 @@ function accountsForm() {
     isChoice(control) ? control.checked : control.value,
     ...PRIOR_YEAR_MARKS.map((mark) => control.dataset[mark] ?? null),
   ]);
-  return { rows: rowCounts(), answers };
+  return { rows: rowCounts(), answers, workbook: window.booksImport?.workbookNote() };
 }
 
 function keepDraft(companyNumber, held) {
@@ -195,6 +195,7 @@ export function restoreDraft(draft) {
       else control.dataset[mark] = marks[index];
     });
   }
+  window.booksImport?.restoreWorkbookNote(draft.workbook);
   askForStatementsAgain(form);
   dropDraft();
 }

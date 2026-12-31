@@ -830,7 +830,7 @@ test.describe("books import of a Company book's package on the accounts forms", 
       const { buffer, filename } = await hubWorkbookOfFixtureBook("precision-code-ltd");
       await chooseFile(page, filename, buffer, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
-      await expect(page.locator("#booksImportStatus")).toContainText("Put all the workbooks of the package in one .zip file", {
+      await expect(page.locator("#booksImportStatus")).toContainText("Put all the workbooks of the package in one zip file", {
         timeout: 120_000,
       });
       await expect(page.locator("#currentFixedAssets")).toHaveValue("0");
@@ -876,7 +876,7 @@ test.describe("books import on an accounts form that revises filed accounts", ()
       const { buffer, filename } = await hubWorkbookOfFixtureBook("precision-code-ltd");
       await chooseFile(page, filename, buffer, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 
-      await expect(page.locator("#booksImportStatus")).toContainText("Put all the workbooks of the package in one .zip file", {
+      await expect(page.locator("#booksImportStatus")).toContainText("Put all the workbooks of the package in one zip file", {
         timeout: 120_000,
       });
       await expect(page.locator("#currentFixedAssets")).toHaveValue(filedFixedAssets);

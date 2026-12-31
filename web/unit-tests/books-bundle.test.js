@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import JSZip from "jszip";
 import { pathToFileURL } from "node:url";
+import { UnknownBookSourceError } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { buildNewBook } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-new-book.js";
 
 const LANDLORD_DIRECTORY = path.join(process.cwd(), "mcp/test/fixtures/landlord-uk-property");
@@ -27,7 +28,7 @@ describe("books-bundle.js", () => {
     expect(bundle.reportOfBook(book, [], product).values.length).toBeGreaterThan(0);
   });
 
-  it("exposes the book reader, the register book builder, the book writers and the report builder, the seven filing derivations, the self-employment adjustments and sources, the names of accounts, the CT600 figures and long period model, the two accounts derivations, the workbook cell reader and the finder of the VAT Flat Rate Scheme", async () => {
+  it("exposes the book reader, the register book builder, the book writers and the report builder, the seven filing derivations, the self-employment adjustments and sources, the names of accounts, the CT600 figures and long period model, the two accounts derivations, the workbook cell reader, the finder of the VAT Flat Rate Scheme and the figures of a workbook that differ", async () => {
     const bundle = await import(bundleUrl);
     expect(Object.keys(bundle).sort()).toEqual([
       "RegisterBookError",
@@ -48,8 +49,10 @@ describe("books-bundle.js", () => {
       "deriveUkPropertyAnnual",
       "deriveUkPropertyPeriod",
       "deriveVatReturn",
+      "differingFigures",
       "flatRateRefusal",
       "flatRateWorkbookOf",
+      "isCompanyPackage",
       "ltdTaxData",
       "mapIxbrlAccounts",
       "microEntityAccountsFromBook",
@@ -123,7 +126,7 @@ describe("books-bundle.js", () => {
 
   it("rejects bytes that are not a book with the reader's own error", async () => {
     const { readBookSource } = await import(bundleUrl);
-    await expect(readBookSource(new Uint8Array([1, 2, 3]), "notes.bin")).rejects.toThrow(/notes\.bin/);
+    await expect(readBookSource(new Uint8Array([1, 2, 3]), "notes.bin")).rejects.toThrow(new UnknownBookSourceError().message);
   });
 
   it("reads a JSON book against the precompiled validators", async () => {
