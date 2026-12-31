@@ -94,7 +94,12 @@ window.getGovClientHeaders = window.getGovClientHeaders || function(){ return Pr
     await loadPage(page);
 
     const disclaimer = page.locator("#calculationDisclaimer");
-    await expect(disclaimer).toContainText(/estimate/i);
+    const showKind = (type) =>
+      page.evaluate((kind) => window.displayCalculation({ metadata: {}, messages: {} }, "AB123456C", "2026-27", kind), type);
+    await showKind("intent-to-finalise");
+    await expect(disclaimer).toContainText("Nothing is to be paid from it until you send the declaration");
+    await showKind("in-year");
+    await expect(disclaimer).toContainText("You do not need to pay any tax from it now");
 
     // DOCUMENT_POSITION_FOLLOWING (4) on the comparison target means the disclaimer precedes
     // the figures in source order, so the reader sees it first regardless of layout.

@@ -3,11 +3,13 @@
 
 import {
   calculationCopyHtml,
+  calculationNote,
   declarationCopyHtml,
   mountCopy,
   formatLongDate,
   formatNino,
   businessLabel,
+  taxBreakdownRows,
 } from "../../lib/itsa-calculation-record.js";
 
 // page-chrome.js gives the text in the reader's language; without it (in a unit test) the English stands.
@@ -107,12 +109,6 @@ async function runSubmitDeclaration(declarationDetails, testScenario, runFraudPr
   );
 }
 
-const TAX_BREAKDOWN_VALUE_IDS = {
-  "taxCalculation.incomeTax.totalIncomeTaxDue": "incomeTaxAmount",
-  "taxCalculation.nics.totalNic": "nicsAmount",
-  "taxCalculation.totalTaxDeducted": "totalTaxDeductedAmount",
-};
-
 const CALCULATION_LINKS = [
   { href: "taxCalculation.html", text: siteText("itsa-final.calculate-again", "Calculate again") },
   { href: "lossesAndClaims.html", text: siteText("itsa.link-losses", "Check your losses and claims") },
@@ -131,7 +127,7 @@ function el(tag, className, text) {
 }
 
 function breakdownRowsOf(calc) {
-  return HmrcFieldTable.taxCalculationRows(calc).map((row) => ({ ...row, valueId: TAX_BREAKDOWN_VALUE_IDS[row.field] }));
+  return taxBreakdownRows(calc, HmrcFieldTable.taxCalculationRows(calc));
 }
 
 function isAmount(value) {
@@ -141,6 +137,9 @@ function isAmount(value) {
 function displayCalculation(calculation) {
   retrievedCalculation = calculation;
   const calc = calculation?.calculation && typeof calculation.calculation === "object" ? calculation.calculation : {};
+  document.querySelector("#calculationDisclaimer span").textContent = calculationNote(
+    requestedCalculationType || calculation?.metadata?.calculationType,
+  );
   const breakdownRows = breakdownRowsOf(calc);
   const allowanceRows = HmrcFieldTable.allowanceRows(calc.allowancesAndDeductions);
   mountCopy(

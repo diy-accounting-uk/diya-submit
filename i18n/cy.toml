@@ -6163,13 +6163,169 @@ cy = '''Cyfrifwyd gan CThEF'''
 hash = "9011db414cae"
 cy = '''Cyfanswm y Dreth Incwm a’r Yswiriant Gwladol sy’n ddyledus'''
 
-[strings."itsa.record-explain-total"]
-hash = "038bd00b335d"
-cy = '''Dyma’r swm y mae CThEF yn cyfrifo sydd arnoch ar gyfer y flwyddyn dreth, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. Mae’n newid pan fyddwch yn anfon rhagor o ffigurau i CThEF.'''
+[strings."itsa.record-lines-differ"]
+hash = "ce8d614c7fa1"
+cy = '''Cyfanswm y llinellau hyn yw {lines} a chyfanswm CThEF yw {total}. Nid yw cyfrifiad CThEF yn rhoi llinell ar gyfer y gwahaniaeth o {difference}.'''
+
+[strings."itsa.record-no-income-tax"]
+hash = "7601d4422c79"
+cy = '''Nid yw cyfrifiad CThEF yn rhoi swm y Dreth Incwm.'''
+
+[strings."itsa.definition-royalty-tax"]
+hash = "419028c68ae5"
+cy = '''Cyfanswm y dreth a godwyd ar daliadau breindal.'''
+
+[strings."itsa.field-royalty-tax"]
+hash = "2927070b43c6"
+cy = '''Treth ar daliadau breindal'''
+
+[strings."itsa.definition-annuity-tax"]
+hash = "f17180ae690f"
+cy = '''Cyfanswm y dreth a godwyd ar daliadau blwydd-dal.'''
+
+[strings."itsa.field-annuity-tax"]
+hash = "67957a827fb4"
+cy = '''Treth ar daliadau blwydd-dal'''
+
+[strings."itsa.definition-student-loans"]
+hash = "5638e44c747f"
+cy = '''Cyfanswm yr ad-daliadau benthyciadau myfyrwyr.'''
+
+[strings."itsa.field-student-loans"]
+hash = "88a6882a1de4"
+cy = '''Ad-daliadau benthyciad myfyriwr'''
+
+[strings."itsa.definition-income-tax-charged"]
+hash = "b5113fd499d3"
+cy = '''Cyfanswm y dreth incwm a godwyd.'''
+
+[strings."itsa.field-income-tax-charged"]
+hash = "f6a1067e5124"
+cy = '''Treth Incwm a godwyd'''
+
+[strings."itsa.definition-income-tax-after-reliefs"]
+hash = "d9f62bf4c4fb"
+cy = '''Treth incwm sy’n ddyledus ar ôl rhyddhadau.'''
+
+[strings."itsa.field-income-tax-after-reliefs"]
+hash = "0a27c3815abc"
+cy = '''Treth Incwm ar ôl rhyddhadau'''
+
+[strings."itsa.definition-income-tax-after-reductions"]
+hash = "c1b4465e8264"
+cy = '''Treth incwm sy’n ddyledus ar ôl gostyngiadau treth.'''
+
+[strings."itsa.field-income-tax-after-reductions"]
+hash = "092269954d89"
+cy = '''Treth Incwm ar ôl gostyngiadau treth'''
+
+[strings."itsa.definition-income-tax-after-gift-aid"]
+hash = "6ff019c23e6f"
+cy = '''Treth incwm sy’n ddyledus ar ôl rhodd cymorth.'''
+
+[strings."itsa.field-income-tax-after-gift-aid"]
+hash = "f7e21d025569"
+cy = '''Treth Incwm ar ôl Rhodd Cymorth'''
+
+[strings."itsa.explain-unnamed"]
+hash = "efcbadf2fc0f"
+cy = '''Dyma gyfanswm a gyfrifodd CThEF ar gyfer y flwyddyn dreth, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. Mae’ch cyfrif ar-lein gyda CThEF yn dangos yr hyn sydd arnoch.'''
+
+[strings."itsa.record-calculated-total"]
+hash = "bb853dbd05ab"
+cy = '''Cyfanswm CThEF'''
+
+[strings."itsa.note-unnamed"]
+hash = "55fef611e1a4"
+cy = '''Nid yw CThEF yn dweud yma ai amcangyfrif ynteu ffigur terfynol yw’r cyfrifiad hwn, felly peidiwch â thalu ar ei sail. Mae’ch cyfrif ar-lein gyda CThEF yn dangos yr hyn sydd arnoch.'''
+
+[strings."itsa.record-calculated-on-declaration"]
+hash = "11d09edfd570"
+cy = '''Cyfrifwyd gan CThEF ar eich datganiad terfynol'''
+
+[strings."itsa.explain-declared-total"]
+hash = "994560e4544a"
+cy = '''Dyma’r dreth ar gyfer y flwyddyn ar y Ffurflen Dreth a ddatganwyd gennych, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. {due}'''
+
+[strings."itsa.note-declared"]
+hash = "41bbd3b099ef"
+cy = '''Dyma gyfrifiad y Ffurflen Dreth a ddatganwyd gennych, sydd gan CThEF. {due}'''
+
+[strings."itsa.record-amendment-confirmed"]
+hash = "6c344583f079"
+cy = '''Cyfrifwyd gan CThEF ar eich Ffurflen Dreth ddiwygiedig'''
+
+[strings."itsa.explain-amended"]
+hash = "3189c8f437ff"
+cy = '''Dyma’r dreth ar gyfer y flwyddyn ar eich Ffurflen Dreth ddiwygiedig, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. {due}'''
+
+[strings."itsa.note-amended"]
+hash = "92004353e91f"
+cy = '''Dyma gyfrifiad eich Ffurflen Dreth ddiwygiedig, sydd gan CThEF. {due}'''
+
+[strings."itsa.calc-type-amended"]
+hash = "bc0860187ebb"
+cy = '''Ffurflen Dreth ddiwygiedig'''
+
+[strings."itsa.record-change-not-confirmed"]
+hash = "29ad05c84922"
+cy = '''Cyfrifwyd gan CThEF, newid heb ei gadarnhau eto'''
+
+[strings."itsa.explain-intent-to-amend"]
+hash = "5151510a7ce2"
+cy = '''Dyma’r hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth gyfan gyda’ch newidiadau. Mae’r Ffurflen Dreth sydd eisoes gan CThEF yn sefyll nes i chi eu cadarnhau.'''
+
+[strings."itsa.record-changed-total-to-confirm"]
+hash = "c792ad368508"
+cy = '''Y cyfanswm newydd i’w gadarnhau'''
+
+[strings."itsa.note-intent-to-amend"]
+hash = "201e94acc9cb"
+cy = '''Dyma’r cyfrifiad yr ydych yn ei gadarnhau er mwyn newid Ffurflen Dreth sydd eisoes gan CThEF. Does dim rhagor i’w dalu ar ei sail nes i chi gadarnhau’r newid.'''
+
+[strings."itsa.calc-type-intent-to-amend"]
+hash = "96807ed2373c"
+cy = '''Bwriad i ddiwygio'''
+
+[strings."itsa.explain-intent-to-finalise"]
+hash = "a0c38d8eb88c"
+cy = '''Dyma’r hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth gyfan, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. Does dim i’w dalu ar ei sail nes i chi anfon eich datganiad terfynol.'''
+
+[strings."itsa.record-total-to-confirm"]
+hash = "3e93777d51cc"
+cy = '''Y cyfanswm i’w gadarnhau'''
+
+[strings."itsa.note-intent-to-finalise"]
+hash = "1dc2c100e426"
+cy = '''Dyma’r cyfrifiad yr ydych yn ei gadarnhau yn eich datganiad terfynol. Does dim i’w dalu ar ei sail nes i chi anfon y datganiad, ac mae’n newid pan anfonir rhagor.'''
+
+[strings."itsa.total-estimated"]
+hash = "253eb6ddcf87"
+cy = '''Amcangyfrif o’r Dreth Incwm a’r Yswiriant Gwladol'''
+
+[strings."itsa.explain-in-year"]
+hash = "b42286bbf205"
+cy = '''Dyma ragolwg o’ch Treth Incwm a’ch Yswiriant Gwladol ar gyfer y flwyddyn dreth. Does dim i’w dalu ar ei sail nawr. Nid yw’n cynnwys incwm nad yw CThEF wedi cael gwybod amdano eto.'''
+
+[strings."itsa.record-estimate-so-far"]
+hash = "d3d3a2d36188"
+cy = '''Amcangyfrif CThEF hyd yn hyn'''
+
+[strings."itsa.note-in-year"]
+hash = "4a13f2c714f4"
+cy = '''Dyma amcangyfrif CThEF o’r hyn a anfonwyd hyd yn hyn. Nid oes angen i chi dalu unrhyw dreth ar ei sail nawr, ac mae’n newid pan anfonir rhagor.'''
+
+[strings."itsa.when-tax-is-due"]
+hash = "c1e21f54d3ac"
+cy = '''Mae’r dreth ar gyfer blwyddyn yn ddyledus erbyn 31 Ionawr ar ôl iddi ddod i ben, ac mae taliadau yr ydych eisoes wedi’u gwneud yn cyfrif tuag ati.'''
+
+[strings."itsa.total-to-declare"]
+hash = "94fecf23cee5"
+cy = '''Cyfanswm y Dreth Incwm a’r Yswiriant Gwladol'''
 
 [strings."itsa.record-explain-breakdown"]
-hash = "bfb05182dc7d"
-cy = '''Mae Treth Incwm ac Yswiriant Gwladol yn cael eu dangos ar eu llinellau eu hunain. Treth a ddidynnwyd eisoes yw treth yr ydych chi neu eraill eisoes wedi’i thalu ar yr incwm hwn.'''
+hash = "020f922c80e0"
+cy = '''Treth a ddidynnwyd eisoes yw treth yr ydych chi neu eraill eisoes wedi’i thalu ar yr incwm hwn, felly mae’n cael ei thynnu o’r cyfanswm.'''
 
 [strings."itsa.record-explain-allowances"]
 hash = "b05a56079d3f"
@@ -6268,8 +6424,8 @@ hash = "97b3fc07ee1b"
 cy = '''Beth a ddatganwyd gennych'''
 
 [strings."itsa.record-explain-declared"]
-hash = "684da6b00380"
-cy = '''Dyma’r cyfanswm a gadarnhawyd gennych. Mae’n dod o’r cyfrifiad a wnaeth CThEF, a enwir gan ID y cyfrifiad uchod.'''
+hash = "c418f286314b"
+cy = '''Dyma’r cyfanswm a gadarnhawyd gennych, o’r cyfrifiad a wnaeth CThEF, a enwir gan ID y cyfrifiad uchod. {due}'''
 
 [strings."itsa.record-your-confirmation"]
 hash = "62da779087dc"
@@ -8315,13 +8471,17 @@ cy = '''Er enghraifft, SW1A 2AA.'''
 hash = "580b774aafea"
 cy = '''Cyfrifiad treth - DIY Accounting Submit'''
 
+[strings."itsa-calculation.sign-in-to-see-what-hmrc-a8fad2"]
+hash = "a8fad27cc241"
+cy = '''Mewngofnodwch i weld yr hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth, o’r hyn a anfonwyd hyd yn hyn.'''
+
+[strings."itsa-calculation.see-what-hmrc-calculates-for-the-b8e370"]
+hash = "b8e370484c07"
+cy = '''Gweld yr hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth, o’r hyn a anfonwyd hyd yn hyn'''
+
 [strings."itsa-calculation.tax-calculation-7a443f"]
 hash = "7a443f802e55"
 cy = '''Cyfrifiad treth'''
-
-[strings."itsa-calculation.see-what-the-tax-year-owes-a7011c"]
-hash = "a7011ce795c2"
-cy = '''Gweld beth sy’n ddyledus ar gyfer y flwyddyn dreth, yn seiliedig ar yr hyn rydych wedi’i gyflwyno hyd yma'''
 
 [strings."itsa-calculation.synthetic-mode-calls-go-to-hmrc-efa44d"]
 hash = "efa44dee9611"
@@ -8386,10 +8546,6 @@ cy = '''Cyfrifo eto'''
 [strings."itsa-calculation.sign-in-to-see-your-tax-f6179d"]
 hash = "f6179dab8659"
 cy = '''Mewngofnodwch i weld eich cyfrifiad treth'''
-
-[strings."itsa-calculation.sign-in-to-see-what-the-bf46c3"]
-hash = "bf46c32a5c7e"
-cy = '''Mewngofnodwch i weld beth sy’n ddyledus ar gyfer y flwyddyn dreth, yn seiliedig ar yr hyn rydych wedi’i anfon hyd yma.'''
 
 [strings."itsa-calculation.assist-unavailable"]
 hash = "b6fee1b1c9b1"
@@ -10662,14 +10818,6 @@ cy = '''Methwyd â llwytho’r addasiadau i’r rhwymedigaeth dreth: {reason}'''
 [strings."itsa-tla.save-failed"]
 hash = "87dcad9641b6"
 cy = '''Methwyd â chadw’r addasiadau i’r rhwymedigaeth dreth: {reason}'''
-
-[strings."itsa-calculation.this-is-an-estimate-based-on-d4764a"]
-hash = "d4764a85d5e5"
-cy = '''Amcangyfrif yw hwn sy’n seiliedig ar yr wybodaeth rydych wedi’i chyflwyno hyd yma. CThEF a gynhyrchodd y cyfrifiad hwn, a gall newid os byddwch yn cyflwyno rhagor o wybodaeth.'''
-
-[strings."itsa-final.this-is-an-estimate-based-on-d4764a"]
-hash = "d4764a85d5e5"
-cy = '''Amcangyfrif yw hwn sy’n seiliedig ar yr wybodaeth rydych wedi’i chyflwyno hyd yma. CThEF a gynhyrchodd y cyfrifiad hwn, a gall newid os byddwch yn cyflwyno rhagor o wybodaeth.'''
 
 [strings."itsa-final.a-business-above-shows-a-loss-395a27"]
 hash = "395a27cbc430"
