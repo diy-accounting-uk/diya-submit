@@ -27,7 +27,9 @@ const SCRIPT_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const MAX_FILE_CHARACTERS = 50_000;
 const MAX_SCRIPT_CHARACTERS = 100;
-const MAX_ITEMS = 100;
+// The most items of one run of youtube-queue.yml, which takes this number from here. One notice holds every item
+// of a run on one line, and a line of about 4,096 characters is known to arrive whole.
+export const MAX_ITEMS = 20;
 
 /** A request that starts nothing. Its message holds no word of the request. */
 export class RefusedRequest extends Error {}

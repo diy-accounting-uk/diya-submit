@@ -242,11 +242,18 @@ gh workflow run youtube-queue.yml -f step=public -f queue-units=<n> \
    video public, gives its new address to the descriptions that link to the old recording, makes the old one
    unlisted, and puts the new one at the old one's place in its playlists.
 
+Give each item to the step `public` as the notice of the step `upload` has it. `replaces` is the id of the old
+recording, and null says that it is not known: an item with `unlist` in `left` and no `replaces` stops with the
+code `replaces-unknown`, before anything becomes public. A `left` of null holds `unlist` too. For a video that
+replaces none, leave `unlist` out of `left`: `"replaces":null,"left":["public","playlist"]`. The step `upload`
+does so itself when the list has no video for the script.
+
 Give 20 items at most. Start one run at a time: wait until no run is active and the last one ended five minutes
 ago, because Google's count of the units lags by some minutes and a third run cancels one that waits. Never have
 two recordings of one script on their way: make the first public, with nothing left, before the second goes up.
 Do not re-run a job of a run that failed, because it would count the units from before its first attempt. Start
-the workflow again, with the items as the notice gives them.
+the workflow again, with the items as the notice gives them. The refused re-run writes no notice, so the one of the
+first attempt stays.
 
 Each job prints one notice, `youtube-queue`, with a line of JSON. For each item it holds the steps in `left`:
 `captions`, `thumbnail`, `public`, `unlist`, `playlist`. Give the item back as the notice has it, and the next

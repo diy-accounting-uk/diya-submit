@@ -4,6 +4,7 @@
 import { describe, expect, test } from "vitest";
 import { readFileSync } from "node:fs";
 import { load } from "js-yaml";
+import { parseItems } from "../../../scripts/lib/video/youtubeQueue.mjs";
 import { checkComparison, parseRequest, RefusedRequest, requestIdOf, runRequest } from "../../../scripts/video-request.mjs";
 
 const ID = "20260102T030405Z-0a1f";
@@ -80,6 +81,14 @@ describe("a request that starts a workflow", () => {
     ["no step left", { ...ITEM, left: [] }],
   ])("takes an item with %s", (name, item) => {
     expect(() => parse(queue({ ...UPLOAD, items: JSON.stringify([item]) }))).not.toThrow();
+  });
+
+  test("takes as many items as the queue does, and no more", () => {
+    const itemsOf = (count) => JSON.stringify(Array.from({ length: count }, (_, index) => ({ ...ITEM, script: `s${index}` })));
+    expect(parse(queue({ ...UPLOAD, items: itemsOf(20) })).inputs.items).toBe(itemsOf(20));
+    expect(parseItems(itemsOf(20))).toHaveLength(20);
+    expect(() => parse(queue({ ...UPLOAD, items: itemsOf(21) }))).toThrow(RefusedRequest);
+    expect(() => parseItems(itemsOf(21))).toThrow(/1 to 20/);
   });
 
   test("may repeat its id as an input", () => {

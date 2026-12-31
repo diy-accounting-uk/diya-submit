@@ -116,7 +116,7 @@ describe("the notice", () => {
 
   test("of the job youtube is its state, and the items as they came when it has none", () => {
     const step = stepOf(youtube, "Write the notice");
-    expect(step.if).toBe("${{ always() }}");
+    expect(step.if).toBe("${{ always() && github.run_attempt == '1' }}");
     const state = { step: "upload", used: 1, items: [], stopped: "reserve" };
     withFile((file) => {
       writeFileSync(file, JSON.stringify(state));

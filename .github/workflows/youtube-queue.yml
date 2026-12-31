@@ -198,9 +198,10 @@ jobs:
           STATE_FILE: ${{ runner.temp }}/youtube-queue.json
         run: node scripts/youtube-upload.js --queue-step "$STEP"
 
-      # The items as they came, when the job ended before it had a state of its own.
+      # The items as they came, when the job ended before it had a state of its own. A refused re-run writes none, so
+      # that the first attempt's notice, which has the ids of its uploads, stays the last one.
       - name: Write the notice
-        if: ${{ always() }}
+        if: ${{ always() && github.run_attempt == '1' }}
         env:
           STATE_FILE: ${{ runner.temp }}/youtube-queue.json
         run: |

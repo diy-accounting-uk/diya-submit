@@ -5,7 +5,8 @@
 //
 // The steps `upload` and `public` of youtube-queue.yml, for the items that its input names. An item is one
 // recording of one script: {"script", "run", "videoId", "replaces", "left"}, with null for what is not
-// known, and "proof": true for a video of videos/proof.json, which stays private and is on no page.
+// known, and "proof": true for a video of videos/proof.json, which stays private and is on no page. An item
+// whose video replaces none says so by a "left" with no "unlist".
 //
 //   upload  puts the recording of the item's run on YouTube, unlisted, then its captions and its thumbnail
 //   public  makes the video public once the live site names it, takes the old recording out of public view,
@@ -45,7 +46,9 @@ import {
   uploadVideo,
   youtubeApi,
 } from "../../youtube-upload.js";
+import { MAX_ITEMS } from "../../video-request.mjs";
 import { withStoredChapters } from "../../youtube-chapters.mjs";
+import { withoutChapterLines } from "./youtubeMetadata.js";
 import { fitsTheDay, STEPS, unitsOfCall, unitsOfSteps, UPLOAD_STEPS, UPLOADS_A_DAY, wholeNumber } from "./youtubeBudget.mjs";
 
 export const PROOF_LIST_PATH = "videos/proof.json";
@@ -55,8 +58,6 @@ const PUBLIC_STEPS = STEPS.filter((step) => !UPLOAD_STEPS.includes(step));
 const QUOTA_REASONS = ["quotaExceeded", "dailyLimitExceeded"];
 const UPLOAD_LIMIT_REASON = "uploadLimitExceeded";
 const RATE_REASONS = ["rateLimitExceeded", "userRateLimitExceeded", "userRequestsExceedRateLimit", "uploadRateLimitExceeded"];
-// One notice holds every item of a run on one line, and a line of about 4,096 characters is known to arrive whole.
-const MAX_ITEMS = 20;
 
 /** An error that the log and the notice name by its code alone. */
 export class QueueError extends Error {
@@ -100,7 +101,8 @@ export function parseItems(text) {
     }
     if (item.script === undefined) throw new Error(`item ${index + 1} has no script`);
     const { script, run = null, videoId = null, replaces = null, left = null, proof = false } = item;
-    if (videoId === null && left !== null && left.length < STEPS.length) throw new Error(`item ${index + 1} has steps done and no videoId`);
+    if (videoId === null && left !== null && !UPLOAD_STEPS.every((step) => left.includes(step)))
+      throw new Error(`item ${index + 1} has steps done and no videoId`);
     return { script, run: run === null ? null : Number(run), videoId, replaces, left, proof };
   });
   if (new Set(parsed.map(({ script }) => script)).size !== parsed.length) throw new Error("items names a script twice");
@@ -158,7 +160,10 @@ export function linkedFrom(list, script) {
   });
 }
 
-/** The entry of a list with a new recording in it: where its files are, its version, and its own chapters or none. */
+/**
+ * The entry of a list with a new recording in it: where its files are, its version, and its own chapters or none.
+ * The chapter lines that a text or a translation holds are times in the old recording, so they go.
+ */
 export function withRecording(entry, { run, artifact, pipelineVersion, videoId }) {
   const directory = `target/videos/${artifact}`;
   const recorded = {
@@ -170,6 +175,8 @@ export function withRecording(entry, { run, artifact, pipelineVersion, videoId }
     videoFile: `${directory}/${entry.id}.mp4`,
     captionFile: `${directory}/${entry.id}.vtt`,
     chapters: undefined,
+    description: withoutChapterLines(entry.description),
+    ...(entry.localizations ? { localizations: withoutTranslatedChapterLines(entry.localizations) } : {}),
   };
   const { list } = withStoredChapters({
     list: { videos: [recorded] },
@@ -177,6 +184,12 @@ export function withRecording(entry, { run, artifact, pipelineVersion, videoId }
     readSceneScript: (id) => JSON.parse(fs.readFileSync(path.join("videos", `${id}.json`), "utf8")),
   });
   return list.videos[0];
+}
+
+function withoutTranslatedChapterLines(localizations) {
+  return Object.fromEntries(
+    Object.entries(localizations).map(([language, texts]) => [language, { ...texts, description: withoutChapterLines(texts.description) }]),
+  );
 }
 
 /** The recordings of video-capture.yml, read with the GitHub CLI. A run of another workflow or branch gives none. */
@@ -313,12 +326,15 @@ export async function runItems({
     const listed = entry?.videoId ?? null;
     // A list that names the item's run has its video already.
     const videoId = item.videoId ?? (item.run !== null && entry?.sourceRun === item.run ? listed : null);
+    // A list with no video for the script has no old recording to take away.
+    const replacesNone = step === "upload" && !item.proof && !item.replaces && listed === null;
+    const wanted = (item.left ?? (step === "upload" ? STEPS : PUBLIC_STEPS)).filter((name) => !(replacesNone && name === "unlist"));
     return {
       item,
       script: item.script,
       videoId,
       replaces: item.replaces ?? (step === "upload" && !item.proof && listed !== videoId ? listed : null),
-      left: STEPS.filter((name) => (item.left ?? (step === "upload" ? STEPS : PUBLIC_STEPS)).includes(name)),
+      left: STEPS.filter((name) => wanted.includes(name)),
       units: 0,
       error: null,
     };
@@ -425,6 +441,7 @@ export async function runItems({
     if (!videoId || UPLOAD_STEPS.some((name) => state.left.includes(name))) throw new QueueError("not-uploaded");
     const entry = entryOf(script);
     if (entry.videoId !== videoId) throw new QueueError(item.proof ? "not-in-the-proof-list" : "not-on-the-live-site");
+    if (!replaces && !item.proof && state.left.includes("unlist")) throw new QueueError("replaces-unknown");
     if (replaces && [...publishList.videos, ...list.videos].some((other) => other.videoId === replaces)) {
       throw new QueueError("replaces-a-current-recording");
     }

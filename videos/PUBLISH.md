@@ -56,8 +56,8 @@ later makes it public, inside the day's quota. A dispatch names 1 to 20 items as
 | `script` | The entry's id |
 | `run` | The `video-capture.yml` run on `main` that recorded it |
 | `videoId` | The new YouTube id, or null before the upload |
-| `replaces` | The old recording's id, or null; the upload fills it from the list |
-| `left` | The steps still to do: `captions`, `thumbnail`, `public`, `unlist`, `playlist`; null for all of them |
+| `replaces` | The old recording's id, or null when it is not known; the upload fills it from the list |
+| `left` | The steps still to do: `captions`, `thumbnail`, `public`, `unlist`, `playlist`; null for all of them. Without `unlist`, the video replaces none |
 | `proof` | `true` for an entry of `videos/proof.json`, whose videos stay private and are on no page |
 
 | Step | Units |

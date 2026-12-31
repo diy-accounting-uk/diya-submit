@@ -247,6 +247,51 @@ describe("the steps of the queue", () => {
     expect(channel.calls.filter((name) => name.startsWith("PUT"))).toEqual([]);
   });
 
+  test("public stops before it starts when the old recording is not known, and says so", async () => {
+    const [item] = (await run("upload", [fresh("tokens")])).items;
+    const live = { ...list, videos: siteNames(item.videoId).videos.map((video) => ({ ...video, sourceRun: 7 })) };
+    const lists = { list: live, publishList: live };
+    const uploadedAgain = await run("upload", [fresh("tokens")], lists);
+    channel.calls.length = 0;
+    for (const unknown of [...again(uploadedAgain), fresh("tokens"), fresh("tokens", { videoId: item.videoId })]) {
+      const result = await run("public", [unknown], lists);
+      expect(result.items[0]).toMatchObject({ error: "replaces-unknown", left: ["public", "unlist", "playlist"] });
+    }
+    expect(channel.calls).toEqual([]);
+    const known = await run("public", [fresh("tokens", { replaces: OLD })], lists);
+    expect(known.items[0]).toMatchObject({ left: [], error: null });
+    expect(channel.videos[OLD].privacyStatus).toBe("unlisted");
+    expect(channel.items).toEqual(["firstvideo1", item.videoId]);
+  });
+
+  test("a video that replaces none goes the whole way by its notices, also after a stop", async () => {
+    list.videos[1].videoId = null;
+    channel.items = ["firstvideo1"];
+    channel.refuse = ({ name }) => (name === "POST upload/videos" ? quota : null);
+    const stopped = await run("upload", [fresh("tokens")]);
+    expect(stopped.items[0].left).toEqual(["captions", "thumbnail", "public", "playlist"]);
+    expect(parseItems(JSON.stringify(stopped.items.map(({ units, error, ...item }) => ({ ...item, run: 7 }))))).toHaveLength(1);
+    channel.refuse = () => null;
+    const [item] = (await run("upload", again(stopped))).items;
+    expect(item).toMatchObject({ replaces: null, left: ["public", "playlist"] });
+    const live = siteNames(item.videoId);
+    const result = await run("public", again({ items: [item] }), { list: live, publishList: live });
+    expect(result.items[0]).toMatchObject({ left: [], error: null });
+    expect(channel.videos[item.videoId].privacyStatus).toBe("public");
+    expect(channel.items).toEqual(["firstvideo1", item.videoId]);
+  });
+
+  test("a new recording goes up with no chapter line of the old one, in any language", async () => {
+    const lines = "\n\n00:00 Home\n00:28 About\n00:49 Guide";
+    list.videos[1].description += lines;
+    list.videos[1].chapters = [0, 28, 49].map((startSeconds) => ({ startSeconds, label: "Old" }));
+    list.videos[1].localizations.no.description += lines;
+    await run("upload", [fresh("tokens")]);
+    const texts = [channel.lastResource.snippet.description, channel.lastResource.localizations.no.description];
+    for (const text of texts) expect(text).not.toMatch(/\d\d:\d\d/);
+    expect(texts[0]).toBe("Do this now: https://submit.diyaccounting.co.uk/go/tokens");
+  });
+
   const quota = { reason: "quotaExceeded", status: 403 };
 
   test.each([
@@ -511,9 +556,18 @@ test("a recording with fewer than three chapters has none, and not the old recor
     fs.mkdirSync("videos");
     fs.writeFileSync("target/videos/video-tour-ci/tour.vtt", "WEBVTT\n");
     fs.writeFileSync("videos/tour.json", JSON.stringify({ scenes: [] }));
-    const old = entry("tour", OLD, { chapters: [{ startSeconds: 0, label: "Old" }] });
+    const typed = "About.\n\n00:00 Home\n00:28 About";
+    const old = entry("tour", OLD, {
+      chapters: [{ startSeconds: 0, label: "Old" }],
+      description: typed,
+      localizations: { no: { title: "Tittel", description: typed } },
+    });
     const recorded = withRecording(old, { run: 8, artifact: "video-tour-ci", pipelineVersion: 13, videoId: "newvideo001" });
     expect(JSON.parse(JSON.stringify(recorded))).not.toHaveProperty("chapters");
+    expect(recorded.description).toBe("About.");
+    expect(recorded.localizations).toEqual({ no: { title: "Tittel", description: "About." } });
+    expect(resolveDescription(old, { videos: [old] })).toContain("00:00 Old");
+    expect(resolveDescription({ ...old, chapters: undefined }, { videos: [old] })).toBe(typed);
   } finally {
     process.chdir(home);
     fs.rmSync(directory, { recursive: true });
