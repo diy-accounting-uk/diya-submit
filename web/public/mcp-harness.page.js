@@ -246,25 +246,49 @@
     document.getElementById("configConnector").textContent = hostedUrl;
   }
 
-  function showToolList(names) {
-    document.getElementById("toolList").textContent = `The server offers ${names.length} tools: ${names.join(", ")}.`;
+  function addLine(serverId, id, text) {
+    const line = document.createElement("p");
+    line.id = id;
+    line.textContent = text;
+    document.getElementById(serverId).appendChild(line);
+    return line;
+  }
+
+  // The server that the conversation calls says so, and has the list of its own tools.
+  function showToolList(serverId, names) {
+    addLine(serverId, "toolList", `Its ${names.length} tools: ${names.join(", ")}.`).className = "hint";
+  }
+
+  async function runsOnSimulators() {
+    const { HMRC_SANDBOX_BASE_URI } = (await window.envReady) ?? {};
+    return URL.canParse(HMRC_SANDBOX_BASE_URI) && ["localhost", "127.0.0.1"].includes(new URL(HMRC_SANDBOX_BASE_URI).hostname);
+  }
+
+  async function showOwnServerInUse() {
+    const account = "The conversation above calls this server, which signs in as a test account of its own and not as you.";
+    const simulators = "Here it runs on local simulators of HMRC and Companies House, so nothing is filed live.";
+    addLine("ownServer", "conversationServer", (await runsOnSimulators()) ? `${account} ${simulators}` : account);
   }
 
   // The dev endpoint answers on the local server only; without it the page plays through the
   // operator route and lists the tools the hosted connector lists to a caller with no token.
   async function chooseEndpointAndListTools() {
+    let ownTools = null;
     try {
       const response = await fetch("/api/v1/dev/mcp-harness/tools", { headers: { "x-harness-session": harnessSession } });
       const answer = response.ok ? await response.json().catch(() => null) : null;
-      if (Array.isArray(answer?.tools)) {
-        endpointKind = "dev";
-        showToolList(answer.tools.map((tool) => tool.name));
-        return;
-      }
+      if (Array.isArray(answer?.tools)) ownTools = answer.tools.map((tool) => tool.name);
     } catch {
       // No dev endpoint: a deployed site.
     }
+    if (ownTools) {
+      endpointKind = "dev";
+      await showOwnServerInUse();
+      showToolList("ownServer", ownTools);
+      return;
+    }
     endpointKind = "operator";
+    addLine("hostedServer", "conversationServer", "The conversation above calls the tools of this connector.");
     try {
       const response = await fetch("/mcp", {
         method: "POST",
@@ -273,7 +297,10 @@
       });
       if (!response.ok) return;
       const { result } = await response.json();
-      showToolList(result.tools.map((tool) => tool.name));
+      showToolList(
+        "hostedServer",
+        result.tools.map((tool) => tool.name),
+      );
     } catch {
       // The list is a convenience; the conversation does not need it.
     }

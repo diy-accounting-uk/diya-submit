@@ -7,11 +7,13 @@ import { describe, test, expect } from "vitest";
 import {
   businessLabel,
   calculationCopyHtml,
+  calculationNote,
   calculationTypeLabel,
   declarationCopyHtml,
   formatLongDate,
   formatNino,
   formatTimestamp,
+  taxBreakdownRows,
 } from "../public/lib/itsa-calculation-record.js";
 
 const NEVER_PRINTED = /undefined|null|NaN|\[object|Invalid Date|\(\)/;
@@ -127,6 +129,111 @@ describe("calculationCopyHtml", () => {
   });
 });
 
+describe("the words of each kind of calculation", () => {
+  const copyOf = (calculationType) =>
+    calculationCopyHtml({
+      calculation: { calculation: { taxCalculation: { totalIncomeTaxAndNicsDue: 100 } } },
+      calculationType,
+      breakdownRows: [],
+      allowanceRows: [],
+    });
+  const OWED = /What is due|you owe for|is due by 31 January/;
+
+  test("an in-year calculation is an estimate, with nothing to pay from it and what it leaves out", () => {
+    const html = copyOf("in-year");
+    expect(html).toContain("HMRC's estimate so far");
+    expect(html).toContain("Nothing is to be paid from it now.");
+    expect(html).toContain("It leaves out income that HMRC has not been told of yet.");
+    expect(html).toContain("Estimated Income Tax and National Insurance");
+    expect(html).not.toMatch(OWED);
+    expect(calculationNote("in-year")).toContain("You do not need to pay any tax from it now");
+  });
+
+  test("a calculation to confirm has nothing to pay from it until it is confirmed", () => {
+    expect(copyOf("intent-to-finalise")).toContain("Nothing is to be paid from it until you send your final declaration.");
+    expect(copyOf("intent-to-finalise")).toContain("not yet declared");
+    expect(copyOf("intent-to-amend")).toContain("stands until you confirm them");
+    expect(calculationNote("intent-to-amend")).toContain("Nothing more is to be paid from it until you confirm the change.");
+    for (const type of ["intent-to-finalise", "intent-to-amend"]) expect(copyOf(type)).not.toMatch(OWED);
+  });
+
+  test.each(["declare-finalisation", "final-declaration", "confirm-amendment"])("%s says what is due and when", (type) => {
+    expect(copyOf(type)).toContain("What is due");
+    expect(copyOf(type)).toContain("due by 31 January after it ends");
+    expect(calculationNote(type)).toContain("due by 31 January after it ends");
+  });
+
+  test.each([undefined, "", "new-hmrc-type", "toString"])("a calculation of the kind %j is not called an estimate or a bill", (type) => {
+    expect(copyOf(type)).not.toMatch(OWED);
+    expect(copyOf(type)).not.toMatch(/estimate/i);
+    expect(calculationNote(type)).toContain("do not pay from it");
+  });
+});
+
+describe("the lines of Income Tax and National Insurance", () => {
+  const catalogueRowsOf = (tax) => [
+    { field: "taxCalculation.incomeTax.totalIncomeTaxDue", label: "Income Tax", value: tax.incomeTax?.totalIncomeTaxDue },
+    { field: "taxCalculation.nics.totalNic", label: "National Insurance", value: tax.nics?.totalNic },
+    { field: "taxCalculation.totalTaxDeducted", label: "Tax already deducted", value: tax.totalTaxDeducted },
+  ];
+  const linesOf = (tax) => taxBreakdownRows({ taxCalculation: tax }, catalogueRowsOf(tax));
+  const copyOf = (tax) =>
+    calculationCopyHtml({
+      calculation: { calculation: { taxCalculation: tax } },
+      calculationType: "in-year",
+      breakdownRows: linesOf(tax),
+      allowanceRows: [],
+    });
+
+  test("the Income Tax line takes the furthest amount that HMRC gave, under that amount's name", () => {
+    const tax = {
+      incomeTax: { incomeTaxCharged: 66000, incomeTaxDueAfterReliefs: 65350 },
+      nics: { totalNic: 6239.74 },
+      totalIncomeTaxAndNicsDue: 71589.74,
+    };
+    expect(linesOf(tax)[0]).toMatchObject({
+      field: "taxCalculation.incomeTax.incomeTaxDueAfterReliefs",
+      label: "Income Tax after reliefs",
+      value: 65350,
+      valueId: "incomeTaxAmount",
+    });
+    expect(copyOf(tax)).not.toContain("gives no line for the difference");
+  });
+
+  test("HMRC's own Income Tax total stands before any earlier amount", () => {
+    expect(linesOf({ incomeTax: { incomeTaxCharged: 900, totalIncomeTaxDue: 0 } })[0]).toMatchObject({ label: "Income Tax", value: 0 });
+  });
+
+  test("a record with no Income Tax amount says so, and names the difference from the total", () => {
+    const html = copyOf({ incomeTax: {}, nics: { totalNic: 6239.74 }, totalIncomeTaxAndNicsDue: 71589.74 });
+    expect(html).toContain("HMRC's calculation does not give the Income Tax amount.");
+    expect(html).toContain("These lines come to £6,239.74 and HMRC's total is £71,589.74.");
+    expect(html).toContain("the difference of £65,350.00.");
+  });
+
+  test("a charge that HMRC counts has its own line, tax deducted comes off, and the lines then meet the total", () => {
+    const tax = {
+      incomeTax: { totalIncomeTaxDue: 1000.1 },
+      nics: { totalNic: 200.2 },
+      totalStudentLoansRepaymentAmount: 90,
+      totalRoyaltyPaymentsTaxCharged: 0,
+      totalTaxDeducted: 300,
+      totalIncomeTaxAndNicsDue: 990.3,
+    };
+    expect(linesOf(tax).map((row) => row.label)).toEqual([
+      "Income Tax",
+      "National Insurance",
+      "Student loan repayments",
+      "Tax already deducted",
+    ]);
+    expect(copyOf(tax)).not.toContain("gives no line for the difference");
+  });
+
+  test("a calculation with no total states no difference", () => {
+    expect(copyOf({ incomeTax: { totalIncomeTaxDue: 5 } })).not.toContain("difference");
+  });
+});
+
 describe("declarationCopyHtml", () => {
   test("shows the total, calculation id and the declaration time, accepted", () => {
     const html = declarationCopyHtml({
@@ -146,6 +253,8 @@ describe("declarationCopyHtml", () => {
     expect(html).toContain("Based on the calculation HMRC made on 24 October 2026 at 14:03");
     expect(html).toContain('<span id="declaredTotalDue">100.00</span>');
     expect(html).toContain("How the total is made up");
+    expect(html).toContain("due by 31 January after it ends");
+    expect(html).toContain("the difference of £10.00");
     expect(html).not.toMatch(NEVER_PRINTED);
   });
 

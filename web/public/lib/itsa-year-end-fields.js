@@ -26,7 +26,7 @@ function taxLiabilityAdjustmentsFields() {
       termSource: TAX_LIABILITY_ADJUSTMENTS_API,
       hint: siteText(
         "itsa-tla.income-tax-note",
-        "The decrease in Income Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total.",
+        "The decrease in Income Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss.",
       ),
     },
     {
@@ -34,7 +34,7 @@ function taxLiabilityAdjustmentsFields() {
       termSource: TAX_LIABILITY_ADJUSTMENTS_API,
       hint: siteText(
         "itsa-tla.class4-note",
-        "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total.",
+        "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss.",
       ),
     },
     {
@@ -42,7 +42,7 @@ function taxLiabilityAdjustmentsFields() {
       termSource: TAX_LIABILITY_ADJUSTMENTS_API,
       hint: siteText(
         "itsa-tla.capital-gains-tax-note",
-        "The decrease in Capital Gains Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total.",
+        "The decrease in Capital Gains Tax from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss.",
       ),
     },
   ];
@@ -53,7 +53,10 @@ function lossesAndClaimsFields() {
     {
       id: "broughtForwardLosses",
       termSource: INDIVIDUAL_LOSSES_API,
-      hint: siteText("itsa-losses.brought-forward-note", "Losses from earlier years set against this year's profits."),
+      hint: siteText(
+        "itsa-losses.brought-forward-note",
+        "Losses from earlier years that you use this year. They come off this year's profits.",
+      ),
     },
     {
       id: "currentYearLosses",
@@ -68,7 +71,7 @@ function lossesAndClaimsFields() {
       termSource: INDIVIDUAL_LOSSES_API,
       hint: siteText(
         "itsa-losses.previous-years-losses-note",
-        "Trading losses from earlier years carried forward, to set against future profits of the same trade.",
+        "Trading losses from earlier years that you have not used yet. They stay carried forward, to set against future profits of the same trade.",
       ),
     },
     {
@@ -81,7 +84,7 @@ function lossesAndClaimsFields() {
       termSource: INDIVIDUAL_LOSSES_API,
       hint: siteText(
         "itsa-losses.previous-year-general-income-note",
-        "This year's trading loss carried back, to set against the other income of an earlier year.",
+        "This year's trading loss carried back, to set against your income of the tax year before this one.",
       ),
     },
     {
@@ -89,7 +92,7 @@ function lossesAndClaimsFields() {
       termSource: INDIVIDUAL_LOSSES_API,
       hint: siteText(
         "itsa-losses.early-year-losses-note",
-        "This year's trading loss carried back, to set against the other income of earlier years.",
+        "A loss of the first four tax years of the trade, set against your income of the three tax years before the loss, the earliest year first.",
       ),
     },
     {
@@ -105,10 +108,33 @@ function lossesAndClaimsFields() {
       termSource: INDIVIDUAL_LOSSES_API,
       hint: siteText(
         "itsa-losses.apply-first-note",
-        "Which claim HMRC applies first when this year's loss is set against both this year's and an earlier year's other income.",
+        "Which claim HMRC applies first when this year's loss is set against both this year's and the previous year's income.",
       ),
     },
   ];
+}
+
+// A property loss is a rental loss of one property business. The claims that only a trade has keep their notes, out of sight.
+function propertyLossesAndClaimsFields() {
+  const hints = {
+    broughtForwardLosses: siteText(
+      "itsa-losses.property-brought-forward-note",
+      "Rental losses from earlier years that you use this year. They come off this year's profits of the same property business.",
+    ),
+    currentYearLosses: siteText(
+      "itsa-losses.property-current-year-losses-note",
+      "This year's rental loss carried forward, to set against later profits of the same property business.",
+    ),
+    previousYearsLosses: siteText(
+      "itsa-losses.property-previous-years-losses-note",
+      "Rental losses from earlier years that you have not used yet. They stay carried forward, to set against later profits of the same property business.",
+    ),
+    currentYearGeneralIncome: siteText(
+      "itsa-losses.property-current-year-general-income-note",
+      "The part of this year's rental loss from capital allowances or agricultural expenses, set against this year's other income.",
+    ),
+  };
+  return lossesAndClaimsFields().map((field) => ({ ...field, hint: hints[field.id] ?? field.hint }));
 }
 
 function reliefsFields() {
@@ -246,10 +272,11 @@ function reliefsFields() {
   ];
 }
 
-/** The fields of a year-end form, each with its note: "taxLiabilityAdjustments", "lossesAndClaims" or "reliefs". */
+/** The fields of a year-end form, each with its note: "taxLiabilityAdjustments", "lossesAndClaims", "propertyLossesAndClaims" or "reliefs". */
 export function yearEndFields(form) {
   if (form === "taxLiabilityAdjustments") return taxLiabilityAdjustmentsFields();
   if (form === "reliefs") return reliefsFields();
+  if (form === "propertyLossesAndClaims") return propertyLossesAndClaimsFields();
   return lossesAndClaimsFields();
 }
 

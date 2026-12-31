@@ -344,12 +344,12 @@
         },
         {
           "action": "point",
-          "target": "#vatFillSourceLine",
+          "target": "#vatBoxes",
           "dwellMs": 600,
           "caption": "The nine boxes are filled and read-only.",
           "instruction": "Check the nine boxes and the line that names the records they came from.",
-          "headline": "From your records",
-          "keyWord": "records"
+          "headline": "The nine boxes",
+          "keyWord": "nine"
         },
         {
           "action": "type",
@@ -432,8 +432,8 @@
           "target": "#filedFillSourceItem",
           "dwellMs": 600,
           "caption": "The receipt keeps the records the figures came from.",
-          "headline": "Figures from",
-          "keyWord": "Figures",
+          "headline": "The source of the figures",
+          "keyWord": "source",
           "instruction": "Read Figures from, then the links to open or download the DIYA-GL book."
         },
         { "action": "rest" },

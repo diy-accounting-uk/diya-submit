@@ -169,7 +169,7 @@ describe("http-simulator calculation retrieve with add-ons held", () => {
     const { body } = await retrieveCalculation(app, "UK_SE_GIFTAID_EXAMPLE");
 
     expect(body.calculation.dividendsIncome).toBeUndefined();
-    expect(body.calculation.allowancesAndDeductions.giftAidRelief).toBe(400);
+    expect(body.calculation.giftAid.grossGiftAidPayments).toBe(400);
   });
 
   test("an ignored HMRC-held employment leaves the calculation", async () => {
@@ -285,7 +285,13 @@ describe("http-simulator calculation retrieve with add-ons held", () => {
     // Dividends of 50,000 above 2,430 of taxable business income: 500 at nil, 34,770 at 8.75%
     // and 14,730 at 33.75% is 8,013.75, on top of the example's 1,400, with the charge.
     expect(body.calculation.taxCalculation).toEqual({
-      incomeTax: { totalIncomeTaxDue: 9745.75 },
+      incomeTax: {
+        totalIncomeReceivedFromAllSources: 69570,
+        totalAllowancesAndDeductions: 12570,
+        totalTaxableIncome: 57000,
+        incomeTaxCharged: 9413.75,
+        totalIncomeTaxDue: 9745.75,
+      },
       nics: { totalNic: 500 },
       totalTaxDeducted: 240,
       totalIncomeTaxAndNicsDue: 10005.75,

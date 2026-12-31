@@ -98,29 +98,6 @@ export function captionMinMs(text, cfg) {
   return Math.max(cfg.minMs, readMs);
 }
 
-// Section 4.4: time compression for a wait past waitCompressionAfterMs. The first
-// waitCompressionAfterMs of any wait is filmed in full; anything past it is compressed by
-// waitCompressionFactor. Returns the on-screen duration and whether compression applied, so the
-// caller can decide how many frames to keep versus skip.
-export function compressionFor(waitMs, cfg) {
-  if (waitMs <= cfg.waitCompressionAfterMs) {
-    return {
-      compressed: false,
-      normalMs: waitMs,
-      compressedSourceMs: 0,
-      onScreenMs: waitMs,
-    };
-  }
-  const compressedSourceMs = waitMs - cfg.waitCompressionAfterMs;
-  const compressedOnScreenMs = compressedSourceMs / cfg.waitCompressionFactor;
-  return {
-    compressed: true,
-    normalMs: cfg.waitCompressionAfterMs,
-    compressedSourceMs,
-    onScreenMs: cfg.waitCompressionAfterMs + compressedOnScreenMs,
-  };
-}
-
 // The tail hold still owed after the last real frame: a page that repaints during the final
 // hold sleep already has frames covering part of it.
 export function remainingFinalHoldMs(elapsedMs, finalHoldMs, lastFrameTMs) {

@@ -234,12 +234,12 @@ describe("http-simulator/routes/itsa-accounts", () => {
       expect(response.body.unmatchedCustomerSubmissions.debt[0].amount).toBe(54.79);
     });
 
-    test("no source answers the latest source with HMRC's amounts", async () => {
+    test("no source answers HMRC's amounts, each named as the person's own", async () => {
       const response = await get(path);
       expect(response.status).toBe(200);
       expect(response.body.taxCodeComponents.payeUnderpayment[0].amount).toBe(14.45);
-      expect(response.body.taxCodeComponents.payeUnderpayment[0].source).toBe("latest");
-      expect(response.body.taxCodeComponents.inYearAdjustment.source).toBe("latest");
+      expect(response.body.taxCodeComponents.payeUnderpayment[0].source).toBe("user");
+      expect(response.body.taxCodeComponents.inYearAdjustment.source).toBe("user");
     });
 
     test("hmrcHeld answers HMRC's amounts with the hmrcHeld source", async () => {

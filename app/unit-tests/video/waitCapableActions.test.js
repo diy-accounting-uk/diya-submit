@@ -23,6 +23,7 @@ vi.mock("../../../scripts/lib/video/overlay.js", () => ({
   rectOf: vi.fn().mockResolvedValue({ left: 8, top: 37, width: 28, height: 28 }),
   pointTo: vi.fn().mockResolvedValue(undefined),
   click: vi.fn().mockResolvedValue(undefined),
+  timerArm: vi.fn().mockResolvedValue(undefined),
   timerStart: vi.fn().mockResolvedValue(undefined),
   timerSetCompressing: vi.fn().mockResolvedValue(undefined),
   timerStop: vi.fn().mockResolvedValue(undefined),
@@ -69,7 +70,13 @@ describe("WAIT_CAPABLE_ACTIONS", () => {
     const result = await executeAction(page, step, { sceneId: "save", stepIndex: 0, waitPhase: waitPhase.run });
     expect(result.waitMs).toBeGreaterThan(pacing.timerThresholdMs);
     expect(waitPhase.shown).toBe(true);
-    expect(overlay.timerStart).toHaveBeenCalledExactlyOnceWith(page, label, pacing.timerFullScaleMs);
+    expect(overlay.timerArm).toHaveBeenCalledExactlyOnceWith(
+      page,
+      label,
+      pacing.timerFullScaleMs,
+      pacing.timerThresholdMs,
+      pacing.waitCompressionAfterMs,
+    );
     expect(overlay.timerStop).toHaveBeenCalledTimes(1);
   });
 });

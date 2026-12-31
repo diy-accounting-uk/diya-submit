@@ -14,7 +14,7 @@ import { readBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-
 
 import { flatRateWorkbookOf, withFlatRateScheme } from "../../app/services/vatFlatRate.js";
 import { readRecordTexts } from "./attached-records.js";
-import { attachedRecordsGiven, baseUrl } from "./book-tools.js";
+import { attachedRecordsGiven, baseUrl, workbookAnswer } from "./book-tools.js";
 import { publicBaseUrl } from "./handoff-tools.js";
 import { TOOLS } from "./server.js";
 
@@ -106,8 +106,21 @@ export const ATTACHED_RECORDS_INPUT = {
     .string()
     .optional()
     .describe("The records' lines.jsonl, as text; give it with bookToml. Empty when the records have no line yet"),
-  base64: z.string().optional().describe("The records as a file in base64: a DIYA-GL book zip, a package zip or a spreadsheet workbook"),
+  base64: z
+    .string()
+    .optional()
+    .describe(
+      "The records as a file in base64: a DIYA-GL book zip, a package zip or a spreadsheet workbook. For a workbook or a package " +
+        "zip the answer has workbook: when workbook.agreement.state is differs, tell the person each figure that differs, and tell " +
+        "them each row in workbook.leftOut, which is not in the figures",
+    ),
   fileName: z.string().optional().describe("The file's name, such as accounts.xlsx; it helps tell the format"),
+  yearEnd: z
+    .string()
+    .optional()
+    .describe(
+      "YYYY-MM-DD: the year end of a workbook in base64, as the person gave it. Leave it out at first; when the call is refused with a question about the year end, ask the person and call again with it",
+    ),
 };
 
 function refuseOverTheLimit(params) {
@@ -126,16 +139,21 @@ const IN_MEMORY_BOOK_FIELDS = ["book", "lines", "product", "cloud", "sourcePath"
 
 /**
  * The book and lines of records given in the call, read in memory.
- * @param {{bookToml?: string, linesJsonl?: string, base64?: string, fileName?: string}} params
- * @returns {Promise<{book: Object, lines: Object[]}>}
+ * @param {{bookToml?: string, linesJsonl?: string, base64?: string, fileName?: string, yearEnd?: string}} params
+ * @returns {Promise<{book: Object, lines: Object[], agreement?: Object, leftOut?: Object[]}>} agreement and leftOut are a workbook's
  */
 export async function readAttachedRecords(params) {
   refuseOverTheLimit(params);
   if (params.base64) {
     const bytes = new Uint8Array(Buffer.from(params.base64, "base64"));
-    const read = await readBookSource(bytes, params.fileName || "records.zip", { products: PRODUCTS });
+    const read = await readBookSource(bytes, params.fileName || "records.zip", { products: PRODUCTS, yearEnd: params.yearEnd });
     const usesFlatRate = await flatRateWorkbookOf(bytes);
-    return { book: usesFlatRate ? withFlatRateScheme(read.book) : read.book, lines: read.lines };
+    return {
+      book: usesFlatRate ? withFlatRateScheme(read.book) : read.book,
+      lines: read.lines,
+      agreement: read.agreement,
+      leftOut: read.leftOut,
+    };
   }
   return readRecordTexts(params);
 }
@@ -143,18 +161,20 @@ export async function readAttachedRecords(params) {
 /**
  * A handler that works on the records given in the call when there are any, on a copy of the
  * session that holds them, so the conversation's own session gains no open book; on the open book
- * otherwise.
+ * otherwise. What the read says of a workbook goes in the answer as workbook, because a tool has a leftOut of its own.
  * @param {Function} handler - (session, params) => answer
  * @returns {Function}
  */
 export function withAttachedRecords(handler) {
   return async (session, params = {}) => {
-    const { bookToml, linesJsonl, base64, fileName, ...rest } = params;
+    const { bookToml, linesJsonl, base64, fileName, yearEnd, ...rest } = params;
     if (!attachedRecordsGiven(params)) return handler(session, rest);
-    const { book, lines } = await readAttachedRecords({ bookToml, linesJsonl, base64, fileName });
+    const { book, lines, agreement, leftOut } = await readAttachedRecords({ bookToml, linesJsonl, base64, fileName, yearEnd });
     const inMemory = { ...session, book, lines, cloud: null, sourcePath: fileName || undefined };
     try {
-      return await handler(inMemory, rest);
+      const answer = await handler(inMemory, rest);
+      const workbook = workbookAnswer({ agreement, leftOut });
+      return Object.keys(workbook).length > 0 ? { ...answer, workbook } : answer;
     } finally {
       for (const [field, value] of Object.entries(inMemory)) {
         if (!IN_MEMORY_BOOK_FIELDS.includes(field)) session[field] = value;

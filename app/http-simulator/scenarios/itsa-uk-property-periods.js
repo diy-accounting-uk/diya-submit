@@ -10,7 +10,7 @@
  * the way the create endpoint's simulated submissionId is built - nothing here is opaque or
  * randomizable.
  */
-function defaultPeriods() {
+function defaultSubmissions() {
   return [
     {
       submissionId: "4557ecb5-fd32-48cc-81f5-e6acd1099f3c",
@@ -40,13 +40,13 @@ const errorScenarios = {
  * through to the default set: this simulator has no per-user mutable state to reflect
  * submitted periods back into a list.
  * @param {string|undefined} scenario - Gov-Test-Scenario header value
- * @returns {{periods: object[]}|{status: number, body: object}}
+ * @returns {{submissions: object[]}|{status: number, body: object}}
  */
 export function getUkPropertyPeriodsForScenario(scenario) {
-  if (!scenario) return { periods: defaultPeriods() };
+  if (!scenario) return { submissions: defaultSubmissions() };
 
   const scenarioUpper = scenario.toUpperCase();
   if (errorScenarios[scenarioUpper]) return errorScenarios[scenarioUpper];
 
-  return { periods: defaultPeriods() };
+  return { submissions: defaultSubmissions() };
 }

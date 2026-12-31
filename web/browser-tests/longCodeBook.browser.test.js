@@ -88,7 +88,7 @@ test("the records page saves the book with its long codes", async ({ page }) => 
 
 test("the VAT form says what to do with a book in a later format", async ({ page }) => {
   await chooseOnVatForm(page, await bookFile({ later: true }));
-  await expect(status(page)).toHaveText(`Could not import brickwork.zip: ${LATER}.`, { timeout: 60_000 });
+  await expect(status(page)).toHaveText(`Could not import brickwork.zip. ${LATER}. Nothing filled.`, { timeout: 60_000 });
   await expect(page.locator("#vatDueSales")).toHaveValue("");
 });
 

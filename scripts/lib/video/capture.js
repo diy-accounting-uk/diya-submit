@@ -15,20 +15,36 @@
 import fs from "fs";
 import path from "path";
 import { frameFileName } from "./encode.js";
+import { paintOnce } from "./settledPage.js";
 
-// Section 4.4: once a wait is compressing, keep only one frame in every `factor` — this thins
-// the frame rate during a long backend wait instead of writing every frame, without touching the
-// manifest maths (buildManifest reads whatever frames actually got written).
+// Section 4.4: once a wait is compressing, the video runs `factor` times as fast as the wait. One frame in every
+// `factor` is kept, and the time that the video leaves out is taken off the time of every later frame. The recorder
+// takes the same time off its own clock (savedMs), so the captions and the narration stay with their pictures.
 class CompressionGate {
   constructor() {
     this.active = false;
     this.factor = 1;
     this.counter = 0;
+    this.sinceMs = 0;
+    this.savedBeforeMs = 0;
+    this.paused = false;
   }
   setActive(active, factor = 1) {
+    this.savedBeforeMs = this.savedMs();
     this.active = active;
     this.factor = Math.max(1, factor);
     this.counter = 0;
+    this.sinceMs = performance.now();
+  }
+  // A paused capture leaves out all of its time already, so a wait that is compressed in it saves none.
+  setPaused(paused) {
+    this.savedBeforeMs = this.savedMs();
+    this.paused = paused;
+    this.sinceMs = performance.now();
+  }
+  savedMs() {
+    const isSaving = this.active && !this.paused;
+    return this.savedBeforeMs + (isSaving ? (performance.now() - this.sinceMs) * (1 - 1 / this.factor) : 0);
   }
   shouldWrite() {
     if (!this.active) return true;
@@ -61,10 +77,17 @@ export class CdpScreencastCapture {
     this.pausedTotalMs = 0;
     this.held = false;
     this.notBeforeMs = 0;
+    this.screenshots = 0;
+    this.guardedPages = new WeakSet();
   }
 
   setCompression(active, factor) {
     this.gate.setActive(active, factor);
+  }
+
+  // The time that the compressed waits so far leave out of the video.
+  savedMs() {
+    return this.gate.savedMs();
   }
 
   // An off-camera scene (scriptSchema's "offCamera") pauses capture for its duration: the
@@ -74,14 +97,40 @@ export class CdpScreencastCapture {
   // frames either side of the pause land back to back in the manifest instead of the encoded
   // video holding on a frozen frame for however long the off-camera scene really took.
   pause() {
+    this.gate.setPaused(true);
     this.paused = true;
     this.pausedAtMs = performance.now();
   }
 
   resume() {
     if (this.pausedAtMs !== null) this.pausedTotalMs += performance.now() - this.pausedAtMs;
+    this.gate.setPaused(false);
     this.paused = false;
     this.pausedAtMs = null;
+  }
+
+  // Runs take, which takes a screenshot of the recorded page, with no frame written until the page is back at its own
+  // size. Chrome draws the page at another size to take a screenshot, and a frame of it can carry the page's own size
+  // in its metadata, so its picture is not to be told from a right one. The clock runs on, as it does for a held page.
+  async keepOut(take) {
+    this.screenshots += 1;
+    try {
+      return await take();
+    } finally {
+      this.screenshots -= 1;
+      this.notBeforeMs = Math.max(this.notBeforeMs, Date.now());
+      // A page that stands still sends no frame of what changed while the frames were kept out. A page that another
+      // replaces, or that closes, has nothing to send.
+      await this.page.evaluate(paintOnce).catch(() => {});
+    }
+  }
+
+  // A still, a failure's picture and a step shared with the behaviour tests all take their own screenshots of the page.
+  keepScreenshotsOut(page) {
+    if (this.guardedPages.has(page)) return;
+    this.guardedPages.add(page);
+    const screenshot = page.screenshot.bind(page);
+    page.screenshot = (options) => (page === this.page ? this.keepOut(() => screenshot(options)) : screenshot(options));
   }
 
   // While a page is held (settledPage.js) no frame is written and the clock runs on, so the video
@@ -93,7 +142,7 @@ export class CdpScreencastCapture {
 
   release(fromMs) {
     this.held = false;
-    this.notBeforeMs = fromMs;
+    this.notBeforeMs = Math.max(this.notBeforeMs, fromMs);
   }
 
   async start() {
@@ -114,15 +163,16 @@ export class CdpScreencastCapture {
   }
 
   async attach() {
+    this.keepScreenshotsOut(this.page);
     const session = await this.page.context().newCDPSession(this.page);
     this.session = session;
     session.on("Page.screencastFrame", async ({ data, metadata, sessionId }) => {
-      const onShow = !this.paused && !this.held && (metadata.timestamp ?? Infinity) * 1000 >= this.notBeforeMs;
+      const onShow = !this.paused && !this.held && this.screenshots === 0 && (metadata.timestamp ?? Infinity) * 1000 >= this.notBeforeMs;
       if (onShow && isPageAtItsOwnSize(metadata, this.page.viewportSize()) && this.gate.shouldWrite()) {
         this.writeIndex += 1;
         const filePath = path.join(this.framesDir, frameFileName(this.writeIndex));
         fs.writeFileSync(filePath, Buffer.from(data, "base64"));
-        this.frames.push({ index: this.writeIndex, tMs: performance.now() - this.t0 - this.pausedTotalMs });
+        this.frames.push({ index: this.writeIndex, tMs: performance.now() - this.t0 - this.pausedTotalMs - this.savedMs() });
       }
       // The screencast stream stalls without the ack, whether or not this frame was written.
       await session.send("Page.screencastFrameAck", { sessionId }).catch(() => {});
@@ -167,16 +217,23 @@ export class ScreenshotCadenceCapture {
     this.gate.setActive(active, factor);
   }
 
+  // The time that the compressed waits so far leave out of the video.
+  savedMs() {
+    return this.gate.savedMs();
+  }
+
   // See CdpScreencastCapture.pause/resume: an off-camera scene stops writing ticks entirely
   // (not just gating them) and its real duration is subtracted from every later tick's
   // timestamp, so the manifest never holds on a frozen frame for that long.
   pause() {
+    this.gate.setPaused(true);
     this.paused = true;
     this.pausedAtMs = performance.now();
   }
 
   resume() {
     if (this.pausedAtMs !== null) this.pausedTotalMs += performance.now() - this.pausedAtMs;
+    this.gate.setPaused(false);
     this.paused = false;
     this.pausedAtMs = null;
   }
@@ -205,7 +262,7 @@ export class ScreenshotCadenceCapture {
         try {
           const buffer = await this.page.screenshot({ type: "jpeg", quality: 85 });
           fs.writeFileSync(filePath, buffer);
-          this.frames.push({ index: this.writeIndex, tMs: performance.now() - this.t0 - this.pausedTotalMs });
+          this.frames.push({ index: this.writeIndex, tMs: performance.now() - this.t0 - this.pausedTotalMs - this.savedMs() });
         } catch {
           // A screenshot mid-navigation can throw; skip this tick rather than abort capture.
         }

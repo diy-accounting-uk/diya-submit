@@ -176,9 +176,9 @@
             "name": "Self Assessment (HMRC, sandbox)"
           },
           "expectsNavigation": true,
-          "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
-          "headline": "One dashboard for MTD",
-          "keyWord": "dashboard",
+          "caption": "Open Self Assessment. Making Tax Digital for Income Tax starts there.",
+          "headline": "Open Self Assessment",
+          "keyWord": "Self",
           "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
         },
         {
@@ -232,13 +232,19 @@
           "scrollTo": "#businessPickerForm"
         },
         {
+          "action": "await",
+          "until": "#yearToDateRows tr",
+          "label": "Reading the year so far",
+          "timeoutMs": 60000
+        },
+        {
           "action": "point",
-          "target": "#businessPickerList",
+          "target": "#yearToDate",
           "dwellMs": 500,
-          "caption": "Your businesses show here, with their year so far. These are sample figures.",
-          "headline": "Your businesses show here",
-          "keyWord": "businesses",
-          "instruction": "Note the business ID beside each business.",
+          "caption": "Each business has its year so far here. The sandbox's figures are samples.",
+          "headline": "A sample year so far",
+          "keyWord": "sample",
+          "instruction": "Read the year so far of each business: income, expenses, and profit or loss.",
           "headlineBeside": true,
           "scrollTo": "#businessPickerForm"
         },
@@ -256,8 +262,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/dashboard.html",
-          "waitFor": "#businessPickerForm",
-          "caption": "The dashboard leads to each step of the year.",
+          "waitFor": "#businessPickerForm"
+        },
+        {
+          "action": "caption",
+          "text": "The dashboard leads to each step of the year.",
           "headline": "Every step starts here",
           "keyWord": "step",
           "instruction": "Choose Go to business details to list every business."
@@ -281,11 +290,7 @@
         {
           "action": "testScenario",
           "target": "#testScenario",
-          "value": "BUSINESS_AND_PROPERTY",
-          "caption": "HMRC's sandbox has three sample businesses: one trade and two kinds of property.",
-          "headline": "Three sample businesses",
-          "keyWord": "sample",
-          "instruction": "Expect a row for each business that HMRC holds: a trade, UK property or foreign property."
+          "value": "BUSINESS_AND_PROPERTY"
         },
         {
           "action": "type",
@@ -312,10 +317,10 @@
           "until": "#businessDetailsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC answers with each business and its ID.",
-          "headline": "Each business has an ID",
-          "keyWord": "ID",
-          "instruction": "Read each business and its business ID in the results table."
+          "caption": "HMRC's sandbox answers with three samples: one trade and two kinds of property.",
+          "headline": "Three sample businesses",
+          "keyWord": "sample",
+          "instruction": "Read each business, its type and its business ID in the results table."
         },
         {
           "action": "scroll",
@@ -350,8 +355,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/selfEmploymentPeriod.html",
-          "waitFor": "#itsaSelfEmploymentPeriodForm",
-          "caption": "First quarter, the self-employment business.",
+          "waitFor": "#itsaSelfEmploymentPeriodForm"
+        },
+        {
+          "action": "caption",
+          "text": "First quarter, the self-employment business.",
           "headline": "The self-employment quarter",
           "keyWord": "self-employment",
           "instruction": "Choose Go to file a quarterly update on the Self Assessment dashboard."
@@ -396,7 +404,7 @@
           "scrollTo": "#booksImport",
           "action": "dropFile",
           "target": "#booksImportDrop",
-          "file": "videos/books/brickwork-pro-se-vat-2026-27.json",
+          "file": "videos/books/brickwork-pro-income-tax-2026-27.json",
           "caption": "The figures come from your records. Drop your DIYA-GL book on the form.",
           "headline": "Load your records",
           "keyWord": "records",
@@ -404,7 +412,7 @@
         },
         {
           "action": "await",
-          "until": "#booksImportStatus:has-text('brickwork-pro-se-vat-2026-27.json'):not(:has-text('Reading'))",
+          "until": "#booksImportStatus:has-text('brickwork-pro-income-tax-2026-27.json'):not(:has-text('Reading'))",
           "label": "Reading the book",
           "timeoutMs": 30000
         },
@@ -525,8 +533,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyPeriod.html",
-          "waitFor": "#itsaUkPropertyPeriodForm",
-          "caption": "Same quarter, the UK property business - its own form.",
+          "waitFor": "#itsaUkPropertyPeriodForm"
+        },
+        {
+          "action": "caption",
+          "text": "Same quarter, the UK property business - its own form.",
           "headline": "The UK property quarter",
           "keyWord": "property",
           "instruction": "Choose Go to file a quarterly update again, this time for the UK property business."
@@ -665,8 +676,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/annualSubmission.html",
-          "waitFor": "#itsaAnnualLoadForm",
-          "caption": "Once every quarter is in, the year-end steps start here.",
+          "waitFor": "#itsaAnnualLoadForm"
+        },
+        {
+          "action": "caption",
+          "text": "Once every quarter is in, the year-end steps start here.",
           "headline": "Year-end steps start",
           "keyWord": "Year-end",
           "instruction": "Choose Go to annual submission on the Self Assessment dashboard."
@@ -695,7 +709,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load what HMRC holds. It holds nothing yet for this year.",
+          "caption": "Load what HMRC holds for this year.",
           "headline": "Load the year so far",
           "keyWord": "Load",
           "instruction": "Choose Load annual submission.",
@@ -705,6 +719,16 @@
           "action": "await",
           "until": "#annualEditForm",
           "label": "Loading the annual submission"
+        },
+        {
+          "scrollTo": "#annualEditForm [data-records-line]",
+          "action": "point",
+          "target": "#annualEditForm [data-records-line]",
+          "dwellMs": 700,
+          "caption": "HMRC holds nothing yet for this year.",
+          "headline": "Nothing held yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the line that says what HMRC holds for the year."
         },
         {
           "action": "testScenario",
@@ -737,7 +761,7 @@
           "caption": "The van bought this year fills as the annual investment allowance.",
           "headline": "Allowances from your records",
           "keyWord": "records",
-          "instruction": "Check the allowances against your records.",
+          "instruction": "Check the allowances against your records. On the cash basis, you can claim a capital allowance for a car only.",
           "headlineBeside": true
         },
         {
@@ -822,8 +846,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/adjustments.html",
-          "waitFor": "#itsaBsasTriggerForm",
-          "caption": "HMRC works out a year-end summary from the quarters filed.",
+          "waitFor": "#itsaBsasTriggerForm"
+        },
+        {
+          "action": "caption",
+          "text": "HMRC works out a year-end summary from the quarters filed.",
           "headline": "A summary of the year",
           "keyWord": "summary",
           "instruction": "Choose Go to year-end adjustments on the dashboard, then ask HMRC for a year-end summary of the quarters you filed."
@@ -858,10 +885,10 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Ask for the summary. HMRC's sandbox answers with a sample.",
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
           "headline": "Ask for the summary",
           "keyWord": "summary",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "action": "await",
@@ -984,8 +1011,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/lossesAndClaims.html",
-          "waitFor": "#itsaLossesLoadForm",
-          "caption": "A loss this year, or from an earlier year, is claimed here.",
+          "waitFor": "#itsaLossesLoadForm"
+        },
+        {
+          "action": "caption",
+          "text": "A loss this year, or from an earlier year, is claimed here.",
           "headline": "Claim a loss here",
           "keyWord": "loss",
           "instruction": "Choose Go to losses and claims on the Self Assessment dashboard."
@@ -1009,11 +1039,11 @@
         },
         {
           "action": "checkHidden",
-          "target": "#suspendTemporalValidations",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "headline": "The year has not ended",
-          "keyWord": "ended",
-          "instruction": "Make the claim once the tax year has ended."
+          "target": "#suspendTemporalValidations"
+        },
+        {
+          "action": "testScenario",
+          "value": "NOT_FOUND"
         },
         {
           "action": "click",
@@ -1027,39 +1057,28 @@
         {
           "action": "await",
           "until": "#lossesEditForm",
-          "label": "Loading losses and claims"
+          "label": "Loading losses and claims",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "headline": "Nothing recorded yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
+        },
+        {
+          "action": "testScenario",
+          "value": ""
         },
         {
           "scrollTo": {
             "role": "heading",
             "name": "Carry forward"
           },
-          "action": "fill",
-          "target": "#currentYearLosses",
-          "value": "200",
-          "caption": "Type here what carries forward. £200 is an example; the other figures are samples.",
-          "headline": "If a year makes a loss",
-          "keyWord": "loss",
-          "instruction": "Enter the loss to carry forward in This year's loss to carry forward."
-        },
-        {
-          "action": "click",
-          "target": "#saveBtn"
-        },
-        {
-          "action": "await",
-          "until": "#lossesResults",
-          "label": "Waiting for HMRC",
-          "timeoutMs": 60000
-        },
-        {
           "action": "point",
-          "target": "#lossesResults",
-          "caption": "HMRC's sandbox accepts the example claim.",
-          "headline": "The sandbox accepts it",
-          "keyWord": "accepts",
-          "instruction": "Read the result to check that the sandbox accepted the claim.",
-          "dwellMs": 600,
+          "target": "#currentYearLosses",
+          "dwellMs": 900,
+          "caption": "This trade made a profit, so it has no loss to claim. A loss would go here.",
+          "headline": "No loss this year",
+          "keyWord": "loss",
+          "instruction": "If the year made a loss, enter it here and save. With no loss, leave the page as it is.",
           "headlineBeside": true
         },
         {
@@ -1076,8 +1095,11 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxCalculation.html",
-          "waitFor": "#itsaCalculationTriggerForm",
-          "caption": "Once each business has its quarters and year end in, HMRC can calculate.",
+          "waitFor": "#itsaCalculationTriggerForm"
+        },
+        {
+          "action": "caption",
+          "text": "Once each business has its quarters and year end in, HMRC can calculate.",
           "headline": "HMRC can now calculate",
           "keyWord": "calculate",
           "instruction": "Choose Go to tax calculation on the Self Assessment dashboard."
@@ -1098,10 +1120,10 @@
           "action": "select",
           "target": "#calculationType",
           "value": "intent-to-finalise",
-          "caption": "Intent to finalise is the calculation the final declaration confirms.",
+          "caption": "The final declaration confirms this one. HMRC makes it once the tax year has ended.",
           "headline": "Intent to finalise",
           "keyWord": "finalise",
-          "instruction": "Choose Intent to finalise in the Calculation type list."
+          "instruction": "Choose Intent to finalise in the Calculation type list. HMRC makes this calculation once the tax year has ended."
         },
         {
           "action": "testScenario",
@@ -1116,19 +1138,19 @@
           "until": "#calculationResults",
           "label": "Calculating",
           "timeoutMs": 60000,
-          "caption": "HMRC shows this disclaimer before any figure.",
-          "headline": "HMRC's disclaimer first",
-          "keyWord": "disclaimer",
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "caption": "This note stands before any figure.",
+          "headline": "A note before the figures",
+          "keyWord": "note",
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "action": "point",
           "target": "#calculationDisclaimer",
-          "caption": "It is an estimate, and it can still change.",
-          "headline": "Still an estimate",
-          "keyWord": "estimate",
+          "caption": "Nothing is to be paid from this calculation until it is confirmed.",
+          "headline": "Not confirmed yet",
+          "keyWord": "confirmed",
           "dwellMs": 700,
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "instruction": "Read the note: nothing is to be paid from this calculation until it is confirmed."
         },
         {
           "action": "point",
@@ -1137,7 +1159,18 @@
           "headline": "A sample tax bill",
           "keyWord": "sample",
           "dwellMs": 700,
-          "instruction": "Read Total Income Tax and National Insurance due for the whole year.",
+          "instruction": "Read Total Income Tax and National Insurance for the whole year.",
+          "headlineBeside": true
+        },
+        {
+          "scrollTo": "#continueToFinalDeclaration",
+          "action": "point",
+          "target": "#continueToFinalDeclarationLink",
+          "dwellMs": 600,
+          "caption": "HMRC's messages stand below. Any here belong to the sample. Put your own right.",
+          "headline": "Read HMRC's messages",
+          "keyWord": "messages",
+          "instruction": "Read any message from HMRC under the figures. Put right what an error names, and calculate again before you declare.",
           "headlineBeside": true
         },
         {
@@ -1164,10 +1197,10 @@
             "role": "link",
             "name": "Continue to Final Declaration"
           },
-          "caption": "The last step confirms this calculation and files the return.",
+          "caption": "HMRC takes a real declaration once the tax year has ended.",
           "headline": "The final step",
           "keyWord": "final",
-          "instruction": "Choose Continue to Final Declaration."
+          "instruction": "Choose Continue to Final Declaration. HMRC takes a real declaration once the tax year has ended."
         },
         {
           "action": "await",
@@ -1193,10 +1226,10 @@
           "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The same disclaimer, over the same sample figures.",
+          "caption": "The same calculation, with HMRC's sample figures.",
           "headline": "The same sample figures",
           "keyWord": "sample",
-          "instruction": "Read the disclaimer again."
+          "instruction": "Check each figure against your own records before you go on."
         },
         {
           "action": "scroll",
@@ -1213,12 +1246,21 @@
           "headlineBeside": true
         },
         {
+          "action": "point",
+          "target": "label[for=declarationTick]",
+          "dwellMs": 600,
+          "caption": "The declaration: the information and tax return I have submitted are, taken together,",
+          "headline": "Read the declaration",
+          "keyWord": "declaration",
+          "instruction": "Read the whole declaration before you tick it."
+        },
+        {
           "action": "click",
           "target": "#declarationTick",
-          "caption": "I declare that the information and tax return I have submitted are correct and complete.",
+          "caption": "correct and complete to the best of my knowledge. Tick it when that is true for you.",
           "headline": "Confirm it's correct",
           "keyWord": "correct",
-          "instruction": "Tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
+          "instruction": "Check each figure against your own records first. Then tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
         },
         {
           "action": "hold",
@@ -1227,7 +1269,7 @@
         {
           "action": "click",
           "target": "#submitDeclarationBtn",
-          "caption": "File the return for the whole year.",
+          "caption": "File the return for the whole year. Here it confirms HMRC's sample, to show the step.",
           "headline": "File the whole year",
           "keyWord": "File",
           "instruction": "Choose Submit final declaration.",

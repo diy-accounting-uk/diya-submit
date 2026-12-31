@@ -92,6 +92,30 @@ const filledForYear = (file, taxYear) => (figures) =>
     { figures, file, year: taxYear },
   );
 
+const isoDay = (value) => (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
+
+/**
+ * The words for the first days of April that a book holds and the first update's dates do not, or "" for none. Accounts
+ * to 31 March stand for the tax year (section 7C, Income Tax (Trading and Other Income) Act 2005), so the figures hold them.
+ */
+function earlyAprilText({ book, lines }, { periodStartDate }) {
+  const bookStart = isoDay(book.documentInfo.periodCoveredStart);
+  const calendarStart = periodStartDate.replace(/-04-06$/, "-04-01");
+  const isEarly = (day) => day >= calendarStart && day < periodStartDate;
+  if (!isEarly(bookStart)) return "";
+  const early = lines
+    .filter(({ sourceJournalID }) => ["sales", "purchases", "payroll"].includes(sourceJournalID))
+    .map(({ postingDate }) => isoDay(postingDate))
+    .filter((day) => day >= bookStart && isEarly(day))
+    .sort();
+  if (early.length === 0) return "";
+  return ` ${siteText(
+    "itsa.books-early-april",
+    "Your records start on {start}, so the figures also hold your entries dated {first} to {last}. For accounts to 31 March, those days are part of this tax year. HMRC says to use calendar update periods for such accounts: they end on 30 June, 30 September, 31 December and 31 March.",
+    { start: dayText(bookStart), first: dayText(early[0]), last: dayText(early.at(-1)) },
+  )}`;
+}
+
 // A book whose year is not the tax year answers some of the updates, or none, and says why for each of the others.
 function refusalOfUnanswered(page, { reason }) {
   return page.refusal(`${page.withoutFinalStop(reason)}. ${siteText("widget.books-nothing-filled", "Nothing filled.")}`);
@@ -272,7 +296,7 @@ export async function fillItsaQuarterly({ bundle, source, fileName, fileSha256, 
     wholeYear ? filledForYear(fileName, derived.taxYear) : filledForPeriod(fileName, periodEndDate),
   );
   return {
-    message,
+    message: `${message}${earlyAprilText(source, period.periodDates)}`,
     fillSource: {
       ...origin,
       ...(keptBookId ? { bookId: keptBookId } : {}),

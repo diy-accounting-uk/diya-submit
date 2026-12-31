@@ -7,6 +7,9 @@
 // submission. Rates are the rest-of-UK 2026-27 rates: a 12,570 Personal Allowance tapered by
 // 1 for every 2 of income over 100,000; Income Tax at 20%, 40% and 45%; Class 4 National
 // Insurance at 6% from 12,570 to 50,270 and 2% above, none when an exemption reason is given.
+// HMRC's definition gives taxable profit, income and band amounts in whole pounds, so pence are dropped.
+
+import { calculationMetadata, selfEmploymentIncomeSource } from "./itsa-calculation-shape.js";
 
 const PERSONAL_ALLOWANCE = 12570;
 const TAPER_THRESHOLD = 100000;
@@ -38,7 +41,7 @@ function businessProfit(businessId, summary, annual) {
     totalDeductions: pounds(capitalAllowances),
     netProfit: Math.max(profit, 0),
     netLoss: Math.max(-profit, 0),
-    taxableProfit: Math.max(profit, 0),
+    taxableProfit: Math.floor(Math.max(profit, 0)),
     class4Exempt: Boolean(annual?.nonFinancials?.class4NicsExemptionReason),
   };
 }
@@ -59,9 +62,15 @@ function incomeTaxOn(income, personalAllowance) {
 }
 
 function class4On(profit) {
+  const zeroRated = Math.min(profit, CLASS4_LOWER);
   const main = Math.min(Math.max(profit - CLASS4_LOWER, 0), CLASS4_UPPER - CLASS4_LOWER);
   const upper = Math.max(profit - CLASS4_UPPER, 0);
-  return pounds(main * 0.06 + upper * 0.02);
+  const nic4Bands = [
+    { name: "zero-rate", rate: 0, threshold: CLASS4_LOWER, income: zeroRated, amount: 0 },
+    { name: "basic-rate", rate: 6, threshold: CLASS4_UPPER, income: main, amount: pounds(main * 0.06) },
+    { name: "higher-rate", rate: 2, income: upper, amount: pounds(upper * 0.02) },
+  ];
+  return { totalAmount: pounds(main * 0.06 + upper * 0.02), nic4Bands };
 }
 
 /**
@@ -75,7 +84,6 @@ function class4On(profit) {
  * @returns {Object} the retrieve body
  */
 export function calculationFromHeldFigures({ nino, taxYear, calculationId, calculationType, calculationTimestamp, businesses }) {
-  const startYear = Number(String(taxYear).split("-")[0]);
   const profits = businesses.map(({ businessId, summary, annual }) => businessProfit(businessId, summary, annual));
   const totalProfit = pounds(profits.reduce((total, business) => total + business.taxableProfit, 0));
   const personalAllowance = personalAllowanceFor(totalProfit);
@@ -83,30 +91,23 @@ export function calculationFromHeldFigures({ nino, taxYear, calculationId, calcu
   const class4Profit = pounds(
     profits.filter((business) => !business.class4Exempt).reduce((total, business) => total + business.taxableProfit, 0),
   );
-  const totalNic = class4On(class4Profit);
+  const class4Nics = class4On(class4Profit);
+  const totalNic = class4Nics.totalAmount;
 
   return {
-    metadata: {
-      calculationId,
-      taxYear,
-      requestedBy: "customer",
-      calculationReason: "customer-request",
-      calculationType,
-      intentToSubmitFinalDeclaration: calculationType === "intent-to-finalise",
-      finalDeclaration: false,
-      periodFrom: `${startYear}-04-06`,
-      periodTo: `${startYear + 1}-04-05`,
-      calculationTimestamp,
-    },
+    metadata: calculationMetadata({ calculationId, taxYear, calculationType, calculationTimestamp }),
     inputs: {
       personalInformation: { identifier: nino, taxRegime: "uk" },
       incomeSources: {
-        businessIncomeSources: businesses.map(({ businessId, summary, tradingName }) => ({
-          incomeSourceId: businessId,
-          incomeSourceType: "self-employment",
-          ...(tradingName ? { incomeSourceName: tradingName } : {}),
-          latestPeriodEndDate: summary?.periodDates?.periodEndDate || `${startYear + 1}-04-05`,
-        })),
+        businessIncomeSources: businesses.map(({ businessId, summary, tradingName }) =>
+          selfEmploymentIncomeSource({
+            businessId,
+            tradingName,
+            taxYear,
+            latestReceivedDateTime: calculationTimestamp,
+            latestPeriodEndDate: summary?.periodDates?.periodEndDate,
+          }),
+        ),
       },
     },
     calculation: {
@@ -115,10 +116,12 @@ export function calculationFromHeldFigures({ nino, taxYear, calculationId, calcu
       taxCalculation: {
         incomeTax: {
           totalIncomeReceivedFromAllSources: totalProfit,
+          totalAllowancesAndDeductions: personalAllowance,
           totalTaxableIncome: Math.max(totalProfit - personalAllowance, 0),
+          incomeTaxCharged: totalIncomeTaxDue,
           totalIncomeTaxDue,
         },
-        nics: { class4Nics: { totalAmount: totalNic }, totalNic },
+        nics: { class4Nics, totalNic },
         totalTaxDeducted: 0,
         totalIncomeTaxAndNicsDue: pounds(totalIncomeTaxDue + totalNic),
       },

@@ -79,7 +79,7 @@ window.getForeignPropertyPeriod = function(query, token, headers, fpv, scenario)
 };
 window.getPropertyPeriods = function(nino, businessId, taxYear){
   window.__sent.push({ call: "list", nino: nino, businessId: businessId, taxYear: taxYear });
-  return Promise.resolve({ periods: [{ submissionId: "2024-04-06_2024-07-05", fromDate: "2024-04-06", toDate: "2024-07-05" }] });
+  return Promise.resolve({ submissions: [{ submissionId: "2024-04-06_2024-07-05", fromDate: "2024-04-06", toDate: "2024-07-05" }] });
 };
 `;
 

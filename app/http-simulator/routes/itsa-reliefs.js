@@ -146,7 +146,7 @@ function checkGiftAidBody(body, taxYear) {
   return verdict === "value" ? badValue : undefined;
 }
 
-function registerResource(app, { routePath, kind, label, checkBody }) {
+function registerResource(app, { routePath, kind, label, checkBody, saysWhenSubmitted }) {
   app.get(routePath, (req, res) => {
     const { nino, taxYear } = req.params;
     console.log(`[http-simulator:itsa-reliefs] GET ${label} ${nino}/${taxYear}`);
@@ -156,7 +156,7 @@ function registerResource(app, { routePath, kind, label, checkBody }) {
       return res.status(404).json({ code: "MATCHING_RESOURCE_NOT_FOUND", message: "Matching resource not found" });
     }
     res.setHeader("x-correlationid", randomUUID());
-    res.json({ submittedOn: saved.submittedOn, ...saved.body });
+    res.json(saysWhenSubmitted ? { submittedOn: saved.submittedOn, ...saved.body } : saved.body);
   });
 
   app.put(routePath, (req, res) => {
@@ -187,12 +187,14 @@ export function apiEndpoint(app) {
     routePath: "/individuals/reliefs/pensions/:nino/:taxYear",
     kind: "pensionReliefs",
     label: "/individuals/reliefs/pensions",
+    saysWhenSubmitted: true,
     checkBody: checkPensionBody,
   });
   registerResource(app, {
     routePath: "/individuals/reliefs/charitable-giving/:nino/:taxYear",
     kind: "giftAid",
     label: "/individuals/reliefs/charitable-giving",
+    saysWhenSubmitted: false,
     checkBody: checkGiftAidBody,
   });
 }

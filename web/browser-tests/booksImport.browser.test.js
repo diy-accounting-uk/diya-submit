@@ -332,7 +332,7 @@ test.describe("books import on the VAT return page", () => {
 
     await chooseFile(page, "old.xls", oleHeader, "application/vnd.ms-excel");
 
-    await expect(page.locator("#booksImportStatus")).toContainText("Could not import old.xls:");
+    await expect(page.locator("#booksImportStatus")).toContainText("Could not import old.xls.");
     await expect(page.locator("#booksImportStatus")).toContainText(".xls");
   });
 
@@ -344,7 +344,7 @@ test.describe("books import on the VAT return page", () => {
 
     await chooseFile(page, "package.zip", await zip.generateAsync({ type: "nodebuffer" }));
 
-    await expect(page.locator("#booksImportStatus")).toContainText("Could not import package.zip:");
+    await expect(page.locator("#booksImportStatus")).toContainText("Could not import package.zip.");
     await expect(page.locator("#booksImportStatus")).toContainText("Vatreturns.xlsx");
   });
 });
@@ -594,7 +594,7 @@ test.describe("books import on the ITSA annual submission page", () => {
 
     await chooseFile(page, "company.diya-gl.zip", await zippedBook("brickwork-pro-ltd-vat"));
 
-    await expect(page.locator("#booksImportStatus")).toContainText("Could not import company.diya-gl.zip:");
+    await expect(page.locator("#booksImportStatus")).toContainText("company.diya-gl.zip is a company's.");
     await expect(page.locator("#annualInvestmentAllowance")).toHaveValue("");
   });
 });

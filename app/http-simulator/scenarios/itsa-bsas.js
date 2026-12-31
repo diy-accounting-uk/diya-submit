@@ -52,6 +52,55 @@ export function getBsasTriggerErrorForScenario(scenario) {
   return triggerErrorScenarios[scenarioUpper] || null;
 }
 
+// From 2025-26 a year has one running total in place of its quarterly period summaries, so HMRC's
+// definition carries one submissionPeriod, and the property summaries no longer name their type.
+const FIRST_CUMULATIVE_YEAR = 2025;
+const startYearOf = (taxYear) => Number(String(taxYear).slice(0, 4));
+
+/** The business, accounting period and submissions an adjustable summary was worked from. */
+function summaryPeriods(taxYear) {
+  const startYear = startYearOf(taxYear);
+  const startDate = `${startYear}-04-06`;
+  const accountingPeriodEndDate = `${startYear + 1}-04-05`;
+  const submissionId = "617f3a7a-db8e-11e9-8a34-2a2ae2dbeed4";
+  const submissions =
+    startYear >= FIRST_CUMULATIVE_YEAR
+      ? {
+          submissionPeriod: {
+            submissionId,
+            startDate,
+            endDate: accountingPeriodEndDate,
+            receivedDateTime: `${startYear + 1}-04-10T09:30:00.000Z`,
+          },
+        }
+      : {
+          submissionPeriods: [
+            {
+              submissionId,
+              startDate,
+              endDate: `${startYear}-07-05`,
+              receivedDateTime: `${startYear}-07-10T09:30:00.000Z`,
+            },
+          ],
+        };
+  return {
+    businessId: "XAIS12345678910",
+    accountingPeriodStartDate: startDate,
+    accountingPeriodEndDate,
+    source: "MTD-SA",
+    ...submissions,
+  };
+}
+
+function propertyTypeOfBusiness(typeOfBusiness, taxYear) {
+  return startYearOf(taxYear) >= FIRST_CUMULATIVE_YEAR ? {} : { typeOfBusiness };
+}
+
+/** HMRC's UK property summary always carries the adjusted figures; with no adjustment sent they are the same. */
+function withAdjustedSummary(summary) {
+  return { ...summary, adjustedSummaryCalculation: structuredClone(summary.adjustableSummaryCalculation) };
+}
+
 /**
  * Build the adjustable summary calculation the SELF_EMPLOYMENT_PROFIT scenario returns: all
  * fields populated, ending in a net profit.
@@ -66,19 +115,8 @@ function profitSummary(nino, calculationId, taxYear) {
       summaryStatus: "valid",
     },
     inputs: {
-      businessId: "XAIS12345678910",
       typeOfBusiness: "self-employment",
-      accountingPeriodStartDate: "2023-04-06",
-      accountingPeriodEndDate: "2024-04-05",
-      source: "MTD-SA",
-      submissionPeriods: [
-        {
-          periodId: "2023-04-06_2023-07-05",
-          startDate: "2023-04-06",
-          endDate: "2023-07-05",
-          receivedDateTime: "2023-07-10T09:30:00.000Z",
-        },
-      ],
+      ...summaryPeriods(taxYear),
     },
     adjustableSummaryCalculation: {
       totalIncome: 10000,
@@ -130,10 +168,12 @@ function tradingAllowanceSummary(nino, calculationId, taxYear) {
     income: { turnover: 10000, other: 0 },
     totalExpenses: 0,
     expenses: {},
+    netProfit: 10000,
     totalAdditions: 0,
     additions: {},
-    netProfit: 9000,
-    tradingIncomeAllowance: 1000,
+    totalDeductions: 1000,
+    deductions: { tradingAllowance: 1000 },
+    taxableProfit: 9000,
   };
   return summary;
 }
@@ -219,19 +259,8 @@ function ukPropertyProfitSummary(nino, calculationId, taxYear) {
       summaryStatus: "valid",
     },
     inputs: {
-      businessId: "XAIS12345678910",
-      typeOfBusiness: "uk-property",
-      accountingPeriodStartDate: "2023-04-06",
-      accountingPeriodEndDate: "2024-04-05",
-      source: "MTD-SA",
-      submissionPeriods: [
-        {
-          submissionId: "2023-04-06_2023-07-05",
-          startDate: "2023-04-06",
-          endDate: "2023-07-05",
-          receivedDateTime: "2023-07-10T09:30:00.000Z",
-        },
-      ],
+      ...propertyTypeOfBusiness("uk-property", taxYear),
+      ...summaryPeriods(taxYear),
     },
     adjustableSummaryCalculation: {
       totalIncome: 10000,
@@ -256,10 +285,15 @@ function ukPropertyLossSummary(nino, calculationId, taxYear) {
   return summary;
 }
 
-/** Build the UK_PROPERTY_CONSOLIDATED scenario's summary: consolidated deductions. */
+/** Build the UK_PROPERTY_CONSOLIDATED scenario's summary: consolidated expenses. */
 function ukPropertyConsolidatedSummary(nino, calculationId, taxYear) {
   const summary = ukPropertyProfitSummary(nino, calculationId, taxYear);
-  summary.adjustableSummaryCalculation.deductions = { consolidatedExpenses: 4000 };
+  Object.assign(summary.adjustableSummaryCalculation, {
+    totalExpenses: 4000,
+    expenses: { consolidatedExpenses: 4000 },
+    totalDeductions: 0,
+    deductions: {},
+  });
   return summary;
 }
 
@@ -335,13 +369,13 @@ export function getBsasUkPropertyForScenario(scenario, nino, calculationId, taxY
   if (!scenario) return NOT_FOUND_RESPONSE;
 
   const scenarioUpper = scenario.toUpperCase();
-  if (scenarioUpper === "STATEFUL") return { bsas: ukPropertyProfitSummary(nino, calculationId, taxYear) };
+  if (scenarioUpper === "STATEFUL") return { bsas: withAdjustedSummary(ukPropertyProfitSummary(nino, calculationId, taxYear)) };
 
   const isDynamic = scenarioUpper.startsWith("DYNAMIC_");
   const baseScenario = isDynamic ? scenarioUpper.slice("DYNAMIC_".length) : scenarioUpper;
 
   const builder = ukPropertyRetrieveScenarioBuilders[baseScenario];
-  if (builder) return { bsas: builder(nino, calculationId, taxYear) };
+  if (builder) return { bsas: withAdjustedSummary(builder(nino, calculationId, taxYear)) };
 
   if (ukPropertyRetrieveErrorScenarios[scenarioUpper]) return ukPropertyRetrieveErrorScenarios[scenarioUpper];
 
@@ -425,17 +459,9 @@ function foreignPropertyProfitSummary(nino, calculationId, taxYear, propertyId, 
       summaryStatus: "valid",
     },
     inputs: {
-      businessId: "XAIS12345678910",
+      ...propertyTypeOfBusiness("foreign-property", taxYear),
       businessName: "My foreign property business",
-      accountingPeriodStartDate: `${startYear}-04-06`,
-      accountingPeriodEndDate: `${startYear + 1}-04-05`,
-      source: "MTD-SA",
-      submissionPeriod: {
-        submissionId: "617f3a7a-db8e-11e9-8a34-2a2ae2dbeed4",
-        startDate: `${startYear}-04-06`,
-        endDate: `${startYear + 1}-04-05`,
-        receivedDateTime: "2024-02-15T09:35:04.843Z",
-      },
+      ...summaryPeriods(taxYear),
     },
     adjustableSummaryCalculation: { ...totals, countryLevelDetail },
   };

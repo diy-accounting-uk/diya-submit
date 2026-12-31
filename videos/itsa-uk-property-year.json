@@ -163,7 +163,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyPeriod.html",
-          "waitFor": "#itsaUkPropertyPeriodForm",
+          "waitFor": "#itsaUkPropertyPeriodForm"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "File a landlord's quarterly update on this form.",
           "headline": "File a property quarter",
           "keyWord": "property",
@@ -360,7 +365,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyPeriods.html",
-          "waitFor": "#itsaUkPropertyPeriodsForm",
+          "waitFor": "#itsaUkPropertyPeriodsForm"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "Check what you've already told HMRC for this property.",
           "headline": "What's filed so far",
           "keyWord": "filed",
@@ -435,7 +445,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyPeriodView.html",
-          "waitFor": "#itsaUkPropertyPeriodViewForm",
+          "waitFor": "#itsaUkPropertyPeriodViewForm"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "Open the total and see the figures behind it.",
           "headline": "Open the total",
           "keyWord": "Open"
@@ -504,7 +519,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyPeriodAmend.html",
-          "waitFor": "#itsaUkPropertyPeriodAmendForm",
+          "waitFor": "#itsaUkPropertyPeriodAmendForm"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "A repair was left out. Correct the book first, then send the update again.",
           "headline": "Correct your records first",
           "keyWord": "records",
@@ -530,7 +550,7 @@
         {
           "action": "click",
           "target": "#loadCurrentTotalBtn",
-          "caption": "Load what HMRC holds now. In the sandbox it is the same sample.",
+          "caption": "Load what HMRC holds now.",
           "headline": "See what HMRC holds",
           "keyWord": "HMRC",
           "instruction": "Choose Load current total from HMRC."
@@ -539,7 +559,11 @@
           "action": "await",
           "until": "#statusMessagesContainer:has-text(\"Loaded your current\")",
           "label": "Loading the current total",
-          "timeoutMs": 30000
+          "timeoutMs": 30000,
+          "caption": "In the sandbox it is the same sample again.",
+          "headline": "The same sample",
+          "keyWord": "sample",
+          "instruction": "Read the figures that HMRC holds now."
         },
         {
           "action": "fill",
@@ -686,7 +710,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyAnnualSubmission.html",
-          "waitFor": "#itsaAnnualLoadForm",
+          "waitFor": "#itsaAnnualLoadForm"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "Year end starts with the annual submission: the year's adjustments and allowances.",
           "headline": "The annual submission",
           "keyWord": "annual",
@@ -716,7 +745,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load what HMRC holds. It holds nothing yet for this year.",
+          "caption": "Load what HMRC holds for this year.",
           "headline": "Load the year so far",
           "keyWord": "Load",
           "instruction": "Choose Load annual submission.",
@@ -725,7 +754,11 @@
         {
           "action": "await",
           "until": "#annualEditForm",
-          "label": "Loading the annual submission"
+          "label": "Loading the annual submission",
+          "caption": "HMRC's sandbox holds no annual submission for this year yet.",
+          "headline": "Nothing held yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has an annual submission for the year."
         },
         {
           "action": "testScenario",
@@ -880,7 +913,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/ukPropertyAdjustments.html",
-          "waitFor": "#itsaBsasTriggerForm",
+          "waitFor": "#itsaBsasTriggerForm"
+        },
+        {
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "Then HMRC's year-end summary. Adjust last: a later submission cancels it.",
           "headline": "The adjustment comes last",
           "keyWord": "last",
@@ -919,10 +957,10 @@
         {
           "action": "click",
           "target": "#triggerBtn",
-          "caption": "Ask for the summary. HMRC's sandbox answers with a sample.",
+          "caption": "HMRC makes a real summary once your accounting period has ended.",
           "headline": "Ask for the summary",
           "keyWord": "summary",
-          "instruction": "Choose Request year-end summary, then read what HMRC calculated."
+          "instruction": "Choose Request year-end summary, then read what HMRC calculated. HMRC makes a real summary once your accounting period has ended."
         },
         {
           "action": "await",

@@ -6,13 +6,13 @@
     "documentInfo": {
       "entriesType": "journal",
       "language": "en",
-      "creationDate": "2025-04-01",
-      "periodCoveredStart": "2024-04-01",
-      "periodCoveredEnd": "2025-03-31",
+      "creationDate": "2025-04-06",
+      "periodCoveredStart": "2024-04-06",
+      "periodCoveredEnd": "2025-04-05",
       "defaultCurrency": "GBP",
       "entriesComment": "Subset: se-vat — extracted from BrickWork Pro Ltd master data",
       "diya-gl:formatVersion": "diya-gl/5",
-      "diya-gl:engineVersion": "1.2.130+cad1327",
+      "diya-gl:engineVersion": "1.2.131+ec1b629",
       "diya-gl:taxDataHash": "979e9d75bb52",
       "diya-gl:templateHash": "5f4b898b4e7d",
       "diya-gl:templateScorecard": "8276 passed, 0 warnings, 0 failed",
@@ -29,7 +29,7 @@
       "taxAuthorityIdentifier": "HMRC",
       "diya-gl:product": "SelfEmployed",
       "diya-gl:vatRegistered": true,
-      "diya-gl:basisOfAccounting": "cash",
+      "diya-gl:basisOfAccounting": "accrual",
       "diya-gl:nino": "EF112233B",
       "diya-gl:vatNumber": "376543219",
       "diya-gl:cisRegistered": true
@@ -211,7 +211,7 @@
         "class": "motorVehicles",
         "description": "Ford Transit Custom van",
         "cost": 12000,
-        "acquiredDate": "2024-09-01"
+        "acquiredDate": "2024-04-08"
       }
     ],
     "tax": {
@@ -255,7 +255,7 @@
     {
       "entryNumber": "TXN-0001",
       "sourceJournalID": "bank",
-      "postingDate": "2024-04-01",
+      "postingDate": "2024-04-06",
       "accountMainID": "current-account",
       "debitCreditCode": "D",
       "amount": 15000,
@@ -269,9 +269,23 @@
       "diya-gl:bankAccountID": "current-account"
     },
     {
+      "entryNumber": "TXN-0011",
+      "sourceJournalID": "purchases",
+      "postingDate": "2024-04-06",
+      "accountMainID": "stock-and-materials",
+      "amount": 1440,
+      "documentType": "invoice",
+      "documentReference": "PUR-300",
+      "detailComment": "Jewson",
+      "lineItemComment": "Bricks and cement",
+      "taxCode": "S",
+      "taxRate": 0.2,
+      "paymentMethod": "bank-transfer"
+    },
+    {
       "entryNumber": "TXN-0009",
       "sourceJournalID": "purchases",
-      "postingDate": "2024-04-01",
+      "postingDate": "2024-04-06",
       "accountMainID": "general-admin",
       "amount": 108,
       "documentType": "invoice",
@@ -285,27 +299,13 @@
     {
       "entryNumber": "TXN-0010",
       "sourceJournalID": "purchases",
-      "postingDate": "2024-04-01",
+      "postingDate": "2024-04-06",
       "accountMainID": "insurance",
       "amount": 2160,
       "documentType": "invoice",
       "documentReference": "PUR-INS-001",
       "detailComment": "Direct Line",
       "lineItemComment": "Public liability insurance",
-      "taxCode": "S",
-      "taxRate": 0.2,
-      "paymentMethod": "bank-transfer"
-    },
-    {
-      "entryNumber": "TXN-0011",
-      "sourceJournalID": "purchases",
-      "postingDate": "2024-04-05",
-      "accountMainID": "stock-and-materials",
-      "amount": 1440,
-      "documentType": "invoice",
-      "documentReference": "PUR-300",
-      "detailComment": "Jewson",
-      "lineItemComment": "Bricks and cement",
       "taxCode": "S",
       "taxRate": 0.2,
       "paymentMethod": "bank-transfer"
@@ -353,6 +353,21 @@
       "taxCode": "S",
       "taxRate": 0.2,
       "paymentMethod": "bank-transfer"
+    },
+    {
+      "entryNumber": "TXN-0076",
+      "sourceJournalID": "purchases",
+      "postingDate": "2024-04-08",
+      "accountMainID": "fixed-asset-purchases",
+      "amount": 14400,
+      "documentType": "invoice",
+      "documentReference": "PUR-FA-001",
+      "detailComment": "Ford Dealer",
+      "lineItemComment": "Ford Transit Custom van",
+      "taxCode": "S",
+      "taxRate": 0.2,
+      "paymentMethod": "bank-transfer",
+      "diya-gl:assetID": "FA-VAN-001"
     },
     {
       "entryNumber": "TXN-0014",
@@ -601,7 +616,7 @@
       "postingDate": "2024-05-18",
       "accountMainID": "current-account",
       "debitCreditCode": "C",
-      "amount": 5958,
+      "amount": 20358,
       "documentType": "bank-statement",
       "documentReference": "BNK-CR-002",
       "detailComment": "Trade suppliers and sub-contractors",
@@ -1324,21 +1339,6 @@
       "paymentMethod": "bank-transfer"
     },
     {
-      "entryNumber": "TXN-0076",
-      "sourceJournalID": "purchases",
-      "postingDate": "2024-09-01",
-      "accountMainID": "fixed-asset-purchases",
-      "amount": 14400,
-      "documentType": "invoice",
-      "documentReference": "PUR-FA-001",
-      "detailComment": "Ford Dealer",
-      "lineItemComment": "Ford Transit Custom van",
-      "taxCode": "S",
-      "taxRate": 0.2,
-      "paymentMethod": "bank-transfer",
-      "diya-gl:assetID": "FA-VAN-001"
-    },
-    {
       "entryNumber": "TXN-0077",
       "sourceJournalID": "purchases",
       "postingDate": "2024-09-05",
@@ -1597,7 +1597,7 @@
       "postingDate": "2024-10-18",
       "accountMainID": "current-account",
       "debitCreditCode": "C",
-      "amount": 17118,
+      "amount": 2718,
       "documentType": "bank-statement",
       "documentReference": "BNK-CR-007",
       "detailComment": "Trade suppliers and sub-contractors",

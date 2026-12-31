@@ -727,6 +727,17 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
   overflow-wrap: anywhere;
 }
 
+/* The hint above has no space below it, and nor has a file field. */
+.hint + .records-note:not([hidden]),
+.vat-loaded__line + .records-note:not([hidden]),
+#uploadResult > .records-question {
+  margin-top: var(--space-4);
+}
+
+.records-note > :last-child {
+  margin-bottom: 0;
+}
+
 .records-question-answers {
   margin: 0 0 var(--space-3);
   padding: 0;
@@ -744,6 +755,11 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
 
 .vat-boxes .records-question > ul {
   margin-bottom: var(--space-4);
+}
+
+.records-note ul + p,
+.records-question-answers .form-group {
+  margin-top: var(--space-3);
 }
 
 .records-question-choice {

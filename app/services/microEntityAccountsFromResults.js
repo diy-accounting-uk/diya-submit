@@ -12,6 +12,7 @@
 // bundle runs it too.
 
 import { accountsFacts } from "@diy-accounting-uk/diya-gl/dist/app/lib/accounts-facts.js";
+import { TYPED_WAGES_NAMES } from "@diy-accounting-uk/diya-gl/dist/app/lib/xlsx-exporter.js";
 
 export const BALANCE_SHEET_LINES = [
   "fixedAssets",
@@ -164,6 +165,30 @@ export function priorYearOfBook(book) {
     priorYearSource: priorYear.source,
     ...(typeof priorYear.averageEmployees === "number" ? { priorAverageNumberOfEmployees: priorYear.averageEmployees } : {}),
   };
+}
+
+const TOTALS_OF_WAGES = new Set(Object.values(TYPED_WAGES_NAMES));
+
+/**
+ * The number of people in the book's employees table. Wages that a person typed in the accounts workbook stand there as
+ * totals, which are no people; a table that holds nothing else does not say how many there were.
+ * @param {Object} book
+ * @returns {number|undefined}
+ */
+export function averageEmployeesOfBook({ employees = [] }) {
+  const people = employees.filter(({ name }) => !TOTALS_OF_WAGES.has(name));
+  return people.length === 0 && employees.length > 0 ? undefined : people.length;
+}
+
+/**
+ * What the person who files checks about the number of employees.
+ * @param {number|undefined} count - from averageEmployeesOfBook
+ * @returns {string}
+ */
+export function averageEmployeesNote(count) {
+  return count === undefined
+    ? "The book holds the wages as totals and names no employee, so it gives no average number of employees; enter it before filing."
+    : "The average number of employees is the count of the book's employees table; confirm it before filing.";
 }
 
 /**
@@ -421,10 +446,11 @@ export function microEntityAccountsFromResults(book, results, scenario, { requir
   );
   const priorYearProfitAndLoss = priorYearProfitAndLossFromResults(results);
 
+  const averageNumberOfEmployees = averageEmployeesOfBook(book);
   const capitalReserve = scenario.opening_balance?.capital_reserves || 0;
   const notes = [
     "Whole pounds: capital and reserves is derived from the rounded assets and creditors, and the profit and loss account is the remainder after share capital.",
-    "The average number of employees is the count of the book's employees table; confirm it before filing.",
+    averageEmployeesNote(averageNumberOfEmployees),
   ];
   if (current.amountsOwedByDirectors > 0 || prior.amountsOwedByDirectors > 0)
     notes.push(
@@ -442,7 +468,7 @@ export function microEntityAccountsFromResults(book, results, scenario, { requir
     periodStart,
     periodEnd,
     priorBalanceSheetDate: dayBefore(periodStart),
-    averageNumberOfEmployees: (book.employees ?? []).length,
+    averageNumberOfEmployees,
     ...priorYearOfBook(book),
     directorName: book.directors?.[0]?.name ?? null,
     ...directorsAdvancesFrom(current, prior, book.directors?.[0]?.name, { requireNote: requireDirectorsNote }),

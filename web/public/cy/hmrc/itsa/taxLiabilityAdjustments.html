@@ -29,8 +29,8 @@
     <header>
       <p class="chrome-fallback"><a href="../../index.html">DIY Accounting Submit</a></p>
       <h1 data-i18n="itsa-tla.tax-liability-adjustments-eecfd3">Addasiadau i’r rhwymedigaeth dreth</h1>
-      <p data-i18n="itsa-tla.tell-hmrc-what-a-carry-back-ee4643" class="subtitle">
-        Dweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, fel bod rhwymedigaeth y flwyddyn hon yn cael ei chredydu
+      <p data-i18n="itsa-tla.tell-hmrc-what-a-carry-back-19e313" class="subtitle">
+        Dweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, i’w dynnu oddi ar eich treth ar gyfer blwyddyn y golled
       </p>
     </header>
 
@@ -60,9 +60,9 @@
         class="form-container"
         data-requires-sign-in
         data-sign-in-title="Mewngofnodwch i addasu’ch rhwymedigaeth dreth"
-        data-sign-in-text="Mewngofnodwch i ddweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, fel bod rhwymedigaeth y flwyddyn hon yn cael ei chredydu."
+        data-sign-in-text="Mewngofnodwch i ddweud wrth CThEF beth mae hawliad i gario’n ôl yn ei arbed, i’w dynnu oddi ar eich treth ar gyfer blwyddyn y golled."
         data-i18n-data-sign-in-title="itsa-tla.sign-in-to-adjust-your-tax-460f65"
-        data-i18n-data-sign-in-text="itsa-tla.sign-in-to-tell-hmrc-what-d5ed73"
+        data-i18n-data-sign-in-text="itsa-tla.sign-in-to-tell-hmrc-what-0b81c2"
       >
         <h2 data-i18n="itsa-tla.load-a-year-s-tax-liability-c613af">Llwytho addasiadau blwyddyn i’r rhwymedigaeth dreth</h2>
         <p data-i18n="itsa-tla.this-is-the-second-half-of-015c06" class="hint">
@@ -90,11 +90,10 @@
           </div>
 
           <div class="form-group">
-            <label data-i18n="itsa-tla.tax-year-the-claim-decreases-77c578" for="taxYear"
-              >Y flwyddyn dreth y mae’r hawliad yn ei gostwng</label
-            >
-            <p data-i18n="itsa-tla.the-earlier-tax-year-the-carry-f493d8" id="taxYear-hint" class="hint">
-              Y flwyddyn dreth gynharach y mae’r hawliad i gario’n ôl yn gostwng y rhwymedigaeth ar ei chyfer.
+            <label data-i18n="itsa-tla.tax-year-of-the-loss-299d5f" for="taxYear">Blwyddyn dreth y golled</label>
+            <p data-i18n="itsa-tla.the-tax-year-that-you-made-c80c67" id="taxYear-hint" class="hint">
+              Y flwyddyn dreth y gwnaethoch y golled ynddi. Mae CThEF yn tynnu’r hyn y mae’r hawliad yn ei arbed oddi ar eich treth ar gyfer
+              y flwyddyn hon.
             </p>
             <select id="taxYear" name="taxYear" required aria-describedby="taxYear-hint"></select>
           </div>
@@ -115,8 +114,8 @@
               <label data-i18n="itsa-tla.calculation-test-scenario-developer-sandbox-only-851bbb" for="calculationTestScenario"
                 >Senario prawf y cyfrifiad (Datblygwr/amgylchedd prawf yn unig)</label
               >
-              <p data-i18n="itsa-tla.the-hmrc-sandbox-example-used-for-1713bc" id="calculationTestScenario-hint" class="hint">
-                Yr enghraifft o amgylchedd prawf (sandbox) CThEF a ddefnyddir ar gyfer rhwymedigaeth gyfrifedig y flwyddyn honno
+              <p data-i18n="itsa-tla.the-hmrc-sandbox-example-used-for-601b47" id="calculationTestScenario-hint" class="hint">
+                Yr enghraifft o amgylchedd prawf (sandbox) CThEF a ddefnyddir ar gyfer rhwymedigaeth gyfrifedig y flwyddyn gynharach
               </p>
               <select
                 id="calculationTestScenario"
@@ -153,18 +152,19 @@
 
       <!-- Edit form, shown once adjustments have been loaded (or for a first-time entry) -->
       <div id="adjustmentsEditForm" class="form-container" style="display: none">
-        <h2 data-i18n="itsa-tla.what-hmrc-calculated-for-that-year-f6e996">Beth a gyfrifodd CThEF ar gyfer y flwyddyn honno</h2>
+        <h2 data-i18n="itsa-tla.what-hmrc-calculated-for-the-year-ef3f8e">Beth a gyfrifodd CThEF ar gyfer y flwyddyn cyn y golled</h2>
+        <p id="earlierYear" class="hint"></p>
         <p data-i18n="itsa-tla.retrieved-fresh-from-hmrc-s-own-696264" class="hint">
           Wedi’i adalw o’r newydd o gyfrifiad CThEF ei hun, felly’r ffigur o’ch blaen wrth i chi nodi’r gostyngiad yw ffigur CThEF, nid ein
           ffigur ni. Nid ydym yn ychwanegu dim ato nac yn tynnu dim ohono.
         </p>
         <button
-          data-i18n="itsa-tla.show-that-year-s-calculated-liability-02b7de"
+          data-i18n="itsa-tla.show-the-earlier-year-s-calculated-cc3108"
           type="button"
           id="showEarlierYearBtn"
           class="secondary-button"
         >
-          Dangos rhwymedigaeth gyfrifedig y flwyddyn honno
+          Dangos rhwymedigaeth gyfrifedig y flwyddyn gynharach
         </button>
         <dl>
           <dt data-i18n="itsa-tla.total-income-tax-and-national-insurance-6eb3e9">
@@ -174,9 +174,9 @@
         </dl>
 
         <h2 data-i18n="itsa-tla.what-the-carry-back-claim-saves-213651">Beth mae’r hawliad i gario’n ôl yn ei arbed</h2>
-        <p data-i18n="itsa-tla.the-amount-by-which-the-carry-42cc5c" class="hint">
-          Y swm y mae’r hawliad i gario’n ôl yn gostwng rhwymedigaeth y flwyddyn hon, o’ch cyfrifiad chi neu gyfrifiad eich cyfrifydd.
-          Gadewch faes ar 0 os nad yw’n berthnasol.
+        <p data-i18n="itsa-tla.work-out-the-earlier-year-s-7e166a" class="hint">
+          Cyfrifwch dreth y flwyddyn gynharach heb y golled, ac eto gyda hi. Y gwahaniaeth yw’r hyn y mae’r hawliad yn ei arbed, ac mae
+          CThEF yn ei dynnu oddi ar eich treth ar gyfer blwyddyn y golled. Gadewch faes ar 0 os nad yw’n berthnasol.
         </p>
         <div class="form-group">
           <label data-i18n="itsa-tla.income-tax-decrease-3afe4b" for="incomeTax">Gostyngiad yn y Dreth Incwm</label>

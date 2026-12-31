@@ -187,7 +187,7 @@
     {
       "id": "done",
       "role": "assistant",
-      "text": "The VAT return is filed and the accounts are with Companies House, which reports them pending."
+      "text": "Done, on simulators. A simulator of HMRC took the VAT return, and a simulator of Companies House has the accounts, which it reports as pending. Nothing went to HMRC or Companies House."
     }
   ]
 }

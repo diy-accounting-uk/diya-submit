@@ -328,6 +328,13 @@ function adjustedFigureRows(adjustDetails) {
   return rows;
 }
 
+// HMRC's own net figure: its net profit, or its net loss as an amount below nil. A summary with neither is added up here.
+function netFigureOf({ netProfit, netLoss, totalIncome, totalExpenses }) {
+  if (Number.isFinite(netProfit)) return netProfit;
+  if (Number.isFinite(netLoss)) return -netLoss;
+  return (totalIncome ?? 0) - (totalExpenses ?? 0);
+}
+
 // The summary's income, expenses and net profit before the adjustment and after it. HMRC adds each
 // adjustment to the figure it calculated.
 function totalsAfterAdjustment(calculation, adjustDetails) {
@@ -339,14 +346,11 @@ function totalsAfterAdjustment(calculation, adjustDetails) {
   const expensesChange = changeIn("expenses");
   const income = { before: calculation.totalIncome ?? 0, after: (calculation.totalIncome ?? 0) + incomeChange };
   const expenses = { before: calculation.totalExpenses ?? 0, after: (calculation.totalExpenses ?? 0) + expensesChange };
+  const net = netFigureOf(calculation);
   return [
     [siteText("itsa.field-total-income", "Total income"), income.before, income.after],
     [siteText("itsa.field-total-expenses", "Total expenses"), expenses.before, expenses.after],
-    [
-      siteText("itsa-fp-adjustments.net-profit-or-loss", "Net profit or loss"),
-      income.before - expenses.before,
-      income.after - expenses.after,
-    ],
+    [siteText("itsa-fp-adjustments.net-profit-or-loss", "Net profit or loss"), net, net + incomeChange - expensesChange],
   ];
 }
 

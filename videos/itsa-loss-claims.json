@@ -66,10 +66,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -217,14 +214,50 @@
           "action": "await",
           "until": "#businessPickerResults",
           "label": "Waiting for HMRC",
-          "timeoutMs": 60000,
-          "caption": "HMRC answers with the businesses behind this Self Assessment.",
-          "headline": "HMRC lists your businesses",
-          "keyWord": "businesses"
+          "timeoutMs": 60000
+        },
+        {
+          "action": "await",
+          "until": "#yearToDate",
+          "label": "Reading the year to date",
+          "timeoutMs": 60000
         },
         {
           "action": "hold",
           "ms": 400
+        }
+      ]
+    },
+    {
+      "id": "business-list",
+      "chapter": "The business HMRC lists",
+      "still": true,
+      "steps": [
+        {
+          "scrollTo": "#businessPickerForm",
+          "action": "point",
+          "target": "#businessPickerResults",
+          "dwellMs": 700,
+          "caption": "HMRC's sandbox lists your business with its ID. The figures under it are a sample.",
+          "headline": "HMRC lists your businesses",
+          "keyWord": "businesses",
+          "instruction": "Pick the business that made the loss."
+        },
+        {
+          "action": "hold",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "id": "open-losses",
+      "chapter": "Open the losses page",
+      "offCamera": true,
+      "steps": [
+        {
+          "action": "goto",
+          "url": "/hmrc/itsa/lossesAndClaims.html",
+          "waitFor": "p.hint[data-feature-status='sandbox']"
         }
       ]
     },
@@ -234,15 +267,26 @@
       "still": true,
       "steps": [
         {
-          "action": "goto",
-          "url": "/hmrc/itsa/lossesAndClaims.html",
-          "waitFor": "#itsaLossesLoadForm",
+          "action": "point",
+          "target": ".subtitle",
+          "dwellMs": 600,
           "caption": "A loss can carry forward, sideways, or back to an earlier year.",
           "headline": "A loss, three ways",
           "keyWord": "loss",
           "instruction": "Read the three claims this page offers: carry forward, carry sideways and carry back to an earlier year."
         },
-        { "action": "callToAction" },
+        {
+          "action": "point",
+          "target": "p.hint[data-feature-status='sandbox']",
+          "dwellMs": 600,
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "keyWord": "sandbox",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
+        },
+        {
+          "action": "callToAction"
+        },
         {
           "action": "type",
           "target": "#nino",
@@ -251,30 +295,26 @@
           "secret": true
         },
         {
-          "action": "fill",
+          "action": "point",
           "target": "#businessId",
-          "value": "XBIS00000000001",
-          "caption": "The self-employment business's own ID.",
-          "headline": "The self-employment ID",
+          "dwellMs": 700,
+          "caption": "The form holds the ID of the business that you picked from HMRC's list.",
+          "headline": "The business ID is filled in",
           "keyWord": "ID",
-          "instruction": "Enter the self-employment business ID in Business ID."
+          "instruction": "Check that Business ID holds the ID of the business that you picked on the dashboard."
         },
         {
           "action": "select",
           "target": "#taxYear",
           "value": "2026-27",
-          "caption": "HMRC's sandbox needs this tax year for carry-back claims.",
+          "caption": "The sandbox needs this year here. HMRC takes a real claim once the tax year has ended.",
           "headline": "Choose the tax year",
           "keyWord": "year",
           "instruction": "Choose 2026-27 in the Tax year list."
         },
         {
           "action": "checkHidden",
-          "target": "#suspendTemporalValidations",
-          "caption": "This tax year hasn't ended, so the sandbox's year-end check is set aside.",
-          "headline": "The year has not ended",
-          "keyWord": "ended",
-          "instruction": "Make the claim once the tax year has ended."
+          "target": "#suspendTemporalValidations"
         },
         {
           "action": "testScenario",
@@ -283,7 +323,7 @@
         {
           "action": "click",
           "target": "#loadBtn",
-          "caption": "Load this business's loss position for the year. HMRC's sandbox holds none yet.",
+          "caption": "Load this business's loss position for the year.",
           "headline": "Load the loss position",
           "keyWord": "loss",
           "instruction": "Choose Load losses and claims."
@@ -291,7 +331,11 @@
         {
           "action": "await",
           "until": "#lossesEditForm",
-          "label": "Loading losses and claims"
+          "label": "Loading losses and claims",
+          "caption": "HMRC's sandbox holds no loss or claim for this year yet.",
+          "headline": "Nothing recorded yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has losses or claims for the year."
         },
         {
           "action": "testScenario",
@@ -301,10 +345,10 @@
           "action": "fill",
           "target": "#currentYearGeneralIncome",
           "value": "300",
-          "caption": "Carry sideways: set this year's loss against this year's other income.",
+          "caption": "An example: a loss of £450, and £300 of other income this year. The claim takes £300.",
           "headline": "Carry the loss sideways",
           "keyWord": "sideways",
-          "instruction": "Enter the loss to set against this year's other income in Loss set against this year's other income."
+          "instruction": "Under Carry sideways, enter as much of the loss as this year's other income takes."
         },
         {
           "scrollTo": {
@@ -314,10 +358,10 @@
           "action": "fill",
           "target": "#previousYearGeneralIncome",
           "value": "150",
-          "caption": "Carry back: set the rest against an earlier year's general income.",
+          "caption": "It takes all it can this year. The other £150 of the example goes back a year.",
           "headline": "Carry the loss back",
           "keyWord": "back",
-          "instruction": "Enter the loss to set against an earlier year's general income in Set against an earlier year's general income."
+          "instruction": "In the first box under Carry back, enter the rest of the loss, up to the income of the year before."
         },
         {
           "scrollTo": "#preferenceOrderSection",
@@ -327,17 +371,17 @@
           "headline": "Which claim goes first",
           "keyWord": "first",
           "dwellMs": 500,
-          "instruction": "Read the Which claim applies first section, which appears when you claim both."
+          "instruction": "Read the section on which claim applies first. It appears when you claim both."
         },
         {
           "scrollTo": "#preferenceOrderSection",
           "action": "select",
           "target": "#applyFirst",
           "value": "carry-sideways",
-          "caption": "Sideways first, then whatever is left carries back.",
+          "caption": "HMRC applies the £300 sideways first, then the £150 carried back.",
           "headline": "Sideways applies first",
           "keyWord": "Sideways",
-          "instruction": "Choose Carry sideways first in the Which claim applies first list."
+          "instruction": "In that section, choose to carry sideways first."
         },
         {
           "action": "point",
@@ -352,8 +396,8 @@
           "scrollTo": "#preferenceOrderSection",
           "action": "click",
           "target": "#saveBtn",
-          "caption": "Save the claim.",
-          "headline": "Save the claim",
+          "caption": "Save both claims.",
+          "headline": "Save both claims",
           "keyWord": "Save",
           "instruction": "Choose Save losses and claims."
         },
@@ -362,10 +406,10 @@
           "until": "#lossesResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC's sandbox accepts the claim.",
-          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts both claims.",
+          "headline": "The sandbox accepts them",
           "keyWord": "accepts",
-          "instruction": "Read the result to check that the sandbox accepted the claim."
+          "instruction": "Read the result to check that the sandbox accepted both claims."
         },
         {
           "action": "point",
@@ -385,11 +429,11 @@
           "action": "point",
           "scrollTo": "#lossesCopy .customer-copy-section:nth-of-type(2)",
           "target": "#lossesCopy .customer-copy-section:nth-of-type(2)",
-          "caption": "Every loss and claim you sent is on the record, with which applies first.",
+          "caption": "Both claims are on the record, with which one applies first.",
           "headline": "Keep this copy",
           "keyWord": "keep",
           "dwellMs": 600,
-          "instruction": "Check each loss and claim in the record, and which applies first, and keep your copy."
+          "instruction": "Check each claim in the record, and which applies first, and keep your copy."
         },
         {
           "action": "hold",
@@ -403,9 +447,15 @@
           "action": "hold",
           "ms": 1200
         },
-        { "action": "nextVideo" },
-        { "action": "subscribeAsk" },
-        { "action": "endCard" }
+        {
+          "action": "nextVideo"
+        },
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
       ]
     }
   ]

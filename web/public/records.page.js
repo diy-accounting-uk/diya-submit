@@ -13,6 +13,8 @@ import { readBookFile } from "./lib/book-store.js";
 import { laterFormatText, notReadReason } from "./lib/later-format.js";
 import { saysDiyaGlBook } from "./lib/diya-gl-book-name.js";
 import { fetchWithIdToken } from "./lib/services/api-client.js";
+import { showWorkbookAgreement } from "./lib/workbook-agreement.js";
+import { askYearEnd, readWithYearEnd, yearEndQuestionOf } from "./lib/year-end-question.js";
 
 const siteText = (id, english, values) =>
   window.siteText ? window.siteText(id, english, values) : english.replace(/\{(\w+)\}/g, (whole, name) => values?.[name] ?? whole);
@@ -102,17 +104,19 @@ export function changeText(change) {
 
 /**
  * The DIYA-GL zip and the fields the storage route takes, from a file the person chose.
- * @param {{readBookSource: Function, writeDiyaGlZip: Function, reportOfBook: Function, flatRateWorkbookOf: Function, withFlatRateScheme: Function}} bundle
+ * @param {{readBookSource: Function, writeDiyaGlZip: Function, reportOfBook: Function, flatRateWorkbookOf: Function, withFlatRateScheme: Function, differingFigures: Function}} bundle
  * @param {Uint8Array} bytes
  * @param {string} name
+ * @param {{yearEnd?: string, question?: object}} [answers] - the year end that the person gave, and the question that it answers
  */
-export async function bookUploadOf(bundle, bytes, name) {
-  const { book, lines, product } = await readBookFile(bundle, bytes, name);
+export async function bookUploadOf(bundle, bytes, name, answers) {
+  const { book, lines, product, agreement, leftOut } = await readWithYearEnd(() => readBookFile(bundle, bytes, name, answers), answers);
   if (!product) throw new Error(siteText("records.upload-no-product", "This file holds no DIYA-GL book that this site reads."));
   const report = await bundle.reportOfBook(book, lines, product);
   const zip = await bundle.writeDiyaGlZip({ book, lines, report });
   return {
     lineCount: lines.length,
+    workbook: { differing: agreement && bundle.differingFigures(agreement), causes: agreement?.causes, leftOut },
     body: {
       title: (book.entityInformation?.organizationIdentifier || name.replace(/\.[^.]+$/, "")).slice(0, 120),
       product,
@@ -130,12 +134,13 @@ export function uploadSavedText(title, count) {
   return siteText("records.upload-saved", "Saved {title} as a new DIYA-GL book with {count} lines.", { title, count });
 }
 
-async function uploadFile(file, clientId, onSaved) {
+async function uploadFile(file, clientId, onSaved, answers) {
   const result = byId("uploadResult");
+  showWorkbookAgreement(byId("uploadAgreement"));
   result.textContent = siteText("records.upload-reading", "Reading {name}...", { name: file.name });
   try {
     const bundle = await import("./lib/books-bundle.js");
-    const upload = await bookUploadOf(bundle, new Uint8Array(await file.arrayBuffer()), file.name);
+    const upload = await bookUploadOf(bundle, new Uint8Array(await file.arrayBuffer()), file.name, answers);
     const bookId = crypto.randomUUID();
     await answerOf(
       await fetchWithIdToken(`/api/v1/books/${bookId}`, {
@@ -145,8 +150,16 @@ async function uploadFile(file, clientId, onSaved) {
       }),
     );
     result.textContent = uploadSavedText(upload.body.title, upload.lineCount);
+    showWorkbookAgreement(byId("uploadAgreement"), { ...upload.workbook, form: "book" });
+    // The question goes with its answer, so the focus goes to the line that says what was saved.
+    if (answers) result.focus({ preventScroll: true });
     await onSaved();
   } catch (error) {
+    const question = yearEndQuestionOf(error);
+    if (question) {
+      askYearEnd(result, question, (given) => uploadFileOnce(file, clientId, onSaved, given));
+      return;
+    }
     result.textContent = siteText("records.upload-failed", "The file was not saved: {reason}", { reason: notReadReason(error) });
     if (error.subscribeUrl) {
       const link = document.createElement("a");

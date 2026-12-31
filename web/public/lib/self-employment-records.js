@@ -131,6 +131,9 @@ export function mountPeriodRecords({ periodEnd }) {
   window.booksImport.mount(byId("booksImport"), {
     kind: "itsa-quarterly",
     periodEnd,
+    // The card is folded away once the figures are filled, so what it says of a workbook stands beside them.
+    agreementNote: byId("workbookAgreement"),
+    filledLine: () => byId("recordsFigures").querySelector("[data-records-line]"),
     onRecordsFill: filled,
     onFillWaits: emptyForQuestion,
     onQuestion: ask,

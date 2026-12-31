@@ -48,6 +48,11 @@ describe("a company's year in the chat harness", () => {
     expect([answers.derived.periodStart, answers.derived.periodEnd]).toEqual(["2025-10-01", "2025-12-31"]);
   });
 
+  it("ends by saying that simulators took both filings", () => {
+    expect(turnOf("done").text).toContain("A simulator of HMRC took the VAT return");
+    expect(turnOf("done").text).toContain("a simulator of Companies House has the accounts");
+  });
+
   it("files the return only after the person's yes", () => {
     const ids = script.turns.map((turn) => turn.id);
     expect(turnOf("yes").role).toBe("user");

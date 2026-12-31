@@ -34,8 +34,14 @@ describe("CdpScreencastCapture", () => {
         sendFrame = handler;
       },
       send: vi.fn().mockResolvedValue(undefined),
+      detach: vi.fn().mockResolvedValue(undefined),
     };
-    page = { viewportSize: () => viewport, context: () => ({ newCDPSession: async () => session }) };
+    page = {
+      viewportSize: () => viewport,
+      context: () => ({ newCDPSession: async () => session }),
+      screenshot: vi.fn().mockResolvedValue("a still"),
+      evaluate: vi.fn().mockResolvedValue(undefined),
+    };
   });
 
   afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -44,6 +50,51 @@ describe("CdpScreencastCapture", () => {
     data: Buffer.from(text).toString("base64"),
     metadata: { deviceWidth: width, deviceHeight: height, ...(paintedAtMs ? { timestamp: paintedAtMs / 1000 } : {}) },
     sessionId,
+  });
+
+  describe("a compressed wait", () => {
+    let nowMs;
+    beforeEach(() => {
+      nowMs = 0;
+      vi.spyOn(performance, "now").mockImplementation(() => nowMs);
+    });
+    afterEach(() => vi.restoreAllMocks());
+
+    const startedCapture = async () => {
+      const capture = new CdpScreencastCapture({ page, framesDir: dir });
+      await capture.start();
+      return capture;
+    };
+
+    test("runs as many times faster in the video as its factor, and leaves the time after it at its own speed", async () => {
+      const capture = await startedCapture();
+      nowMs = 6000;
+      capture.setCompression(true, 8);
+      nowMs = 14000;
+      expect(capture.savedMs()).toBe(7000);
+      nowMs = 38000;
+      capture.setCompression(false);
+      expect(capture.savedMs()).toBe(28000);
+      nowMs = 40000;
+      await sendFrame(frame("after the wait", 1920, 1080, 1));
+      expect(capture.frames).toEqual([{ index: 1, tMs: 12000 }]);
+    });
+
+    test("saves nothing in a capture that is paused, whose time is left out already", async () => {
+      const capture = await startedCapture();
+      nowMs = 1000;
+      capture.pause();
+      nowMs = 7000;
+      capture.setCompression(true, 8);
+      nowMs = 15000;
+      capture.setCompression(false);
+      nowMs = 16000;
+      capture.resume();
+      expect(capture.savedMs()).toBe(0);
+      nowMs = 18000;
+      await sendFrame(frame("on camera again", 1920, 1080, 1));
+      expect(capture.frames).toEqual([{ index: 1, tMs: 3000 }]);
+    });
   });
 
   test("writes no frame of a held page, nor one painted before the release that arrives after it", async () => {
@@ -72,6 +123,76 @@ describe("CdpScreencastCapture", () => {
     expect(frames.map(({ index }) => index)).toEqual([1, 2]);
     expect(fs.readdirSync(dir).map((name) => fs.readFileSync(path.join(dir, name), "utf8"))).toEqual(["before", "after"]);
     expect(session.send).toHaveBeenCalledWith("Page.screencastFrameAck", { sessionId: 2 });
+  });
+
+  const written = () => fs.readdirSync(dir).map((name) => fs.readFileSync(path.join(dir, name), "utf8"));
+
+  test("keeps no frame at half or double size that a screenshot sends with the page's own size in its metadata", async () => {
+    page.screenshot = async (options) => {
+      await sendFrame(frame("half size", 1920, 1080, 2, Date.now()));
+      await sendFrame(frame("double size", 1920, 1080, 3, Date.now()));
+      return options.path;
+    };
+    const capture = new CdpScreencastCapture({ page, framesDir: dir });
+    await capture.start();
+    await sendFrame(frame("before", 1920, 1080, 1, Date.now()));
+    const paintedDuringTheShot = Date.now() - 1;
+
+    expect(await page.screenshot({ path: "still.png" })).toBe("still.png");
+    await sendFrame(frame("late", 1920, 1080, 4, paintedDuringTheShot));
+    await sendFrame(frame("after", 1920, 1080, 5, Date.now() + 1));
+
+    const frames = await capture.stop();
+    expect(written()).toEqual(["before", "after"]);
+    expect(frames.map(({ index }) => index)).toEqual([1, 2]);
+    for (const sessionId of [2, 3, 4]) expect(session.send).toHaveBeenCalledWith("Page.screencastFrameAck", { sessionId });
+  });
+
+  test("asks a page that stands still for a frame after its screenshot, and one that has left for none", async () => {
+    const capture = new CdpScreencastCapture({ page, framesDir: dir });
+    await capture.start();
+    await page.screenshot();
+    expect(page.evaluate).toHaveBeenCalledTimes(1);
+    page.evaluate.mockRejectedValue(new Error("Execution context was destroyed"));
+    await expect(page.screenshot()).resolves.toBe("a still");
+  });
+
+  test("writes frames again after a screenshot that fails, and passes its error on", async () => {
+    page.screenshot = vi.fn().mockRejectedValue(new Error("Timeout 60000ms exceeded"));
+    const capture = new CdpScreencastCapture({ page, framesDir: dir });
+    await capture.start();
+    await expect(page.screenshot()).rejects.toThrow("Timeout 60000ms exceeded");
+    await sendFrame(frame("after", 1920, 1080, 1, Date.now() + 1));
+    expect(written()).toEqual(["after"]);
+  });
+
+  test("keeps a page held when a screenshot of it ends, and a screenshot's frames out when the page is released", async () => {
+    let endScreenshot;
+    page.screenshot = () => new Promise((resolve) => (endScreenshot = resolve));
+    const capture = new CdpScreencastCapture({ page, framesDir: dir });
+    await capture.start();
+    capture.hold();
+    const held = page.screenshot();
+    endScreenshot();
+    await held;
+    await sendFrame(frame("held", 1920, 1080, 1, Date.now() + 1));
+    const released = page.screenshot();
+    capture.release(1000);
+    await sendFrame(frame("half size", 1920, 1080, 2, Date.now() + 1));
+    endScreenshot();
+    await released;
+    await sendFrame(frame("on show", 1920, 1080, 3, Date.now() + 1));
+    expect(written()).toEqual(["on show"]);
+  });
+
+  test("guards a page once, however often the recording comes back to it", async () => {
+    const other = { ...page, screenshot: vi.fn().mockResolvedValue("another still") };
+    const capture = new CdpScreencastCapture({ page, framesDir: dir });
+    await capture.start();
+    const guarded = page.screenshot;
+    await capture.follow(other);
+    await capture.follow(page);
+    expect(page.screenshot).toBe(guarded);
   });
 
   test("follows the viewport when a scene changes it", async () => {

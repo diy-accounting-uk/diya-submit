@@ -15,6 +15,8 @@ window.CarriedIdentifiers.bind("taxYear", document.getElementById("taxYear"));
 // The kind of business as HMRC names it: the value of the form's choice in every language.
 const SELF_EMPLOYMENT = "self-employment";
 
+const yearEndFields = import("../../lib/itsa-year-end-fields.js");
+
 let loadedNino = "";
 let loadedBusinessId = "";
 let loadedTaxYear = "";
@@ -73,18 +75,33 @@ function initializePage() {
   window.addEventListener("developer-mode-changed", updateDeveloperSectionVisibility);
 }
 
+function isTradeLoss() {
+  return document.getElementById("typeOfBusiness").value === SELF_EMPLOYMENT;
+}
+
 // Carry-back is refused server-side for anything but a sole trade (the sandbox's
 // CARRY_BACK_CLAIM scenario), so the page hides the section entirely for a property
 // business rather than letting the customer fill it in and be turned away.
-function updateCarryBackVisibility() {
-  const typeOfBusiness = document.getElementById("typeOfBusiness").value;
-  const isSelfEmployment = typeOfBusiness === SELF_EMPLOYMENT;
-  document.getElementById("carryBackSection").style.display = isSelfEmployment ? "block" : "none";
-  if (!isSelfEmployment) {
+function showClaimsOfKind() {
+  const isTrade = isTradeLoss();
+  for (const text of document.querySelectorAll("[data-loss-of]")) text.hidden = (text.dataset.lossOf === "trade") !== isTrade;
+  document.getElementById("carryBackSection").style.display = isTrade ? "block" : "none";
+  if (!isTrade) {
     document.getElementById("previousYearGeneralIncome").value = 0;
     document.getElementById("earlyYearLosses").value = 0;
     document.getElementById("terminalLosses").value = 0;
   }
+  yearEndFields.then(({ showYearEndFields }) => showYearEndFields(document, isTrade ? "lossesAndClaims" : "propertyLossesAndClaims"));
+  showCarrySideways();
+}
+
+// A property loss is set against other income only as far as it comes from capital allowances or agricultural
+// expenses (Income Tax Act 2007, section 120), so a property business is offered that claim once it says so. A claim that is out of
+// sight holds nothing.
+function showCarrySideways() {
+  const isOffered = isTradeLoss() || document.getElementById("lossFromAllowances").checked;
+  document.getElementById("carrySidewaysSection").hidden = !isOffered;
+  if (!isOffered) document.getElementById("currentYearGeneralIncome").value = 0;
   updateClaimSummary();
 }
 
@@ -172,8 +189,9 @@ function populateEditForm(lossesAndClaims) {
   document.getElementById("earlyYearLosses").value = claims.carryBack?.earlyYearLosses ?? 0;
   document.getElementById("terminalLosses").value = claims.carryBack?.terminalLosses ?? 0;
   document.getElementById("applyFirst").value = claims.preferenceOrder?.applyFirst || "";
+  document.getElementById("lossFromAllowances").checked = hasEntry(document.getElementById("currentYearGeneralIncome").value);
 
-  updateCarryBackVisibility();
+  showClaimsOfKind();
 }
 
 async function loadLossesAndClaims(nino, businessId, taxYear, testScenario, runFraudPreventionHeaderValidation, hmrcGrantId) {
@@ -430,11 +448,12 @@ async function handleSaveClick() {
   );
 }
 
-import("../../lib/itsa-year-end-fields.js").then(({ showYearEndFields }) => showYearEndFields(document, "lossesAndClaims"));
+showClaimsOfKind();
 
 document.getElementById("itsaLossesLoadForm").addEventListener("submit", handleLoadFormSubmission);
 document.getElementById("saveBtn").addEventListener("click", window.guardOnce(handleSaveClick, "saveBtn"));
-document.getElementById("typeOfBusiness").addEventListener("change", updateCarryBackVisibility);
+document.getElementById("typeOfBusiness").addEventListener("change", showClaimsOfKind);
+document.getElementById("lossFromAllowances").addEventListener("change", showCarrySideways);
 
 ["broughtForwardLosses", "currentYearLosses", "previousYearsLosses", "currentYearGeneralIncome"].forEach((id) => {
   document.getElementById(id).addEventListener("input", updateClaimSummary);

@@ -238,8 +238,17 @@ async function clickContinue(page, description, screenshotPath) {
   await loggedClick(page, 'button:has-text("Continue")', description, { screenshotPath });
 }
 
+// What a video recording does around the sign-in: it times each wait for the next page, and speaks on the page that
+// asks for the company's authentication code. A behaviour test does neither.
+const unrecorded = { waiting: (wait) => wait(), onCompanyAuthCodePage: async () => {} };
+
 /** Types the six-digit authenticator code on GOV.UK One Login's enter-authenticator-app-code page. */
-export async function handleCompaniesHouseAuthenticatorChallenge(page, totpSecret, screenshotPath = defaultScreenshotPath) {
+export async function handleCompaniesHouseAuthenticatorChallenge(
+  page,
+  totpSecret,
+  screenshotPath = defaultScreenshotPath,
+  { waiting } = unrecorded,
+) {
   if (!totpSecret) {
     throw new Error("TEST_COMPANIES_HOUSE_TOTP_SECRET must be set: the Companies House sandbox sign-in asks for an authenticator code.");
   }
@@ -249,22 +258,25 @@ export async function handleCompaniesHouseAuthenticatorChallenge(page, totpSecre
     const totp = new TOTP({ secret: Secret.fromBase32(totpSecret), algorithm: "SHA1", digits: 6, period: 30 });
     await loggedFill(page, "#code", totp.generate(), "GOV.UK One Login authenticator code", { screenshotPath });
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-01-authenticator-code-entered.png`, readerView: true });
-    await clickContinue(page, "Continue after the authenticator code", screenshotPath);
+    // The page stands still until One Login and Companies House have answered the code.
     // The redirect to Companies House happens but the click's own navigation wait can time out,
     // so wait on the address leaving the code page instead of on a load state.
-    await page.waitForURL((url) => !url.pathname.endsWith("/enter-authenticator-app-code"), { timeout: 30000, waitUntil: "commit" });
+    await waiting(async () => {
+      await clickContinue(page, "Continue after the authenticator code", screenshotPath);
+      await page.waitForURL((url) => !url.pathname.endsWith("/enter-authenticator-app-code"), { timeout: 30000, waitUntil: "commit" });
+    });
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-02-authenticator-challenge-completed.png`, readerView: true });
   });
 }
 
-async function signInWithGovUkOneLogin(page, { userId, password, totpSecret }, screenshotPath) {
+async function signInWithGovUkOneLogin(page, { userId, password, totpSecret }, screenshotPath, recording) {
   await loggedClick(page, oneLoginLinkSelector, "Go to GOV.UK One Login", { screenshotPath });
   await loggedClick(page, "#sign-in-button", "Sign in to GOV.UK One Login", { screenshotPath });
   await loggedFill(page, "#email", userId, "GOV.UK One Login email address", { screenshotPath });
   await clickContinue(page, "Continue after the email address", screenshotPath);
   await loggedFill(page, "#password", password, "GOV.UK One Login password", { screenshotPath });
   await clickContinue(page, "Continue after the password", screenshotPath);
-  await handleCompaniesHouseAuthenticatorChallenge(page, totpSecret, screenshotPath);
+  await handleCompaniesHouseAuthenticatorChallenge(page, totpSecret, screenshotPath, recording);
 }
 
 const passkeySkipSelector = 'button[name="createPasskeyOption"]:has-text("Skip for now")';
@@ -277,12 +289,13 @@ async function skipPasskeyOffer(page, screenshotPath) {
 }
 
 // A scope that names a company adds this page between One Login and the permission page.
-async function enterCompanyAuthCode(page, companyAuthCode, screenshotPath) {
+async function enterCompanyAuthCode(page, companyAuthCode, screenshotPath, { waiting, onCompanyAuthCodePage }) {
   if (!companyAuthCode) {
     throw new Error("Companies House asked for the company authentication code and none was supplied.");
   }
+  await onCompanyAuthCodePage();
   await loggedFill(page, companyAuthCodeSelector, companyAuthCode, "Company authentication code", { screenshotPath });
-  await loggedClick(page, "#submit", "Continue after the company authentication code", { screenshotPath });
+  await waiting(() => loggedClick(page, "#submit", "Continue after the company authentication code", { screenshotPath }));
 }
 
 const companiesHousePages = [
@@ -329,10 +342,10 @@ async function describeCurrentPage(page) {
 
 const maxCompaniesHousePages = 8;
 
-async function authoriseOnRealSandbox(page, credentials, screenshotPath) {
+async function authoriseOnRealSandbox(page, credentials, screenshotPath, recording) {
   try {
     for (let pageNumber = 0; pageNumber < maxCompaniesHousePages; pageNumber += 1) {
-      const landed = await waitForCompaniesHousePage(page);
+      const landed = await recording.waiting(() => waitForCompaniesHousePage(page));
       if (landed === "callback") {
         return;
       }
@@ -340,14 +353,14 @@ async function authoriseOnRealSandbox(page, credentials, screenshotPath) {
         throw new Error("Companies House showed its technical difficulties page instead of the next sign-in page.");
       }
       if (landed === "oneLoginLink") {
-        await signInWithGovUkOneLogin(page, credentials, screenshotPath);
+        await signInWithGovUkOneLogin(page, credentials, screenshotPath, recording);
       } else if (landed === "passkeyOffer") {
         await skipPasskeyOffer(page, screenshotPath);
       } else if (landed === "companyAuthCode") {
-        await enterCompanyAuthCode(page, credentials.companyAuthCode, screenshotPath);
+        await enterCompanyAuthCode(page, credentials.companyAuthCode, screenshotPath, recording);
       } else {
         await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-03-authorise-application.png`, readerView: true });
-        await loggedClick(page, permissionSelector, "Allow access", { screenshotPath });
+        await recording.waiting(() => loggedClick(page, permissionSelector, "Allow access", { screenshotPath }));
         return;
       }
     }
@@ -358,14 +371,15 @@ async function authoriseOnRealSandbox(page, credentials, screenshotPath) {
   }
 }
 
-async function authoriseOnSimulator(page, { userId, password, companyAuthCode }, screenshotPath) {
+async function authoriseOnSimulator(page, { userId, password, companyAuthCode }, screenshotPath, { waiting, onCompanyAuthCodePage }) {
   await loggedFill(page, "#userId", userId, "Companies House email address", { screenshotPath });
   await loggedFill(page, "#password", password, "Companies House password", { screenshotPath });
+  await onCompanyAuthCodePage();
   await loggedFill(page, "#companyAuthCode", companyAuthCode, "Company authentication code", { screenshotPath });
-  await loggedClick(page, "#givePermission", "Give permission", { screenshotPath });
+  await waiting(() => loggedClick(page, "#givePermission", "Give permission", { screenshotPath }));
 }
 
-export async function authoriseWithCompaniesHouse(page, credentials, screenshotPath = defaultScreenshotPath) {
+export async function authoriseWithCompaniesHouse(page, credentials, screenshotPath = defaultScreenshotPath, recording = unrecorded) {
   await test.step("The user signs in to Companies House and grants permission", async () => {
     await page.waitForLoadState("networkidle");
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-01-authorise-with-companies-house.png`, readerView: true });
@@ -375,14 +389,16 @@ export async function authoriseWithCompaniesHouse(page, credentials, screenshotP
       .waitFor({ state: "visible", timeout: 15000 });
     const startUrl = page.url();
     if (await page.locator("#userId").count()) {
-      await authoriseOnSimulator(page, credentials, screenshotPath);
+      await authoriseOnSimulator(page, credentials, screenshotPath, recording);
     } else {
-      await authoriseOnRealSandbox(page, credentials, screenshotPath);
+      await authoriseOnRealSandbox(page, credentials, screenshotPath, recording);
     }
-    await page.waitForURL((url) => url.href !== startUrl && !/\/oauth2\/|signin\.account\.gov\.uk/.test(url.href), {
-      timeout: 30000,
-      waitUntil: "commit",
-    });
+    await recording.waiting(() =>
+      page.waitForURL((url) => url.href !== startUrl && !/\/oauth2\/|signin\.account\.gov\.uk/.test(url.href), {
+        timeout: 30000,
+        waitUntil: "commit",
+      }),
+    );
     await page.waitForLoadState("networkidle");
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-04-authorise-with-companies-house.png`, readerView: true });
   });

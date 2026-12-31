@@ -6,7 +6,7 @@
 // What a logged-in scene script needs standing up before the first frame: the local services for
 // the simulator and proxy variants, the HMRC sandbox test user whose VAT registration number (and,
 // for a script that declares the mtd-income-tax service, National Insurance number) gets typed
-// into the form on camera, and the on-screen mask over the one-time code field.
+// into the form on camera, and the on-screen mask over the one-time code and the sign-in address.
 //
 // The identity provider is never named by the scene script. It comes from TEST_AUTH_PROVIDER,
 // exactly as it does for the behaviour tests, so the same script proves locally against the
@@ -27,6 +27,12 @@ import { mockIdentityEmail } from "../../../behaviour-tests/helpers/mockIdentity
 // recording never shows a code being typed, while the rest of the sign-in stays on screen.
 export const ONE_TIME_CODE_FIELDS =
   'input[name="totpCode"], input[name="SOFTWARE_TOKEN_MFA_CODE"], input[name="code"], input[type="text"][inputmode="numeric"]';
+
+// The field that takes the address of the account that signs in. GOV.UK One Login's has the id, name and type "email".
+export const SIGN_IN_ADDRESS_FIELDS =
+  'input[type="email"], input[name="email"], input[id="email"], input[name="username"], input[autocomplete~="username"], input[autocomplete~="email"]';
+
+export const CREDENTIAL_FIELDS = `${ONE_TIME_CODE_FIELDS}, ${SIGN_IN_ADDRESS_FIELDS}`;
 
 export function authProviderFrom(env) {
   const provider = env.TEST_AUTH_PROVIDER;
@@ -153,17 +159,35 @@ export async function provisionSceneCompany(env) {
 // headlinePlacement.js's pure math sits outside overlay-runtime.js.
 export function credentialFieldMaskInitScript({ selectors, appOrigin }) {
   // The app's own pages hold numeric text inputs (the VAT form's whole-number boxes) that match
-  // the code input's selector, so the mask applies only on the identity provider's origin.
+  // the code input's selector, and show the test account's own address, so the mask applies only on
+  // another origin.
   if (location.origin === appOrigin) return;
+  const address = /[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+/;
+  const unseen = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
+  const mask = (element) => {
+    if (element.style.getPropertyValue("-webkit-text-security") === "disc") return;
+    element.style.setProperty("-webkit-text-security", "disc", "important");
+    element.style.setProperty("text-security", "disc", "important");
+    element.style.setProperty("color", "transparent", "important");
+    element.style.setProperty("text-shadow", "0 0 10px rgba(0,0,0,0.85)", "important");
+  };
+  // An address in the page's text is masked in the smallest element that holds all of it, so one that is split over
+  // elements ("name" and "@example.com") is masked too.
+  const maskAddressText = (element) => {
+    if (unseen.has(element.tagName) || !address.test(element.textContent)) return;
+    const holders = [...element.children].filter((child) => !unseen.has(child.tagName) && address.test(child.textContent));
+    holders.forEach(maskAddressText);
+    const rest = [...element.childNodes].filter((node) => !holders.includes(node) && !unseen.has(node.nodeName));
+    if (address.test(rest.map((node) => node.textContent).join(""))) [element, ...element.querySelectorAll("*")].forEach(mask);
+  };
   const apply = () => {
-    for (const field of document.querySelectorAll(selectors)) {
-      field.style.setProperty("-webkit-text-security", "disc");
-      field.style.setProperty("text-security", "disc");
-      field.style.setProperty("color", "transparent");
-      field.style.setProperty("text-shadow", "0 0 10px rgba(0,0,0,0.85)");
-    }
+    document.querySelectorAll(selectors).forEach(mask);
+    for (const field of document.querySelectorAll("input, textarea")) if (address.test(field.value)) mask(field);
+    if (document.body) maskAddressText(document.body);
   };
   document.addEventListener("DOMContentLoaded", apply);
+  // What a person types changes no node of the document, so the observer below does not see it.
+  document.addEventListener("input", apply, true);
   // An init script runs at the very start of a new document, sometimes before the browser has
   // parsed <html> itself, so document.documentElement can still be null the instant this runs —
   // Playwright then throws "Failed to execute 'observe' on 'MutationObserver': parameter 1 is
@@ -172,7 +196,7 @@ export function credentialFieldMaskInitScript({ selectors, appOrigin }) {
   // element exists, rather than letting the observer call fail.
   const observeRoot = () => {
     if (document.documentElement) {
-      new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true });
+      new MutationObserver(apply).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
     } else {
       requestAnimationFrame(observeRoot);
     }
@@ -181,5 +205,5 @@ export function credentialFieldMaskInitScript({ selectors, appOrigin }) {
 }
 
 export async function installCredentialFieldMask(page, baseUrl) {
-  await page.addInitScript(credentialFieldMaskInitScript, { selectors: ONE_TIME_CODE_FIELDS, appOrigin: new URL(baseUrl).origin });
+  await page.addInitScript(credentialFieldMaskInitScript, { selectors: CREDENTIAL_FIELDS, appOrigin: new URL(baseUrl).origin });
 }

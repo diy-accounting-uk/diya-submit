@@ -41,7 +41,7 @@ import fs from "fs";
 import path from "path";
 
 import { validateScript, effectiveScaleFactor } from "./lib/video/scriptSchema.js";
-import { groupFor, pauseForGroup, residualAfterWait, captionMinMs, compressionFor, remainingFinalHoldMs } from "./lib/video/pacing.js";
+import { groupFor, pauseForGroup, residualAfterWait, captionMinMs, remainingFinalHoldMs } from "./lib/video/pacing.js";
 import {
   installOverlay,
   headline as overlayHeadline,
@@ -57,7 +57,7 @@ import { expandEngagementSteps, needsPath } from "./lib/video/engagement.js";
 import { loadNextOnPath } from "./lib/video/paths.js";
 import { createWaitPhase, WAIT_CAPABLE_ACTIONS } from "./lib/video/waitPhase.js";
 import { isFastForward } from "./lib/video/fastForward.js";
-import { ANSWER_ACTIONS, headlineMoment } from "./lib/video/headlineMoment.js";
+import { ANSWER_ACTIONS, CAPTION_ON_THE_WAY_ACTIONS, headlineMoment } from "./lib/video/headlineMoment.js";
 import { createCapture } from "./lib/video/capture.js";
 import { holdFramesUntilSettled, paintOnce } from "./lib/video/settledPage.js";
 import { clickOpeningTab, openFollowedTab, returnFromTab } from "./lib/video/newTab.js";
@@ -537,9 +537,10 @@ async function main() {
   // An off-camera scene (scriptSchema's "offCamera") is paused out of the capture, but the real
   // time it takes still passes on the wall clock. pausedMs is the running total of that time,
   // subtracted everywhere the timeline measures elapsed time so the recording and the timeline
-  // both skip forward as if the scene took no time at all — see capture.js's own pause/resume.
+  // both skip forward as if the scene took no time at all — see capture.js's own pause/resume. The time that a
+  // compressed wait leaves out of the video is subtracted in the same way (capture.js's savedMs).
   let pausedMs = 0;
-  const elapsed = () => Date.now() - wallStart - pausedMs;
+  const elapsed = () => Date.now() - wallStart - pausedMs - (capture?.savedMs() ?? 0);
   // The overlay only exists once a document has actually loaded — addInitScript does not run
   // against the initial about:blank page. Every overlay call before the tour's first `goto` is
   // deferred to just after that navigation instead of guarded with a timeout, so a scene script
@@ -651,6 +652,7 @@ async function main() {
           },
         };
         const startMs = elapsed();
+        const savedBeforeMs = capture?.savedMs() ?? 0;
         const frameStart = capture?.frames.length ?? null;
         const section = await formSectionOf(page, step.target);
         const group = groupFor(step.action);
@@ -659,7 +661,9 @@ async function main() {
         // lands on, so its hold starts after navigation (see the doGoto branch below), and the caption
         // of a wait describes the answer, so its hold starts when the answer is on the page.
         // An off-camera scene has no caption at all — nothing here reaches a viewer.
-        const showCaptionBeforeAction = !offCamera && step.caption && step.action !== "goto" && !ANSWER_ACTIONS.has(step.action);
+        const speaksOnTheWay = step.caption && CAPTION_ON_THE_WAY_ACTIONS.has(step.action);
+        const showCaptionBeforeAction =
+          !offCamera && step.caption && step.action !== "goto" && !ANSWER_ACTIONS.has(step.action) && !speaksOnTheWay;
 
         let captionHideAt = null;
         const holdCaption = async (fromMs) => {
@@ -727,6 +731,7 @@ async function main() {
         let readOut = false;
         if (!offCamera) {
           ctx.readBeforeLeaving = async () => {
+            if (speaksOnTheWay) await holdCaption(elapsed());
             if (moment === "before") await holdHeadline(step.headline, step.keyWord, null);
             if (!pressesThePage) await takeStepStill();
             await holdUntilRead();
@@ -869,7 +874,7 @@ async function main() {
         if (!offCamera && (!hiddenAction || caption))
           entries.push({ caption, description: hiddenAction ? null : description, note: step.note || null });
 
-        const compression = WAIT_CAPABLE_ACTIONS.has(step.action) ? compressionFor(waitMs, unscaledPacing) : null;
+        const leftOutMs = (capture?.savedMs() ?? 0) - savedBeforeMs;
 
         stepRecords.push({
           sceneId: scene.id,
@@ -881,7 +886,7 @@ async function main() {
           configuredMs: group ? pauseForGroup(group, pacing) : null,
           waitMs,
           residualMs,
-          compressedOnScreenMs: compression?.compressed ? compression.onScreenMs : null,
+          leftOutMs,
           navigated,
           timerShown,
           startMs,

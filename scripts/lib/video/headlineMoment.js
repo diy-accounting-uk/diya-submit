@@ -25,6 +25,9 @@ export const ANSWER_ACTIONS = new Set(["await", "companiesHouseAskAgain"]);
 // Actions that walk the pages on which another site asks for permission.
 export const AUTHORISE_ACTIONS = new Set(["hmrcAuthorise", "companiesHouseAuthorise"]);
 
+// Actions whose caption describes a page that they come to on their way: it is spoken when that page shows.
+export const CAPTION_ON_THE_WAY_ACTIONS = new Set(["companiesHouseAuthorise"]);
+
 // When a step's headline goes up:
 // - "target": once the action's target box is known (TARGET_RECT_ACTIONS);
 // - "after": once the action is done, against no target. A scroll moves the page under the tag,

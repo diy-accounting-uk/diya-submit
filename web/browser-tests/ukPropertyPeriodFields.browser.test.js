@@ -353,3 +353,17 @@ test.describe("UK property period amend fields", () => {
     await expect(page.locator("details#moreIncome")).toHaveAttribute("open", "");
   });
 });
+
+test("the list of a dated year shows each submission that HMRC holds, and one can be chosen", async ({ page }) => {
+  const submission = { submissionId: "4557ecb5-fd32-48cc-81f5-e6acd1099f3c", ...DATED_QUARTER };
+  await openSignedInPage(page, "ukPropertyPeriods.html", {
+    answers: { "/api/v1/hmrc/itsa/uk-property/periods": { submissions: [submission] } },
+  });
+  await fillIdentity(page, "2024-25");
+  await page.locator("#retrieveBtn").click();
+  const rows = page.locator("#periodsTable tbody tr");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText(submission.submissionId);
+  await rows.first().getByRole("button", { name: "Use this period" }).click();
+  await expect(page.locator("#periodNextSteps")).toBeVisible();
+});

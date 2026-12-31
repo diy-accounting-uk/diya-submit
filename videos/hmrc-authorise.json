@@ -122,13 +122,6 @@
       "steps": [
         {
           "action": "caption",
-          "text": "An activity that talks to HMRC starts with a grant of access.",
-          "holdMs": 1200,
-          "headline": "Access comes first",
-          "keyWord": "access"
-        },
-        {
-          "action": "caption",
           "text": "You are already signed in. See the full sign-in walkthrough in our sign-in video.",
           "holdMs": 1200,
           "headline": "Already signed in",
@@ -179,6 +172,13 @@
       "chapter": "Authorise with HMRC",
       "still": true,
       "steps": [
+        {
+          "action": "caption",
+          "text": "An activity that talks to HMRC starts with a grant of access.",
+          "holdMs": 1200,
+          "headline": "Access comes first",
+          "keyWord": "access"
+        },
         { "action": "callToAction" },
         {
           "action": "click",

@@ -60,7 +60,7 @@ export function apiEndpoint(app) {
 
     if (!validatePathParams(req, res)) return;
 
-    const result = getSelfEmploymentCumulativeGetForScenario(govTestScenario);
+    const result = getSelfEmploymentCumulativeGetForScenario(govTestScenario, taxYear);
     if (result.status) {
       return res.status(result.status).json(result.body);
     }

@@ -74,7 +74,7 @@ export function apiEndpoint(app) {
 
     if (!validatePathParams(req, res)) return;
 
-    const result = getUkPropertyCumulativeGetForScenario(govTestScenario);
+    const result = getUkPropertyCumulativeGetForScenario(govTestScenario, taxYear);
     if (result.status) {
       return res.status(result.status).json(result.body);
     }

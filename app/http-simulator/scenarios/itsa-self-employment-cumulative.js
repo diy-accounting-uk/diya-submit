@@ -6,12 +6,18 @@
 // endpoint (2025-26 onwards) - one resource per tax year, GET to retrieve the running total,
 // PUT to create or amend it in one call.
 
+function firstQuarterDates(taxYear) {
+  const startYear = Number(String(taxYear).slice(0, 4));
+  return { periodStartDate: `${startYear}-04-06`, periodEndDate: `${startYear}-07-05` };
+}
+
 /**
  * The cumulative period summary the default and STATEFUL scenarios return - one running total
  * for the tax year, in the same field shape a caller submits.
  */
-function defaultCumulativeSummary() {
+function defaultCumulativeSummary(taxYear) {
   return {
+    periodDates: firstQuarterDates(taxYear),
     periodIncome: {
       turnover: 5000,
       other: 0,
@@ -111,16 +117,17 @@ export function getSelfEmploymentCumulativePutErrorForScenario(scenario) {
 /**
  * Get the retrieve response for a Gov-Test-Scenario header.
  * @param {string|undefined} scenario - Gov-Test-Scenario header value
+ * @param {string} taxYear - such as 2026-27
  * @returns {{periodSummary: object}|{status: number, body: object}}
  */
-export function getSelfEmploymentCumulativeGetForScenario(scenario) {
-  if (!scenario) return { periodSummary: defaultCumulativeSummary() };
+export function getSelfEmploymentCumulativeGetForScenario(scenario, taxYear) {
+  if (!scenario) return { periodSummary: defaultCumulativeSummary(taxYear) };
 
   const scenarioUpper = scenario.toUpperCase();
   if (scenarioUpper === "CONSOLIDATED_EXPENSES") {
-    return { periodSummary: { periodIncome: { turnover: 5000, other: 0 }, periodExpenses: { consolidatedExpenses: 1200 } } };
+    return { periodSummary: { ...defaultCumulativeSummary(taxYear), periodExpenses: { consolidatedExpenses: 1200 } } };
   }
   if (getErrorScenarios[scenarioUpper]) return getErrorScenarios[scenarioUpper];
 
-  return { periodSummary: defaultCumulativeSummary() };
+  return { periodSummary: defaultCumulativeSummary(taxYear) };
 }

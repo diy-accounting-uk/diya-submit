@@ -4,14 +4,7 @@
 // app/unit-tests/video/pacing.test.js
 
 import { describe, test, expect } from "vitest";
-import {
-  groupFor,
-  pauseForGroup,
-  residualAfterWait,
-  captionMinMs,
-  compressionFor,
-  remainingFinalHoldMs,
-} from "../../../scripts/lib/video/pacing.js";
+import { groupFor, pauseForGroup, residualAfterWait, captionMinMs, remainingFinalHoldMs } from "../../../scripts/lib/video/pacing.js";
 
 const cfg = {
   perCharMs: 90,
@@ -86,27 +79,6 @@ describe("captionMinMs", () => {
   test("a long caption is timed at charsPerSecond", () => {
     const text = "a".repeat(90); // 90 chars / 15 cps = 6000ms
     expect(captionMinMs(text, captionCfg)).toBe(6000);
-  });
-});
-
-describe("compressionFor", () => {
-  test("a wait at the compression boundary is not compressed", () => {
-    const result = compressionFor(6000, cfg);
-    expect(result.compressed).toBe(false);
-    expect(result.onScreenMs).toBe(6000);
-  });
-
-  test("a wait one ms past the boundary is compressed", () => {
-    const result = compressionFor(6001, cfg);
-    expect(result.compressed).toBe(true);
-    expect(result.normalMs).toBe(6000);
-    expect(result.compressedSourceMs).toBe(1);
-  });
-
-  test("a 40s wait becomes about 10s on screen", () => {
-    // 6s in full, plus (40s - 6s) / 8 = 4.25s compressed = 10.25s on screen.
-    const result = compressionFor(40000, cfg);
-    expect(result.onScreenMs).toBeCloseTo(10250, 0);
   });
 });
 

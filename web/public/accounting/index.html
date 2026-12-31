@@ -165,11 +165,12 @@
           </p>
           <button type="button" id="fromFileChoose" class="btn" aria-describedby="fromFileHint">Choose a file</button>
           <input type="file" id="fromFileInput" accept=".xlsx,.zip,.json" aria-label="File to start from" tabindex="-1" hidden />
-          <p id="fromFileStatus" class="hint" role="status"></p>
+          <div id="fromFileStatus" class="hint" role="status"></div>
           <p id="fromFileProblem" class="status-message status-error" role="alert" hidden></p>
           <div id="fromFileFound" class="accounting-found" hidden>
             <h3 id="fromFileName" tabindex="-1"></h3>
             <p id="fromFileDetails"></p>
+            <div id="fromFileAgreement" class="records-note" hidden></div>
             <p class="hint">It opens as a new DIYA-GL book, kept in this browser.</p>
             <button type="button" id="fromFileOpen" class="btn">Open this DIYA-GL book</button>
           </div>

@@ -1481,6 +1481,9 @@ console.log("JS block finished loading.");
 onDOMReady(() => {
   window.booksImport.mount(document.getElementById("booksImport"), {
     kind: "vat",
+    // The card is folded away once the boxes are filled, so what it says of a workbook stands beside them.
+    agreementNote: document.getElementById("workbookAgreement"),
+    filledLine: () => document.getElementById("vatLoadedLine"),
     heading: siteText("vat.statement-spreadsheet-heading", "Your DIY Accounting spreadsheet"),
     chooseLabel: siteText("vat.statement-choose-spreadsheet", "Choose your spreadsheet"),
     chooseClass: "btn",

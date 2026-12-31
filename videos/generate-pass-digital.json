@@ -50,14 +50,7 @@
           "action": "goto",
           "url": "/",
           "waitFor": "#mainContent",
-          "caption": "A digital pass gives someone else free VAT access for a week.",
-          "headline": "Give away a digital pass",
-          "keyWord": "pass"
-        },
-        {
-          "action": "caption",
-          "text": "See the full sign-in walkthrough in our sign-in video.",
-          "holdMs": 1200,
+          "caption": "See the full sign-in walkthrough in our sign-in video.",
           "headline": "Sign in, faster",
           "keyWord": "faster"
         },
@@ -136,22 +129,34 @@
       "steps": [
         { "action": "callToAction" },
         {
+          "action": "point",
+          "target": {
+            "role": "button",
+            "name": "Generate Digital Pass"
+          },
+          "dwellMs": 600,
+          "caption": "A digital pass gives someone else free VAT access for a week.",
+          "headline": "Give away a digital pass",
+          "keyWord": "pass",
+          "instruction": "Choose Generate Digital Pass on the Activities page."
+        },
+        {
           "action": "click",
           "target": {
             "role": "button",
             "name": "Generate Digital Pass"
           },
           "expectsNavigation": true,
-          "waitFor": "#generatePassBtn:not([disabled])",
-          "caption": "This uses 10 tokens to make a pass you can share.",
-          "headline": "Open Generate Digital Pass",
-          "keyWord": "Generate",
-          "instruction": "Choose Generate Digital Pass on the activities page."
+          "waitFor": "#generatePassBtn:not([disabled])"
         },
         {
           "action": "await",
           "until": "#generatePassBtn:not([disabled])",
-          "label": "Loading the token balance"
+          "label": "Loading the token balance",
+          "caption": "Generate pass uses 10 tokens to make a pass you can share.",
+          "headline": "10 tokens a pass",
+          "keyWord": "10",
+          "instruction": "Read how many tokens the pass uses."
         },
         {
           "action": "type",
@@ -166,16 +171,16 @@
           "action": "click",
           "target": "#generatePassBtn",
           "expectsNavigation": true,
-          "waitFor": "#generatedPassesList [data-pass-code]",
-          "caption": "The new pass opens on Bundles, under My generated passes.",
-          "headline": "Find the new pass",
-          "keyWord": "pass",
-          "instruction": "Choose Generate pass."
+          "waitFor": "#generatedPassesList [data-pass-code]"
         },
         {
           "action": "await",
           "until": "#generatedPassesList [data-pass-code]",
-          "label": "Generating the pass"
+          "label": "Generating the pass",
+          "caption": "The new pass is on Bundles, under My generated passes.",
+          "headline": "Find the new pass",
+          "keyWord": "pass",
+          "instruction": "Choose Generate pass."
         },
         {
           "action": "point",

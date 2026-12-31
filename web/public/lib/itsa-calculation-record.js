@@ -46,11 +46,124 @@ const WELSH_MONTHS = [
   "Rhagfyr",
 ];
 
-const calculationTypeLabels = () => ({
-  "in-year": siteText("itsa.calc-type-in-year", "In-year estimate"),
-  "intent-to-finalise": siteText("itsa.calc-type-intent", "Intent to finalise"),
-  "final-declaration": siteText("itsa.final-declaration", "Final declaration"),
+const totalToDeclare = () => siteText("itsa.total-to-declare", "Total Income Tax and National Insurance");
+const totalDueLabel = () => siteText("itsa.total-due", "Total Income Tax and National Insurance due");
+const whenTaxIsDue = () =>
+  siteText(
+    "itsa.when-tax-is-due",
+    "Tax for a year is due by 31 January after it ends, and payments that you have already made count towards it.",
+  );
+
+// Each kind of calculation that HMRC's definition names: what its total is, and whether anything is to be paid from it.
+const calculationKinds = () => ({
+  "in-year": {
+    label: siteText("itsa.calc-type-in-year", "In-year estimate"),
+    note: siteText(
+      "itsa.note-in-year",
+      "This is HMRC's estimate from what has been sent so far. You do not need to pay any tax from it now, and it changes when more is sent.",
+    ),
+    heading: siteText("itsa.record-estimate-so-far", "HMRC's estimate so far"),
+    explanation: siteText(
+      "itsa.explain-in-year",
+      "This is a forecast of your Income Tax and National Insurance for the tax year. Nothing is to be paid from it now. It leaves out income that HMRC has not been told of yet.",
+    ),
+    totalLabel: siteText("itsa.total-estimated", "Estimated Income Tax and National Insurance"),
+    status: { kind: "pending", text: siteText("itsa.record-estimate", "Estimate calculated by HMRC") },
+  },
+  "intent-to-finalise": {
+    label: siteText("itsa.calc-type-intent", "Intent to finalise"),
+    note: siteText(
+      "itsa.note-intent-to-finalise",
+      "This is the calculation that you confirm in your final declaration. Nothing is to be paid from it until you send the declaration, and it changes when more is sent.",
+    ),
+    heading: siteText("itsa.record-total-to-confirm", "The total to confirm"),
+    explanation: siteText(
+      "itsa.explain-intent-to-finalise",
+      "This is what HMRC calculates for the whole tax year, Income Tax and National Insurance together. Nothing is to be paid from it until you send your final declaration.",
+    ),
+    totalLabel: totalToDeclare(),
+    status: { kind: "pending", text: siteText("itsa.record-not-yet-declared", "Calculated by HMRC, not yet declared") },
+  },
+  "intent-to-amend": {
+    label: siteText("itsa.calc-type-intent-to-amend", "Intent to amend"),
+    note: siteText(
+      "itsa.note-intent-to-amend",
+      "This is the calculation that you confirm to change a return HMRC already has. Nothing more is to be paid from it until you confirm the change.",
+    ),
+    heading: siteText("itsa.record-changed-total-to-confirm", "The changed total to confirm"),
+    explanation: siteText(
+      "itsa.explain-intent-to-amend",
+      "This is what HMRC calculates for the whole tax year with your changes. The return that HMRC already has stands until you confirm them.",
+    ),
+    totalLabel: totalToDeclare(),
+    status: { kind: "pending", text: siteText("itsa.record-change-not-confirmed", "Calculated by HMRC, change not yet confirmed") },
+  },
+  "declare-finalisation": finalDeclarationKind(),
+  // HMRC's name for the same calculation in tax years before 2025-26.
+  "final-declaration": finalDeclarationKind(),
+  "confirm-amendment": {
+    label: siteText("itsa.calc-type-amended", "Amended return"),
+    note: siteText("itsa.note-amended", "This is the calculation of your amended return, which HMRC has. {due}", { due: whenTaxIsDue() }),
+    heading: siteText("itsa.record-what-is-due", "What is due"),
+    explanation: siteText(
+      "itsa.explain-amended",
+      "This is the tax for the year on your amended return, Income Tax and National Insurance together. {due}",
+      { due: whenTaxIsDue() },
+    ),
+    totalLabel: totalDueLabel(),
+    status: { kind: "pending", text: siteText("itsa.record-amendment-confirmed", "Calculated by HMRC on your amended return") },
+  },
 });
+
+function finalDeclarationKind() {
+  return {
+    label: siteText("itsa.final-declaration", "Final declaration"),
+    note: siteText("itsa.note-declared", "This is the calculation of the return that you declared, which HMRC has. {due}", {
+      due: whenTaxIsDue(),
+    }),
+    heading: siteText("itsa.record-what-is-due", "What is due"),
+    explanation: siteText(
+      "itsa.explain-declared-total",
+      "This is the tax for the year on the return that you declared, Income Tax and National Insurance together. {due}",
+      { due: whenTaxIsDue() },
+    ),
+    totalLabel: totalDueLabel(),
+    status: { kind: "pending", text: siteText("itsa.record-calculated-on-declaration", "Calculated by HMRC on your final declaration") },
+  };
+}
+
+function unnamedKind(type) {
+  return {
+    label: type ? humanise(type) : null,
+    note: siteText(
+      "itsa.note-unnamed",
+      "HMRC does not say here whether this calculation is an estimate or a final figure, so do not pay from it. Your HMRC online account shows what you owe.",
+    ),
+    heading: siteText("itsa.record-calculated-total", "HMRC's total"),
+    explanation: siteText(
+      "itsa.explain-unnamed",
+      "This is a total that HMRC calculated for the tax year, Income Tax and National Insurance together. Your HMRC online account shows what you owe.",
+    ),
+    totalLabel: totalToDeclare(),
+    status: { kind: "pending", text: siteText("itsa.calculated-by-hmrc", "Calculated by HMRC") },
+  };
+}
+
+function calculationKind(calculationType) {
+  const type = nonEmptyText(calculationType);
+  const kinds = calculationKinds();
+  return type && Object.hasOwn(kinds, type) ? kinds[type] : unnamedKind(type);
+}
+
+/**
+ * The sentence that stands before the figures: what this kind of calculation is, and whether
+ * anything is to be paid from it.
+ * @param {unknown} calculationType - e.g. "in-year"
+ * @returns {string}
+ */
+export function calculationNote(calculationType) {
+  return calculationKind(calculationType).note;
+}
 
 const incomeSourceTypeLabels = () => ({
   "self-employment": siteText("itsa.self-employment", "Self-employment"),
@@ -146,9 +259,7 @@ export function formatNino(nino) {
  * @returns {string|null}
  */
 export function calculationTypeLabel(calculationType) {
-  const text = nonEmptyText(calculationType);
-  if (!text) return null;
-  return calculationTypeLabels()[text] || humanise(text);
+  return calculationKind(calculationType).label;
 }
 
 /**
@@ -236,18 +347,119 @@ function safeCalc(calculation) {
   return calc && typeof calc === "object" ? calc : {};
 }
 
-const totalLabel = () => siteText("itsa.total-due", "Total Income Tax and National Insurance due");
+const TOTAL_FIELD = "totalIncomeTaxAndNicsDue";
+const INCOME_TAX_FIELD = "taxCalculation.incomeTax.totalIncomeTaxDue";
+const DEDUCTED_FIELD = "taxCalculation.totalTaxDeducted";
+const BREAKDOWN_VALUE_IDS = {
+  [INCOME_TAX_FIELD]: "incomeTaxAmount",
+  "taxCalculation.nics.totalNic": "nicsAmount",
+  [DEDUCTED_FIELD]: "totalTaxDeductedAmount",
+};
 
-const explainTotal = () =>
-  siteText(
-    "itsa.record-explain-total",
-    "This is the amount HMRC calculates you owe for the tax year, Income Tax and National Insurance together. It changes when you send HMRC more figures.",
-  );
-const explainBreakdown = () =>
-  siteText(
-    "itsa.record-explain-breakdown",
-    "Income Tax and National Insurance are shown on their own lines. Tax already deducted is tax that you or others have already paid on this income.",
-  );
+// HMRC may leave totalIncomeTaxDue out. These are the other Income Tax amounts it gives, the furthest worked first, each
+// with HMRC's own definition of it.
+const incomeTaxStages = () => [
+  [
+    "incomeTaxDueAfterGiftAid",
+    siteText("itsa.field-income-tax-after-gift-aid", "Income Tax after Gift Aid"),
+    siteText("itsa.definition-income-tax-after-gift-aid", "Income tax due after gift aid."),
+  ],
+  [
+    "incomeTaxDueAfterTaxReductions",
+    siteText("itsa.field-income-tax-after-reductions", "Income Tax after tax reductions"),
+    siteText("itsa.definition-income-tax-after-reductions", "Income tax due after tax reductions."),
+  ],
+  [
+    "incomeTaxDueAfterReliefs",
+    siteText("itsa.field-income-tax-after-reliefs", "Income Tax after reliefs"),
+    siteText("itsa.definition-income-tax-after-reliefs", "Income tax due after reliefs."),
+  ],
+  [
+    "incomeTaxCharged",
+    siteText("itsa.field-income-tax-charged", "Income Tax charged"),
+    siteText("itsa.definition-income-tax-charged", "Total income tax charged."),
+  ],
+];
+
+// The other amounts that HMRC counts in the total, shown only when HMRC gives one.
+const otherChargeFields = () => [
+  [
+    "totalStudentLoansRepaymentAmount",
+    siteText("itsa.field-student-loans", "Student loan repayments"),
+    siteText("itsa.definition-student-loans", "Total student loans repayment amount."),
+  ],
+  [
+    "totalAnnuityPaymentsTaxCharged",
+    siteText("itsa.field-annuity-tax", "Tax on annuity payments"),
+    siteText("itsa.definition-annuity-tax", "Total annuity payments tax charged."),
+  ],
+  [
+    "totalRoyaltyPaymentsTaxCharged",
+    siteText("itsa.field-royalty-tax", "Tax on royalty payments"),
+    siteText("itsa.definition-royalty-tax", "Total Royalty Payments Tax Charged."),
+  ],
+];
+
+function objectOrEmpty(value) {
+  return value && typeof value === "object" ? value : {};
+}
+
+/**
+ * The lines of the Income Tax and National Insurance table: HMRC's three totals, the Income Tax
+ * line under the name of the amount that HMRC gave, and each other charge that HMRC counts.
+ * @param {object} calc - the calculation part of HMRC's response
+ * @param {object[]} catalogueRows - HmrcFieldTable.taxCalculationRows(calc)
+ * @returns {object[]}
+ */
+export function taxBreakdownRows(calc, catalogueRows) {
+  const tax = objectOrEmpty(objectOrEmpty(calc).taxCalculation);
+  const incomeTax = objectOrEmpty(tax.incomeTax);
+  return catalogueRows.flatMap((catalogueRow) => {
+    const row = { ...catalogueRow, valueId: BREAKDOWN_VALUE_IDS[catalogueRow.field] };
+    if (row.field === INCOME_TAX_FIELD && !isAmount(row.value)) {
+      const stage = incomeTaxStages().find(([name]) => isAmount(incomeTax[name]));
+      if (!stage) return [row];
+      const [name, label, definition] = stage;
+      return [{ ...row, field: `taxCalculation.incomeTax.${name}`, label, definition, value: incomeTax[name] }];
+    }
+    if (row.field !== DEDUCTED_FIELD) return [row];
+    const charges = otherChargeFields()
+      .filter(([name]) => isAmount(tax[name]) && tax[name] !== 0)
+      .map(([name, label, definition]) => ({ ...catalogueRow, field: `taxCalculation.${name}`, label, definition, value: tax[name] }));
+    return [...charges, row];
+  });
+}
+
+function pounds(value) {
+  return new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" }).format(value);
+}
+
+function explainBreakdown(rows, totalDue) {
+  const sentences = [
+    siteText(
+      "itsa.record-explain-breakdown",
+      "Tax already deducted is tax that you or others have already paid on this income, so it comes off the total.",
+    ),
+  ];
+  const hasIncomeTax = rows.some((row) => row.valueId === "incomeTaxAmount" && isAmount(row.value));
+  if (!hasIncomeTax) sentences.push(siteText("itsa.record-no-income-tax", "HMRC's calculation does not give the Income Tax amount."));
+  if (isAmount(totalDue)) {
+    const amounts = rows.filter((row) => isAmount(row.value));
+    const pence = amounts.reduce((sum, row) => sum + Math.round(row.value * 100) * (row.field === DEDUCTED_FIELD ? -1 : 1), 0);
+    const differencePence = Math.round(totalDue * 100) - pence;
+    if (differencePence !== 0) {
+      sentences.push(
+        siteText(
+          "itsa.record-lines-differ",
+          "These lines come to {lines} and HMRC's total is {total}. HMRC's calculation gives no line for the difference of {difference}.",
+          { lines: pounds(pence / 100), total: pounds(totalDue), difference: pounds(Math.abs(differencePence) / 100) },
+        ),
+      );
+    }
+  }
+  return sentences.join(" ");
+}
+
 const explainAllowances = () =>
   siteText(
     "itsa.record-explain-allowances",
@@ -279,17 +491,16 @@ export function calculationCopyHtml({ calculation, nino, taxYear, calculationTyp
   const year = nonEmptyText(taxYear) || nonEmptyText(metadata.taxYear);
   const type = nonEmptyText(calculationType) || nonEmptyText(metadata.calculationType);
   const timestamp = formatTimestamp(metadata.calculationTimestamp);
-  const isFinalise = type === "intent-to-finalise";
+  const kind = calculationKind(type);
 
-  const totalDue =
-    calc.taxCalculation && typeof calc.taxCalculation === "object" ? calc.taxCalculation.totalIncomeTaxAndNicsDue : undefined;
+  const totalDue = objectOrEmpty(calc.taxCalculation)[TOTAL_FIELD];
   const recordHead = heading({
     title: siteText("itsa.income-tax-calculation", "Income Tax calculation"),
     nino,
     metadata,
     taxYear: year,
     subtitleParts: [
-      calculationTypeLabel(type),
+      kind.label,
       periodLine(metadata),
       timestamp ? siteText("itsa.record-calculated-on", "Calculated by HMRC on {date}", { date: timestamp }) : null,
     ],
@@ -297,15 +508,14 @@ export function calculationCopyHtml({ calculation, nino, taxYear, calculationTyp
 
   const sections = [
     {
-      heading: siteText("itsa.record-what-is-due", "What is due"),
-      explanation: explainTotal(),
+      heading: kind.heading,
+      explanation: kind.explanation,
       recordHtml:
-        recordHead +
-        rowsTable(year, [{ label: totalLabel(), value: totalDue, total: true, valueId: "totalIncomeTaxAndNicsDue", kind: "money" }]),
+        recordHead + rowsTable(year, [{ label: kind.totalLabel, value: totalDue, total: true, valueId: TOTAL_FIELD, kind: "money" }]),
     },
     {
       heading: siteText("itsa.record-tax-and-nics", "Income Tax and National Insurance"),
-      explanation: explainBreakdown(),
+      explanation: explainBreakdown(breakdownRows, totalDue),
       recordHtml: rowsTable(year, breakdownRows),
     },
     {
@@ -332,12 +542,7 @@ export function calculationCopyHtml({ calculation, nino, taxYear, calculationTyp
       ? siteText("itsa.record-calculation-copy-year", "Your copy of the Income Tax calculation for {year}", { year })
       : siteText("itsa.record-calculation-copy", "Your copy of the Income Tax calculation"),
     reference: { label: siteText("itsa.calculation-id", "Calculation ID"), value: nonEmptyText(metadata.calculationId) || ABSENT },
-    status: {
-      kind: "pending",
-      text: isFinalise
-        ? siteText("itsa.record-not-yet-declared", "Calculated by HMRC, not yet declared")
-        : siteText("itsa.record-estimate", "Estimate calculated by HMRC"),
-    },
+    status: kind.status,
     date: timestamp || siteText("itsa.record-not-given", "Not given by HMRC"),
     sections,
     links,
@@ -374,8 +579,7 @@ export function declarationCopyHtml({ calculation, nino, taxYear, calculationId,
   const year = nonEmptyText(taxYear) || nonEmptyText(metadata.taxYear);
   const calculatedAt = formatTimestamp(metadata.calculationTimestamp);
   const filed = formatTimestamp(filedAt);
-  const totalDue =
-    calc.taxCalculation && typeof calc.taxCalculation === "object" ? calc.taxCalculation.totalIncomeTaxAndNicsDue : undefined;
+  const totalDue = objectOrEmpty(calc.taxCalculation)[TOTAL_FIELD];
 
   const recordHead = heading({
     title: siteText("itsa.final-declaration", "Final declaration"),
@@ -394,7 +598,7 @@ export function declarationCopyHtml({ calculation, nino, taxYear, calculationId,
     ? [
         {
           heading: siteText("itsa.record-how-made-up", "How the total is made up"),
-          explanation: explainBreakdown(),
+          explanation: explainBreakdown(breakdown, totalDue),
           recordHtml: rowsTable(year, breakdown),
         },
       ]
@@ -412,10 +616,12 @@ export function declarationCopyHtml({ calculation, nino, taxYear, calculationId,
         heading: siteText("itsa.record-what-you-declared", "What you declared"),
         explanation: siteText(
           "itsa.record-explain-declared",
-          "This is the total that you confirmed. It comes from the calculation HMRC made, which is named by the calculation ID above.",
+          "This is the total that you confirmed, from the calculation HMRC made, which is named by the calculation ID above. {due}",
+          { due: whenTaxIsDue() },
         ),
         recordHtml:
-          recordHead + rowsTable(year, [{ label: totalLabel(), value: totalDue, total: true, valueId: "declaredTotalDue", kind: "money" }]),
+          recordHead +
+          rowsTable(year, [{ label: totalDueLabel(), value: totalDue, total: true, valueId: "declaredTotalDue", kind: "money" }]),
       },
       ...breakdownSection,
       {

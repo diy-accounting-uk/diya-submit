@@ -69,6 +69,14 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Aug!A5"
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Jul!A5"
         }
       ]
     },
@@ -83,7 +91,7 @@
         {
           "action": "sheetCell",
           "cell": "Jul!A5",
-          "caption": "This is the Sales workbook of the Self Employed package, one sheet a month.",
+          "caption": "A VAT return from your Excel records starts in the Sales workbook, one sheet a month.",
           "headline": "Your Sales workbook",
           "keyWord": "Sales",
           "instruction": "Download the Self Employed package from the spreadsheets site and open Sales.xlsx.",
@@ -237,6 +245,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Jul!A5"
         }
       ]
     },
@@ -331,6 +343,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Jul!A6"
         }
       ]
     },
@@ -481,7 +497,12 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
+          "waitFor": "#mainContent"
+        },
+        {
+          "action": "await",
+          "until": "#dynamicActivities",
+          "label": "The home page",
           "caption": "Now Submit, on a local simulator of HMRC. Nothing here is a live filing.",
           "headline": "A simulator, not a live filing",
           "keyWord": "simulator"
@@ -567,7 +588,12 @@
         {
           "action": "goto",
           "url": "/hmrc/vat/submitVat.html",
-          "waitFor": "#vatSubmissionForm",
+          "waitFor": "#vatSubmissionForm"
+        },
+        {
+          "action": "await",
+          "until": "#vatNumber",
+          "label": "The VAT return form",
           "caption": "This is the form a VAT return is filed on.",
           "headline": "The VAT return form",
           "keyWord": "VAT"
@@ -607,7 +633,7 @@
           "target": "#vatWorkbookPicture",
           "dwellMs": 800,
           "caption": "This example is from the VATQtr2 tab of Vat.xlsx, which works out the boxes.",
-          "headline": "Your VATQtr2 tab",
+          "headline": "Example: the VATQtr2 tab",
           "keyWord": "VATQtr2",
           "instruction": "Look at the picture under the load button: an example from the VATQtr2 tab of Vat.xlsx in the Self Employed package, with the box numbers."
         },
@@ -623,6 +649,7 @@
           "note": "The sheet host writes the saved package to this path after each sheetSave."
         },
         {
+          "scrollTo": "#vatLoadedLine",
           "action": "await",
           "until": "#vatLoadedLine:not(:empty)",
           "label": "Reading the workbooks",

@@ -642,12 +642,23 @@ export const TOOLS = {
       "(a DIY Accounting workbook, a package zip, a diya-gl zip, or a diya-gl JSON file). With cloud: true, opens " +
       "bookId from the DIY Accounting Submit account instead (a practice client's own book with clientId), signed in as the session's credentials " +
       "idToken(). Answers the product, the entity, the period covered, the line count and the book checks " +
-      "summary. Replaces the session's loaded book.",
+      "summary. For a workbook, agreement compares the workbook's own accounts with the figures worked out from its " +
+      "entries: workbook is the workbook's figure, ours is the one worked out, and state is agrees, differs, " +
+      "not-worked-out (no spreadsheet program worked it out since the last change) or not-compared. When state is " +
+      "differs, tell the person each figure that differs before you use the figures. leftOut lists each row of the " +
+      "workbook that is not in the DIYA-GL book, with the file, the sheet, the row, the amount and the reason; an entry " +
+      "with counted is in the book, in a general account. Tell the person each one. When the call is refused with a " +
+      "question about the year end, ask the person and call again " +
+      "with yearEnd. Replaces the session's loaded book.",
     inputSchema: {
       path: z
         .string()
         .optional()
         .describe("Path to the book: a directory of book.toml + lines.jsonl, or one file the engine reads; unused with cloud"),
+      yearEnd: z
+        .string()
+        .optional()
+        .describe("YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with path only"),
       cloud: z.boolean().optional().describe("Open bookId from the DIY Accounting Submit account instead of the filesystem"),
       bookId: z.string().optional().describe("The cloud book's id; required with cloud: true"),
       clientId: z.string().optional().describe("A practice client's id, to open that client's book instead of the practice's own"),

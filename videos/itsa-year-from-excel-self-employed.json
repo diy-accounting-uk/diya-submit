@@ -74,6 +74,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A5"
         }
       ]
     },
@@ -205,6 +209,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A5"
         }
       ]
     },
@@ -397,6 +405,10 @@
         {
           "action": "sheetZoom",
           "percent": 120
+        },
+        {
+          "action": "sheetCell",
+          "cell": "Mar!A6"
         }
       ]
     },
@@ -749,7 +761,12 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
+          "waitFor": "#mainContent"
+        },
+        {
+          "action": "await",
+          "until": "#dynamicActivities",
+          "label": "The home page",
           "caption": "Now Submit, on a local simulator of HMRC. Nothing here is a live filing.",
           "headline": "A simulator, not a live filing",
           "keyWord": "simulator"
@@ -803,7 +820,12 @@
         {
           "action": "ensureBundle",
           "bundle": "Resident Pro",
-          "testPass": true,
+          "testPass": true
+        },
+        {
+          "action": "point",
+          "target": "#currentBundles .bundle-row:has-text('Resident Pro')",
+          "dwellMs": 500,
           "caption": "Resident Pro files VAT and company accounts, and opens Self Assessment too.",
           "headline": "Add Resident Pro",
           "keyWord": "Pro"
@@ -822,7 +844,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/dashboard.html",
-          "waitFor": "#businessPickerForm",
+          "waitFor": "#businessPickerForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The dashboard",
           "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
           "headline": "One dashboard for MTD",
           "keyWord": "dashboard",
@@ -892,7 +919,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/selfEmploymentPeriod.html",
-          "waitFor": "#itsaSelfEmploymentPeriodForm",
+          "waitFor": "#itsaSelfEmploymentPeriodForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The update form",
           "caption": "First, the year's income and costs go to HMRC on the update form.",
           "headline": "Send the year's figures",
           "keyWord": "figures",
@@ -1005,7 +1037,7 @@
         {
           "action": "click",
           "target": "#itsaCheckFileBtn",
-          "caption": "File it with HMRC.",
+          "caption": "File it with the simulator of HMRC.",
           "headline": "File the year's figures",
           "keyWord": "File",
           "instruction": "Choose File quarterly update on the check page."
@@ -1038,7 +1070,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/annualSubmission.html",
-          "waitFor": "#itsaAnnualLoadForm",
+          "waitFor": "#itsaAnnualLoadForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The annual submission page",
           "caption": "The year-end figures start on the annual submission page.",
           "headline": "Year-end steps start",
           "keyWord": "Year-end",
@@ -1151,7 +1188,7 @@
         {
           "action": "click",
           "target": "#itsaCheckFileBtn",
-          "caption": "File the annual submission.",
+          "caption": "File the annual submission with the simulator.",
           "headline": "File the annual submission",
           "keyWord": "annual",
           "instruction": "Choose File annual submission."
@@ -1226,7 +1263,12 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxCalculation.html",
-          "waitFor": "#itsaCalculationTriggerForm",
+          "waitFor": "#itsaCalculationTriggerForm"
+        },
+        {
+          "action": "await",
+          "until": "#nino",
+          "label": "The tax calculation page",
           "caption": "With the year-end figures in, the simulator of HMRC can calculate.",
           "headline": "The tax calculation comes next",
           "keyWord": "calculation",
@@ -1262,28 +1304,29 @@
           "until": "#calculationResults",
           "label": "Calculating",
           "timeoutMs": 60000,
-          "caption": "This disclaimer comes before any figure.",
-          "headline": "The disclaimer first",
-          "keyWord": "disclaimer",
-          "instruction": "Read the disclaimer that HMRC shows before the figures."
+          "caption": "This note comes before any figure.",
+          "headline": "A note before the figures",
+          "keyWord": "note",
+          "instruction": "Read the note that stands before the figures."
         },
         {
           "action": "point",
           "target": "#calculationDisclaimer",
-          "caption": "It is an estimate, and it can still change.",
-          "headline": "Still an estimate",
-          "keyWord": "estimate",
+          "caption": "Nothing is to be paid from this until you send the final declaration.",
+          "headline": "Nothing to pay yet",
+          "keyWord": "Nothing",
           "dwellMs": 700,
-          "instruction": "Read the disclaimer: the figure is an estimate and can still change."
+          "instruction": "Read the note: this is the calculation that you confirm in your final declaration, and nothing is to be paid from it until then.",
+          "headlineBeside": true
         },
         {
           "action": "point",
           "target": "#totalIncomeTaxAndNicsDue",
           "caption": "The simulator works the tax out from the figures you sent: £0.00.",
-          "headline": "Tax to pay: £0.00",
+          "headline": "Total to confirm: £0.00",
           "keyWord": "0.00",
           "dwellMs": 700,
-          "instruction": "Read Total Income Tax and National Insurance due for the whole year."
+          "instruction": "Read Total Income Tax and National Insurance for the whole year."
         },
         {
           "action": "still",
@@ -1332,10 +1375,10 @@
           "until": "#taxLiabilityAdjustmentLine:not(:empty)",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The same disclaimer.",
-          "headline": "Same disclaimer",
-          "keyWord": "disclaimer",
-          "instruction": "Read the disclaimer again."
+          "caption": "The same note, over the same calculation.",
+          "headline": "The same note",
+          "keyWord": "note",
+          "instruction": "Read the note again."
         },
         {
           "action": "scroll",
@@ -1351,11 +1394,20 @@
           "instruction": "Read the businesses HMRC counted in the calculation."
         },
         {
+          "action": "point",
+          "target": "#declarationSection .choice",
+          "dwellMs": 600,
+          "caption": "Check each figure against your own records first.",
+          "headline": "Check, then confirm",
+          "keyWord": "Check",
+          "instruction": "Check each figure in the calculation against your own records."
+        },
+        {
           "action": "click",
           "target": "#declarationTick",
-          "caption": "I declare that the information and tax return I have submitted are correct and complete.",
-          "headline": "Confirm it's correct",
-          "keyWord": "correct",
+          "caption": "An example is confirmed here, to show the step.",
+          "headline": "An example, confirmed",
+          "keyWord": "example",
           "instruction": "Tick the declaration that the information and tax return you have submitted are (taken together) correct and complete to the best of your knowledge."
         },
         {
@@ -1365,7 +1417,7 @@
         {
           "action": "click",
           "target": "#submitDeclarationBtn",
-          "caption": "File the return for the whole year.",
+          "caption": "File the example return for the whole year.",
           "headline": "File the whole year",
           "keyWord": "File",
           "instruction": "Choose Submit final declaration."

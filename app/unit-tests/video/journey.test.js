@@ -97,7 +97,7 @@ describe("credentialFieldMaskInitScript", () => {
 
     credentialFieldMaskInitScript({ selectors: "input", appOrigin: "https://app.example.test" });
 
-    expect(observe).toHaveBeenCalledWith(globalThis.document.documentElement, { childList: true, subtree: true });
+    expect(observe).toHaveBeenCalledWith(globalThis.document.documentElement, { childList: true, subtree: true, characterData: true });
     expect(globalThis.requestAnimationFrame).not.toHaveBeenCalled();
   });
 
@@ -120,7 +120,7 @@ describe("credentialFieldMaskInitScript", () => {
     doc.documentElement = {};
     frames.shift()();
 
-    expect(observe).toHaveBeenCalledWith(doc.documentElement, { childList: true, subtree: true });
+    expect(observe).toHaveBeenCalledWith(doc.documentElement, { childList: true, subtree: true, characterData: true });
   });
 });
 

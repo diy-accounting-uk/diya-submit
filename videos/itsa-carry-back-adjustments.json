@@ -1,8 +1,8 @@
 {
   "$schema": "./scene-script.schema.json",
   "name": "itsa-carry-back-adjustments",
-  "title": "What a carry-back claim saves against an earlier year",
-  "description": "A signed-in walk through Making Tax Digital for Income Tax's tax liability adjustments: sign in, take out Resident Pro, get HMRC's access for the year, make a carry-back loss claim off camera, then record what that claim saves against the earlier tax year it reduces.",
+  "title": "What a carry-back claim saves, and the year it comes off",
+  "description": "A signed-in walk through Making Tax Digital for Income Tax's tax liability adjustments: sign in, take out Resident Pro, get HMRC's access for the year, make a carry-back loss claim off camera, then record what that claim saves, which comes off the tax for the year of the loss.",
   "auth": "user",
   "pages": [
     "web/public/index.html",
@@ -67,10 +67,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
-          "headline": "A sandbox example",
-          "keyWord": "sandbox"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -138,6 +135,12 @@
           "action": "ensureBundle",
           "bundle": "Resident Pro",
           "testPass": true,
+          "label": "Adding Resident Pro"
+        },
+        {
+          "action": "point",
+          "target": "#currentBundles",
+          "dwellMs": 300,
           "caption": "Resident Pro opens the Self Assessment activities.",
           "headline": "Unlock Self Assessment",
           "keyWord": "Self"
@@ -218,10 +221,7 @@
           "action": "await",
           "until": "#businessPickerResults",
           "label": "Waiting for HMRC",
-          "timeoutMs": 60000,
-          "caption": "HMRC answers with the businesses behind this Self Assessment.",
-          "headline": "HMRC lists your businesses",
-          "keyWord": "businesses"
+          "timeoutMs": 60000
         },
         {
           "action": "hold",
@@ -247,18 +247,17 @@
           "secret": true
         },
         {
-          "action": "fill",
-          "target": "#businessId",
-          "value": "XBIS00000000001"
-        },
-        {
           "action": "select",
           "target": "#taxYear",
-          "value": "2027-28"
+          "value": "2026-27"
         },
         {
           "action": "checkHidden",
           "target": "#suspendTemporalValidations"
+        },
+        {
+          "action": "testScenario",
+          "value": "NOT_FOUND"
         },
         {
           "action": "click",
@@ -268,6 +267,10 @@
           "action": "await",
           "until": "#lossesEditForm",
           "label": "Loading losses and claims"
+        },
+        {
+          "action": "testScenario",
+          "value": ""
         },
         {
           "action": "fill",
@@ -287,7 +290,7 @@
         {
           "action": "goto",
           "url": "/hmrc/itsa/taxLiabilityAdjustments.html",
-          "waitFor": "#itsaAdjustmentsLoadForm"
+          "waitFor": "p.hint[data-feature-status='sandbox']"
         }
       ]
     },
@@ -297,13 +300,22 @@
       "still": true,
       "steps": [
         {
-          "action": "goto",
-          "url": "/hmrc/itsa/taxLiabilityAdjustments.html",
-          "waitFor": "#itsaAdjustmentsLoadForm",
-          "caption": "This is the second half of a carry-back claim. The first half recorded a loss of £5,000.",
+          "action": "point",
+          "target": "#loadCriteriaForm > p.hint",
+          "dwellMs": 600,
+          "caption": "The first half of this claim recorded a £5,000 loss for 2026-27. This is the second half.",
           "headline": "The second half",
           "keyWord": "second",
           "instruction": "Choose Go to tax liability adjustments on the Self Assessment dashboard."
+        },
+        {
+          "action": "point",
+          "target": "p.hint[data-feature-status='sandbox']",
+          "dwellMs": 600,
+          "caption": "This is a sandbox example against HMRC's test service, not a live filing.",
+          "headline": "A sandbox example",
+          "keyWord": "sandbox",
+          "instruction": "Read the sandbox notice: this page talks to HMRC's test service and files nothing live."
         },
         {
           "action": "callToAction"
@@ -319,27 +331,39 @@
           "action": "select",
           "target": "#taxYear",
           "value": "2026-27",
-          "caption": "Choose the earlier tax year, which the loss goes back to.",
-          "headline": "The earlier tax year",
-          "keyWord": "earlier",
-          "instruction": "Choose the earlier tax year in the Tax year the claim decreases list."
+          "caption": "Choose 2026-27, the year of the loss. The saving comes off the tax for that year.",
+          "headline": "The year of the loss",
+          "keyWord": "loss",
+          "instruction": "Choose the tax year that you made the loss in, in the Tax year of the loss list."
         },
         {
           "action": "checkHidden",
           "target": "#suspendTemporalValidations"
         },
         {
+          "action": "testScenario",
+          "value": "NOT_FOUND"
+        },
+        {
           "action": "click",
           "target": "#loadBtn",
           "caption": "Load what HMRC already holds for that year.",
-          "headline": "Load the earlier year",
+          "headline": "Load the year",
           "keyWord": "Load",
           "instruction": "Choose Load tax liability adjustments."
         },
         {
           "action": "await",
           "until": "#adjustmentsEditForm",
-          "label": "Loading tax liability adjustments"
+          "label": "Loading tax liability adjustments",
+          "caption": "HMRC's sandbox holds no adjustment for this year yet.",
+          "headline": "Nothing recorded yet",
+          "keyWord": "Nothing",
+          "instruction": "Read the notice: it says whether HMRC already has adjustments for the year."
+        },
+        {
+          "action": "testScenario",
+          "value": ""
         },
         {
           "action": "testScenario",
@@ -349,20 +373,20 @@
         {
           "action": "click",
           "target": "#showEarlierYearBtn",
-          "caption": "Retrieve the sandbox's calculation for that year.",
-          "headline": "That year's calculation",
-          "keyWord": "calculation",
-          "instruction": "Choose Show that year's calculated liability."
+          "caption": "The saving is worked out from the year before, 2025-26. Ask HMRC for that year.",
+          "headline": "From the year before",
+          "keyWord": "before",
+          "instruction": "Choose Show the earlier year's calculated liability."
         },
         {
           "action": "await",
           "until": "#earlierYearFigure:has-text('£')",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "The total Income Tax and National Insurance due, before this claim.",
-          "headline": "Before this claim",
-          "keyWord": "Before",
-          "instruction": "Read the total Income Tax and National Insurance due before this claim."
+          "caption": "HMRC's test service answers with a sample total, not a person's own tax.",
+          "headline": "A sample total",
+          "keyWord": "sample",
+          "instruction": "Read the total Income Tax and National Insurance due before this claim. HMRC's test service shows a sample total."
         },
         {
           "action": "point",
@@ -373,24 +397,19 @@
           "action": "fill",
           "target": "#incomeTax",
           "value": "2250",
-          "caption": "At 45%, the £5,000 loss saves £2,250 of Income Tax.",
-          "headline": "What the claim saves",
+          "caption": "If your top £5,000 was taxed at 45%, the claim saves £2,250 of Income Tax.",
+          "headline": "The Income Tax it saves",
           "keyWord": "saves",
-          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease. A £5,000 loss saves £2,250 at 45%."
+          "instruction": "Enter the Income Tax that the claim saves in Income Tax decrease: the earlier year's tax without the loss, less the tax with it."
         },
         {
           "action": "fill",
           "target": "#class4",
           "value": "100",
-          "caption": "At 2%, it saves £100 of Class 4 National Insurance.",
+          "caption": "If it was trading profit above £50,270, Class 4 at 2% goes down by £100 too.",
           "headline": "Class 4 as well",
           "keyWord": "Class",
-          "instruction": "Enter the Class 4 National Insurance that the claim saves. A £5,000 loss saves £100 at 2%."
-        },
-        {
-          "action": "fill",
-          "target": "#capitalGainsTax",
-          "value": "0"
+          "instruction": "Enter the Class 4 National Insurance that the claim saves. Class 4 goes down as far as the loss is set against trading profit."
         },
         {
           "action": "hold",
@@ -421,7 +440,7 @@
           "action": "point",
           "target": "#checkPage .review-table",
           "dwellMs": 900,
-          "caption": "What the claim saves, worked out from the earlier year. Nothing has gone to HMRC yet.",
+          "caption": "What the claim saves, worked out from the year before. HMRC has none of it yet.",
           "headline": "What the claim saves",
           "keyWord": "saves",
           "instruction": "Check each decrease. HMRC gets nothing until you file from this page.",
@@ -439,20 +458,20 @@
         {
           "action": "click",
           "target": "#itsaCheckFileBtn",
-          "caption": "File the adjustments.",
+          "caption": "HMRC takes a real adjustment once the tax year has ended.",
           "headline": "File the adjustments",
           "keyWord": "File",
-          "instruction": "Choose File tax liability adjustments."
+          "instruction": "Choose File tax liability adjustments. HMRC takes a real adjustment once the tax year has ended."
         },
         {
           "action": "await",
           "until": "#adjustmentsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 60000,
-          "caption": "HMRC's sandbox accepts the adjustment.",
-          "headline": "The sandbox accepts it",
+          "caption": "HMRC's sandbox accepts the adjustments.",
+          "headline": "The sandbox accepts them",
           "keyWord": "accepts",
-          "instruction": "Read the result to check that the sandbox accepted the adjustment."
+          "instruction": "Read the result to check that the sandbox accepted the adjustments."
         },
         {
           "action": "point",

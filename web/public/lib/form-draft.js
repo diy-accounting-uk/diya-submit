@@ -86,9 +86,10 @@ export function setKeepDays(storage, days, { sub } = {}) {
 
 /**
  * Saves the answers, without the secrets, and returns the record; returns null and keeps nothing
- * when the person chose "do not keep" or no one is signed in.
+ * when the person chose "do not keep" or no one is signed in. workbook is what the card says of the workbook that filled the
+ * answers, when it says something.
  */
-export function saveDraft(storage, { journey, sub, companyNumber, period, values }, now = Date.now()) {
+export function saveDraft(storage, { journey, sub, companyNumber, period, values, workbook }, now = Date.now()) {
   const days = keepDays(storage);
   if (!sub || !companyNumber || days === 0) return null;
   const kept = { ...values };
@@ -98,6 +99,7 @@ export function saveDraft(storage, { journey, sub, companyNumber, period, values
     companyNumber,
     period: { periodStart: period?.periodStart || "", periodEnd: period?.periodEnd || "" },
     values: kept,
+    ...(workbook && { workbook }),
     savedAt: new Date(now).toISOString(),
     expiresAt: new Date(now + days * DAY_MS).toISOString(),
   };

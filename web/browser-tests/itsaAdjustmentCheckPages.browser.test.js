@@ -19,6 +19,7 @@ const WIDTHS = [1440, 390, 320];
 
 const BSAS_API = "/api/v1/hmrc/itsa/bsas";
 const LIABILITY_API = "/api/v1/hmrc/itsa/tax-liability-adjustments";
+const CALCULATION_API = "/api/v1/hmrc/itsa/calculation/trigger";
 const REFUSED = {
   status: 400,
   body: { message: "refused", error: { hmrcResponseCode: 400, responseBody: { code: "RULE_X", message: "HMRC says no" } } },
@@ -418,6 +419,29 @@ test.describe("The check page of taxLiabilityAdjustments.html, beyond the figure
     await expect(page.locator("#loadCriteriaForm")).toBeVisible();
     expect(held).toHaveLength(1);
   });
+
+  for (const [language, file, yearOfLoss, earlierYear] of [
+    ["English", "taxLiabilityAdjustments.html", "Tax year of the loss", "Tax year 2023-24."],
+    ["Welsh", "../../cy/hmrc/itsa/taxLiabilityAdjustments.html", "Blwyddyn dreth y golled", "Blwyddyn dreth 2023-24."],
+  ]) {
+    test(`the ${language} page takes the year of the loss, and asks HMRC for the calculation of the year before it`, async ({ page }) => {
+      const sent = await openSignedInPage(page, file, {
+        answers: { [LIABILITY_API]: {}, [CALCULATION_API]: { calculation: { taxCalculation: { totalIncomeTaxAndNicsDue: 1234.5 } } } },
+      });
+      await expect(page.locator("label[for=taxYear]")).toHaveText(yearOfLoss);
+      await reachLiabilityForm(page);
+      await expect(page.locator("#earlierYear")).toHaveText(earlierYear);
+      await page.locator("#showEarlierYearBtn").click();
+      await expect(page.locator("#earlierYearFigure")).toHaveText("£1,234.50");
+      expect(sent.filter(({ path }) => path === CALCULATION_API).map(({ body }) => body.taxYear)).toEqual(["2023-24"]);
+
+      await fillLiabilityForm(page);
+      await page.locator("#saveBtn").click();
+      await fileFromCheckPage(page);
+      await expect(page.locator("#adjustmentsResults .filing-result")).toBeVisible();
+      expect(sent.at(-1).body.taxYear).toBe("2024-25");
+    });
+  }
 
   test("Load another puts the earlier year's figure back in the language of the page", async ({ page }) => {
     await openSignedInPage(page, "../../cy/hmrc/itsa/taxLiabilityAdjustments.html", { answers: { [LIABILITY_API]: {} } });

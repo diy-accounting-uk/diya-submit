@@ -125,7 +125,7 @@ test.describe("ITSA Losses and Claims - Form", () => {
       document.getElementById("lossesEditForm").style.display = "block";
       // Mirrors what populateEditForm() does on a real load - a form shown any other way
       // (as this test harness does) starts in the same state a real load would leave it in.
-      updateCarryBackVisibility();
+      showClaimsOfKind();
     });
   }
 
@@ -282,7 +282,7 @@ test.describe("ITSA year-end forms - field notes, stages and the failure panel",
 
     const note = page.locator("#class4-hint");
     await expect(note).toHaveText(
-      "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off this year's total. HMRC's description of this field.",
+      "The decrease in Class 4 National Insurance from carrying a loss back. It is worked out from an earlier year's liability and taken off your tax for the year of the loss. HMRC's description of this field.",
     );
     await expect(note.locator("a")).toHaveAttribute(
       "href",
@@ -303,6 +303,13 @@ test.describe("ITSA year-end forms - field notes, stages and the failure panel",
     await expect(page.locator("#terminalLosses-hint")).toContainText(
       "This year's trading loss carried back against the profits of the three years before, the latest year first.",
     );
+    await expect(page.locator("#earlyYearLosses-hint")).toContainText(
+      "A loss of the first four tax years of the trade, set against your income of the three tax years before the loss, the earliest year first.",
+    );
+    await expect(page.locator('label[for="previousYearGeneralIncome"]')).toHaveText("Set against the previous year's income");
+    await expect(page.locator("#previousYearGeneralIncome-hint")).toContainText("your income of the tax year before this one");
+    await expect(page.locator("#broughtForwardLosses-hint")).toContainText("that you use this year");
+    await expect(page.locator("#previousYearsLosses-hint")).toContainText("that you have not used yet");
     await expect(page.locator("#terminalLosses-hint a")).toHaveAttribute(
       "href",
       "https://developer.service.hmrc.gov.uk/api-documentation/docs/api/service/individual-losses-api/7.0",
@@ -319,6 +326,37 @@ test.describe("ITSA year-end forms - field notes, stages and the failure panel",
     ]) {
       await expect(page.locator(`#${id}-hint a`), id).toHaveText("HMRC's description of this field");
     }
+  });
+
+  test("a property loss is described as a rental loss of the same property business, and no text of a trade shows", async ({ page }) => {
+    await serveSiteStyles(page);
+    await loadPageAtRealOrigin(page, readPage("web/public/hmrc/itsa/lossesAndClaims.html"), LOSSES_URL);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const [typeOfBusiness, seen, unseen] of [
+      ["foreign-property", "rental loss", /trad(e|ing|er)/i],
+      ["uk-property", "rental loss", /trad(e|ing|er)/i],
+      [
+        "self-employment",
+        "This year's trading loss carried forward, to set against future profits of the same trade.",
+        /rental|property loss/i,
+      ],
+    ]) {
+      await page.evaluate((kind) => {
+        document.getElementById("typeOfBusiness").value = kind;
+        window.populateEditForm({ claims: { carryForward: { currentYearLosses: 250 } } });
+        document.getElementById("lossesEditForm").style.display = "block";
+      }, typeOfBusiness);
+      const form = page.locator("#lossesEditForm");
+      await expect(form).toContainText(seen, { useInnerText: true });
+      expect(await form.innerText(), typeOfBusiness).not.toMatch(unseen);
+      await form.screenshot({ path: screenshotPath(`lossesAndClaims-${typeOfBusiness}`) });
+    }
+    await page.evaluate(() => {
+      document.getElementById("typeOfBusiness").value = "foreign-property";
+      window.populateEditForm({ claims: { carrySideways: { currentYearGeneralIncome: 90 } } });
+    });
+    await expect(page.locator("#currentYearGeneralIncome-hint")).toContainText("from capital allowances or agricultural expenses");
+    await page.locator("#lossesEditForm").screenshot({ path: screenshotPath("lossesAndClaims-property-allowances") });
   });
 
   test("saving the adjustments says it is sending to HMRC, and a refusal shows the panel with HMRC's error and the figures kept", async ({

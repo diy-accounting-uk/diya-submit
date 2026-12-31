@@ -318,6 +318,16 @@ window.WELSH_TEXT = {
   "accounts-line.trade-debtors-hint": "Y rhan o’r dyledwyr sydd gan gwsmeriaid yn ddyledus am werthiannau.",
   "books.later-format":
     "Gwnaed y llyfr DIYA-GL hwn gyda fersiwn mwy newydd o DIYA-GL nag y mae’r dudalen hon yn ei darllen. Ail-lwythwch y dudalen ac agorwch y llyfr eto. Os gwelwch y neges hon eto, ysgrifennwch at support@diyaccounting.co.uk",
+  "books.package-part":
+    "Un gweithlyfr o becyn yw’r ffeil hon. Rhowch holl weithlyfrau’r pecyn mewn un ffeil zip, a dewiswch y ffeil honno.",
+  "books.unknown":
+    "Nid un o’n taenlenni ni yw hon. Mae’r dudalen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
+  "books.unknown-company":
+    "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecyn Company, llyfr DIYA-GL a ffeil gyfrifon iXBRL.",
+  "books.unknown-sole-trader":
+    "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
+  "books.unknown-vat":
+    "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
   "bundles.active-subscription": "Tanysgrifiad gweithredol",
   "bundles.added": "Wedi’i ychwanegu ✓",
   "bundles.added-name": "Wedi’i ychwanegu ✓ {name}",
@@ -2481,6 +2491,7 @@ window.WELSH_TEXT = {
   "ch.email.eligibility-failed": "Methwyd â gwirio a yw’r cwmni’n gymwys i newid ei gyfeiriad e-bost cofrestredig.",
   "ch.email.enter-address": "Rhowch y cyfeiriad e-bost cofrestredig newydd",
   "ch.email.format": "Rhowch gyfeiriad e-bost yn y fformat enw@example.com",
+  "ch.email.narrate-eligibility": "Yn holi Tŷ’r Cwmnïau am gwmni {number}...",
   "ch.email.new-address-hint": "Daw’r newid i rym pan fydd Tŷ’r Cwmnïau yn ei gofrestru.",
   "ch.email.new-address-label": "Cyfeiriad e-bost cofrestredig newydd",
   "ch.email.no-address-yet":
@@ -2494,7 +2505,7 @@ window.WELSH_TEXT = {
   "ch.email.refused-statement": "nid yw Tŷ’r Cwmnïau yn derbyn y datganiad. Dechreuwch ffeilio newydd a’i gadarnhau eto.",
   "ch.email.statement-field": "Y datganiad cyfeiriad e-bost priodol",
   "ch.email.statement-hint":
-    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni.",
+    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Byddai disgwyl i negeseuon e-bost y mae Tŷ’r Cwmnïau yn eu hanfon i’r cyfeiriad ddod i sylw person sy’n gweithredu ar ran y cwmni.",
   "ch.email.status-blocks": "Mae statws y cwmni hwn yn atal newid i’r cyfeiriad e-bost cofrestredig.",
   "ch.email.type-not-covered": "Nid yw’r ffeilio hwn yn cynnwys y math hwn o gwmni.",
   "ch.failure-company-kind":
@@ -2830,7 +2841,7 @@ window.WELSH_TEXT = {
   "ch.office.refused-postcode": "nid yw Tŷ’r Cwmnïau yn derbyn {postcode} fel cod post. Gwiriwch ef, yna dechreuwch ffeilio newydd.",
   "ch.office.statement-field": "Y datganiad cyfeiriad priodol",
   "ch.office.statement-hint":
-    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Rhaid i bost a ddanfonir i’r cyfeiriad gyrraedd rhywun sy’n gweithredu ar ran y cwmni, a rhaid bod modd cofnodi ei ddanfon.",
+    "Rhaid i’r hysbysiad o’r newid gynnwys y datganiad hwn. Byddai disgwyl i bost a ddanfonir i’r cyfeiriad ddod i sylw person sy’n gweithredu ar ran y cwmni, a gellir cofnodi ei ddanfon drwy gydnabyddiaeth.",
   "ch.prior.column-source": "Ffigurau’r llynedd: o’r cyfrifon a ffeiliwyd yn Nhŷ’r Cwmnïau ar gyfer y flwyddyn hyd at {date}.",
   "ch.prior.filing-history": "hanes ffeilio’r cwmni",
   "ch.prior.last-were-micro": "Cyfrifon micro-endid oedd cyfrifon diwethaf y cwmni: ffeiliwch rai eleni ar",
@@ -3511,13 +3522,13 @@ window.WELSH_TEXT = {
   "ch.tax-difference.column-figure": "Ffigur",
   "ch.tax-difference.column-form": "Y ffurflen hon",
   "ch.tax-difference.column-reason": "Pam",
-  "ch.tax-difference.column-spreadsheet": "Taenlen",
+  "ch.tax-difference.column-spreadsheet": "Rheolau’r daenlen",
   "ch.tax-difference.corporation-tax": "Treth Gorfforaeth",
   "ch.tax-difference.deferred-tax": "Darpariaeth treth ohiriedig",
   "ch.tax-difference.donations": "Rhoddion i elusen a ychwanegwyd yn ôl",
   "ch.tax-difference.heading": "Lle nad yw’r Dreth Gorfforaeth yr un fath ag yn y daenlen",
   "ch.tax-difference.intro":
-    "Mae’r ffurflen yn defnyddio cyfrifiad treth Submit. Mae taenlen Company yn rhoi swm arall ar gyfer pob ffigur isod. Yna mae ffigur ar gyfer CThEF neu Dŷ’r Cwmnïau yn cael ei dalgrynnu i bunnoedd cyfan lle maent yn gofyn am hynny.",
+    "Mae’r ffurflen yn defnyddio cyfrifiad treth Submit. Mae rheolau taenlen Company yn rhoi swm arall ar gyfer pob ffigur isod, o’r un cofnodion. Yna mae ffigur ar gyfer CThEF neu Dŷ’r Cwmnïau yn cael ei dalgrynnu i bunnoedd cyfan lle maent yn gofyn am hynny.",
   "ch.tax-difference.list": "{first}, {last}",
   "ch.tax-difference.loss-against-profits": "Colled fasnachu a osodwyd yn erbyn elw arall",
   "ch.tax-difference.loss-on-assets-sold": "Colled neu elw ar asedau a werthwyd",
@@ -4509,15 +4520,16 @@ window.WELSH_TEXT = {
   "itsa-income.untaxed": "Llog a dalwyd heb dynnu treth",
   "itsa-income.year-heading": "Incwm arall ar gyfer {year}",
   "itsa-losses.apply-first-note":
-    "Pa hawliad y mae CThEF yn ei gymhwyso gyntaf pan osodir colled eleni yn erbyn incwm arall eleni ac incwm arall blwyddyn gynharach.",
-  "itsa-losses.brought-forward-note": "Colledion o flynyddoedd cynharach a osodir yn erbyn elw eleni.",
+    "Pa hawliad y mae CThEF yn ei gymhwyso gyntaf pan osodir colled eleni yn erbyn incwm eleni ac incwm y flwyddyn flaenorol.",
+  "itsa-losses.brought-forward-note": "Colledion o flynyddoedd cynharach rydych yn eu defnyddio eleni. Maent yn dod oddi ar elw eleni.",
   "itsa-losses.claim-back": "ei chario’n ôl i flwyddyn gynharach",
   "itsa-losses.claim-forward": "cario’r golled ymlaen",
   "itsa-losses.claim-sideways": "ei gwrthbwyso i’r ochr yn erbyn incwm arall y flwyddyn hon",
   "itsa-losses.claim-summary": "Bydd y cadw hwn yn {claims}.",
   "itsa-losses.current-year-general-income-note": "Colled fasnachu eleni wedi’i gosod yn erbyn eich incwm arall eleni.",
   "itsa-losses.current-year-losses-note": "Colled fasnachu eleni wedi’i chario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.",
-  "itsa-losses.early-year-losses-note": "Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn incwm arall blynyddoedd cynharach.",
+  "itsa-losses.early-year-losses-note":
+    "Colled ym mhedair blynedd dreth gyntaf y fasnach, wedi’i gosod yn erbyn eich incwm yn y tair blynedd dreth cyn y golled, gan ddechrau gyda’r flwyddyn gynharaf.",
   "itsa-losses.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
   "itsa-losses.failure-not-sent": "Nid yw CThEF wedi cael y colledion a’r hawliadau.",
   "itsa-losses.load-failed": "Methwyd â llwytho’r colledion a’r hawliadau: {reason}",
@@ -4526,9 +4538,17 @@ window.WELSH_TEXT = {
   "itsa-losses.no-claim": "Nid oes hawliad wedi’i nodi eto.",
   "itsa-losses.none-held": "Nid oes gan CThEF golledion na hawliadau ar ffeil eto ar gyfer y busnes hwn a’r flwyddyn dreth hon.",
   "itsa-losses.previous-year-general-income-note":
-    "Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn incwm arall blwyddyn gynharach.",
+    "Colled fasnachu eleni wedi’i chario’n ôl, i’w gosod yn erbyn eich incwm yn y flwyddyn dreth cyn hon.",
   "itsa-losses.previous-years-losses-note":
-    "Colledion masnachu o flynyddoedd cynharach wedi’u cario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.",
+    "Colledion masnachu o flynyddoedd cynharach nad ydych wedi’u defnyddio eto. Maent yn dal i gael eu cario ymlaen, i’w gosod yn erbyn elw’r un fasnach yn y dyfodol.",
+  "itsa-losses.property-brought-forward-note":
+    "Colledion rhent o flynyddoedd cynharach rydych yn eu defnyddio eleni. Maent yn dod oddi ar elw eleni yr un busnes eiddo.",
+  "itsa-losses.property-current-year-general-income-note":
+    "Y rhan o golled rhent eleni sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol, wedi’i gosod yn erbyn eich incwm arall eleni.",
+  "itsa-losses.property-current-year-losses-note":
+    "Colled rhent eleni wedi’i chario ymlaen, i’w gosod yn erbyn elw diweddarach yr un busnes eiddo.",
+  "itsa-losses.property-previous-years-losses-note":
+    "Colledion rhent o flynyddoedd cynharach nad ydych wedi’u defnyddio eto. Maent yn dal i gael eu cario ymlaen, i’w gosod yn erbyn elw diweddarach yr un busnes eiddo.",
   "itsa-losses.save-failed": "Methwyd â chadw’r colledion a’r hawliadau: {reason}",
   "itsa-losses.terminal-losses-note":
     "Colled fasnachu eleni wedi’i chario’n ôl yn erbyn elw’r tair blynedd cynt, gan ddechrau gyda’r flwyddyn ddiweddaraf.",
@@ -4658,18 +4678,19 @@ window.WELSH_TEXT = {
   "itsa-reliefs.service-save-state-benefit-amounts": "Methwyd â chadw symiau budd-dal y wladwriaeth.",
   "itsa-se-amend.current-total-none": "Nid oes gan CThEF gyfanswm ar ffeil eto ar gyfer y flwyddyn dreth hon.",
   "itsa-tla.capital-gains-tax-note":
-    "Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.",
+    "Y gostyngiad yn y Dreth Enillion Cyfalaf o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.check-deletes":
     "Mae gan CThEF ostyngiad drwy gario’n ôl ar gyfer y flwyddyn dreth hon. Pan fyddwch yn ffeilio, bydd CThEF yn ei ddileu, ac ni fydd gan y flwyddyn yr un.",
   "itsa-tla.class4-note":
-    "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.",
+    "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
+  "itsa-tla.earlier-year": "Blwyddyn dreth {year}.",
   "itsa-tla.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
   "itsa-tla.failure-figure-not-calculated": "Nid yw CThEF wedi cyfrifo ffigur y flwyddyn honno.",
   "itsa-tla.failure-not-deleted": "Mae’r addasiadau i’r rhwymedigaeth dreth gan CThEF o hyd.",
   "itsa-tla.failure-not-sent": "Nid yw CThEF wedi cael yr addasiadau i’r rhwymedigaeth dreth.",
   "itsa-tla.figure-failed": "Nid oedd modd adalw cyfrifiad CThEF ar gyfer y flwyddyn honno.",
   "itsa-tla.income-tax-note":
-    "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu o gyfanswm eleni.",
+    "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.load-failed": "Methwyd â llwytho’r addasiadau i’r rhwymedigaeth dreth: {reason}",
   "itsa-tla.loading": "Wrthi’n llwytho’r addasiadau i’r rhwymedigaeth dreth...",
   "itsa-tla.narrate-asking-figure": "Wrthi’n gofyn i CThEF am gyfrifiad y flwyddyn honno...",
@@ -4711,6 +4732,8 @@ window.WELSH_TEXT = {
   "itsa.books-answer-question": "Atebwch y cwestiwn am {file} a bydd y ffigurau’n cael eu llenwi. Ni lenwyd dim eto.",
   "itsa.books-choose-period":
     "Rhowch ddyddiad gorffen y cyfnod ac mae’r ffigurau’n llenwi o {file}. Mae cyfnodau’r cofnodion hyn yn dod i ben ar {ends}.",
+  "itsa.books-early-april":
+    "Mae’ch cofnodion yn dechrau ar {start}, felly mae’r ffigurau hefyd yn cynnwys eich cofnodion dyddiedig {first} hyd at {last}. Ar gyfer cyfrifon hyd at 31 Mawrth, mae’r diwrnodau hynny yn rhan o’r flwyddyn dreth hon. Mae CThEF yn dweud wrthych am ddefnyddio cyfnodau diweddaru calendr ar gyfer cyfrifon o’r fath: maent yn dod i ben ar 30 Mehefin, 30 Medi, 31 Rhagfyr a 31 Mawrth.",
   "itsa.books-filled-adjustments": "Llenwyd {figures} o gofnodion dyddlyfr {year} yn {file}. Gwiriwch nhw, yna cyflwynwch.",
   "itsa.books-filled-annual": "Llenwyd {figures} o {file} ar gyfer {year}.",
   "itsa.books-filled-period": "Llenwyd {figures} o {file} ar gyfer y cyfnod {start} hyd at {end}. Gwiriwch nhw, yna cyflwynwch.",
@@ -4728,8 +4751,10 @@ window.WELSH_TEXT = {
   "itsa.business": "Busnes",
   "itsa.business-id": "ID y busnes",
   "itsa.business-type": "Math o fusnes",
+  "itsa.calc-type-amended": "Ffurflen Dreth ddiwygiedig",
   "itsa.calc-type-in-year": "Amcangyfrif yn ystod y flwyddyn",
   "itsa.calc-type-intent": "Bwriad i gwblhau",
+  "itsa.calc-type-intent-to-amend": "Bwriad i ddiwygio",
   "itsa.calculated-by-hmrc": "Cyfrifwyd gan CThEF",
   "itsa.calculating": "Wrthi’n cyfrifo...",
   "itsa.calculation-failed": "Methwyd â chyfrifo.",
@@ -4806,6 +4831,7 @@ window.WELSH_TEXT = {
     "Rwy’n datgan bod yr wybodaeth a’r Ffurflen Dreth a gyflwynwyd gennyf (o’u hystyried gyda’i gilydd) yn gywir ac yn gyflawn hyd eithaf fy ngwybodaeth. Deallaf y gallai fod yn rhaid i mi dalu cosbau ariannol a chael fy erlyn os rhoddaf wybodaeth anwir.",
   "itsa.definition-annual-payments-relief-claimed": "Gwerth y taliadau blynyddol a wnaed.",
   "itsa.definition-annual-payments-tax-rate": "Y gyfradd dreth a ddefnyddiwyd yn y cyfrifiad.",
+  "itsa.definition-annuity-tax": "Cyfanswm y dreth a godwyd ar daliadau blwydd-dal.",
   "itsa.definition-blind-person-s-allowance": "Mae Lwfans Person Dall yn swm ychwanegol o lwfans di-dreth.",
   "itsa.definition-capital-gains-tax-losses-set-against": "Colledion Treth Enillion Cyfalaf a wrthbwyswyd yn erbyn incwm cyffredinol.",
   "itsa.definition-cost-of-goods":
@@ -4818,6 +4844,10 @@ window.WELSH_TEXT = {
   "itsa.definition-gifts-of-investments-and-property-to": "Rhoddion o fuddsoddiadau neu eiddo a wnaed i elusen.",
   "itsa.definition-gross-annuity-payments": "Gwerth gros y taliadau blwydd-dal a wnaed.",
   "itsa.definition-income-tax": "Cyfanswm y Dreth Incwm sy’n ddyledus.",
+  "itsa.definition-income-tax-after-gift-aid": "Treth incwm sy’n ddyledus ar ôl rhodd cymorth.",
+  "itsa.definition-income-tax-after-reductions": "Treth incwm sy’n ddyledus ar ôl gostyngiadau treth.",
+  "itsa.definition-income-tax-after-reliefs": "Treth incwm sy’n ddyledus ar ôl rhyddhadau.",
+  "itsa.definition-income-tax-charged": "Cyfanswm y dreth incwm a godwyd.",
   "itsa.definition-losses-set-against-general-income": "Colledion a wrthbwyswyd yn erbyn incwm cyffredinol.",
   "itsa.definition-marriage-allowance-transferred-out":
     "Mae’r Lwfans Priodasol yn eich galluogi i drosglwyddo £1,260 o’ch Lwfans Personol i’ch gŵr, gwraig neu bartner sifil.",
@@ -4838,6 +4868,8 @@ window.WELSH_TEXT = {
   "itsa.definition-qualifying-loan-interest": "Taliadau llog cymwys ar fenthyciad a wnaed.",
   "itsa.definition-reduced-personal-allowance": "Y swm y gostyngwyd y Lwfans Personol iddo.",
   "itsa.definition-retirement-annuity-payments": "Gwerth y taliadau blwydd-dal ymddeol.",
+  "itsa.definition-royalty-tax": "Cyfanswm y dreth a godwyd ar daliadau breindal.",
+  "itsa.definition-student-loans": "Cyfanswm yr ad-daliadau benthyciadau myfyrwyr.",
   "itsa.definition-tax-already-deducted": "Cyfanswm y dreth a ddidynnwyd.",
   "itsa.definition-total-additions": "Cyfanswm yr ychwanegiadau at elw net (neu’r didyniadau o golled net).",
   "itsa.definition-total-deductions": "Cyfanswm y didyniadau o golled net (neu’r ychwanegiadau at elw net).",
@@ -4863,6 +4895,18 @@ window.WELSH_TEXT = {
   "itsa.expense-basis-itemised": "Rhestru’r treuliau",
   "itsa.expense-basis-total": "Un cyfanswm ar gyfer yr holl dreuliau",
   "itsa.expenses": "Treuliau",
+  "itsa.explain-amended":
+    "Dyma’r dreth ar gyfer y flwyddyn ar eich Ffurflen Dreth ddiwygiedig, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. {due}",
+  "itsa.explain-declared-total":
+    "Dyma’r dreth ar gyfer y flwyddyn ar y Ffurflen Dreth a ddatganwyd gennych, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. {due}",
+  "itsa.explain-in-year":
+    "Dyma ragolwg o’ch Treth Incwm a’ch Yswiriant Gwladol ar gyfer y flwyddyn dreth. Does dim i’w dalu ar ei sail nawr. Nid yw’n cynnwys incwm nad yw CThEF wedi cael gwybod amdano eto.",
+  "itsa.explain-intent-to-amend":
+    "Dyma’r hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth gyfan gyda’ch newidiadau. Mae’r Ffurflen Dreth sydd eisoes gan CThEF yn sefyll nes i chi eu cadarnhau.",
+  "itsa.explain-intent-to-finalise":
+    "Dyma’r hyn y mae CThEF yn ei gyfrifo ar gyfer y flwyddyn dreth gyfan, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. Does dim i’w dalu ar ei sail nes i chi anfon eich datganiad terfynol.",
+  "itsa.explain-unnamed":
+    "Dyma gyfanswm a gyfrifodd CThEF ar gyfer y flwyddyn dreth, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. Mae’ch cyfrif ar-lein gyda CThEF yn dangos yr hyn sydd arnoch.",
   "itsa.failed": "Wedi methu: {reason}",
   "itsa.failure-answers-choices": "Mae eich dewisiadau yn dal yn y ffurflen.",
   "itsa.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
@@ -4884,6 +4928,7 @@ window.WELSH_TEXT = {
   "itsa.field-annual-investment-allowance": "Lwfans Buddsoddi Blynyddol",
   "itsa.field-annual-payments-relief-claimed": "Rhyddhad a hawliwyd ar daliadau blynyddol",
   "itsa.field-annual-payments-tax-rate": "Cyfradd dreth taliadau blynyddol",
+  "itsa.field-annuity-tax": "Treth ar daliadau blwydd-dal",
   "itsa.field-applies-first": "Yn berthnasol yn gyntaf",
   "itsa.field-balancing-charge": "Tâl mantoli",
   "itsa.field-balancing-charge-business-premises-renovation-allowance": "Tâl mantoli (lwfans adnewyddu safleoedd busnes)",
@@ -4928,6 +4973,10 @@ window.WELSH_TEXT = {
   "itsa.field-gross-annuity-payments": "Taliadau blwydd-dal gros",
   "itsa.field-included-non-taxable-profits": "Elw nad yw’n drethadwy a gynhwyswyd",
   "itsa.field-income-tax": "Treth Incwm",
+  "itsa.field-income-tax-after-gift-aid": "Treth Incwm ar ôl Rhodd Cymorth",
+  "itsa.field-income-tax-after-reductions": "Treth Incwm ar ôl gostyngiadau treth",
+  "itsa.field-income-tax-after-reliefs": "Treth Incwm ar ôl rhyddhadau",
+  "itsa.field-income-tax-charged": "Treth Incwm a godwyd",
   "itsa.field-income-tax-decreased": "Gostyngiad yn y Dreth Incwm",
   "itsa.field-interest-on-bank-and-other-loans": "Llog ar fenthyciadau o’r banc a benthyciadau eraill",
   "itsa.field-irrecoverable-debts-written-off": "Dyledion na ellir eu hadfer a ddilëwyd",
@@ -4979,10 +5028,12 @@ window.WELSH_TEXT = {
   "itsa.field-residential-property-finance-costs": "Costau ariannol eiddo preswyl",
   "itsa.field-retirement-annuity-payments": "Taliadau blwydd-dal ymddeol",
   "itsa.field-reverse-premiums": "Premiymau gwrthdro",
+  "itsa.field-royalty-tax": "Treth ar daliadau breindal",
   "itsa.field-set-against-this-year-s-other": "Wedi’i gwrthbwyso yn erbyn incwm arall y flwyddyn hon",
   "itsa.field-source-sa103f": "nodiadau SA103F",
   "itsa.field-source-se-package": "Llyfr gwaith pecyn Hunangyflogedig.",
   "itsa.field-structures-and-buildings-allowance": "Lwfans Strwythurau ac Adeiladau",
+  "itsa.field-student-loans": "Ad-daliadau benthyciad myfyriwr",
   "itsa.field-tax-already-deducted": "Treth a ddidynnwyd eisoes",
   "itsa.field-tax-deducted": "Treth a ddidynnwyd o’ch incwm",
   "itsa.field-taxable-profit": "Elw trethadwy",
@@ -5128,7 +5179,6 @@ window.WELSH_TEXT = {
   "itsa.link-obligations": "Gweld eich rhwymedigaethau",
   "itsa.link-other-periods": "Gweld y crynodebau eraill o gyfnodau",
   "itsa.list-period-summaries": "Rhestru crynodebau o gyfnodau",
-  "itsa.losses": "Colledion",
   "itsa.money-example": "Er enghraifft, £600 neu £193.54",
   "itsa.narrate-requesting-summary": "Wrthi’n gofyn i CThEF am y crynodeb diwedd blwyddyn...",
   "itsa.narrate-sending-adjustment": "Wrthi’n anfon yr addasiad at CThEF...",
@@ -5140,6 +5190,16 @@ window.WELSH_TEXT = {
   "itsa.no-receipt-adjustment":
     "Nid oes derbynneb ar gyfer addasiad. Mae CThEF yn cymryd un addasiad i grynodeb ac yn gwrthod ail un, felly gallwch ei anfon eto.",
   "itsa.no-receipt-request": "Nid yw’r cais hwn yn ffeilio dim, felly gallwch ei wneud eto.",
+  "itsa.note-amended": "Dyma gyfrifiad eich Ffurflen Dreth ddiwygiedig, sydd gan CThEF. {due}",
+  "itsa.note-declared": "Dyma gyfrifiad y Ffurflen Dreth a ddatganwyd gennych, sydd gan CThEF. {due}",
+  "itsa.note-in-year":
+    "Dyma amcangyfrif CThEF o’r hyn a anfonwyd hyd yn hyn. Nid oes angen i chi dalu unrhyw dreth ar ei sail nawr, ac mae’n newid pan anfonir rhagor.",
+  "itsa.note-intent-to-amend":
+    "Dyma’r cyfrifiad yr ydych yn ei gadarnhau er mwyn newid Ffurflen Dreth sydd eisoes gan CThEF. Does dim rhagor i’w dalu ar ei sail nes i chi gadarnhau’r newid.",
+  "itsa.note-intent-to-finalise":
+    "Dyma’r cyfrifiad yr ydych yn ei gadarnhau yn eich datganiad terfynol. Does dim i’w dalu ar ei sail nes i chi anfon y datganiad, ac mae’n newid pan anfonir rhagor.",
+  "itsa.note-unnamed":
+    "Nid yw CThEF yn dweud yma ai amcangyfrif ynteu ffigur terfynol yw’r cyfrifiad hwn, felly peidiwch â thalu ar ei sail. Mae’ch cyfrif ar-lein gyda CThEF yn dangos yr hyn sydd arnoch.",
   "itsa.nothing-filled": "Ni lenwyd dim.",
   "itsa.nothing-imported": "Ni fewnforiwyd dim.",
   "itsa.open-obligations-warning":
@@ -5191,16 +5251,21 @@ window.WELSH_TEXT = {
   "itsa.record-adjustments-copy": "Eich copi o’r addasiadau i’r rhwymedigaeth dreth",
   "itsa.record-adjustments-copy-year": "Eich copi o’r addasiadau i’r rhwymedigaeth dreth ar gyfer {year}",
   "itsa.record-allowances": "Lwfansau a didyniadau",
+  "itsa.record-amendment-confirmed": "Cyfrifwyd gan CThEF ar eich Ffurflen Dreth ddiwygiedig",
   "itsa.record-annual-copy": "Eich copi o’r cyflwyniad blynyddol {kind}",
   "itsa.record-annual-copy-year": "Eich copi o’r cyflwyniad blynyddol {kind} ar gyfer {year}",
   "itsa.record-annual-name": "{kind}: cyflwyniad blynyddol",
   "itsa.record-based-on": "Yn seiliedig ar y cyfrifiad a wnaeth CThEF ar {date}",
   "itsa.record-business-id": "ID y busnes {id}",
   "itsa.record-calculated-on": "Cyfrifwyd gan CThEF ar {date}",
+  "itsa.record-calculated-on-declaration": "Cyfrifwyd gan CThEF ar eich datganiad terfynol",
+  "itsa.record-calculated-total": "Cyfanswm CThEF",
   "itsa.record-calculation-copy": "Eich copi o’r cyfrifiad Treth Incwm",
   "itsa.record-calculation-copy-year": "Eich copi o’r cyfrifiad Treth Incwm ar gyfer {year}",
   "itsa.record-carry-back-decrease": "Gostyngiad drwy gario’n ôl",
   "itsa.record-carry-back-deleted": "Mae CThEF wedi dileu’r gostyngiad drwy gario’n ôl a oedd ganddo ar gyfer y flwyddyn hon.",
+  "itsa.record-change-not-confirmed": "Cyfrifwyd gan CThEF, newid heb ei gadarnhau eto",
+  "itsa.record-changed-total-to-confirm": "Y cyfanswm newydd i’w gadarnhau",
   "itsa.record-claim-n": "Hawliad {n}",
   "itsa.record-correlation-id": "ID cydberthynas CThEF {id}",
   "itsa.record-declaration-copy": "Eich copi o’r datganiad terfynol",
@@ -5212,6 +5277,7 @@ window.WELSH_TEXT = {
   "itsa.record-entry-income": "{name}: incwm",
   "itsa.record-entry-n": "Cofnod {n}",
   "itsa.record-estimate": "Amcangyfrif a gyfrifwyd gan CThEF",
+  "itsa.record-estimate-so-far": "Amcangyfrif CThEF hyd yn hyn",
   "itsa.record-explain-adjustments":
     "Dyma’r addasiadau i elw’r flwyddyn a anfonwyd gennych. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-adjustments-and-allowances": "Dyma’r addasiadau a’r lwfansau a anfonwyd gennych.",
@@ -5220,11 +5286,11 @@ window.WELSH_TEXT = {
   "itsa.record-explain-allowances-claimed":
     "Dyma’r lwfansau a hawliwyd gennych ar gyfer y flwyddyn. Mae CThEF yn derbyn y lwfans incwm masnachu neu’r lwfans incwm o eiddo, neu’r lwfansau wedi’u rhestru, ond nid y ddau.",
   "itsa.record-explain-breakdown":
-    "Mae Treth Incwm ac Yswiriant Gwladol yn cael eu dangos ar eu llinellau eu hunain. Treth a ddidynnwyd eisoes yw treth yr ydych chi neu eraill eisoes wedi’i thalu ar yr incwm hwn.",
+    "Treth a ddidynnwyd eisoes yw treth yr ydych chi neu eraill eisoes wedi’i thalu ar yr incwm hwn, felly mae’n cael ei thynnu o’r cyfanswm.",
   "itsa.record-explain-businesses":
     "Mae un tabl ar gyfer pob busnes a gyfrifodd CThEF. Mae colled a ddygwyd ymlaen yn dangos lle defnyddiodd CThEF golled o flwyddyn gynharach yn erbyn elw’r flwyddyn hon.",
   "itsa.record-explain-carry-back":
-    "Dyma’r symiau y mae’ch hawliad i gario’n ôl yn gostwng y dreth sy’n ddyledus ar gyfer y flwyddyn gynharach hon. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
+    "Dyma’r symiau y mae’ch hawliad i gario’n ôl yn eu harbed. Cânt eu cyfrifo o dreth blwyddyn gynharach, ac mae CThEF yn eu tynnu oddi ar eich treth ar gyfer y flwyddyn hon, sef blwyddyn y golled. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-carry-back-deleted":
     "Nid yw’ch hawliad i gario’n ôl yn arbed dim ar gyfer y flwyddyn hon, felly nid oes gan CThEF ostyngiad ar ei chyfer.",
   "itsa.record-explain-claims":
@@ -5232,7 +5298,7 @@ window.WELSH_TEXT = {
   "itsa.record-explain-confirmation":
     "Gwnaethoch dicio’r datganiad hwn cyn i chi anfon y datganiad. Mae CThEF yn cadw’ch Ffurflen Dreth Hunanasesiad ar gyfer y flwyddyn fel y’i cyflwynwyd.",
   "itsa.record-explain-declared":
-    "Dyma’r cyfanswm a gadarnhawyd gennych. Mae’n dod o’r cyfrifiad a wnaeth CThEF, a enwir gan ID y cyfrifiad uchod.",
+    "Dyma’r cyfanswm a gadarnhawyd gennych, o’r cyfrifiad a wnaeth CThEF, a enwir gan ID y cyfrifiad uchod. {due}",
   "itsa.record-explain-expenses":
     "Dyma’r treuliau y mae CThEF yn eu cadw ar gyfer y cyfnod. Mae CThEF yn cadw naill ai un cyfanswm neu’r costau wedi’u rhestru.",
   "itsa.record-explain-foreign-adjustments":
@@ -5247,15 +5313,17 @@ window.WELSH_TEXT = {
     "Dyma’r incwm y mae CThEF yn ei gadw ar gyfer y cyfnod. Mae llinell doriad yn golygu nad yw CThEF yn cadw ffigur. Mae blwyddyn gronnus yn dangos y cyfanswm cyfredol o ddechrau’r flwyddyn dreth.",
   "itsa.record-explain-income-and-expenses": "Dyma’r incwm a’r treuliau y mae CThEF yn eu cadw ar gyfer y cyfnod.",
   "itsa.record-explain-losses":
-    "Dyma’r colledion y gwnaethoch roi gwybod i CThEF amdanynt ar gyfer y flwyddyn. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
+    "Dyma golledion y blynyddoedd cynharach y gwnaethoch roi gwybod i CThEF eich bod wedi’u defnyddio eleni. Ni anfonwyd ffigur a adawyd gennych ar 0, felly nid yw’n ymddangos.",
   "itsa.record-explain-other-details":
     "Nid yw’r manylion hyn yn newid y symiau. Mae CThEF yn eu defnyddio i roi’r rheolau cywir ar waith ar gyfer y flwyddyn.",
+  "itsa.record-explain-property-claims":
+    "Dyma’r hawliadau a wnaed gennych ar gyfer y flwyddyn. Mae colled eiddo’n cael ei chario ymlaen yn erbyn elw diweddarach yr un busnes eiddo. Dim ond y rhan sy’n deillio o lwfansau cyfalaf neu dreuliau amaethyddol y gellir ei gosod yn erbyn incwm arall.",
   "itsa.record-explain-sent":
     "Dyma’r ffigurau a anfonwyd gennych ac a dderbyniwyd gan CThEF. O flwyddyn dreth 2025-26 ymlaen, pob ffigur yw’r cyfanswm o ddechrau’r flwyddyn dreth.",
-  "itsa.record-explain-total":
-    "Dyma’r swm y mae CThEF yn cyfrifo sydd arnoch ar gyfer y flwyddyn dreth, sef Treth Incwm ac Yswiriant Gwladol gyda’i gilydd. Mae’n newid pan fyddwch yn anfon rhagor o ffigurau i CThEF.",
   "itsa.record-held-by-hmrc": "Wedi’i gadw gan CThEF",
   "itsa.record-how-made-up": "Sut mae’r cyfanswm wedi’i gyfrifo",
+  "itsa.record-lines-differ":
+    "Cyfanswm y llinellau hyn yw {lines} a chyfanswm CThEF yw {total}. Nid yw cyfrifiad CThEF yn rhoi llinell ar gyfer y gwahaniaeth o {difference}.",
   "itsa.record-losses-copy": "Eich copi o’r colledion a’r hawliadau {kind}",
   "itsa.record-losses-copy-year": "Eich copi o’r colledion a’r hawliadau {kind} ar gyfer {year}",
   "itsa.record-losses-name": "{kind}: colledion a hawliadau",
@@ -5271,7 +5339,8 @@ window.WELSH_TEXT = {
   "itsa.record-no-expenses-for": "Nid yw CThEF yn cadw unrhyw dreuliau ar gyfer {name}.",
   "itsa.record-no-figures": "Nid yw CThEF yn cadw unrhyw ffigurau ar gyfer y cyfnod hwn.",
   "itsa.record-no-income-for": "Nid yw CThEF yn cadw unrhyw incwm ar gyfer {name}.",
-  "itsa.record-no-losses": "Ni wnaethoch anfon unrhyw golledion ar gyfer y flwyddyn hon.",
+  "itsa.record-no-income-tax": "Nid yw cyfrifiad CThEF yn rhoi swm y Dreth Incwm.",
+  "itsa.record-no-losses": "Ni wnaethoch anfon unrhyw golledion a ddygwyd ymlaen ar gyfer y flwyddyn hon.",
   "itsa.record-no-other-details": "Ni wnaethoch anfon unrhyw fanylion eraill ar gyfer y flwyddyn hon.",
   "itsa.record-not-given": "Ni roddwyd gan CThEF",
   "itsa.record-not-recorded": "Heb ei gofnodi",
@@ -5287,6 +5356,7 @@ window.WELSH_TEXT = {
   "itsa.record-sent-no-income": "Ni wnaethoch anfon unrhyw incwm ar gyfer y cyfnod hwn.",
   "itsa.record-tax-and-nics": "Treth Incwm ac Yswiriant Gwladol",
   "itsa.record-tax-year": "Blwyddyn dreth {year}",
+  "itsa.record-total-to-confirm": "Y cyfanswm i’w gadarnhau",
   "itsa.record-update-copy": "Eich copi o’r diweddariad {kind}",
   "itsa.record-update-copy-period": "Eich copi o’r diweddariad {kind} ar gyfer {period}",
   "itsa.record-what-is-due": "Beth sy’n ddyledus",
@@ -5426,6 +5496,8 @@ window.WELSH_TEXT = {
   "itsa.token-expired-reauth": "Mae’r tocyn mynediad wedi dod i ben. Dilyswch eto.",
   "itsa.token-expired-retry": "Mae’r tocyn mynediad wedi dod i ben. Rhowch gynnig arall arni.",
   "itsa.total-due": "Cyfanswm y Dreth Incwm a’r Yswiriant Gwladol sy’n ddyledus",
+  "itsa.total-estimated": "Amcangyfrif o’r Dreth Incwm a’r Yswiriant Gwladol",
+  "itsa.total-to-declare": "Cyfanswm y Dreth Incwm a’r Yswiriant Gwladol",
   "itsa.trading-name": "Enw masnachu",
   "itsa.turnover-ytd": "Trosiant (y flwyddyn hyd yma)",
   "itsa.uk-a-claim": "Hawliad: teipiwch ef yma.",
@@ -5506,6 +5578,8 @@ window.WELSH_TEXT = {
   "itsa.uk-typed-again":
     "Mae CThEF yn cadw diweddariad olaf y flwyddyn dreth yn unig. Teipiwch y ddau ffigur isod ym mhob diweddariad, neu bydd CThEF yn eu colli.",
   "itsa.use-this-period": "Defnyddio’r cyfnod hwn",
+  "itsa.when-tax-is-due":
+    "Mae’r dreth ar gyfer blwyddyn yn ddyledus erbyn 31 Ionawr ar ôl iddi ddod i ben, ac mae taliadau yr ydych eisoes wedi’u gwneud yn cyfrif tuag ati.",
   "itsa.year-end-request-failed": "Methwyd â gofyn am y crynodeb diwedd blwyddyn: {reason}",
   "itsa.year-end-retrieving": "Wrthi’n adalw’r crynodeb diwedd blwyddyn...",
   "itsa.year-end-summary": "Crynodeb diwedd blwyddyn",
@@ -6483,11 +6557,13 @@ window.WELSH_TEXT = {
   "widget.books-company-not-this": "Nid yw {file} ar gyfer y cwmni ar y ffurflen hon. Ni lenwyd dim.",
   "widget.books-company-package": "Yn y zip pecyn",
   "widget.books-company-question": "Nid yw {file} yn rhoi rhif cwmni. Ai ar gyfer y cwmni ar y ffurflen hon y mae?",
+  "widget.books-company-records":
+    "Cofnodion cwmni sydd yn {file}. Mae’r ffurflen hon yn cymryd pecyn Self Employed, Basic Sole Trader neu Taxi Driver, neu lyfr DIYA-GL o un ohonynt. Dim wedi’i lenwi.",
   "widget.books-company-spreadsheet": "Yn y daenlen",
   "widget.books-company-unnamed": "Dim enw cwmni",
   "widget.books-company-yes": "Ie, llenwch y ffurflen",
   "widget.books-could-not-fill": "Methu llenwi o {file}: {reason}.",
-  "widget.books-could-not-import": "Methu mewnforio {file}: {reason}.",
+  "widget.books-could-not-import": "Methu mewnforio {file}. {reason}. Dim wedi’i lenwi.",
   "widget.books-count-field-one": "1 maes",
   "widget.books-count-fields": "{count} maes",
   "widget.books-count-figure-one": "1 ffigur",
@@ -6742,6 +6818,105 @@ window.WELSH_TEXT = {
   "widget.working": "Wrthi’n gweithio",
   "widget.write-to-support": "Ysgrifennwch at y tîm cymorth",
   "widget.yes": "Ie",
+  "workbook.account-direct-costs": "costau uniongyrchol eraill",
+  "workbook.account-first-sales": "y math cyntaf o werthiant",
+  "workbook.account-other-expenses": "treuliau eraill",
+  "workbook.amount-with-vat": "{amount} gan gynnwys TAW",
+  "workbook.check":
+    "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ffeilio.",
+  "workbook.check-book":
+    "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.",
+  "workbook.corporation-tax": "Treth Gorfforaeth o {amount}",
+  "workbook.cost-of-sales": "cost gwerthiannau o {amount}",
+  "workbook.counted":
+    "Mae {count} o resi yn cyfrif mewn cyfrif cyffredinol, oherwydd bod y llythyren ar goll neu’n anhysbys. Cywirwch y llythrennau yn eich taenlen a llwythwch hi eto:",
+  "workbook.counted-one":
+    "Mae 1 rhes yn cyfrif mewn cyfrif cyffredinol, oherwydd bod ei llythyren ar goll neu’n anhysbys. Cywirwch y llythyren yn eich taenlen a llwythwch hi eto:",
+  "workbook.differs": "Nid yw’r cyfrifon yn eich gweithlyfr yr un fath â’r ffigurau y mae ei gofnodion yn eu rhoi:",
+  "workbook.differs-by-row":
+    "Mae’r rhes honno yn y cyfrifon yn eich gweithlyfr, felly maent yn wahanol i’r ffigurau yr ydym ni’n eu cyfrifo:",
+  "workbook.differs-by-rows":
+    "Mae’r rhesi hynny yn y cyfrifon yn eich gweithlyfr, felly maent yn wahanol i’r ffigurau yr ydym ni’n eu cyfrifo:",
+  "workbook.error-advice":
+    "Ar gyfer gwall, chwiliwch am eiriau a deipiwyd lle dylai swm fod, neu am res, dalen neu ffeil a gafodd ei dileu.",
+  "workbook.expenses": "treuliau o {amount}",
+  "workbook.figure-differs": "Mae eich gweithlyfr yn dangos {workbook}. Ein ffigur ni yw {ours}.",
+  "workbook.figure-error": "Mae eich gweithlyfr yn dangos y gwall {error} yn lle {name}. Ein ffigur ni yw {ours}.",
+  "workbook.form-lines": "Llenwyd y ffurflen hon o’r ffigurau yr ydym ni’n eu cyfrifo, gyda: {lines}.",
+  "workbook.income-tax": "Treth Incwm ac Yswiriant Gwladol o {amount}",
+  "workbook.interest-clear":
+    "Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly cliriwch {answer}, cadwch y gweithlyfr a llwythwch ef eto.",
+  "workbook.interest-mark":
+    "Ychwanegodd y gweithlyfr {amount} o dreth at y llog banc, yn {place}. Mae banc yn talu llog i gwmni heb dynnu treth, felly teipiwch {mark} yn {answer}, cadwch y gweithlyfr a llwythwch ef eto.",
+  "workbook.left-out":
+    "Nid yw {count} o resi eich gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
+  "workbook.left-out-book":
+    "Nid yw {count} o resi eich gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhesi yn eich taenlen a llwythwch hi eto:",
+  "workbook.left-out-book-one":
+    "Nid yw 1 rhes o’ch gweithlyfr yn y llyfr DIYA-GL, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
+  "workbook.left-out-one":
+    "Nid yw 1 rhes o’ch gweithlyfr yn y ffurflen hon, felly gall ei ffigurau fod yn rhy isel neu’n rhy uchel. Cywirwch y rhes yn eich taenlen a llwythwch hi eto:",
+  "workbook.list": "{first} a hefyd {last}",
+  "workbook.loss": "colled cyn treth o {amount}",
+  "workbook.more": "a {count} arall",
+  "workbook.name-corporation-tax": "y Dreth Gorfforaeth",
+  "workbook.name-cost-of-sales": "y gost gwerthiannau",
+  "workbook.name-expenses": "y treuliau",
+  "workbook.name-income-tax": "y Dreth Incwm a’r Yswiriant Gwladol",
+  "workbook.name-net-assets": "yr asedau net",
+  "workbook.name-other-direct-costs": "y costau uniongyrchol eraill",
+  "workbook.name-profit": "yr elw cyn treth",
+  "workbook.name-turnover": "y trosiant",
+  "workbook.net-assets": "asedau net o {amount}",
+  "workbook.net-liabilities": "rhwymedigaethau net o {amount}",
+  "workbook.other-direct-costs": "costau uniongyrchol eraill o {amount}",
+  "workbook.other-operating-income": "incwm gweithredu arall o {amount}",
+  "workbook.profit": "elw cyn treth o {amount}",
+  "workbook.read-above": "Darllenwch y rhybudd am eich gweithlyfr uchod.",
+  "workbook.reason-amount-words": "ei swm yw “{words}”, ac nid rhif yw hwnnw",
+  "workbook.reason-below": "mae o dan res {last}, y rhes olaf y mae’r ddalen yn ei hadio",
+  "workbook.reason-column-words": "mae colofn {column} yn dal “{words}”, ac nid rhif yw hwnnw",
+  "workbook.reason-date-words": "ei dyddiad yw “{words}”, ac nid dyddiad yw hwnnw",
+  "workbook.reason-final-date": "nid yw ei dyddiad masnachu olaf, {date}, yn y llyfr",
+  "workbook.reason-letter": "ei llythyren yw “{words}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}",
+  "workbook.reason-no-amount": "mae ganddi ddyddiad ond dim swm",
+  "workbook.reason-no-date": "nid oes dyddiad ganddi",
+  "workbook.reason-no-day": "nid oes diwrnod yng ngholofn B y rhes hon ar y ddalen",
+  "workbook.reason-no-letter": "nid oes llythyren ganddi, felly mae’n cyfrif yn: {account}",
+  "workbook.reason-no-place": "nid oes lle i ffigur yn y golofn hon yn y rhes “{words}”",
+  "workbook.reason-total": "mae ei swm yn adio rhesi eraill y golofn",
+  "workbook.row": "{file}, dalen {sheet}, rhes {row}: ",
+  "workbook.row-amount": "{file}, dalen {sheet}, rhes {row}, {amount}: ",
+  "workbook.taken": "O’r cofnodion y llenwyd y ffurflen hon, nid o’r cyfrifon hyn.",
+  "workbook.taken-annual": "Dim ond eich lwfansau a’ch addasiadau y mae’r ffurflen hon yn eu cymryd o’r gweithlyfr.",
+  "workbook.taken-book": "Y cofnodion sydd yn y llyfr DIYA-GL.",
+  "workbook.taken-book-others": "Y cofnodion eraill sydd yn y llyfr DIYA-GL.",
+  "workbook.taken-quarterly": "Mae’r ffurflen hon yn cymryd incwm a threuliau ei chyfnod o’r cofnodion, nid o’r cyfrifon hyn.",
+  "workbook.taken-vat": "O’r cofnodion y daw’r naw blwch, nid o’r cyfrifon hyn.",
+  "workbook.tax-refund": "ad-daliad treth o {amount}",
+  "workbook.turnover": "trosiant o {amount}",
+  "workbook.unread": "Mae’r gweithlyfr yn cyfrif {amount} o {name}, yn {place}, ac nid yw’r ffigurau hyn yn ei gynnwys.",
+  "workbook.unread-losses": "golledion a ddygwyd ymlaen",
+  "workbook.unread-other-income": "incwm busnes arall",
+  "workbook.unread-own-use": "nwyddau a gwasanaethau at eich defnydd eich hun",
+  "workbook.year-end-ask": "Pa ddiwedd blwyddyn sy’n gywir?",
+  "workbook.year-end-ask-any": "Beth yw diwedd y flwyddyn?",
+  "workbook.year-end-differs":
+    "Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ond mae dyddiadau ei gofnodion yn perthyn i flwyddyn hyd at {suggested}.",
+  "workbook.year-end-in-month": "Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ond misoedd cyfan sydd mewn pecyn Company.",
+  "workbook.year-end-missing":
+    "Nid oes diwedd blwyddyn yn y gweithlyfr hwn. Mae dyddiadau ei gofnodion yn perthyn i flwyddyn hyd at {suggested}.",
+  "workbook.year-end-needed": "Nodwch y dyddiad cyfan, er enghraifft 31 Mawrth 2026.",
+  "workbook.year-end-no-dates":
+    "Mae gan y gweithlyfr hwn ddiwedd blwyddyn o {stated}, ac nid oes gan yr un o’i gofnodion ddyddiad y gallwn ei ddarllen.",
+  "workbook.year-end-other": "Diwedd blwyddyn arall",
+  "workbook.year-end-other-date": "Diwedd y flwyddyn",
+  "workbook.year-end-refused":
+    "Mae’r cofnodion wedi’u dyddio o {first} i {last}, felly nid ydynt yn ffitio blwyddyn hyd at {given}. Dewiswch y diwedd blwyddyn eto, neu cywirwch y dyddiadau yn y gweithlyfr.",
+  "workbook.year-end-refused-in-month":
+    "Misoedd cyfan sydd mewn pecyn Company, felly nid yw ei flwyddyn yn dod i ben ar {given}. Dewiswch y diwedd blwyddyn eto, er enghraifft {suggested}.",
+  "workbook.year-end-refused-one-day":
+    "Mae’r cofnodion wedi’u dyddio {first}, felly nid ydynt yn ffitio blwyddyn hyd at {given}. Dewiswch y diwedd blwyddyn eto, neu cywirwch y dyddiadau yn y gweithlyfr.",
 };
 
 window.WELSH_COPIES = [

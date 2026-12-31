@@ -617,7 +617,11 @@ describe("HTTP Simulator", () => {
       const response = await fetch(`${baseUrl}/individuals/business/property/AB123456C/XAIS12345678910/period/2024-25`);
       expect(response.status).toBe(200);
       const data = await response.json();
-      expect(Array.isArray(data.periods)).toBe(true);
+      expect(data.submissions[0]).toEqual({
+        submissionId: expect.any(String),
+        fromDate: expect.any(String),
+        toDate: expect.any(String),
+      });
     });
   });
 

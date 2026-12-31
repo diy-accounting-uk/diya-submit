@@ -165,7 +165,7 @@ export function apiEndpoint(app) {
         startDate: employment.startDate,
         ...(employment.cessationDate ? { cessationDate: employment.cessationDate } : {}),
         occupationalPension: employment.occupationalPension,
-        ...(employment.offPayrollWorker !== undefined ? { offPayrollWorker: employment.offPayrollWorker } : {}),
+        ...(req.params.taxYear >= FIRST_OFF_PAYROLL_TAX_YEAR ? { offPayrollWorker: employment.offPayrollWorker ?? false } : {}),
         pay: employment.pay,
       },
     });

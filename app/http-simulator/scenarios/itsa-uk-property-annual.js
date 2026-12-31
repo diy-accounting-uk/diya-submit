@@ -5,11 +5,14 @@
 // Gov-Test-Scenario handlers for the Property Business v6.0 "retrieve/create and amend UK
 // property annual submission" endpoints
 
+const SUBMITTED_ON = "2024-04-10T09:30:00.000Z";
+
 /** The annual submission the UK_PROPERTY scenario returns: adjustments and itemised allowances. */
 function ukPropertyAnnualSubmission() {
   return {
+    submittedOn: SUBMITTED_ON,
     ukProperty: {
-      adjustments: { balancingCharge: 100, privateUseAdjustment: 50 },
+      adjustments: { balancingCharge: 100, privateUseAdjustment: 50, nonResidentLandlord: false },
       allowances: { annualInvestmentAllowance: 500, otherCapitalAllowance: 100 },
     },
   };
@@ -18,6 +21,7 @@ function ukPropertyAnnualSubmission() {
 /** The annual submission the UK_ALL_OTHER_ALLOWANCES scenario returns: the full itemised set. */
 function ukAllOtherAllowancesAnnualSubmission() {
   return {
+    submittedOn: SUBMITTED_ON,
     ukProperty: {
       allowances: {
         annualInvestmentAllowance: 500,
@@ -32,7 +36,7 @@ function ukAllOtherAllowancesAnnualSubmission() {
 
 /** The annual submission the UK_PROPERTY_ALLOWANCE scenario returns: propertyIncomeAllowance alone. */
 function ukPropertyAllowanceAnnualSubmission() {
-  return { ukProperty: { allowances: { propertyIncomeAllowance: 1000 } } };
+  return { submittedOn: SUBMITTED_ON, ukProperty: { allowances: { propertyIncomeAllowance: 1000 } } };
 }
 
 const getScenarios = {

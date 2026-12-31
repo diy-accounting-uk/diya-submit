@@ -43,8 +43,12 @@
 //   kind "small-company-accounts"  fills the period, the current year's profit and loss account and
 //                         balance sheet, the fixed asset note, the employees and the directors from a
 //                         Company book; the book holds no prior year profit and loss, so the prior year stays blank
+// A page that folds the card away after a fill gives { agreementNote: HTMLElement }, the place for what the card says of a
+// workbook whose own accounts differ, and { filledLine: () => HTMLElement }, the line that says what filled the form.
 // A page can give the hook { onRefused: () => void }: it runs when a file fills nothing, so that the page empties
 // the figures of the file before it. booksImport.forgetBook() drops the book the card holds.
+// booksImport.workbookNote() gives what the card says of the workbook that filled the form, or undefined, for a page that
+// keeps its answers, and booksImport.restoreWorkbookNote(note) shows it again. #workbookAgreementAtSend repeats it.
 //
 // The two accounts kinds and the ct600 kind also read an iXBRL accounts document (.xhtml, .html or .xml)
 // in the browser: the figures it tags fill the same form fields, and the status line names the taxonomy
@@ -111,12 +115,20 @@
 
   // The size rule of the Companies Act (lib/company-size.js), loaded with the bundle.
   let companySizes = null;
+  // What the card says of a workbook whose own accounts differ (lib/workbook-agreement.js), loaded with the bundle.
+  let workbookAgreement = null;
 
   function loadBundle() {
     if (!bundlePromise) {
-      bundlePromise = Promise.all([import("../lib/books-bundle.js"), import("../lib/company-size.js"), loadCompanyForms()])
-        .then(([bundle, sizes]) => {
+      bundlePromise = Promise.all([
+        import("../lib/books-bundle.js"),
+        import("../lib/company-size.js"),
+        import("../lib/workbook-agreement.js"),
+        loadCompanyForms(),
+      ])
+        .then(([bundle, sizes, agreement]) => {
           companySizes = sizes;
+          workbookAgreement = agreement;
           return bundle;
         })
         .catch((error) => {
@@ -140,7 +152,7 @@
   // An answer for the customer, as opposed to a fault in the code: shown as the status line.
   class Refusal extends Error {}
 
-  // A file the card cannot use, shown as "Could not import <file>: <reason>."
+  // A file the card cannot use, shown as "Could not import <file>. <Reason>. Nothing filled."
   class FileProblem extends Error {}
 
   function fieldValue(id) {
@@ -315,7 +327,7 @@
     return `Filled the CIS deductions of ${plural(contractors.length, "contractor")} from ${fileName} for ${taxYear}.`;
   }
 
-  const notReadReason = async (error) => (await import("../lib/later-format.js")).notReadReason(error);
+  const notReadReason = async (error, reads) => (await import("../lib/later-format.js")).notReadReason(error, reads);
 
   // A book or a document that gives no accounts, in the reader's own words for the cause.
   function noAccounts({ message }) {
@@ -493,10 +505,13 @@
     });
     const statusLine = element("div", {
       "id": "booksImportStatus",
+      "tabindex": "-1",
       "class": "hint books-import-status",
       "role": "status",
       "aria-live": "polite",
     });
+    // In the card the note stands first in the status line, so that the fields left to type follow the words that ask for them.
+    const agreementNote = options.agreementNote ?? element("div", { id: "workbookAgreement", class: "records-note", hidden: "" });
     const unplacedFacts = element("details", { id: "booksImportUnplaced", class: "hint books-import-unplaced" });
     unplacedFacts.hidden = true;
     const unplacedList = element("ul", {});
@@ -554,6 +569,19 @@
         .catch((error) => console.error("The own spreadsheet reader did not load", error));
     }
 
+    // The files that the form takes. A company's records are refused on a sole trader's form before anything is asked of them.
+    const soleTraderFiles = kind === "vat" ? "vat" : "sole-trader";
+    const readsFiles = COMPANY_KINDS.has(kind) ? "company" : soleTraderFiles;
+    function companyRecordsRefusal(fileName) {
+      return new Refusal(
+        siteText(
+          "widget.books-company-records",
+          "{file} is a company's. This form takes a Self Employed, Basic Sole Trader or Taxi Driver package, or a DIYA-GL book of one of them. Nothing filled.",
+          { file: fileName },
+        ),
+      );
+    }
+
     let loaded = null;
     let working = false;
     // The period changed during a read or a fill, so the source fills again when that one ends.
@@ -573,6 +601,7 @@
         say,
         statusLine,
         isWorking: () => working,
+        readAgain: handleFiles,
         startWork: () => {
           working = true;
         },
@@ -584,16 +613,23 @@
         },
       }));
 
-    // A status is text, or text with a list of the fields to type and what to do next, or text with the names of the
-    // facts a document holds that the form has no field for.
+    // A page that takes the figures off its form empties the line itself, and what the card says of their workbook goes too.
+    const emptiedByPage = new MutationObserver(() => {
+      if (!statusLine.hasChildNodes()) showWorkbookNote();
+    });
+    emptiedByPage.observe(statusLine, { childList: true });
+
+    // A status is text, or text with a list (the fields to type, or what is wrong with a file) and what to do next, or text with the names of the
+    // facts a document holds that the form has no field for. After a fill from a workbook it has what the read says of it.
     function say(status) {
       statusSaid += 1;
       nilButton.hidden = true;
       options.onNilAsked?.(false);
       questions?.close();
       delete statusLine.dataset.nothingFilled;
-      const { text, toType = [], next = "", unplaced = [] } = typeof status === "string" ? { text: status } : status;
+      const { text, toType = [], next = "", unplaced = [], workbook } = typeof status === "string" ? { text: status } : status;
       statusLine.textContent = toType.length > 0 || !next ? text : `${text} ${next}`;
+      showWorkbookNote(workbook);
       if (toType.length > 0) {
         const list = element("ul");
         list.append(...toType.map((name) => element("li", {}, name)));
@@ -602,6 +638,38 @@
       unplacedList.replaceChildren(...unplaced.map((name) => element("li", {}, name)));
       unplacedFacts.open = false;
       unplacedFacts.hidden = unplaced.length === 0;
+      emptiedByPage.takeRecords();
+    }
+
+    // What the read says of the workbook that filled the form, kept with the form's answers so that it comes back with them.
+    let workbookNote;
+    function showWorkbookNote(note) {
+      workbookNote = note;
+      if (!workbookAgreement) return;
+      workbookAgreement.showWorkbookAgreement(agreementNote, note);
+      if (!options.agreementNote && !agreementNote.hidden) statusLine.prepend(agreementNote);
+      // The page with the button that files says it again.
+      const atSend = document.getElementById("workbookAgreementAtSend");
+      if (atSend) workbookAgreement.showWorkbookAgreement(atSend, note);
+      else showLineAtSend();
+    }
+
+    // A form with its button on the same page has one line there, which goes to the warning.
+    const lineAtSend = element("p", { id: "workbookWarningAtSend", class: "records-note", hidden: "" });
+    lineAtSend.append(
+      element("a", { href: "#workbookAgreement" }, siteText("workbook.read-above", "Read the warning about your workbook above.")),
+    );
+    agreementNote.tabIndex = -1;
+    function showLineAtSend() {
+      lineAtSend.hidden = agreementNote.hidden;
+      const button = document.querySelector("#submitBtn, #saveBtn, #submitAdjustmentBtn");
+      if (!lineAtSend.isConnected) (button.closest(".button-group") ?? button).before(lineAtSend);
+    }
+
+    async function restoreWorkbookNote(note) {
+      if (!note) return;
+      workbookAgreement ??= await import("../lib/workbook-agreement.js");
+      showWorkbookNote(note);
     }
 
     // The page opens a closed card first (options.onNothingFilled): a screen reader reads a line that shows before its text.
@@ -667,7 +735,14 @@
       const status = await filler.fill({ bundle, ...loaded, hooks: options });
       window.handoffArrival.clear();
       refillWaits = false;
-      return status;
+      const { agreement, leftOut = [] } = loaded.source;
+      const differing = agreement ? bundle.differingFigures(agreement) : [];
+      return {
+        ...(typeof status === "string" ? { text: status } : status),
+        ...(differing.length + leftOut.length > 0 && {
+          workbook: { differing, leftOut, formLines: workbookAgreement.formLinesOf(differing), form: kind, causes: agreement?.causes },
+        }),
+      };
     }
 
     // A page mounts the card again when it changes company: what the card before it still reads fills nothing.
@@ -707,17 +782,17 @@
 
     // Several files, or one zip, of iXBRL documents are one set. The reader refuses a set that mixes
     // companies, periods or facts, and the refusal shows as one failure message.
-    async function readSet(bundle, files) {
+    async function readSet(bundle, files, answers) {
       const documents = await Promise.all(
         files.map(async (file) => ({ name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) })),
       );
-      const read = await bundle.readBookSources(documents).catch((error) => {
+      const read = await bundle.readBookSources(documents, answers).catch((error) => {
         throw error?.name === "IxbrlError" ? companyForms.refusedSet(error) : error;
       });
       return read.accounts ? { source: { ixbrl: documents } } : { source: read };
     }
 
-    async function readFile(file) {
+    async function readFile(file, answers) {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const startsLikeJson = bytes[0] === 0x7b || /\.json$/i.test(file.name);
       if (kind === "itsa-annual" && startsLikeJson) {
@@ -737,16 +812,17 @@
         if (parsed) return { ct600Figures: parsed };
       }
       const bundle = await loadBundle();
+      if (readsFiles === "sole-trader" && (await bundle.isCompanyPackage(bytes))) throw companyRecordsRefusal(file.name);
       if (takesIxbrl(kind) && IXBRL_FILE_NAME.test(file.name)) {
         return { source: { ixbrl: bytes } };
       }
-      if (takesIxbrl(kind) && ZIP_FILE_NAME.test(file.name)) return readSet(bundle, [file]);
-      if (kind === "vat") return { source: await (await loadVatFill()).readVatSource(bundle, bytes, file.name) };
-      return { source: await bundle.readBookSource(bytes, file.name) };
+      if (takesIxbrl(kind) && ZIP_FILE_NAME.test(file.name)) return readSet(bundle, [file], answers);
+      if (kind === "vat") return { source: await (await loadVatFill()).readVatSource(bundle, bytes, file.name, answers) };
+      return { source: await bundle.readBookSource(bytes, file.name, answers) };
     }
 
-    async function readFiles(files) {
-      if (files.length === 1) return readFile(files[0]);
+    async function readFiles(files, answers) {
+      if (files.length === 1) return readFile(files[0], answers);
       if (!takesIxbrl(kind)) throw new FileProblem("this page reads one file at a time");
       return readSet(await loadBundle(), files);
     }
@@ -755,16 +831,19 @@
       return files.length <= 3 ? files.map((file) => file.name).join(", ") : `${files.length} files`;
     }
 
-    async function handleFiles(fileList) {
+    // answers has the year end that the person gave after a read of the same file asked for it.
+    async function handleFiles(fileList, answers) {
       const files = Array.from(fileList || []);
       if (files.length === 0 || working) return;
       const file = { name: namesOf(files) };
       working = true;
       loaded = null;
       say(siteText("widget.books-reading", "Reading {file}...", { file: file.name }));
+      const { readWithYearEnd, yearEndQuestionOf } = await import("../lib/year-end-question.js");
       try {
-        const read = await readFiles(files);
+        const read = await readWithYearEnd(() => readFiles(files, answers), answers);
         stopIfReplaced();
+        if (/^itsa-/.test(kind) && read.source?.product === "ltd") throw companyRecordsRefusal(file.name);
         if (read.figures) {
           say(await selfEmploymentFill("applyAnnualFile", { figures: read.figures, fileName: file.name }, options));
         } else if (read.ct600Figures) {
@@ -772,21 +851,26 @@
         } else {
           loaded = { source: read.source, fileName: file.name, fileSha256: await (await loadVatFill()).sha256OfOne(files) };
           say(await fillFromLoaded());
+          // The question goes with its answer, so the focus goes to the line that says what filled the form.
+          if (answers) (options.filledLine?.() ?? statusLine).focus({ preventScroll: true });
         }
       } catch (error) {
+        const yearEndQuestion = yearEndQuestionOf(error);
+        if (yearEndQuestion) error.question = yearEndQuestion;
         if (error.question) {
-          (await cardQuestions()).ask(error, {});
+          if (yearEndQuestion) await takeOutEarlierFigures(file.name, error);
+          (await cardQuestions()).ask(error, { files });
           return;
         }
         const earlier = await takeOutEarlierFigures(file.name, error);
         const reason =
           error instanceof Refusal
             ? error.message
-            : siteText("widget.books-could-not-import", "Could not import {file}: {reason}.", {
+            : siteText("widget.books-could-not-import", "Could not import {file}. {reason}. Nothing filled.", {
                 file: file.name,
-                reason: withoutFinalStop(await notReadReason(error)),
+                reason: upperFirst(withoutFinalStop(await notReadReason(error, readsFiles))),
               });
-        sayNothingFilled(reason + earlier, {
+        sayNothingFilled(error.details?.length ? { text: reason + earlier, toType: error.details } : reason + earlier, {
           bringIntoView: true,
           spreadsheetProduct: error.spreadsheetProduct,
           nilPeriod: error.nilPeriod,
@@ -1170,7 +1254,17 @@
       loaded = null;
       say("");
     };
-    const card = { applyPendingHandoff, listSavedBooks, listFiledReceipts, forgetBook };
+    const card = {
+      applyPendingHandoff,
+      listSavedBooks,
+      listFiledReceipts,
+      forgetBook,
+      restoreWorkbookNote,
+      workbookNote: () => workbookNote,
+      regimeChanged: () => workbookNote && showWorkbookNote(workbookNote),
+    };
+    // What stands at the button that files is of the card before this one.
+    showWorkbookNote();
     // A page mounts the card again for a form that starts again.
     if (mountedCard && COMPANY_KINDS.has(kind)) {
       loadFormFill()
@@ -1289,6 +1383,10 @@
     applyPendingHandoff,
     // A return that is filed, or a change of business, leaves the file behind: the form does not fill from it again.
     forgetBook: () => mountedCard?.forgetBook(),
+    workbookNote: () => mountedCard?.workbookNote(),
+    restoreWorkbookNote: (note) => mountedCard?.restoreWorkbookNote(note),
+    // The warning names the lines of the accounts that the form shows.
+    regimeChanged: () => mountedCard?.regimeChanged(),
     showSavedBooksFor,
     showFilingsFor,
     fillMicroEntityFormFromMapped: async (mapped) => (await loadCompanyForms()).fillMicroEntityFormFromMapped(mapped),

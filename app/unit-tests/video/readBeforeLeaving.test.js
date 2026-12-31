@@ -8,9 +8,9 @@
 
 import { describe, test, expect, vi, beforeEach } from "vitest";
 
-const { order, step } = vi.hoisted(() => {
+const { order, step, companiesHouse } = vi.hoisted(() => {
   const calls = [];
-  return { order: calls, step: (name) => async () => void calls.push(name) };
+  return { order: calls, step: (name) => async () => void calls.push(name), companiesHouse: { asksForCode: true } };
 });
 
 vi.mock("../../../scripts/lib/video/behaviourSteps.js", () => ({
@@ -21,7 +21,12 @@ vi.mock("../../../scripts/lib/video/behaviourSteps.js", () => ({
   submitHmrcAuth: step("sign in"),
   grantPermissionHmrcAuth: step("grant"),
   resolveCompaniesHouseSignInCredentials: () => ({}),
-  authoriseWithCompaniesHouse: step("companies house"),
+  authoriseWithCompaniesHouse: async (page, credentials, screenshots, { waiting, onCompanyAuthCodePage }) => {
+    order.push("sign-in");
+    await waiting(async () => order.push("wait"));
+    if (companiesHouse.asksForCode) await onCompanyAuthCodePage();
+    order.push("code");
+  },
   loginWithCognitoOrMockAuth: step("login"),
   verifyLoggedInStatus: step("logged in"),
 }));
@@ -64,10 +69,23 @@ describe("readBeforeLeaving", () => {
     ]);
   });
 
-  test("runs before Companies House's pages are walked and before a sign-in", async () => {
-    await executeAction(page, { action: "companiesHouseAuthorise" }, context(step("read")));
+  test("runs before a sign-in", async () => {
     await executeAction(page, { action: "login" }, context(step("read")));
-    expect(order).toEqual(["read", "companies house", "read", "recording stops", "login", "logged in", "recording runs"]);
+    expect(order).toEqual(["read", "recording stops", "login", "logged in", "recording runs"]);
+  });
+
+  test("runs on the page that asks for the company's authentication code, before the code is typed, and times the waits", async () => {
+    const waitPhase = vi.fn((fn) => fn());
+    await executeAction(page, { action: "companiesHouseAuthorise", caption: "The code." }, { ...context(step("read")), waitPhase });
+    expect(order).toEqual(["sign-in", "wait", "read", "code"]);
+    expect(waitPhase).toHaveBeenCalledTimes(2);
+  });
+
+  test("fails a step whose words belong to a page that Companies House never showed", async () => {
+    companiesHouse.asksForCode = false;
+    const run = executeAction(page, { action: "companiesHouseAuthorise", caption: "The code." }, context(step("read")));
+    await expect(run).rejects.toThrow(/never asked for the company's authentication code/);
+    companiesHouse.asksForCode = true;
   });
 
   test("leaves the simulator's identity provider out of the recording, with no wait to show", async () => {

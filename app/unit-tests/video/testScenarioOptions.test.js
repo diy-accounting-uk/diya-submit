@@ -19,12 +19,13 @@ function scenarioOptions(url) {
   return select && [...select[0].matchAll(/<option value="([^"]*)"/g)].map(([, value]) => value);
 }
 
-/** Each testScenario step of a video on a page that a goto step of its scene opened and that has the select. */
+/** Each testScenario step of a video on a page that has the select, opened by a goto step of its scene or by the last step of the scene before. */
 function scenarioSteps(name) {
   const { scenes = [] } = JSON.parse(readFileSync(path.join(VIDEOS, name), "utf8"));
-  return scenes.flatMap(({ id, steps = [] }) => {
-    let options = null;
-    let page;
+  return scenes.flatMap(({ id, steps = [] }, index) => {
+    const before = scenes[index - 1]?.steps?.at(-1);
+    let page = before?.action === "goto" ? before.url : undefined;
+    let options = page ? scenarioOptions(page) : null;
     return steps.flatMap((step) => {
       if (step.action === "goto") {
         page = step.url;

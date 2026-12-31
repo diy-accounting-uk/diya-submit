@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
-import { calculationCopyHtml, mountCopy } from "../../lib/itsa-calculation-record.js";
+import { calculationCopyHtml, calculationNote, mountCopy, taxBreakdownRows } from "../../lib/itsa-calculation-record.js";
 
 // page-chrome.js gives the text in the reader's language; without it (in a unit test) the English stands.
 const siteText = (id, english, values) =>
@@ -68,12 +68,6 @@ function el(tag, className, text) {
   return node;
 }
 
-const TAX_BREAKDOWN_VALUE_IDS = {
-  "taxCalculation.incomeTax.totalIncomeTaxDue": "incomeTaxAmount",
-  "taxCalculation.nics.totalNic": "nicsAmount",
-  "taxCalculation.totalTaxDeducted": "totalTaxDeductedAmount",
-};
-
 const JOURNEY_LINKS = [
   { href: "dashboard.html", text: siteText("itsa.link-back", "Back to Income Tax") },
   { href: "lossesAndClaims.html", text: siteText("itsa.link-losses", "Check your losses and claims") },
@@ -103,10 +97,11 @@ function displayCalculation(calculation, nino, taxYear, calculationType) {
   hmrcAssistDraft = calc && calculationId ? { nino, taxYear, calculationId } : null;
   hmrcAssist.reset();
 
+  document.querySelector("#calculationDisclaimer span").textContent = calculationNote(calculationType);
   const continueLink = document.getElementById("continueToFinalDeclaration");
   if (calc && typeof calc === "object") {
     figures.style.display = "block";
-    const breakdownRows = HmrcFieldTable.taxCalculationRows(calc).map((row) => ({ ...row, valueId: TAX_BREAKDOWN_VALUE_IDS[row.field] }));
+    const breakdownRows = taxBreakdownRows(calc, HmrcFieldTable.taxCalculationRows(calc));
     const allowanceRows = HmrcFieldTable.allowanceRows(calc.allowancesAndDeductions);
     mountCopy(
       document.getElementById("calculationCopy"),

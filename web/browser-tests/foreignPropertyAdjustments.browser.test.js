@@ -186,6 +186,23 @@ test.describe("foreign property year-end adjustments", () => {
     await shoot(page, "adjustments-result");
   });
 
+  for (const [name, figures, before, after] of [
+    ["HMRC's own net profit, which its totals need not add up to", { netProfit: 0.12 }, "£0.12", "-£470.38"],
+    ["HMRC's net loss, below nil", { netLoss: 800 }, "-£800.00", "-£1,270.50"],
+    ["the income less the expenses when HMRC gives no net figure", {}, "£10,700.00", "£10,229.50"],
+  ]) {
+    test(`the totals after a change start from ${name}`, async ({ page }) => {
+      const { netProfit, ...calculation } = COUNTRY_SUMMARY.adjustableSummaryCalculation;
+      const summary = { ...COUNTRY_SUMMARY, adjustableSummaryCalculation: { ...calculation, ...figures } };
+      await openPage(page, { summary });
+      await trigger(page, "2025-26");
+      await fillFromForeignBook(page, { lines: JOURNALS });
+      await fileFromCheckPage(page, "submitAdjustmentBtn");
+      const net = page.locator("#adjustedTotals tbody tr").nth(2).locator("td");
+      await expect(net).toHaveText(["Net profit or loss", before, after]);
+    });
+  }
+
   test("says that HMRC leaves the residential finance costs out, and counts none in the totals", async ({ page }) => {
     await openPage(page, { summary: COUNTRY_SUMMARY });
     await trigger(page, "2025-26");

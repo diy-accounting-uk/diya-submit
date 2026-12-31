@@ -38,7 +38,7 @@ describe("a book read from a file", () => {
       book: read.book,
       lines: read.lines,
     });
-    expect(standard.readBookSource).toHaveBeenCalledWith(bytes, "company.zip");
+    expect(standard.readBookSource).toHaveBeenCalledWith(bytes, "company.zip", { yearEnd: undefined });
   });
 
   test("marks the book of a spreadsheet that uses the VAT Flat Rate Scheme", async () => {

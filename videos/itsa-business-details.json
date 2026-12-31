@@ -150,16 +150,16 @@
             "role": "button",
             "name": "Self Assessment (HMRC, sandbox)"
           },
-          "expectsNavigation": true,
-          "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
-          "headline": "One dashboard for MTD",
-          "keyWord": "dashboard",
-          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
+          "expectsNavigation": true
         },
         {
           "action": "await",
           "until": "#businessPickerForm",
-          "label": "Opening the ITSA dashboard"
+          "label": "Opening the ITSA dashboard",
+          "caption": "Making Tax Digital for Income Tax starts from one dashboard.",
+          "headline": "One dashboard for MTD",
+          "keyWord": "dashboard",
+          "instruction": "Choose Self Assessment (HMRC, sandbox) on the Activities page."
         },
         {
           "action": "click",

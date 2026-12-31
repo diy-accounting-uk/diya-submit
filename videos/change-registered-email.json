@@ -49,10 +49,7 @@
         {
           "action": "goto",
           "url": "/",
-          "waitFor": "#mainContent",
-          "caption": "A company can also change its registered email address with Companies House.",
-          "headline": "Change a registered email",
-          "keyWord": "email"
+          "waitFor": "#mainContent"
         },
         {
           "action": "caption",
@@ -100,23 +97,40 @@
       "still": true,
       "steps": [
         {
-          "action": "click",
+          "action": "caption",
+          "text": "A company can change its registered email address with Companies House.",
+          "headline": "Change a registered email",
+          "keyWord": "email",
+          "instruction": "Sign in first, then find Change Registered Email Address (Companies House) on the activities page."
+        },
+        {
+          "action": "point",
           "target": {
             "role": "button",
             "name": "Change Registered Email Address (Companies House)"
           },
-          "expectsNavigation": true,
+          "dwellMs": 600,
           "caption": "Open Change Registered Email Address to find the company.",
           "headline": "Open the activity",
           "keyWord": "activity",
           "instruction": "Choose Change Registered Email Address (Companies House) on the activities page."
         },
         {
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Change Registered Email Address (Companies House)"
+          },
+          "expectsNavigation": true
+        },
+        {
           "action": "await",
           "until": "#companyForm",
           "label": "Opening the company lookup form"
         },
-        { "action": "callToAction" },
+        {
+          "action": "callToAction"
+        },
         {
           "action": "type",
           "target": "#companyNumber",
@@ -128,21 +142,46 @@
           "instruction": "Enter your company number."
         },
         {
-          "action": "click",
+          "action": "point",
           "target": "#companyLookupBtn",
-          "expectsNavigation": true,
-          "caption": "This checks eligibility at Companies House.",
+          "dwellMs": 600,
+          "caption": "Companies House asks for a sign-in and the company's authentication code.",
+          "headline": "Have the code ready",
+          "keyWord": "code",
+          "instruction": "Have your Companies House sign-in and the company's authentication code ready."
+        },
+        {
+          "action": "point",
+          "target": "#companyLookupBtn",
+          "dwellMs": 600,
+          "caption": "This asks Companies House whether the company can change its email here.",
           "headline": "Check eligibility first",
           "keyWord": "eligibility",
           "instruction": "Choose Check eligibility."
         },
         {
+          "action": "click",
+          "target": "#companyLookupBtn",
+          "expectsNavigation": true
+        }
+      ]
+    },
+    {
+      "id": "companies-house",
+      "chapter": "Sign in to Companies House",
+      "still": true,
+      "steps": [
+        {
           "action": "companiesHouseAuthorise",
-          "caption": "Sign in to Companies House and say yes once.",
-          "headline": "Grant Companies House access",
-          "keyWord": "Grant",
+          "label": "Waiting for Companies House",
+          "caption": "The authentication code shows that the filer has the company's authority.",
           "timeoutMs": 60000,
-          "instruction": "Sign in to Companies House and give permission once."
+          "instruction": "Sign in to Companies House, enter the company's authentication code and give permission."
+        },
+        {
+          "action": "await",
+          "until": "h1:has-text('Change registered email address')",
+          "label": "Coming back"
         },
         {
           "action": "await",
@@ -171,17 +210,17 @@
         {
           "action": "click",
           "target": "#acceptEmailStatement",
-          "caption": "Confirm the company is likely to notice mail sent there.",
-          "headline": "Confirm the company will notice",
-          "keyWord": "notice"
+          "caption": "Emails sent there are expected to come to the attention of someone who acts for the company.",
+          "headline": "An appropriate email address",
+          "keyWord": "appropriate"
         },
         {
           "action": "click",
           "target": "#continueBtn",
-          "caption": "Review before anything is filed.",
-          "headline": "Review before filing",
-          "keyWord": "Review",
-          "instruction": "Tick the statement that the company is likely to notice mail sent there, then choose Continue."
+          "caption": "Continue, to check it before anything is filed.",
+          "headline": "Continue to the check",
+          "keyWord": "Continue",
+          "instruction": "Tick the statement that emails sent there are expected to come to the attention of someone who acts for the company, then choose Continue."
         },
         {
           "action": "hold",
@@ -227,16 +266,25 @@
       "still": true,
       "steps": [
         {
+          "action": "caption",
+          "text": "Companies House answers in its own time, and the page waits for it.",
+          "headline": "Wait for the answer",
+          "keyWord": "Wait",
+          "instruction": "Wait while the page asks Companies House for its answer."
+        },
+        {
           "action": "companiesHouseAskAgain",
           "until": "#startAgainBtn",
           "button": "#checkAgainBtn",
           "label": "Waiting for Companies House",
           "timeoutMs": 60000,
-          "caption": "Companies House settles on an outcome.",
+          "caption": "The Companies House sandbox gives its answer. No real company changes its email.",
           "headline": "The filing outcome",
           "keyWord": "outcome"
         },
-        { "action": "nextVideo" },
+        {
+          "action": "nextVideo"
+        },
         {
           "action": "point",
           "target": "#filingResult",
@@ -266,8 +314,12 @@
           "keyWord": "record",
           "instruction": "Wait for the outcome, then read your copy with its submission number, status, date and the change you filed."
         },
-        { "action": "subscribeAsk" },
-        { "action": "endCard" }
+        {
+          "action": "subscribeAsk"
+        },
+        {
+          "action": "endCard"
+        }
       ]
     }
   ]

@@ -11,6 +11,7 @@
  */
 function defaultPeriodSummary() {
   return {
+    submittedOn: "2023-07-10T09:30:00.000Z",
     fromDate: "2023-04-06",
     toDate: "2023-07-05",
     ukNonFhlProperty: {
@@ -26,6 +27,7 @@ const errorScenarios = {
   UK_NON_FHL_CONSOLIDATED: {
     retrieve: () => ({
       periodSummary: {
+        submittedOn: "2023-07-10T09:30:00.000Z",
         fromDate: "2023-04-06",
         toDate: "2023-07-05",
         ukNonFhlProperty: { income: { periodAmount: 5000 }, expenses: { consolidatedExpenses: 800 } },
@@ -35,6 +37,7 @@ const errorScenarios = {
   UK_FHL_FULL_EXPENSES: {
     retrieve: () => ({
       periodSummary: {
+        submittedOn: "2023-07-10T09:30:00.000Z",
         fromDate: "2023-04-06",
         toDate: "2023-07-05",
         ukFhlProperty: { income: { periodAmount: 5000 }, expenses: { repairsAndMaintenance: 1200 } },
@@ -44,6 +47,7 @@ const errorScenarios = {
   UK_FHL_CONSOLIDATED: {
     retrieve: () => ({
       periodSummary: {
+        submittedOn: "2023-07-10T09:30:00.000Z",
         fromDate: "2023-04-06",
         toDate: "2023-07-05",
         ukFhlProperty: { income: { periodAmount: 5000 }, expenses: { consolidatedExpenses: 800 } },

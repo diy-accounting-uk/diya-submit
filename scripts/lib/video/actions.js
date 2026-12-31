@@ -69,6 +69,25 @@ export function withoutDebugScreenshots(page, readerViewIgnore = []) {
   });
 }
 
+// The app's page can file as soon as the sign-in returns to it, and keeps the network busy for as long as Companies House
+// takes to answer. The sign-in is over when that page has loaded, after the callback page that sends the browser on to it:
+// the steps after the sign-in say and time the wait.
+export function endingAtTheReturn(page, appOrigin) {
+  return new Proxy(page, {
+    get(target, prop) {
+      if (prop === "waitForLoadState") {
+        return (state, options) => {
+          const isBack = new URL(target.url()).origin === appOrigin;
+          if (!isBack || state !== "networkidle") return target.waitForLoadState(state, options);
+          return target.waitForURL((url) => !url.pathname.endsWith("Callback.html"), { ...options, waitUntil: "load" });
+        };
+      }
+      const value = target[prop];
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+}
+
 export class SceneStepError extends Error {
   constructor(message, { sceneId, stepIndex, target }) {
     super(message);
@@ -850,9 +869,9 @@ async function doHmrcAuthorise(page, step, ctx) {
 // authentication code, which a company-scoped request asks for after sign-in.
 async function doCompaniesHouseAuthorise(page, step, ctx) {
   const steps = await behaviourSteps();
-  const capturePage = withoutDebugScreenshots(page, ctx.readerViewIgnore);
   const start = Date.now();
   const appOrigin = new URL(ctx.baseUrl).origin;
+  const capturePage = withoutDebugScreenshots(endingAtTheReturn(page, appOrigin), ctx.readerViewIgnore);
   try {
     await ctx.waitPhase(() => page.waitForURL((url) => new URL(url).origin !== appOrigin, { timeout: step.timeoutMs || ctx.timeoutMs }));
   } catch (err) {
@@ -864,8 +883,21 @@ async function doCompaniesHouseAuthorise(page, step, ctx) {
     );
   }
   const credentials = steps.resolveCompaniesHouseSignInCredentials(ctx.values.companiesHouseAuthCode, process.env.DIY_SUBMIT_ENV_FILEPATH);
-  if (ctx.readBeforeLeaving) await ctx.readBeforeLeaving();
-  await steps.authoriseWithCompaniesHouse(capturePage, credentials, ctx.stepScreenshotDir);
+  let hasAskedForCompanyAuthCode = false;
+  await steps.authoriseWithCompaniesHouse(capturePage, credentials, ctx.stepScreenshotDir, {
+    waiting: ctx.waitPhase,
+    onCompanyAuthCodePage: async () => {
+      hasAskedForCompanyAuthCode = true;
+      if (ctx.readBeforeLeaving) await ctx.readBeforeLeaving();
+    },
+  });
+  if (step.caption && !hasAskedForCompanyAuthCode) {
+    throw new SceneStepError(
+      `scene "${ctx.sceneId}" step ${ctx.stepIndex} (companiesHouseAuthorise): Companies House never asked for the company's authentication code, ` +
+        "so the caption that is spoken on that page was not spoken",
+      { sceneId: ctx.sceneId, stepIndex: ctx.stepIndex, target: null },
+    );
+  }
   return { waitMs: Date.now() - start, rect: null };
 }
 
@@ -901,7 +933,7 @@ async function publishSubmittedPeriod(page, ctx) {
 // The nine boxes a small business's quarter files, so a later scene that reads the return back
 // shows figures a viewer would recognise as a real return.
 const SUBMITTED_RETURN_BOXES = {
-  vatDueSales: "5508.00",
+  vatDueSales: "5598.00",
   vatDueAcquisitions: "0.00",
   vatReclaimedCurrPeriod: "5364.00",
   totalValueSalesExVAT: "27990",

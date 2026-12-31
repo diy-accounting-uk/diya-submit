@@ -29,7 +29,7 @@
     <header>
       <p class="chrome-fallback"><a href="../../">DIY Accounting Submit</a></p>
       <h1>Tax calculation</h1>
-      <p class="subtitle">See what the tax year owes, based on what you've submitted so far</p>
+      <p class="subtitle">See what HMRC calculates for the tax year, from what has been sent so far</p>
     </header>
 
     <main id="mainContent">
@@ -48,7 +48,7 @@
         class="form-container"
         data-requires-sign-in
         data-sign-in-title="Sign in to see your tax calculation"
-        data-sign-in-text="Sign in to see what the tax year owes, based on what you have sent so far."
+        data-sign-in-text="Sign in to see what HMRC calculates for the tax year, from what has been sent so far."
       >
         <h2>Calculate</h2>
         <form id="itsaCalculationTriggerForm" novalidate>
@@ -116,10 +116,7 @@
       <!-- Results Display -->
       <div id="calculationResults" class="results-container" style="display: none">
         <div id="calculationDisclaimer" class="status-message status-warning">
-          <span
-            >This is an estimate based on the information you've submitted so far. HMRC produced this calculation, and it may change if you
-            submit more information.</span
-          >
+          <span></span>
         </div>
 
         <div id="calculationFigures" style="display: none">

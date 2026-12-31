@@ -144,7 +144,10 @@
         </div>
 
         <h2>Carry forward</h2>
-        <p class="hint">The ordinary first-year-of-trading case, and any bad year. Also how a landlord's rental loss carries.</p>
+        <p class="hint" data-loss-of="trade">The ordinary first-year-of-trading case, and any bad year.</p>
+        <p class="hint" data-loss-of="property" hidden>
+          A property loss carries forward against later profits of the same property business, for as long as it takes.
+        </p>
         <div class="form-group">
           <label for="currentYearLosses">This year's loss to carry forward</label>
           <p id="currentYearLosses-money-hint" class="hint">For example, £600 or £193.54</p>
@@ -162,7 +165,7 @@
           </div>
         </div>
         <div class="form-group">
-          <label for="previousYearsLosses">Previous years' losses used this year</label>
+          <label for="previousYearsLosses">Earlier years' losses to carry forward</label>
           <p id="previousYearsLosses-money-hint" class="hint">For example, £600 or £193.54</p>
           <div class="input-prefix input-prefix--amount">
             <span class="prefix">£</span>
@@ -178,22 +181,45 @@
           </div>
         </div>
 
-        <h2>Carry sideways</h2>
-        <p class="hint">Set this year's trading loss against this year's other income. Real for a sole trader who also has a job.</p>
-        <div class="form-group">
-          <label for="currentYearGeneralIncome">Loss set against this year's other income</label>
-          <p id="currentYearGeneralIncome-money-hint" class="hint">For example, £600 or £193.54</p>
-          <div class="input-prefix input-prefix--amount">
-            <span class="prefix">£</span>
-            <input
-              type="text"
-              id="currentYearGeneralIncome"
-              name="currentYearGeneralIncome"
-              value="0"
-              aria-describedby="currentYearGeneralIncome-money-hint"
-              inputmode="decimal"
-              data-money="pounds-and-pence"
-            />
+        <div class="form-group" data-loss-of="property" hidden>
+          <div class="choice">
+            <input type="checkbox" id="lossFromAllowances" aria-describedby="lossFromAllowances-hint" /><label for="lossFromAllowances"
+              >This loss includes capital allowances or agricultural expenses</label
+            >
+          </div>
+          <p id="lossFromAllowances-hint" class="hint">
+            Only that part of a property loss can be set against other income.
+            <a href="https://www.gov.uk/hmrc-internal-manuals/property-income-manual/pim4220" target="_blank" rel="noopener"
+              >HMRC's rule on property losses</a
+            >
+          </p>
+        </div>
+
+        <div id="carrySidewaysSection">
+          <h2>Carry sideways</h2>
+          <p class="hint" data-loss-of="trade">
+            Set this year's trading loss against this year's other income. Use it when you have other income this year, such as wages from a
+            job.
+          </p>
+          <p class="hint" data-loss-of="property" hidden>
+            Set the part of the loss from capital allowances or agricultural expenses against this year's other income. Carry the rest
+            forward.
+          </p>
+          <div class="form-group">
+            <label for="currentYearGeneralIncome">Loss set against this year's other income</label>
+            <p id="currentYearGeneralIncome-money-hint" class="hint">For example, £600 or £193.54</p>
+            <div class="input-prefix input-prefix--amount">
+              <span class="prefix">£</span>
+              <input
+                type="text"
+                id="currentYearGeneralIncome"
+                name="currentYearGeneralIncome"
+                value="0"
+                aria-describedby="currentYearGeneralIncome-money-hint"
+                inputmode="decimal"
+                data-money="pounds-and-pence"
+              />
+            </div>
           </div>
         </div>
 
@@ -201,7 +227,7 @@
           <h2>Carry back</h2>
           <p class="hint">Carries a loss back to an earlier year. Not available for a property business.</p>
           <div class="form-group">
-            <label for="previousYearGeneralIncome">Set against an earlier year's general income</label>
+            <label for="previousYearGeneralIncome">Set against the previous year's income</label>
             <p id="previousYearGeneralIncome-money-hint" class="hint">For example, £600 or £193.54</p>
             <div class="input-prefix input-prefix--amount">
               <span class="prefix">£</span>

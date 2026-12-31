@@ -44,7 +44,8 @@ describe("the chat harness recording", () => {
   const script = readScript("mcp-harness");
 
   test("is made only where its first sentence is true: on the simulators", () => {
-    expect(script.scenes[0].steps[0].caption).toContain("local simulators");
+    const [firstSentence] = shownSteps(script).flatMap(({ caption, text }) => caption ?? text ?? []);
+    expect(firstSentence).toContain("local simulators");
     expect(script.environments).toEqual(["simulator"]);
   });
 

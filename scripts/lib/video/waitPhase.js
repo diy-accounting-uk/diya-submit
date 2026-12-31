@@ -10,7 +10,7 @@
 // those instead of for an actual wait. An action with no real wait to report never calls run(),
 // so the pill never arms for it.
 
-import { timerStart, timerSetCompressing, timerStop } from "./overlay.js";
+import { timerArm, timerStart, timerSetCompressing, timerStop } from "./overlay.js";
 
 // The actions whose handler wraps a real wait in ctx.waitPhase. createWaitPhase arms the timer
 // pill only for these, so a handler that calls ctx.waitPhase and is missing here never shows it.
@@ -51,7 +51,13 @@ export function createWaitPhase(page, step, unscaledPacing, capture, supportsTim
 
   async function run(fn) {
     if (!supportsTimer) return fn();
+    let shownInThisWait = false;
     let compressing = false;
+    let hasLeftArmedPage = false;
+    const noteNavigation = (frame) => {
+      if (!frame.parentFrame()) hasLeftArmedPage = true;
+    };
+    const { timerThresholdMs, timerFullScaleMs, waitCompressionAfterMs, waitCompressionFactor } = unscaledPacing;
     // A wait phase that spans a same-URL reload (ensureBundle's pass-granting round trip does
     // one) can have the threshold land in the narrow window where the old document is gone and
     // the new one hasn't parsed yet — the timerStart call silently drops on a destroyed
@@ -60,32 +66,37 @@ export function createWaitPhase(page, step, unscaledPacing, capture, supportsTim
     // same state back in front of a document that is definitely ready, so the overlay's event
     // log always ends up with the marker the acceptance check counts.
     const reassertOnLoad = () => {
-      if (shown) timerStart(page, label, unscaledPacing.timerFullScaleMs).catch(() => {});
-      if (shown && compressing) timerSetCompressing(page, true).catch(() => {});
+      if (!shownInThisWait) return;
+      timerStart(page, label, timerFullScaleMs).catch(() => {});
+      if (compressing) timerSetCompressing(page, true).catch(() => {});
     };
     page.on("load", reassertOnLoad);
+    page.on("framenavigated", noteNavigation);
+    if (label) await timerArm(page, label, timerFullScaleMs, timerThresholdMs, waitCompressionAfterMs).catch(() => {});
     const showTimer = label
       ? setTimeout(() => {
           shown = true;
-          timerStart(page, label, unscaledPacing.timerFullScaleMs).catch(() => {});
-        }, unscaledPacing.timerThresholdMs)
+          shownInThisWait = true;
+          if (hasLeftArmedPage) timerStart(page, label, timerFullScaleMs).catch(() => {});
+        }, timerThresholdMs)
       : null;
     const compressTimer = setTimeout(() => {
       compressing = true;
-      capture?.setCompression(true, unscaledPacing.waitCompressionFactor);
-      if (shown) timerSetCompressing(page, true).catch(() => {});
-    }, unscaledPacing.waitCompressionAfterMs);
+      capture?.setCompression(true, waitCompressionFactor);
+      if (shownInThisWait && hasLeftArmedPage) timerSetCompressing(page, true).catch(() => {});
+    }, waitCompressionAfterMs);
     try {
       return await fn();
     } finally {
       page.off("load", reassertOnLoad);
+      page.off("framenavigated", noteNavigation);
       clearTimeout(showTimer);
       clearTimeout(compressTimer);
       if (compressing) {
         capture?.setCompression(false);
-        if (shown) await timerSetCompressing(page, false).catch(() => {});
+        if (shownInThisWait) await timerSetCompressing(page, false).catch(() => {});
       }
-      if (shown) await timerStop(page).catch(() => {});
+      if (label) await timerStop(page).catch(() => {});
     }
   }
 

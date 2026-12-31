@@ -172,6 +172,47 @@ test.describe("MCP chat harness", () => {
     await expect(page.locator("#toolList")).toContainText("list_vat_obligations");
   });
 
+  test("names two servers, and lists the tools under the one that the conversation calls", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.setViewportSize({ width: 1280, height: 1100 });
+    await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+
+    const hosted = page.locator("#hostedServer");
+    const own = page.locator("#ownServer");
+    await expect(own.locator("#toolList")).toHaveText("Its 1 tools: list_vat_obligations.");
+    await expect(own).toContainText("It files VAT returns and Companies House accounts.");
+    await expect(own.locator("#configStdio")).toHaveText("claude mcp add diya-submit -- node mcp/bin/diya-submit-mcp.js");
+    await expect(own.locator("#conversationServer")).toContainText("signs in as a test account of its own and not as you");
+    await expect(own.locator("#conversationServer")).not.toContainText("simulator");
+    await expect(hosted).toContainText("it files nothing: you check the figures and file in your browser");
+    await expect(hosted.locator("#configHosted, #configConnector")).toHaveCount(2);
+    await expect(hosted.locator("#toolList, #conversationServer")).toHaveCount(0);
+  });
+
+  test("says that nothing is filed live only where the server runs on the simulators", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.addInitScript(() => {
+      window.envReady = Promise.resolve({ HMRC_SANDBOX_BASE_URI: "http://localhost:9000" });
+    });
+    await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#ownServer #conversationServer")).toContainText(
+      "Here it runs on local simulators of HMRC and Companies House, so nothing is filed live.",
+    );
+  });
+
+  test("on a deployed site the tools are listed under the hosted connector", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.route("**/api/v1/dev/mcp-harness/tools", (route) => route.fulfill({ status: 404, body: "Not found" }));
+    await page.route("**/mcp", (route) => route.fulfill({ json: { result: { tools: [{ name: "list_books" }] } } }));
+    await page.addInitScript(() => {
+      window.EntitlementStatus = { activityBundleHeld: async () => true };
+    });
+    await page.goto("http://localhost:3000/mcp-harness.html");
+    await expect(page.locator("#hostedServer #toolList")).toContainText("list_books");
+    await expect(page.locator("#hostedServer #conversationServer")).toHaveText("The conversation above calls the tools of this connector.");
+    await expect(page.locator("#ownServer #toolList, #ownServer #conversationServer")).toHaveCount(0);
+  });
+
   test("plays the question, the HMRC authorisation and the tool call, leaving the browser step idle when no tool hands back a link", async ({
     page,
   }) => {

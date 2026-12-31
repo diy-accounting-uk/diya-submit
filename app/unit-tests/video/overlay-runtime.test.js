@@ -43,6 +43,7 @@ function makeNode(tagName) {
     parentNode: null,
     isConnected: false,
     attributes: {},
+    getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }),
     setAttribute(name, value) {
       node.attributes[name] = value;
     },
@@ -461,6 +462,26 @@ describe("overlay-runtime.js", () => {
     const pill = label.parentNode;
     expect(pill.attributes).toHaveProperty(WAIT_TIMER_ATTRIBUTE);
     expect(pill.style.opacity).toBe("1");
+  });
+
+  test.each([
+    ["the lower edge", { innerWidth: 1920, innerHeight: 600 }, { left: "984px", top: "452px" }],
+    ["the right edge", { innerWidth: 1000, innerHeight: 1080 }, { left: "776px", top: "564px" }],
+    ["no edge", { innerWidth: 1920, innerHeight: 1080 }, { left: "984px", top: "564px" }],
+  ])("the wait timer stays in the picture for a pointer near %s", (_edge, frame, place) => {
+    globalThis.window.innerWidth = 1920;
+    globalThis.window.innerHeight = 1080;
+    const svc = loadRuntime();
+    svc.chapter("Year end");
+    Object.assign(globalThis.window, frame);
+    svc.timerStart("Waiting for HMRC", 5000);
+    const pill = findByText(globalThis.document.documentElement, "Waiting for HMRC").parentNode;
+    pill.getBoundingClientRect = () => {
+      const [left, top] = [parseFloat(pill.style.left), parseFloat(pill.style.top)];
+      return { left, top, right: left + 160, bottom: top + 64, width: 160, height: 64 };
+    };
+    svc.timerStart("Waiting for HMRC", 5000);
+    expect(pill.style).toMatchObject(place);
   });
 
   test("rebuilds its elements once they have come loose from the document", () => {

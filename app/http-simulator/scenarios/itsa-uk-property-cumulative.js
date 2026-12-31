@@ -64,18 +64,25 @@ const putErrorScenarios = {
   },
 };
 
+/** The year's running total up to the end of its first quarter. */
+function runningTotal(taxYear, ukProperty) {
+  const startYear = Number(String(taxYear).slice(0, 4));
+  return {
+    periodSummary: {
+      submittedOn: `${startYear}-07-10T09:30:00.000Z`,
+      fromDate: `${startYear}-04-06`,
+      toDate: `${startYear}-07-05`,
+      ukProperty,
+    },
+  };
+}
+
 const getScenarios = {
   UK_PROPERTY_FULL_EXPENSES: {
-    retrieve: () => ({
-      periodSummary: {
-        ukProperty: { income: { periodAmount: 5000 }, expenses: { repairsAndMaintenance: 1200 } },
-      },
-    }),
+    retrieve: (taxYear) => runningTotal(taxYear, { income: { periodAmount: 5000 }, expenses: { repairsAndMaintenance: 1200 } }),
   },
   UK_PROPERTY_CONSOLIDATED: {
-    retrieve: () => ({
-      periodSummary: { ukProperty: { income: { periodAmount: 5000 }, expenses: { consolidatedExpenses: 800 } } },
-    }),
+    retrieve: (taxYear) => runningTotal(taxYear, { income: { periodAmount: 5000 }, expenses: { consolidatedExpenses: 800 } }),
   },
   FOREIGN_PROPERTY: {
     status: 400,
@@ -105,14 +112,15 @@ export function getUkPropertyCumulativePutErrorForScenario(scenario) {
  * not-found, the same trap the dated period detail and adjustable summary retrieves carry, so
  * every call must send a scenario.
  * @param {string|undefined} scenario - Gov-Test-Scenario header value
+ * @param {string} taxYear - such as 2026-27
  * @returns {{periodSummary: object}|{status: number, body: object}}
  */
-export function getUkPropertyCumulativeGetForScenario(scenario) {
+export function getUkPropertyCumulativeGetForScenario(scenario, taxYear) {
   if (!scenario) return putErrorScenarios.NOT_FOUND;
 
   const scenarioUpper = scenario.toUpperCase();
   const entry = getScenarios[scenarioUpper];
   if (!entry) return putErrorScenarios.NOT_FOUND;
-  if (entry.retrieve) return entry.retrieve();
+  if (entry.retrieve) return entry.retrieve(taxYear);
   return entry;
 }

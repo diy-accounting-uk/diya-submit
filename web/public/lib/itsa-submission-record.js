@@ -791,14 +791,16 @@ export function periodCopyHtml({
   });
 }
 
+const PROPERTY_KINDS = ["uk-property", "foreign-property"];
+
 const LOSSES_SECTIONS = [
   {
-    heading: siteText("itsa.losses", "Losses"),
+    heading: siteText("itsa.field-losses-brought-forward", "Losses brought forward"),
     explanation: siteText(
       "itsa.record-explain-losses",
-      "These are the losses you told HMRC about for the year. A figure you left at 0 was not sent, so it does not appear.",
+      "These are the earlier years' losses you told HMRC you used this year. A figure you left at 0 was not sent, so it does not appear.",
     ),
-    none: siteText("itsa.record-no-losses", "You sent no losses for this year."),
+    none: siteText("itsa.record-no-losses", "You sent no losses brought forward for this year."),
     prefix: "losses",
   },
   {
@@ -806,6 +808,10 @@ const LOSSES_SECTIONS = [
     explanation: siteText(
       "itsa.record-explain-claims",
       "These are the claims you made for the year. A loss can carry forward, be set against this year's other income, or be carried back to an earlier year.",
+    ),
+    explanationOfProperty: siteText(
+      "itsa.record-explain-property-claims",
+      "These are the claims you made for the year. A property loss carries forward against later profits of the same property business. Only the part from capital allowances or agricultural expenses can be set against other income.",
     ),
     none: siteText("itsa.record-no-claims", "You sent no claims for this year."),
     prefix: "claims",
@@ -852,7 +858,7 @@ export function lossesCopyHtml({ kind, nino, businessId, taxYear, savedAt, corre
         : `<p class="no-data">${escapeRecordText(section.none)}</p>`;
     return {
       heading: section.heading,
-      explanation: section.explanation,
+      explanation: (PROPERTY_KINDS.includes(kind) && section.explanationOfProperty) || section.explanation,
       recordHtml: (index === 0 ? recordHead : "") + body,
     };
   });
@@ -871,13 +877,13 @@ export function lossesCopyHtml({ kind, nino, businessId, taxYear, savedAt, corre
 
 /**
  * The customer copy of a tax liability adjustments save: the amounts by which a carry-back
- * claim decreases the earlier year's liability, the year and the date HMRC accepted them.
+ * claim decreases the liability of the year of the loss, the year and the date HMRC accepted them.
  * HMRC answers the save with no body and no id of its own, so the tax year is the reference
  * and HMRC's correlation ID, when it sent one, is the last reference line.
  *
  * @param {object} input
  * @param {string} [input.nino]
- * @param {string} [input.taxYear] - the earlier year the claim decreases, e.g. "2025-26"
+ * @param {string} [input.taxYear] - the year of the loss, whose tax the claim decreases, e.g. "2026-27"
  * @param {string} [input.savedAt] - ISO timestamp of the save
  * @param {string|null} [input.correlationId] - HMRC's X-CorrelationId for the save
  * @param {object} [input.carryBackLossesDecrease] - empty when the claim saves nothing, for which HMRC deletes what it held
@@ -919,7 +925,7 @@ export function adjustmentsCopyHtml({ nino, taxYear, savedAt, correlationId, car
             )
           : siteText(
               "itsa.record-explain-carry-back",
-              "These are the amounts by which your carry-back claim decreases the tax due for this earlier year. A figure you left at 0 was not sent, so it does not appear.",
+              "These are the amounts that your carry-back claim saves. They are worked out from an earlier year's tax, and HMRC takes them off your tax for this year, the year of the loss. A figure you left at 0 was not sent, so it does not appear.",
             ),
         recordHtml: recordHead + body,
       },
