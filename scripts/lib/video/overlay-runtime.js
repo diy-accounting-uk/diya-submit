@@ -656,6 +656,14 @@
     timerArmed = [setTimeout(() => timerStart(label, fullScaleMs), showAfterMs), setTimeout(() => timerSetCompressing(true), fastAfterMs)];
   }
 
+  // A pointer near the lower or the right edge would put the pill outside the picture; the pill then
+  // stands on the other side of the pointer.
+  function keepTimerInPicture() {
+    const pill = timerPill.getBoundingClientRect();
+    if (pill.bottom > window.innerHeight - 8) timerPill.style.top = `${Math.max(8, pointerY - 24 - pill.height)}px`;
+    if (pill.right > window.innerWidth - 8) timerPill.style.left = `${Math.max(8, pointerX - 24 - pill.width)}px`;
+  }
+
   // A pointer beside the headline would put the pill over its words; the pill then stands right of it.
   function keepTimerOffHeadline() {
     if (headlineBox.style.opacity !== "1") return;
@@ -677,6 +685,7 @@
     timerCompressionEl.style.opacity = "0";
     timerPill.style.left = `${pointerX + 24}px`;
     timerPill.style.top = `${pointerY + 24}px`;
+    keepTimerInPicture();
     keepTimerOffHeadline();
     timerPill.style.opacity = "1";
     log("timerStart", { label });
