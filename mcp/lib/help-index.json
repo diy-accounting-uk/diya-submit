@@ -252,9 +252,9 @@
       "source": "Submit guide",
       "title": "Give away a digital pass",
       "section": "Passes",
-      "summary": "Choose Generate Digital Pass on the activities page. Enter a note for your own records in Notes (optional). Choose Generate pass. Under My generated passes, read the pass code and share it with the person who will use it.",
+      "summary": "Choose Generate Digital Pass on the Activities page. Read how many tokens the pass uses. Enter a note for your own records in Notes (optional). Choose Generate pass.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#generate-pass-digital",
-      "text": "Passes Open Generate Digital Pass Add a note (optional) Find the new pass Share this code Choose Generate Digital Pass on the activities page. Enter a note for your own records in Notes (optional). Choose Generate pass. Under My generated passes, read the pass code and share it with the person who will use it."
+      "text": "Passes Give away a digital pass 10 tokens a pass Add a note (optional) Find the new pass Share this code Choose Generate Digital Pass on the Activities page. Read how many tokens the pass uses. Enter a note for your own records in Notes (optional). Choose Generate pass. Under My generated passes, read the pass code and share it with the person who will use it."
     },
     {
       "source": "Submit guide",
@@ -278,7 +278,7 @@
       "section": "Bundles and your account",
       "summary": "Read your token balance in the header; each filing uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#tokens",
-      "text": "Bundles and your account Your balance, always on screen Open token usage What gave you tokens What spent them What a filing costs Read your token balance in the header; each filing uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens. When the button says Insufficient tokens, go to Bundles to get more."
+      "text": "Bundles and your account Your balance, always on screen Open token usage What gave you tokens What spent them What a filing costs Read your token balance in the header; each filing uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens. When you have too few tokens for a filing, follow the link under its button to Bundles to get more."
     },
     {
       "source": "Submit guide",

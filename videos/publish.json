@@ -4435,8 +4435,8 @@
         {
           "scene": "cost",
           "headline": "What a filing costs",
-          "caption": "A VAT return uses 1 token. With too few tokens, the button says Insufficient tokens and links to Bundles.",
-          "instruction": "When the button says Insufficient tokens, go to Bundles to get more."
+          "caption": "A VAT return uses 1 token. With too few tokens for a filing, its button is off and a link leads to Bundles.",
+          "instruction": "When you have too few tokens for a filing, follow the link under its button to Bundles to get more."
         }
       ],
       "awaitingRecording": true
@@ -4819,60 +4819,40 @@
         {
           "scene": "generate",
           "step": 1,
-          "headline": "Open Generate Digital Pass",
-          "caption": "This uses 10 tokens to make a pass you can share.",
-          "instruction": "Choose Generate Digital Pass on the activities page.",
-          "startSeconds": 15,
-          "thumb": "videos/generate-pass-digital/generate-0-thumb.webp",
-          "full": "videos/generate-pass-digital/generate-0.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 290,
-          "fullWidth": 1000,
-          "fullHeight": 606
+          "headline": "Give away a digital pass",
+          "caption": "A digital pass gives someone else free VAT access for a week.",
+          "instruction": "Choose Generate Digital Pass on the Activities page."
         },
         {
           "scene": "generate",
           "step": 3,
-          "headline": "Add a note (optional)",
-          "caption": "A note for your own records, not shown to whoever redeems it.",
-          "instruction": "Enter a note for your own records in Notes (optional).",
-          "startSeconds": 23,
-          "thumb": "videos/generate-pass-digital/generate-2-thumb.webp",
-          "full": "videos/generate-pass-digital/generate-2.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 256,
-          "fullWidth": 1000,
-          "fullHeight": 532
+          "headline": "10 tokens a pass",
+          "caption": "Generate pass uses 10 tokens to make a pass you can share.",
+          "instruction": "Read how many tokens the pass uses."
         },
         {
           "scene": "generate",
           "step": 4,
-          "headline": "Find the new pass",
-          "caption": "The new pass opens on Bundles, under My generated passes.",
-          "instruction": "Choose Generate pass.",
-          "startSeconds": 31,
-          "thumb": "videos/generate-pass-digital/generate-3-thumb.webp",
-          "full": "videos/generate-pass-digital/generate-3.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "headline": "Add a note (optional)",
+          "caption": "A note for your own records, not shown to whoever redeems it.",
+          "instruction": "Enter a note for your own records in Notes (optional)."
         },
         {
           "scene": "generate",
           "step": 6,
+          "headline": "Find the new pass",
+          "caption": "The new pass is on Bundles, under My generated passes.",
+          "instruction": "Choose Generate pass."
+        },
+        {
+          "scene": "generate",
+          "step": 7,
           "headline": "Share this code",
           "caption": "This is the pass code. Share the code, its link or its QR code.",
-          "instruction": "Under My generated passes, read the pass code and share it with the person who will use it.",
-          "startSeconds": 40,
-          "thumb": "videos/generate-pass-digital/generate-5-thumb.webp",
-          "full": "videos/generate-pass-digital/generate-5.webp",
-          "thumbWidth": 480,
-          "thumbHeight": 518,
-          "fullWidth": 1000,
-          "fullHeight": 1080
+          "instruction": "Under My generated passes, read the pass code and share it with the person who will use it."
         }
-      ]
+      ],
+      "awaitingRecording": true
     },
     {
       "id": "generate-pass-physical",

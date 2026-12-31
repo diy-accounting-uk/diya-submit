@@ -113,15 +113,15 @@
             "name": "Bundles"
           },
           "expectsNavigation": true,
-          "waitFor": "#catalogBundles .service-item",
-          "caption": "Bundles decide which activities you can run.",
-          "headline": "Open your bundles",
-          "keyWord": "bundles"
+          "waitFor": "#catalogBundles .service-item"
         },
         {
           "action": "await",
           "until": "button[data-bundle-id='day-guest']",
-          "label": "Your bundles"
+          "label": "Your bundles",
+          "caption": "Bundles decide which activities you can run.",
+          "headline": "Bundles open activities",
+          "keyWord": "Bundles"
         },
         {
           "action": "point",
@@ -151,6 +151,13 @@
             "role": "link",
             "name": "Activities"
           },
+          "expectsNavigation": true,
+          "waitFor": "#dynamicActivities button"
+        },
+        {
+          "action": "await",
+          "until": "#dynamicActivities button",
+          "label": "Your activities",
           "caption": "Every activity starts from the home page, once you're signed in.",
           "headline": "Every activity starts here",
           "keyWord": "activity",
