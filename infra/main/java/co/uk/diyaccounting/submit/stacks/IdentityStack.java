@@ -481,6 +481,11 @@ public class IdentityStack extends Stack {
             cfnOutput(this, "ProdProofRoleArn", prodProofRole.getRoleArn());
         }
 
+        if (YOUTUBE_QUEUE_ENV_NAME.equals(props.envName())) {
+            var youtubeQueueRole = createYoutubeQueueRole(githubOidcProviderArn, props);
+            cfnOutput(this, "YoutubeQueueRoleArn", youtubeQueueRole.getRoleArn());
+        }
+
         var closedPackagePublishRole = createClosedPackagePublishRole(githubOidcProviderArn, props);
         cfnOutput(this, "ClosedPackagePublishRoleArn", closedPackagePublishRole.getRoleArn());
         if (CLOSED_PACKAGE_READ_ENV_NAME.equals(props.envName())) {
@@ -524,6 +529,14 @@ public class IdentityStack extends Stack {
     static final String PROD_PROOF_ENV_NAME = "prod";
     static final String PROD_PROOF_ROLE_NAME = "submit-prod-proof-role";
     static final String PROD_PROOF_WORKFLOW = "prod-proof.yml";
+
+    // The YouTube queue role exists in the prod account only, which holds the channel's sign-in. The
+    // youtube-queue.yml workflow assumes it on main to upload the product videos and to make them public.
+    static final String YOUTUBE_QUEUE_ENV_NAME = "prod";
+    static final String YOUTUBE_QUEUE_ROLE_NAME = "submit-prod-youtube-queue-role";
+    static final String YOUTUBE_QUEUE_WORKFLOW = "youtube-queue.yml";
+    static final List<String> YOUTUBE_QUEUE_SECRET_NAMES =
+            List.of("prod/submit/youtube/oauth_client", "prod/submit/youtube/refresh_token");
 
     // The repository that builds the private npm package, and its workflow that publishes it.
     static final TrustedRepository CLOSED_PACKAGE_SOURCE =
@@ -897,6 +910,27 @@ public class IdentityStack extends Stack {
                 .resources(environmentTables)
                 .build());
 
+        return role;
+    }
+
+    // The two secrets use the account's aws/secretsmanager key, so no KMS grant is needed.
+    private Role createYoutubeQueueRole(String githubOidcProviderArn, IdentityStackProps props) {
+        var role = githubMainWorkflowRole(
+                props.resourceNamePrefix() + "-YoutubeQueueRole",
+                YOUTUBE_QUEUE_ROLE_NAME,
+                YOUTUBE_QUEUE_WORKFLOW,
+                githubOidcProviderArn,
+                props.trustedRepositories(),
+                mainSubjects(props.trustedRepositories()));
+        role.addToPolicy(allow(
+                List.of("secretsmanager:GetSecretValue"),
+                YOUTUBE_QUEUE_SECRET_NAMES.stream()
+                        .map(name -> "arn:aws:secretsmanager:%s:%s:secret:%s-??????"
+                                .formatted(
+                                        props.getEnv().getRegion(),
+                                        props.getEnv().getAccount(),
+                                        name))
+                        .toList()));
         return role;
     }
 

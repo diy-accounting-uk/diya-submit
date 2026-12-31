@@ -35,6 +35,9 @@ services = [
   "youtube.googleapis.com",
   # YouTube Analytics (traffic sources, watch time, end-screen clicks) for the token that scripts/youtube-upload.js holds.
   "youtubeanalytics.googleapis.com",
+  # Cloud Monitoring holds the day's used units of the YouTube quota (serviceruntime.googleapis.com/quota/rate/net_usage),
+  # which youtube-queue.yml reads before it uploads. The service account reads it with roles/owner, below.
+  "monitoring.googleapis.com",
   "googleads.googleapis.com",
   # Data Manager (infra/google/ads/ads-conversions-upload.js): events:ingest for paid conversions.
   "datamanager.googleapis.com",
@@ -97,7 +100,8 @@ roles = ["predefinedRoles/admin"]
 # GA4_BIGQUERY_DATASET_ID). Owner lets the service account manage the BigQuery link and export
 # config from the GCP side; bigquery.jobUser lets ga4EventExportPull.js run the query jobs that
 # read the daily export tables (Owner already carries this, the role is listed explicitly in
-# case Owner is ever narrowed).
+# case Owner is ever narrowed). Owner also carries the read of a metric that youtube-queue.yml
+# makes; without Owner it needs roles/monitoring.viewer.
 #
 # One entry per (project_id, member) pair, with the full set of roles that member should hold
 # on that project. To revoke a role, remove it from this list; to stop tracking a member on a

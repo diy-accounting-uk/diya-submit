@@ -2,6 +2,8 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import TOML from "@iarna/toml";
 import {
   parseArgs,
   planEnables,
@@ -80,5 +82,21 @@ services = ["drive.googleapis.com", "picker.googleapis.com"]
     expect(selectTargets(targets, "diy-accounting-submit")).toHaveLength(1);
     expect(selectTargets(targets, null)).toHaveLength(2);
     expect(() => selectTargets(targets, "nope")).toThrow(/declares no APIs/);
+  });
+});
+
+describe("the declared Google project", () => {
+  const toml = readFileSync("infra/google/gcp/project.toml", "utf8");
+
+  it("has the API that holds the used units of the YouTube quota", () => {
+    expect(parseConfig(toml)).toContain("monitoring.googleapis.com");
+  });
+
+  it("lets the service account read a metric", () => {
+    const { service_account: account, gcp } = TOML.parse(toml);
+    const binding = gcp.project_bindings.find(
+      (entry) => entry.project_id === DEFAULT_PROJECT && entry.member === `serviceAccount:${account.email}`,
+    );
+    expect(binding.roles.some((role) => ["roles/owner", "roles/monitoring.viewer"].includes(role))).toBe(true);
   });
 });

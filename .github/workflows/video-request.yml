@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-230 Start a video workflow from a pushed branch
+# - **Use when:** a session that can push a branch and cannot dispatch a workflow must start video-capture.yml or youtube-queue.yml.
+# - **Does:** video-request.yml runs on a push of a branch claude/video-request-<request>. scripts/video-request.mjs reads video-request.md from the pushed commit, checks the request id, the workflow and each input against its lists, deletes the branch and dispatches the workflow on main. It refuses everything else, and a refused request is a red run.
+# - **Run:** push `claude/video-request-<YYYYMMDD>T<HHMMSS>Z-<4 hex>`: main with one commit that adds `video-request.md`
+# - **Entry:** `.github/workflows/video-request.yml`; `scripts/video-request.mjs:parseRequest`
+# - **Files:** .github/workflows/video-request.yml, scripts/video-request.mjs, app/unit-tests/scripts/videoRequest.test.js
+# - **Keywords:** video request, request branch, dispatch from a push, video-capture, youtube-queue, workflow_dispatch
+# - **Related:** OPS-139, DEV-40, DEV-41
+# @end-capability
+
+name: video-request
+run-name: "video request from ${{ github.ref_name }}"
+
+on:
+  push:
+    branches:
+      - 'claude/video-request-*'
+
+permissions: {}
+
+jobs:
+  request:
+    name: 'start the workflow of the request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      # The dispatch of the workflow.
+      actions: write
+      # The deletion of the request's branch.
+      contents: write
+    steps:
+      # main's script judges the request, so the checkout is main's and nothing of the branch runs.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 3
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Checkout (second try)
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        timeout-minutes: 3
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-toolchain
+        with:
+          npm-install: none
+          npm-cache: 'false'
+
+      - name: Check the request, delete its branch and start its workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/video-request.mjs
