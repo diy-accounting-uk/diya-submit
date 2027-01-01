@@ -683,6 +683,9 @@ public class IdentityStack extends Stack {
                                 props.getEnv().getRegion(), props.getEnv().getAccount(), name))
                         .toList())
                 .build());
+
+        // npm run closed:install on a worker and on the coordinator's laptop.
+        closedPackageReadStatements(props).forEach(cloudWorkerRole::addToPolicy);
     }
 
     private static PolicyStatement allow(List<String> actions, List<String> resources) {

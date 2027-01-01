@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import co.uk.diyaccounting.submit.constructs.AbstractApiLambdaProps;
 import co.uk.diyaccounting.submit.stacks.CompaniesHouseStack;
+import co.uk.diyaccounting.submit.utils.FraudPreventionSwitch;
 import co.uk.diyaccounting.submit.utils.OriginVerifyHelper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -355,6 +356,11 @@ class LambdaEnvironmentWiringCdkResourceTest {
                         environment == null ? Map.of() : (Map<String, Object>) environment.get("Variables");
                 if (variables == null) variables = Map.of();
 
+                // A function without the switch sends HMRC no fraud prevention header, and nothing else shows it.
+                if (transitiveFiles.stream().anyMatch(LambdaEnvironmentWiringCdkResourceTest::callsHmrc)) {
+                    requiredEnvVars.add(FraudPreventionSwitch.VARIABLE);
+                }
+
                 for (String required : requiredEnvVars) {
                     if (isAllowListed(required, handlerFile)) continue;
                     if (!variables.containsKey(required)) {
@@ -377,6 +383,11 @@ class LambdaEnvironmentWiringCdkResourceTest {
                 missingSsmGrants.isEmpty(),
                 "Handlers importing app/lib/appClientResolver.js whose role is not granted ssm:GetParameter on all "
                         + "two app-client-id parameters:\n" + String.join("\n", missingSsmGrants));
+    }
+
+    private static boolean callsHmrc(Path file) {
+        String path = file.toString().replace('\\', '/');
+        return path.endsWith("app/services/hmrcApi.js") || path.endsWith("app/lib/fraudPrevention.js");
     }
 
     private static final String INTEGRATION_CALLS_ENV_NAME = "INTEGRATION_CALLS_DYNAMODB_TABLE_NAME";

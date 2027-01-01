@@ -227,7 +227,9 @@ function dockerBuildAndPush(config) {
 
   // Build ARM64 image
   console.log("Building ARM64 Docker image...");
-  run(`docker buildx build --platform linux/arm64 --provenance=false --load -t ${localTag} -f Dockerfile .`);
+  run(
+    `DIYA_FRAUD_PREVENTION_HEADERS=true ENVIRONMENT_NAME=${config.environmentName} scripts/docker-build.sh --platform linux/arm64 --provenance=false --load -t ${localTag}`,
+  );
 
   // Push to eu-west-2
   console.log(`\nPushing to ECR eu-west-2 (${config.ecrRepoEuw2})...`);

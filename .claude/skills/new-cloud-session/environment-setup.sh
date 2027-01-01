@@ -63,7 +63,9 @@ java -version
 age --version
 aws --version
 # Dependencies and the Playwright browser, in each work repository checkout (the script starts in
-# /home/user, one level above the checkout)
+# /home/user, one level above the checkout). The VM has no AWS credentials yet, so the closed package stays out;
+# the collaborate skill says how a worker installs it later.
+export DIYA_FRAUD_PREVENTION_HEADERS=false
 for d in diya-submit-cloud-*/; do
 if [ -f "$d/package-lock.json" ]; then
 (cd "$d" && npm ci && (cd mcp && npm ci) && npx playwright install --with-deps chromium chromium-headless-shell)

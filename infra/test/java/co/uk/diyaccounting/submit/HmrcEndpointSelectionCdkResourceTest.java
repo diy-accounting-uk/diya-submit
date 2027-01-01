@@ -64,6 +64,7 @@ class HmrcEndpointSelectionCdkResourceTest {
     @SetEnvironmentVariable.SetEnvironmentVariables({
         @SetEnvironmentVariable(key = "ENVIRONMENT_NAME", value = "ci"),
         @SetEnvironmentVariable(key = "DEPLOYMENT_NAME", value = "ci-ep"),
+        @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
         @SetEnvironmentVariable(key = "HMRC_CLIENT_ID", value = SANDBOX_CLIENT_ID),
         @SetEnvironmentVariable(key = "HMRC_BASE_URI", value = SANDBOX_BASE_URI),
         @SetEnvironmentVariable(key = "HMRC_AGENT_AUTHORISATION_BASE_URI", value = SANDBOX_BASE_URI),
@@ -89,6 +90,7 @@ class HmrcEndpointSelectionCdkResourceTest {
     @SetEnvironmentVariable.SetEnvironmentVariables({
         @SetEnvironmentVariable(key = "ENVIRONMENT_NAME", value = "prod"),
         @SetEnvironmentVariable(key = "DEPLOYMENT_NAME", value = "prod-ep"),
+        @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
     })
     void hmrcLambdasFallBackToTheProductionValuesInCdkJson() throws IOException {
         var application = synthesise();

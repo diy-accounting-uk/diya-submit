@@ -101,6 +101,7 @@ jobs:
         uses: ./.github/actions/setup-toolchain
         with:
           npm-install: scripts
+          closed-package: read-role
 
       - name: Install the Playwright browser
         run: npx playwright install --with-deps chromium

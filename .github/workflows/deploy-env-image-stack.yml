@@ -81,16 +81,26 @@ jobs:
         with:
           platforms: arm64
 
-      - name: Build env image (ARM64)
+      # The cache of Actions is open to others, so the closed package goes into the second build alone.
+      - name: Build the layers of the image without the closed package, for the cache
         run: |
-          docker buildx build \
+          scripts/docker-build.sh \
             --platform linux/arm64 \
             --provenance=false \
             --cache-from type=gha \
             --cache-to type=gha,mode=max \
+            --output type=cacheonly
+
+      - name: Build env image (ARM64) with the closed package
+        env:
+          DIYA_FRAUD_PREVENTION_HEADERS: 'true'
+          ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+        run: |
+          scripts/docker-build.sh \
+            --platform linux/arm64 \
+            --provenance=false \
             --load \
-            -t "env-${{ inputs.image-name }}:${{ github.sha }}" \
-            -f Dockerfile .
+            -t "env-${{ inputs.image-name }}:${{ github.sha }}"
 
       - name: Login to ECR
         run: |

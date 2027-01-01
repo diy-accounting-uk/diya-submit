@@ -66,6 +66,7 @@ jobs:
         uses: ./.github/actions/setup-toolchain
         with:
           npm-install: scripts
+          closed-package: read-role
 
       # The full output overflows the job log's display limit, so it goes to a file kept as
       # an artifact and the console shows its last 29000 lines, where vitest's summary is.
@@ -94,6 +95,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         id: checkout
@@ -136,6 +138,11 @@ jobs:
         env:
           NPM_CONFIG_FETCH_RETRIES: "3"
 
+      - name: Install the closed package
+        uses: ./.github/actions/closed-install
+        with:
+          role-to-assume: arn:aws:iam::367191799875:role/submit-ci-closed-package-read-role
+
       - run: npx vitest run
         working-directory: mcp
 
@@ -161,6 +168,7 @@ jobs:
         uses: ./.github/actions/setup-toolchain
         with:
           npm-install: scripts
+          closed-package: read-role
 
       - run: npm run test:system
 
@@ -190,6 +198,11 @@ jobs:
         timeout-minutes: 6
         env:
           NPM_CONFIG_FETCH_RETRIES: "3"
+
+      - name: Install the closed package
+        uses: ./.github/actions/closed-install
+        with:
+          role-to-assume: arn:aws:iam::367191799875:role/submit-ci-closed-package-read-role
 
       - name: Build bundle for tests
         run: npm run bundle
@@ -224,6 +237,7 @@ jobs:
         uses: ./.github/actions/setup-toolchain
         with:
           npm-install: scripts
+          closed-package: read-role
 
       - run: scripts/playwright-install-chromium.sh
 

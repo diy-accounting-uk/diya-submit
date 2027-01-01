@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# Installs the closed npm package after the job's own npm install, and turns the fraud prevention headers on for
+# the steps that follow. scripts/closed-install.mjs holds the capability.
+#
+# A job with a deploy role calls it after the role, with no input. A job with no AWS role gives role-to-assume and
+# needs id-token: write; the read role's credentials reach the install alone, because the tests use made-up ones.
+# The read role trusts a branch or a pull request, so a job that names a GitHub environment cannot take it.
+# A fork has no access to the store: its jobs run with no header.
+
+name: "Install the closed package"
+description: "The closed npm package from CodeArtifact, and DIYA_FRAUD_PREVENTION_HEADERS for the next steps"
+
+inputs:
+  role-to-assume:
+    description: "Role that reads the store; empty uses the credentials that the job has"
+    required: false
+    default: ""
+  environment-name:
+    description: "The account whose store is read: ci or prod"
+    required: false
+    default: "ci"
+
+runs:
+  using: composite
+  steps:
+    - name: Find out whether this repository may read the store
+      id: access
+      shell: bash
+      env:
+        HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+      run: |
+        if [ "$GITHUB_REPOSITORY" = "diy-accounting-uk/diya-submit" ] && [ "$HEAD_REPOSITORY" = "$GITHUB_REPOSITORY" ]; then
+          echo "allowed=true" >> "$GITHUB_OUTPUT"
+          echo "DIYA_FRAUD_PREVENTION_HEADERS=true" >> "$GITHUB_ENV"
+        else
+          echo "allowed=false" >> "$GITHUB_OUTPUT"
+          echo "DIYA_FRAUD_PREVENTION_HEADERS=false" >> "$GITHUB_ENV"
+          echo "A fork cannot read the closed package, so this job sends no fraud prevention header."
+        fi
+
+    - name: Assume the role that reads the store
+      if: ${{ steps.access.outputs.allowed == 'true' && inputs.role-to-assume != '' }}
+      id: role
+      uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+      with:
+        role-to-assume: ${{ inputs.role-to-assume }}
+        aws-region: eu-west-2
+        audience: sts.amazonaws.com
+        role-skip-session-tagging: true
+        output-credentials: true
+        output-env-credentials: false
+        retry-max-attempts: 3
+
+    - name: Install with the role that reads the store
+      if: ${{ steps.access.outputs.allowed == 'true' && inputs.role-to-assume != '' }}
+      shell: bash
+      env:
+        ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+        AWS_ACCESS_KEY_ID: ${{ steps.role.outputs.aws-access-key-id }}
+        AWS_SECRET_ACCESS_KEY: ${{ steps.role.outputs.aws-secret-access-key }}
+        AWS_SESSION_TOKEN: ${{ steps.role.outputs.aws-session-token }}
+      run: npm run closed:install
+
+    - name: Install with the job's own credentials
+      if: ${{ steps.access.outputs.allowed == 'true' && inputs.role-to-assume == '' }}
+      shell: bash
+      env:
+        ENVIRONMENT_NAME: ${{ inputs.environment-name }}
+      run: npm run closed:install

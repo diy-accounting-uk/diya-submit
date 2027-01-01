@@ -159,6 +159,9 @@ jobs:
           deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Install the closed package
+        uses: ./.github/actions/closed-install
+
       - name: Read TEST_AUTH_PROVIDER
         id: auth-provider
         shell: bash

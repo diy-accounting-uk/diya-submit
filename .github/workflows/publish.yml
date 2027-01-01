@@ -136,6 +136,7 @@ jobs:
         uses: ./.github/actions/setup-toolchain
         with:
           npm-install: scripts
+          closed-package: read-role
 
       - name: Run npm tests
         run: npm test

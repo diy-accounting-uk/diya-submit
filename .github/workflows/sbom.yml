@@ -27,6 +27,7 @@ on:
       - 'infra/**'
       - 'pom.xml'
       - 'Dockerfile*'
+      - 'closed-package.json'
       - '.github/workflows/sbom.yml'
   workflow_dispatch:
 

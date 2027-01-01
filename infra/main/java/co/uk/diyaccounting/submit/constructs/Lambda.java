@@ -19,6 +19,7 @@ package co.uk.diyaccounting.submit.constructs;
 
 import static co.uk.diyaccounting.submit.utils.Kind.infof;
 
+import co.uk.diyaccounting.submit.utils.FraudPreventionSwitch;
 import co.uk.diyaccounting.submit.utils.IntegrationCallAccess;
 import co.uk.diyaccounting.submit.utils.OperatorEmailsHelper;
 import co.uk.diyaccounting.submit.utils.OriginVerifyHelper;
@@ -137,7 +138,7 @@ public class Lambda {
         }
 
         // Add X-Ray environment variables if enabled
-        var environment = new java.util.HashMap<>(props.environment());
+        var environment = FraudPreventionSwitch.withSwitch(props.environment());
         environment.put("AWS_XRAY_TRACING_NAME", props.ingestFunctionName());
         OriginVerifyHelper.addEnvironment(props, environment);
         var dockerFunctionBuilder = DockerImageFunction.Builder.create(scope, props.idPrefix() + "-fn")

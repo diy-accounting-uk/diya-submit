@@ -26,6 +26,21 @@ RUN npm ci --omit=dev --ignore-scripts
 COPY mcp/package.json mcp/package-lock.json mcp/
 RUN npm ci --omit=dev --ignore-scripts --prefix mcp
 
+# The closed package, in a stage of its own. The token that reads it is a build secret, which no layer holds
+# (scripts/docker-build.sh gives it), and the npm cache goes before the layer ends.
+FROM builder AS closed-package
+ARG DIYA_FRAUD_PREVENTION_HEADERS=false
+COPY closed-package.json closed-package.json
+RUN --mount=type=secret,id=closed-package-npmrc \
+    mkdir -p /closed/node_modules/@diya-private \
+    && if [ "$DIYA_FRAUD_PREVENTION_HEADERS" = "true" ]; then \
+      if [ ! -s /run/secrets/closed-package-npmrc ]; then echo "the build secret closed-package-npmrc is missing" >&2; exit 1; fi \
+      && npm install --prefix /closed --no-save --ignore-scripts --no-audit --no-fund --no-update-notifier \
+        --userconfig /run/secrets/closed-package-npmrc --cache /tmp/closed-npm-cache \
+        "$(node -p 'const { name, version } = require("./closed-package.json"); name + "@" + version')" \
+      && rm -rf /tmp/closed-npm-cache; \
+    fi
+
 # Final stage: ARM64 Lambda base image
 FROM public.ecr.aws/lambda/nodejs:26
 
@@ -95,5 +110,8 @@ COPY infra/stripe/stripe.toml infra/stripe/stripe.toml
 COPY infra/google/ads/ads.toml infra/google/ads/ads.toml
 # msAdsCostPull.js reads the Microsoft Advertising account and secret names from here.
 COPY infra/microsoft/ads/msads.toml infra/microsoft/ads/msads.toml
+
+# Last, so that every layer above is the same with and without the closed package
+COPY --from=closed-package /closed/node_modules/@diya-private ./node_modules/@diya-private
 
 # Lambda will use CMD override from CDK EcrImageCodeProps

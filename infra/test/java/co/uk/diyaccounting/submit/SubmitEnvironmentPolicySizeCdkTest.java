@@ -34,6 +34,7 @@ import software.amazon.awscdk.assertions.Template;
     @SetEnvironmentVariable(key = "ENVIRONMENT_NAME", value = "ci"),
     @SetEnvironmentVariable(key = "DEPLOYMENT_NAME", value = "ci"),
     @SetEnvironmentVariable(key = "BASE_IMAGE_TAG", value = "env-policy-size-test"),
+    @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
     @SetEnvironmentVariable(key = "COLLAB_COORDINATOR_PUBLIC_KEY_PATH", value = "target/no-such-coordinator.pub"),
     @SetEnvironmentVariable(
             key = "GOOGLE_CLIENT_SECRET_ARN",
