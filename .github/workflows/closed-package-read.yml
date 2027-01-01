@@ -1,0 +1,63 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+
+# @capability OPS-233 Read the closed package from a pull request
+# - **Use when:** a pull request's jobs must install the closed npm package, or its read role or its store changed.
+# - **Does:** closed-package-read.yml takes the read role of ci in a pull request's own job, Dependabot's included, and fetches the closed package from CodeArtifact. It fails when GitHub gives the job no identity token, when the role refuses it, or when the store lacks the version.
+# - **Run:** `gh workflow run closed-package-read.yml --ref <branch>`
+# - **Entry:** `.github/workflows/closed-package-read.yml`
+# - **Files:** .github/workflows/closed-package-read.yml, infra/main/java/co/uk/diyaccounting/submit/names/ClosedPackageNames.java
+# - **Keywords:** codeartifact, closed package, private npm package, read role, oidc, dependabot, pull request
+# - **Related:** OPS-36
+# @end-capability
+
+name: closed-package-read
+run-name: 'closed package read from ${{ github.ref_name }}'
+
+on:
+  pull_request:
+  push:
+    branches:
+      - 'dependabot/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    name: read the closed package
+    # GitHub gives a pull request from a fork no identity token.
+    if: github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ACCOUNT: '367191799875'
+      DOMAIN: submit
+      REPOSITORY: closed-packages
+      PACKAGE: '@diya-private/fraud-prevention@1.0.1'
+    steps:
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: arn:aws:iam::367191799875:role/submit-ci-closed-package-read-role
+          aws-region: eu-west-2
+
+      - name: Fetch the package
+        shell: bash
+        run: |
+          set -euo pipefail
+          token=$(aws codeartifact get-authorization-token --domain "$DOMAIN" --domain-owner "$ACCOUNT" \
+            --duration-seconds 900 --query authorizationToken --output text)
+          echo "::add-mask::${token}"
+          endpoint=$(aws codeartifact get-repository-endpoint --domain "$DOMAIN" --domain-owner "$ACCOUNT" \
+            --repository "$REPOSITORY" --format npm --query repositoryEndpoint --output text)
+          (
+            umask 077
+            printf '@diya-private:registry=%s\n%s:_authToken=%s\n' "$endpoint" "${endpoint#https:}" "$token" > "${RUNNER_TEMP}/npmrc"
+          )
+          export NPM_CONFIG_USERCONFIG="${RUNNER_TEMP}/npmrc"
+          npm pack "$PACKAGE" --pack-destination "$RUNNER_TEMP" --silent
+          echo "::notice title=closed-package-read::${GITHUB_ACTOR} read ${PACKAGE} on ${GITHUB_EVENT_NAME}"
