@@ -94,7 +94,7 @@ function buildVideo(video, { recordings, node }) {
   if (!list.videos.some(({ id }) => id === script)) throw new Error(`${script} is not in ${listPath}`);
   const pipelineVersion = readPipelineVersion(`target/videos/${artifact}/${script}.mp4`);
   const videos = list.videos.map((entry) =>
-    entry.id === script ? withRecording(entry, { run, artifact, pipelineVersion, videoId }) : entry,
+    entry.id === script ? withRecording(entry, { run, artifact, pipelineVersion, videoId }, console.log) : entry,
   );
   savePublishList({ ...list, videos }, listPath);
   if (proof) return;

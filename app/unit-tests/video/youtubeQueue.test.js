@@ -5,7 +5,7 @@
 //
 // The steps of the queue against a made-up channel, which counts its units as YouTube does and can refuse a call.
 
-import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -292,6 +292,46 @@ describe("the steps of the queue", () => {
     expect(texts[0]).toBe("Do this now: https://submit.diyaccounting.co.uk/go/tokens");
   });
 
+  describe("of a recording with chapters", () => {
+    const files = { vtt: "target/videos/video-tokens-simulator/tokens.vtt", script: "videos/tokens.json" };
+    const labels = ["Home", "About", "Guide"];
+    beforeEach(() => {
+      const cue = (label, at) => `00:${at}.000 --> 00:${at + 14}.000\nThis is ${label}\n`;
+      fs.writeFileSync(files.vtt, `WEBVTT\n\n${labels.map((label, index) => cue(label, 10 + index * 15)).join("\n")}`);
+      const scenes = labels.map((label) => ({ id: label, chapter: label, steps: [{ action: "caption", text: `This is ${label}` }] }));
+      fs.writeFileSync(files.script, JSON.stringify({ scenes }));
+      list.videos[1].localizations.no.description += "\n\n00:00 Gammel\n00:28 Eldre\n00:49 Eldst";
+      list.videos[1].chapterNames = { Home: { no: "Hjem" }, About: { no: "Om oss" }, Guide: { no: "Veiledning" } };
+    });
+    afterEach(() => {
+      fs.writeFileSync(files.vtt, "WEBVTT\n");
+      fs.writeFileSync(files.script, JSON.stringify({ scenes: [] }));
+    });
+
+    test("a translation goes up with its own chapter names at the new times", async () => {
+      await run("upload", [fresh("tokens")]);
+      expect(channel.lastResource.snippet.description).toMatch(/\n\n00:00 Home\n00:25 About\n00:40 Guide$/);
+      expect(channel.lastResource.localizations.no.description).toMatch(/[^\n]\n\n00:00 Hjem\n00:25 Om oss\n00:40 Veiledning$/);
+    });
+
+    test("a translation that lacks a chapter's name goes up without chapter lines, and the log names all three", async () => {
+      delete list.videos[1].chapterNames.About;
+      const log = vi.fn();
+      const [item] = (await run("upload", [fresh("tokens")], { log })).items;
+      expect(item.error).toBeNull();
+      expect(channel.lastResource.snippet.description).toContain("00:25 About");
+      expect(channel.lastResource.localizations.no.description).not.toMatch(/\d\d:\d\d/);
+      expect(log).toHaveBeenCalledWith('tokens: no chapter lines in no, because chapterNames lacks "About" in no');
+    });
+
+    test("a translation over YouTube's length stops the video before its upload", async () => {
+      list.videos[1].localizations.no.description = "a".repeat(5001);
+      const [item] = (await run("upload", [fresh("tokens")])).items;
+      expect(item).toMatchObject({ videoId: null, error: "failed-translation-too-long" });
+      expect(uploadsOf()).toBe(0);
+    });
+  });
+
   const quota = { reason: "quotaExceeded", status: 403 };
 
   test.each([
@@ -562,7 +602,7 @@ test("a recording with fewer than three chapters has none, and not the old recor
       description: typed,
       localizations: { no: { title: "Tittel", description: typed } },
     });
-    const recorded = withRecording(old, { run: 8, artifact: "video-tour-ci", pipelineVersion: 13, videoId: "newvideo001" });
+    const recorded = withRecording(old, { run: 8, artifact: "video-tour-ci", pipelineVersion: 13, videoId: "newvideo001" }, () => {});
     expect(JSON.parse(JSON.stringify(recorded))).not.toHaveProperty("chapters");
     expect(recorded.description).toBe("About.");
     expect(recorded.localizations).toEqual({ no: { title: "Tittel", description: "About." } });

@@ -7,7 +7,8 @@
 // Store each video's YouTube chapters in videos/publish.json, read from the entry's caption file
 // (captionFile, WebVTT) and the scene chapter labels of videos/<id>.json. An entry whose caption
 // file or scene script is absent keeps what it has. scripts/youtube-upload.js --sync-metadata then
-// writes the chapter lines into the descriptions.
+// writes the chapter lines into the descriptions. A translation holds its chapter lines in its own text:
+// they are written here, from the entry's chapterNames, when its chapters change.
 //
 // Usage: node scripts/youtube-chapters.mjs [--check]
 //        node scripts/youtube-chapters.mjs --help
@@ -17,17 +18,20 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { loadPublishList, savePublishList, PUBLISH_LIST_PATH } from "./youtube-upload.js";
-import { chaptersFromVtt, storedChapters } from "./lib/video/youtubeMetadata.js";
+import { chaptersFromVtt, storedChapters, translationsWithChapters } from "./lib/video/youtubeMetadata.js";
 
 /**
  * The publish list with chapters stored for every entry whose caption file and scene script can be
  * read. Pure apart from the two readers it is given.
  *
- * @returns {{list: object, changed: string[], skipped: Array<{id: string, reason: string}>}}
+ * @returns {{list: object, changed: string[], skipped: Array<{id: string, reason: string}>,
+ *   unnamed: Array<{id: string, language: string, label: string}>}} unnamed holds each chapter that has no
+ *   name in a language, which leaves that translation without chapter lines
  */
 export function withStoredChapters({ list, readCaptionFile, readSceneScript }) {
   const changed = [];
   const skipped = [];
+  const unnamed = [];
   const videos = list.videos.map((entry) => {
     const vttText = entry.captionFile ? readCaptionFile(entry.captionFile) : null;
     if (vttText === null) {
@@ -46,9 +50,17 @@ export function withStoredChapters({ list, readCaptionFile, readSceneScript }) {
     }
     if (JSON.stringify(entry.chapters) === JSON.stringify(chapters)) return entry;
     changed.push(entry.id);
-    return { ...entry, chapters };
+    if (!entry.localizations) return { ...entry, chapters };
+    const translated = translationsWithChapters({ ...entry, chapters });
+    unnamed.push(...translated.unnamed.map((chapter) => ({ id: entry.id, ...chapter })));
+    return { ...entry, chapters, localizations: translated.localizations };
   });
-  return { list: { ...list, videos }, changed, skipped };
+  return { list: { ...list, videos }, changed, skipped, unnamed };
+}
+
+/** The line of a run's log for a chapter that has no name in a language. */
+export function unnamedChapterLine({ id, language, label }) {
+  return `${id}: no chapter lines in ${language}, because chapterNames lacks "${label}" in ${language}`;
 }
 
 function readIfPresent(filePath) {
@@ -77,7 +89,7 @@ export function main(argv = process.argv.slice(2)) {
     console.log(CHAPTERS_USAGE);
     return;
   }
-  const { list, changed, skipped } = withStoredChapters({
+  const { list, changed, skipped, unnamed } = withStoredChapters({
     list: loadPublishList(),
     readCaptionFile: (captionFile) => readIfPresent(captionFile),
     readSceneScript: (id) => {
@@ -86,6 +98,7 @@ export function main(argv = process.argv.slice(2)) {
     },
   });
   for (const { id, reason } of skipped) console.log(`${id}: kept, ${reason}`);
+  for (const chapter of unnamed) console.log(unnamedChapterLine(chapter));
   console.log(`${changed.length} entries with new chapters${changed.length ? `: ${changed.join(", ")}` : ""}`);
   if (!check && changed.length) {
     savePublishList(list);

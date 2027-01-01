@@ -132,6 +132,8 @@ function main() {
   let started = false;
   for (;;) {
     sleep(intervalMs);
+    // A change that comes after a stack was read is not in this round, so the round speaks for the time before its reads.
+    const readFromMs = Date.now();
     const stacks = stacksOfDeploy(names, args.assembly);
     let allRead = true;
     for (const stackName of stacks) {
@@ -150,7 +152,7 @@ function main() {
         started = changedSince(startMs, { changeSets, events, resources });
       }
     }
-    if (hasMadeNoChange({ startMs, nowMs: Date.now(), started, allRead, thresholdMs })) {
+    if (hasMadeNoChange({ startMs, nowMs: readFromMs, started, allRead, thresholdMs })) {
       stopDeploy([describeNoChange(stacks, minutes)], deploy);
     }
   }

@@ -200,3 +200,26 @@ export function storedChapters(chapters) {
 export function chapterLinesOf(chapters) {
   return formatChapterLines(chapters.map(({ startSeconds, label }) => ({ startMs: startSeconds * 1000, label })));
 }
+
+/**
+ * Each translation of an entry with the lines of its stored chapters at its end, in place of the lines that
+ * it has. The names come from the entry's chapterNames: {"<chapter label>": {"<language>": "<name>"}}.
+ * A language that lacks the name of one chapter gets no chapter line, because a list with a chapter left out
+ * sends the reader to the wrong part of the video. An entry without chapterNames has no translated chapters.
+ *
+ * @param {object} entry - an entry of publish.json with localizations
+ * @returns {{localizations: object, unnamed: Array<{language: string, label: string}>}}
+ */
+export function translationsWithChapters({ localizations, chapterNames, chapters }) {
+  const unnamed = [];
+  const withLines = ([language, texts]) => {
+    const description = withoutChapterLines(texts.description);
+    if (!chapterNames) return [language, { ...texts, description }];
+    const missing = chapters.filter(({ label }) => !chapterNames[label]?.[language]);
+    unnamed.push(...missing.map(({ label }) => ({ language, label })));
+    if (missing.length > 0) return [language, { ...texts, description }];
+    const named = chapters.map(({ startSeconds, label }) => ({ startSeconds, label: chapterNames[label][language] }));
+    return [language, { ...texts, description: `${description}\n\n${chapterLinesOf(named)}` }];
+  };
+  return { localizations: Object.fromEntries(Object.entries(localizations).map(withLines)), unnamed };
+}

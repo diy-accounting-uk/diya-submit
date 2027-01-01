@@ -17,7 +17,8 @@
 // refuses for its quota or for a rate ends the run at once, and is no error of the item.
 //
 // The repository is public, and so is each log of the workflow: a line holds a script, a step, a video's id,
-// a number of units or the code of an error, and never the text of an answer.
+// a number of units, the code of an error or a chapter that has no name in a language, and never the text of
+// an answer.
 //
 // scripts/youtube-upload.js --queue-step runs it. ITEMS, USED, UPLOADS, STATE_FILE, GITHUB_REPOSITORY and
 // GITHUB_OUTPUT come from the environment.
@@ -47,7 +48,7 @@ import {
   youtubeApi,
 } from "../../youtube-upload.js";
 import { MAX_ITEMS } from "../../video-request.mjs";
-import { withStoredChapters } from "../../youtube-chapters.mjs";
+import { unnamedChapterLine, withStoredChapters } from "../../youtube-chapters.mjs";
 import { withoutChapterLines } from "./youtubeMetadata.js";
 import { fitsTheDay, STEPS, unitsOfCall, unitsOfSteps, UPLOAD_STEPS, UPLOADS_A_DAY, wholeNumber } from "./youtubeBudget.mjs";
 
@@ -162,9 +163,10 @@ export function linkedFrom(list, script) {
 
 /**
  * The entry of a list with a new recording in it: where its files are, its version, and its own chapters or none.
- * The chapter lines that a text or a translation holds are times in the old recording, so they go.
+ * The chapter lines that a text or a translation holds are times in the old recording, so they go. A translation
+ * gets new ones from the entry's chapterNames, and the log names each chapter that has no name in a language.
  */
-export function withRecording(entry, { run, artifact, pipelineVersion, videoId }) {
+export function withRecording(entry, { run, artifact, pipelineVersion, videoId }, log) {
   const directory = `target/videos/${artifact}`;
   const recorded = {
     ...entry,
@@ -178,11 +180,12 @@ export function withRecording(entry, { run, artifact, pipelineVersion, videoId }
     description: withoutChapterLines(entry.description),
     ...(entry.localizations ? { localizations: withoutTranslatedChapterLines(entry.localizations) } : {}),
   };
-  const { list } = withStoredChapters({
+  const { list, unnamed } = withStoredChapters({
     list: { videos: [recorded] },
     readCaptionFile: (file) => fs.readFileSync(file, "utf8"),
     readSceneScript: (id) => JSON.parse(fs.readFileSync(path.join("videos", `${id}.json`), "utf8")),
   });
+  for (const chapter of unnamed) log(unnamedChapterLine(chapter));
   return list.videos[0];
 }
 
@@ -373,7 +376,7 @@ export async function runItems({
     if (!state.left.some((name) => UPLOAD_STEPS.includes(name)) && state.videoId) return changed();
     const recording = recordings.download({ run: item.run, artifact: state.artifact, script });
     let isNew = false;
-    const entry = withRecording(entryOf(script), { ...recording, run: item.run, artifact: state.artifact, videoId: state.videoId });
+    const entry = withRecording(entryOf(script), { ...recording, run: item.run, artifact: state.artifact, videoId: state.videoId }, log);
     if (!state.videoId) {
       // A lost upload is found by the script in its links, so a video without them could go up twice.
       if (!describesScript(resolveDescription(entry, listWithRunsIds()), script))

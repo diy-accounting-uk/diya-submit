@@ -352,15 +352,21 @@ export function resolveDescription(entry, list) {
   return `${withoutChapterLines(tagged)}\n\n${chapterLinesOf(entry.chapters)}`;
 }
 
+const MAX_DESCRIPTION_LENGTH = 5000;
+
 // Each translation's description is resolved as the English one is (video links, landingPath,
-// campaign tag). Its chapter lines stay as translated, so the stored English chapters are not used.
+// campaign tag). Its text holds its own chapter lines, so the stored English chapters are not used.
 export function resolveLocalizations(entry, list) {
   if (!entry.localizations) return undefined;
   return Object.fromEntries(
-    Object.entries(entry.localizations).map(([language, { title, description }]) => [
-      language,
-      { title, description: resolveDescription({ ...entry, description, chapters: undefined }, list) },
-    ]),
+    Object.entries(entry.localizations).map(([language, texts]) => {
+      const description = resolveDescription({ ...entry, description: texts.description, chapters: undefined }, list);
+      if (description.length > MAX_DESCRIPTION_LENGTH) {
+        const tooLong = `${entry.id}: the ${language} description has ${description.length} characters, and YouTube takes ${MAX_DESCRIPTION_LENGTH}`;
+        throw Object.assign(new Error(tooLong), { code: "translation-too-long" });
+      }
+      return [language, { title: texts.title, description }];
+    }),
   );
 }
 

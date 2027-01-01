@@ -4,6 +4,7 @@
 import { describe, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolveLocalizations } from "../../../scripts/youtube-upload.js";
+import { translationsWithChapters } from "../../../scripts/lib/video/youtubeMetadata.js";
 
 const read = (file) => readFileSync(new URL(`../../../${file}`, import.meta.url), "utf8");
 const publish = JSON.parse(read("videos/publish.json"));
@@ -52,6 +53,38 @@ describe("published video translations", () => {
       const resolved = resolveLocalizations(video, withIds);
       for (const language of LANGUAGES) {
         expect(resolved[language].description, `${video.id} ${language}`).not.toMatch(/\{\{video:/);
+      }
+    }
+  });
+
+  test("a video with chapter names has one for each of its chapters in each language, and its translations hold their lines", () => {
+    const chaptered = published.filter((video) => video.chapterNames && video.chapters);
+    expect(chaptered.length).toBeGreaterThan(0);
+    for (const video of chaptered) {
+      const { localizations, unnamed } = translationsWithChapters(video);
+      expect(unnamed, video.id).toEqual([]);
+      for (const language of LANGUAGES) {
+        expect(video.localizations[language].description, `${video.id} ${language}`).toBe(localizations[language].description);
+      }
+    }
+  });
+
+  test("every chapter name is there in each language, and a recording with all those chapters fits each translation", () => {
+    const withNames = published.filter((video) => video.chapterNames);
+    expect(withNames.length).toBeGreaterThan(0);
+    const withIds = { ...publish, videos: publish.videos.map((video) => ({ ...video, videoId: video.videoId ?? "AAAAAAAAAAA" })) };
+    for (const video of withNames) {
+      const chapters = Object.keys(video.chapterNames).map((label, index) => ({ startSeconds: index * 10, label }));
+      const { localizations, unnamed } = translationsWithChapters({ ...video, chapters });
+      expect(unnamed, video.id).toEqual([]);
+      const resolved = resolveLocalizations({ ...video, localizations }, withIds);
+      for (const language of LANGUAGES) {
+        const lines = resolved[language].description.split("\n").slice(-chapters.length);
+        expect(lines[0], `${video.id} ${language}`).toBe(`00:00 ${video.chapterNames[chapters[0].label][language]}`);
+        expect(
+          lines.every((line) => /^\d\d:\d\d \S/.test(line)),
+          `${video.id} ${language}`,
+        ).toBe(true);
       }
     }
   });
