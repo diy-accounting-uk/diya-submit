@@ -58,6 +58,9 @@ artifact `video-review-<id>`. With more than 80 sheets you are given a part, by 
 - HMRC's test service answers a tax calculation with a fixed sample, whose lines do not add up to its total and
   whose year can differ from the year that the form asks for. The words call the figures a sample and never say
   that the lines make up the total.
+- The "Year to date" table of the Income Tax dashboard shows HMRC's own answer. HMRC's test service sends a fixed
+  sample for it, such as income of £321.00, expenses of £125.49 and a loss of £81.63, which do not add up. It is no
+  fault when the words or the headline call the figures a sample.
 
 You have no mp4. A picture can be taken a moment before a page draws, so look at the next picture before you
 call a page empty or wrong.
