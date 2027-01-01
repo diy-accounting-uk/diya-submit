@@ -133,9 +133,9 @@ describe.each(["2026-12-31", "2027-01-01", "2027-03-31", "2027-04-01", "2027-06-
     vi.setSystemTime(today);
     vi.resetModules();
     const { accountingReferenceDateRejection } = await import("@app/http-simulator/scenarios/accounting-reference-date.js");
-    const { getCompany } = await import("@app/http-simulator/scenarios/companies.js");
+    const { companyNames, getCompany, LATE_FIRST_ACCOUNTS_COMPANY_NUMBER } = await import("@app/http-simulator/scenarios/companies.js");
     const { getFilingHistory } = await import("@app/http-simulator/scenarios/filing-history.js");
-    return { accountingReferenceDateRejection, getCompany, getFilingHistory };
+    return { accountingReferenceDateRejection, companyNames, getCompany, getFilingHistory, LATE_FIRST_ACCOUNTS_COMPANY_NUMBER };
   }
 
   test("the simulator accepts a change of the accounting reference date of 00000009, and its accounts are not overdue", async () => {
@@ -154,6 +154,17 @@ describe.each(["2026-12-31", "2027-01-01", "2027-03-31", "2027-04-01", "2027-06-
     expect(filing.description_values.made_up_date).toBe(madeUpTo);
     expect(filing.transaction_id).toBe(`SIMTX00000009AA${madeUpTo.slice(0, 4)}`);
     expect(filing.date > madeUpTo && filing.date <= accountsDueNineMonthsAfter(madeUpTo) && filing.date <= day).toBe(true);
+  });
+
+  test("the simulator marks each company's accounts and confirmation statement overdue exactly when their due date has passed", async () => {
+    const { companyNames, getCompany, LATE_FIRST_ACCOUNTS_COMPANY_NUMBER } = await simulatorOnTheDay();
+    const numbers = companyNames().map(({ number }) => number);
+    expect(numbers).toEqual(expect.arrayContaining([...REGISTER_COMPANY_NUMBERS, LATE_FIRST_ACCOUNTS_COMPANY_NUMBER]));
+    for (const number of numbers) {
+      const { accounts, confirmation_statement: statement } = getCompany(number);
+      expect(accounts.next_accounts.overdue, `${number} accounts`).toBe(accounts.next_accounts.due_on < day);
+      expect(statement.overdue, `${number} confirmation statement`).toBe(statement.next_due < day);
+    }
   });
 
   test("every other company has an ended period to file, on the register's own dates", () => {
