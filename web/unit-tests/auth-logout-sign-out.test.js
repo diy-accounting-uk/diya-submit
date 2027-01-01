@@ -191,6 +191,34 @@ describe("logout revoke and sign-out", () => {
     expect(globalThis.localStorage.getItem("cognitoAccessToken")).toBeNull();
   });
 
+  it("clears every request that waits for a sign-in and every carried identifier, and leaves the rest of the tab", async () => {
+    const requests = ["submission_data", "pendingIncomeRequest", "pendingReliefsAction", "companiesHousePendingFiling"];
+    const signIn = ["hmrcRequestWaiting", "hmrcSignInFinished", "hmrcTokenScope"];
+    const identifiers = [
+      "carriedNino",
+      "carriedUtr",
+      "carriedCalculationId",
+      "carriedUkPropertyPeriodStart",
+      "dueListNino.b-1",
+      "dueListVrn.b-2",
+    ];
+    const tab = Object.defineProperties(
+      {},
+      {
+        getItem: { value: (key) => tab[key] ?? null },
+        setItem: { value: (key, value) => void (tab[key] = String(value)) },
+        removeItem: { value: (key) => void delete tab[key] },
+      },
+    );
+    for (const key of [...requests, ...signIn, ...identifiers, "passReturnAfterSignOut"]) tab.setItem(key, "kept");
+    vi.stubGlobal("sessionStorage", tab);
+    loadWidget();
+
+    await globalThis.window.AuthStatus.logout();
+
+    expect(Object.keys(tab)).toEqual(["passReturnAfterSignOut"]);
+  });
+
   describe("without env-loader.js on the page", () => {
     beforeEach(() => {
       // Not every page that carries auth-status.js also loads env-loader.js, so

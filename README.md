@@ -210,8 +210,8 @@ Values live only in GitHub secrets and AWS Secrets Manager. `secrets-rotation.to
 
 | Name | Kind | Purpose | Read by |
 |------|------|---------|---------|
-| `AGENT_APP_ID` | variable | Id of the agent GitHub App. | 7 workflows |
-| `AGENT_APP_PRIVATE_KEY` | secret | Private key of the GitHub App that runs agent workflows. | 9 workflows |
+| `AGENT_APP_ID` | variable | Id of the agent GitHub App. | 8 workflows |
+| `AGENT_APP_PRIVATE_KEY` | secret | Private key of the GitHub App that runs agent workflows. | 10 workflows |
 | `FAMILY_AFFILIATE_EMAILS` | secret | Family affiliate email addresses for the deployed environment. | `deploy-env-secrets.yml` |
 | `GOOGLE_DRIVE_PICKER_API_KEY` | variable | Public browser key for the Google Drive file picker. | `deploy-stacks.yml` |
 | `OPERATOR_EMAILS` | secret | Operator email addresses for the deployed environment. | `deploy-env-secrets.yml` |

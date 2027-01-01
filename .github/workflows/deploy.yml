@@ -173,6 +173,7 @@ on:
       - '!web/public/cy/videos-ch.html'
       - '!web/public/cy/videos-hmrc-itsa.html'
       - '!web/public/cy/videos-hmrc-vat.html'
+      - '!web/public/guide.html'
       - '!web/public/go/index.html'
       - '!web/public/watch/index.html'
   schedule:

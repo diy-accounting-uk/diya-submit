@@ -7631,9 +7631,9 @@ cy = '''Incwm arall'''
 hash = "6d038e0fb020"
 cy = '''Treth a ddidynnwyd o incwm masnachu'''
 
-[strings."itsa-se-period.tax-already-deducted-from-your-trading-559a47"]
-hash = "559a479790f2"
-cy = '''Treth a ddidynnwyd eisoes o’ch incwm masnachu cyn i chi gael eich talu, er enghraifft o dan Gynllun y Diwydiant Adeiladu. Gadewch yn wag os nad oes dim.'''
+[strings."itsa-se-period.any-other-tax-already-taken-off-9c153a"]
+hash = "9c153a3c57d5"
+cy = '''Unrhyw dreth arall a dynnwyd eisoes o’ch incwm masnachu cyn i chi gael eich talu. Peidiwch â chynnwys treth a dynnodd contractwr o dan Gynllun y Diwydiant Adeiladu: mae’n mynd ar y dudalen didyniadau CIS. Gadewch yn wag os nad oes dim.'''
 
 [strings."itsa-se-period.add-test-data-28908b"]
 hash = "28908bfe6fec"
@@ -7911,9 +7911,9 @@ cy = '''Incwm arall'''
 hash = "6d038e0fb020"
 cy = '''Treth a ddidynnwyd o incwm masnachu'''
 
-[strings."itsa-se-amend.tax-already-deducted-from-your-trading-559a47"]
-hash = "559a479790f2"
-cy = '''Treth a ddidynnwyd eisoes o’ch incwm masnachu cyn i chi gael eich talu, er enghraifft o dan Gynllun y Diwydiant Adeiladu. Gadewch yn wag os nad oes dim.'''
+[strings."itsa-se-amend.any-other-tax-already-taken-off-9c153a"]
+hash = "9c153a3c57d5"
+cy = '''Unrhyw dreth arall a dynnwyd eisoes o’ch incwm masnachu cyn i chi gael eich talu. Peidiwch â chynnwys treth a dynnodd contractwr o dan Gynllun y Diwydiant Adeiladu: mae’n mynd ar y dudalen didyniadau CIS. Gadewch yn wag os nad oes dim.'''
 
 [strings."itsa-se-amend.test-scenario-developer-sandbox-only-966c72"]
 hash = "966c7252e138"

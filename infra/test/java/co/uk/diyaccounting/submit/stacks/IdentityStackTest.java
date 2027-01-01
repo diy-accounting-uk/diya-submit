@@ -323,7 +323,8 @@ class IdentityStackTest {
         for (var role : List.of(
                 List.of("ci", "submit-ci-cloud-worker-role", "cloud-credentials.yml"),
                 List.of("ci", "submit-ci-coordinator-role", "coordinator-credentials.yml"),
-                List.of("prod", "submit-prod-proof-role", "prod-proof.yml"))) {
+                List.of("prod", "submit-prod-proof-role", "prod-proof.yml"),
+                List.of("prod", "submit-prod-youtube-queue-role", "youtube-queue.yml"))) {
             Template template = Template.fromStack(synthIdentityStack(role.getFirst(), List.of(REPOSITORY_WITH_ID)));
             template.hasResourceProperties(
                     "AWS::IAM::Role",
@@ -776,6 +777,55 @@ class IdentityStackTest {
                         condition)));
     }
 
+    @Test
+    void youtubeQueueRoleTrustsOnlyTheYoutubeQueueWorkflowOnMainForOneHour() {
+        Template template = Template.fromStack(synthIdentityStack("prod"));
+
+        var role = roleProperties(template, "submit-prod-youtube-queue-role");
+        assertEquals(3600, ((Number) role.get("MaxSessionDuration")).intValue());
+        assertEquals(
+                trustOfGithub(Map.of(
+                        "StringEquals",
+                        Map.of(
+                                OIDC_HOST + ":aud",
+                                "sts.amazonaws.com",
+                                OIDC_HOST + ":sub",
+                                List.of(
+                                        "repo:diy-accounting-uk/diya-submit:ref:refs/heads/main",
+                                        "repo:diy-accounting-uk@283419752/diya-submit@1514976830:ref:refs/heads/main"),
+                                OIDC_HOST + ":job_workflow_ref",
+                                "diy-accounting-uk/diya-submit/.github/workflows/youtube-queue.yml@refs/heads/main"))),
+                role.get("AssumeRolePolicyDocument"));
+    }
+
+    @Test
+    void youtubeQueueRoleReadsTheTwoSecretsOfTheChannelAndNothingElse() {
+        Template template = Template.fromStack(synthIdentityStack("prod"));
+        var roleLogicalId = roleLogicalId(template, "submit-prod-youtube-queue-role");
+
+        assertEquals(
+                List.of(
+                        Map.of(
+                                "Effect",
+                                "Allow",
+                                "Action",
+                                "secretsmanager:GetSecretValue",
+                                "Resource",
+                                List.of(
+                                        "arn:aws:secretsmanager:eu-west-2:111111111111:secret:prod/submit/youtube/oauth_client-??????",
+                                        "arn:aws:secretsmanager:eu-west-2:111111111111:secret:prod/submit/youtube/refresh_token-??????"))),
+                statementsOf(template, roleLogicalId));
+        assertEquals(1, policiesAttachedTo(template, roleLogicalId));
+        var role = roleProperties(template, "submit-prod-youtube-queue-role");
+        assertFalse(role.containsKey("ManagedPolicyArns") || role.containsKey("Policies"));
+    }
+
+    @Test
+    void ciHasNoYoutubeQueueRole() {
+        var json = Template.fromStack(synthIdentityStack("ci")).toJSON().toString();
+        assertFalse(json.contains("youtube"), "the ci identity stack names no YouTube role, workflow or secret");
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {"ci", "prod"})
     void closedPackagePublishRoleTrustsOnlyThePublishWorkflowOnMainOfThePrivateRepositoryForOneHour(String envName) {
@@ -791,9 +841,9 @@ class IdentityStackTest {
                                         OIDC_HOST + ":aud",
                                         "sts.amazonaws.com",
                                         OIDC_HOST + ":sub",
-                                        "repo:diy-accounting-uk@283419752/diya-private@1514977520:ref:refs/heads/main",
+                                        "repo:diy-accounting-uk@283419752/diya-fph@1519411964:ref:refs/heads/main",
                                         OIDC_HOST + ":job_workflow_ref",
-                                        "diy-accounting-uk/diya-private/.github/workflows/publish-fraud-prevention.yml@refs/heads/main"))),
+                                        "diy-accounting-uk/diya-fph/.github/workflows/publish-fraud-prevention.yml@refs/heads/main"))),
                 role.get("AssumeRolePolicyDocument"));
     }
 
@@ -873,13 +923,13 @@ class IdentityStackTest {
     @SuppressWarnings("unchecked")
     @ParameterizedTest
     @ValueSource(strings = {"ci", "prod"})
-    void onlyTheClosedPackagePublishRoleTrustsThePrivateRepository(String envName) {
+    void onlyTheClosedPackagePublishRoleTrustsThePackageRepository(String envName) {
         Template template = Template.fromStack(synthIdentityStack(envName));
 
         var trusting = template.findResources("AWS::IAM::Role").values().stream()
                 .map(resource -> (Map<String, Object>) resource.get("Properties"))
                 .filter(properties ->
-                        properties.get("AssumeRolePolicyDocument").toString().contains("diya-private"))
+                        properties.get("AssumeRolePolicyDocument").toString().contains("diya-fph"))
                 .map(properties -> properties.get("RoleName"))
                 .toList();
         assertEquals(List.of("submit-%s-closed-package-publish-role".formatted(envName)), trusting);

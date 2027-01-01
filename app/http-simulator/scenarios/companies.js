@@ -17,6 +17,8 @@ import { registerDates, confirmationStatementDates } from "../fixtures/register.
 
 const REGISTER = registerCompanies();
 
+const hasPassed = (date) => date < new Date().toISOString().slice(0, 10);
+
 function profileOf(company) {
   return {
     company_name: company.name,
@@ -38,7 +40,7 @@ function profileOf(company) {
         due_on: company.accounts.next.due,
         period_start_on: company.accounts.next.start,
         period_end_on: company.accounts.next.end,
-        overdue: company.accounts.next.due < new Date().toISOString().slice(0, 10),
+        overdue: hasPassed(company.accounts.next.due),
       },
       ...(company.accounts.last
         ? {
@@ -59,7 +61,7 @@ function profileOf(company) {
         : {}),
       next_due: company.confirmationStatementDates.due,
       next_made_up_to: company.confirmationStatementDates.madeUpTo,
-      overdue: company.confirmationStatementDates.due < new Date().toISOString().slice(0, 10),
+      overdue: hasPassed(company.confirmationStatementDates.due),
     },
   };
 }
@@ -132,7 +134,7 @@ export function setNextAccountingPeriodEnd(companyNumber, periodEnd) {
     ...accounts.next_accounts,
     period_end_on: periodEnd,
     due_on: dueOn,
-    overdue: dueOn < new Date().toISOString().slice(0, 10),
+    overdue: hasPassed(dueOn),
   };
 }
 
@@ -384,7 +386,7 @@ companies[LATE_FIRST_ACCOUNTS_COMPANY_NUMBER] = {
       due_on: lateFilerDates.next.due,
       period_start_on: lateFilerDates.next.start,
       period_end_on: lateFilerDates.next.end,
-      overdue: false,
+      overdue: hasPassed(lateFilerDates.next.due),
     },
     last_accounts: {
       made_up_to: lateFilerDates.filed.end,
@@ -397,7 +399,7 @@ companies[LATE_FIRST_ACCOUNTS_COMPANY_NUMBER] = {
     last_made_up_to: lateFilerStatement.lastMadeUpTo,
     next_due: lateFilerStatement.due,
     next_made_up_to: lateFilerStatement.madeUpTo,
-    overdue: false,
+    overdue: hasPassed(lateFilerStatement.due),
   },
 };
 

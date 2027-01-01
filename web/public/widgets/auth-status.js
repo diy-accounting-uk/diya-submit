@@ -366,9 +366,15 @@
     sessionStorage.removeItem("companiesHouseGrantId");
     sessionStorage.removeItem("companiesHouseTokenExpiresAt");
     sessionStorage.removeItem("companiesHouseTokenScope");
+    sessionStorage.removeItem("hmrcTokenScope");
+    sessionStorage.removeItem("hmrcRequestWaiting");
+    sessionStorage.removeItem("hmrcSignInFinished");
     sessionStorage.removeItem("submission_data");
-    sessionStorage.removeItem("pendingObligationsRequest");
-    sessionStorage.removeItem("pendingReturnRequest");
+    sessionStorage.removeItem("companiesHousePendingFiling");
+    // The requests that wait for a sign-in to HMRC, and the identifiers of lib/carried-identifiers.js and due.page.js.
+    for (const key of Object.keys(sessionStorage)) {
+      if (/^(?:(?:pending|carried)[A-Z]|dueList(?:Nino|Vrn)\.)/.test(key)) sessionStorage.removeItem(key);
+    }
     sessionStorage.removeItem("oauth_state");
     sessionStorage.removeItem("currentActivity");
     sessionStorage.removeItem("cognito_oauth_state");
@@ -379,12 +385,6 @@
     sessionStorage.removeItem("passValidation");
     sessionStorage.removeItem("passAddOnReturn");
     sessionStorage.removeItem("passResults");
-    sessionStorage.removeItem("carriedVrn");
-    sessionStorage.removeItem("carriedNino");
-    sessionStorage.removeItem("carriedBusinessId");
-    sessionStorage.removeItem("carriedTaxYear");
-    sessionStorage.removeItem("carriedPeriodStart");
-    sessionStorage.removeItem("carriedPeriodEnd");
 
     // Redirect to Cognito logout endpoint to invalidate session. window.envReady is
     // undefined on a page that never loaded env-loader.js, and rejects when /submit.env

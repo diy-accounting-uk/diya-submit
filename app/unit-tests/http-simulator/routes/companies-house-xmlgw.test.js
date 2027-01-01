@@ -33,9 +33,10 @@ import { registerDates, registerCompany, addDays, addMonths } from "@app/http-si
 import { accountsDueNineMonthsAfter } from "../../../../web/public/lib/accounting-reference-period.js";
 
 const DATES = registerDates();
-const CURRENT_END = DATES.next.end;
+const OAKWAY = registerCompany("00000009");
+const { start: CURRENT_START, end: CURRENT_END } = OAKWAY.accounts.next;
 const SHORTENED_END = addMonths(CURRENT_END, -3);
-const LONGEST_END = addDays(addMonths(DATES.next.start, 18), -1);
+const LONGEST_END = addDays(addMonths(CURRENT_START, 18), -1);
 const TOO_LONG_END = addMonths(CURRENT_END, 9);
 const FIXTURE_COMPANY_NAME = registerCompany(FIXTURE_COMPANY_NUMBER).name;
 const HARBOUR_LANE_NAME = registerCompany("00000001").name;
@@ -1267,13 +1268,13 @@ describe("http-simulator/routes/companies-house-xmlgw forms on the shared filing
     expect(firstElementText(parseXmlDocument(response.text), "Text")).toContain("SubmissionNumber has already been used");
   });
 
-  describe("a change of accounting reference date for company 00000001, whose current period is the year to the register's next 31 March", () => {
+  describe("a change of accounting reference date for company 00000009, whose accounts are never overdue", () => {
     function changeEnvelope(submissionNumber, change) {
       return buildFormSubmission({
         presenterId: SIMULATOR_PRESENTER_ID,
         presenterCode: SIMULATOR_PRESENTER_CODE,
-        companyNumber: "00000001",
-        companyName: HARBOUR_LANE_NAME,
+        companyNumber: "00000009",
+        companyName: OAKWAY.name,
         companyAuthenticationCode: FIXTURE_COMPANY_AUTHENTICATION_CODE,
         packageReference: "0012",
         gatewayClass: "ChangeAccountingReferenceDate",
@@ -1292,7 +1293,7 @@ describe("http-simulator/routes/companies-house-xmlgw forms on the shared filing
       return parseXmlDocument((await post(statusEnvelope({ submissionNumber }))).text);
     }
 
-    const nextAccounts = () => getCompany("00000001").accounts.next_accounts;
+    const nextAccounts = () => getCompany("00000009").accounts.next_accounts;
 
     beforeEach(() => resetCompanyFixtures());
 
@@ -1301,12 +1302,12 @@ describe("http-simulator/routes/companies-house-xmlgw forms on the shared filing
 
       expect(firstElementText(final, "StatusCode")).toBe("ACCEPT");
       expect(nextAccounts()).toEqual({
-        period_start_on: DATES.next.start,
+        period_start_on: CURRENT_START,
         period_end_on: SHORTENED_END,
         due_on: accountsDueNineMonthsAfter(SHORTENED_END),
         overdue: accountsDueNineMonthsAfter(SHORTENED_END) < new Date().toISOString().slice(0, 10),
       });
-      expect(getCompany("00000001").accounts.accounting_reference_date).toEqual({
+      expect(getCompany("00000009").accounts.accounting_reference_date).toEqual({
         day: SHORTENED_END.slice(8),
         month: SHORTENED_END.slice(5, 7),
       });
@@ -1454,6 +1455,9 @@ describe("http-simulator/routes/companies-house-xmlgw forms on the shared filing
     beforeEach(() => {
       resetCompanyFixtures();
       fixture = structuredClone(company());
+      // The day after the period's end, when its accounts are not yet due.
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(new Date(`${addDays(fixture.next_accounts.period_end_on, 1)}T12:00:00Z`));
     });
 
     afterEach(() => vi.useRealTimers());
@@ -1483,7 +1487,6 @@ describe("http-simulator/routes/companies-house-xmlgw forms on the shared filing
     });
 
     test("once the accounts are overdue no period can be changed", async () => {
-      vi.useFakeTimers({ toFake: ["Date"] });
       vi.setSystemTime(new Date(Date.parse(`${fixture.next_accounts.due_on}T12:00:00Z`) + 86400000));
       const final = await settled("ARY004", fixture.next_accounts.period_end_on, dayBefore(fixture.next_accounts.period_end_on));
 

@@ -4,7 +4,7 @@
 
 // @capability OPS-93 Publish demo videos to YouTube
 // - **Use when:** a recorded demo video is ready to upload to YouTube, unlisted or public, or its manifest needs syncing.
-// - **Does:** youtube-upload.js uploads a local video file to YouTube, unlisted or public. It reads title, description, tags, landing page, chapters, translations and caption file per video from videos/publish.json, documented in videos/PUBLISH.md, and uses selectPendingUploads to skip videos already published. Each description link to our sites carries utm_campaign=<the video's id>. --list takes another manifest, such as the unlisted lesson parts of videos/lessons/parts.json, and --limit bounds one run's uploads. --sync-metadata plans and writes the snippet and translations; --sync-channel plans and writes the channel description and the family playlists of infra/google/gcp/youtube.toml. youtube-chapters.mjs stores each video's chapters from its caption file. copy-videos-manifest.js keeps the video manifest in sync between source and destination directories.
+// - **Does:** youtube-upload.js uploads a local video file to YouTube, unlisted or public. It reads title, description, tags, landing page, chapters, translations and caption file per video from videos/publish.json, documented in videos/PUBLISH.md, and uses selectPendingUploads to skip videos already published. Each description link to our sites carries utm_campaign=<the video's id>. --list takes another manifest, such as the unlisted lesson parts of videos/lessons/parts.json, and --limit bounds one run's uploads. --sync-metadata plans and writes the snippet and translations; --sync-channel plans and writes the channel description and the family playlists of infra/google/gcp/youtube.toml. --queue-step does one step of youtube-queue.yml inside the day's units. youtube-chapters.mjs stores each video's chapters from its caption file. copy-videos-manifest.js keeps the video manifest in sync between source and destination directories.
 // - **Run:** `npm run video:publish`; `npm run video:publish -- --list videos/lessons/parts.json --limit <n>`; `npm run video:publish -- --public`; `npm run video:publish -- --check`; `node scripts/youtube-upload.js --sync-metadata`; `node scripts/youtube-upload.js --sync-channel`; `node scripts/youtube-chapters.mjs --check`; `npm run videos:manifest`; `npm run video:stale`; `npm run video:stale -- --dispatch`
 // - **Entry:** `scripts/youtube-upload.js`; `scripts/youtube-chapters.mjs`; `scripts/copy-videos-manifest.js`; `scripts/video-stale.js`
 // - **Files:** scripts/youtube-upload.js, scripts/youtube-chapters.mjs, scripts/lib/video/youtubeMetadata.js, scripts/video-stale.js, scripts/lib/video/pipelineVersion.js, app/unit-tests/video/pipelineVersion.test.js, app/unit-tests/scripts/youtubeUploads.test.js, app/unit-tests/scripts/youtubeLessonParts.test.js, videos/lessons/parts.json, app/unit-tests/scripts/youtubeTokens.test.js, app/unit-tests/scripts/youtubeStatusSync.test.js, app/unit-tests/scripts/youtubeMetadataSync.test.js, app/unit-tests/scripts/youtubeCaptions.test.js, app/unit-tests/scripts/youtubeChannelSync.test.js, app/unit-tests/scripts/youtubeThumbnails.test.js, app/unit-tests/video/youtubeMetadata.test.js, scripts/copy-videos-manifest.js, videos/PUBLISH.md, web/unit-tests/videos-manifest.test.js
@@ -22,6 +22,7 @@
 //        node scripts/youtube-upload.js --sync-channel [--apply]
 //        node scripts/youtube-upload.js --sync-thumbnails [--apply]
 //        node scripts/youtube-upload.js --caption-only <id>[,<id>...]
+//        node scripts/youtube-upload.js --queue-step <upload|public>
 //        node scripts/youtube-upload.js --help
 // USAGE holds these lines; an option not among them stops the run before it reads a credential.
 //
@@ -53,7 +54,7 @@
 // --list names another manifest of the same shape in place of videos/publish.json, such as
 // videos/lessons/parts.json. The site reads videos/publish.json alone, so no page, check, playlist or
 // thumbnail sees an entry of another list. Its video ids are written back into that file. Such a list
-// must declare the privacy status unlisted, and --public, --sync-channel and --sync-thumbnails refuse it.
+// must declare the privacy status unlisted or private, and --public, --sync-channel and --sync-thumbnails refuse it.
 //
 // --limit uploads at most that many waiting entries, so that a day's quota is not passed part-way.
 //
@@ -87,6 +88,9 @@
 // --caption-only uploads the caption file of each named entry to the video id already recorded
 // for it, and prints one line per entry. It uploads no video and does not change
 // videos/publish.json. An entry without a recorded videoId or without a caption file is refused.
+//
+// --queue-step is youtube-queue.yml's: it does one step for the items that the environment names, inside
+// the day's units, and writes no list (scripts/lib/video/youtubeQueue.mjs). It never asks for consent.
 
 import fs from "fs";
 import path from "path";
@@ -168,6 +172,7 @@ export const USAGE = `Usage: node scripts/youtube-upload.js [--check] [--public]
        node scripts/youtube-upload.js --sync-channel [--apply]
        node scripts/youtube-upload.js --sync-thumbnails [--apply]
        node scripts/youtube-upload.js --caption-only <id>[,<id>...]
+       node scripts/youtube-upload.js --queue-step <upload|public>
        node scripts/youtube-upload.js --help`;
 
 const SWITCHES = {
@@ -187,6 +192,7 @@ const VALUED_OPTIONS = {
   "--caption-only": { key: "captionOnly", needs: "a list of ids" },
   "--list": { key: "listPath", needs: "a path argument" },
   "--limit": { key: "limit", needs: "a number" },
+  "--queue-step": { key: "queueStep", needs: "upload or public" },
 };
 
 /**
@@ -208,6 +214,7 @@ export function parseArgs(argv) {
     captionOnly: undefined,
     listPath: undefined,
     limit: undefined,
+    queueStep: undefined,
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
@@ -228,6 +235,9 @@ export function parseArgs(argv) {
   options.captionOnly = parseIdList(options.captionOnly);
   options.listPath = options.listPath === undefined ? PUBLISH_LIST_PATH : path.resolve(options.listPath);
   options.limit = parseLimit(options.limit);
+  if (options.queueStep !== undefined && !["upload", "public"].includes(options.queueStep)) {
+    throw new Error(`--queue-step requires upload or public\n${USAGE}`);
+  }
   if (options.listPath !== PUBLISH_LIST_PATH && (options.publicVideo || options.syncChannel || options.syncThumbnails)) {
     throw new Error(`--public, --sync-channel and --sync-thumbnails take videos/publish.json alone\n${USAGE}`);
   }
@@ -244,12 +254,13 @@ function parseLimit(value) {
   return Number(value);
 }
 
-// A list other than videos/publish.json holds videos that the site does not show, so the list and
-// every entry that declares a status of its own must say unlisted.
-export function assertUnlistedList(list, listPath) {
-  const loose = list.videos.filter((entry) => resolveDeclaredStatus(list, entry).privacyStatus !== "unlisted");
-  if (list.status?.privacyStatus !== "unlisted" || loose.length > 0) {
-    throw new Error(`${listPath} must declare "privacyStatus": "unlisted" in its status, and no entry may declare another`);
+// A list other than videos/publish.json holds videos that the site does not show, so the list says
+// unlisted or private, and no entry declares another status than the list's.
+export function assertListIsNotPublic(list, listPath) {
+  const privacyStatus = list.status?.privacyStatus;
+  const loose = list.videos.filter((entry) => resolveDeclaredStatus(list, entry).privacyStatus !== privacyStatus);
+  if (!["unlisted", "private"].includes(privacyStatus) || loose.length > 0) {
+    throw new Error(`${listPath} must declare "privacyStatus": "unlisted" or "private" in its status, and no entry may declare another`);
   }
 }
 
@@ -353,18 +364,21 @@ export function resolveLocalizations(entry, list) {
   );
 }
 
-export function buildVideoResource(entry, { publicVideo, declaredStatus = {} }) {
+// With translations the resource names its language, because YouTube takes a localization only then.
+export function buildVideoResource(entry, { publicVideo, declaredStatus = {}, localizations }) {
   return {
     snippet: {
       title: entry.title,
       description: entry.description,
       tags: entry.tags,
       categoryId: entry.categoryId,
+      ...(localizations ? { defaultLanguage: DEFAULT_LANGUAGE } : {}),
     },
     status: {
       ...declaredStatus,
       privacyStatus: resolvePrivacyStatus(declaredStatus, publicVideo ? "public" : "unlisted"),
     },
+    ...(localizations ? { localizations } : {}),
   };
 }
 
@@ -637,7 +651,8 @@ export function assertChannelHandleMatches(channel, expectedHandle) {
 }
 
 async function initiateResumableUpload({ accessToken, quotaProject, resource, fileSize, mimeType, fetchImpl }) {
-  const response = await fetchImpl(`${UPLOAD_VIDEOS_ENDPOINT}?uploadType=resumable&part=snippet,status`, {
+  const parts = Object.keys(resource).join(",");
+  const response = await fetchImpl(`${UPLOAD_VIDEOS_ENDPOINT}?uploadType=resumable&part=${parts}`, {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${accessToken}`,
@@ -664,9 +679,10 @@ export async function uploadVideo({
   quotaProject = resolveQuotaProject(),
   publicVideo,
   declaredStatus,
+  localizations,
   fetchImpl = fetch,
 }) {
-  const resource = buildVideoResource(entry, { publicVideo, declaredStatus });
+  const resource = buildVideoResource(entry, { publicVideo, declaredStatus, localizations });
   const fileSize = fs.statSync(entry.videoFile).size;
   const uploadUrl = await initiateResumableUpload({ accessToken, quotaProject, resource, fileSize, mimeType: "video/mp4", fetchImpl });
   const response = await fetchImpl(uploadUrl, {
@@ -1401,7 +1417,7 @@ export async function runThumbnailSync({
 export async function main() {
   const options = parseArgs(process.argv.slice(2));
   const { publicVideo, check, syncStatus, syncMetadata, syncChannel, syncThumbnails, apply, help, clientFile, storeClient } = options;
-  const { captionOnly, listPath, limit } = options;
+  const { captionOnly, listPath, limit, queueStep } = options;
 
   if (help) {
     console.log(USAGE);
@@ -1410,6 +1426,13 @@ export async function main() {
 
   if (storeClient) {
     await storeClientCredentials({ clientFile: storeClient });
+    return;
+  }
+
+  if (queueStep) {
+    // The queue's module uses this one, so it is read only when it is asked for.
+    const { runQueueStep } = await import("./lib/video/youtubeQueue.mjs");
+    await runQueueStep({ step: queueStep });
     return;
   }
 
@@ -1424,7 +1447,7 @@ export async function main() {
   }
 
   const list = loadPublishList(listPath);
-  if (listPath !== PUBLISH_LIST_PATH) assertUnlistedList(list, listPath);
+  if (listPath !== PUBLISH_LIST_PATH) assertListIsNotPublic(list, listPath);
 
   if (captionOnly) {
     await runCaptionOnly({ list, ids: captionOnly, accessToken, quotaProject });

@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test, expect } from "vitest";
-import { validateScript } from "../../../scripts/lib/video/scriptSchema.js";
+import { sceneScriptNames, validateScript } from "../../../scripts/lib/video/scriptSchema.js";
 import { groupFor } from "../../../scripts/lib/video/pacing.js";
 
 const videosDir = path.resolve(process.cwd(), "videos");
@@ -188,11 +188,17 @@ describe("dropFile steps", () => {
   });
 });
 
+describe("sceneScriptNames", () => {
+  test("names each scene script of videos/, and neither the lists of videos nor the schema", () => {
+    const names = sceneScriptNames(videosDir);
+    expect(names).toContain("tour");
+    for (const other of ["publish", "proof", "scene-script.schema"]) expect(names).not.toContain(other);
+    expect(names.filter((name) => !Array.isArray(readSceneScript(name).scenes))).toEqual([]);
+  });
+});
+
 describe("every scene script in the repo", () => {
-  const names = fs
-    .readdirSync(videosDir)
-    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
-    .map((file) => file.replace(/\.json$/, ""));
+  const names = sceneScriptNames(videosDir);
 
   test.each(names)("%s validates", (name) => {
     expect(() => validateScript(readSceneScript(name))).not.toThrow();
@@ -427,10 +433,7 @@ describe("environments", () => {
     expect(readSceneScript(name).environments).toEqual(["simulator"]);
   });
 
-  const allScriptNames = fs
-    .readdirSync(videosDir)
-    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
-    .map((file) => file.replace(/\.json$/, ""));
+  const allScriptNames = sceneScriptNames(videosDir);
 
   test.each(allScriptNames)("%s declares only known environment values", (name) => {
     const script = readSceneScript(name);

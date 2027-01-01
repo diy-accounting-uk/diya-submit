@@ -22,6 +22,7 @@ import {
 } from "../../../scripts/publish-videos.mjs";
 import {
   contentTypeOf,
+  GUIDE_PAGE,
   isVideoSiteFile,
   VIDEO_LIST_FILE,
   VIDEO_PAGES,
@@ -99,10 +100,14 @@ describe("the closed list of files", () => {
     expect(VIDEO_PAGES).toEqual(expect.arrayContaining(Object.values(AREA_PAGES)));
   });
 
-  test.each(["videos/publish.json", "videos/submit-return/a.webp", "videos/posters/tour.jpg", "watch/index.html", "cy/videos.html"])(
-    "takes %s",
-    (path) => expect(isVideoSiteFile(path)).toBe(true),
-  );
+  test.each([
+    "videos/publish.json",
+    "videos/submit-return/a.webp",
+    "videos/posters/tour.jpg",
+    "watch/index.html",
+    "cy/videos.html",
+    "guide.html",
+  ])("takes %s", (path) => expect(isVideoSiteFile(path)).toBe(true));
 
   test.each([
     "index.html",
@@ -110,6 +115,9 @@ describe("the closed list of files", () => {
     "submit.js",
     "sitemap.xml",
     "videos.page.js",
+    "guide.page.js",
+    "guide.html.md",
+    "vat-return-from-a-spreadsheet.html",
     "videos-new.html",
     "videos/page.html",
     "videos/script.js",
@@ -305,7 +313,7 @@ describe("a publish", () => {
     expect(calls.filter((call) => call.includes("--cache-control"))).toHaveLength(1);
     expect(uploads()).toEqual(expect.arrayContaining(uploaded));
     expect(uploads()).toHaveLength(uploaded.length);
-    expect(uploaded).toEqual([...VIDEO_PAGES, VIDEO_LIST_FILE, "watch/index.html"].sort());
+    expect(uploaded).toEqual([...VIDEO_PAGES, GUIDE_PAGE, VIDEO_LIST_FILE, "watch/index.html"].sort());
     expect(uploads().at(-1)).toBe(VIDEO_LIST_FILE);
     expect(paths).toEqual(uploaded.map((file) => (file === "watch/index.html" ? "/watch/*" : `/${file}`)).sort());
     const invalidation = calls.find((call) => call.startsWith("aws cloudfront create-invalidation"));
@@ -321,7 +329,7 @@ describe("a publish", () => {
     live.set(VIDEO_LIST_FILE, { ...live.get(VIDEO_LIST_FILE), etag: "x" });
     await publish();
     const kinds = uploads().map((file) => (file === VIDEO_LIST_FILE ? "list" : file.endsWith(".html") ? "page" : "frame"));
-    expect(kinds).toEqual([...Array(2).fill("frame"), ...Array(VIDEO_PAGES.length).fill("page"), "list"]);
+    expect(kinds).toEqual([...Array(2).fill("frame"), ...Array(VIDEO_PAGES.length + 1).fill("page"), "list"]);
   }, 60_000);
 
   test("uploads many frames in one command for each type of file", async () => {
@@ -340,6 +348,16 @@ describe("a publish", () => {
     expect(page).toContain('id="submit-return"');
     expect(page).toContain('type="text/markdown"');
     expect(page).not.toMatch(/\$\{RUM_APP_MONITOR_ID\}/i);
+  }, 60_000);
+
+  test("uploads the guide as a release renders it, with a page's type and life", async () => {
+    change(`web/public/${GUIDE_PAGE}`, (html) => html.replace('height="', 'height="1'));
+    const { paths } = await publish();
+    expect(paths).toContain(`/${GUIDE_PAGE}`);
+    const optionsOf = (page) => puts.find(({ file }) => file === page).options;
+    expect(optionsOf(GUIDE_PAGE)).toBe(optionsOf("videos.html"));
+    expect(optionsOf(GUIDE_PAGE)).toMatch(/--content-type text\/html --expires \d{4}-/);
+    expect(live.get(GUIDE_PAGE).body).not.toMatch(/\$\{RUM_APP_MONITOR_ID\}/i);
   }, 60_000);
 
   test("touches nothing outside the closed list, and deletes nothing", async () => {
@@ -373,7 +391,7 @@ describe("a publish", () => {
   test("a dry run reports the same files and changes nothing", async () => {
     const lines = [];
     const { uploaded } = await publish({ dryRun: true, log: (line) => lines.push(line) });
-    expect(uploaded).toEqual([...VIDEO_PAGES].sort());
+    expect(uploaded).toEqual([...VIDEO_PAGES, GUIDE_PAGE].sort());
     expect(lines).toContain("would upload videos.html");
     expect(lines).toContain("would invalidate /videos.html");
     expect(calls.filter((call) => /s3 cp|cloudfront/.test(call))).toEqual([]);

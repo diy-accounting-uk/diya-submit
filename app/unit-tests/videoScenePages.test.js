@@ -20,14 +20,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test, expect } from "vitest";
+import { sceneScriptNames } from "../../scripts/lib/video/scriptSchema.js";
 
 const videosDir = path.resolve(process.cwd(), "videos");
 const repoRoot = process.cwd();
 
-const scriptNames = fs
-  .readdirSync(videosDir)
-  .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json") && file !== "publish.json")
-  .map((file) => file.replace(/\.json$/, ""));
+const scriptNames = sceneScriptNames(videosDir);
 
 function readSceneScript(name) {
   return JSON.parse(fs.readFileSync(path.join(videosDir, `${name}.json`), "utf8"));

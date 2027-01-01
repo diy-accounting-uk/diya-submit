@@ -11,7 +11,7 @@ import fs from "fs";
 import path from "path";
 import {
   parseArgs,
-  assertUnlistedList,
+  assertListIsNotPublic,
   flipUploadedVideosPublic,
   loadPublishList,
   resolveDescription,
@@ -31,7 +31,7 @@ describe("the list of lesson parts", () => {
   });
 
   test("declares every part unlisted", () => {
-    expect(() => assertUnlistedList(parts, PARTS_PATH)).not.toThrow();
+    expect(() => assertListIsNotPublic(parts, PARTS_PATH)).not.toThrow();
   });
 
   test.each(parts.videos.map((entry) => [entry.id, entry]))("%s has a title, its lesson's address and the AAT sentence", (id, entry) => {
@@ -63,10 +63,12 @@ describe("--list", () => {
     for (const limit of ["0", "2.5", "all"]) expect(() => parseArgs(["--limit", limit])).toThrow(/whole number/);
   });
 
-  test("refuses a list that does not say unlisted, or has an entry that says otherwise", () => {
-    expect(() => assertUnlistedList({ status: {}, videos: [] }, "x")).toThrow(/unlisted/);
+  test("refuses a list that says neither unlisted nor private, or has an entry that says otherwise", () => {
+    expect(() => assertListIsNotPublic({ status: {}, videos: [] }, "x")).toThrow(/unlisted/);
+    expect(() => assertListIsNotPublic({ status: { privacyStatus: "public" }, videos: [] }, "x")).toThrow(/unlisted/);
+    expect(() => assertListIsNotPublic({ status: { privacyStatus: "private" }, videos: [{ id: "a" }] }, "x")).not.toThrow();
     const loose = { status: { privacyStatus: "unlisted" }, videos: [{ id: "a", status: { privacyStatus: "public" } }] };
-    expect(() => assertUnlistedList(loose, "x")).toThrow(/unlisted/);
+    expect(() => assertListIsNotPublic(loose, "x")).toThrow(/unlisted/);
   });
 
   test("a part stays unlisted when the public switch reaches it", async () => {

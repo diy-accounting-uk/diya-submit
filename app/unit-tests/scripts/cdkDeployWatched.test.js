@@ -3,7 +3,8 @@
 
 // app/unit-tests/scripts/cdkDeployWatched.test.js
 // The script and the watchdog as they are, with stand-ins on PATH for npx (the deploy), aws (CloudFormation) and sleep.
-// The node stand-in runs the real node, and gives the watchdog a poll and a threshold of a fraction of a second.
+// The node stand-in runs the real node, and gives the watchdog a clock that only its own waits move, so that no test
+// depends on the speed of the machine: a round is five minutes of that clock, however long its reads take.
 
 import { describe, test, expect } from "vitest";
 import { spawn, spawnSync } from "node:child_process";
@@ -29,9 +30,27 @@ const RESOURCES = {
   ],
 };
 
+const ROUND_MS = 5 * 60 * 1000;
+// Twice the 15 minutes after which the watchdog stops a deploy that stalls.
+const ROUNDS_OF_A_WAIT = 6;
+
+// Replaces the watchdog's wait. Each wait starts a round, so the wait after round 6 says that round 6 was judged.
+const CLOCK = `
+import { appendFileSync } from "node:fs";
+const startMs = Date.now();
+let waitedMs = 0;
+Date.now = () => startMs + waitedMs;
+Atomics.wait = (array, index, value, ms) => {
+  waitedMs += ms;
+  appendFileSync(process.env.WAITS_FILE, "wait\\n");
+  return "timed-out";
+};
+`;
+
 // Each try is what one run of npx does: "ok" and a number exit at once, "hang" changes nothing and waits, and "stuck"
-// and "slow" change the stack named in `changes` and wait. A wait ends by itself after `waitSeconds`, with exit 0.
-async function run({ tries, args = [], stacks = "app", changes = "app", inProgressPolls = 0, refused = "", waitSeconds = 20, manifest }) {
+// and "slow" change the stack named in `changes` and wait. The watchdog of a try starts when that change is made. A wait
+// ends by itself with exit 0 when the watchdog has judged ROUNDS_OF_A_WAIT rounds, and with exit 98 when it never does.
+async function run({ tries, args = [], stacks = "app", changes = "app", inProgressPolls = 0, refused = "", manifest }) {
   const folder = mkdtempSync(join(tmpdir(), "cdk-deploy-watched-"));
   const bin = join(folder, "bin");
   mkdirSync(bin);
@@ -42,19 +61,31 @@ async function run({ tries, args = [], stacks = "app", changes = "app", inProgre
   for (const [name, resources] of Object.entries(RESOURCES)) {
     writeFileSync(join(folder, `${name}.json`), JSON.stringify({ StackResourceSummaries: resources }));
   }
+  writeFileSync(join(folder, "clock.mjs"), CLOCK);
   const standIn = (name, body) => writeFileSync(join(bin, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
   standIn(
     "node",
-    `if [[ "$1" == *watchdog* ]]; then exec "${process.execPath}" "$@" --interval-ms 50 --threshold-ms 600; fi\nexec "${process.execPath}" "$@"`,
+    `if [[ "$1" == *watchdog* ]]; then
+       echo watched >> "${folder}/watched"; try=$(wc -l < "${folder}/watched")
+       until [ -e "${folder}/changed-$try" ]; do /bin/sleep 0.02; done
+       WAITS_FILE="${folder}/waits-$try" exec "${process.execPath}" --import "${folder}/clock.mjs" "$@" --interval-ms ${ROUND_MS}
+     fi
+     exec "${process.execPath}" "$@"`,
   );
   standIn("sleep", `echo sleep >> "${folder}/sleeps"`);
   standIn(
     "npx",
     `echo "$*" >> "${folder}/tries"
-     plan=$(echo "${tries.join(" ")}" | cut -d' ' -f"$(wc -l < "${folder}/tries")")
+     try=$(wc -l < "${folder}/tries"); plan=$(echo "${tries.join(" ")}" | cut -d' ' -f"$try")
      case "$plan" in
        ok) echo none > "${folder}/state"; exit 0 ;;
-       hang|stuck|slow) echo "$plan" > "${folder}/state"; date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "${folder}/changed-at"; exec /bin/sleep ${waitSeconds} ;;
+       hang|stuck|slow)
+         date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "${folder}/changed-at"; echo "$plan" > "${folder}/state"; touch "${folder}/changed-$try"
+         for ((poll = 0; poll < 500; poll++)); do
+           if [ "$(cat "${folder}/waits-$try" 2>/dev/null | wc -l)" -gt ${ROUNDS_OF_A_WAIT} ]; then exit 0; fi
+           /bin/sleep 0.05
+         done
+         exit 98 ;;
        *) exit "$plan" ;;
      esac`,
   );
@@ -139,7 +170,7 @@ describe.concurrent.skipIf(!hasSetsid())("cdk deploy under the stall watchdog", 
   test.each(["list-stack-resources", "list-change-sets", "describe-stack-events"])(
     "a refused %s is logged once and stops no deploy that has changed nothing",
     async (refused) => {
-      const { exitCode, tries, output } = await run({ tries: ["hang"], refused, waitSeconds: 3 });
+      const { exitCode, tries, output } = await run({ tries: ["hang"], refused });
       expect({ exitCode, tries: tries.length }).toEqual({ exitCode: 0, tries: 1 });
       expect(output.match(/cannot use/g)).toHaveLength(1);
       expect(output).toContain(`not authorized to perform ${refused}`);
@@ -153,12 +184,12 @@ describe.concurrent.skipIf(!hasSetsid())("cdk deploy under the stall watchdog", 
   });
 
   test("one long resource with a physical id never stops a deploy", async () => {
-    const { exitCode, tries } = await run({ tries: ["slow"], waitSeconds: 3 });
+    const { exitCode, tries } = await run({ tries: ["slow"] });
     expect({ exitCode, tries: tries.length }).toEqual({ exitCode: 0, tries: 1 });
   });
 
   test("the wait for a later stack never stops a deploy whose first stack has started", async () => {
-    const { exitCode, tries } = await run({ tries: ["slow"], stacks: "app later", waitSeconds: 3 });
+    const { exitCode, tries } = await run({ tries: ["slow"], stacks: "app later" });
     expect({ exitCode, tries: tries.length }).toEqual({ exitCode: 0, tries: 1 });
   });
 
@@ -170,7 +201,7 @@ describe.concurrent.skipIf(!hasSetsid())("cdk deploy under the stall watchdog", 
   };
 
   test("a change to a stack that the named one depends on counts as a start", async () => {
-    const { exitCode, tries } = await run({ tries: ["slow"], changes: "base", manifest: dependencyFirst, waitSeconds: 3 });
+    const { exitCode, tries } = await run({ tries: ["slow"], changes: "base", manifest: dependencyFirst });
     expect({ exitCode, tries: tries.length }).toEqual({ exitCode: 0, tries: 1 });
   });
 

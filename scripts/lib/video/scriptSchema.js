@@ -18,6 +18,20 @@
 // schema file is the documentation and the $schema pointer scripts edit against. A bad script
 // throws with the offending path, per the repo rule: throw, don't skip.
 
+import fs from "node:fs";
+
+// The lists of videos that stand beside the scene scripts.
+const VIDEO_LISTS = new Set(["publish", "proof"]);
+
+/** The names of the scene scripts in a folder: its JSON files, less the lists of videos and the schemas. */
+export function sceneScriptNames(videosDir) {
+  return fs
+    .readdirSync(videosDir)
+    .filter((file) => file.endsWith(".json") && !file.endsWith(".schema.json"))
+    .map((file) => file.replace(/\.json$/, ""))
+    .filter((name) => !VIDEO_LISTS.has(name));
+}
+
 const REQUIRED_TOP_LEVEL = ["name", "title", "description", "auth", "pages", "viewport", "fps", "pacing", "captions", "scenes"];
 // "user" says the journey needs a signed-in account. Which identity provider signs it in comes
 // from TEST_AUTH_PROVIDER at run time, never from the script, so one script proves locally

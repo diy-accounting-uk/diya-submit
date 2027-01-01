@@ -216,6 +216,58 @@ The first command only prints a plan table of what differs, live versus declared
 writes the declared status to every video the plan found out of sync. Same credentials as
 Step 4; nothing is written without `--apply`.
 
+## The queue: a new recording of a video, uploaded by a workflow
+
+`youtube-queue.yml` does Steps 1, 5 and "Re-publishing a changed recording" for a script that
+`videos/publish.json` already holds, with no laptop. It runs on `main` alone, one run at a time. The day
+starts at midnight Pacific time and has 10,000 units; the workflow keeps 1,000 of them for a correction by
+hand, and makes 90 uploads a day at most. A new recording of a video costs about 650 units.
+
+```bash
+gh workflow run youtube-queue.yml -f step=budget
+gh workflow run youtube-queue.yml -f step=upload -f queue-units=<n> -f queue-uploads=<n> \
+  -f items='[{"script":"<id>","run":<video-capture run>,"videoId":null,"replaces":null,"left":null}]'
+gh workflow run youtube-queue.yml -f step=public -f queue-units=<n> \
+  -f items='[{"script":"<id>","run":<run>,"videoId":"<new id>","replaces":"<old id>","left":["public","unlist","playlist"]}]'
+```
+
+1. `budget` reads Google's own count of the units used today, and uses the queue's sum when that count
+   cannot be read. `used` is a figure by hand, which can only raise it.
+2. `upload` takes the artifact `video-<script>-<environment>` of the named run, which must be a run of
+   `video-capture.yml` on `main`. It uploads the video unlisted with its texts and translations in the same
+   call, then sends the captions and the committed thumbnail. The job `record` then puts the id, the
+   chapters, the frames and the pages on the branch `claude/videos-<day>`.
+3. Merge the branch, and wait for `publish-videos.yml`.
+4. `public` works from the live site's list and refuses a video that the site does not name yet. It makes the
+   video public, gives its new address to the descriptions that link to the old recording, makes the old one
+   unlisted, and puts the new one at the old one's place in its playlists.
+
+Give each item to the step `public` as the notice of the step `upload` has it. `replaces` is the id of the old
+recording, and null says that it is not known: an item with `unlist` in `left` and no `replaces` stops with the
+code `replaces-unknown`, before anything becomes public. A `left` of null holds `unlist` too. For a video that
+replaces none, leave `unlist` out of `left`: `"replaces":null,"left":["public","playlist"]`. The step `upload`
+does so itself when the list has no video for the script.
+
+Give 20 items at most. Start one run at a time: wait until no run is active and the last one ended five minutes
+ago, because Google's count of the units lags by some minutes and a third run cancels one that waits. Never have
+two recordings of one script on their way: make the first public, with nothing left, before the second goes up.
+Do not re-run a job of a run that failed, because it would count the units from before its first attempt. Start
+the workflow again, with the items as the notice gives them. The refused re-run writes no notice, so the one of the
+first attempt stays.
+
+Each job prints one notice, `youtube-queue`, with a line of JSON. For each item it holds the steps in `left`:
+`captions`, `thumbnail`, `public`, `unlist`, `playlist`. Give the item back as the notice has it, and the next
+run goes on from there. `stopped` says `reserve` (the next item does not fit the day), `uploads`,
+`quotaExceeded` (the day's units are used) or `rateLimit` (too many calls in a short time: try again in an
+hour). An error is a code and stays with its item.
+
+A video whose recording changes a file that is no file of the videos, such as a page other than `guide.html`
+that shows its pictures, or `mcp/lib/help-index.json`, which holds the guide's words, is **held**: its files
+stay off the branch, the notice names it with those files, and the run is red. The upload is done, so put its id, chapters, frames and pages on a branch by hand (Step 5).
+
+`videos/proof.json` is a rehearsal of the whole way: an item with `"proof": true` goes up private, and no page,
+playlist or publish reads that list.
+
 ## Metadata rules
 
 Titles under 70 characters. VAT and Companies House titles open with the question people search ("How to submit a VAT return under MTD | DIY Accounting Submit"); the others put the product name first ("DIY Accounting Submit: view your VAT

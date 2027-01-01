@@ -352,21 +352,21 @@ function longHistory(company) {
 
 // The accounts a company's register entry gives it and that no set above builds: one set of the
 // register's type made up to its filed year end, filed electronically and held as a PDF only.
-const filedAccountsDocumentId = (companyNumber) => `SIMDOC${companyNumber}AA${FILED_YEAR}`;
+const filedAccountsId = (prefix, registered) => `${prefix}${registered.number}AA${registered.accounts.last.end.slice(0, 4)}`;
 
 function registerAccountsHistory(company, registered) {
   if (!registered.accounts.last) return incorporationOnly(company);
   return [
     filing({
       companyNumber: company.company_number,
-      transactionId: `SIMTX${company.company_number}AA${FILED_YEAR}`,
+      transactionId: filedAccountsId("SIMTX", registered),
       category: "accounts",
       type: "AA",
       description: `accounts-with-accounts-type-${registered.accounts.last.type}`,
       madeUpDate: registered.accounts.last.end,
-      date: DATES.filed.filedOn,
+      date: registered.accounts.last.filedOn,
       pages: 4,
-      documentId: filedAccountsDocumentId(company.company_number),
+      documentId: filedAccountsId("SIMDOC", registered),
     }),
     ...incorporationOnly(company),
   ];
@@ -634,7 +634,7 @@ const registerAccountsDocuments = Object.fromEntries(
   registerCompanies()
     .filter((company) => company.accounts.last && !(company.number in historyByCompanyNumber))
     .map((company) => [
-      filedAccountsDocumentId(company.number),
+      filedAccountsId("SIMDOC", company),
       { companyNumber: company.number, category: "accounts", pages: 4, content: { "application/pdf": () => PDF_CONTENT } },
     ]),
 );

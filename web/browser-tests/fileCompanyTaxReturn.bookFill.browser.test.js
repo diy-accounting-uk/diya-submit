@@ -70,7 +70,9 @@ const stateOfForm = (page) =>
     }),
   );
 
-async function filledForm(context, books, { eachField = false, before = async () => {} } = {}) {
+// Each form has a browser context of its own: the form saves its answers as they change, and offers them to the next form.
+async function filledForm(browser, books, { eachField = false, before = async () => {} } = {}) {
+  const context = await browser.newContext();
   const page = await context.newPage();
   await open(page, "tax");
   await before(page);
@@ -79,7 +81,7 @@ async function filledForm(context, books, { eachField = false, before = async ()
   for (const [index, book] of books.entries()) await fill(page, book, `book-${index}.${book[0] === 0x50 ? "zip" : "json"}`);
   await page.waitForLoadState("networkidle");
   const result = { state: await stateOfForm(page), workings: await page.evaluate(() => globalThis.workingsOfFill) };
-  await page.close();
+  await context.close();
   return result;
 }
 
@@ -104,10 +106,10 @@ const CASES = [
 ];
 
 for (const [name, books, before] of CASES) {
-  test(`${name} fills the form with one working, to the state that a working after each field gives`, async ({ context }) => {
+  test(`${name} fills the form with one working, to the state that a working after each field gives`, async ({ browser }) => {
     const files = await books();
-    const once = await filledForm(context, files, { before });
-    const eachField = await filledForm(context, files, { before, eachField: true });
+    const once = await filledForm(browser, files, { before });
+    const eachField = await filledForm(browser, files, { before, eachField: true });
     expect(once.workings[0]).toBe(1);
     expect(Math.max(...eachField.workings)).toBeGreaterThan(50);
     expect(once.state.length).toBeGreaterThan(500);

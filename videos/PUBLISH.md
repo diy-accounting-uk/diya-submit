@@ -46,6 +46,32 @@ uploads only what has none. `--public`, `--sync-channel` and `--sync-thumbnails`
 part whose caption upload failed gets it with
 `--list videos/lessons/parts.json --caption-only <lesson id>`.
 
+## The queue
+
+`.github/workflows/youtube-queue.yml` uploads a new recording of a video that `publish.json` already holds, and
+later makes it public, inside the day's quota. A dispatch names 1 to 20 items as JSON:
+
+| Field | Value |
+| --- | --- |
+| `script` | The entry's id |
+| `run` | The `video-capture.yml` run on `main` that recorded it |
+| `videoId` | The new YouTube id, or null before the upload |
+| `replaces` | The old recording's id, or null when it is not known; the upload fills it from the list |
+| `left` | The steps still to do: `captions`, `thumbnail`, `public`, `unlist`, `playlist`; null for all of them. Without `unlist`, the video replaces none |
+| `proof` | `true` for an entry of `videos/proof.json`, whose videos stay private and are on no page |
+
+| Step | Units |
+| --- | --- |
+| Upload, with its texts and translations | 0, and 1 of the day's 90 uploads |
+| `captions` | 400 |
+| `thumbnail`, `public` | 50 each |
+| `unlist` | 50, and 50 for each other video whose description links to it |
+| `playlist` | 100 for each playlist that holds the video |
+
+An item starts only when all it still needs fits the day's 10,000 units with 1,000 kept. The costs are in
+`scripts/lib/video/youtubeBudget.mjs`, the steps in `youtubeQueue.mjs` and the day's branch in
+`youtubeRecord.mjs`, both beside it. How to run it is in `.claude/skills/video-publish/SKILL.md`.
+
 ## Steps
 
 1. **Download the recordings** named in `publish.json` (the mp4s live under gitignored
