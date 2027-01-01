@@ -13,7 +13,7 @@ import {
   storedChapters,
   chapterLinesOf,
 } from "../../../scripts/lib/video/youtubeMetadata.js";
-import { withStoredChapters } from "../../../scripts/youtube-chapters.mjs";
+import { unnamedChapterLine, withStoredChapters } from "../../../scripts/youtube-chapters.mjs";
 
 const fixture = (name) => readFileSync(new URL(`../fixtures/youtube/${name}`, import.meta.url), "utf8");
 const VTT = fixture("confirmation-statement.vtt");
@@ -125,5 +125,66 @@ describe("storing chapters in the publish list", () => {
   test("changes nothing when the stored chapters already match", () => {
     const once = withStoredChapters({ list, readCaptionFile, readSceneScript }).list;
     expect(withStoredChapters({ list: once, readCaptionFile, readSceneScript }).changed).toEqual([]);
+  });
+
+  describe("of a video with translations", () => {
+    const LABELS = ["Resident Ltd", "Which company?", "The register", "Review the statement"];
+    const nameIn = (language) => Object.fromEntries(LABELS.map((label) => [label, `${label} (${language})`]));
+    const namesOf = (...languages) =>
+      Object.fromEntries(LABELS.map((label) => [label, Object.fromEntries(languages.map((l) => [l, nameIn(l)[label]]))]));
+    const translated = (more) => ({
+      ...list.videos[0],
+      localizations: {
+        nl: { title: "T nl", description: "Over.\n\n00:00 Oud\n00:20 Ouder\n00:40 Oudst" },
+        ur: { title: "T ur", description: "متن۔" },
+      },
+      ...more,
+    });
+    const store = (entry) => withStoredChapters({ list: { videos: [entry] }, readCaptionFile, readSceneScript });
+    const linesIn = (language) =>
+      ["00:00 Resident Ltd", "00:17 Which company?", "00:41 The register", "01:22 Review the statement"]
+        .map((line) => `${line} (${language})`)
+        .join("\n");
+
+    test("each translation ends with the new times and its own names, in place of the lines it had", () => {
+      const { list: stored, unnamed } = store(translated({ chapterNames: namesOf("nl", "ur") }));
+      expect(unnamed).toEqual([]);
+      expect(stored.videos[0].localizations).toEqual({
+        nl: { title: "T nl", description: `Over.\n\n${linesIn("nl")}` },
+        ur: { title: "T ur", description: `متن۔\n\n${linesIn("ur")}` },
+      });
+    });
+
+    test("a language that lacks the name of one chapter has no chapter line, and the log names it", () => {
+      const chapterNames = namesOf("nl", "ur");
+      delete chapterNames["The register"].nl;
+      const { list: stored, unnamed } = store(translated({ chapterNames }));
+      expect(stored.videos[0].localizations.nl.description).toBe("Over.");
+      expect(stored.videos[0].localizations.ur.description).toBe(`متن۔\n\n${linesIn("ur")}`);
+      expect(unnamed.map(unnamedChapterLine)).toEqual([
+        'file-confirmation-statement: no chapter lines in nl, because chapterNames lacks "The register" in nl',
+      ]);
+    });
+
+    test("a label that the script changed leaves every language without chapter lines", () => {
+      const { "Which company?": _old, ...chapterNames } = namesOf("nl", "ur");
+      const { list: stored, unnamed } = store(translated({ chapterNames }));
+      expect(Object.values(stored.videos[0].localizations).map(({ description }) => description)).toEqual(["Over.", "متن۔"]);
+      expect(unnamed.map(({ language, label }) => [language, label])).toEqual([
+        ["nl", "Which company?"],
+        ["ur", "Which company?"],
+      ]);
+    });
+
+    test("a video without chapterNames keeps no old line and has nothing to name", () => {
+      const { list: stored, unnamed } = store(translated());
+      expect(stored.videos[0].localizations.nl.description).toBe("Over.");
+      expect(unnamed).toEqual([]);
+    });
+
+    test("translations stay as they are while the chapters do", () => {
+      const entry = translated({ chapterNames: namesOf("nl", "ur"), chapters: store(list.videos[0]).list.videos[0].chapters });
+      expect(store(entry).list.videos[0]).toBe(entry);
+    });
   });
 });
