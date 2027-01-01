@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
-// @capability DEV-05 Simulate HMRC Agent Authorisation and fraud-prevention headers
-// - **Use when:** a test needs an agent-client invitation flow or must check Gov-Client/Gov-Vendor headers.
-// - **Does:** apiEndpoint in agent-authorisation.js implements POST /agents/{arn}/invitations, GET and DELETE .../invitations/{id}, and GET /agents/{arn}/relationships, tracking invitation status in memory. apiEndpoint in fraud-headers.js answers GET /test/fraud-prevention-headers/validate, returning VALID_HEADERS, POTENTIALLY_INVALID_HEADERS or INVALID_HEADERS, the codes HMRC returns.
-// - **Run:** `import { apiEndpoint } from "app/http-simulator/routes/agent-authorisation.js"`; `import { apiEndpoint } from "app/http-simulator/routes/fraud-headers.js"`
-// - **Entry:** `app/http-simulator/routes/agent-authorisation.js:apiEndpoint`; `app/http-simulator/routes/fraud-headers.js:apiEndpoint`
-// - **Files:** app/http-simulator/routes/agent-authorisation.js, app/http-simulator/routes/fraud-headers.js
-// - **Keywords:** agent authorisation, invitation, client relationship, fraud prevention headers, gov-client, gov-vendor, header validation
+// @capability DEV-05 Simulate HMRC Agent Authorisation
+// - **Use when:** a test needs an agent-client invitation flow.
+// - **Does:** apiEndpoint in agent-authorisation.js implements POST /agents/{arn}/invitations, GET and DELETE .../invitations/{id}, and GET /agents/{arn}/relationships, tracking invitation status in memory.
+// - **Run:** `import { apiEndpoint } from "app/http-simulator/routes/agent-authorisation.js"`
+// - **Entry:** `app/http-simulator/routes/agent-authorisation.js:apiEndpoint`
+// - **Files:** app/http-simulator/routes/agent-authorisation.js
+// - **Keywords:** agent authorisation, invitation, client relationship
 // - **Related:** DEV-03
 // @end-capability
 

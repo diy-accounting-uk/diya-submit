@@ -8,14 +8,14 @@
 // - **Entry:** `app/lib/fraudPreventionHeaderCheckQueue.js:enqueueFraudPreventionHeaderCheck`
 // - **Files:** app/lib/fraudPreventionHeaderCheckQueue.js, app/unit-tests/lib/fraudPreventionHeaderCheckQueue.test.js
 // - **Keywords:** fraud prevention headers, sqs, validator queue, shape sampling, best effort
-// - **Related:** HMRC-41, HMRC-43
+// - **Related:** HMRC-47, HMRC-43
 // @end-capability
 
 // app/lib/fraudPreventionHeaderCheckQueue.js
 
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
 import { createLogger } from "./logger.js";
-import { fraudPreventionHeaderShape } from "./fraudPreventionHeaderShape.js";
+import { fraudPreventionHeaderShape } from "./fraudPrevention.js";
 
 const logger = createLogger({ source: "app/lib/fraudPreventionHeaderCheckQueue.js" });
 

@@ -3,12 +3,12 @@
 
 // @capability HMRC-47 Take HMRC's fraud prevention headers from the closed package
 // - **Use when:** code needs a fraud prevention function, or a process must run with or without the closed package.
-// - **Does:** fraudPrevention.js reads DIYA_FRAUD_PREVENTION_HEADERS. With true it imports @diya-private/fraud-prevention, gives the package Submit's salt, fetch, product name and logger, and exports its functions; a process without the package stops at its start. With false, the default, it exports the same names, sends no Gov- header and needs no package.
+// - **Does:** fraudPrevention.js reads DIYA_FRAUD_PREVENTION_HEADERS. With true it imports @diya-private/fraud-prevention, gives the package Submit's salt, fetch, product name and logger, and exports its functions; a process without the package stops at its start. With false, the default, it exports the same names, sends no Gov-Client or Gov-Vendor header, passes HMRC's sandbox header Gov-Test-Scenario on, and needs no package.
 // - **Run:** `import { buildFraudHeaders } from "app/lib/fraudPrevention.js"`
 // - **Entry:** `app/lib/fraudPrevention.js:buildFraudHeaders`
 // - **Files:** app/lib/fraudPrevention.js, app/unit-tests/lib/fraudPrevention.test.js
-// - **Keywords:** fraud prevention headers, closed package, diya-private, DIYA_FRAUD_PREVENTION_HEADERS, optional package, gov-client, gov-vendor
-// - **Related:** HMRC-25, HMRC-26, HMRC-41
+// - **Keywords:** fraud prevention headers, closed package, diya-private, DIYA_FRAUD_PREVENTION_HEADERS, optional package, gov-client, gov-vendor, device id, vendor ip, header shape, synthetic request
+// - **Related:** HMRC-26, HMRC-29, HMRC-42
 // @end-capability
 
 // app/lib/fraudPrevention.js
@@ -17,7 +17,8 @@
 //
 // DIYA_FRAUD_PREVENTION_HEADERS says whether this process sends them:
 //   true   the package is imported, and a process without it stops at its start
-//   false  (and when the variable is not set) no Gov- header is sent, and each export answers that there is nothing
+//   false  (and when the variable is not set) no Gov-Client or Gov-Vendor header is sent, and each export answers that
+//          there is nothing
 //
 // The module awaits the package before it gives its exports, so an importer takes them as it takes any other.
 
@@ -29,8 +30,16 @@ import { PACKAGE_NAME, PRODUCT_VERSION } from "./productVersion.js";
 const SWITCH = "DIYA_FRAUD_PREVENTION_HEADERS";
 const CLOSED_PACKAGE = "@diya-private/fraud-prevention";
 
+// HMRC's sandbox takes the scenario of a test from this header. It is no fraud prevention header, so it goes on either way.
+const TEST_SCENARIO_HEADER = "Gov-Test-Scenario";
+
+function testScenarioOf(event) {
+  const sent = Object.entries(event?.headers ?? {}).find(([name]) => name.toLowerCase() === TEST_SCENARIO_HEADER.toLowerCase())?.[1];
+  return sent && sent !== "undefined" && sent !== "null" ? { [TEST_SCENARIO_HEADER]: sent } : {};
+}
+
 const WITHOUT_HEADERS = {
-  buildFraudHeaders: () => ({ govClientHeaders: {}, govClientErrorMessages: [] }),
+  buildFraudHeaders: (event) => ({ govClientHeaders: testScenarioOf(event), govClientErrorMessages: [] }),
   detectVendorPublicIp: async () => null,
   HOSTED_CLIENT_ADDRESS_HEADER: "x-mcp-hosted-client",
   forwardedIpsOf: () => [],

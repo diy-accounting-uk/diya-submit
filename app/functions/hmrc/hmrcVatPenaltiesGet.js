@@ -44,7 +44,7 @@ import { enforceBundles } from "../../services/bundleManagement.js";
 import { isValidVrn } from "../../lib/hmrcValidation.js";
 import * as asyncApiServices from "../../services/asyncApiServices.js";
 import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/fraudPrevention.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { publishActivityEvent } from "../../lib/activityAlert.js";
 

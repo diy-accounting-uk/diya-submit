@@ -97,7 +97,7 @@ async function pollUntilSettled(session, url, requestInit, firstResponse) {
  * Gov-Test-Scenario, hmrcAccount) merge in on top and are never overwritten by the session
  * header. A customAuthorizer call also carries X-Id-Token when the session's credentials answer an
  * id token, which customAuthorizer.js reads to build Gov-Client-Multi-Factor server-side, and the
- * session's clientHeaders, which buildFraudHeaders.js reads for HMRC's fraud prevention data. A 202 response is
+ * session's clientHeaders, which buildFraudHeaders reads for HMRC's fraud prevention data. A 202 response is
  * polled to a terminal status before this returns (see pollUntilSettled); a poll that never
  * settles, or outlasts the session's pollBudgetMs, throws with the poll URL in the message rather than returning a partial result.
  * Exported so practice-tools.js's client tools (list_clients, add_client, invite_client,

@@ -3,12 +3,12 @@
 
 // @capability HMRC-43 Check a header shape with HMRC's validator using synthetic values
 // - **Use when:** the structure of the fraud prevention headers that the service sends must be checked against HMRC's own validator, without any customer value reaching HMRC.
-// - **Does:** hmrcFphCheckWorker.js is the SQS consumer for the queue that HMRC-42 fills. For each shape it builds a synthetic header set with HMRC-41, sends one GET to the sandbox validate endpoint under a client credentials token, and writes one result item for the shape and day. It skips a shape that already has a result that day. A pass has code VALID_HEADERS, a warn POTENTIALLY_INVALID_HEADERS and a fail INVALID_HEADERS; a fail counts the HmrcFphCheckFailed metric. A sandbox error or timeout writes no item, so SQS retries and then the dead letter queue raises its alarm.
+// - **Does:** hmrcFphCheckWorker.js is the SQS consumer for the queue that HMRC-42 fills. For each shape it builds a synthetic header set with HMRC-47, sends one GET to the sandbox validate endpoint under a client credentials token, and writes one result item for the shape and day. It skips a shape that already has a result that day. A pass has code VALID_HEADERS, a warn POTENTIALLY_INVALID_HEADERS and a fail INVALID_HEADERS; a fail counts the HmrcFphCheckFailed metric. A sandbox error or timeout writes no item, so SQS retries and then the dead letter queue raises its alarm.
 // - **Run:** no command; the worker runs on the hmrc-fph-check queue
 // - **Entry:** `app/functions/hmrc/hmrcFphCheckWorker.js:workerHandler`; `app/functions/hmrc/hmrcFphCheckWorker.js:checkShape`
 // - **Files:** app/functions/hmrc/hmrcFphCheckWorker.js, app/unit-tests/functions/hmrcFphCheckWorker.test.js, app/data/dynamoDbIntegrationCallRepository.js, infra/main/java/co/uk/diyaccounting/submit/constructs/QueueWorkerLambda.java, infra/main/java/co/uk/diyaccounting/submit/utils/FphCheckAccess.java
 // - **Keywords:** fraud prevention headers, hmrc validator, test-api, client credentials, synthetic request, header check result, dead letter queue
-// - **Related:** HMRC-41, HMRC-42, HMRC-29
+// - **Related:** HMRC-47, HMRC-42, HMRC-29
 // @end-capability
 
 // app/functions/hmrc/hmrcFphCheckWorker.js
@@ -20,10 +20,8 @@ import { emitMetric } from "../../lib/emfMetrics.js";
 import { readSecret, refreshAfterAuthFailure } from "../../lib/cachedSecret.js";
 import { recordedFetch } from "../../lib/integrationCalls.js";
 import { calculateTtl, TTL_PRESETS } from "../../lib/dateUtils.js";
-import { detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { detectVendorPublicIp, FRAUD_PREVENTION_SPEC_VERSION, syntheticFraudPreventionHeaders } from "../../lib/fraudPrevention.js";
 import { PACKAGE_NAME, PRODUCT_VERSION } from "../../lib/productVersion.js";
-import { FRAUD_PREVENTION_SPEC_VERSION } from "../../lib/fraudPreventionHeaderRules.js";
-import { syntheticFraudPreventionHeaders } from "../../lib/fraudPreventionHeaderShape.js";
 import { getFphCheckResult, putFphCheckResultOnce } from "../../data/dynamoDbIntegrationCallRepository.js";
 
 const logger = createLogger({ source: "app/functions/hmrc/hmrcFphCheckWorker.js" });

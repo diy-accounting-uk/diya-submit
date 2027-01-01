@@ -38,7 +38,7 @@ vi.mock("@app/services/bundleManagement.js", async (importOriginal) => ({
     return { userSub: "user-1", bundleIds: [] };
   }),
 }));
-vi.mock("@app/lib/buildFraudHeaders.js", async (importOriginal) => ({
+vi.mock("@app/lib/fraudPrevention.js", async (importOriginal) => ({
   ...(await importOriginal()),
   detectVendorPublicIp: vi.fn(),
   buildFraudHeaders: vi.fn(() => ({ govClientHeaders: {}, govClientErrorMessages: [] })),

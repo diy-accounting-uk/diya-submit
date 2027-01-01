@@ -8,7 +8,7 @@
 // - **Entry:** `scripts/lib/fraudPreventionHeaderReport.js:parseFraudPreventionHeaderReport`; `scripts/fraud-header-email-check.js:checkFraudPreventionHeaders`; `scripts/compliance-fraud-headers-rows.js:toRow`
 // - **Files:** scripts/lib/fraudPreventionHeaderReport.js, app/unit-tests/scripts/fraudPreventionHeaderReport.test.js, scripts/fraud-header-email-check.js, app/unit-tests/scripts/fraudHeaderEmailCheck.test.js, scripts/compliance-fraud-headers-rows.js, app/unit-tests/scripts/complianceFraudHeadersRows.test.js, hmrc-fraud-prevention.md
 // - **Keywords:** fraud prevention compliance, monthly feedback email, launchd, telegram alert, compliance dashboard, gyb mail mirror
-// - **Related:** HMRC-25
+// - **Related:** HMRC-47
 // @end-capability
 
 // scripts/lib/fraudPreventionHeaderReport.js

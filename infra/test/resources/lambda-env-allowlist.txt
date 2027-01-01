@@ -32,7 +32,7 @@ USER_SUB_HASH_SALT         app/services/subHasher.js:79 truthy guard; prod path 
 OPERATOR_EMAILS            app/lib/emailList.js truthy guard (operators.js); prod path reads Secrets Manager via ENVIRONMENT_NAME
 FAMILY_AFFILIATE_EMAILS    app/lib/emailList.js truthy guard (familyAffiliates.js); prod path reads Secrets Manager via ENVIRONMENT_NAME
 COGNITO_CLIENT_ID          app/lib/appClientResolver.js:32 truthy guard, local-lane map only
-COGNITO_MCP_CLIENT_ID      app/lib/appClientResolver.js:33 and app/lib/buildFraudHeaders.js:196, both truthy-guarded; wired only on the 4 functions the SubmitApplication*StackCdkTest MCP-client-id tests cover
+COGNITO_MCP_CLIENT_ID      app/lib/appClientResolver.js:33 and the closed fraud prevention package, both truthy-guarded; wired only on the 4 functions the SubmitApplication*StackCdkTest MCP-client-id tests cover
 MCP_OAUTH_BLOB_KEY        app/functions/mcp/mcpOauth.js:63 truthy guard, local-lane raw key; the deployed path reads MCP_OAUTH_BLOB_KEY_SECRET_ARN
 OPERATOR_TOKEN_SIGNING_KEY        app/lib/operatorToken.js:28 truthy guard, local-lane raw key; the deployed path reads OPERATOR_TOKEN_SIGNING_KEY_SECRET_ARN
 TEST_FORCE_UNAUTHORIZED_TOKEN   app/services/hmrcApi.js:92, `=== "true"`; test-only escape hatch, never set in ci/prod

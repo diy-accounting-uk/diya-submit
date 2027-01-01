@@ -39,6 +39,7 @@ import {
 import { allowSyntheticObligationsOnForm, dropBookOnForm, writeFixtureBookFile } from "./steps/behaviour-books-import-steps.js";
 import { exportAllTables } from "./helpers/dynamodb-export.js";
 import {
+  sendsFraudPreventionHeaders,
   assertConsistentHashedSub,
   assertEssentialFraudPreventionHeadersPresent,
   assertFraudPreventionHeaders,
@@ -79,7 +80,7 @@ const bundleTableName = getEnvVarAndLog("bundleTableName", "BUNDLE_DYNAMODB_TABL
 const hmrcApiRequestsTableName = getEnvVarAndLog("hmrcApiRequestsTableName", "HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME", null);
 const receiptsTableName = getEnvVarAndLog("receiptsTableName", "RECEIPTS_DYNAMODB_TABLE_NAME", null);
 // Enable fraud prevention header validation in synthetic mode (required for HMRC API compliance testing)
-const runFraudPreventionHeaderValidation = isSyntheticMode();
+const runFraudPreventionHeaderValidation = isSyntheticMode() && sendsFraudPreventionHeaders;
 // Use any available open obligation in synthetic mode, since the fixed 2017 period may already be fulfilled
 const allowSyntheticObligations = isSyntheticMode();
 

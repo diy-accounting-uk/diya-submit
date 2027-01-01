@@ -24,7 +24,7 @@ The harness drove the same authorisation code flow the proxy variant drives. `sc
   the code off the redirect request itself.
 - The token exchange calls `prepareTokenExchangeRequest` from `app/functions/hmrc/hmrcTokenPost.js`,
   so the body and the secret lookup are the app's own.
-- The API call builds its headers with `buildFraudHeaders` from `app/lib/buildFraudHeaders.js` and
+- The API call builds its headers with `buildFraudHeaders` from `app/lib/fraudPrevention.js` and
   `buildHmrcHeaders` from `app/services/hmrcApi.js`.
 
 The client secret comes from Secrets Manager, never from the repo.

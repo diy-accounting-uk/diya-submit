@@ -8,7 +8,7 @@
 // - **Entry:** `app/functions/hmrc/hmrcVatReturnPost.js:ingestHandler`; `app/functions/hmrc/hmrcVatReturnPost.js:submitVat`
 // - **Files:** app/functions/hmrc/hmrcVatReturnPost.js, app/unit-tests/functions/hmrcVatReturnPost.test.js, app/unit-tests/functions/hmrcVatReturnPost.activity.test.js, app/unit-tests/functions/hmrcVatReturnPost.worker.test.js, app/system-tests/hmrcVatJourney.system.test.js, app/system-tests/hmrcVatScenarios.system.test.js, app/system-tests/vatValidation.test.js, behaviour-tests/postVatReturn.behaviour.test.js, behaviour-tests/postVatReturnFraudPreventionHeaders.behaviour.test.js, behaviour-tests/vatSchemes.behaviour.test.js, behaviour-tests/vatValidation.behaviour.test.js, behaviour-tests/submitVat.behaviour.test.js, behaviour-tests/steps/behaviour-hmrc-vat-steps.js, web/public/hmrc/vat/submitVat.html, web/unit-tests/vatFlow.frontend.test.js, web/public/prefetch/prefetch-hmrc-vat-return-head.js
 // - **Keywords:** vat return, submit vat, mtd vat, 9-box, period key, vat obligations, submitvat worker, vat scheme, fraud prevention headers, receipt
-// - **Related:** HMRC-03, HMRC-07, HMRC-22, HMRC-25
+// - **Related:** HMRC-03, HMRC-07, HMRC-22, HMRC-47
 // @end-capability
 
 // app/functions/hmrcVatReturnPost.js
@@ -79,7 +79,7 @@ import {
   isValidWholeAmount,
 } from "../../lib/vatReturnTypes.js";
 import * as asyncApiServices from "../../services/asyncApiServices.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/fraudPrevention.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { publishActivityEvent, publishActivityFailureEvent, resolveActorClass } from "../../lib/activityAlert.js";
 import { countsFromDayOfMonth, validatedVatFillSource } from "../../services/vatFillSource.js";

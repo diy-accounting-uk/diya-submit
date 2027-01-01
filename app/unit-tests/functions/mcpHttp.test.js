@@ -3,6 +3,7 @@
 
 // app/unit-tests/functions/mcpHttp.test.js
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { needsFraudPreventionHeaders } from "@app/test-helpers/fraudPreventionPackage.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
@@ -64,7 +65,7 @@ const { callActorClass } = await import("@app/lib/integrationCalls.js");
 const { callSourceOf } = await import("@app/lib/requestSource.js");
 const { hostedToolNames } = await import("../../../mcp/lib/hosted-tools.js");
 const { _setTestSalt, hashSub } = await import("@app/services/subHasher.js");
-const { HOSTED_CLIENT_ADDRESS_HEADER, readHostedClientAddress } = await import("@app/lib/hostedClientAddress.js");
+const { HOSTED_CLIENT_ADDRESS_HEADER, readHostedClientAddress } = await import("@app/lib/fraudPrevention.js");
 
 const HOST = "submit.test.example";
 const USER_SUB = "user-sub-1";
@@ -459,7 +460,8 @@ describe("mcpHttp ingestHandler", () => {
     expect(mockCreateMcpSession).not.toHaveBeenCalled();
   });
 
-  it("gives the tools the caller's signed address and the MCP's version pair", async () => {
+  it("gives the tools the caller's signed address and the MCP's version pair", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     mockCreateMcpSession.mockResolvedValue({ sessionId: "session-abc" });
     await ingestHandler(mcpEvent({ body: INITIALIZE, headers: VIEWER_HEADERS }));
 

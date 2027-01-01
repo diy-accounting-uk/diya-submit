@@ -99,7 +99,7 @@ import { CloudFormationClient, DescribeStacksCommand } from "@aws-sdk/client-clo
 import { CognitoIdentityProviderClient } from "@aws-sdk/client-cognito-identity-provider";
 import { SecretsManagerClient } from "@aws-sdk/client-secrets-manager";
 
-import { buildFraudHeaders, detectVendorPublicIp } from "../app/lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../app/lib/fraudPrevention.js";
 import { decodeJwtNoVerify } from "../app/lib/jwtHelper.js";
 import { initializeSalt } from "../app/services/subHasher.js";
 import { buildHmrcHeaders } from "../app/services/hmrcApi.js";

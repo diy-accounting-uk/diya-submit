@@ -162,7 +162,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- generated:group hmrc-api-plumbing-hmrc -->
 <!-- /generated:group hmrc-api-plumbing-hmrc -->
 
-<!-- capability HMRC-25 -->
 <!-- capability HMRC-47 -->
 <!-- capability HMRC-26 -->
 <!-- capability HMRC-27 -->
@@ -181,7 +180,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- capability HMRC-36 -->
 <!-- capability HMRC-37 -->
 <!-- capability HMRC-38 -->
-<!-- capability HMRC-41 -->
 <!-- capability HMRC-42 -->
 <!-- capability HMRC-43 -->
 ## Companies House filing (CH)

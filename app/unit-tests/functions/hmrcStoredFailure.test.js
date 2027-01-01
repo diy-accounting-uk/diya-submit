@@ -20,7 +20,7 @@ vi.mock("@app/services/bundleManagement.js", async (importOriginal) => ({
   enforceBundles: vi.fn().mockResolvedValue({ userSub: "test-sub", bundleIds: [] }),
 }));
 
-vi.mock("@app/lib/buildFraudHeaders.js", async (importOriginal) => ({
+vi.mock("@app/lib/fraudPrevention.js", async (importOriginal) => ({
   ...(await importOriginal()),
   detectVendorPublicIp: vi.fn().mockResolvedValue("203.0.113.1"),
   buildFraudHeaders: vi.fn(() => ({ govClientHeaders: {}, govClientErrorMessages: [] })),

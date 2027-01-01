@@ -34,7 +34,7 @@ import { isValidNino, isValidTaxYear } from "../../lib/hmrcValidation.js";
 import { CODING_OUT_SOURCES, clientScopedNino } from "../../lib/hmrcItsaAccountValidation.js";
 import * as asyncApiServices from "../../services/asyncApiServices.js";
 import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/fraudPrevention.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { publishActivityEvent } from "../../lib/activityAlert.js";
 

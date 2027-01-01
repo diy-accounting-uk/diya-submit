@@ -4,7 +4,8 @@
 // app/system-tests/hmrcSimulator.system.test.js
 // System tests for the HTTP simulator
 
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { beforeEach, describe, it, expect, beforeAll, afterAll } from "vitest";
+import { needsFraudPreventionHeaders, sendsFraudPreventionHeaders } from "../test-helpers/fraudPreventionPackage.js";
 import { startSimulator, resetState } from "../http-simulator/index.js";
 import { findObligationByDateRange, obligationLookupWindow } from "../lib/obligationFormatter.js";
 import { createHash } from "node:crypto";
@@ -1489,7 +1490,13 @@ describe("HTTP Simulator", () => {
     });
   });
 
+  it.skipIf(sendsFraudPreventionHeaders)("has no header validator when the service sends no fraud prevention header", async () => {
+    expect((await fetch(`${baseUrl}/test/fraud-prevention-headers/validate`)).status).toBe(404);
+  });
+
   describe("Fraud Prevention Headers Validation", () => {
+    beforeEach(({ skip }) => needsFraudPreventionHeaders(skip));
+
     it("should return validation result with missing headers", async () => {
       const response = await fetch(`${baseUrl}/test/fraud-prevention-headers/validate`, {
         headers: {

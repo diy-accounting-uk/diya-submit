@@ -81,6 +81,14 @@ describe.each([["false"], [undefined]])("with the switch %s", (value) => {
     expect(run("print(Object.keys(contract).sort())")).toMatchObject({ status: 0, printed: [...EXPORTS].sort() });
   });
 
+  test("passes the scenario of HMRC's sandbox on, whatever the case of its name, and nothing else", () => {
+    const { status, printed } = run(`print([
+      { "gov-test-scenario": "QUARTERLY_NONE_MET", "Gov-Client-Device-ID": "d" }, { "Gov-Test-Scenario": "undefined" }, { "Gov-Test-Scenario": "" }, null,
+    ].map((headers) => contract.buildFraudHeaders({ headers }).govClientHeaders))`);
+    expect(status).toBe(0);
+    expect(printed).toEqual([{ "Gov-Test-Scenario": "QUARTERLY_NONE_MET" }, {}, {}, {}]);
+  });
+
   test("sends no header, and answers that there is nothing", () => {
     const { status, printed } = run(`print({
       built: contract.buildFraudHeaders({ headers: { "x-forwarded-for": "203.0.113.7" } }, { bundleIds: [] }),

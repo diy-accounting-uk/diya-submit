@@ -4,6 +4,7 @@
 // app/unit-tests/services/hmrcSendPath.test.js
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { needsFraudPreventionHeaders } from "@app/test-helpers/fraudPreventionPackage.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 import { HttpTimeoutError } from "@app/lib/httpFetch.js";
 import { putHmrcApiRequest } from "@app/data/dynamoDbHmrcApiRequestRepository.js";
@@ -331,7 +332,8 @@ describe("outbound call records for HMRC", () => {
     expect(recordedItem().fph).toEqual({ rules: "fail", rulesFailed: ["Gov-Client-Device-ID:missing"] });
   });
 
-  it("counts a rule failure, names the rule in the header result and still sends", async () => {
+  it("counts a rule failure, names the rule in the header result and still sends", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     const consoleSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const headers = { ...FULL_WEB_HEADERS, "Gov-Client-Device-ID": "not-a-uuid-secret" };
 

@@ -50,13 +50,21 @@ import { apiEndpoint as itsaDividendsEndpoint } from "./routes/itsa-dividends.js
 import { apiEndpoint as itsaSavingsEndpoint } from "./routes/itsa-savings.js";
 import { apiEndpoint as itsaEmploymentsEndpoint } from "./routes/itsa-employments.js";
 import { apiEndpoint as itsaPensionsIncomeEndpoint } from "./routes/itsa-pensions-income.js";
-import { apiEndpoint as fraudHeadersEndpoint } from "./routes/fraud-headers.js";
 import { apiEndpoint as testUserEndpoint } from "./routes/test-user.js";
 import { apiEndpoint as companiesHouseEndpoint } from "./routes/companies-house.js";
 import { apiEndpoint as companiesHouseXmlGatewayEndpoint } from "./routes/companies-house-xmlgw.js";
 import { apiEndpoint as hmrcTransactionEngineEndpoint } from "./routes/hmrc-transaction-engine.js";
 import { apiEndpoint as hmrcMakePaymentEndpoint } from "./routes/hmrc-make-payment.js";
 import { apiEndpoint as openapiEndpoint } from "./routes/openapi.js";
+import { FRAUD_PREVENTION_SPEC_VERSION } from "../lib/fraudPrevention.js";
+
+// The validator of the fraud prevention headers is in the closed package with the headers, so a simulator whose
+// service sends none has no such route. The name is a variable because Vite resolves a literal one before the code runs.
+const HEADER_VALIDATOR = "@diya-private/fraud-prevention/simulator-route";
+const addHeaderValidator =
+  FRAUD_PREVENTION_SPEC_VERSION === "none" ? null : (await import(/* @vite-ignore */ HEADER_VALIDATOR)).apiEndpoint;
+if (!addHeaderValidator)
+  console.log("[http-simulator] DIYA_FRAUD_PREVENTION_HEADERS is not true: no route /test/fraud-prevention-headers/validate");
 
 /**
  * Create the Express app with all simulator routes
@@ -140,7 +148,7 @@ export function createApp() {
   itsaSavingsEndpoint(app);
   itsaEmploymentsEndpoint(app);
   itsaPensionsIncomeEndpoint(app);
-  fraudHeadersEndpoint(app);
+  addHeaderValidator?.(app);
   testUserEndpoint(app);
   companiesHouseEndpoint(app);
   companiesHouseXmlGatewayEndpoint(app);

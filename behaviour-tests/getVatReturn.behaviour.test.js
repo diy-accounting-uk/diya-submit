@@ -47,6 +47,7 @@ import {
 } from "./steps/behaviour-hmrc-steps.js";
 import { exportAllTables } from "./helpers/dynamodb-export.js";
 import {
+  sendsFraudPreventionHeaders,
   assertConsistentHashedSub,
   assertEssentialFraudPreventionHeadersPresent,
   assertFraudPreventionHeaders,
@@ -88,7 +89,7 @@ const bundleTableName = getEnvVarAndLog("bundleTableName", "BUNDLE_DYNAMODB_TABL
 const hmrcApiRequestsTableName = getEnvVarAndLog("hmrcApiRequestsTableName", "HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME", null);
 const receiptsTableName = getEnvVarAndLog("receiptsTableName", "RECEIPTS_DYNAMODB_TABLE_NAME", null);
 // Enable fraud prevention header validation in synthetic mode (required for HMRC API compliance testing)
-const runFraudPreventionHeaderValidation = isSyntheticMode();
+const runFraudPreventionHeaderValidation = isSyntheticMode() && sendsFraudPreventionHeaders;
 
 const hmrcVatDueAmount = "1000.00";
 

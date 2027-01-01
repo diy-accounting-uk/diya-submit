@@ -30,7 +30,7 @@ import {
 import { registerLambdaRoute } from "../../lib/httpServerToLambdaAdaptor.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { practiceEnforcementResponse } from "../../lib/practiceEnforcement.js";
-import { buildFraudHeaders } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders } from "../../lib/fraudPrevention.js";
 import { createInvitation, getInvitationStatus, agentAuthorisationErrorResponse } from "../../lib/hmrcAgentAuthorisation.js";
 import { getClient, getPracticeArn, setPracticeArn, setClientAuthorisation } from "../../data/dynamoDbPracticeClientRepository.js";
 import { corsOriginHeaders } from "../../lib/corsOrigins.js";

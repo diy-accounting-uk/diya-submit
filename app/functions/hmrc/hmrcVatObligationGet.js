@@ -47,7 +47,7 @@ import { isValidVrn, isValidIsoDate, isValidDateRange } from "../../lib/hmrcVali
 import { daysInRange, HMRC_OBLIGATION_RANGE_MAX_DAYS } from "../../lib/obligationFormatter.js";
 import * as asyncApiServices from "../../services/asyncApiServices.js";
 import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/fraudPrevention.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { publishActivityEvent } from "../../lib/activityAlert.js";
 import { isClientAuthorisedForService } from "../../lib/hmrcAgentAuthorisation.js";

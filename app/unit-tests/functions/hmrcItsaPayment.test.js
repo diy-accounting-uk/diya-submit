@@ -21,7 +21,7 @@ vi.mock("@app/services/hmrcPaymentClient.js", async (importOriginal) => ({ ...(a
 vi.mock("@app/data/dynamoDbVatPaymentJourneyRepository.js", () => journeys);
 vi.mock("@app/services/bundleManagement.js", async (importOriginal) => ({ ...(await importOriginal()), ...bundles }));
 vi.mock("@app/lib/activityAlert.js", async (importOriginal) => ({ ...(await importOriginal()), ...events }));
-vi.mock("@app/lib/buildFraudHeaders.js", async (importOriginal) => ({
+vi.mock("@app/lib/fraudPrevention.js", async (importOriginal) => ({
   ...(await importOriginal()),
   detectVendorPublicIp: vi.fn().mockResolvedValue("198.51.100.20"),
   buildFraudHeaders: vi.fn(() => ({

@@ -62,6 +62,8 @@ Beyond the permitted purposes above, an accountant or bookkeeper may use the
 software, including the spreadsheets and the hosted product, to prepare
 accounts for their own clients.
 
+The fraud prevention header modules of the deployed service are not in this repository.
+
 ---
 
 Copyright (C) 2006-2026 DIY Accounting Limited

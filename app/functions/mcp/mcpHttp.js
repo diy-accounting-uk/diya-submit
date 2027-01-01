@@ -29,7 +29,7 @@ import {
   forwardedIpsOf,
   signHostedClientAddress,
   viewerPortOf,
-} from "../../lib/hostedClientAddress.js";
+} from "../../lib/fraudPrevention.js";
 import { initializeSalt, hashSub } from "../../services/subHasher.js";
 import {
   countAnonymousMcpCall,

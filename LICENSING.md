@@ -29,6 +29,8 @@ renamed copy of it, for other people, and do not redistribute the source.
 The DIYA-GL engine this repository calls (the `@diy-accounting-uk/diya-gl` package and its
 image) is a separate, Apache-2.0 dependency and is not covered by this file.
 
+The fraud prevention header modules of the deployed service are not in this repository.
+
 ### Running on localhost is permitted use
 
 PolyForm Internal Use permits use for your own and your company's internal business

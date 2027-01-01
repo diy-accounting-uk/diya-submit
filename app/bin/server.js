@@ -232,7 +232,7 @@ import { apiEndpoint as hmrcItsaPaymentStartPostApiEndpoint } from "../functions
 import { apiEndpoint as hmrcItsaPaymentStatusGetApiEndpoint } from "../functions/hmrc/hmrcItsaPaymentStatusGet.js";
 import { dotenvConfigIfNotBlank, validateEnv } from "../lib/env.js";
 import { context, createLogger } from "../lib/logger.js";
-import { detectVendorPublicIp } from "../lib/buildFraudHeaders.js";
+import { detectVendorPublicIp } from "../lib/fraudPrevention.js";
 import { jsonErrorHandler } from "../lib/jsonErrorHandler.js";
 import { fetchWithTimeout } from "../lib/httpFetch.js";
 
@@ -307,7 +307,7 @@ app.use((req, res, next) => {
 // Simulate CloudFront headers for fraud prevention in non-proxy environments.
 // In proxy/CI/prod, CloudFront sets X-Forwarded-For, CloudFront-Viewer-Address and
 // CloudFront-Viewer-Country. In simulator mode, the Express server receives direct requests
-// from Playwright on localhost, so we inject synthetic values so buildFraudHeaders.js can
+// from Playwright on localhost, so we inject synthetic values so buildFraudHeaders can
 // generate all Gov-* headers and customAuthorizer.js's country check behaves like CloudFront.
 app.use((req, res, next) => {
   if (!req.headers["x-forwarded-for"]) {
