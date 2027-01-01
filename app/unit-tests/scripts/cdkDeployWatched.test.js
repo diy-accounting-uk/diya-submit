@@ -2,9 +2,9 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 // app/unit-tests/scripts/cdkDeployWatched.test.js
-// The script and the watchdog as they are, with stand-ins on PATH for npx (the deploy), aws (CloudFormation) and sleep.
-// The node stand-in runs the real node, and gives the watchdog a clock that only its own waits move, so that no test
-// depends on the speed of the machine: a round is five minutes of that clock, however long its reads take.
+// The script and the watchdog as they are, with stand-ins on PATH for npx (the deploy), aws (CloudFormation), sleep and
+// date. The node stand-in runs the real node for the watchdog. No test reads the machine's clock: the date stand-in
+// moves one second each time it is asked, and the watchdog's own waits move its clock on from there.
 
 import { describe, test, expect } from "vitest";
 import { spawn, spawnSync } from "node:child_process";
@@ -30,16 +30,24 @@ const RESOURCES = {
   ],
 };
 
+// Ends a test that hangs. No result depends on it.
+const HANG_LIMIT_MS = 5 * 60 * 1000;
+
 const ROUND_MS = 5 * 60 * 1000;
 // Twice the 15 minutes after which the watchdog stops a deploy that stalls.
 const ROUNDS_OF_A_WAIT = 6;
 
-// Replaces the watchdog's wait. Each wait starts a round, so the wait after round 6 says that round 6 was judged.
+const FIRST_SECOND = Date.parse("2026-01-01T12:00:00Z") / 1000;
+// The second round starts at 10 minutes, so its reads end after the 15 minutes.
+const SLOW_READS_MS = 6 * 60 * 1000;
+
+// Replaces the watchdog's clock and its wait. Each wait starts a round, so the wait after round 6 says that round 6 was
+// judged.
 const CLOCK = `
-import { appendFileSync } from "node:fs";
-const startMs = Date.now();
+import { appendFileSync, existsSync } from "node:fs";
+const startedAt = Number(process.argv[process.argv.indexOf("--started-at") + 1]);
 let waitedMs = 0;
-Date.now = () => startMs + waitedMs;
+Date.now = () => startedAt + waitedMs + (existsSync(process.env.SLOW_READS_FILE) ? ${SLOW_READS_MS} : 0);
 Atomics.wait = (array, index, value, ms) => {
   waitedMs += ms;
   appendFileSync(process.env.WAITS_FILE, "wait\\n");
@@ -48,8 +56,10 @@ Atomics.wait = (array, index, value, ms) => {
 `;
 
 // Each try is what one run of npx does: "ok" and a number exit at once, "hang" changes nothing and waits, and "stuck"
-// and "slow" change the stack named in `changes` and wait. The watchdog of a try starts when that change is made. A wait
-// ends by itself with exit 0 when the watchdog has judged ROUNDS_OF_A_WAIT rounds, and with exit 98 when it never does.
+// and "slow" change the stack named in `changes` and wait. "late" waits too: its change comes after the second round has
+// read that stack, and the other reads of that round are slow. The watchdog of a try starts when npx has done its part. A
+// wait ends by itself with exit 0 when the watchdog has judged ROUNDS_OF_A_WAIT rounds. A watchdog that ends before that and
+// leaves the deploy running fails the test.
 async function run({ tries, args = [], stacks = "app", changes = "app", inProgressPolls = 0, refused = "", manifest }) {
   const folder = mkdtempSync(join(tmpdir(), "cdk-deploy-watched-"));
   const bin = join(folder, "bin");
@@ -67,11 +77,14 @@ async function run({ tries, args = [], stacks = "app", changes = "app", inProgre
     "node",
     `if [[ "$1" == *watchdog* ]]; then
        echo watched >> "${folder}/watched"; try=$(wc -l < "${folder}/watched")
+       echo $$ > "${folder}/new-pid"; mv "${folder}/new-pid" "${folder}/watchdog-$try"
        until [ -e "${folder}/changed-$try" ]; do /bin/sleep 0.02; done
-       WAITS_FILE="${folder}/waits-$try" exec "${process.execPath}" --import "${folder}/clock.mjs" "$@" --interval-ms ${ROUND_MS}
+       export WAITS_FILE="${folder}/waits-$try" SLOW_READS_FILE="${folder}/slow-reads"
+       exec "${process.execPath}" --import "${folder}/clock.mjs" "$@" --interval-ms ${ROUND_MS}
      fi
      exec "${process.execPath}" "$@"`,
   );
+  standIn("date", `echo asked >> "${folder}/seconds"; exec /bin/date -u -d "@$((${FIRST_SECOND} + $(wc -l < "${folder}/seconds")))" "$@"`);
   standIn("sleep", `echo sleep >> "${folder}/sleeps"`);
   standIn(
     "npx",
@@ -79,13 +92,13 @@ async function run({ tries, args = [], stacks = "app", changes = "app", inProgre
      try=$(wc -l < "${folder}/tries"); plan=$(echo "${tries.join(" ")}" | cut -d' ' -f"$try")
      case "$plan" in
        ok) echo none > "${folder}/state"; exit 0 ;;
-       hang|stuck|slow)
-         date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "${folder}/changed-at"; echo "$plan" > "${folder}/state"; touch "${folder}/changed-$try"
-         for ((poll = 0; poll < 500; poll++)); do
-           if [ "$(cat "${folder}/waits-$try" 2>/dev/null | wc -l)" -gt ${ROUNDS_OF_A_WAIT} ]; then exit 0; fi
+       hang|stuck|slow|late)
+         date +%Y-%m-%dT%H:%M:%SZ > "${folder}/changed-at"; echo "$plan" > "${folder}/state"; touch "${folder}/changed-$try"
+         until [ "$(cat "${folder}/waits-$try" 2>/dev/null | wc -l)" -gt ${ROUNDS_OF_A_WAIT} ]; do
+           if [ -e "${folder}/watchdog-$try" ] && ! kill -0 "$(cat "${folder}/watchdog-$try")" 2>/dev/null; then touch "${folder}/left-running"; exit 98; fi
            /bin/sleep 0.05
          done
-         exit 98 ;;
+         exit 0 ;;
        *) exit "$plan" ;;
      esac`,
   );
@@ -104,7 +117,11 @@ async function run({ tries, args = [], stacks = "app", changes = "app", inProgre
      case "$operation" in
        list-stack-resources) cat "${folder}/$state.json" ;;
        list-change-sets) echo '{"Summaries": []}' ;;
-       describe-stack-events) if [ -n "$changed" ]; then echo '{"StackEvents": [{"Timestamp": "'"$changed"'"}]}'; else echo '{"StackEvents": []}'; fi ;;
+       describe-stack-events)
+         if [ "$(cat "${folder}/state")" = late ] && [ "$(wc -l < "${folder}/waits-1")" -eq 2 ]; then
+           date +%Y-%m-%dT%H:%M:%SZ > "${folder}/changed-at"; echo slow > "${folder}/state"; touch "${folder}/slow-reads"
+         fi
+         if [ -n "$changed" ]; then echo '{"StackEvents": [{"Timestamp": "'"$changed"'"}]}'; else echo '{"StackEvents": []}'; fi ;;
      esac`,
   );
   const child = spawn(SCRIPT, ["--stacks", stacks, "--regions", "eu-west-2", "--", "npx", "cdk", "deploy", ...args], {
@@ -117,11 +134,13 @@ async function run({ tries, args = [], stacks = "app", changes = "app", inProgre
   const exitCode = await new Promise((done) => child.on("close", done));
   const linesOf = (name) => (existsSync(join(folder, name)) ? readFileSync(join(folder, name), "utf8").trim().split("\n") : []);
   const outcome = { exitCode, output, tries: linesOf("tries"), polls: linesOf("polls").length, sleeps: linesOf("sleeps").length };
+  const isLeftRunning = existsSync(join(folder, "left-running"));
   rmSync(folder, { recursive: true, force: true });
+  if (isLeftRunning) throw new Error(`The watchdog ended and did not stop the deploy:\n${output}`);
   return outcome;
 }
 
-describe.concurrent.skipIf(!hasSetsid())("cdk deploy under the stall watchdog", { timeout: 30000 }, () => {
+describe.concurrent.skipIf(!hasSetsid())("cdk deploy under the stall watchdog", { timeout: HANG_LIMIT_MS }, () => {
   test("a deploy that succeeds runs once, with its arguments as given", async () => {
     const { exitCode, tries } = await run({ tries: ["ok"], args: ["a stack", "--exclusively"] });
     expect(exitCode).toBe(0);
@@ -190,6 +209,11 @@ describe.concurrent.skipIf(!hasSetsid())("cdk deploy under the stall watchdog", 
 
   test("the wait for a later stack never stops a deploy whose first stack has started", async () => {
     const { exitCode, tries } = await run({ tries: ["slow"], stacks: "app later" });
+    expect({ exitCode, tries: tries.length }).toEqual({ exitCode: 0, tries: 1 });
+  });
+
+  test("a change that comes while a slow round is still reading does not stop a deploy", async () => {
+    const { exitCode, tries } = await run({ tries: ["late"] });
     expect({ exitCode, tries: tries.length }).toEqual({ exitCode: 0, tries: 1 });
   });
 
