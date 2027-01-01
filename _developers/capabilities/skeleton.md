@@ -163,6 +163,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 <!-- /generated:group hmrc-api-plumbing-hmrc -->
 
 <!-- capability HMRC-25 -->
+<!-- capability HMRC-47 -->
 <!-- capability HMRC-26 -->
 <!-- capability HMRC-27 -->
 <!-- capability HMRC-28 -->
