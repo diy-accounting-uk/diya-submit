@@ -163,7 +163,7 @@ jobs:
       # repositories in the folders above it.
       - name: Move the sites beside this repository
         shell: bash
-        run: mv siblings/*.diyaccounting.co.uk "$GITHUB_WORKSPACE/.."
+        run: mv siblings/diya-spreadsheets siblings/diya-www "$GITHUB_WORKSPACE/.."
 
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
