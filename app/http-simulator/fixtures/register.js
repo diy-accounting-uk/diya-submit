@@ -9,6 +9,9 @@
 // capital. A company with a lastAccountsType has filed the accounts of the year before the next;
 // one without has filed none. The dates are computed from the day: a 31 March year end, accounts due nine months after
 // it, and a confirmation statement made up to the anniversary of incorporation, due 14 days later.
+// Each company has an ended period to file, whose accounts are overdue from January to June. Companies House lets no
+// company with overdue accounts change its accounting reference date, so 00000009 files each set by its due date
+// (filesOnTime), and its date can be changed on every day of the year.
 // The module uses no Node API, so the simulator, the tests and the scene scripts read one register.
 
 import { accountsDueNineMonthsAfter } from "../../../web/public/lib/accounting-reference-period.js";
@@ -288,6 +291,7 @@ const COMPANIES = [
     },
     sicCodes: ["82990"],
     lastAccountsType: "total-exemption-full",
+    filesOnTime: true,
     email: email("priya", "haldane"),
     officers: [director(PEOPLE.priyaHaldane, "2008-10-01")],
     pscs: [],
@@ -399,6 +403,18 @@ export function registerDates(today = new Date()) {
   const day = isoDate(today);
   let endYear = today.getUTCFullYear();
   while (addMonths(`${endYear}-03-31`, 3) > day) endYear -= 1;
+  return accountingDates(day, endYear);
+}
+
+// The dates of a company that files each set of accounts by its due date: the next set is the first one not yet due.
+function onTimeDates(today) {
+  const day = isoDate(today);
+  let endYear = today.getUTCFullYear() - 1;
+  while (accountsDueNineMonthsAfter(`${endYear}-03-31`) < day) endYear += 1;
+  return accountingDates(day, endYear);
+}
+
+function accountingDates(day, endYear) {
   const period = (end) => ({ start: addDays(addMonths(end, -12), 1), end });
   const next = period(`${endYear}-03-31`);
   const filed = period(`${endYear - 1}-03-31`);
@@ -440,16 +456,20 @@ export function addressLine1(address) {
  * @param {Date} [today]
  */
 export function registerCompanies(today = new Date()) {
-  const dates = registerDates(today);
-  return COMPANIES.map((company) => ({
-    ...structuredClone(company),
-    accounts: {
-      accountingReferenceDate: { day: "31", month: "03" },
-      next: dates.next,
-      last: company.lastAccountsType ? { start: dates.filed.start, end: dates.filed.end, type: company.lastAccountsType } : null,
-    },
-    confirmationStatementDates: confirmationStatementDates(company.incorporatedOn, company.confirmationStatement ?? NEXT, today),
-  }));
+  return COMPANIES.map((company) => {
+    const { next, filed } = company.filesOnTime ? onTimeDates(today) : registerDates(today);
+    return {
+      ...structuredClone(company),
+      accounts: {
+        accountingReferenceDate: { day: "31", month: "03" },
+        next,
+        last: company.lastAccountsType
+          ? { start: filed.start, end: filed.end, filedOn: filed.filedOn, type: company.lastAccountsType }
+          : null,
+      },
+      confirmationStatementDates: confirmationStatementDates(company.incorporatedOn, company.confirmationStatement ?? NEXT, today),
+    };
+  });
 }
 
 /**

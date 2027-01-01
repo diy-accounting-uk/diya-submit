@@ -3,8 +3,10 @@
 
 // app/unit-tests/http-simulator/fixtures/register.test.js
 
-import { describe, test, expect } from "vitest";
+import { afterEach, describe, test, expect, vi } from "vitest";
+import { accountsDueNineMonthsAfter } from "../../../../web/public/lib/accounting-reference-period.js";
 import {
+  addDays,
   registerCompanies,
   registerDates,
   confirmationStatementDates,
@@ -116,6 +118,52 @@ describe("simulator register", () => {
       for (const share of company.capital?.shares ?? []) {
         expect(share.prescribedParticulars, company.number).toMatch(/vote/i);
       }
+    }
+  });
+});
+
+describe.each(["2026-12-31", "2027-01-01", "2027-03-31", "2027-04-01", "2027-06-30", "2027-07-01"])("the register on %s", (day) => {
+  const today = new Date(`${day}T12:00:00Z`);
+  const companies = registerCompanies(today);
+
+  afterEach(() => vi.useRealTimers());
+
+  async function simulatorOnTheDay() {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(today);
+    vi.resetModules();
+    const { accountingReferenceDateRejection } = await import("@app/http-simulator/scenarios/accounting-reference-date.js");
+    const { getCompany } = await import("@app/http-simulator/scenarios/companies.js");
+    const { getFilingHistory } = await import("@app/http-simulator/scenarios/filing-history.js");
+    return { accountingReferenceDateRejection, getCompany, getFilingHistory };
+  }
+
+  test("the simulator accepts a change of the accounting reference date of 00000009, and its accounts are not overdue", async () => {
+    const { accountingReferenceDateRejection, getCompany } = await simulatorOnTheDay();
+    const { next_accounts: next, last_accounts: last } = getCompany("00000009").accounts;
+    const change = { currentPeriodEnd: next.period_end_on, change: "SHORTEN", newPeriodEnd: addDays(next.period_end_on, -31) };
+    expect(accountingReferenceDateRejection("00000009", change)).toBeNull();
+    expect(next).toMatchObject({ overdue: false, due_on: accountsDueNineMonthsAfter(next.period_end_on) });
+    expect(next.period_start_on).toBe(addDays(last.period_end_on, 1));
+  });
+
+  test("the filing history of 00000009 holds its last accounts, filed after their year end and by their due date", async () => {
+    const { getCompany, getFilingHistory } = await simulatorOnTheDay();
+    const madeUpTo = getCompany("00000009").accounts.last_accounts.made_up_to;
+    const [filing] = getFilingHistory("00000009").items;
+    expect(filing.description_values.made_up_date).toBe(madeUpTo);
+    expect(filing.transaction_id).toBe(`SIMTX00000009AA${madeUpTo.slice(0, 4)}`);
+    expect(filing.date > madeUpTo && filing.date <= accountsDueNineMonthsAfter(madeUpTo) && filing.date <= day).toBe(true);
+  });
+
+  test("every other company has an ended period to file, on the register's own dates", () => {
+    const { next, filed } = registerDates(today);
+    expect(next.end < day).toBe(true);
+    const others = companies.filter(({ number }) => number !== "00000009");
+    expect(others.map(({ number }) => number)).toEqual(REGISTER_COMPANY_NUMBERS.filter((number) => number !== "00000009"));
+    for (const { number, accounts } of others) {
+      expect(accounts.next, number).toEqual(next);
+      if (accounts.last) expect(accounts.last, number).toMatchObject({ start: filed.start, end: filed.end });
     }
   });
 });
