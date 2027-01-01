@@ -66,7 +66,7 @@ export function explain(error, environment) {
   if (error.name === "ResourceNotFoundException") {
     return `${account} has no package store ${STORE.domain}/${STORE.repository}. Deploy ${environment}-env-ClosedPackageStack first.`;
   }
-  return `The package store of ${account} gave no token: ${error.name}`;
+  return `The package store of ${account} gave no token: ${[error.name, error.message].filter(Boolean).join(": ")}`;
 }
 
 async function readStore(environment) {

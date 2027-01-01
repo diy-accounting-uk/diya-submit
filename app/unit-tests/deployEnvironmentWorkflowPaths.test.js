@@ -74,4 +74,17 @@ describe("deploy-environment.yml paths filter", () => {
 
     expect(offenders).toEqual([]);
   });
+
+  it("watches what puts the closed package into the environment's image", () => {
+    const paths = watchedPaths(readWorkflow());
+    const sources = [
+      "closed-package.json",
+      "Dockerfile",
+      "scripts/closed-install.mjs",
+      "scripts/docker-build.sh",
+      "app/functions/hmrc/hmrcFphCheckWorker.js",
+      "app/lib/fraudPrevention.js",
+    ];
+    expect(sources.filter((source) => !paths.some((watchedPath) => covers(watchedPath, source)))).toEqual([]);
+  });
 });

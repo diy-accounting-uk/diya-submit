@@ -171,6 +171,10 @@ describe("a store that gives no token", () => {
   });
 });
 
+test("an answer that it does not know keeps its own words", () => {
+  expect(explain(new Error("getaddrinfo ENOTFOUND codeartifact.eu-west-2.amazonaws.com"), "ci")).toContain("getaddrinfo ENOTFOUND");
+});
+
 test("the command ends with 1 and one line when it has no credentials", () => {
   const env = { PATH: process.env.PATH, HOME: project, DIYA_FRAUD_PREVENTION_HEADERS: "true", AWS_EC2_METADATA_DISABLED: "true" };
   const { status, stderr } = spawnSync(process.execPath, [SCRIPT], { cwd: project, env, encoding: "utf8" });

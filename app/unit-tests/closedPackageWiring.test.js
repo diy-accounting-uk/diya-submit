@@ -104,6 +104,11 @@ describe("closed-install", () => {
     expect(access({ GITHUB_REPOSITORY: "someone/diya-submit", HEAD_REPOSITORY: "someone/diya-submit" })).toEqual(off);
   });
 
+  test("tries the install after a rename of this repository, so that a missing trust is seen", () => {
+    const renamed = "diy-accounting-uk/diya-submit-renamed";
+    expect(access({ GITHUB_REPOSITORY: renamed, HEAD_REPOSITORY: renamed })[0]).toBe("allowed=true");
+  });
+
   test("gives the read role's credentials to the install alone", () => {
     const role = action.runs.steps.find(({ id }) => id === "role");
     expect(role.with["output-env-credentials"]).toBe(false);

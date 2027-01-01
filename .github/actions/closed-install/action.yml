@@ -7,7 +7,8 @@
 # A job with a deploy role calls it after the role, with no input. A job with no AWS role gives role-to-assume and
 # needs id-token: write; the read role's credentials reach the install alone, because the tests use made-up ones.
 # The read role trusts a branch or a pull request, so a job that names a GitHub environment cannot take it.
-# A fork has no access to the store: its jobs run with no header.
+# A fork has no access to the store: its jobs run with no header. Each repository of our own organisation tries the
+# install, so a rename that the role does not trust turns the job red.
 
 name: "Install the closed package"
 description: "The closed npm package from CodeArtifact, and DIYA_FRAUD_PREVENTION_HEADERS for the next steps"
@@ -31,7 +32,7 @@ runs:
       env:
         HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       run: |
-        if [ "$GITHUB_REPOSITORY" = "diy-accounting-uk/diya-submit" ] && [ "$HEAD_REPOSITORY" = "$GITHUB_REPOSITORY" ]; then
+        if [ "${GITHUB_REPOSITORY%%/*}" = "diy-accounting-uk" ] && [ "$HEAD_REPOSITORY" = "$GITHUB_REPOSITORY" ]; then
           echo "allowed=true" >> "$GITHUB_OUTPUT"
           echo "DIYA_FRAUD_PREVENTION_HEADERS=true" >> "$GITHUB_ENV"
         else
