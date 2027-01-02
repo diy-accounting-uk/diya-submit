@@ -4155,6 +4155,7 @@ window.WELSH_TEXT = {
     "Un hawliad ar gyfer pob adeilad mewn porthladd rhydd neu barth buddsoddi. Ni ellir ei ddefnyddio gyda’r lwfans incwm masnachu.",
   "itsa-annual.sba-intro": "Un hawliad ar gyfer pob adeilad. Ni ellir ei ddefnyddio gyda’r lwfans incwm masnachu.",
   "itsa-business-details.could-not-retrieve": "Methwyd ag adalw manylion y busnes",
+  "itsa-business-details.pick-business": "Dewiswch y busnes ar gyfer y tudalennau nesaf",
   "itsa-business-details.retrieve-failed": "Methwyd ag adalw manylion y busnes.",
   "itsa-business-details.retrieve-failed-reason": "Methwyd ag adalw manylion y busnes: {reason}",
   "itsa-business-details.retrieved": "Mae manylion y busnes wedi’u hadalw.",

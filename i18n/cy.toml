@@ -42724,3 +42724,7 @@ cy = '''Y cofnodion eraill sydd yn y llyfr DIYA-GL.'''
 [strings."workbook.check-book"]
 hash = "7ce2b0204854"
 cy = '''Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.'''
+
+[strings."itsa-business-details.pick-business"]
+hash = "7f1ca794602d"
+cy = '''Dewiswch y busnes ar gyfer y tudalennau nesaf'''
