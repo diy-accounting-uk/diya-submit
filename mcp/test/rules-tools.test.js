@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createSession, openBook } from "../lib/book-tools.js";
 import { HOSTED_OVERRIDES, hostedToolNames } from "../lib/hosted-tools.js";
@@ -66,13 +66,15 @@ describe("the rules data", () => {
   });
 });
 
+const ASKED_ON = "2026-12-10";
+
 describe("look_up_rule", () => {
   it("finds a rate by its words, in every year the rates data holds", () => {
-    expect(findRules("annual investment allowance").map((rule) => rule.id)).toEqual([
-      "capital-allowances-aia-limit-2025-26",
+    expect(findRules("annual investment allowance", ASKED_ON).map((rule) => rule.id)).toEqual([
       "capital-allowances-aia-limit-2026-27",
-      "capital-allowances-company-aia-limit-fy2025",
+      "capital-allowances-aia-limit-2025-26",
       "capital-allowances-company-aia-limit-fy2026",
+      "capital-allowances-company-aia-limit-fy2025",
     ]);
   });
 
@@ -148,20 +150,20 @@ describe("look_up_rule", () => {
     ["quarterly update deadline", "itsa-quarterly-update-deadlines"],
     ["when is self assessment due", "sa-balancing-payment"],
     ["payments on account", "sa-payments-on-account"],
-    ["what is the personal allowance", "income-tax-personal-allowance-2025-26"],
-    ["mileage rate for my car", "mileage-car-first-10000-2025-26"],
+    ["what is the personal allowance", "income-tax-personal-allowance-2026-27"],
+    ["mileage rate for my car", "mileage-car-first-10000-2026-27"],
     ["late VAT return penalty", "vat-penalty-200"],
     ["when do I pay my VAT", "vat-payment-same-deadline"],
-    ["VAT registration threshold", "vat-registration-threshold-2025-26"],
-    ["national insurance for self employed", "ni-class4-main-rate-2025-26"],
-    ["CIS deduction rate", "cis-deduction-registered-2025-26"],
-    ["corporation tax small profits", "corporation-tax-small-profits-rate-fy2025"],
-    ["loan to a director", "ct-s455-rate-2022-04"],
-    ["director's loan", "ct-s455-rate-2022-04"],
+    ["VAT registration threshold", "vat-registration-threshold-2026-27"],
+    ["national insurance for self employed", "ni-class4-main-rate-2026-27"],
+    ["CIS deduction rate", "cis-deduction-registered-2026-27"],
+    ["corporation tax small profits", "corporation-tax-small-profits-rate-fy2026"],
+    ["loan to a director", "ct-s455-rate-2026-04"],
+    ["director's loan", "ct-s455-rate-2026-04"],
     ["when are company accounts due", "ch-accounts-9-months"],
     ["confirmation statement deadline", "ch-confirmation-statement-12-months"],
   ])("answers a person's question with the rule it is about first: %s", (query, id) => {
-    expect(findRules(query)[0]?.id).toBe(id);
+    expect(findRules(query, ASKED_ON)[0]?.id).toBe(id);
   });
 
   it.each([
@@ -181,10 +183,62 @@ describe("look_up_rule", () => {
     expect(ids).toEqual(["sa-balancing-payment", "sa-payments-on-account", "itsa-mtd-exemptions"]);
   });
 
+  const yearsFound = (query, day) =>
+    findRules(query, day)
+      .filter(({ title }) => title === "Income tax: Personal Allowance")
+      .map(({ period }) => period);
+
+  it.each([
+    ["the year that holds, then the earlier one", "2027-04-05", ["tax year 2026-27", "tax year 2025-26"]],
+    ["the year that holds, then the next one", "2026-04-05", ["tax year 2025-26", "tax year 2026-27"]],
+    ["the earlier years, newest first, when none holds", "2028-01-10", ["tax year 2026-27", "tax year 2025-26"]],
+    ["the next years, nearest first, when none holds", "2024-01-10", ["tax year 2025-26", "tax year 2026-27"]],
+  ])("puts the years of one rate in order from the day of the question: %s", (_order, day, periods) => {
+    expect(yearsFound("personal allowance", day)).toEqual(periods);
+  });
+
+  it("starts a financial year on 1 April, and a rate with no end on its first day", () => {
+    const firstOf = (query, day) => findRules(query, day)[0].id;
+    expect(firstOf("corporation tax main rate", "2026-03-31")).toBe("corporation-tax-main-rate-fy2025");
+    expect(firstOf("corporation tax main rate", "2026-04-01")).toBe("corporation-tax-main-rate-fy2026");
+    expect(firstOf("loan to a director", "2026-04-05")).toBe("ct-s455-rate-2022-04");
+    expect(firstOf("loan to a director", "2031-04-06")).toBe("ct-s455-rate-2026-04");
+  });
+
+  it.each([
+    ["personal allowance 2025-26", "income-tax-personal-allowance-2025-26"],
+    ["personal allowance 2025/26", "income-tax-personal-allowance-2025-26"],
+    ["personal allowance 25/26", "income-tax-personal-allowance-2025-26"],
+    ["personal allowance for 2025 to 2026", "income-tax-personal-allowance-2025-26"],
+    ["personal allowance 2025", "income-tax-personal-allowance-2025-26"],
+    ["FY2025 corporation tax main rate", "corporation-tax-main-rate-fy2025"],
+    ["corporation tax main rate for the year to 31 March 2026", "corporation-tax-main-rate-fy2025"],
+    ["loan to a director made in March 2026", "ct-s455-rate-2022-04"],
+    ["loan to a director 2024", "ct-s455-rate-2022-04"],
+    ["making tax digital 2027", "itsa-mtd-over-30k-2027-04"],
+  ])("finds the year that a question names first, whatever the day: %s", (query, id) => {
+    for (const day of ["2024-01-10", ASKED_ON, "2028-01-10"]) expect(findRules(query, day)[0]?.id, day).toBe(id);
+  });
+
+  it("takes an amount of money for no year", () => {
+    expect(findRules("vat registration threshold £2025", ASKED_ON)[0].id).toBe("vat-registration-threshold-2026-27");
+  });
+
   it("answers no match, and says not to give a figure from memory, for a rule it does not hold", () => {
     const answer = lookUpRule({}, { query: "inheritance tax nil rate band" });
     expect(answer.matches).toEqual([]);
     expect(answer.guidance).toContain("do not give a figure from memory");
+  });
+
+  describe("with no day given", () => {
+    afterEach(() => vi.useRealTimers());
+
+    it("asks on the date in the UK, which in summer changes an hour before it does in UTC", () => {
+      vi.useFakeTimers({ now: new Date("2026-04-05T22:30:00Z") });
+      expect(lookUpRule({}, { query: "loan to a director" }).matches[0].id).toBe("ct-s455-rate-2022-04");
+      vi.setSystemTime(new Date("2026-04-05T23:30:00Z"));
+      expect(lookUpRule({}, { query: "loan to a director" }).matches[0].id).toBe("ct-s455-rate-2026-04");
+    });
   });
 
   it("refuses an empty query", () => {
