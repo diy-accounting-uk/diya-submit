@@ -111,15 +111,28 @@ export const buildBookFromRegister = async ({ periodEnd, officers }) => ({
   book: { directors: officers, documentInfo: { periodCoveredStart: "2025-04-01", periodCoveredEnd: periodEnd } },
   lines: [],
   differences: [
-    { code: "officers-left-out", text: "The book leaves out 1 officer(s): Rowan Pike (llp-member) holds a role the book does not carry." },
-    { code: "filed-accounts", text: "Prior year: fixed assets fall by 1250 more than the charge and the disposals in the fixed asset note." },
-    { code: "filed-accounts", text: "Prior year: the book's net assets are 8200 and the file's 8100." },
-    { code: "no-members", text: "The shareholders were not looked up, so the book lists no members." },
+    { code: "officers-left-out", values: { officers: [{ name: "Rowan Pike", role: "llp-member", reason: "role" }], places: 7 } },
+    { code: "fixed-assets-fall", values: { year: "prior-year", amount: 1250 } },
+    { code: "net-assets", values: { year: "prior-year", bookAmount: 8200, fileAmount: 8100 } },
+    { code: "no-figures", values: { date: "2025-03-31" } },
+    { code: "no-members", values: { reason: "not-looked-up", hasPackage: true } },
   ],
 });
 export const isTwelveWholeMonths = () => true;
 export const savePackageZip = async () => ({ zip: new Uint8Array([80, 75]), filename: "GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip" });
 `;
+// The package builder when it refuses to build the book.
+const REFUSING_BUILDER = PACKAGE_BUILDER.replace(
+  /export const buildBookFromRegister = [\s\S]*?\n}\);\n/,
+  `export const buildBookFromRegister = async () => {
+  throw Object.assign(new Error("English of the package"), {
+    name: "RegisterBookError",
+    code: "period-end-before-register",
+    values: { periodEnd: "2026-03-31", nextEnd: "2026-09-30" },
+  });
+};
+`,
+);
 const COMPANY = { companyNumber: "00000001", companyName: "HARBOUR LANE JOINERY LIMITED", companyStatus: "active" };
 const DEADLINES = {
   ...COMPANY,
@@ -190,7 +203,7 @@ async function serveSite(page, account) {
           status: 200,
           contentType: "application/javascript",
           headers: { "Access-Control-Allow-Origin": "*" },
-          body: PACKAGE_BUILDER,
+          body: account.refuses ? REFUSING_BUILDER : PACKAGE_BUILDER,
         });
       }
       if (url.pathname === account.missingScript) return route.fulfill({ status: 404, body: "" });
@@ -483,10 +496,12 @@ test.describe("Download spreadsheets", () => {
         ready: "The package is ready.",
         headings: ["What is in the package", "Check these before you rely on the package"],
         differences: [
-          "The book leaves out 1 officer(s): Rowan Pike (llp-member) holds a role the book does not carry.",
+          "The book leaves out 1 officer(s): Rowan Pike (member of a limited liability partnership) holds a role the book does not carry.",
           "Prior year: fixed assets fall by 1250 more than the charge and the disposals in the fixed asset note.",
           "Prior year: the book's net assets are 8200 and the file's 8100.",
+          "The register holds accounts to 31 March 2025, but no figures could be read from them. Type the opening balances from the filed accounts.",
         ],
+        refusal: "The period end 31 March 2026 is before the register's next period end 30 September 2026.",
         lastAccounts: "for the year ended 31 March 2025, are a PDF",
         again: "Download again",
       },
@@ -504,10 +519,12 @@ test.describe("Download spreadsheets", () => {
         ready: "Mae’r pecyn yn barod.",
         headings: ["Beth sydd yn y pecyn", "Gwiriwch y rhain cyn dibynnu ar y pecyn"],
         differences: [
-          "Mae’r llyfr yn gadael 1 swyddog allan: mae gan Rowan Pike (llp-member) rôl nad yw’r llyfr yn ei chynnwys.",
-          "Y flwyddyn flaenorol: mae asedau sefydlog yn gostwng 1250 yn fwy na’r tâl dibrisiant a’r gwarediadau yn y nodyn asedau sefydlog.",
-          "Y flwyddyn flaenorol: 8200 yw asedau net y llyfr a 8100 yw rhai’r ffeil.",
+          "Mae’r llyfr yn gadael 1 o swyddogion allan: mae gan Rowan Pike (aelod o bartneriaeth atebolrwydd cyfyngedig) rôl nad yw’r llyfr yn ei chynnwys.",
+          "Y flwyddyn flaenorol: mae’r asedau sefydlog yn gostwng 1250 yn fwy na’r tâl a’r gwarediadau yn y nodyn asedau sefydlog.",
+          "Y flwyddyn flaenorol: asedau net y llyfr yw 8200 a rhai’r ffeil 8100.",
+          "Mae’r gofrestr yn dal cyfrifon hyd at 31 Mawrth 2025, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.",
         ],
+        refusal: "Mae diwedd y cyfnod, 31 Mawrth 2026, cyn diwedd cyfnod nesaf y gofrestr, 30 Medi 2026.",
         lastAccounts: "ar gyfer y flwyddyn a ddaeth i ben 31 Mawrth 2025",
         again: "Lawrlwytho eto",
       },
@@ -540,6 +557,18 @@ test.describe("Download spreadsheets", () => {
       await expect(page.locator("#company-generate-result h4")).toHaveText(words.headings);
       await expect(page.locator("#company-generate-result ul").last().locator("li")).toHaveText(words.differences);
       await expect(page.locator("#company-generate-result")).toContainText(words.lastAccounts);
+    });
+
+    test(`a refusal to build the book gives its reason in ${language}, and no package`, async ({ page }) => {
+      await serveSite(page, { downloads: [], realScripts: true, refuses: true });
+      await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+      await page.locator("#company-query").fill("harbour");
+      await page.locator("#company-search-btn").click();
+      await page.locator("#company-matches button").click();
+      await page.locator("#company-periods button").first().click();
+      await page.locator("#company-generate-btn").click();
+      await expect(page.locator("#company-generate-status")).toHaveText(words.refusal);
+      await expect(page.locator("#company-generate-result")).toBeEmpty();
     });
   }
 

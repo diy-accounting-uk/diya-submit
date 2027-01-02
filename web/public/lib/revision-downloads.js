@@ -8,7 +8,7 @@
 // fragment, which no server receives.
 
 import { bookTexts, diyaGlBookAddress } from "./diya-gl-link.js";
-import { longDateText } from "./long-period.js";
+import { differenceSentence } from "./register-sentences.js";
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
@@ -34,7 +34,7 @@ function downloadFile(name, text) {
 
 /**
  * The book of a filed accounts document: the company book of the filed year, its JSON file, its
- * book.toml and lines.jsonl text and the differences the reader found.
+ * book.toml and lines.jsonl text and the differences the reader found, each as a code with its values.
  * @param {object} bundle - the books bundle
  * @param {string} filedDocument - the filed iXBRL
  */
@@ -43,7 +43,7 @@ export async function bookOfFiledAccounts(bundle, filedDocument) {
   return {
     json: bundle.writeBookJson(read.book, read.lines),
     texts: bookTexts(bundle, read.book, read.lines),
-    differences: (read.differences ?? []).map((difference) => bundle.bookDifferenceText(difference, longDateText)),
+    differences: read.differences ?? [],
   };
 }
 
@@ -99,7 +99,7 @@ export async function showRevisionDownloads(holder, { filedDocument, filleted, c
       element("p", { class: "hint" }, siteText("ch.revision.downloads-differences", "Where the book differs from the filed accounts:")),
     );
     const list = element("ul", { id: "revisionDownloadsDifferences" });
-    for (const difference of book.differences) list.appendChild(element("li", {}, difference));
+    for (const difference of book.differences) list.appendChild(element("li", {}, differenceSentence(difference)));
     holder.appendChild(list);
   }
   holder.appendChild(

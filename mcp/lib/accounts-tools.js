@@ -26,10 +26,10 @@ import { packageVersion } from "@diy-accounting-uk/diya-gl/dist/app/lib/package-
 import { productOf } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
 
-import { bookDifferenceText } from "../../app/services/bookDifferences.js";
 import { companyBookResults } from "../../app/services/companyBookResults.js";
 import { ct600FiguresFromResults } from "../../app/services/ct600Figures.js";
 import { businessOf, loadedBookSummary } from "./book-tools.js";
+import { differencesWithSentences, unreadReason } from "./register-differences.js";
 import { registerInput } from "./register-input.js";
 import { bookSourceName, callSubmitApi, getConfirmationStatementData } from "./submit-tools.js";
 import { READS_OUTSIDE } from "./tool-annotations.js";
@@ -181,7 +181,7 @@ async function lastFiledAccounts(session, companyNumber, filedAccounts) {
     const { read } = await readFiledDocument(session, companyNumber, newest.transactionId);
     return read.accounts ? { lastAccounts: read.accounts, notRead: null } : { lastAccounts: null, notRead: "unreadable" };
   } catch (error) {
-    return { lastAccounts: null, notRead: error.message };
+    return { lastAccounts: null, notRead: unreadReason(error) };
   }
 }
 
@@ -193,10 +193,6 @@ async function lastFiledAccounts(session, companyNumber, filedAccounts) {
  * @param {Object} session
  * @param {{companyNumber: string, periodEnd?: string, codesEntryId?: string, madeUpDate?: string}} params
  */
-/** What the book says differently from the register or the filed accounts, each with its code and a sentence. */
-export const differencesInWords = (differences) =>
-  differences.map((difference) => ({ code: difference.code, text: bookDifferenceText(difference, (isoDate) => isoDate) }));
-
 export async function newBookFromCompaniesHouse(session, { companyNumber, periodEnd, codesEntryId, madeUpDate } = {}) {
   const number = companyNumberOf("new_book_from_companies_house", companyNumber);
   const route = companyRoute(number);
@@ -225,7 +221,7 @@ export async function newBookFromCompaniesHouse(session, { companyNumber, period
     ...(lastAccounts ? {} : { filedAccountsNotRead: notRead }),
     withCapital: Boolean(input.capital),
     openingBalances: book.openingBalances ?? null,
-    differences: differencesInWords(differences),
+    differences: differencesWithSentences(differences),
     ...(await loadedBookSummary(session)),
     ...diyaGlBookLink(book, lines),
   };

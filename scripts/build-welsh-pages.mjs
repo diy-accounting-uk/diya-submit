@@ -510,11 +510,7 @@ export function siteScriptPaths(dir = PUBLIC_DIR, prefix = "") {
 }
 
 // The modules under app/ whose words the pages have through the books bundle.
-const SHARED_SCRIPTS = [
-  "../../app/services/bookDifferences.js",
-  "../../app/services/propertyMarks.js",
-  "../../app/services/vatFlatRate.js",
-];
+const SHARED_SCRIPTS = ["../../app/services/propertyMarks.js", "../../app/services/vatFlatRate.js"];
 
 // The spreadsheets site's scripts that spreadsheets/download.page.js loads.
 const SPREADSHEETS_SITE = "https://spreadsheets.diyaccounting.co.uk";

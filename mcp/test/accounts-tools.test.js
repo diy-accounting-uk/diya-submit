@@ -434,8 +434,11 @@ describe("a company's filed accounts and its next DIYA-GL book from Companies Ho
     });
     expect(answer.differences).toContainEqual({
       code: "no-members",
-      text: "The shareholders were not looked up, so the book lists no members. Add them to the register of members in the spreadsheet package.",
+      values: { reason: "not-looked-up", hasPackage: true },
+      sentence:
+        "The shareholders were not looked up, so the book lists no members. Add them to the register of members in the spreadsheet package.",
     });
+    for (const { code, sentence } of answer.differences) expect(sentence, code).toMatch(/\.$/);
     const filed = FILED_EXPECTED[MICRO_DOCUMENT].balanceSheet;
     const opening = answer.openingBalances;
     expect(opening.tradeCreditors).toBe(filed.creditorsWithinOneYear);
@@ -488,7 +491,7 @@ describe("a company's filed accounts and its next DIYA-GL book from Companies Ho
     const answer = await newBookFromCompaniesHouse(session, { companyNumber: "99000001" });
 
     expect(answer.fromFiledAccounts).toBe(false);
-    expect(answer.filedAccountsNotRead).toMatch(/prior-year/);
+    expect(answer.filedAccountsNotRead).toBe("This file has no prior-year balance sheet; both years are needed unless the company is new.");
     expect(session.book.documentInfo.periodCoveredEnd).toContain("2026-06-30");
     expect(answer.bookLink.startsWith("https://ci.diya-gl.co.uk/ltd.html#book=")).toBe(true);
   });

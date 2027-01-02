@@ -36,7 +36,6 @@ describe("books-bundle.js", () => {
       "accountNameFromSentence",
       "accountingPeriodsOf",
       "annualInvestmentAllowanceMaximum",
-      "bookDifferenceText",
       "buildBookFromRegister",
       "canonicalBookToml",
       "canonicalLinesJsonl",

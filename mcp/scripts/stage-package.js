@@ -3,9 +3,9 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 // stage-package.js -- builds the directory the npm package and the Docker image are made from.
-// The server's tools import modules from the repository's app/ tree. Outside the repository that
-// path does not exist, so the staged copy carries each imported module, and every module those
-// import in turn, under lib/vendored/app/ and points the tools' imports at it. Usage: node scripts/stage-package.js <output directory>
+// The server's tools import modules from the repository's app/ tree and from the pages' web/public/lib/.
+// Outside the repository those paths do not exist, so the staged copy carries each imported module, and
+// every module those import in turn, under lib/vendored/ and points the tools' imports at it. Usage: node scripts/stage-package.js <output directory>
 
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const PACKAGE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPOSITORY_DIR = resolve(PACKAGE_DIR, "..");
-const APP_DIR = join(REPOSITORY_DIR, "app");
+const SHARED_DIRS = [join(REPOSITORY_DIR, "app"), join(REPOSITORY_DIR, "web", "public", "lib")];
 const COPIED_ENTRIES = ["bin", "lib", "package.json", "package-lock.json", "README.md", "Dockerfile", ".dockerignore"];
 const IMPORT_SPECIFIER = /(\bfrom\s+|\bimport\s+)(["'])([^"']+)\2/g;
 
@@ -36,10 +36,10 @@ function isInside(directory, path) {
 
 /**
  * Copies the publishable parts of the package into outputDirectory and vendors every module of the
- * repository's app/ tree that the package's lib reaches through relative imports, keeping the
- * relative layout under lib/vendored/app/.
+ * repository's app/ tree and of web/public/lib/ that the package's lib reaches through relative imports,
+ * keeping the repository's layout under lib/vendored/.
  * @param {string} outputDirectory
- * @returns {string[]} the vendored module paths relative to the repository's app/ directory
+ * @returns {string[]} the vendored module paths relative to the repository
  */
 export function stagePackage(outputDirectory) {
   const output = resolve(outputDirectory);
@@ -49,7 +49,8 @@ export function stagePackage(outputDirectory) {
   cpSync(join(REPOSITORY_DIR, "LICENSE"), join(output, "LICENSE"));
 
   const declared = new Set(Object.keys(JSON.parse(readFileSync(join(PACKAGE_DIR, "package.json"), "utf8")).dependencies ?? {}));
-  const vendoredAppDirectory = join(output, "lib", "vendored", "app");
+  const vendoredDirectory = join(output, "lib", "vendored");
+  const isShared = (path) => SHARED_DIRS.some((directory) => isInside(directory, path));
   const vendored = new Set();
 
   function requireDeclared(specifier, file) {
@@ -62,7 +63,7 @@ export function stagePackage(outputDirectory) {
     if (vendored.has(original)) return;
     if (!existsSync(original)) throw new Error(`${original} does not exist`);
     vendored.add(original);
-    const target = join(vendoredAppDirectory, relative(APP_DIR, original));
+    const target = join(vendoredDirectory, relative(REPOSITORY_DIR, original));
     const text = readFileSync(original, "utf8");
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, text);
@@ -73,29 +74,28 @@ export function stagePackage(outputDirectory) {
         continue;
       }
       const imported = resolve(dirname(original), specifier);
-      if (!isInside(APP_DIR, imported))
-        throw new Error(`${original} imports ${specifier}, which is outside the app/ directory and cannot be vendored`);
+      if (!isShared(imported))
+        throw new Error(`${original} imports ${specifier}, which is outside app/ and web/public/lib/ and cannot be vendored`);
       vendor(imported);
     }
   }
 
   for (const file of javascriptFilesUnder(join(output, "lib"))) {
-    if (isInside(vendoredAppDirectory, file)) continue;
+    if (isInside(vendoredDirectory, file)) continue;
     const original = join(PACKAGE_DIR, relative(output, file));
     const source = readFileSync(file, "utf8");
     const rewritten = source.replace(IMPORT_SPECIFIER, (whole, lead, quote, specifier) => {
       if (!specifier.startsWith(".")) return whole;
       const imported = resolve(dirname(original), specifier);
       if (isInside(PACKAGE_DIR, imported)) return whole;
-      if (!isInside(APP_DIR, imported))
-        throw new Error(`${original} imports ${specifier}, which is outside both mcp/ and the app/ directory`);
+      if (!isShared(imported)) throw new Error(`${original} imports ${specifier}, which is outside mcp/, app/ and web/public/lib/`);
       vendor(imported);
-      const target = relative(dirname(file), join(vendoredAppDirectory, relative(APP_DIR, imported)));
+      const target = relative(dirname(file), join(vendoredDirectory, relative(REPOSITORY_DIR, imported)));
       return lead + quote + (target.startsWith(".") ? target : "./" + target) + quote;
     });
     if (rewritten !== source) writeFileSync(file, rewritten);
   }
-  return [...vendored].map((path) => relative(APP_DIR, path)).sort();
+  return [...vendored].map((path) => relative(REPOSITORY_DIR, path)).sort();
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

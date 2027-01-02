@@ -10,6 +10,7 @@
 // holdings only: no date of birth, nationality or shareholder's address reaches it.
 
 import { bookTexts, diyaGlBookAddress } from "./diya-gl-link.js";
+import { differenceSentence, refusalSentence, unreadableSentence } from "./register-sentences.js";
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
@@ -66,10 +67,9 @@ export function registerCapital(filingData) {
  * year's book from the register.
  * @param {object} bundle - the books bundle
  * @param {{profile: object, officers?: object[], filedDocument?: string, filingData?: object}} register
- * @param {(iso: string) => string} formatDate - writes the dates of the differences
- * @returns {Promise<{filed: {texts: object}|null, next: {texts: object, start: string, end: string, differences: string[]}, unread: string|null}>}
+ * @returns {Promise<{filed: {texts: object}|null, next: {texts: object, start: string, end: string, differences: object[]}, unread: string|null}>}
  */
-export async function companyBooks(bundle, { profile, officers, filedDocument, filingData }, formatDate) {
+export async function companyBooks(bundle, { profile, officers, filedDocument, filingData }) {
   const input = { profile: registerProfile(profile), officers: registerOfficers(officers), ...registerCapital(filingData) };
   let filed = null;
   let unread = null;
@@ -79,7 +79,9 @@ export async function companyBooks(bundle, { profile, officers, filedDocument, f
       filed = { texts: bookTexts(bundle, read.book, read.lines) };
       input.lastAccounts = read.accounts;
     } catch (error) {
-      unread = error.message;
+      if (error.name === "IxbrlError") unread = unreadableSentence(error);
+      else if (error.name === "UnknownBookSourceError") unread = unreadableSentence({ code: "not-ixbrl", values: { name: null } });
+      else throw error;
     }
   }
   const next = await bundle.buildBookFromRegister(input);
@@ -90,7 +92,7 @@ export async function companyBooks(bundle, { profile, officers, filedDocument, f
       texts: bookTexts(bundle, next.book, next.lines),
       start: next.book.documentInfo.periodCoveredStart,
       end: next.book.documentInfo.periodCoveredEnd,
-      differences: next.differences.map((difference) => bundle.bookDifferenceText(difference, formatDate)),
+      differences: next.differences,
     },
   };
 }
@@ -156,7 +158,7 @@ async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books
   if (next.differences.length > 0) {
     review.appendChild(element("p", { class: "hint" }, siteText("ch.books.differences", "What to check in the book:")));
     const list = element("ul", { id: "companyBooksDifferences" });
-    for (const difference of next.differences) list.appendChild(element("li", {}, difference));
+    for (const difference of next.differences) list.appendChild(element("li", {}, differenceSentence(difference)));
     review.appendChild(list);
   }
   const actions = element("p", { class: "revision-downloads-actions", id: "companyBooksActions" });
@@ -186,6 +188,18 @@ async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books
   review.appendChild(actions);
   holder.querySelector("#companyBooksReview")?.remove();
   holder.appendChild(review);
+}
+
+// Why the shareholders and the capital did not reach the book: the package's refusal, or what the register's route answered.
+function notAddedReason(error) {
+  if (error.name === "RegisterBookError") return refusalSentence(error);
+  if (error.body?.reason === "made-up-date-after-today") {
+    return siteText(
+      "ch.cs.made-up-date-after-today",
+      "This date is after today. Companies House reads the register only up to today, so file this statement on or after the date it is made up to.",
+    );
+  }
+  return error.message;
 }
 
 function capitalForm(onCode) {
@@ -233,13 +247,7 @@ function capitalForm(onCode) {
       status.textContent = siteText("ch.books.capital-added", "The shareholders and the share capital are in the book.");
     } catch (error) {
       console.error("Could not add the shareholders and capital to the book:", error);
-      status.textContent =
-        error.body?.reason === "made-up-date-after-today"
-          ? siteText(
-              "ch.cs.made-up-date-after-today",
-              "This date is after today. Companies House reads the register only up to today, so file this statement on or after the date it is made up to.",
-            )
-          : error.message;
+      status.textContent = notAddedReason(error);
     } finally {
       button.disabled = false;
     }
@@ -288,11 +296,14 @@ export async function renderCompanyBooks(holder, { profile, diyaGlBaseUrl, forma
   ]);
   const register = { profile, officers, filedDocument };
   try {
-    await renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, await companyBooks(bundle, register, formatDate));
+    await renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, await companyBooks(bundle, register));
     status.textContent = "";
   } catch (error) {
     console.error("Could not make the company's books:", error);
-    status.textContent = siteText("ch.books.failed", "The DIYA-GL books could not be made: {reason}", { reason: error.message });
+    status.textContent =
+      error.name === "RegisterBookError"
+        ? siteText("ch.books.failed", "The DIYA-GL books could not be made: {reason}", { reason: refusalSentence(error) })
+        : siteText("ch.books.failed-unexpected", "The DIYA-GL books could not be made from what Companies House holds. Try again later.");
     return;
   }
   holder.appendChild(
@@ -301,11 +312,7 @@ export async function renderCompanyBooks(holder, { profile, diyaGlBaseUrl, forma
         companyAuthCode,
         madeUpDate: window.companiesHouseLabels.confirmationStatementDateToFile(profile.confirmationStatementNextMadeUpTo),
       });
-      await renderBooks(
-        holder,
-        { profile, diyaGlBaseUrl, formatDate },
-        await companyBooks(bundle, { ...register, filingData }, formatDate),
-      );
+      await renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, await companyBooks(bundle, { ...register, filingData }));
     }),
   );
 }

@@ -42179,19 +42179,19 @@ cy = '''mae gan {name} ({role}) rôl nad yw’r llyfr yn ei chynnwys'''
 
 [strings."spreadsheets.generate.difference-officer-places"]
 hash = "59dd4076b98c"
-cy = '''mae {name} ({role}) y tu hwnt i’r {count} lle ar y ddalen swyddogion'''
+cy = '''mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion'''
 
 [strings."spreadsheets.generate.difference-officers-left-out"]
 hash = "a1fca1c38e18"
-cy = '''Mae’r llyfr yn gadael {count} swyddog allan: {officers}.'''
+cy = '''Mae’r llyfr yn gadael {count} o swyddogion allan: {officers}.'''
 
 [strings."spreadsheets.generate.difference-periods-between"]
 hash = "44a20f4e87d7"
-cy = '''Mae’r llyfr yn dod i ben ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.'''
+cy = '''Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.'''
 
 [strings."spreadsheets.generate.difference-no-figures"]
 hash = "7a8c66b8671b"
-cy = '''Mae gan y gofrestr gyfrifon hyd at {date}, ond nid oedd modd darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.'''
+cy = '''Mae’r gofrestr yn dal cyfrifon hyd at {date}, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.'''
 
 [strings."spreadsheets.generate.difference-first-period"]
 hash = "e6e95eb9fc04"
@@ -42199,11 +42199,11 @@ cy = '''Nid yw’r cwmni wedi ffeilio unrhyw gyfrifon, felly mae’r llyfr yn de
 
 [strings."spreadsheets.generate.difference-fixed-assets-opening"]
 hash = "16b430550857"
-cy = '''{year}: mae’r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae’r dyddlyfr agoriadol yn postio’r bwlch o {gap} i’r cyfrif elw a cholled.'''
+cy = '''{year}: mae’r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae’r dyddlyfr agoriadol yn cofnodi’r bwlch o {gap} yn y cyfrif elw a cholled.'''
 
 [strings."spreadsheets.generate.difference-fixed-assets-fall"]
 hash = "ab22d0ffe968"
-cy = '''{year}: mae asedau sefydlog yn gostwng {amount} yn fwy na’r tâl dibrisiant a’r gwarediadau yn y nodyn asedau sefydlog.'''
+cy = '''{year}: mae’r asedau sefydlog yn gostwng {amount} yn fwy na’r tâl a’r gwarediadau yn y nodyn asedau sefydlog.'''
 
 [strings."spreadsheets.generate.difference-depreciation"]
 hash = "bda0156a2aca"
@@ -42211,7 +42211,7 @@ cy = '''{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a dda
 
 [strings."spreadsheets.generate.difference-disposal"]
 hash = "1ed20ca67d7b"
-cy = '''{year}: nid yw gwarediad â gwerth llyfr net o {amount}, heb dderbyniadau, wedi’i bostio.'''
+cy = '''{year}: ni chofnodir gwarediad o {amount} o werth llyfr net heb unrhyw enillion.'''
 
 [strings."spreadsheets.generate.difference-stocks"]
 hash = "416c18213aab"
@@ -42219,23 +42219,23 @@ cy = '''{year}: mae’r ffeil yn nodi newid mewn stociau o {change} a’i mantol
 
 [strings."spreadsheets.generate.difference-corporation-tax-owed"]
 hash = "0c49a656cc28"
-cy = '''{year}: mae ar y llyfr {bookAmount} o Dreth Gorfforaeth ac ar y ffeil {fileAmount}.'''
+cy = '''{year}: mae’r llyfr yn dangos {bookAmount} o Dreth Gorfforaeth yn ddyledus a’r ffeil {fileAmount}.'''
 
 [strings."spreadsheets.generate.difference-profit-and-loss"]
 hash = "c1edc55fcf99"
-cy = '''{year}: {bookAmount} yw cyfrif elw a cholled y llyfr a {fileAmount} yw un y ffeil.'''
+cy = '''{year}: cyfrif elw a cholled y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.'''
 
 [strings."spreadsheets.generate.difference-profit-before-tax"]
 hash = "a70b9c063a97"
-cy = '''{year}: {bookAmount} yw elw cyn treth y llyfr a {fileAmount} yw un y ffeil.'''
+cy = '''{year}: elw cyn treth y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.'''
 
 [strings."spreadsheets.generate.difference-corporation-tax-worked"]
 hash = "b3f21c76b50c"
-cy = '''{year}: mae’r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae’r ffeil yn nodi {fileAmount}. Mae’r cyfrifon a ffeilir yn cadw ffigur y ffeil.'''
+cy = '''{year}: mae’r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae’r ffeil yn nodi {fileAmount}. Mae’r cyfrifon a ffeiliwyd yn cadw ffigur y ffeil.'''
 
 [strings."spreadsheets.generate.difference-net-assets"]
 hash = "ff2a5c7f7d3c"
-cy = '''{year}: {bookAmount} yw asedau net y llyfr a {fileAmount} yw rhai’r ffeil.'''
+cy = '''{year}: asedau net y llyfr yw {bookAmount} a rhai’r ffeil {fileAmount}.'''
 
 [strings."spreadsheets.generate.generate-company-no-donation"]
 hash = "3afd718fb202"
@@ -42813,170 +42813,6 @@ cy = '''Nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
 hash = "710c15ed81ab"
 cy = '''Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
 
-[strings."books.difference-current-year"]
-hash = "07e958351b97"
-cy = '''Y flwyddyn gyfredol'''
-
-[strings."books.difference-prior-year"]
-hash = "ff70f6c507a4"
-cy = '''Y flwyddyn flaenorol'''
-
-[strings."books.difference-holding-no-class"]
-hash = "9e4861d59bf7"
-cy = '''dosbarth heb enw'''
-
-[strings."books.difference-holding-no-name"]
-hash = "4ac8994d8522"
-cy = '''dim deiliad wedi'i enwi'''
-
-[strings."books.difference-holding-no-shares"]
-hash = "e6a8d14065e3"
-cy = '''dim nifer o gyfranddaliadau'''
-
-[strings."books.difference-holding-shares"]
-hash = "8a4433f563cf"
-cy = '''{count} o gyfranddaliadau'''
-
-[strings."books.difference-holding"]
-hash = "0ea56f96e96c"
-cy = '''{shareClass}, {holder}, {shares}'''
-
-[strings."books.difference-holding-class"]
-hash = "be67514cccf5"
-cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, mewn dosbarth nad yw'r llyfr yn ei gynnwys.'''
-
-[strings."books.difference-holding-not-whole"]
-hash = "6b4bbdc8b328"
-cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, nad yw'n nifer cyfan o gyfranddaliadau.'''
-
-[strings."books.difference-holding-no-holder"]
-hash = "fec263ec4878"
-cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, heb ddeiliad.'''
-
-[strings."books.difference-holding-places"]
-hash = "4a6390aa3361"
-cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, y tu hwnt i {count} lle y gofrestr aelodau.'''
-
-[strings."books.difference-officer-role"]
-hash = "308dbe14ac8e"
-cy = '''mae gan {name} ({role}) rôl nad yw'r llyfr yn ei chynnwys'''
-
-[strings."books.difference-officer-places"]
-hash = "59dd4076b98c"
-cy = '''mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion'''
-
-[strings."books.difference-no-capital-package"]
-hash = "cedc3880a9dc"
-cy = '''Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw'r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.'''
-
-[strings."books.difference-no-capital"]
-hash = "27c4b70a2e88"
-cy = '''Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw'r llyfr yn rhestru unrhyw aelodau.'''
-
-[strings."books.difference-no-members-package"]
-hash = "a2139166a3da"
-cy = '''Ni chwiliwyd am y cyfranddalwyr, felly nid yw'r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.'''
-
-[strings."books.difference-no-members"]
-hash = "178c8c0051f1"
-cy = '''Ni chwiliwyd am y cyfranddalwyr, felly nid yw'r llyfr yn rhestru unrhyw aelodau.'''
-
-[strings."books.difference-capital"]
-hash = "3b47f0ff2d46"
-cy = '''Mae'r cyfrifon a ffeiliwyd yn dangos £{filed} o gyfalaf cyfranddaliadau a alwyd a'r datganiad cyfalaf £{stated}. Mae'r balans agoriadol yn cymryd y ffigur a ffeiliwyd; mae cyfranddaliadau a ddyroddwyd neu a brynwyd yn ôl ar ôl diwedd y flwyddyn yn llinell yn y cyfnod newydd.'''
-
-[strings."books.difference-capital-currency"]
-hash = "a2c37f56ac85"
-cy = '''Mae'r datganiad cyfalaf mewn {currency}, nid GBP, felly nid yw'r llyfr yn cynnwys unrhyw aelodau.'''
-
-[strings."books.difference-first-period"]
-hash = "e6e95eb9fc04"
-cy = '''Nid yw'r cwmni wedi ffeilio unrhyw gyfrifon, felly mae'r llyfr yn dechrau'n wag.'''
-
-[strings."books.difference-first-period-issued"]
-hash = "29199c08864c"
-cy = '''Nid yw'r cwmni wedi ffeilio unrhyw gyfrifon, felly mae'r llyfr yn dechrau'n wag. Mae'r datganiad cyfalaf yn rhoi £{issued} o gyfalaf cyfranddaliadau a ddyroddwyd; cofnodwch ef ar y dyddiad corffori.'''
-
-[strings."books.difference-no-figures"]
-hash = "7a8c66b8671b"
-cy = '''Mae'r gofrestr yn dal cyfrifon hyd at {date}, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o'r cyfrifon a ffeiliwyd.'''
-
-[strings."books.difference-no-role"]
-hash = "b535d402fe11"
-cy = '''dim rôl'''
-
-[strings."books.difference-officers-left-out"]
-hash = "a1fca1c38e18"
-cy = '''Mae'r llyfr yn gadael {count} o swyddogion allan: {officers}.'''
-
-[strings."books.difference-period"]
-hash = "61a4a88b2274"
-cy = '''Mae'r cyfnod yn rhedeg o {start} i {end}, nad yw'n ddeuddeg mis cyfan. Mae ffeil y llyfr ar gael; nid yw'r pecyn taenlenni ar gael.'''
-
-[strings."books.difference-periods-between"]
-hash = "44a20f4e87d7"
-cy = '''Mae'r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw'r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.'''
-
-[strings."books.difference-share-classes-every"]
-hash = "33a41750dd6b"
-cy = '''Nifer dosbarthiadau cyfranddaliadau'r cwmni yw {count} ac mae'r llyfr yn nodi un gwerth enwol, felly mae'n dal aelodau pob dosbarth.'''
-
-[strings."books.difference-share-classes-largest"]
-hash = "f97198993852"
-cy = '''Nifer dosbarthiadau cyfranddaliadau'r cwmni yw {count} ac mae'r llyfr yn nodi un gwerth enwol, felly mae'n dal aelodau'r dosbarth â'r gwerth enwol mwyaf.'''
-
-[strings."books.difference-shareholders-no-date"]
-hash = "391b7ec80028"
-cy = '''Nodir yr aelodau fel yr oeddent ar ddyddiad nad yw'r gofrestr yn ei roi; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.'''
-
-[strings."books.difference-shareholders-date"]
-hash = "053e95abc53d"
-cy = '''Nodir yr aelodau fel yr oeddent ar {date}; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.'''
-
-[strings."books.difference-shareholdings-total"]
-hash = "e883cc1ee6e6"
-cy = '''Cyfanswm daliadau'r cyfranddaliadau {shareClass} yw {held} ac mae'r datganiad cyfalaf yn rhoi {stated}.'''
-
-[strings."books.difference-corporation-tax-owed"]
-hash = "0c49a656cc28"
-cy = '''{year}: mae'r llyfr yn dangos {bookAmount} o Dreth Gorfforaeth yn ddyledus a'r ffeil {fileAmount}.'''
-
-[strings."books.difference-corporation-tax-worked"]
-hash = "b3f21c76b50c"
-cy = '''{year}: mae'r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae'r ffeil yn nodi {fileAmount}. Mae'r cyfrifon a ffeiliwyd yn cadw ffigur y ffeil.'''
-
-[strings."books.difference-depreciation"]
-hash = "bda0156a2aca"
-cy = '''{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a ddaliwyd ar ddechrau'r flwyddyn.'''
-
-[strings."books.difference-disposal"]
-hash = "1ed20ca67d7b"
-cy = '''{year}: ni chofnodir gwarediad o {amount} o werth llyfr net heb unrhyw enillion.'''
-
-[strings."books.difference-fixed-assets-fall"]
-hash = "ab22d0ffe968"
-cy = '''{year}: mae'r asedau sefydlog yn gostwng {amount} yn fwy na'r tâl a'r gwarediadau yn y nodyn asedau sefydlog.'''
-
-[strings."books.difference-fixed-assets-opening"]
-hash = "16b430550857"
-cy = '''{year}: mae'r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae'r dyddlyfr agoriadol yn cofnodi'r bwlch o {gap} yn y cyfrif elw a cholled.'''
-
-[strings."books.difference-net-assets"]
-hash = "ff2a5c7f7d3c"
-cy = '''{year}: asedau net y llyfr yw {bookAmount} a rhai'r ffeil {fileAmount}.'''
-
-[strings."books.difference-profit-and-loss"]
-hash = "c1edc55fcf99"
-cy = '''{year}: cyfrif elw a cholled y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.'''
-
-[strings."books.difference-profit-before-tax"]
-hash = "a70b9c063a97"
-cy = '''{year}: elw cyn treth y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.'''
-
-[strings."books.difference-stocks"]
-hash = "416c18213aab"
-cy = '''{year}: mae'r ffeil yn nodi newid mewn stociau o {change} a'i mantolenni symudiad stoc o {movement}.'''
-
 [strings."workbook.reason-final-date-words"]
 hash = "139c5c9ee271"
 cy = '''nid yw ei dyddiad masnachu olaf, “{typed}”, yn y llyfr'''
@@ -42996,3 +42832,515 @@ cy = '''Mae gan 1 pryniant ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen 
 [strings."vat.reverse-charge-unsaid-many"]
 hash = "ae92488a479d"
 cy = '''Mae gan {count} o bryniannau ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw eu hanfonebau yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniannau, a llwythwch y llyfr DIYA-GL hwnnw yma.'''
+
+[strings."spreadsheets.generate.difference-capital"]
+hash = "3b47f0ff2d46"
+cy = '''Mae’r cyfrifon a ffeiliwyd yn dangos £{filed} o gyfalaf cyfranddaliadau a alwyd a’r datganiad cyfalaf £{stated}. Mae’r balans agoriadol yn cymryd y ffigur a ffeiliwyd; mae cyfranddaliadau a ddyroddwyd neu a brynwyd yn ôl ar ôl diwedd y flwyddyn yn llinell yn y cyfnod newydd.'''
+
+[strings."spreadsheets.generate.difference-capital-currency"]
+hash = "a2c37f56ac85"
+cy = '''Mae’r datganiad cyfalaf mewn {currency}, nid GBP, felly nid yw’r llyfr yn cynnwys unrhyw aelodau.'''
+
+[strings."spreadsheets.generate.difference-first-period-issued"]
+hash = "29199c08864c"
+cy = '''Nid yw’r cwmni wedi ffeilio unrhyw gyfrifon, felly mae’r llyfr yn dechrau’n wag. Mae’r datganiad cyfalaf yn rhoi £{issued} o gyfalaf cyfranddaliadau a ddyroddwyd; cofnodwch ef ar y dyddiad corffori.'''
+
+[strings."spreadsheets.generate.difference-holding-class"]
+hash = "be67514cccf5"
+cy = '''Mae’r llyfr yn gadael daliad allan: {holding}, mewn dosbarth nad yw’r llyfr yn ei gynnwys.'''
+
+[strings."spreadsheets.generate.difference-holding-not-whole"]
+hash = "6b4bbdc8b328"
+cy = '''Mae’r llyfr yn gadael daliad allan: {holding}, nad yw’n nifer cyfan o gyfranddaliadau.'''
+
+[strings."spreadsheets.generate.difference-holding-no-holder"]
+hash = "fec263ec4878"
+cy = '''Mae’r llyfr yn gadael daliad allan: {holding}, heb ddeiliad.'''
+
+[strings."spreadsheets.generate.difference-holding-places"]
+hash = "4a6390aa3361"
+cy = '''Mae’r llyfr yn gadael daliad allan: {holding}, y tu hwnt i {count} lle y gofrestr aelodau.'''
+
+[strings."spreadsheets.generate.difference-no-capital-package"]
+hash = "cedc3880a9dc"
+cy = '''Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw’r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.'''
+
+[strings."spreadsheets.generate.difference-no-capital"]
+hash = "27c4b70a2e88"
+cy = '''Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw’r llyfr yn rhestru unrhyw aelodau.'''
+
+[strings."spreadsheets.generate.difference-no-members-package"]
+hash = "a2139166a3da"
+cy = '''Ni chwiliwyd am y cyfranddalwyr, felly nid yw’r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.'''
+
+[strings."spreadsheets.generate.difference-no-members"]
+hash = "178c8c0051f1"
+cy = '''Ni chwiliwyd am y cyfranddalwyr, felly nid yw’r llyfr yn rhestru unrhyw aelodau.'''
+
+[strings."spreadsheets.generate.difference-period"]
+hash = "61a4a88b2274"
+cy = '''Mae’r cyfnod yn rhedeg o {start} i {end}, nad yw’n ddeuddeg mis cyfan. Mae ffeil y llyfr ar gael; nid yw’r pecyn taenlenni ar gael.'''
+
+[strings."spreadsheets.generate.difference-share-classes-every"]
+hash = "33a41750dd6b"
+cy = '''Nifer dosbarthiadau cyfranddaliadau’r cwmni yw {count} ac mae’r llyfr yn nodi un gwerth enwol, felly mae’n dal aelodau pob dosbarth.'''
+
+[strings."spreadsheets.generate.difference-share-classes-largest"]
+hash = "f97198993852"
+cy = '''Nifer dosbarthiadau cyfranddaliadau’r cwmni yw {count} ac mae’r llyfr yn nodi un gwerth enwol, felly mae’n dal aelodau’r dosbarth â’r gwerth enwol mwyaf.'''
+
+[strings."spreadsheets.generate.difference-shareholders-date"]
+hash = "053e95abc53d"
+cy = '''Nodir yr aelodau fel yr oeddent ar {date}; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.'''
+
+[strings."spreadsheets.generate.difference-shareholders-no-date"]
+hash = "391b7ec80028"
+cy = '''Nodir yr aelodau fel yr oeddent ar ddyddiad nad yw’r gofrestr yn ei roi; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.'''
+
+[strings."spreadsheets.generate.difference-shareholdings-total"]
+hash = "e883cc1ee6e6"
+cy = '''Cyfanswm daliadau’r cyfranddaliadau {shareClass} yw {held} ac mae’r datganiad cyfalaf yn rhoi {stated}.'''
+
+[strings."spreadsheets.generate.refusal-accounts-of-other-company"]
+hash = "ec55317c6234"
+cy = '''Mae’r cyfrifon a ffeiliwyd ar gyfer cwmni {filedNumber}, nid {companyNumber}.'''
+
+[strings."spreadsheets.generate.refusal-accounts-period-end"]
+hash = "14d45fcf8b8d"
+cy = '''Mae’r cyfrifon a ffeiliwyd yn gorffen ar {filedEnd}; mae’r cyfnod nesaf yn dechrau ar {start}, felly rhaid iddynt orffen ar {expectedEnd}.'''
+
+[strings."spreadsheets.generate.refusal-company-name-missing"]
+hash = "c36718bb997b"
+cy = '''Nid yw Tŷ’r Cwmnïau yn rhoi enw ar gyfer y cwmni hwn.'''
+
+[strings."spreadsheets.generate.refusal-company-number-format"]
+hash = "e6fe59233c39"
+cy = '''Nid yw rhif y cwmni {companyNumber} yn wyth digid nac yn ddwy lythyren a chwe digid.'''
+
+[strings."spreadsheets.generate.refusal-company-number-missing"]
+hash = "6bc34a0f750a"
+cy = '''Nid yw Tŷ’r Cwmnïau yn rhoi rhif ar gyfer y cwmni hwn.'''
+
+[strings."spreadsheets.generate.refusal-period-end-before-register"]
+hash = "4d9b14cbbcc5"
+cy = '''Mae diwedd y cyfnod, {periodEnd}, cyn diwedd cyfnod nesaf y gofrestr, {nextEnd}.'''
+
+[strings."spreadsheets.generate.refusal-period-end-format"]
+hash = "b563ec33d6af"
+cy = '''Nid yw diwedd y cyfnod, {periodEnd}, yn ddyddiad.'''
+
+[strings."spreadsheets.generate.refusal-period-end-missing"]
+hash = "689a61efa370"
+cy = '''Nid yw’r gofrestr yn rhoi diwedd ar gyfer y cyfnod cyfrifyddu nesaf.'''
+
+[strings."spreadsheets.generate.refusal-period-reversed"]
+hash = "beeeb5474dc5"
+cy = '''Mae’r cyfnod yn dechrau ar {start}, ar ôl ei ddiwedd ar {end}.'''
+
+[strings."spreadsheets.generate.refusal-period-start-missing"]
+hash = "65d1d4be514e"
+cy = '''Nid yw’r gofrestr yn rhoi dechrau ar gyfer y cyfnod cyfrifyddu nesaf.'''
+
+[strings."spreadsheets.generate.refusal-profile-missing"]
+hash = "96910929d523"
+cy = '''Nid yw Tŷ’r Cwmnïau yn rhoi unrhyw fanylion am y cwmni hwn.'''
+
+[strings."spreadsheets.generate.refusal-tax-year-missing"]
+hash = "44d39884b1b9"
+cy = '''Nid oes gan yr adeiladwr pecynnau gyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}.'''
+
+[strings."spreadsheets.generate.unreadable-accounts-alone"]
+hash = "aab92b868fef"
+cy = '''Agorwch y ffeiliau cyfrifon ar eu pen eu hunain.'''
+
+[strings."spreadsheets.generate.unreadable-balance-capital-and-reserves"]
+hash = "3a5027daa732"
+cy = '''Nid yw’r fantolen ar gyfer {year} yn mantoli: mae asedau sefydlog ynghyd ag asedau cyfredol llai credydwyr yn rhoi {worked}, ac mae’r ffeil yn nodi cyfalaf a chronfeydd wrth gefn o {stated}.'''
+
+[strings."spreadsheets.generate.unreadable-balance-net-assets"]
+hash = "0324d0485cea"
+cy = '''Nid yw’r fantolen ar gyfer {year} yn mantoli: mae asedau sefydlog ynghyd ag asedau cyfredol llai credydwyr yn rhoi {worked}, ac mae’r ffeil yn nodi asedau net o {stated}.'''
+
+[strings."spreadsheets.generate.unreadable-capital-and-reserves-lines"]
+hash = "913ef083acbc"
+cy = '''Ar gyfer {year}, mae cyfalaf a chronfeydd wrth gefn o {stated} yn wahanol i’r llinellau oddi tano, sy’n dod i {lines}.'''
+
+[strings."spreadsheets.generate.unreadable-companies-differ"]
+hash = "f648b3d85313"
+cy = '''Mae’r ffeiliau ar gyfer cwmnïau gwahanol ({numbers}).'''
+
+[strings."spreadsheets.generate.unreadable-context-incomplete"]
+hash = "a05230483623"
+cy = '''Mae gan y ffeil gyd-destun (‘{id}’) heb endid na chyfnod.'''
+
+[strings."spreadsheets.generate.unreadable-contexts-differ"]
+hash = "28e794bf0fc8"
+cy = '''Mae’r ffeiliau’n diffinio’r cyd-destun ‘{id}’ yn wahanol.'''
+
+[strings."spreadsheets.generate.unreadable-creditors-lines"]
+hash = "15a79fb9caed"
+cy = '''Ar gyfer {year}, mae credydwyr o fewn blwyddyn o {stated} yn wahanol i’r llinellau oddi tano, sy’n dod i {lines}.'''
+
+[strings."spreadsheets.generate.unreadable-creditors-no-maturity"]
+hash = "fd28e9c05685"
+cy = '''{year}: nid yw’r credydwyr o {amount} yn nodi pryd y maent yn ddyledus, ac nid yw asedau cyfredol net y ffeil na chyfanswm ei hasedau llai rhwymedigaethau cyfredol yn eu gosod o fewn blwyddyn.'''
+
+[strings."spreadsheets.generate.unreadable-current-assets-lines"]
+hash = "328cf36193d0"
+cy = '''Ar gyfer {year}, mae asedau cyfredol o {stated} yn wahanol i’r llinellau oddi tano, sy’n dod i {lines}.'''
+
+[strings."spreadsheets.generate.unreadable-date-format"]
+hash = "c951596918d4"
+cy = '''Nid yw’r dyddiad ‘{text}’ yn cyd-fynd â’r fformat ‘{format}’.'''
+
+[strings."spreadsheets.generate.unreadable-dormant"]
+hash = "08bee2b84f35"
+cy = '''Mae’r ffeil hon ar gyfer cwmni segur; defnyddiwch y dudalen cyfrifon segur.'''
+
+[strings."spreadsheets.generate.unreadable-fact-context-missing"]
+hash = "00383fb90bd6"
+cy = '''Mae’r ffaith {fact} yn cyfeirio at y cyd-destun ‘{context}’, nad yw’r ffeil yn ei ddiffinio.'''
+
+[strings."spreadsheets.generate.unreadable-fact-currency"]
+hash = "e21ca6c28d6b"
+cy = '''Nodir y ffaith {fact} mewn {unit}; mae DIYA-GL yn darllen punnoedd sterling (GBP), cyfranddaliadau a rhifau pur.'''
+
+[strings."spreadsheets.generate.unreadable-fact-stated-twice"]
+hash = "df8dd033287d"
+cy = '''Nodir {fact} ddwywaith ar gyfer yr un cyfnod gyda gwerthoedd gwahanol ({first} a {second}).'''
+
+[strings."spreadsheets.generate.unreadable-fact-unit-missing"]
+hash = "01ac4ce0e20e"
+cy = '''Mae’r ffaith {fact} yn cyfeirio at yr uned ‘{unit}’, nad yw’r ffeil yn ei diffinio.'''
+
+[strings."spreadsheets.generate.unreadable-format-unknown"]
+hash = "7c5c9f673fef"
+cy = '''Mae’r ffeil yn defnyddio’r fformat ‘{format}’, nad yw DIYA-GL yn ei ddarllen.'''
+
+[strings."spreadsheets.generate.unreadable-format-unregistered"]
+hash = "f90d30f28b85"
+cy = '''Mae’r ffeil yn defnyddio’r fformat ‘{format}’, nad yw mewn cofrestr drawsnewid y mae DIYA-GL yn ei darllen.'''
+
+[strings."spreadsheets.generate.unreadable-instance-in-set"]
+hash = "2d6a1d80c81e"
+cy = '''Enghraifft XBRL yw ‘{name}’; un ffeil yw enghraifft.'''
+
+[strings."spreadsheets.generate.unreadable-instance-in-set-unnamed"]
+hash = "267fe396b5e4"
+cy = '''Enghraifft XBRL yw un o’r ffeiliau; un ffeil yw enghraifft.'''
+
+[strings."spreadsheets.generate.unreadable-languages-companies-differ"]
+hash = "3268dafc1790"
+cy = '''Mae’r cyfrifon Saesneg a Chymraeg ar gyfer cwmnïau gwahanol.'''
+
+[strings."spreadsheets.generate.unreadable-languages-figures-differ"]
+hash = "4c6f051490ed"
+cy = '''Mae’r cyfrifon Saesneg a Chymraeg yn wahanol yn {fact}.'''
+
+[strings."spreadsheets.generate.unreadable-languages-periods-differ"]
+hash = "4f3690e01699"
+cy = '''Mae’r cyfrifon Saesneg a Chymraeg ar gyfer cyfnodau gwahanol.'''
+
+[strings."spreadsheets.generate.unreadable-net-assets-and-capital-differ"]
+hash = "d6f823d61cf4"
+cy = '''Ar gyfer {year}, mae’r asedau net ({netAssets}) yn wahanol i’r cyfalaf a’r cronfeydd wrth gefn ({capitalAndReserves}).'''
+
+[strings."spreadsheets.generate.unreadable-net-current-assets"]
+hash = "5d5342ca76d5"
+cy = '''Ar gyfer {year}, nodir asedau cyfredol net o {stated}; mae asedau cyfredol llai credydwyr o fewn blwyddyn yn rhoi {worked}.'''
+
+[strings."spreadsheets.generate.unreadable-no-balance-sheet"]
+hash = "644ea449875d"
+cy = '''Nid oes gan y ffeil hon fantolen ar gyfer ei blwyddyn ei hun.'''
+
+[strings."spreadsheets.generate.unreadable-no-default-target"]
+hash = "b497c3768ba1"
+cy = '''Nid oes gan y set unrhyw ffeithiau ar gyfer y targed rhagosodedig; mae ei ffeithiau ar gyfer y targedau {targets}.'''
+
+[strings."spreadsheets.generate.unreadable-no-file"]
+hash = "7be0670686d7"
+cy = '''Nid oes ffeil i’w darllen.'''
+
+[strings."spreadsheets.generate.unreadable-no-period"]
+hash = "30bea53c89c6"
+cy = '''Nid yw’r ffeil hon yn nodi cyfnod cyfrifyddu.'''
+
+[strings."spreadsheets.generate.unreadable-no-prior-year-balance-sheet"]
+hash = "8b652493c2bb"
+cy = '''Nid oes gan y ffeil hon fantolen ar gyfer y flwyddyn flaenorol; mae angen y ddwy flynedd oni bai bod y cwmni’n newydd.'''
+
+[strings."spreadsheets.generate.unreadable-not-dormant"]
+hash = "6446e0488468"
+cy = '''Nid yw’r ffeil hon ar gyfer cwmni segur; mae’r dudalen cyfrifon segur yn cymryd ffeil cwmni segur.'''
+
+[strings."spreadsheets.generate.unreadable-not-ixbrl"]
+hash = "b15a95d8ef6f"
+cy = '''Nid yw ‘{name}’ yn ddogfen Inline XBRL nac yn enghraifft XBRL.'''
+
+[strings."spreadsheets.generate.unreadable-not-ixbrl-unnamed"]
+hash = "50584223c523"
+cy = '''Nid yw’r ffeil hon yn ddogfen Inline XBRL nac yn enghraifft XBRL.'''
+
+[strings."spreadsheets.generate.unreadable-number-format"]
+hash = "a008d3d20825"
+cy = '''Nid yw’r rhif ‘{text}’ yn cyd-fynd â’r fformat ‘{format}’.'''
+
+[strings."spreadsheets.generate.unreadable-other-company"]
+hash = "4f017d24990a"
+cy = '''Mae’r ffeil hon ar gyfer cwmni {companyNumber}; y cwmni y chwiliwyd amdano yw {expectedNumber}.'''
+
+[strings."spreadsheets.generate.unreadable-other-period-end"]
+hash = "3c1731f1984c"
+cy = '''Mae cyfrifon y ffeil hon yn gorffen ar {end}; roedd disgwyl iddynt orffen ar {expectedEnd}.'''
+
+[strings."spreadsheets.generate.unreadable-other-period-start"]
+hash = "8693052eb46a"
+cy = '''Mae cyfrifon y ffeil hon yn dechrau ar {start}; roedd disgwyl iddynt ddechrau ar {expectedStart}.'''
+
+[strings."spreadsheets.generate.unreadable-regime-small"]
+hash = "567f67517e71"
+cy = '''Cyfrifon cwmni bach yw’r ffeil hon; mae’r dudalen hon yn cymryd cyfrifon micro-endid.'''
+
+[strings."spreadsheets.generate.unreadable-regime-micro"]
+hash = "b9872241075b"
+cy = '''Cyfrifon micro-endid yw’r ffeil hon; mae’r dudalen hon yn cymryd cyfrifon cwmni bach.'''
+
+[strings."spreadsheets.generate.unreadable-prefix-format"]
+hash = "28c2fc29eba4"
+cy = '''Mae gan y ffeil fformat ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.'''
+
+[strings."spreadsheets.generate.unreadable-prefix-member"]
+hash = "2f7303464b06"
+cy = '''Mae gan y ffeil aelod dimensiwn ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.'''
+
+[strings."spreadsheets.generate.unreadable-prefix-measure"]
+hash = "8ed7166d9da5"
+cy = '''Mae gan y ffeil fesur ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.'''
+
+[strings."spreadsheets.generate.unreadable-prefix-concept"]
+hash = "41cdb5a5502e"
+cy = '''Mae gan y ffeil enw cysyniad ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.'''
+
+[strings."spreadsheets.generate.unreadable-profit-and-loss-one-year"]
+hash = "ced96516d111"
+cy = '''Mae gan y ffeil hon gyfrif elw a cholled ar gyfer un flwyddyn ond nid y llall; mae angen y ddwy flynedd oni bai bod y cwmni’n newydd.'''
+
+[strings."spreadsheets.generate.unreadable-gross-profit"]
+hash = "7154f51cd6d4"
+cy = '''Ar gyfer {year}, mae elw gros o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.'''
+
+[strings."spreadsheets.generate.unreadable-operating-profit"]
+hash = "f227778ca752"
+cy = '''Ar gyfer {year}, mae elw gweithredu o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.'''
+
+[strings."spreadsheets.generate.unreadable-profit-before-tax"]
+hash = "b0197a3142eb"
+cy = '''Ar gyfer {year}, mae elw cyn treth o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.'''
+
+[strings."spreadsheets.generate.unreadable-profit-for-year"]
+hash = "b35a863a581c"
+cy = '''Ar gyfer {year}, mae elw am y flwyddyn o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.'''
+
+[strings."spreadsheets.generate.unreadable-set-contexts-elsewhere"]
+hash = "54d44724a9ef"
+cy = '''Mae’r ffeil hon yn un rhan o set o ddogfennau: mae ei chyd-destunau mewn ffeil arall. Agorwch holl ffeiliau’r set gyda’i gilydd, neu’r zip.'''
+
+[strings."spreadsheets.generate.unreadable-set-fact-continues"]
+hash = "97b622d94620"
+cy = '''Mae’r ffeil hon yn un rhan o set o ddogfennau: mae ffaith yn parhau mewn ffeil arall. Agorwch holl ffeiliau’r set gyda’i gilydd, neu’r zip.'''
+
+[strings."spreadsheets.generate.unreadable-suite-date"]
+hash = "d24271b1e25f"
+cy = '''Mae’r ffeil hon yn defnyddio tacsonomeg UK GAAP {date}; y gyfres y gellir ei darllen yw un {readDate}.'''
+
+[strings."spreadsheets.generate.unreadable-suite-no-date"]
+hash = "7d249b9c709a"
+cy = '''Mae’r ffeil hon yn defnyddio tacsonomeg UK GAAP ac nid yw’n rhoi dyddiad ar ei chyfer; y gyfres y gellir ei darllen yw un {readDate}.'''
+
+[strings."spreadsheets.generate.unreadable-suite-not-read"]
+hash = "f7e4e65a0ce7"
+cy = '''Mae’r ffeil hon yn defnyddio tacsonomeg {suite}; dim ond cyfrifon FRS 102 ac FRS 105 y gellir eu darllen.'''
+
+[strings."spreadsheets.generate.unreadable-suites-differ"]
+hash = "9556cd1b63f3"
+cy = '''Mae’r ffeiliau’n enwi cyfresi tacsonomeg gwahanol ({suites}).'''
+
+[strings."spreadsheets.generate.unreadable-tax-tables-missing"]
+hash = "20e64de84bab"
+cy = '''Nid oes gan DIYA-GL dablau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}.'''
+
+[strings."spreadsheets.generate.unreadable-total-assets-less-current-liabilities"]
+hash = "ee0af83a6955"
+cy = '''Ar gyfer {year}, nodir cyfanswm asedau llai rhwymedigaethau cyfredol o {stated}; mae’r llinellau’n rhoi {worked}.'''
+
+[strings."spreadsheets.generate.unreadable-units-differ"]
+hash = "b3bb8641d6c4"
+cy = '''Mae’r ffeiliau’n diffinio’r uned ‘{id}’ yn wahanol.'''
+
+[strings."spreadsheets.generate.unreadable-xml-malformed"]
+hash = "926fe3d0cb97"
+cy = '''Nid yw’r ffeil yn XML dilys.'''
+
+[strings."spreadsheets.generate.unreadable-zip-folder-of-several"]
+hash = "8c79896e39e3"
+cy = '''Mae’r zip yn dal mwy nag un ffeil gyfrifon yn ‘{directory}/’; mae ffolder pecyn yn dal un.'''
+
+[strings."spreadsheets.generate.unreadable-zip-folder-unknown"]
+hash = "90e414d95655"
+cy = '''Mae’r zip yn dal cyfrifon mewn ffolder nad yw DIYA-GL yn ei adnabod; agorwch y ffeil gyfrifon ar ei phen ei hun.'''
+
+[strings."spreadsheets.generate.unreadable-zip-no-own-accounts"]
+hash = "31fe4666ed25"
+cy = '''Mae’r zip yn dal sawl ffolder ac nid yw’r un ohonynt yn gyfrifon y cwmni ei hun; agorwch y ffeil gyfrifon ar ei phen ei hun.'''
+
+[strings."spreadsheets.generate.role-cic-manager"]
+hash = "b333933dbe6d"
+cy = '''rheolwr cwmni buddiannau cymunedol'''
+
+[strings."spreadsheets.generate.role-corporate-director"]
+hash = "b79636ec9be1"
+cy = '''cyfarwyddwr corfforaethol'''
+
+[strings."spreadsheets.generate.role-corporate-llp-designated-member"]
+hash = "c4249a65d180"
+cy = '''aelod dynodedig corfforaethol o bartneriaeth atebolrwydd cyfyngedig'''
+
+[strings."spreadsheets.generate.role-corporate-llp-member"]
+hash = "3eda6777de0a"
+cy = '''aelod corfforaethol o bartneriaeth atebolrwydd cyfyngedig'''
+
+[strings."spreadsheets.generate.role-corporate-manager-of-an-eeig"]
+hash = "883501ef027f"
+cy = '''rheolwr corfforaethol Grŵp Buddiannau Economaidd Ewropeaidd'''
+
+[strings."spreadsheets.generate.role-corporate-managing-officer"]
+hash = "dc9604b8b602"
+cy = '''swyddog rheoli corfforaethol'''
+
+[strings."spreadsheets.generate.role-corporate-member-of-a-management-organ"]
+hash = "5a1426c608d0"
+cy = '''aelod corfforaethol o organ reoli'''
+
+[strings."spreadsheets.generate.role-corporate-member-of-a-supervisory-organ"]
+hash = "52e98769676b"
+cy = '''aelod corfforaethol o organ oruchwylio'''
+
+[strings."spreadsheets.generate.role-corporate-member-of-an-administrative-organ"]
+hash = "01d5722a6413"
+cy = '''aelod corfforaethol o organ weinyddol'''
+
+[strings."spreadsheets.generate.role-corporate-nominee-director"]
+hash = "63ebe06563ed"
+cy = '''cyfarwyddwr enwebedig corfforaethol'''
+
+[strings."spreadsheets.generate.role-corporate-nominee-secretary"]
+hash = "ee3c1ce5b6cb"
+cy = '''ysgrifennydd enwebedig corfforaethol'''
+
+[strings."spreadsheets.generate.role-corporate-secretary"]
+hash = "a8a8b462baf7"
+cy = '''ysgrifennydd corfforaethol'''
+
+[strings."spreadsheets.generate.role-director"]
+hash = "ef7d74898c22"
+cy = '''cyfarwyddwr'''
+
+[strings."spreadsheets.generate.role-general-partner-in-a-limited-partnership"]
+hash = "7c6742756c09"
+cy = '''partner cyffredinol mewn partneriaeth gyfyngedig'''
+
+[strings."spreadsheets.generate.role-judicial-factor"]
+hash = "f59de2f859ac"
+cy = '''ffactor barnwrol'''
+
+[strings."spreadsheets.generate.role-limited-partner-in-a-limited-partnership"]
+hash = "e33fb5489b02"
+cy = '''partner cyfyngedig mewn partneriaeth gyfyngedig'''
+
+[strings."spreadsheets.generate.role-llp-designated-member"]
+hash = "09ae8d01d40b"
+cy = '''aelod dynodedig o bartneriaeth atebolrwydd cyfyngedig'''
+
+[strings."spreadsheets.generate.role-llp-member"]
+hash = "0566ed50fb98"
+cy = '''aelod o bartneriaeth atebolrwydd cyfyngedig'''
+
+[strings."spreadsheets.generate.role-manager-of-an-eeig"]
+hash = "9315f1fcb4b1"
+cy = '''rheolwr Grŵp Buddiannau Economaidd Ewropeaidd'''
+
+[strings."spreadsheets.generate.role-managing-officer"]
+hash = "53f07509e05d"
+cy = '''swyddog rheoli'''
+
+[strings."spreadsheets.generate.role-member-of-a-management-organ"]
+hash = "4b3d8f35c478"
+cy = '''aelod o organ reoli'''
+
+[strings."spreadsheets.generate.role-member-of-a-supervisory-organ"]
+hash = "2fcf35e92874"
+cy = '''aelod o organ oruchwylio'''
+
+[strings."spreadsheets.generate.role-member-of-an-administrative-organ"]
+hash = "54d56a7e1384"
+cy = '''aelod o organ weinyddol'''
+
+[strings."spreadsheets.generate.role-nominee-director"]
+hash = "772074a4be93"
+cy = '''cyfarwyddwr enwebedig'''
+
+[strings."spreadsheets.generate.role-nominee-secretary"]
+hash = "83e89a1b0587"
+cy = '''ysgrifennydd enwebedig'''
+
+[strings."spreadsheets.generate.role-person-authorised-to-accept"]
+hash = "6994e41e6db0"
+cy = '''person a awdurdodwyd i dderbyn cyflwyniad dogfennau'''
+
+[strings."spreadsheets.generate.role-person-authorised-to-represent"]
+hash = "2c7e864e4087"
+cy = '''person a awdurdodwyd i gynrychioli’r cwmni'''
+
+[strings."spreadsheets.generate.role-person-authorised-to-represent-and-accept"]
+hash = "7563cb81fd57"
+cy = '''person a awdurdodwyd i gynrychioli’r cwmni a derbyn cyflwyniad dogfennau'''
+
+[strings."spreadsheets.generate.role-receiver-and-manager"]
+hash = "f5de45faf71c"
+cy = '''derbynnydd a rheolwr'''
+
+[strings."spreadsheets.generate.role-secretary"]
+hash = "a8148532caf6"
+cy = '''ysgrifennydd'''
+
+[strings."spreadsheets.generate.difference-holding"]
+hash = "0ea56f96e96c"
+cy = '''{shareClass}, {holder}, {shares}'''
+
+[strings."spreadsheets.generate.difference-holding-no-class"]
+hash = "9e4861d59bf7"
+cy = '''dosbarth heb enw'''
+
+[strings."spreadsheets.generate.difference-holding-no-name"]
+hash = "4ac8994d8522"
+cy = '''dim deiliad wedi’i enwi'''
+
+[strings."spreadsheets.generate.difference-holding-shares"]
+hash = "8a4433f563cf"
+cy = '''{count} o gyfranddaliadau'''
+
+[strings."spreadsheets.generate.difference-holding-no-shares"]
+hash = "e6a8d14065e3"
+cy = '''dim nifer o gyfranddaliadau'''
+
+[strings."spreadsheets.generate.unreadable-current-year"]
+hash = "20fa42dab1d2"
+cy = '''y flwyddyn gyfredol'''
+
+[strings."spreadsheets.generate.unreadable-prior-year"]
+hash = "43617accd460"
+cy = '''y flwyddyn flaenorol'''
+
+[strings."ch.books.failed-unexpected"]
+hash = "b345b42f6568"
+cy = '''Nid oedd modd creu’r llyfrau DIYA-GL o’r hyn sydd gan Dŷ’r Cwmnïau. Rhowch gynnig arall arni yn nes ymlaen.'''

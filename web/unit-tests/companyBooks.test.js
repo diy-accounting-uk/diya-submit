@@ -44,8 +44,6 @@ function profileOf(input) {
   };
 }
 
-const formatDate = (iso) => `[${iso}]`;
-
 describe("company-books", () => {
   test("the builder's inputs hold the register's names, office, roles, dates and holdings, and no birth date, nationality or address", () => {
     const profile = registerProfile({
@@ -105,15 +103,11 @@ describe("company-books", () => {
     const filedDocument = buildMicroEntityAccounts(MICRO_INPUT);
     const profile = profileOf(MICRO_INPUT);
 
-    const books = await companyBooks(
-      bundle,
-      {
-        profile,
-        officers: [{ name: "BRAMWELL, Eleanor", officerRole: "director" }],
-        filedDocument,
-      },
-      formatDate,
-    );
+    const books = await companyBooks(bundle, {
+      profile,
+      officers: [{ name: "BRAMWELL, Eleanor", officerRole: "director" }],
+      filedDocument,
+    });
 
     expect(books.unread).toBeNull();
     expect(books.filed).not.toBeNull();
@@ -136,14 +130,12 @@ describe("company-books", () => {
     const bundle = await import(bundleUrl);
     const profile = profileOf(MICRO_INPUT);
 
-    const books = await companyBooks(bundle, { profile, filedDocument: "<html><body>Scanned accounts</body></html>" }, formatDate);
+    const books = await companyBooks(bundle, { profile, filedDocument: "<html><body>Scanned accounts</body></html>" });
 
     expect(books.filed).toBeNull();
-    expect(books.unread).toEqual(expect.any(String));
+    expect(books.unread).toBe("This file is not an Inline XBRL document or an XBRL instance.");
     expect(books.next.texts.lines.trim()).toBe("");
-    expect(books.next.differences).toContain(
-      `The register holds accounts to [${MICRO_INPUT.periodEnd}], but no figures could be read from them. Type the opening balances from the filed accounts.`,
-    );
+    expect(books.next.differences.map((difference) => difference.code)).toContain("no-figures");
   });
 
   test("the shareholders and capital the code gives reach the book's members", async () => {
@@ -160,10 +152,10 @@ describe("company-books", () => {
       shareholdings: [{ shareClass: "ORDINARY", numberHeld: shares, shareholders: [{ forename: "Eleanor", surname: "Bramwell" }] }],
     };
 
-    const books = await companyBooks(bundle, { profile, filedDocument: buildMicroEntityAccounts(MICRO_INPUT), filingData }, formatDate);
+    const books = await companyBooks(bundle, { profile, filedDocument: buildMicroEntityAccounts(MICRO_INPUT), filingData });
 
     const book = parseToml(books.next.texts.toml);
     expect(JSON.stringify(book.members)).toContain("Bramwell");
-    expect(books.next.differences.join(" ")).not.toContain("lists no members");
+    expect(books.next.differences.map((difference) => difference.code)).not.toContain("no-members");
   });
 });

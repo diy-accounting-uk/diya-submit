@@ -159,7 +159,7 @@ function generatePackageFromRegister(companyNumber, yearEnd, say) {
     })
     .catch(function (error) {
       if (error instanceof GenerateError) throw error;
-      if (error && error.name === "RegisterBookError") throw new GenerateError(error.message);
+      if (error && error.name === "RegisterBookError") throw new GenerateError(wordsOrCode(refusalWords, error));
       throw new GenerateError(
         textForReader(
           "spreadsheets.generate.failure-build",
@@ -221,7 +221,7 @@ function packageContents(result) {
       textForReader(
         "spreadsheets.generate.contents-accounts-unreadable",
         "No opening balance sheet. The last filed accounts could not be read: {reason}",
-        { reason: result.unreadable },
+        { reason: wordsOrCode(unreadableWords, result.unreadable) },
       ),
     );
   } else if (result.filed.status === "pdf") {
@@ -249,179 +249,6 @@ function packageContents(result) {
   return lines;
 }
 
-// "Current year" or "Prior year", as the builder starts a sentence on the filed accounts.
-function filedYearWords(label) {
-  return label === "Current year"
-    ? textForReader("spreadsheets.generate.difference-current-year", "Current year")
-    : textForReader("spreadsheets.generate.difference-prior-year", "Prior year");
-}
-
-// One officer that the book leaves out, with the reason.
-function officerLeftOutWords(text) {
-  var parts = /^(.*) \((.*?)\) (holds a role|is past the (\d+) places)/.exec(text);
-  if (!parts) return text;
-  var role = parts[2] === "no role" ? textForReader("spreadsheets.generate.difference-no-role", "no role") : parts[2];
-  return parts[4] === undefined
-    ? textForReader("spreadsheets.generate.difference-officer-role", "{name} ({role}) holds a role the book does not carry", {
-        name: parts[1],
-        role: role,
-      })
-    : textForReader("spreadsheets.generate.difference-officer-places", "{name} ({role}) is past the {count} places of the officers sheet", {
-        name: parts[1],
-        role: role,
-        count: parts[4],
-      });
-}
-
-// The builder gives each difference as an English sentence. Each entry here knows one of them by
-// its pattern, and says it for the reader with the values that the pattern takes from it.
-var DIFFERENCE_SENTENCES = [
-  {
-    pattern: /^The book leaves out (\d+) officer\(s\): (.*)\.$/,
-    say: function (count, officers) {
-      return textForReader("spreadsheets.generate.difference-officers-left-out", "The book leaves out {count} officer(s): {officers}.", {
-        count: count,
-        officers: officers.split("; ").map(officerLeftOutWords).join("; "),
-      });
-    },
-  },
-  {
-    pattern: /^The book ends (\S+), after the register's next period end (\S+)\. The periods between/,
-    say: function (end, nextEnd) {
-      return textForReader(
-        "spreadsheets.generate.difference-periods-between",
-        "The book ends {end}, after the register's next period end {nextEnd}. The periods between are not on the register, so type the opening balances.",
-        { end: end, nextEnd: nextEnd },
-      );
-    },
-  },
-  {
-    pattern: /^The register holds accounts to (\S+), but no figures/,
-    say: function (date) {
-      return textForReader(
-        "spreadsheets.generate.difference-no-figures",
-        "The register holds accounts to {date}, but no figures could be read from them. Type the opening balances from the filed accounts.",
-        { date: date },
-      );
-    },
-  },
-  {
-    pattern: /^The company has filed no accounts, so the book starts empty\.$/,
-    say: function () {
-      return textForReader("spreadsheets.generate.difference-first-period", "The company has filed no accounts, so the book starts empty.");
-    },
-  },
-  {
-    pattern:
-      /^(Current year|Prior year): the fixed asset note opens at a net book value of (\S+) and the prior-year balance sheet states fixed assets of (\S+); the opening journal posts the gap of (\S+) to/,
-    say: function (label, noteValue, balanceSheetValue, gap) {
-      return textForReader(
-        "spreadsheets.generate.difference-fixed-assets-opening",
-        "{year}: the fixed asset note opens at a net book value of {noteValue} and the prior-year balance sheet states fixed assets of {balanceSheetValue}; the opening journal posts the gap of {gap} to the profit and loss account.",
-        { year: filedYearWords(label), noteValue: noteValue, balanceSheetValue: balanceSheetValue, gap: gap },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): fixed assets fall by (\S+) more than/,
-    say: function (label, amount) {
-      return textForReader(
-        "spreadsheets.generate.difference-fixed-assets-fall",
-        "{year}: fixed assets fall by {amount} more than the charge and the disposals in the fixed asset note.",
-        { year: filedYearWords(label), amount: amount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): a depreciation charge of (\S+) falls on no asset/,
-    say: function (label, amount) {
-      return textForReader(
-        "spreadsheets.generate.difference-depreciation",
-        "{year}: a depreciation charge of {amount} falls on no asset held at the start of the year.",
-        { year: filedYearWords(label), amount: amount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): a disposal of (\S+) net book value at no proceeds/,
-    say: function (label, amount) {
-      return textForReader(
-        "spreadsheets.generate.difference-disposal",
-        "{year}: a disposal of {amount} net book value at no proceeds is not posted.",
-        { year: filedYearWords(label), amount: amount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): the file states a change in stocks of (\S+) and its balance sheets a stock movement of (\S+)\.$/,
-    say: function (label, change, movement) {
-      return textForReader(
-        "spreadsheets.generate.difference-stocks",
-        "{year}: the file states a change in stocks of {change} and its balance sheets a stock movement of {movement}.",
-        { year: filedYearWords(label), change: change, movement: movement },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): the book owes (\S+) Corporation Tax and the file (\S+)\.$/,
-    say: function (label, bookAmount, fileAmount) {
-      return textForReader(
-        "spreadsheets.generate.difference-corporation-tax-owed",
-        "{year}: the book owes {bookAmount} Corporation Tax and the file {fileAmount}.",
-        { year: filedYearWords(label), bookAmount: bookAmount, fileAmount: fileAmount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): the book's profit and loss account is (\S+) and the file's (\S+)\.$/,
-    say: function (label, bookAmount, fileAmount) {
-      return textForReader(
-        "spreadsheets.generate.difference-profit-and-loss",
-        "{year}: the book's profit and loss account is {bookAmount} and the file's {fileAmount}.",
-        { year: filedYearWords(label), bookAmount: bookAmount, fileAmount: fileAmount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): the book's profit before tax is (\S+) and the file's (\S+)\.$/,
-    say: function (label, bookAmount, fileAmount) {
-      return textForReader(
-        "spreadsheets.generate.difference-profit-before-tax",
-        "{year}: the book's profit before tax is {bookAmount} and the file's {fileAmount}.",
-        { year: filedYearWords(label), bookAmount: bookAmount, fileAmount: fileAmount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): the book works (\S+) Corporation Tax; the file states (\S+)\. The accounts filed/,
-    say: function (label, bookAmount, fileAmount) {
-      return textForReader(
-        "spreadsheets.generate.difference-corporation-tax-worked",
-        "{year}: the book works {bookAmount} Corporation Tax; the file states {fileAmount}. The accounts filed keep the file's figure.",
-        { year: filedYearWords(label), bookAmount: bookAmount, fileAmount: fileAmount },
-      );
-    },
-  },
-  {
-    pattern: /^(Current year|Prior year): the book's net assets are (\S+) and the file's (\S+)\.$/,
-    say: function (label, bookAmount, fileAmount) {
-      return textForReader(
-        "spreadsheets.generate.difference-net-assets",
-        "{year}: the book's net assets are {bookAmount} and the file's {fileAmount}.",
-        { year: filedYearWords(label), bookAmount: bookAmount, fileAmount: fileAmount },
-      );
-    },
-  },
-];
-
-function differenceWords(text) {
-  for (var i = 0; i < DIFFERENCE_SENTENCES.length; i++) {
-    var parts = DIFFERENCE_SENTENCES[i].pattern.exec(text);
-    if (parts) return DIFFERENCE_SENTENCES[i].say.apply(null, parts.slice(1));
-  }
-  return text;
-}
-
 // The builder's differences in plain words. The members' difference is said once, in the contents.
 function packageDifferences(result) {
   return result.differences
@@ -429,7 +256,7 @@ function packageDifferences(result) {
       return difference.code !== "no-members";
     })
     .map(function (difference) {
-      return differenceWords(difference.text);
+      return wordsOrCode(differenceWords, difference);
     });
 }
 

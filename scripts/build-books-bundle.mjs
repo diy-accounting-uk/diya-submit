@@ -286,7 +286,6 @@ export { mapIxbrlAccounts } from "@diy-accounting-uk/diya-gl/dist/app/lib/ixbrl-
 export { writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 export { accountName, accountNameFromSentence } from "./app/services/accountNames.js";
 export { propertyMarkRefusal } from "./app/services/propertyMarks.js";
-export { bookDifferenceText } from "./app/services/bookDifferences.js";
 export { reportOfBook } from "./app/services/bookReport.js";
 export { selfEmploymentAdjustmentsFromBook } from "./app/services/selfEmploymentAdjustments.js";
 export { selfEmploymentSourcesFromBook } from "./app/services/selfEmploymentSources.js";
