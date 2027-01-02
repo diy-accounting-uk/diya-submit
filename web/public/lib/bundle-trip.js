@@ -94,14 +94,6 @@ export function dropDraft() {
   sessionStorage.removeItem(DRAFT_KEY);
 }
 
-// The one query that the way back carries: it answers a question of the Company Tax Return and holds no detail of
-// the person or the company. The rest of an address can hold one, so it stays out.
-function carryAnswerInAddress(link, bundles) {
-  if (new URLSearchParams(window.location.search).get("sendTo") !== "hmrc") return;
-  bundles.searchParams.set("next", `${window.location.pathname}?sendTo=hmrc`);
-  link.href = bundles.href;
-}
-
 /**
  * Keeps the form when the person follows a link to the Bundles page that carries the way back.
  * @param {() => (string|null)} companyNumber - the company of the form, or null while there is nothing to keep
@@ -113,7 +105,6 @@ export function keepOnTheWayToBundles(companyNumber, heldByForm = accountsForm) 
     if (!link) return;
     const bundles = new URL(link.href, window.location.href);
     if (!/\/bundles\.html$/.test(bundles.pathname) || !bundles.searchParams.has("next")) return;
-    carryAnswerInAddress(link, bundles);
     const number = companyNumber();
     if (number) keepDraft(number, heldByForm());
   });
