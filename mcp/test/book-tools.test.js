@@ -421,9 +421,10 @@ describe("the check counts open_book and checks answer", () => {
   // lines.jsonl loaded. The landlord book is one the engine works out only with its tax year's data; it
   // holds property accounts and no trade, so the checks of a trade's categories and VAT do not run on
   // it, and its total is the engine's own. The company's total is the engine's own too: one check warns that the
-  // spreadsheet package's VAT return charges no VAT on the company's bills under the reverse charge.
+  // spreadsheet package's VAT return charges no VAT on the company's bills under the reverse charge, and one that the sale of
+  // the van does not name its asset.
   const APP_TOTALS = {
-    "precision-code-ltd-full": { pass: 1206, attention: 8 },
+    "precision-code-ltd-full": { pass: 1205, attention: 9 },
     "brickwork-pro-ltd-vat": { pass: 1126, attention: 1 },
     "brickwork-pro-se-vat": { pass: 908, attention: 0 },
     "landlord-uk-property": { pass: 668, attention: 0 },
