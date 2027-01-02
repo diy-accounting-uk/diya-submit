@@ -6737,7 +6737,7 @@ window.WELSH_TEXT = {
   "widget.get-day-pass": "Cael tocyn diwrnod",
   "widget.go-to-message": "Ewch i’r neges",
   "widget.hmrc-auth-failed": "Methodd y dilysu: {reason}",
-  "widget.hmrc-auth-redirecting": "Yn eich anfon i CThEF i fewngofnodi yn {url}...",
+  "widget.hmrc-auth-redirecting": "Yn agor tudalen mewngofnodi CThEF...",
   "widget.hmrc-auth-starting": "Yn dechrau mewngofnodi gyda CThEF...",
   "widget.hmrc-not-answered": "Nid yw CThEF wedi ateb eto.",
   "widget.hmrc-request-dropped":

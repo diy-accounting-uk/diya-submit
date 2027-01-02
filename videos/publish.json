@@ -8886,9 +8886,31 @@
         },
         {
           "scene": "view-quarter",
-          "headline": "Open it",
-          "caption": "Retrieve it from HMRC. The same sample in full: the income, then the expenses.",
-          "instruction": "Choose Retrieve period summary, then read the rental income, other income and repairs for the year to date."
+          "step": 1,
+          "headline": "Open the total",
+          "caption": "Open the total and see the figures behind it.",
+          "instruction": "Choose Go to view a period summary on the Self Assessment dashboard."
+        },
+        {
+          "scene": "view-quarter",
+          "step": 6,
+          "headline": "Retrieve it",
+          "caption": "Retrieve it from HMRC.",
+          "instruction": "Choose Retrieve period summary."
+        },
+        {
+          "scene": "view-quarter",
+          "step": 8,
+          "headline": "The sample in full",
+          "caption": "The same sample in full, with the income first.",
+          "instruction": "Read the income for the year to date."
+        },
+        {
+          "scene": "view-quarter",
+          "step": 9,
+          "headline": "The sample's expenses",
+          "caption": "Then the expenses, to the end of the list.",
+          "instruction": "Read each expense, to the end of the list."
         },
         {
           "scene": "amend-quarter",
@@ -8913,63 +8935,63 @@
         },
         {
           "scene": "amend-quarter",
-          "step": 7,
-          "headline": "Clear the sample's two boxes",
-          "caption": "Two boxes that you type hold amounts of the sample. Clear both.",
+          "step": 8,
+          "headline": "Clear the sample's amount",
+          "caption": "One box that you type still holds an amount of the sample. Clear it.",
           "instruction": "Clear any amount in the two boxes that you type and that is not your own claim."
         },
         {
           "scene": "amend-quarter",
-          "step": 11,
+          "step": 12,
           "headline": "Load the corrected book",
           "caption": "Drop the corrected book on the form.",
           "instruction": "Drop the corrected DIYA-GL book on the box that says Drop a file here."
         },
         {
           "scene": "amend-quarter",
-          "step": 13,
+          "step": 14,
           "headline": "The repair is in",
           "caption": "Repairs now hold the £85 gutter repair, £535.25 for the year so far.",
           "instruction": "Check that the figure you corrected is right for the year so far."
         },
         {
           "scene": "amend-quarter",
-          "step": 14,
+          "step": 15,
           "headline": "Check the change",
           "caption": "Press Amend period summary to check the change.",
           "instruction": "Choose Amend period summary. The check page opens."
         },
         {
           "scene": "amend-quarter",
-          "step": 17,
+          "step": 18,
           "headline": "Nothing is sent yet",
           "caption": "The check page: nothing has gone to HMRC yet.",
           "instruction": "Read the check page. HMRC gets nothing until you file from it."
         },
         {
           "scene": "amend-quarter",
-          "step": 18,
+          "step": 19,
           "headline": "The corrected figures",
           "caption": "The corrected figures, with the account behind each.",
           "instruction": "Check each corrected figure."
         },
         {
           "scene": "amend-quarter",
-          "step": 19,
+          "step": 20,
           "headline": "Confirm the change",
           "caption": "Confirm that these replace the figures you sent before.",
           "instruction": "Tick the box to confirm that the corrected figures replace the ones you sent before."
         },
         {
           "scene": "amend-quarter",
-          "step": 20,
+          "step": 21,
           "headline": "Send the correction",
           "caption": "Send the correction to HMRC.",
           "instruction": "Choose File amendment."
         },
         {
           "scene": "amend-quarter",
-          "step": 22,
+          "step": 23,
           "headline": "The sandbox accepts it",
           "caption": "HMRC's sandbox accepts the amendment.",
           "instruction": "Read the result to check that HMRC accepted the amendment."

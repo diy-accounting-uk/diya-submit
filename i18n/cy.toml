@@ -4527,10 +4527,6 @@ cy = '''Ticiwch y blwch i gadarnhau’r datganiad'''
 hash = "5cd7ce2ab882"
 cy = '''Yn dechrau mewngofnodi gyda CThEF...'''
 
-[strings."widget.hmrc-auth-redirecting"]
-hash = "178940a79760"
-cy = '''Yn eich anfon i CThEF i fewngofnodi yn {url}...'''
-
 [strings."widget.hmrc-auth-failed"]
 hash = "2b6c0c78d25e"
 cy = '''Methodd y dilysu: {reason}'''
@@ -42760,3 +42756,7 @@ cy = '''Amcangyfrif ar gyfer {year} yw hwn. Nid oes gan CThEF ddatganiad terfyno
 [strings."itsa.service-list-the-tax-calculations"]
 hash = "c3f634dcb818"
 cy = '''Methwyd â rhestru’r cyfrifiadau treth.'''
+
+[strings."widget.hmrc-auth-redirecting"]
+hash = "67fde60876bb"
+cy = '''Yn agor tudalen mewngofnodi CThEF...'''
