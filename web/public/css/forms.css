@@ -695,6 +695,15 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
   background: var(--c-paper);
 }
 
+/* Each note of several is a paragraph of its own. */
+.vat-note__part {
+  display: block;
+}
+
+.vat-note__part + .vat-note__part {
+  margin-top: var(--space-3);
+}
+
 /* Why the boxes are empty, and a question, stand clear of the notice over them. */
 .vat-boxes--empty .vat-loaded__line:not(:empty) {
   margin: var(--space-3) 0;

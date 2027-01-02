@@ -306,9 +306,9 @@ function reverseChargeOf(derived, product, other) {
   return { count: unsaid.reduce((total, { entryNumbers }) => total + entryNumbers.length, 0), vat, workbook };
 }
 
-/** What stands beside the boxes of what their records leave unsaid: entries before the period's start, and reverse charges. */
-export function recordsNoteText({ beforeStart, reverseCharge }) {
-  return [beforeStart && beforeStartText(beforeStart), reverseCharge && reverseChargeText(reverseCharge)].filter(Boolean).join(" ");
+/** What stands beside the boxes of what their records leave unsaid: reverse charges, and entries before the period's start. */
+export function recordsNotes({ beforeStart, reverseCharge }) {
+  return [reverseCharge && reverseChargeText(reverseCharge), beforeStart && beforeStartText(beforeStart)].filter(Boolean);
 }
 
 /**

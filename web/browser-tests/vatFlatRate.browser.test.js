@@ -436,6 +436,17 @@ test.describe("a reverse charge bill of a spreadsheet", () => {
       expect(await isAbove("vatPeriodNote", "vatDueSales")).toBe(true);
       expect(await isAbove("vatPeriodNote", "submitBtn")).toBe(true);
 
+      const parts = note.locator(".vat-note__part");
+      await expect(parts).toHaveCount(1);
+      await enterPeriod(page, { ...JUNE_QUARTER, periodStart: "2025-04-15" });
+      await expect(parts).toHaveCount(2, PACKAGE_READ);
+      await expect(parts.nth(0)).toContainText(words[0]);
+      await expect(parts.nth(1)).not.toContainText(words[0]);
+      const [first, second] = [await parts.nth(0).boundingBox(), await parts.nth(1).boundingBox()];
+      expect(second.y - (first.y + first.height)).toBeGreaterThan(8);
+      await enterPeriod(page, JUNE_QUARTER);
+      await expect(parts).toHaveCount(1, PACKAGE_READ);
+
       await page.reload({ waitUntil: "load" });
       await expect(note).toContainText(words[0]);
 

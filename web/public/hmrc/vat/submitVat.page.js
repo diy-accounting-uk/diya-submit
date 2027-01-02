@@ -412,8 +412,8 @@ function showPeriodNote() {
   const ofRecords = isFilled ? fillNotes : {};
   const words = [otherDatesText(), nilText()];
   Promise.all([vatStatement(), import("../../lib/vat-link-check.js"), import("../../lib/vat-fill.js")]).then(
-    ([statement, { linkCheckText }, { recordsNoteText }]) =>
-      statement.showPeriodNote([linkCheckText(check), ...words, recordsNoteText(ofRecords)].filter(Boolean).join(" ")),
+    ([statement, { linkCheckText }, { recordsNotes }]) =>
+      statement.showPeriodNote([...recordsNotes(ofRecords), linkCheckText(check), ...words].filter(Boolean)),
   );
 }
 

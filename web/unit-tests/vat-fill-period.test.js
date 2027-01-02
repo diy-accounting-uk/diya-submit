@@ -21,7 +21,7 @@ import { prepareVatReturn } from "../../mcp/lib/handoff-tools.js";
 import { reverseChargeNote } from "../../mcp/lib/vat-tools.js";
 
 vi.mock("../public/lib/book-store.js", async (importOriginal) => ({ ...(await importOriginal()), keepBook: async () => {} }));
-const { fillVat, applyVatHandoff, otherFileAnswer, recordsNoteText } = await import("../public/lib/vat-fill.js");
+const { fillVat, applyVatHandoff, otherFileAnswer, recordsNotes } = await import("../public/lib/vat-fill.js");
 
 const BOOKS = ["brickwork-pro-ltd-vat", "brickwork-pro-se-vat", "precision-code-ltd-full"];
 const OTHER_PERIODS = [
@@ -85,7 +85,7 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
     return fillVat({ bundle: answering, source: sources[name], fileName: "accounts.zip" }, formHolding(fields)).then(
       ({ message, notes }) => ({
         message,
-        note: recordsNoteText(notes),
+        note: recordsNotes(notes).join(" "),
         fields,
       }),
     );
@@ -149,7 +149,7 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
       for (const period of [QUARTER, { ...QUARTER, periodStart: "2025-05-14" }]) {
         const { note } = await fillSaying(said, { period });
         const ofConnector = reverseChargeNote({ reverseChargeUnsaid: said, ...period }, "Company");
-        expect(note.endsWith(`${ofConnector} Press “Change the source” on this page to see “Your own spreadsheet?”.`)).toBe(true);
+        expect(note.startsWith(`${ofConnector} Press “Change the source” on this page to see “Your own spreadsheet?”.`)).toBe(true);
       }
     }
   });
@@ -172,7 +172,7 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
     const other = await otherFileAnswer({ ...file, bundle: ofSecond }, OVER_THE_YEAR_END, formHolding({}));
     const answers = { ...OVER_THE_YEAR_END, other };
     const { notes } = await fillVat({ ...file, bundle: answering(first), answers }, formHolding({ ...OVER_THE_YEAR_END }));
-    for (const text of [...words, "in a spreadsheet of your own"]) expect(recordsNoteText(notes)).toContain(text);
+    for (const text of [...words, "in a spreadsheet of your own"]) expect(recordsNotes(notes).join(" ")).toContain(text);
   });
 
   test("a link's DIYA-GL book that came from a spreadsheet has the note too", async () => {
@@ -193,7 +193,7 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
     };
     const page = { ...formHolding({}), loadBundle: async () => answering(unsaid(-100, "PUR-1")) };
     const { notes } = await applyVatHandoff(handoff, page);
-    expect(recordsNoteText(notes)).toContain("open Vatreturns.xlsx and take that VAT off G9 and off G15");
+    expect(recordsNotes(notes).join(" ")).toContain("open Vatreturns.xlsx and take that VAT off G9 and off G15");
   });
 });
 
@@ -256,7 +256,7 @@ describe.each(BOOKS)("the period of a fill from %s", (name) => {
     const { fillSource, notes } = await fill(name, fields);
     expect(fillSource).toMatchObject({ periodStart, periodEnd });
     expect(fields).toMatchObject({ periodStart, periodEnd });
-    expect(recordsNoteText(notes)).toMatch(new RegExp(`\\d+ (entry|entries) dated before ${periodStart} (is|are) in no box`));
+    expect(recordsNotes(notes).join(" ")).toMatch(new RegExp(`\\d+ (entry|entries) dated before ${periodStart} (is|are) in no box`));
   });
 
   test.each(LONG_FIRST_PERIODS)("is the form's for %s, and no entry is said to be left out", async (_kind, periodStart, periodEnd) => {
@@ -264,7 +264,7 @@ describe.each(BOOKS)("the period of a fill from %s", (name) => {
     const { fillSource, notes } = await fill(name, fields);
     expect(fillSource).toMatchObject({ periodStart, periodEnd });
     expect(fields).toMatchObject({ periodStart, periodEnd });
-    expect(recordsNoteText(notes)).not.toContain("in no box");
+    expect(recordsNotes(notes).join(" ")).not.toContain("in no box");
     const { period } = await prepareVatReturn(sources[name], { periodStart, periodEnd });
     expect(period).toEqual({ periodStart, periodEnd });
   });
@@ -315,7 +315,7 @@ describe("a period a few days from a quarter", () => {
     const source = { ...whole, lines: whole.lines.filter((line) => /-1\d$/.test(line.postingDate)) };
     const page = formHolding({ periodStart: "2026-01-03", periodEnd: "2026-03-31" });
     const { notes } = await fillVat({ bundle, source, fileName: "book.zip" }, page);
-    expect(recordsNoteText(notes)).not.toContain("in no box");
+    expect(recordsNotes(notes).join(" ")).not.toContain("in no box");
   });
 
   const handedOff = (carried) => {

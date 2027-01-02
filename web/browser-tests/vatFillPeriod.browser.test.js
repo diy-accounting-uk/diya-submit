@@ -453,6 +453,7 @@ test.describe("the period the VAT boxes were filled for", () => {
       periodStart: "2026-01-03",
       periodEnd: "2026-03-31",
     });
+    await expect(page.locator("#vatPeriodNote .vat-note__part")).toHaveCount(1);
     await enterPeriod(page, JANUARY_TO_MARCH);
     await expect(page.locator("#vatPeriodNote")).toHaveText("");
   });
