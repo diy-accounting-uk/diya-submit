@@ -126,10 +126,10 @@ test.describe("records on the VAT Flat Rate Scheme", () => {
       await expectNothingFilled(page);
       await page.locator("#ownSpreadsheetSheet").selectOption("VATQtr1");
       await page.locator("#ownSpreadsheetFill").click();
-      await expect(page.locator("#vatDueSales")).toHaveValue("4,207.50");
+      await expect(page.locator("#vatDueSales")).toHaveValue("3,982.50");
       await expect(page.locator("#vatRatesNote")).toHaveText("");
       await expect(page.locator("#vatReclaimedCurrPeriod")).toHaveValue("0.00");
-      await expect(page.locator("#totalValueSalesExVAT")).toHaveValue("33,660");
+      await expect(page.locator("#totalValueSalesExVAT")).toHaveValue("33,360");
       await expect(page.locator("#vatLoadedLine")).toHaveText(`The boxes are filled from ${vatWorkbook}.`);
 
       if (await page.locator("#vatNumber").isEditable()) await page.fill("#vatNumber", "123456789");
@@ -138,10 +138,10 @@ test.describe("records on the VAT Flat Rate Scheme", () => {
       await expect(page.locator("#receiptDisplay")).toBeVisible();
       expect(sent[0]).toMatchObject({
         ...JUNE_QUARTER,
-        vatDueSales: 4207.5,
-        totalVatDue: 4207.5,
-        netVatDue: 4207.5,
-        totalValueSalesExVAT: 33660,
+        vatDueSales: 3982.5,
+        totalVatDue: 3982.5,
+        netVatDue: 3982.5,
+        totalValueSalesExVAT: 33360,
         totalAcquisitionsExVAT: 0,
         fillSource: { route: "own-spreadsheet", fileName: vatWorkbook, ...JUNE_QUARTER },
       });
@@ -152,7 +152,8 @@ test.describe("records on the VAT Flat Rate Scheme", () => {
       await openVatForm(page);
       await enterPeriod(page, JUNE_QUARTER);
       await drop(page, "package.zip", packageBytes);
-      await expect(page.locator("#vatDueSales")).toHaveValue("5,610.00", PACKAGE_READ);
+      // A spreadsheet package charges no VAT on the builder's reverse charge bill, so box 1 is the VAT of its own sales.
+      await expect(page.locator("#vatDueSales")).toHaveValue("5,310.00", PACKAGE_READ);
       await expect(page.locator("#vatLoadedLine")).toHaveText("The boxes are filled from package.zip.");
       await page.locator("#vatSchemes summary").click();
       await expect(page.locator("#vatRatesNote")).toBeVisible();

@@ -27,7 +27,7 @@ const CONTENT_TYPES = {
 
 const JANUARY_TO_MARCH = { periodStart: "2026-01-01", periodEnd: "2026-03-31" };
 const OCTOBER_TO_DECEMBER = { periodStart: "2025-10-01", periodEnd: "2025-12-31" };
-const BOX_1 = { march: "5,760.00", december: "5,550.00" };
+const BOX_1 = { march: "6,960.00", december: "7,050.00" };
 const OWN_CSV = "1200.50\n0\n1200.50\n300.25\n900.25\n6002\n1501\n0\n0\n";
 const HANDOFF = {
   kind: "vat",
@@ -157,7 +157,7 @@ test.describe("the period the VAT boxes were filled for", () => {
     await pressSubmit(page);
     await expect(page.locator("#receiptDisplay")).toBeVisible();
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ ...OCTOBER_TO_DECEMBER, vatDueSales: 5550, fillSource: OCTOBER_TO_DECEMBER });
+    expect(sent[0]).toMatchObject({ ...OCTOBER_TO_DECEMBER, vatDueSales: 7050, fillSource: OCTOBER_TO_DECEMBER });
   });
 
   test("a refused second file empties the boxes, names both files and sends nothing", async ({ page }) => {

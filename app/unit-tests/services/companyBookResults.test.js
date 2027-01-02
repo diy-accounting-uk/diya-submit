@@ -35,7 +35,7 @@ const EXAMPLES = [
   ["fixtures/diya-gl/precision-code-ltd-provisions", 31123.21, 31123, 31123.12],
   ["fixtures/diya-gl/precision-code-ltd-year-before", 31282.21, 31282, 31282.12],
   ["fixtures/diya-gl/willow-design-ltd", 6080, 6080, 6080],
-  ["mcp/test/fixtures/brickwork-pro-ltd-vat", 1514.11, 1514, 1514.11],
+  ["mcp/test/fixtures/brickwork-pro-ltd-vat", 1445.71, 1446, 1445.71],
   ["mcp/test/fixtures/precision-code-ltd-full", 31774.99, 31775, 31774.9],
 ];
 

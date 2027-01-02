@@ -30,12 +30,12 @@ const SEALED = `${SITE}/api/v1/book-links/v1.a.b.c`;
 const EXPIRES_AT = "2026-12-24T10:15:00.000Z";
 const PERIOD = { periodEnd: "2025-06-30" };
 const OVER_THE_YEAR_END = { periodEnd: "2026-04-30" };
-const BOXES = "5610.00,0.00,5610.00,3789.00,1821.00,28050.00,18945.00,0.00,0.00";
+const BOXES = "7110.00,0.00,7110.00,3429.00,3681.00,28050.00,19305.00,0.00,0.00";
 
 // A first VAT period opens on the day of registration, inside the quarter or in a month before it.
 const OTHER_PERIODS = [
-  ["shorter", { periodStart: "2025-05-06", periodEnd: "2025-06-30" }, "3660.00,0.00,3660.00,2538.00,1122.00,18300.00,12690.00,0.00,0.00"],
-  ["longer", { periodStart: "2025-04-20", periodEnd: "2025-07-31" }, "5985.00,0.00,5985.00,3354.00,2631.00,29925.00,16770.00,0.00,0.00"],
+  ["shorter", { periodStart: "2025-05-06", periodEnd: "2025-06-30" }, "5160.00,0.00,5160.00,2538.00,2622.00,18300.00,12690.00,0.00,0.00"],
+  ["longer", { periodStart: "2025-04-20", periodEnd: "2025-07-31" }, "7485.00,0.00,7485.00,3354.00,4131.00,29925.00,16770.00,0.00,0.00"],
 ];
 
 const credentials = { accessToken: async () => "bearer", idToken: async () => null };
@@ -79,6 +79,8 @@ async function saveVersion(change = (book) => book) {
   await saveBook(saving, { cloud: true, bookId: BOOK_ID });
 }
 
+// Box 1 also holds the VAT of a bill under the reverse charge, which the doubled sales do not change.
+const VAT_ON_SALES_OF_THE_QUARTER = 5310;
 const doubleTheSales = (session) => {
   session.lines = session.lines.map((line) => (line.sourceJournalID === "sales" ? { ...line, amount: line.amount * 2 } : line));
 };
@@ -161,8 +163,8 @@ describe("prepare_vat_return on the hosted connector", () => {
 
       const answer = await prepare(session);
 
-      expect(answer.figures.vatDueSales).toBe(before.figures.vatDueSales * 2);
-      expect(answer.link).toMatch(/&boxes=11220\.00,0\.00,11220\.00,3789\.00,7431\.00,56100\.00,18945\.00,0\.00,0\.00$/);
+      expect(answer.figures.vatDueSales).toBe(before.figures.vatDueSales + VAT_ON_SALES_OF_THE_QUARTER);
+      expect(answer.link).toMatch(/&boxes=12420\.00,0\.00,12420\.00,3429\.00,8991\.00,56100\.00,19305\.00,0\.00,0\.00$/);
       expect(answer.instruction).toMatch(
         /^The DIYA-GL book changed in your account since it was opened\. These figures are from the version saved now\. Open this link/,
       );
@@ -233,7 +235,7 @@ describe("prepare_vat_return on the hosted connector", () => {
       expect(Object.keys(answer._meta)).toEqual([FILING_LINK_META]);
       const link = answer._meta[FILING_LINK_META];
       expect(link).toMatch(
-        /^https:\/\/ci\.diya-gl\.co\.uk\/ltd\.html\?view=file-vat&to=2025-06-30&utm_source=claude&utm_medium=mcp#boxes=5610\.00,0\.00,5610\.00,3789\.00,1821\.00,28050\.00,18945\.00,0\.00,0\.00&book=[\w-]+$/,
+        /^https:\/\/ci\.diya-gl\.co\.uk\/ltd\.html\?view=file-vat&to=2025-06-30&utm_source=claude&utm_medium=mcp#boxes=7110\.00,0\.00,7110\.00,3429\.00,3681\.00,28050\.00,19305\.00,0\.00,0\.00&book=[\w-]+$/,
       );
     });
 
@@ -259,7 +261,7 @@ describe("prepare_vat_return on the hosted connector", () => {
       const reclaim = LINES_JSONL.trimEnd()
         .split("\n")
         .map((line) => JSON.parse(line))
-        .map((line) => (line.sourceJournalID === "purchases" ? { ...line, amount: line.amount * 2 } : line));
+        .map((line) => (line.sourceJournalID === "purchases" ? { ...line, amount: line.amount * 4 } : line));
       const linesJsonl = reclaim.map((line) => JSON.stringify(line)).join("\n");
       const answer = await prepare(newSession(), { ...attached, linesJsonl });
       const { vatDueSales, vatReclaimedCurrPeriod } = answer.figures;

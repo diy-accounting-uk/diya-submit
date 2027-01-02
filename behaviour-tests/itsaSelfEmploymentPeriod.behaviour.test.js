@@ -567,7 +567,7 @@ test("Click through: File an ITSA Quarterly Update filled from a dropped book", 
   await expect(page.locator("#turnover")).toHaveValue("55,950.00");
   await expect(page.locator("#otherIncome")).toHaveValue("");
   await expect(page.locator("#costOfGoods")).toHaveValue("12,450.00");
-  await expect(page.locator("#otherExpenses")).toHaveValue("1,800.00");
+  await expect(page.locator("#otherExpenses")).toHaveValue("2,160.00");
 
   await submitItsaSelfEmploymentPeriodForm(page, screenshotPath);
   await completeHmrcReauthIfPresented(page, testUsername, testPassword, screenshotPath);

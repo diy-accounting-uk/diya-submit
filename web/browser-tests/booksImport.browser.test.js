@@ -247,11 +247,11 @@ test.describe("books import on the VAT return page", () => {
     await expect(page.locator("#booksImportStatus")).toContainText(
       "Filled the nine boxes from brickwork.diya-gl.zip for the period 1 January 2026 to 31 March 2026.",
     );
-    await expect(page.locator("#vatDueSales")).toHaveValue("5,760.00");
+    await expect(page.locator("#vatDueSales")).toHaveValue("6,960.00");
     await expect(page.locator("#vatDueAcquisitions")).toHaveValue("0.00");
-    await expect(page.locator("#totalVatDue")).toHaveValue("5,760.00");
+    await expect(page.locator("#totalVatDue")).toHaveValue("6,960.00");
     await expect(page.locator("#vatReclaimedCurrPeriod")).toHaveValue("2,679.00");
-    await expect(page.locator("#netVatDue")).toHaveValue("3,081.00");
+    await expect(page.locator("#netVatDue")).toHaveValue("4,281.00");
     await expect(page.locator("#totalValueSalesExVAT")).toHaveValue("28,800");
     await expect(page.locator("#totalValuePurchasesExVAT")).toHaveValue("13,395");
     await expect(page.locator("#totalValueGoodsSuppliedExVAT")).toHaveValue("0");
@@ -277,9 +277,9 @@ test.describe("books import on the VAT return page", () => {
       "Filled the nine boxes from brickwork-v3.diya-gl.zip for the period 1 January 2026 to 31 March 2026.",
       { timeout: 60_000 },
     );
-    await expect(page.locator("#vatDueSales")).toHaveValue("5,760.00");
+    await expect(page.locator("#vatDueSales")).toHaveValue("6,960.00");
     await expect(page.locator("#vatReclaimedCurrPeriod")).toHaveValue("2,679.00");
-    await expect(page.locator("#netVatDue")).toHaveValue("3,081.00");
+    await expect(page.locator("#netVatDue")).toHaveValue("4,281.00");
     await expect(page.locator("#totalValueSalesExVAT")).toHaveValue("28,800");
     await expect(page.locator("#totalValuePurchasesExVAT")).toHaveValue("13,395");
   });
@@ -454,7 +454,7 @@ test.describe("books import on the ITSA quarterly update page", () => {
     await expect(page.locator("#turnover")).toHaveValue("28,050.00");
     await expect(page.locator("#otherIncome")).toHaveValue("");
     await expect(page.locator("#costOfGoods")).toHaveValue("6,825.00");
-    await expect(page.locator("#otherExpenses")).toHaveValue("1,800.00");
+    await expect(page.locator("#otherExpenses")).toHaveValue("2,160.00");
     await expect(page.locator("#periodStartDate")).toHaveValue("2025-04-06");
   });
 
@@ -493,7 +493,7 @@ test.describe("books import on the ITSA quarterly update page", () => {
     const itemised = await page.evaluate(() =>
       readPeriodData(Object.fromEntries([...document.querySelectorAll("input")].map((i) => [i.id, i.value]))),
     );
-    expect(itemised.periodExpenses).toMatchObject({ costOfGoods: 6825, adminCosts: 360, depreciation: 300, otherExpenses: 1800 });
+    expect(itemised.periodExpenses).toMatchObject({ costOfGoods: 6825, adminCosts: 360, depreciation: 300, otherExpenses: 2160 });
     expect(itemised.periodExpenses).not.toHaveProperty("consolidatedExpenses");
     expect(itemised.periodDisallowableExpenses).toEqual({ depreciationDisallowable: 300 });
 
@@ -1028,7 +1028,7 @@ test.describe("books import from Google Drive", () => {
     await expect(page.locator("#booksImportStatus")).toContainText(
       "Filled the nine boxes from brickwork.diya-gl.zip for the period 1 January 2026 to 31 March 2026.",
     );
-    await expect(page.locator("#vatDueSales")).toHaveValue("5,760.00");
+    await expect(page.locator("#vatDueSales")).toHaveValue("6,960.00");
     expect(downloads).toEqual([
       { url: "https://www.googleapis.com/drive/v3/files/picked-1?alt=media", authorization: "Bearer fake-drive-token" },
     ]);

@@ -69,18 +69,18 @@ describe("the DIYA-GL books the videos drop", () => {
       const linesOf = (account) => lines.filter(({ accountMainID }) => accountMainID === account);
 
       test("has sub-contractors' bills under the reverse charge, with a deduction of a fifth of each bill", () => {
-        const bills = linesOf("subcontractors").map(({ amount, taxCode, taxRate, ...line }) => [
-          amount,
-          taxCode,
-          taxRate,
-          line["diya-gl:cisDeduction"],
-        ]);
+        const bills = linesOf("subcontractors").map((line) => [line.amount, line.taxCode, line["diya-gl:cisDeduction"]]);
         expect(bills).toEqual([
-          [9000, "RC", 0.2, 1800],
-          [7500, "RC", 0.2, 1500],
-          [7500, "RC", 0.2, 1500],
-          [6000, "RC", 0.2, 1200],
+          [9000, "RC", 1800],
+          [7500, "RC", 1500],
+          [7500, "RC", 1500],
+          [6000, "RC", 1200],
         ]);
+      });
+
+      test("has its own sub-contract sale under the reverse charge, with a deduction of a fifth of it", () => {
+        const sales = linesOf("sales-product-a").filter((line) => line["diya-gl:cisDeduction"] !== undefined);
+        expect(sales.map((line) => [line.amount, line.taxCode, line["diya-gl:cisDeduction"]])).toEqual([[1500, "RC", 300]]);
       });
 
       test("pays each month's bills with no VAT for the sub-contractor", () => {
@@ -91,6 +91,20 @@ describe("the DIYA-GL books the videos drop", () => {
       test("has exempt insurance, whose whole premium is the cost", () => {
         expect(linesOf("insurance").map(({ amount, taxCode, taxRate }) => [amount, taxCode, taxRate])).toEqual([[2160, "E", 0]]);
       });
+    },
+  );
+
+  // The corrected book has a bill that was left out when the quarter's VAT was paid.
+  test.each(Object.keys(written).filter((bookName) => /^(brickwork-pro|hill-street)/.test(bookName) && !bookName.endsWith("-corrected")))(
+    "%s pays HMRC box 5 of each quarter",
+    async (bookName) => {
+      const { book, lines } = JSON.parse(written[bookName]);
+      const firstYear = Number(book.documentInfo.periodCoveredStart.slice(0, 4));
+      const boxFive = async (monthAndDay) => (await deriveVatReturn(book, lines, { periodEnd: `${firstYear}-${monthAndDay}` })).boxes.box5;
+      const paid = ["BNK-RV-002", "BNK-RV-003", "BNK-RV-004"].map(
+        (reference) => lines.find(({ documentReference }) => documentReference === reference).amount,
+      );
+      expect(paid).toEqual([await boxFive("06-30"), await boxFive("09-30"), await boxFive("12-31")]);
     },
   );
 

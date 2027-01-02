@@ -24,42 +24,15 @@ const BUILDER_FIXTURE = "brickwork-pro-se-vat";
 // The same business a year on, for a video that files the period HMRC holds open now.
 const LATER_YEAR_BOOKS = [{ fixtureName: BUILDER_FIXTURE, years: 1, bookName: "brickwork-pro-se-vat-2026-27" }];
 const FIXED_ASSET_PURCHASES = accountOfLongCode("se", "fixed-asset-purchases");
-// The van is paid for with the bills of October in the fixture, and with those of May here.
-const VAN = { bought: "04-08", payment: "BNK-CR-002", paymentInFixture: "BNK-CR-007" };
-
-// The fixture's builder is registered for VAT and the Construction Industry Scheme and supplies the work on. A bill of its
-// sub-contractor is then under the VAT domestic reverse charge: it charges no VAT, and the builder accounts for that VAT.
-const SUBCONTRACTORS = accountOfLongCode("se", "subcontractors");
-const INSURANCE = accountOfLongCode("se", "insurance");
-// Each sub-contractor's bill in the fixture, and the bank payment that settles it with the month's other bills.
-const SUBCONTRACTOR_PAYMENTS = {
-  "CIS-001": "BNK-CR-003",
-  "CIS-002": "BNK-CR-006",
-  "CIS-003": "BNK-CR-009",
-  "CIS-004": "BNK-CR-012",
+// The van is paid for with the bills of October in the fixture, and with those of May here. Its VAT is reclaimed in the
+// quarter that it is bought in, so the VAT payment of each quarter moves with it.
+const VAN = {
+  bought: "04-08",
+  payment: "BNK-CR-002",
+  paymentInFixture: "BNK-CR-007",
+  vatPayment: "BNK-RV-002",
+  vatPaymentInFixture: "BNK-RV-003",
 };
-
-/** The builder's fixture with no VAT charged on its sub-contractors' bills or on its insurance, which is exempt. */
-function withVatAsCharged({ book, lines }) {
-  const isSubcontractorBill = ({ accountMainID }) => accountMainID === SUBCONTRACTORS;
-  const isInsurance = ({ accountMainID }) => accountMainID === INSURANCE;
-  const vatOf = ({ entryNumber, amount, taxCode, taxRate }) => {
-    if (taxCode !== "S") throw new Error(`${entryNumber} of the fixture has the tax code ${taxCode}, and its correction is for S`);
-    return amount - amount / (1 + taxRate);
-  };
-  const vatNotPaid = new Map(
-    lines.filter(isSubcontractorBill).map((bill) => [SUBCONTRACTOR_PAYMENTS[bill.documentReference], vatOf(bill)]),
-  );
-  const corrected = (line) => {
-    if (isSubcontractorBill(line)) return { ...line, amount: line.amount - vatOf(line), taxCode: "RC" };
-    if (isInsurance(line)) {
-      vatOf(line);
-      return { ...line, taxCode: "E", taxRate: 0 };
-    }
-    return vatNotPaid.has(line.documentReference) ? { ...line, amount: line.amount - vatNotPaid.get(line.documentReference) } : line;
-  };
-  return { book, lines: lines.map(corrected) };
-}
 
 const dayOf = (value) => (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
 
@@ -75,11 +48,14 @@ function incomeTaxBook(years, load) {
   const firstDay = `${startYear}-04-06`;
   const vanBought = `${startYear}-${VAN.bought}`;
   const van = lines.find(({ accountMainID }) => accountMainID === FIXED_ASSET_PURCHASES);
-  const amountPaid = ({ documentReference, amount }) => {
-    if (documentReference === VAN.payment) return amount + van.amount;
-    if (documentReference === VAN.paymentInFixture) return amount - van.amount;
-    return amount;
+  const vanVat = van.amount - van.amount / (1 + van.taxRate);
+  const changeOfPayment = {
+    [VAN.payment]: van.amount,
+    [VAN.paymentInFixture]: -van.amount,
+    [VAN.vatPayment]: -vanVat,
+    [VAN.vatPaymentInFixture]: vanVat,
   };
+  const amountPaid = ({ documentReference, amount }) => amount + (changeOfPayment[documentReference] ?? 0);
   const dayInTheYear = (line) => {
     if (line === van) return vanBought;
     return dayOf(line.postingDate) < firstDay ? firstDay : line.postingDate;
@@ -237,16 +213,15 @@ function foreignPropertyBook() {
 /** The text of each book file, by the name it has in videos/books/. */
 export function videoBooks() {
   const load = (fixtureName) => loadDiyaGlData(path.join(fixturesDirectory, fixtureName));
-  const loadBuilder = (fixtureName) => withVatAsCharged(load(fixtureName));
   const books = [
-    { bookName: "brickwork-pro-ltd-vat", data: loadBuilder("brickwork-pro-ltd-vat") },
-    { bookName: BUILDER_FIXTURE, data: incomeTaxBook(0, loadBuilder) },
+    { bookName: "brickwork-pro-ltd-vat", data: load("brickwork-pro-ltd-vat") },
+    { bookName: BUILDER_FIXTURE, data: incomeTaxBook(0, load) },
     ...LATER_YEAR_BOOKS.map(({ fixtureName, years, bookName }) => ({
       bookName,
-      data: shiftBookYears(loadBuilder(fixtureName), years),
+      data: shiftBookYears(load(fixtureName), years),
     })),
-    hmrcListedBusinessBook(loadBuilder),
-    ...builderBooks(loadBuilder),
+    hmrcListedBusinessBook(load),
+    ...builderBooks(load),
     ...landlordBooks(load),
     foreignPropertyBook(),
   ];

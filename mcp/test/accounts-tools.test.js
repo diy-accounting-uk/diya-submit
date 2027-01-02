@@ -241,7 +241,7 @@ describe("derive_company_tax_return", () => {
     expect(answer.packageVersion).toMatch(/^\d+\.\d+\.\d+/);
     expect(answer.period).toEqual({ periodStart: "2025-04-01", periodEnd: "2026-03-31" });
     expect(answer.figures.depreciation).toBe(1200);
-    expect(answer.figures.workingSheet.tradingProfit).toBe(7969);
+    expect(answer.figures.workingSheet.tradingProfit).toBe(7609);
     expect(answer.figures.profitAndLoss.current).toBeDefined();
     expect(answer.workbookDifferences).toEqual([]);
   });

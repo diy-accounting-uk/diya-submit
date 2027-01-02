@@ -177,7 +177,7 @@ function bookWithVersion(formatVersion) {
         '[accounts.sales."4000"]\n',
         '[accounts.sales."4000"]\n"diya-gl:accountClass" = "income"\n"diya-gl:summaryConcept" = "TurnoverRevenue"\n"diya-gl:labels" = { cy = "Gwerthiant" }\n',
       ) +
-    '\n[["diya-gl:filings"]]\nkind = "vat"\nperiodStart = 2025-04-01\nperiodEnd = 2025-06-30\nfiledDate = 2025-08-01\nreference = "123456789012"\nfigures = { box1 = 5610, box5 = 1821 }\n'
+    '\n[["diya-gl:filings"]]\nkind = "vat"\nperiodStart = 2025-04-01\nperiodEnd = 2025-06-30\nfiledDate = 2025-08-01\nreference = "123456789012"\nfigures = { box1 = 7110, box5 = 3681 }\n'
   );
 }
 
@@ -200,7 +200,7 @@ describe("books-bundle.js with a v3 book", () => {
     const [filing] = source.book["diya-gl:filings"];
     expect(filing.kind).toBe("vat");
     expect(filing.reference).toBe("123456789012");
-    expect({ ...filing.figures }).toEqual({ box1: 5610, box5: 1821 });
+    expect({ ...filing.figures }).toEqual({ box1: 7110, box5: 3681 });
     expect(source.lines).toHaveLength(171);
   });
 
@@ -210,7 +210,7 @@ describe("books-bundle.js with a v3 book", () => {
     const v3 = await zippedBook(bookWithVersion("diya-gl/3"));
     const v2 = await zippedBook(fs.readFileSync(path.join(BRICKWORK_DIRECTORY, "book.toml"), "utf8"));
     const derived = await deriveVatReturn(v3.book, v3.lines, period);
-    expect(derived.boxes).toEqual(expect.objectContaining({ box1: 5610, box4: 3789, box5: 1821 }));
+    expect(derived.boxes).toEqual(expect.objectContaining({ box1: 7110, box4: 3429, box5: 3681 }));
     expect(derived).toEqual(await deriveVatReturn(v2.book, v2.lines, period));
   });
 

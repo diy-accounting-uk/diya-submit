@@ -26,8 +26,11 @@ const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), "fixtures");
 const PERIOD = { periodEnd: "2025-06-30" };
 const NO_PERCENTAGE =
   /The book declares BrickWork Pro Ltd on the VAT Flat Rate Scheme but states no flat rate percentage \(.+\), so its VAT return cannot be worked out/;
-// The fixture's sales of the quarter are 33,660 with VAT.
-const AT_12_5_PERCENT = { box1: 4207.5, box4: 0, box5: 4207.5, box6: 33660, box7: 0 };
+// The fixture's sales of the quarter are 31,860 with VAT, and 1,500 under the reverse charge, which the flat rate leaves
+// out. The VAT on its sub-contractor's bill of 9,000 is outside the scheme, in boxes 1 and 4.
+const AT_12_5_PERCENT = { box1: 5782.5, box4: 1800, box5: 3982.5, box6: 33360, box7: 9000 };
+// A spreadsheet package has no reverse charge: the sale and the bill are in none of its boxes.
+const PACKAGE_AT_12_5_PERCENT = { box1: 3982.5, box4: 0, box5: 3982.5, box6: 31860, box7: 0 };
 
 let scratch;
 beforeEach(() => {
@@ -64,12 +67,14 @@ describe("records on the VAT Flat Rate Scheme", () => {
     const entityInformation = { ...session.book.entityInformation, "diya-gl:vatFlatRateScheme": true, "diya-gl:vatFlatRatePercent": 9.5 };
     session.book = { ...session.book, entityInformation };
     const derived = await deriveVatReturn(session, PERIOD);
-    const turnover = session.lines
-      .filter(
-        ({ sourceJournalID, postingDate }) => sourceJournalID === "sales" && postingDate >= "2025-04-01" && postingDate <= "2025-06-30",
-      )
-      .reduce((total, { amount }) => total + amount, 0);
-    expect(derived.boxes.box1).toBe(Math.round(turnover * 9.5) / 100);
+    const inQuarter = session.lines.filter(({ postingDate }) => postingDate >= "2025-04-01" && postingDate <= "2025-06-30");
+    const totalOf = (journal, isReverseCharge) =>
+      inQuarter
+        .filter(({ sourceJournalID, taxCode }) => sourceJournalID === journal && (taxCode === "RC") === isReverseCharge)
+        .reduce((total, { amount }) => total + amount, 0);
+    const reverseChargeVat = totalOf("purchases", true) * 0.2;
+    expect(reverseChargeVat).toBeCloseTo(1800, 2);
+    expect(derived.boxes.box1).toBeCloseTo(Math.round(totalOf("sales", false) * 9.5) / 100 + reverseChargeVat, 2);
     expect(derived.ratesNote).toMatch(/^These boxes follow the VAT Flat Rate Scheme, at the percentage in your DIYA-GL book\./);
     expect(derived.ratesNote).not.toContain("do not send");
   });
@@ -90,7 +95,7 @@ describe("records on the VAT Flat Rate Scheme", () => {
     const session = createSession();
     await openBook(session, { path });
     expect(declaresFlatRateScheme(session.book)).toBe(true);
-    expect((await deriveVatReturn(session, PERIOD)).boxes).toMatchObject(AT_12_5_PERCENT);
+    expect((await deriveVatReturn(session, PERIOD)).boxes).toMatchObject(PACKAGE_AT_12_5_PERCENT);
   });
 
   it("are refused when the call gives a package whose rate is no number", async () => {
@@ -107,7 +112,7 @@ describe("records on the VAT Flat Rate Scheme", () => {
     const session = createSession();
     await openBook(session, { path });
     expect(declaresFlatRateScheme(session.book)).toBe(false);
-    expect((await deriveVatReturn(session, PERIOD)).boxes.box1).toBe(5610);
+    expect((await deriveVatReturn(session, PERIOD)).boxes.box1).toBe(5310);
     const { book } = await readAttachedRecords({ base64: bytes.toString("base64") });
     expect(declaresFlatRateScheme(book)).toBe(false);
   });
