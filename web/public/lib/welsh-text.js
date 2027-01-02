@@ -6588,7 +6588,7 @@ window.WELSH_TEXT = {
   "vat.fill-source-unnamed-book": "O’ch llyfr DIYA-GL",
   "vat.first-lines": "Dyma’r {shown} cyntaf o {count}.",
   "vat.flat-rate-any-tab":
-    "Mae’r naw blwch yn y gweithlyfr TAW yr ydych yn ei gadw, {workbook}. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.",
+    "Mae’r naw blwch yn y gweithlyfr TAW yr ydych yn ei gadw, {workbook}. Ar y dudalen hon, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.",
   "vat.flat-rate-cannot":
     "Mae’r cofnodion hyn yn defnyddio Cynllun Cyfradd Unffurf TAW, ac ni all Submit gyfrifo’r Ffurflen honno ohonynt eto. Ni lenwyd dim.",
   "vat.flat-rate-changed":
@@ -6602,7 +6602,7 @@ window.WELSH_TEXT = {
   "vat.flat-rate-package":
     "Mae’r cofnodion hyn yn defnyddio Cynllun Cyfradd Unffurf TAW, ac ni all Submit ysgrifennu eu pecyn taenlenni eto. Defnyddiwch y gweithlyfr yr ydych yn ei gadw. Gellir cadw’r cofnodion o hyd fel zip DIYA-GL neu fel JSON.",
   "vat.flat-rate-tab":
-    "Mae’r naw blwch yn eich gweithlyfr TAW {workbook}. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch y ddalen {sheet}, a G9 fel y gell sy’n dal blwch 1.",
+    "Mae’r naw blwch yn eich gweithlyfr TAW {workbook}. Ar y dudalen hon, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch y ddalen {sheet}, a G9 fel y gell sy’n dal blwch 1.",
   "vat.left-out-bank-vat":
     "mae’n nodi TAW ar linell banc, a dim ond gwerthiannau a phryniannau y mae’r blychau’n eu cymryd. Rhowch y gost fel pryniant, neu’r incwm fel gwerthiant, gyda’r TAW honno.",
   "vat.left-out-heading": "Mae {count} llinell o’ch cofnodion heb fod mewn unrhyw flwch",
@@ -6681,7 +6681,7 @@ window.WELSH_TEXT = {
   "vat.record-vat-due": "TAW sy’n ddyledus",
   "vat.record-vrn": "Rhif cofrestru TAW {vrn}",
   "vat.reverse-charge-add":
-    "I’w cywiro, agorwch {workbook} ac ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
+    "I’w cywiro, agorwch {workbook}, ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5, a chadwch y ffeil. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
   "vat.reverse-charge-high-many":
     "Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.",
   "vat.reverse-charge-high-one":
@@ -6691,10 +6691,9 @@ window.WELSH_TEXT = {
   "vat.reverse-charge-low-one":
     "Nid oes TAW ar 1 bil isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r bil yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.",
   "vat.reverse-charge-own-boxes":
-    "I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro, a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW.",
+    "I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”.",
   "vat.reverse-charge-take-off":
-    "I’w cywiro, agorwch {workbook} a thynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
-  "vat.reverse-charge-where": "Pwyswch “Newid y ffynhonnell” ar y dudalen hon i weld “Eich taenlen eich hun?”.",
+    "I’w cywiro, agorwch {workbook}, tynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5, a chadwch y ffeil. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
   "vat.second-file-counts-twice":
     "Mae cofnodion ar gyfer yr un dyddiau yn y ddwy ffeil, felly gallai gwerthiant gael ei gyfrif ddwywaith. Rhowch gofnodion y cyfnod hwn mewn un llyfr DIYA-GL a llwythwch hwnnw.",
   "vat.second-file-other-number":

@@ -122,14 +122,14 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
     ],
   ])("%s: the boxes fill, and the note beside them has the VAT, its side and the correction", async (_name, said, ...words) => {
     const { message, note, fields } = await fillSaying(said);
-    for (const text of [...words, "box 5 is right", "open Vatreturns.xlsx and"]) expect(note).toContain(text);
+    for (const text of [...words, "box 5 is right", "open Vatreturns.xlsx, "]) expect(note).toContain(text);
     expect(message).not.toContain("reverse charge");
     expect(fields.vatDueSales).not.toBe("");
   });
 
   test("a Self Employed return names its own VAT workbook", async () => {
     const { note } = await fillSaying(unsaid(1800, "PUR-1"), { name: "brickwork-pro-se-vat" });
-    expect(note).toContain("open Vat.xlsx and add that VAT");
+    expect(note).toContain("open Vat.xlsx, add that VAT");
   });
 
   test("a period that is no whole quarter has no sheet there, so its boxes go in a spreadsheet of the person's own", async () => {
@@ -144,12 +144,14 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
     expect((await fillSaying(undefined)).note).toBe("");
   });
 
-  test("the form's note is the connector's, word for word, and then says where the card is", async () => {
+  test("the form's note says of the boxes what the connector says, and gives the steps of this page in their order", async () => {
     for (const said of [unsaid(1800, "A"), unsaid(3600, "A", "B"), unsaid(-100, "A"), unsaid(-250.5, "A", "B")]) {
       for (const period of [QUARTER, { ...QUARTER, periodStart: "2025-05-14" }]) {
         const { note } = await fillSaying(said, { period });
-        const ofConnector = reverseChargeNote({ reverseChargeUnsaid: said, ...period }, "Company");
-        expect(note.startsWith(`${ofConnector} Press “Change the source” on this page to see “Your own spreadsheet?”.`)).toBe(true);
+        const [ofBoxes, steps] = note.split(" To correct them, ");
+        expect(ofBoxes).toBe(reverseChargeNote({ reverseChargeUnsaid: said, ...period }, "Company").split(" To correct them, ")[0]);
+        expect(steps).toContain("Press “Change the source” on this page, and load it under “Your own spreadsheet?”.");
+        expect(steps).not.toContain("on the VAT form");
       }
     }
   });
@@ -193,7 +195,7 @@ describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no
     };
     const page = { ...formHolding({}), loadBundle: async () => answering(unsaid(-100, "PUR-1")) };
     const { notes } = await applyVatHandoff(handoff, page);
-    expect(recordsNotes(notes).join(" ")).toContain("open Vatreturns.xlsx and take that VAT off G9 and off G15");
+    expect(recordsNotes(notes).join(" ")).toContain("open Vatreturns.xlsx, take that VAT off G9 and off G15");
   });
 });
 

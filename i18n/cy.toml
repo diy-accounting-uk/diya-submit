@@ -4083,14 +4083,6 @@ cy = '''Eich taenlen eich hun? Dewiswch y gell sy’n dal blwch 1.'''
 hash = "edc9129f1474"
 cy = '''Mae’r cofnodion hyn yn defnyddio Cynllun Cyfradd Unffurf TAW, ac ni all Submit gyfrifo’r Ffurflen honno ohonynt eto. Ni lenwyd dim.'''
 
-[strings."vat.flat-rate-tab"]
-hash = "d5062c2abbae"
-cy = '''Mae’r naw blwch yn eich gweithlyfr TAW {workbook}. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch y ddalen {sheet}, a G9 fel y gell sy’n dal blwch 1.'''
-
-[strings."vat.flat-rate-any-tab"]
-hash = "a3498f60a66e"
-cy = '''Mae’r naw blwch yn y gweithlyfr TAW yr ydych yn ei gadw, {workbook}. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.'''
-
 [strings."vat.flat-rate-note"]
 hash = "2bec1bcf1ffc"
 cy = '''Mae’r blychau hyn wedi’u cyfrifo ar gyfraddau safonol, gostyngol a sero TAW. Os yw’ch busnes ar Gynllun Cyfradd Unffurf TAW, peidiwch â’u hanfon: mae’r naw blwch yn eich gweithlyfr TAW. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch Vat.xlsx, neu Vatreturns.xlsx ar gyfer cwmni. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.'''
@@ -43549,25 +43541,9 @@ cy = '''Nid oes TAW ar 1 nodyn credyd isgontractwr, ac nid oes lle mewn taenlen 
 hash = "1995902a7e91"
 cy = '''Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.'''
 
-[strings."vat.reverse-charge-add"]
-hash = "fce71661dafc"
-cy = '''I’w cywiro, agorwch {workbook} ac ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.'''
-
-[strings."vat.reverse-charge-take-off"]
-hash = "150fe6940af1"
-cy = '''I’w cywiro, agorwch {workbook} a thynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.'''
-
-[strings."vat.reverse-charge-own-boxes"]
-hash = "6a894d7ed64a"
-cy = '''I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro, a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW.'''
-
 [strings."workbook.final-trading-date"]
 hash = "85c4d66a23bf"
 cy = '''Mae gan eich taenlen ddyddiad masnachu olaf, ac nid ydym yn ei ddefnyddio. Nid oes dim i’w gywiro yn y daenlen. Mae lwfansau cyfalaf yn cael eu cyfrifo mewn ffordd arall ar gyfer y flwyddyn y daw masnach i ben ynddi, felly gwiriwch unrhyw rai rydych yn eu hawlio:'''
-
-[strings."vat.reverse-charge-where"]
-hash = "187191f7efb9"
-cy = '''Pwyswch “Newid y ffynhonnell” ar y dudalen hon i weld “Eich taenlen eich hun?”.'''
 
 [strings."workbook.copy-none-usable"]
 hash = "3e9d205b7dc2"
@@ -43588,3 +43564,23 @@ cy = '''Rhowch gynnig arall arni'''
 [strings."bundles.each-income-tax-submission-uses-one-fb32e7"]
 hash = "fb32e7a5664a"
 cy = '''Mae pob cyflwyniad Treth Incwm yn defnyddio un credyd hefyd.'''
+
+[strings."vat.reverse-charge-own-boxes"]
+hash = "0a04cad4d27e"
+cy = '''I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”.'''
+
+[strings."vat.reverse-charge-take-off"]
+hash = "1be1ceeffddf"
+cy = '''I’w cywiro, agorwch {workbook}, tynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5, a chadwch y ffeil. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.'''
+
+[strings."vat.reverse-charge-add"]
+hash = "c79b498aa14f"
+cy = '''I’w cywiro, agorwch {workbook}, ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5, a chadwch y ffeil. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.'''
+
+[strings."vat.flat-rate-tab"]
+hash = "66b3ebe5b7f7"
+cy = '''Mae’r naw blwch yn eich gweithlyfr TAW {workbook}. Ar y dudalen hon, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch y ddalen {sheet}, a G9 fel y gell sy’n dal blwch 1.'''
+
+[strings."vat.flat-rate-any-tab"]
+hash = "d540085f3596"
+cy = '''Mae’r naw blwch yn y gweithlyfr TAW yr ydych yn ei gadw, {workbook}. Ar y dudalen hon, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.'''

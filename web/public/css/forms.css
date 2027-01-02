@@ -684,8 +684,10 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
 }
 
 /* A note is a live region, so it stays in the page while it is empty and then takes no room. */
+/* The name of a file is one long word. */
 .vat-note {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .vat-note:not(:empty) {

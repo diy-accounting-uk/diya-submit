@@ -100,7 +100,7 @@ test.describe("records on the VAT Flat Rate Scheme", () => {
       const status = page.locator("#booksImportStatus");
       await expect(status).toHaveText(
         "These records use the VAT Flat Rate Scheme, and Submit cannot work out that return from them yet. Nothing filled. " +
-          `Your VAT workbook ${vatWorkbook} has the nine boxes. On the VAT form, open “Your own spreadsheet?” and load ${vatWorkbook}. ` +
+          `Your VAT workbook ${vatWorkbook} has the nine boxes. On this page, open “Your own spreadsheet?” and load ${vatWorkbook}. ` +
           "Choose the sheet VATQtr1, and G9 as the cell that holds box 1.",
         PACKAGE_READ,
       );

@@ -9,6 +9,7 @@
 // The page's own helpers come in as `page`: { boxes, fieldValue, setField, figureText, withoutFinalStop, refusal, loadBundle }.
 
 import { holdsAnotherFile, notesOf, returnOfDerived, wholeReturn } from "./vat-whole-return.js";
+import { notUsedText } from "./file-questions.js";
 import { BOOK_PRODUCTS, keepBook, newBookId, validBookFields } from "./book-store.js";
 
 // page-chrome.js gives the text in the reader's language; without it the English stands.
@@ -237,21 +238,22 @@ function isWholeQuarter({ periodStart, periodEnd }) {
 }
 
 // The boxes are read-only, so a correction goes in a spreadsheet that fills them.
+// The card for that spreadsheet is folded away while the boxes are filled.
 function boxesCorrectedText(workbook, isTooHigh) {
   if (!workbook)
     return siteText(
       "vat.reverse-charge-own-boxes",
-      "To correct them, work out the nine boxes in a spreadsheet of your own, with box 1 and box 4 corrected, and load it under “Your own spreadsheet?” on the VAT form.",
+      "To correct them, work out the nine boxes in a spreadsheet of your own, with box 1 and box 4 corrected. Press “Change the source” on this page, and load it under “Your own spreadsheet?”.",
     );
   return isTooHigh
     ? siteText(
         "vat.reverse-charge-take-off",
-        "To correct them, open {workbook} and take that VAT off G9 and off G15 on the sheet of your quarter, from VATQtr1 to VATQtr5. Save it and load it under “Your own spreadsheet?” on the VAT form. Choose that sheet, and G9 as the cell that holds box 1.",
+        "To correct them, open {workbook}, take that VAT off G9 and off G15 on the sheet of your quarter, from VATQtr1 to VATQtr5, and save it. Press “Change the source” on this page, and load it under “Your own spreadsheet?”. Choose that sheet, and G9 as the cell that holds box 1.",
         { workbook },
       )
     : siteText(
         "vat.reverse-charge-add",
-        "To correct them, open {workbook} and add that VAT to G9 and to G15 on the sheet of your quarter, from VATQtr1 to VATQtr5. Save it and load it under “Your own spreadsheet?” on the VAT form. Choose that sheet, and G9 as the cell that holds box 1.",
+        "To correct them, open {workbook}, add that VAT to G9 and to G15 on the sheet of your quarter, from VATQtr1 to VATQtr5, and save it. Press “Change the source” on this page, and load it under “Your own spreadsheet?”. Choose that sheet, and G9 as the cell that holds box 1.",
         { workbook },
       );
 }
@@ -285,9 +287,7 @@ function reverseChargeText({ count, vat, workbook }) {
           "{count} sub-contractors' bills or credit notes have no VAT, and a spreadsheet has no place to say that the reverse charge applies. If they say that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right.",
           values,
         );
-  // The card with the person's own spreadsheet is folded away while the boxes are filled.
-  const whereItIs = siteText("vat.reverse-charge-where", "Press “Change the source” on this page to see “Your own spreadsheet?”.");
-  return [isTooHigh ? tooHigh() : tooLow(), boxesCorrectedText(workbook, isTooHigh), whereItIs].join(" ");
+  return [isTooHigh ? tooHigh() : tooLow(), boxesCorrectedText(workbook, isTooHigh)].join(" ");
 }
 
 /**
@@ -306,9 +306,14 @@ function reverseChargeOf(derived, product, other) {
   return { count: unsaid.reduce((total, { entryNumbers }) => total + entryNumbers.length, 0), vat, workbook };
 }
 
-/** What stands beside the boxes of what their records leave unsaid: reverse charges, and entries before the period's start. */
-export function recordsNotes({ beforeStart, reverseCharge }) {
-  return [reverseCharge && reverseChargeText(reverseCharge), beforeStart && beforeStartText(beforeStart)].filter(Boolean);
+/**
+ * What stands beside the boxes of what their records leave unsaid: reverse charges, entries before the period's start, and
+ * the copies of a workbook that the person did not pick.
+ */
+export function recordsNotes({ beforeStart, reverseCharge, copiesAsked }) {
+  return [reverseCharge && reverseChargeText(reverseCharge), beforeStart && beforeStartText(beforeStart), notUsedText(copiesAsked)].filter(
+    Boolean,
+  );
 }
 
 /**
@@ -327,7 +332,8 @@ export async function readVatSource(bundle, bytes, fileName, answers) {
     return { flatRate };
   }
   const flatRate = source.workbookSet && (await bundle.flatRateWorkbookIn(source.workbookSet));
-  return flatRate ? { flatRate } : source;
+  if (flatRate) return { flatRate };
+  return answers?.copies ? { ...source, copiesAsked: { use: answers.use, copies: answers.copies } } : source;
 }
 
 const VAT_NUMBER = /^\d{9}$/;
@@ -446,6 +452,7 @@ export async function fillVat({ bundle, source, fileName, fileSha256, bookId, ni
     notes: {
       ...notesOf(whole),
       beforeStart,
+      copiesAsked: source.copiesAsked,
       reverseCharge: reverseChargeOf(derived, product, whole.said.otherFileName ? answers.other : undefined),
       numberIsFor: isSpreadsheet || bookNumber ? undefined : businessNameOf(source.book) || fileName,
     },

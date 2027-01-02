@@ -105,6 +105,51 @@ for (const [what, zipOf, intro] of [
   });
 }
 
+for (const [language, urlOf, notUsed] of [
+  ["English", (url) => url, "“Purchases(AutoRecovered).xlsx” was not used, because you chose another copy."],
+  ["Welsh", welsh, "Ni ddefnyddiwyd “Purchases(AutoRecovered).xlsx”, oherwydd eich bod wedi dewis copi arall."],
+]) {
+  test(`the VAT return asks for the year end after the copy by keyboard, and names the copy not picked, in ${language}`, async ({
+    page,
+  }) => {
+    await openVat(page, urlOf(VAT_URL));
+    const buffer = await withSecondCopy(await asAnyPackage(written, { yearEnd: "2026-06-30" }), { tab: "Month 01" });
+    await chooseFile(page, "accounts.zip", buffer);
+    await expect(status(page).locator("legend")).toBeVisible(LONG);
+    await expect(status(page).locator("input").first()).not.toBeFocused();
+    const answerByKeyboard = async () => {
+      await page.keyboard.press("Space");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+    };
+    await status(page).locator("input").first().focus();
+    await answerByKeyboard();
+    await expect(status(page).locator('input[value="2026-03-31"]')).toBeFocused(LONG);
+    await expect(status(page).locator("input:checked")).toHaveCount(0);
+    await answerByKeyboard();
+    await expect(page.locator("#vatLoadedLine")).toBeFocused(LONG);
+    await expect(page.locator("#vatPeriodNote")).toHaveText(notUsed);
+
+    await chooseFile(page, "accounts.zip", written);
+    await expect(page.locator("#vatPeriodNote")).toBeEmpty(LONG);
+  });
+}
+
+test("the first question takes the focus from the card, and a long name of a file stays inside the note beside the boxes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await openVat(page, welsh(VAT_URL));
+  await page.locator("#booksImportChoose").focus();
+  await chooseFile(page, "accounts.zip", await withDamagedCopy(twice));
+  await expect(status(page).locator("input").first()).toBeFocused(LONG);
+  await status(page).locator("input").first().check();
+  await status(page).getByRole("button").click();
+  const note = page.locator("#vatPeriodNote");
+  await expect(note).toContainText("Purchases(AutoRecovered).xlsx", LONG);
+  expect(await note.evaluate((line) => line.scrollWidth - line.clientWidth)).toBe(0);
+});
+
 test("the answer about a copy is kept while the year end is asked", async ({ page }) => {
   await openAccountsPage(page, MICRO_URL, PRECISION.number);
   await chooseFile(page, "accounts.zip", await withSecondCopy(await asAnyPackage(written, { yearEnd: "2026-06-30" }), { tab: "Month 01" }));

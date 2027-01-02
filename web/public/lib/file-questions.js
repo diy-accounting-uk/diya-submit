@@ -13,6 +13,15 @@ import { askYearEnd, yearEndQuestionOf } from "./year-end-question.js";
 const ASKERS = { "year-end": askYearEnd, "second-copy": askWhichCopy };
 
 /**
+ * The answers before a question, with the name of each copy that it shows beside those of the questions before it.
+ * @param {{copies?: {name: string}[]}} question
+ * @param {{copies?: string[]}} [answers]
+ */
+export function withCopiesOf(question, answers) {
+  return { ...answers, copies: [...new Set([...(answers?.copies ?? []), ...(question.copies ?? []).map(({ name }) => name)])] };
+}
+
+/**
  * Asks what the read of a file left open, and moves the focus to the question.
  * @param {Error} error - what readWithYearEnd threw
  * @param {object} page
@@ -26,8 +35,7 @@ const ASKERS = { "year-end": askYearEnd, "second-copy": askWhichCopy };
 export function askAboutFile(error, { line, chooser, answers, readAgain }) {
   const question = error.question ?? yearEndQuestionOf(error) ?? secondCopyQuestionOf(error);
   if (!question) return false;
-  const copies = [...new Set([...(answers?.copies ?? []), ...(question.copies ?? []).map(({ name }) => name)])];
-  ASKERS[question.kind](line, question, (given) => readAgain({ ...answers, copies, ...given }));
+  ASKERS[question.kind](line, question, (given) => readAgain({ ...withCopiesOf(question, answers), ...given }));
   (line.querySelector("input") ?? chooser).focus();
   return true;
 }

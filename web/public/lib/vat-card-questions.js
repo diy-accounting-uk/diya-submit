@@ -9,6 +9,7 @@
 // the card asks it in its own line, and the answer reads the file again.
 
 import { otherFileAnswer, sha256OfOne } from "./vat-fill.js";
+import { withCopiesOf } from "./file-questions.js";
 import { askWhichCopy } from "./second-copy-question.js";
 import { askYearEnd } from "./year-end-question.js";
 
@@ -64,7 +65,13 @@ export function questionsOfCard(card) {
     if (ASKED_OF_A_FILE[question.kind]) {
       card.say("");
       statusLine.dataset.nothingFilled = "true";
-      ASKED_OF_A_FILE[question.kind](statusLine, question, (given) => card.readAgain(files, { ...answers, ...given }));
+      ASKED_OF_A_FILE[question.kind](statusLine, question, (given) =>
+        card.readAgain(files, { ...withCopiesOf(question, answers), ...given }),
+      );
+      // The file is read for some seconds, so the focus stays where the person went on to another field. An answer takes its
+      // question with it, and the focus falls to the page.
+      if (section.contains(document.activeElement) || document.activeElement === document.body)
+        statusLine.querySelector("input")?.focus({ preventScroll: true });
       return;
     }
     card.say(message);

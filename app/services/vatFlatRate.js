@@ -43,12 +43,12 @@ export function flatRateRefusal({ workbook, tabs, rateChanges }, periodEnd) {
   const instead = sheet
     ? siteText(
         "vat.flat-rate-tab",
-        "Your VAT workbook {workbook} has the nine boxes. On the VAT form, open “Your own spreadsheet?” and load {workbook}. Choose the sheet {sheet}, and G9 as the cell that holds box 1.",
+        "Your VAT workbook {workbook} has the nine boxes. On this page, open “Your own spreadsheet?” and load {workbook}. Choose the sheet {sheet}, and G9 as the cell that holds box 1.",
         { workbook, sheet },
       )
     : siteText(
         "vat.flat-rate-any-tab",
-        "The VAT workbook that you keep, {workbook}, has the nine boxes. On the VAT form, open “Your own spreadsheet?” and load {workbook}. Choose the sheet of your quarter, from VATQtr1 to VATQtr5, and G9 as the cell that holds box 1.",
+        "The VAT workbook that you keep, {workbook}, has the nine boxes. On this page, open “Your own spreadsheet?” and load {workbook}. Choose the sheet of your quarter, from VATQtr1 to VATQtr5, and G9 as the cell that holds box 1.",
         { workbook },
       );
   // The workbook's own boxes 6 and 7 follow the scheme of the quarter's last month.
