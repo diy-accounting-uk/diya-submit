@@ -55,7 +55,7 @@ subscriptions AS (
   GROUP  BY s.id, s.customer
   HAVING bool_or(s.livemode)),
 subscription_months AS (
-  SELECT s.*, m.month, least(last_day_of_month(m.month), coalesce(s.end_day, current_date), current_date) AS last_day
+  SELECT s.*, date(m.month) AS month, least(last_day_of_month(m.month), coalesce(s.end_day, current_date), current_date) AS last_day
   FROM   subscriptions s
   CROSS JOIN UNNEST(sequence(date_trunc('month', s.first_day),
                              least(coalesce(s.end_day, current_date), current_date), INTERVAL '1' MONTH)) AS m(month)),
