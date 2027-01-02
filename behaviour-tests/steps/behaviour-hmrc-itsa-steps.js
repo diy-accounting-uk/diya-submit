@@ -794,7 +794,9 @@ export async function fillInItsaUkPropertyAnnualLoad(page, annualQuery = {}, scr
     if (taxYear) await loggedSelectOption(page, "#taxYear", taxYear, "the tax year", { screenshotPath });
     await page.waitForTimeout(50);
 
-    if (testScenario || runFraudPreventionHeaderValidation) {
+    // An empty scenario is a pick too: the page starts on one that loads a submission.
+    const picksScenario = testScenario !== undefined;
+    if (picksScenario || runFraudPreventionHeaderValidation) {
       if (isSyntheticMode()) {
         await page.waitForFunction(() => sessionStorage.getItem("hmrcAccount") === "synthetic", { timeout: 10000 });
       }
@@ -805,8 +807,8 @@ export async function fillInItsaUkPropertyAnnualLoad(page, annualQuery = {}, scr
       });
       const devSection = page.locator("#developerSection");
       await expect(devSection).toBeVisible({ timeout: 5000 });
-      if (testScenario) {
-        await loggedSelectOption(page, "#testScenario", String(testScenario), "a developer test scenario", { screenshotPath });
+      if (picksScenario) {
+        await loggedSelectOption(page, "#testScenario", { value: testScenario }, "a developer test scenario", { screenshotPath });
       }
       if (runFraudPreventionHeaderValidation) {
         await page.locator("#runFraudPreventionHeaderValidation").check();

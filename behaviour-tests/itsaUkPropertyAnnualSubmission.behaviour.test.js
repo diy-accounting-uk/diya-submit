@@ -14,7 +14,6 @@ import {
   createHmrcTestBusiness,
   getEnvVarAndLog,
   isSyntheticMode,
-  loggedSelectOption,
   runLocalDynamoDb,
   runLocalHttpServer,
   runLocalOAuth2Server,
@@ -310,10 +309,9 @@ test("Click through: Load and save a UK Property Annual Submission with HMRC", a
   // A person's first annual submission: HMRC answers the load that it holds nothing for the year. The
   // sandbox gives that answer when it is sent no scenario, and refuses one named NOT_FOUND.
   if (isSyntheticMode()) {
-    const first = { hmrcNino: testNino, businessId, taxYear, runFraudPreventionHeaderValidation };
+    const first = { hmrcNino: testNino, businessId, taxYear, testScenario: "", runFraudPreventionHeaderValidation };
     await initItsaUkPropertyAnnualSubmission(page, screenshotPath);
     await fillInItsaUkPropertyAnnualLoad(page, first, screenshotPath);
-    await loggedSelectOption(page, "#testScenario", { value: "" }, "no test scenario", { screenshotPath });
     await submitItsaUkPropertyAnnualLoadForm(page, screenshotPath);
     await verifyItsaUkPropertyAnnualLoadResults(page, screenshotPath);
     await verifyItsaFirstAnnualForm(page);
