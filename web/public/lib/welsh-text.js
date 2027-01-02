@@ -316,18 +316,51 @@ window.WELSH_TEXT = {
   "accounts-line.staff-costs-hint": "Cyflogau, Yswiriant Gwladol y cyflogwr a chyfraniadau pensiwn.",
   "accounts-line.trade-debtors": "O hynny, dyledwyr masnach",
   "accounts-line.trade-debtors-hint": "Y rhan o’r dyledwyr sydd gan gwsmeriaid yn ddyledus am werthiannau.",
+  "books.changed-file": "Nid yw {file} yn y zip hwn. Rhowch holl weithlyfrau’r pecyn mewn un zip a’i lwytho eto.",
+  "books.changed-heading":
+    "Dyma ein pecyn {package}, ond nid ein pennawd ni sydd yng nghell {cell} y ddalen “{sheet}” yn {file}. Rhowch “{heading}” yn ôl, cadwch y ffeil, a llwythwch y zip eto.",
+  "books.changed-heading-of-file":
+    "Dyma ein pecyn {package}, ond nid ein pennawd ni sydd yng nghell {cell} y ddalen “{sheet}”. Rhowch “{heading}” yn ôl, cadwch y ffeil, a llwythwch hi eto.",
+  "books.changed-sheet":
+    "Dyma ein pecyn {package}, ond nid yw’r ddalen “{sheet}” yn {file}. Os gwnaethoch ailenwi’r ddalen, rhowch yr enw “{sheet}” iddi eto, cadwch y ffeil, a llwythwch y zip eto. Os gwnaethoch ei dileu, llwythwch gopi o’r zip o’r adeg cyn hynny.",
+  "books.changed-sheet-of-file":
+    "Dyma ein pecyn {package}, ond nid oes ganddo ddalen “{sheet}”. Os gwnaethoch ailenwi’r ddalen, rhowch yr enw “{sheet}” iddi eto, cadwch y ffeil, a llwythwch hi eto. Os gwnaethoch ei dileu, llwythwch gopi o’r ffeil o’r adeg cyn hynny.",
+  "books.detail-file": "mae {file} ar goll",
+  "books.detail-heading": "{file}, dalen “{sheet}”, cell {cell}: nid yw’r pennawd “{heading}” yno",
+  "books.detail-heading-of-file": "dalen “{sheet}”, cell {cell}: nid yw’r pennawd “{heading}” yno",
+  "books.detail-name": "rhaid i “{name}” gael yr enw {file}",
+  "books.detail-sheet": "{file}: mae’r ddalen “{sheet}” ar goll",
+  "books.detail-sheet-of-file": "mae’r ddalen “{sheet}” ar goll",
+  "books.invalid-book":
+    "Nid yw’r llyfr DIYA-GL hwn yn y ffurf yr ydym yn ei darllen. Agorwch gopi cynharach ohono, neu anfonwch ef at support@diyaccounting.co.uk.",
   "books.later-format":
     "Gwnaed y llyfr DIYA-GL hwn gyda fersiwn mwy newydd o DIYA-GL nag y mae’r dudalen hon yn ei darllen. Ail-lwythwch y dudalen ac agorwch y llyfr eto. Os gwelwch y neges hon eto, ysgrifennwch at support@diyaccounting.co.uk",
+  "books.old-xls": "Mae’r ffeil hon yn y fformat .xls hŷn. Agorwch hi yn Excel neu LibreOffice a’i chadw fel .xlsx.",
+  "books.older-package": "Dyma un o’n pecynnau hŷn: {package}.",
+  "books.older-package-next":
+    "Does dim o’i le ar eich ffeil. Nid ydym yn darllen y pecyn hwn eto. Anfonwch y zip at support@diyaccounting.co.uk a byddwn yn dweud wrthych pan fyddwn.",
+  "books.older-package-type": "Neu teipiwch eich ffigurau yn y ffurflen.",
+  "books.older-package-year": "Dyma un o’n pecynnau hŷn: {package}, blwyddyn hyd at {day}.",
+  "books.opening-balances":
+    "Mae eich balansau agoriadol {amount} allan ohoni: mae asedau llai dyledion yn dod i {assets}, a chyfalaf cyfranddaliadau a chronfeydd wrth gefn i {capital}. Cywirwch nhw yn eich taenlen neu eich llyfr DIYA-GL a’i llwytho eto.",
   "books.package-part":
     "Un gweithlyfr o becyn yw’r ffeil hon. Rhowch holl weithlyfrau’r pecyn mewn un ffeil zip, a dewiswch y ffeil honno.",
+  "books.renamed-file":
+    "Nid yw {file} yn y zip hwn, ac mae {names} yno yn ei le. Rhowch yr enw {file} iddo, rhowch yr holl weithlyfrau mewn un zip, a’i lwytho eto.",
+  "books.renamed-files":
+    "Nid yw {file} yn y zip hwn, ac mae’r rhain yno yn ei le: {names}. Rhowch yr enw {file} i’r un cywir, rhowch yr holl weithlyfrau mewn un zip, a’i lwytho eto.",
   "books.unknown":
     "Nid un o’n taenlenni ni yw hon. Mae’r dudalen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
   "books.unknown-company":
     "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecyn Company, llyfr DIYA-GL a ffeil gyfrifon iXBRL.",
+  "books.unknown-need":
+    "Mae’r cofnodion hyn yn defnyddio rhywbeth na all y dudalen hon ei gyfrifo eto: {words}. Ail-lwythwch y dudalen. Nid yw eich cofnodion wedi newid.",
   "books.unknown-sole-trader":
     "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
   "books.unknown-vat":
     "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
+  "books.unreadable-workbook":
+    "Nid yw “{file}” yn agor. Mae ganddo gyfrinair, neu mae wedi’i ddifrodi. Agorwch ef yn eich rhaglen daenlenni, tynnwch y cyfrinair, cadwch ef, a llwythwch y zip eto.",
   "bundles.active-subscription": "Tanysgrifiad gweithredol",
   "bundles.added": "Wedi’i ychwanegu ✓",
   "bundles.added-name": "Wedi’i ychwanegu ✓ {name}",
@@ -6785,6 +6818,7 @@ window.WELSH_TEXT = {
   "widget.books-count-figure-one": "1 ffigur",
   "widget.books-count-figures": "{count} ffigur",
   "widget.books-covers": "Mae’r llyfr hwn yn cwmpasu {covered}.",
+  "widget.books-details": "Manylion",
   "widget.books-drive": "Dewis o Google Drive",
   "widget.books-drive-failed": "Methu agor Google Drive: {reason}.",
   "widget.books-drive-sheet":
@@ -7042,6 +7076,28 @@ window.WELSH_TEXT = {
     "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ffeilio.",
   "workbook.check-book":
     "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.",
+  "workbook.copy-ask": "Pa un sy’n gywir?",
+  "workbook.copy-ask-outside": "Sut hoffech chi fynd ymlaen?",
+  "workbook.copy-does-not-open": "Ni ellir defnyddio “{name}”: nid yw’n agor, oherwydd bod ganddo gyfrinair neu ei fod wedi’i ddifrodi.",
+  "workbook.copy-entries": "{count} o gofnodion sy’n dod i {total}",
+  "workbook.copy-every-figure": "mae’r cyfrifon yn darllen pob ffigur ohono",
+  "workbook.copy-folders": "Mae gan y zip hwn {count} o becynnau, pob un mewn ffolder.",
+  "workbook.copy-more": "Mae {count} arall yn y zip. Tynnwch y rhai nad oes eu hangen arnoch allan, a llwythwch ef eto.",
+  "workbook.copy-no-entries": "dim cofnodion",
+  "workbook.copy-not-used": "Ni ellir darllen y copi hwnnw gyda’r pecyn hwn. Dewiswch un arall.",
+  "workbook.copy-of-file": "Mae gan y zip hwn {count} o gopïau o {file}.",
+  "workbook.copy-one-entry": "1 cofnod sy’n dod i {total}",
+  "workbook.copy-other-layout": "Ni ellir defnyddio “{name}”: mae mewn cynllun arall, nad yw’n mynd gyda’r pecyn hwn.",
+  "workbook.copy-outside":
+    "Mae’r cyfrifon yn darllen ffigurau o “{file}”, nad yw’n un o ffeiliau’r pecyn. Rhowch ei gofnodion mewn ffeil o’r pecyn a llwythwch y zip eto, neu darllenwch y pecyn hebddo.",
+  "workbook.copy-saved": "cadwyd ddiwethaf ar {day}",
+  "workbook.copy-shared":
+    "Mae gan y zip hwn {count} o gopïau o {file}, ac mae’r cyfrifon yn darllen rhai misoedd o bob un. Rhowch gofnodion y ddau mewn un ffeil a llwythwch y zip eto, neu dewiswch yr un i’w ddarllen.",
+  "workbook.copy-some-figures": "mae’r cyfrifon yn darllen {tabs} ohono",
+  "workbook.copy-tabs-and": "a",
+  "workbook.copy-tabs-to": "i",
+  "workbook.copy-without": "Darllen y pecyn hebddo",
+  "workbook.copy-workbooks": "Mae gan y zip hwn {count} o’n gweithlyfrau ni.",
   "workbook.corporation-tax": "Treth Gorfforaeth o {amount}",
   "workbook.cost-of-sales": "cost gwerthiannau o {amount}",
   "workbook.counted":
@@ -7085,6 +7141,8 @@ window.WELSH_TEXT = {
   "workbook.name-turnover": "y trosiant",
   "workbook.net-assets": "asedau net o {amount}",
   "workbook.net-liabilities": "rhwymedigaethau net o {amount}",
+  "workbook.not-read": "Ni ddarllenwyd y rhain, oherwydd nad ydynt yn ffeiliau o’r pecyn: {files}.",
+  "workbook.not-read-one": "Ni ddarllenwyd {files}, oherwydd nad yw’n un o ffeiliau’r pecyn.",
   "workbook.other-direct-costs": "costau uniongyrchol eraill o {amount}",
   "workbook.other-operating-income": "incwm gweithredu arall o {amount}",
   "workbook.profit": "elw cyn treth o {amount}",

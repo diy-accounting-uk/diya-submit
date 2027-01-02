@@ -988,6 +988,7 @@ async function openAmend(
   await serveFile(page, "**/lib/company-size.js", "lib/company-size.js");
   await serveFile(page, "**/lib/workbook-agreement.js", "lib/workbook-agreement.js");
   await serveFile(page, "**/lib/engine-words.js", "lib/engine-words.js");
+  await serveFile(page, "**/lib/ten-lines.js", "lib/ten-lines.js");
   await serveFile(page, "**/lib/long-period.js", "lib/long-period.js");
   await serveFile(page, "**/lib/company-tax-differences.js", "lib/company-tax-differences.js");
   await serveFile(page, "**/lib/pounds.js", "lib/pounds.js");

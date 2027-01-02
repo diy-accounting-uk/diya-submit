@@ -618,7 +618,16 @@
     });
     emptiedByPage.observe(statusLine, { childList: true });
 
-    // A status is text, or text with a list (the fields to type, or what is wrong with a file) and what to do next, or text with the names of the
+    // What is wrong with a file, place by place, behind "Details".
+    function detailsOf(lines) {
+      const details = element("details", { class: "hint books-import-details" });
+      const list = element("ul");
+      list.append(...lines.map(({ text, lang }) => element("li", lang ? { lang } : {}, text)));
+      details.append(element("summary", {}, siteText("widget.books-details", "Details")), list);
+      return details;
+    }
+
+    // A status is text, or text with a list (the fields to type) and what to do next, or text with the lines behind "Details", or text with the names of the
     // facts a document holds that the form has no field for. After a fill from a workbook it has what the read says of it.
     function say(status) {
       statusSaid += 1;
@@ -626,7 +635,14 @@
       options.onNilAsked?.(false);
       questions?.close();
       delete statusLine.dataset.nothingFilled;
-      const { text, toType = [], next = "", unplaced = [], workbook } = typeof status === "string" ? { text: status } : status;
+      const {
+        text,
+        toType = [],
+        details = [],
+        next = "",
+        unplaced = [],
+        workbook,
+      } = typeof status === "string" ? { text: status } : status;
       statusLine.textContent = toType.length > 0 || !next ? text : `${text} ${next}`;
       showWorkbookNote(workbook);
       if (toType.length > 0) {
@@ -634,6 +650,7 @@
         list.append(...toType.map((name) => element("li", {}, name)));
         statusLine.append(list, next);
       }
+      if (details.length > 0) statusLine.append(detailsOf(details));
       unplacedList.replaceChildren(...unplaced.map((name) => element("li", {}, name)));
       unplacedFacts.open = false;
       unplacedFacts.hidden = unplaced.length === 0;
@@ -718,6 +735,24 @@
       };
     }
 
+    // A book that says it needs what this page cannot work out is kept, and gives no figure to any form.
+    async function refuseUnknownNeeds(bundle) {
+      const { source, bookId } = loaded;
+      const held = source.book && bundle.figuresHeldBack(source.book);
+      if (!held) return;
+      loaded.bookId = await (await loadVatFill()).keepReadBook(bundle, source, bookId);
+      const { unknownNeedText } = await import("../lib/later-format.js");
+      throw new Refusal(`${unknownNeedText(held)} ${siteText("widget.books-nothing-filled", "Nothing filled.")}`);
+    }
+
+    async function refuseOpeningBalancesOut(bundle) {
+      const { book, lines } = loaded.source;
+      const out = COMPANY_KINDS.has(kind) && book && bundle.openingBalanceDifference(book, lines);
+      if (!out) return;
+      const { openingBalancesText } = await import("../lib/later-format.js");
+      throw new Refusal(`${openingBalancesText(out)} ${siteText("widget.books-nothing-filled", "Nothing filled.")}`);
+    }
+
     // Every book the card reads (chosen, dropped, from Google Drive or saved in the account) fills from here.
     async function fillFromLoaded() {
       const { SAMPLE_MARKER } = window.handoffArrival;
@@ -729,17 +764,27 @@
       }
       const bundle = await loadBundle();
       stopIfReplaced();
+      await refuseUnknownNeeds(bundle);
+      await refuseOpeningBalancesOut(bundle);
       statusSaid += 1;
       delete statusLine.dataset.nothingFilled;
       const status = await filler.fill({ bundle, ...loaded, hooks: options });
       window.handoffArrival.clear();
       refillWaits = false;
-      const { agreement, leftOut = [] } = loaded.source;
+      const { agreement, leftOut = [], notRead = [] } = loaded.source;
       const differing = agreement ? bundle.differingFigures(agreement) : [];
       return {
         ...(typeof status === "string" ? { text: status } : status),
-        ...(differing.length + leftOut.length > 0 && {
-          workbook: { differing, leftOut, formLines: workbookAgreement.formLinesOf(differing), form: kind, causes: agreement?.causes },
+        ...(differing.length + leftOut.length + notRead.length > 0 && {
+          workbook: {
+            differing,
+            leftOut,
+            notRead,
+
+            formLines: workbookAgreement.formLinesOf(differing),
+            form: kind,
+            causes: agreement?.causes,
+          },
         }),
       };
     }
@@ -830,7 +875,7 @@
       return files.length <= 3 ? files.map((file) => file.name).join(", ") : `${files.length} files`;
     }
 
-    // answers has the year end that the person gave after a read of the same file asked for it.
+    // answers has the year end, or the copies to read, that the person gave after a read of the same file asked for it.
     async function handleFiles(fileList, answers) {
       const files = Array.from(fileList || []);
       if (files.length === 0 || working) return;
@@ -854,11 +899,12 @@
           if (answers) (options.filledLine?.() ?? statusLine).focus({ preventScroll: true });
         }
       } catch (error) {
-        const yearEndQuestion = yearEndQuestionOf(error);
-        if (yearEndQuestion) error.question = yearEndQuestion;
+        const { secondCopyQuestionOf } = await import("../lib/second-copy-question.js");
+        const questionOfFile = yearEndQuestionOf(error) ?? secondCopyQuestionOf(error);
+        if (questionOfFile) error.question = questionOfFile;
         if (error.question) {
-          if (yearEndQuestion) await takeOutEarlierFigures(file.name, error);
-          (await cardQuestions()).ask(error, { files });
+          if (questionOfFile) await takeOutEarlierFigures(file.name, error);
+          (await cardQuestions()).ask(error, { files, answers });
           return;
         }
         const earlier = await takeOutEarlierFigures(file.name, error);
@@ -869,7 +915,8 @@
                 file: file.name,
                 reason: upperFirst(withoutFinalStop(await notReadReason(error, readsFiles))),
               });
-        sayNothingFilled(error.details?.length ? { text: reason + earlier, toType: error.details } : reason + earlier, {
+        const details = (await import("../lib/later-format.js")).refusalDetails(error);
+        sayNothingFilled(details.length > 0 ? { text: reason + earlier, details } : reason + earlier, {
           bringIntoView: true,
           spreadsheetProduct: error.spreadsheetProduct,
           nilPeriod: error.nilPeriod,

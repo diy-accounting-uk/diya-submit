@@ -43344,3 +43344,183 @@ cy = '''y flwyddyn flaenorol'''
 [strings."ch.books.failed-unexpected"]
 hash = "b345b42f6568"
 cy = '''Nid oedd modd creu’r llyfrau DIYA-GL o’r hyn sydd gan Dŷ’r Cwmnïau. Rhowch gynnig arall arni yn nes ymlaen.'''
+
+[strings."books.older-package-year"]
+hash = "c9b229fc6a2f"
+cy = '''Dyma un o’n pecynnau hŷn: {package}, blwyddyn hyd at {day}.'''
+
+[strings."books.older-package"]
+hash = "54e6a277acac"
+cy = '''Dyma un o’n pecynnau hŷn: {package}.'''
+
+[strings."books.older-package-next"]
+hash = "6a94d5a24ea8"
+cy = '''Does dim o’i le ar eich ffeil. Nid ydym yn darllen y pecyn hwn eto. Anfonwch y zip at support@diyaccounting.co.uk a byddwn yn dweud wrthych pan fyddwn.'''
+
+[strings."books.older-package-type"]
+hash = "1eff160c6094"
+cy = '''Neu teipiwch eich ffigurau yn y ffurflen.'''
+
+[strings."books.changed-file"]
+hash = "524f959e80bf"
+cy = '''Nid yw {file} yn y zip hwn. Rhowch holl weithlyfrau’r pecyn mewn un zip a’i lwytho eto.'''
+
+[strings."books.changed-sheet-of-file"]
+hash = "f301f4ef5485"
+cy = '''Dyma ein pecyn {package}, ond nid oes ganddo ddalen “{sheet}”. Os gwnaethoch ailenwi’r ddalen, rhowch yr enw “{sheet}” iddi eto, cadwch y ffeil, a llwythwch hi eto. Os gwnaethoch ei dileu, llwythwch gopi o’r ffeil o’r adeg cyn hynny.'''
+
+[strings."books.changed-sheet"]
+hash = "5e51daae4b32"
+cy = '''Dyma ein pecyn {package}, ond nid yw’r ddalen “{sheet}” yn {file}. Os gwnaethoch ailenwi’r ddalen, rhowch yr enw “{sheet}” iddi eto, cadwch y ffeil, a llwythwch y zip eto. Os gwnaethoch ei dileu, llwythwch gopi o’r zip o’r adeg cyn hynny.'''
+
+[strings."books.changed-heading"]
+hash = "33910c34ac0c"
+cy = '''Dyma ein pecyn {package}, ond nid ein pennawd ni sydd yng nghell {cell} y ddalen “{sheet}” yn {file}. Rhowch “{heading}” yn ôl, cadwch y ffeil, a llwythwch y zip eto.'''
+
+[strings."books.changed-heading-of-file"]
+hash = "55b914762c62"
+cy = '''Dyma ein pecyn {package}, ond nid ein pennawd ni sydd yng nghell {cell} y ddalen “{sheet}”. Rhowch “{heading}” yn ôl, cadwch y ffeil, a llwythwch hi eto.'''
+
+[strings."books.renamed-file"]
+hash = "a5285d7f78ef"
+cy = '''Nid yw {file} yn y zip hwn, ac mae {names} yno yn ei le. Rhowch yr enw {file} iddo, rhowch yr holl weithlyfrau mewn un zip, a’i lwytho eto.'''
+
+[strings."books.renamed-files"]
+hash = "5f8152a24341"
+cy = '''Nid yw {file} yn y zip hwn, ac mae’r rhain yno yn ei le: {names}. Rhowch yr enw {file} i’r un cywir, rhowch yr holl weithlyfrau mewn un zip, a’i lwytho eto.'''
+
+[strings."books.unreadable-workbook"]
+hash = "7091773d2434"
+cy = '''Nid yw “{file}” yn agor. Mae ganddo gyfrinair, neu mae wedi’i ddifrodi. Agorwch ef yn eich rhaglen daenlenni, tynnwch y cyfrinair, cadwch ef, a llwythwch y zip eto.'''
+
+[strings."books.invalid-book"]
+hash = "37a20d80f4d7"
+cy = '''Nid yw’r llyfr DIYA-GL hwn yn y ffurf yr ydym yn ei darllen. Agorwch gopi cynharach ohono, neu anfonwch ef at support@diyaccounting.co.uk.'''
+
+[strings."books.old-xls"]
+hash = "27180785a205"
+cy = '''Mae’r ffeil hon yn y fformat .xls hŷn. Agorwch hi yn Excel neu LibreOffice a’i chadw fel .xlsx.'''
+
+[strings."books.unknown-need"]
+hash = "a2dbfd81f51e"
+cy = '''Mae’r cofnodion hyn yn defnyddio rhywbeth na all y dudalen hon ei gyfrifo eto: {words}. Ail-lwythwch y dudalen. Nid yw eich cofnodion wedi newid.'''
+
+[strings."books.detail-file"]
+hash = "d8f1e43b65d2"
+cy = '''mae {file} ar goll'''
+
+[strings."books.detail-sheet"]
+hash = "1e12b196dc08"
+cy = '''{file}: mae’r ddalen “{sheet}” ar goll'''
+
+[strings."books.detail-sheet-of-file"]
+hash = "3e0359c14f1d"
+cy = '''mae’r ddalen “{sheet}” ar goll'''
+
+[strings."books.detail-heading"]
+hash = "946e38cd9cf6"
+cy = '''{file}, dalen “{sheet}”, cell {cell}: nid yw’r pennawd “{heading}” yno'''
+
+[strings."books.detail-heading-of-file"]
+hash = "11cd2c4d1360"
+cy = '''dalen “{sheet}”, cell {cell}: nid yw’r pennawd “{heading}” yno'''
+
+[strings."books.detail-name"]
+hash = "bf3ecf140274"
+cy = '''rhaid i “{name}” gael yr enw {file}'''
+
+[strings."workbook.copy-other-layout"]
+hash = "34a322a949fc"
+cy = '''Ni ellir defnyddio “{name}”: mae mewn cynllun arall, nad yw’n mynd gyda’r pecyn hwn.'''
+
+[strings."workbook.copy-does-not-open"]
+hash = "1cbafb25da3a"
+cy = '''Ni ellir defnyddio “{name}”: nid yw’n agor, oherwydd bod ganddo gyfrinair neu ei fod wedi’i ddifrodi.'''
+
+[strings."workbook.copy-no-entries"]
+hash = "90dfcf06321d"
+cy = '''dim cofnodion'''
+
+[strings."workbook.copy-one-entry"]
+hash = "beb07105d9b1"
+cy = '''1 cofnod sy’n dod i {total}'''
+
+[strings."workbook.copy-entries"]
+hash = "d660677f4229"
+cy = '''{count} o gofnodion sy’n dod i {total}'''
+
+[strings."workbook.copy-every-figure"]
+hash = "6af3191eba20"
+cy = '''mae’r cyfrifon yn darllen pob ffigur ohono'''
+
+[strings."workbook.copy-tabs-to"]
+hash = "663ea1bfffe5"
+cy = '''i'''
+
+[strings."workbook.copy-tabs-and"]
+hash = "6201111b83a0"
+cy = '''a'''
+
+[strings."workbook.copy-some-figures"]
+hash = "9db46d1d660a"
+cy = '''mae’r cyfrifon yn darllen {tabs} ohono'''
+
+[strings."workbook.copy-saved"]
+hash = "d95077fcc6ec"
+cy = '''cadwyd ddiwethaf ar {day}'''
+
+[strings."workbook.copy-outside"]
+hash = "e7b310939b5c"
+cy = '''Mae’r cyfrifon yn darllen ffigurau o “{file}”, nad yw’n un o ffeiliau’r pecyn. Rhowch ei gofnodion mewn ffeil o’r pecyn a llwythwch y zip eto, neu darllenwch y pecyn hebddo.'''
+
+[strings."workbook.copy-folders"]
+hash = "82625375b835"
+cy = '''Mae gan y zip hwn {count} o becynnau, pob un mewn ffolder.'''
+
+[strings."workbook.copy-workbooks"]
+hash = "9a9c3c6dbd47"
+cy = '''Mae gan y zip hwn {count} o’n gweithlyfrau ni.'''
+
+[strings."workbook.copy-shared"]
+hash = "150025602b3b"
+cy = '''Mae gan y zip hwn {count} o gopïau o {file}, ac mae’r cyfrifon yn darllen rhai misoedd o bob un. Rhowch gofnodion y ddau mewn un ffeil a llwythwch y zip eto, neu dewiswch yr un i’w ddarllen.'''
+
+[strings."workbook.copy-of-file"]
+hash = "b45658f0965b"
+cy = '''Mae gan y zip hwn {count} o gopïau o {file}.'''
+
+[strings."workbook.copy-not-used"]
+hash = "3d0e90fd471d"
+cy = '''Ni ellir darllen y copi hwnnw gyda’r pecyn hwn. Dewiswch un arall.'''
+
+[strings."workbook.copy-without"]
+hash = "2b852bbaf094"
+cy = '''Darllen y pecyn hebddo'''
+
+[strings."workbook.copy-more"]
+hash = "5cbe6c36e18b"
+cy = '''Mae {count} arall yn y zip. Tynnwch y rhai nad oes eu hangen arnoch allan, a llwythwch ef eto.'''
+
+[strings."workbook.copy-ask-outside"]
+hash = "0d9735fea99d"
+cy = '''Sut hoffech chi fynd ymlaen?'''
+
+[strings."workbook.copy-ask"]
+hash = "a9a74c2cebd9"
+cy = '''Pa un sy’n gywir?'''
+
+[strings."workbook.not-read-one"]
+hash = "75a6a9a15538"
+cy = '''Ni ddarllenwyd {files}, oherwydd nad yw’n un o ffeiliau’r pecyn.'''
+
+[strings."workbook.not-read"]
+hash = "f8b5c845aea3"
+cy = '''Ni ddarllenwyd y rhain, oherwydd nad ydynt yn ffeiliau o’r pecyn: {files}.'''
+
+[strings."widget.books-details"]
+hash = "45989de49fb7"
+cy = '''Manylion'''
+
+[strings."books.opening-balances"]
+hash = "01cd4dd8042a"
+cy = '''Mae eich balansau agoriadol {amount} allan ohoni: mae asedau llai dyledion yn dod i {assets}, a chyfalaf cyfranddaliadau a chronfeydd wrth gefn i {capital}. Cywirwch nhw yn eich taenlen neu eich llyfr DIYA-GL a’i llwytho eto.'''

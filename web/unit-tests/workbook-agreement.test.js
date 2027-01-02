@@ -91,6 +91,18 @@ describe("the figures of a workbook that differ", () => {
   });
 });
 
+describe("what else a package holds", () => {
+  test("names the workbooks that are no file of the package", () => {
+    showWorkbookAgreement(note, { notRead: ["Our accounts/Budget.xlsx"] });
+    expect(note.hidden).toBe(false);
+    expect(note.textContent).toBe("“Budget.xlsx” was not read, because it is no file of the package.");
+    showWorkbookAgreement(note, { notRead: ["a.xlsx", "b.xlsx"] });
+    expect(note.textContent).toBe("These were not read, because they are no files of the package: “a.xlsx”, “b.xlsx”.");
+    showWorkbookAgreement(note, { notRead: [] });
+    expect(note.hidden).toBe(true);
+  });
+});
+
 describe("the rows that a DIYA-GL book leaves out", () => {
   test("each has its file, tab, row, amount and reason, apart from those that count in a general account", () => {
     showWorkbookAgreement(note, {
@@ -166,10 +178,16 @@ describe("the rows that a DIYA-GL book leaves out", () => {
     expect(note.textContent).not.toContain("before you file");
   });
 
+  test("a list of 10 has all its lines", () => {
+    showWorkbookAgreement(note, { leftOut: Array.from({ length: 10 }, (_, index) => row("no-date", { row: 5 + index })) });
+    expect(itemsOf()).toHaveLength(10);
+    expect(itemsOf().at(-1)).toContain("row 14");
+  });
+
   test("a list longer than 10 ends with a count", () => {
     showWorkbookAgreement(note, { leftOut: Array.from({ length: 13 }, (_, index) => row("no-date", { row: 5 + index })) });
-    expect(itemsOf()).toHaveLength(11);
-    expect(itemsOf().at(-1)).toBe("and 3 more");
+    expect(itemsOf()).toHaveLength(10);
+    expect(itemsOf().at(-1)).toBe("and 4 more");
   });
 });
 

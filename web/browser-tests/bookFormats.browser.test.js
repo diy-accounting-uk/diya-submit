@@ -6,7 +6,17 @@
 
 import { expect, test } from "@playwright/test";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
-import { BOOK_FORMATS, bookInFormat, bytesOfBook } from "@app/test-helpers/bookFormats.js";
+import {
+  BOOK_FORMATS,
+  bookInFormat,
+  bytesOfBook,
+  KEPT_FIELDS,
+  UNKNOWN_NEED,
+  unknownFieldsOf,
+  withTaxRefund,
+  withUnknownFields,
+  withUnknownNeed,
+} from "@app/test-helpers/bookFormats.js";
 import { createSession } from "../../mcp/lib/book-tools.js";
 import { prepareMicroEntityAccounts, prepareSmallCompanyAccounts } from "../../mcp/lib/handoff-tools.js";
 import { CT600_URL, MICRO_URL, SMALL_URL, chooseFile, openAccountsPage, openPage } from "./booksImportPage.js";
@@ -90,6 +100,109 @@ test.describe("a DIYA-GL book in each format, uploaded to each form", () => {
         await upload(page, bookInFormat(format, kind), fileName(format));
         for (const [box, value] of Object.entries(boxes)) await expect(page.locator(box), `${format} ${box}`).toHaveValue(value);
       }
+    });
+  }
+});
+
+const keptBooks = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const opening = indexedDB.open("diya-gl-books", 1);
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const reading = opening.result.transaction("books").objectStore("books").getAll();
+          reading.onsuccess = () => resolve(reading.result.map(({ book }) => book));
+        };
+      }),
+  );
+
+test.describe("a DIYA-GL book with fields that the page does not know", () => {
+  for (const { form, kind, open, boxes } of FORMS) {
+    test(`fills the ${form} with the figures of a book without them`, async ({ page }) => {
+      await open(page);
+      await upload(page, withUnknownFields(bookInFormat("diya-gl/5", kind)), "later.json");
+      for (const [box, value] of Object.entries(boxes)) await expect(page.locator(box), box).toHaveValue(value);
+    });
+  }
+
+  test("is kept with them, from the VAT form", async ({ page }) => {
+    await FORMS[0].open(page);
+    await upload(page, withUnknownFields(bookInFormat("diya-gl/5", "company")), "later.json");
+    const [kept] = await keptBooks(page);
+    expect(unknownFieldsOf(kept)).toEqual({ ...KEPT_FIELDS, entry: "green" });
+  });
+});
+
+const ITSA_PAGES = [
+  ["selfEmploymentPeriod", openSignedInPage],
+  ["selfEmploymentPeriodAmend", openSignedInPage],
+  ["annualSubmission", openSignedInPage],
+  ["adjustments", openSignedInPage],
+  ["cisDeductions", openSignedInPage],
+  ["ukPropertyPeriod", openSignedInPage],
+  ["ukPropertyPeriodAmend", openSignedInPage],
+  ["ukPropertyAnnualSubmission", openSignedInPage],
+  ["ukPropertyAdjustments", openSignedInPage],
+  ["foreignPropertyPeriod", openForeignPage],
+  ["foreignPropertyPeriodAmend", openForeignPage],
+  ["foreignPropertyAnnualSubmission", openForeignPage],
+  ["foreignPropertyAdjustments", openForeignPage],
+];
+const EVERY_FORM = [
+  ...FORMS.filter(({ kind }) => kind === "company"),
+  ...ITSA_PAGES.map(([form, open]) => ({ form, kind: "sole-trader", open: (page) => open(page, `${form}.html`, { answers: {} }) })),
+];
+
+test.describe("a DIYA-GL book that needs what the page does not know", () => {
+  for (const { form, kind, open } of EVERY_FORM) {
+    test(`gives no figure to ${form}, says so, and is kept`, async ({ page }) => {
+      await open(page);
+      const figures = () =>
+        page
+          .locator("main input[type=text], main input[type=number], main input:not([type])")
+          .evaluateAll((all) => all.map(({ value }) => value));
+      await expect(page.locator("#booksImportFile")).toBeAttached();
+      const before = await figures();
+      await chooseFile(page, "later.json", bytesOfBook(withUnknownNeed(bookInFormat("diya-gl/5", kind))), "application/json");
+      await expect(page.locator("#booksImportStatus")).toHaveText(
+        `These records use something that this page cannot work out yet: ${UNKNOWN_NEED}. Reload the page. Your records are not changed. Nothing filled.`,
+        { timeout: 30_000 },
+      );
+      expect(await figures()).toEqual(before);
+      const [kept] = await keptBooks(page);
+      expect(kept.book.documentInfo["diya-gl:needs"]).toEqual({ memberTaxRates: UNKNOWN_NEED });
+    });
+  }
+
+  test("says so in Welsh", async ({ page }) => {
+    await openPage(page, VAT_URL.replace("/hmrc/", "/cy/hmrc/"));
+    await chooseFile(page, "later.json", bytesOfBook(withUnknownNeed(bookInFormat("diya-gl/5", "company"))), "application/json");
+    await expect(page.locator("#booksImportStatus")).toContainText(
+      "Mae’r cofnodion hyn yn defnyddio rhywbeth na all y dudalen hon ei gyfrifo eto",
+      {
+        timeout: 30_000,
+      },
+    );
+  });
+});
+
+test.describe("a payslip with income tax given back", () => {
+  // The tax of 90 on the payslip becomes 120 given back, so the company owes 210 less to HMRC and 210 more to the employee.
+  const OWED = { "#currentTaxationSocialSecurity": "5521", "#currentTradeCreditors": "4184" };
+  const WITHOUT = { "#currentTaxationSocialSecurity": "5731", "#currentTradeCreditors": "3974" };
+  for (const [form, url] of COMPANY_FORMS) {
+    test(`fills the ${form}`, async ({ page }) => {
+      await openAccountsPage(page, url, COMPANY_NUMBER);
+      await upload(page, bookInFormat("diya-gl/5", "company"), "tax.json");
+      const micro = url === MICRO_URL;
+      const check = async (boxes) => {
+        if (micro) await expect(page.locator("#currentCreditorsWithinOneYear")).toHaveValue("14093");
+        else for (const [box, value] of Object.entries(boxes)) await expect(page.locator(box)).toHaveValue(value);
+      };
+      await check(WITHOUT);
+      await upload(page, withTaxRefund(bookInFormat("diya-gl/5", "company")), "refund.json");
+      await check(OWED);
     });
   }
 });

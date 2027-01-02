@@ -92,9 +92,9 @@ test("a package with rows that no line takes names them, and ends a long list wi
   await chooseFile(page, "accounts.zip", await asAnyPackage(await withUndatedSales(written, { count: 12 })));
   await expect(note(page)).toContainText("12 rows of your workbook are not in this form,", { timeout: 120_000 });
   const rows = note(page).locator("ul").first().locator("li");
-  await expect(rows).toHaveCount(11);
+  await expect(rows).toHaveCount(10);
   await expect(rows.first()).toHaveText("Sales.xlsx, sheet Month 01, row 5, £1,200.00 with VAT: it has no date");
-  await expect(rows.last()).toHaveText("and 2 more");
+  await expect(rows.last()).toHaveText("and 3 more");
 });
 
 for (const [language, urlOf, legend, answer] of [

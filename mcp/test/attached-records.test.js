@@ -85,6 +85,18 @@ describe("the records that a call carries", () => {
     expect(lines[0].entryNumber).toBe(JSON.parse(FIRST_LINE).entryNumber);
   });
 
+  it("are read when they need what the library does not know, and give no figure", async () => {
+    const need = "a tax rate for each member";
+    const bookToml = BOOK_TOML.replace(
+      "[entityInformation]",
+      `[documentInfo."diya-gl:needs"]\nmemberTaxRates = "${need}"\n\n[entityInformation]`,
+    );
+    const { book } = await read({ bookToml });
+    expect(book.documentInfo["diya-gl:needs"]).toEqual({ memberTaxRates: need });
+    const attached = { periodEnd: "2025-06-30", bookToml, linesJsonl: LINES_JSONL };
+    await expect(HOSTED_OVERRIDES.derive_vat_return.handler(createSession(), attached)).rejects.toThrow(`These records use ${need}`);
+  });
+
   it("keep the mark of a sample, which a later format than theirs has", async () => {
     const mark = '\n["diya-gl:sample"]\nscenario = "marlow-joinery"\nasOf = 2025-07-01\n';
     const { book } = await read({ bookToml: BOOK_TOML + mark });

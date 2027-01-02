@@ -6,7 +6,17 @@
 
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
-import { BOOK_FORMATS, bookInFormat, bytesOfBook } from "@app/test-helpers/bookFormats.js";
+import {
+  BOOK_FORMATS,
+  bookInFormat,
+  bytesOfBook,
+  KEPT_FIELDS,
+  UNKNOWN_NEED,
+  unknownFieldsOf,
+  withTaxRefund,
+  withUnknownFields,
+  withUnknownNeed,
+} from "@app/test-helpers/bookFormats.js";
 import * as bundle from "../../../web/public/lib/books-bundle.js";
 import { cisDeductionsFromLines } from "../../../web/public/lib/cis-from-book.js";
 
@@ -239,6 +249,51 @@ describe.each(CASES)("a %s book of a %s", (format, kind) => {
     expect(figuresWithout).toEqual([]);
   });
 });
+
+// These two are of the lines alone, and no engine works them out: the card of their forms stops such a book before them.
+const FROM_LINES_ALONE = ["itsa-adjustments", "itsa-cis-deductions"];
+
+describe.each(CASES)("a %s book of a %s that has what the engine does not know", (format, kind) => {
+  const document = bookInFormat(format, kind);
+
+  test("gives each filing the same figures with unknown fields, and is written with them", async () => {
+    const later = withUnknownFields(document);
+    expect(await figuresOf(kind, later)).toEqual(await figuresOf(kind, document));
+    const { book, lines, unknown } = await bundle.readBookSource(bytesOfBook(later), "book.json");
+    expect(unknown.length).toBeGreaterThanOrEqual(3);
+    expect(unknownFieldsOf(JSON.parse(bundle.writeBookJson(book, lines)))).toMatchObject(KEPT_FIELDS);
+  });
+
+  test("gives no filing a figure when it states an unknown need, and is written with it", async () => {
+    const later = withUnknownNeed(document);
+    const figures = await figuresOf(kind, later);
+    for (const filing of Object.keys(figures).filter((name) => !FROM_LINES_ALONE.includes(name)))
+      expect(figures[filing], filing).toMatch(new RegExp(`^${REFUSED}These records use ${UNKNOWN_NEED}`));
+    const { book, lines } = await bundle.readBookSource(bytesOfBook(later), "book.json");
+    expect(bundle.figuresHeldBack(book).needs).toEqual([{ name: "memberTaxRates", words: UNKNOWN_NEED }]);
+    expect(JSON.parse(bundle.writeBookJson(book, lines)).book.documentInfo["diya-gl:needs"]).toEqual({ memberTaxRates: UNKNOWN_NEED });
+  });
+});
+
+test.each(BOOK_FORMATS)(
+  "a %s payslip with income tax given back moves what it gives from HMRC's creditor to the employee's",
+  async (format) => {
+    const document = bookInFormat(format, "company");
+    const sheetsOf = async (each) => {
+      const figures = await figuresOf("company", each);
+      return [figures["small-company-accounts"], figures["company-tax-return"].accounts].map(
+        ({ balanceSheet }) => balanceSheet.currentYear,
+      );
+    };
+    const before = await sheetsOf(document);
+    const after = await sheetsOf(withTaxRefund(document));
+    after.forEach((sheet, index) => {
+      expect(sheet.taxationSocialSecurity).toBe(before[index].taxationSocialSecurity - 210);
+      expect(sheet.tradeCreditors).toBe(before[index].tradeCreditors + 210);
+      expect(sheet.capitalAndReserves).toBe(before[index].capitalAndReserves);
+    });
+  },
+);
 
 describe.each(BOOK_FORMATS)("what the %s book of a company leaves for the person to give", (format) => {
   const accountsWithout = async (field) => {

@@ -8,8 +8,7 @@
 
 import { siteText } from "./engine-words.js";
 import { longDateText } from "./long-period.js";
-
-const MOST_LINES = 10;
+import { tenLines } from "./ten-lines.js";
 
 const money = (amount) =>
   `${amount < 0 ? "-" : ""}£${Math.abs(amount).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -126,11 +125,7 @@ function rowItem({ file, sheet, row, amount, code, values }) {
   return create("li", {}, place, ROW_REASONS[code](values));
 }
 
-function listOf(items) {
-  const more = items.length - MOST_LINES;
-  const last = more > 0 ? [create("li", {}, siteText("workbook.more", "and {count} more", { count: more }))] : [];
-  return create("ul", {}, ...items.slice(0, MOST_LINES), ...last);
-}
+const listOf = (items) => create("ul", {}, ...tenLines(items, (text) => create("li", {}, text)));
 
 function rowsPart(rows, one, many) {
   if (rows.length === 0) return [];
@@ -360,18 +355,34 @@ function differingPart(differing, leftOut, formLines, form, causes) {
   ];
 }
 
+// The workbooks of the zip that no form reads, because they are no file of the package.
+function notReadPart(notRead) {
+  if (notRead.length === 0) return [];
+  const files = tenLines(notRead.map((path) => `“${path.split("/").at(-1)}”`)).join(", ");
+  return [
+    create(
+      "p",
+      {},
+      notRead.length === 1
+        ? siteText("workbook.not-read-one", "{files} was not read, because it is no file of the package.", { files })
+        : siteText("workbook.not-read", "These were not read, because they are no files of the package: {files}.", { files }),
+    ),
+  ];
+}
+
 /**
  * Shows the warning of a workbook, or takes the one before it away when there is nothing to say.
  * @param {HTMLElement} container
  * @param {object} [read]
  * @param {object[]} [read.differing] - the figures that differ, as differingFigures of the books bundle gives them
  * @param {object[]} [read.leftOut] - the rows, as the read of the workbook gives them
+ * @param {string[]} [read.notRead] - the workbooks of the zip that are no file of the package
  * @param {{line: string, amount: number, regime?: string}[]} [read.formLines] - as formLinesOf gives them
  * @param {object} [read.causes] - why the figures differ, as the read of the workbook gives them
  * @param {string} [read.form] - the kind of the card, or "book" for a DIYA-GL book saved from the workbook
  */
-export function showWorkbookAgreement(container, { differing = [], leftOut = [], formLines = [], form, causes } = {}) {
-  const parts = [...leftOutPart(leftOut, form), ...differingPart(differing, leftOut, formLines, form, causes)];
+export function showWorkbookAgreement(container, { differing = [], leftOut = [], notRead = [], formLines = [], form, causes } = {}) {
+  const parts = [...leftOutPart(leftOut, form), ...differingPart(differing, leftOut, formLines, form, causes), ...notReadPart(notRead)];
   container.replaceChildren(...parts);
   container.hidden = parts.length === 0;
 }

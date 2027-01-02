@@ -9,6 +9,7 @@
 import { siteText, textFor } from "./engine-words.js";
 import { longDateText } from "./long-period.js";
 import { ask } from "./records-questions.js";
+import { COPY_NOT_USABLE, copyNotUsedText } from "./second-copy-question.js";
 
 const QUESTIONS = [
   (siteText, values) =>
@@ -65,20 +66,25 @@ export function yearEndQuestionOf({ name, message, stated, suggested, question }
   return name === "YearEndQuestionError" ? { kind: "year-end", words: message, stated, suggested } : null;
 }
 
+// The answers that the package does not take, by the name of the error that says so, with the reason in the page's words.
+const NOT_TAKEN = {
+  YearEndNotUsableError: ({ message }) => textFor(REFUSALS, message) ?? message,
+  [COPY_NOT_USABLE]: copyNotUsedText,
+};
+
 /**
- * Reads a file, with the year end that the person gave when there is one. A year end that the package refuses is asked for
+ * Reads a file, with what the person answered when there is an answer. An answer that the package refuses is asked for
  * again, with its reason.
  * @param {() => Promise<object>} read
- * @param {{yearEnd?: string, question?: object}} [answers] - the year end, and the question that it answers
+ * @param {{yearEnd?: string, use?: string[], question?: object}} [answers] - the answers, and the question that the last one answers
  */
 export async function readWithYearEnd(read, { question } = {}) {
   try {
     return await read();
   } catch (error) {
-    if (!question || error.name !== "YearEndNotUsableError") throw error;
-    throw Object.assign(new Error(error.message), {
-      question: { ...question, problem: textFor(REFUSALS, error.message) ?? error.message },
-    });
+    const reasonOf = question && NOT_TAKEN[error.name];
+    if (!reasonOf) throw error;
+    throw Object.assign(new Error(error.message), { question: { ...question, problem: reasonOf(error) } });
   }
 }
 
