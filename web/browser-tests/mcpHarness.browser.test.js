@@ -180,13 +180,26 @@ test.describe("MCP chat harness", () => {
     const hosted = page.locator("#hostedServer");
     const own = page.locator("#ownServer");
     await expect(own.locator("#toolList")).toHaveText("Its 1 tools: list_vat_obligations.");
-    await expect(own).toContainText("It files VAT returns and Companies House accounts.");
-    await expect(own.locator("#configStdio")).toHaveText("claude mcp add diya-submit -- node mcp/bin/diya-submit-mcp.js");
+    await expect(own).toContainText(
+      "It files VAT returns, Self Employment quarterly updates and annual submissions for Income Tax, and accounts and confirmation statements at Companies House.",
+    );
+    await expect(own.locator("#configStdio")).toHaveText("claude mcp add diya-submit-local -- node mcp/bin/diya-submit-mcp.js");
     await expect(own.locator("#conversationServer")).toContainText("signs in as a test account of its own and not as you");
     await expect(own.locator("#conversationServer")).not.toContainText("simulator");
     await expect(hosted).toContainText("it files nothing: you check the figures and file in your browser");
     await expect(hosted.locator("#configHosted, #configConnector")).toHaveCount(2);
     await expect(hosted.locator("#toolList, #conversationServer")).toHaveCount(0);
+  });
+
+  test("keeps the two hyphens of the command on one line on a phone", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    for (const width of [320, 375, 390, 412]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+      const separator = page.locator("#configStdio span");
+      await expect(separator).toHaveText("--");
+      expect(await separator.evaluate((span) => span.getClientRects().length)).toBe(1);
+    }
   });
 
   test("says that nothing is filed live only where the server runs on the simulators", async ({ page }) => {

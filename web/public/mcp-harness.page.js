@@ -19,6 +19,8 @@
 
 (function () {
   const DEFAULT_SCRIPT = "list-vat-obligations";
+  // Claude Code refuses a second server under a name that it has, and the hosted connector has the script's serverName.
+  const OWN_SERVER_NAME = "diya-submit-local";
   const LINK_FIELDS = ["authorizationUrl", "authorisationUrl", "authUrl", "browserStepUrl", "url", "link"];
 
   const chat = document.getElementById("chat");
@@ -242,7 +244,13 @@
     const serverName = script.config.serverName;
     const { hostedUrl } = script.config;
     document.getElementById("configHosted").textContent = `claude mcp add --transport http ${serverName} ${hostedUrl}`;
-    document.getElementById("configStdio").textContent = `claude mcp add ${serverName} -- ${script.config.stdioCommand}`;
+    // Two hyphens on two lines read as two separate hyphens, so a narrow page does not break between them.
+    const separator = document.createElement("span");
+    separator.textContent = "--";
+    separator.style.whiteSpace = "nowrap";
+    document
+      .getElementById("configStdio")
+      .replaceChildren(`claude mcp add ${OWN_SERVER_NAME} `, separator, ` ${script.config.stdioCommand}`);
     document.getElementById("configConnector").textContent = hostedUrl;
   }
 

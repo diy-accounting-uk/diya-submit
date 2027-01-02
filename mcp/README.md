@@ -16,10 +16,9 @@
 [![mcptry](https://mcptry.com/badge/io.github.diy-accounting-uk/diya-submit)](https://mcptry.com/servers/io.github.diy-accounting-uk/diya-submit)
 
 The submission MCP for DIY Accounting Submit (`../diya-private/engineering/submit/archive/PLAN_SUBMISSION_MCP.md`). It opens a customer's
-books with the published `@diy-accounting-uk/diya-gl` engine, derives the figures a filing
-needs, and drives the VAT return and the micro-entity accounts through this service's
-endpoints. This package is the skeleton: the server, the stdio transport and the two book
-tools. The derivation and filing tools are the plan's later rows.
+DIYA-GL book with the published `@diy-accounting-uk/diya-gl` engine, derives the figures a filing
+needs, and files through this service's endpoints: the VAT return, the Self Employment quarterly
+update and annual submission for Income Tax, and a company's accounts and confirmation statement.
 
 ## Run
 
@@ -30,11 +29,17 @@ node mcp/bin/diya-submit-mcp.js
 
 Point an MCP client at that command with no arguments. The server is `mcp/lib/server.js`; the
 stdio entry point only connects it to stdin and stdout, so the hosted transport connects the
-same server to a different one.
+same server to a different one. In Claude Code, from a checkout:
+
+```
+claude mcp add diya-submit-local -- node mcp/bin/diya-submit-mcp.js
+```
+
+The name differs from the hosted connector's, `diya-submit`, because Claude Code refuses a second server under one name.
 
 ## Hosted
 
-The same server runs behind the site at `/mcp`, for chat clients that connect by URL. Add
+The same server code runs behind the site at `/mcp`, for chat clients that connect by URL. Add
 `https://submit.diyaccounting.co.uk/mcp` as a custom connector in Claude (web, Desktop, mobile or
 Cowork), or in Claude Code:
 
@@ -67,6 +72,8 @@ HMRC requires data about the device behind each request. The two surfaces send d
 | `save_book` | Writes the session's book to a path as `diya-gl-dir`, `diya-gl-zip`, `json`, `xlsx` or `zip`. The last two compose the product's workbook from the site's templates. |
 | `derive_itsa_quarterly_update` | One period of HMRC's Self Employment Business API from a self-employed book: the period's own figures in a tax year filed as dated period summaries, the running total from 6 April in a year filed as cumulative period summaries (2025-26 on). `periodEndDate` picks the period; `quarterlyPeriodType` is `standard` or `calendar`. A field the book cannot source is omitted, never sent as zero. |
 | `derive_itsa_annual_submission` | The year's allowances and adjustments for the annual submission, restricted to the fields HMRC accepts for that tax year (`sa103-mtd-mapping.json`'s `api.years`). With `path`, also written as the JSON file the site's annual submission page imports. |
+| `submit_itsa_quarterly_update` | Files one period from `derive_itsa_quarterly_update`'s figures, once the user confirms them, for `nino`, `businessId` and `taxYear`. Before 2025-26 it also needs `periodStartDate` and `periodEndDate`. Uses the session's HMRC authorisation with `services` `["itsa"]`. Not on the hosted connector in prod. |
+| `submit_itsa_annual_submission` | Files the year's allowances and adjustments from `derive_itsa_annual_submission`'s figures, once the user confirms them, with the same authorisation. Not on the hosted connector in prod. |
 | `derive_uk_property_period`, `derive_uk_property_annual` | UK property figures from the property accounts of a sole trader's book, which `chart` lists: one period's income and expenses, with the lines held to the year end and whether one total of expenses may be sent, or the year's adjustments and allowances. |
 | `derive_foreign_property_period`, `derive_foreign_property_annual` | The same from the foreign property accounts, an entry for each country up to 2025-26 and for each property from 2026-27. |
 | `request_hmrc_authorisation` | HMRC's sign-in link for this session. `services` is `vat` (the default) and `itsa`; `hmrcAccount` is `live` (the default) or `synthetic`. Answers `url`, `expiresAt`, `scope`, `hmrcAccount`. The user grants access on HMRC's pages; Submit keeps HMRC's tokens and renews the access token for the rest of the session. No token reaches the chat. |
@@ -81,6 +88,8 @@ HMRC requires data about the device behind each request. The two surfaces send d
 | `request_companies_house_codes` | A link where the user types the Companies House codes instead of the chat. `kind` is `accounts`, `confirmation-statement` (with `directors` in filing order) or `confirmation-statement-data`; answers `entryId`, `url`, `expiresAt`. The entry lasts ten minutes and one filing call uses it up. With `clientIds` (no `companyNumber`) the page asks for one code per practice client and each client's filing call, including through `run_for_clients`, takes only its own. |
 | `submit_micro_entity_accounts_sandbox` | Files the same figures with the codes the user typed on that link, named by `codesEntryId`; answers `submissionNumber`. With `revision`, files revised accounts that replace accounts already filed for the same period. Takes the render tool's optional fields. |
 | `submit_small_company_accounts_sandbox` | Files the small-company figures with the codes named by `codesEntryId`, for `companyNumber` or `clientId`; answers `submissionNumber`. Poll it with `poll_submission` kind `accounts`. With `revision`, files revised accounts that replace accounts already filed for the same period. Takes the render tool's optional fields. |
+| `get_confirmation_statement_data_sandbox`, `render_confirmation_statement_sandbox` | What Companies House holds for a company's confirmation statement, read with the code the user typed on the link (`codesEntryId`), and the rendered statement for confirmed answers, which does not reach the gateway. |
+| `submit_confirmation_statement_sandbox` | Files the confirmed statement with the codes named by `codesEntryId`; answers the submission number. Poll it with `poll_submission` kind `confirmation-statement`. |
 | `poll_submission` | The outcome of a Companies House filing, `kind` `accounts` or `confirmation-statement`, for a `submissionNumber`: `PENDING`, `ACCEPT` (with `receiptId`) or `REJECT` (with `rejections`). |
 
 The filing tools call the deployed REST API at `DIYA_SUBMIT_BASE_URL` with the MCP's own sign-in bearer (`sign_in`), and poll a 202 answer to its terminal status. They validate required inputs before any request.
