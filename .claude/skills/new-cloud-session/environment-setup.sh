@@ -64,6 +64,8 @@ age --version
 aws --version
 # Maven Central answers a VM's shared address with 429 ("exceeded rate limits"), so Maven reads Google's mirror of it.
 # Some dependencies name the same repository as maven-central in their own POM.
+# The first Java gate downloads the dependencies: a cold download takes 6 minutes, and an environment whose setup
+# script runs for more than about 5 minutes is not cached (https://code.claude.com/docs/en/cloud-environments).
 mkdir -p "$HOME/.m2"
 cat >"$HOME/.m2/settings.xml" <<'XML'
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
@@ -83,12 +85,6 @@ export DIYA_FRAUD_PREVENTION_HEADERS=false
 for d in diya-submit-cloud-*/; do
 if [ -f "$d/package-lock.json" ]; then
 (cd "$d" && npm ci && (cd mcp && npm ci) && npx playwright install --with-deps chromium chromium-headless-shell)
-fi
-done
-# The Java build's dependencies, so that a gate downloads none. A failure here leaves the gate to fetch them.
-for d in diya-submit-cloud-*/ diya-spreadsheets-cloud-*/; do
-if [ -f "$d/pom.xml" ]; then
-(cd "$d" && ./mvnw -q -C dependency:go-offline) || echo "Maven's dependencies are not complete in $d"
 fi
 done
 # A diya-spreadsheets-cloud-<codename> checkout: the npm test router's calc tier recalculates the workbooks
