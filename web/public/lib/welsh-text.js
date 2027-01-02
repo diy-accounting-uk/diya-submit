@@ -611,6 +611,7 @@ window.WELSH_TEXT = {
   "ch.allot.after-totals": "Cyfansymiau",
   "ch.allot.after-unpaid": "Cyfanswm y swm agregedig heb ei dalu: {amount}",
   "ch.allot.allotment": "Clustnodiad",
+  "ch.allot.allotment-number": "Clustnodiad {number}",
   "ch.allot.before-class": "Dosbarth o gyfrannau a ddelid cynt",
   "ch.allot.before-from-register":
     "Dyma’r cyfalaf cyfrannau sydd gan Dŷ’r Cwmnïau ar gyfer y cwmni. Rhaid i’r ffurflen ddechrau ohono: mae Submit yn ei wirio yn erbyn y gofrestr eto pan fyddwch yn ffeilio, ac nid yw’n anfon ffurflen sy’n wahanol. Ffeiliwch yn gyntaf glustnodiad cynharach nad yw ar y gofrestr eto.",
@@ -674,6 +675,7 @@ window.WELSH_TEXT = {
   "ch.allot.review-class-line": "{number} o gyfrannau, gwerth nominal agregedig {currency} {nominal}. {rights}",
   "ch.allot.review-company": "Cwmni",
   "ch.allot.review-consideration": "Cydnabyddiaeth heblaw arian parod",
+  "ch.allot.review-consideration-of": "{name}: cydnabyddiaeth heblaw arian parod",
   "ch.allot.review-dates": "Dyddiadau clustnodi",
   "ch.allot.review-period": "{from} i {to}",
   "ch.allot.review-totals-currency": "Cyfalaf wedyn: cyfansymiau yn {currency}",
@@ -3647,7 +3649,7 @@ window.WELSH_TEXT = {
   "chform.reference-many": "Ffurflenni {forms}, adran {section}",
   "chform.reference-one": "Ffurflen {form}, adran {section}",
   "chform.sh01-dates":
-    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfranddaliadau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad.",
+    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfrannau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad.",
   "chform.tm-one-appointment": "Mae pob ffeilio yn dod ag un penodiad i ben.",
   "chrome.about": "Amdanom ni",
   "chrome.activity-granted": "Gweithgaredd: mynediad wedi’i roi",

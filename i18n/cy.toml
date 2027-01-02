@@ -29962,7 +29962,7 @@ cy = '''Y cyfnod presennol yw’r un nad yw wedi dod i ben eto; y cyfnod blaenor
 
 [strings."chform.sh01-dates"]
 hash = "3dfa8db386d2"
-cy = '''Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfranddaliadau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad.'''
+cy = '''Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfrannau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad.'''
 
 [strings."chform.nm01-name"]
 hash = "32fe3eaa797f"
@@ -42728,3 +42728,11 @@ cy = '''Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch
 [strings."itsa-business-details.pick-business"]
 hash = "7f1ca794602d"
 cy = '''Dewiswch y busnes ar gyfer y tudalennau nesaf'''
+
+[strings."ch.allot.allotment-number"]
+hash = "7b08c353a063"
+cy = '''Clustnodiad {number}'''
+
+[strings."ch.allot.review-consideration-of"]
+hash = "a17dc1eeb629"
+cy = '''{name}: cydnabyddiaeth heblaw arian parod'''
