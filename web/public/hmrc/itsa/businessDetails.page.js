@@ -356,7 +356,7 @@ function displayBusinesses(businesses) {
     ...businesses.map((business, index) => businessRow(business, index, headings, !!carriedId && business.businessId === carriedId)),
   );
 
-  const table = el("table", "results-table");
+  const table = el("table", "results-table business-picker");
   table.append(thead, tbody);
   const picker = document.createElement("fieldset");
   // The card is the frame: a second one leaves a narrow phone too little width for a business type.

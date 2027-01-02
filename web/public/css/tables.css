@@ -273,6 +273,13 @@ caption {
   }
 }
 
+/* On the narrowest phone a business ID needs more than its share of the row to stay on one line. */
+@media (max-width: 22rem) {
+  .results-table.business-picker:not(.review-table) td {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+}
+
 .status-open {
   color: var(--c-error);
   font-weight: var(--weight-strong);

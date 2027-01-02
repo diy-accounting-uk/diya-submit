@@ -43584,3 +43584,7 @@ cy = '''Ni ddefnyddiwyd y rhain, oherwydd eich bod wedi dewis copi arall: {files
 [strings."records.list-again"]
 hash = "d8b8392e2c54"
 cy = '''Rhowch gynnig arall arni'''
+
+[strings."bundles.each-income-tax-submission-uses-one-fb32e7"]
+hash = "fb32e7a5664a"
+cy = '''Mae pob cyflwyniad Treth Incwm yn defnyddio un credyd hefyd.'''

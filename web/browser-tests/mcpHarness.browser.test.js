@@ -202,6 +202,21 @@ test.describe("MCP chat harness", () => {
     }
   });
 
+  test("keeps each control on one line on the narrowest phone", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#toolList")).toContainText("list_vat_obligations");
+    const lines = await page.locator(".harness-controls button").evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const text = document.createRange();
+        text.selectNodeContents(button);
+        return new Set([...text.getClientRects()].map(({ top }) => top)).size;
+      }),
+    );
+    expect(lines).toEqual([1, 1, 1]);
+  });
+
   test("keeps the longest tool names inside the card at each width", async ({ page }) => {
     await setupRoutes(page, OBLIGATIONS);
     await page.route("**/api/v1/dev/mcp-harness/tools", (route) =>

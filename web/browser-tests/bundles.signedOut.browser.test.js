@@ -40,6 +40,22 @@ test.describe("signed-out bundles and usage pages", () => {
     await expect(catalogue.getByRole("button", { name: /Subscribe £9.99\/yr — Resident VAT/ })).toBeVisible();
   });
 
+  for (const [environment, isOffered] of [
+    ["prod", false],
+    ["ci", true],
+  ]) {
+    test(`on ${environment} the token line ${isOffered ? "names" : "leaves out"} Income Tax, as the bundles below it do`, async ({
+      page,
+    }) => {
+      await serveRealSite(page, { signedIn: false });
+      await page.route("**/submit.environment-name.txt*", (route) => route.fulfill({ contentType: "text/plain", body: environment }));
+      await page.goto(`${SITE_ORIGIN}/bundles.html`, { waitUntil: "load" });
+      await expect(page.locator("#catalogBundles button[data-bundle-id='resident-vat']").first()).toBeVisible({ timeout: 15000 });
+      await expect(page.locator("#catalogBundles button[data-bundle-id='resident-se']")).toHaveCount(isOffered ? 2 : 0);
+      await expect(page.getByText("Each Income Tax submission uses one token too.")).toBeVisible({ visible: isOffered });
+    });
+  }
+
   test("a day pass at its cap says all day passes are in use", async ({ page }) => {
     await serveRealSite(page, {
       signedIn: true,

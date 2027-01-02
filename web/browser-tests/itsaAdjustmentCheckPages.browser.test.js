@@ -518,6 +518,18 @@ test.describe("The check page of taxLiabilityAdjustments.html, beyond the figure
       route.fulfill({ json: answers[new URL(route.request().url()).searchParams.get("calculationId")] }),
     );
 
+  test("HMRC's figure stands clear of the button that asks for it", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", { answers: { [LIABILITY_API]: {} } });
+    await reachLiabilityForm(page);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      const [button, label] = await Promise.all(
+        ["#showEarlierYearBtn", "#showEarlierYearBtn + dl dt"].map((at) => page.locator(at).boundingBox()),
+      );
+      expect(label.y - (button.y + button.height), `at ${width} wide`).toBeGreaterThanOrEqual(8);
+    }
+  });
+
   test("the latest declared calculation is the one that is read after an amendment", async ({ page }) => {
     const read = calculationReads(page);
     await openSignedInPage(page, "taxLiabilityAdjustments.html", {
