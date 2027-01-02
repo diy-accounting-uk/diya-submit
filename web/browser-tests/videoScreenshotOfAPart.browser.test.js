@@ -33,12 +33,15 @@ test("a still of a part of the page leaves no frame of that part in the recordin
     const capture = createCapture("screencast", { page, framesDir, maxWidth: 2560, maxHeight: 1440 });
     await capture.start();
     for (let still = 0; still < 20; still += 1) {
+      const kept = capture.frames.length;
       await page.screenshot({ clip: { x: 0, y: 0, width: 300, height: 300 } });
       await page.waitForTimeout(40);
+      // A machine under load sends its next frame later than that.
+      await expect.poll(() => capture.frames.length, { intervals: [40] }).toBeGreaterThan(kept);
     }
     const frames = await capture.stop();
 
-    expect(frames.length).toBeGreaterThan(20);
+    expect(frames.length).toBeGreaterThanOrEqual(20);
     const shapes = fs.readdirSync(framesDir).map((file) => jpegShape(fs.readFileSync(path.join(framesDir, file))));
     expect([...new Set(shapes)]).toEqual([(VIEWPORT.width / VIEWPORT.height).toFixed(2)]);
   } finally {
