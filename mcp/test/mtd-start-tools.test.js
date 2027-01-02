@@ -118,6 +118,19 @@ describe("mtd_start_date", () => {
     );
   });
 
+  it("names who is exempt until further notice, and who is until their residence status is confirmed", () => {
+    const { text } = startOf("landlord", 52_000, "2024-25").exemptions;
+    const [, untilFurtherNotice, untilConfirmed] =
+      /These people are exempt until further notice: (.+?)\. These people are exempt until their residence status is confirmed: (.+?)\. /.exec(
+        text,
+      );
+    for (const words of ["qualifying care relief", "foreign entertainer or sportsperson", "HMRC cannot provide a digital service"]) {
+      expect(untilFurtherNotice).toContain(words);
+    }
+    expect(untilConfirmed).toContain("becomes a non-UK resident in the 2026 to 2027 tax year");
+    expect(untilConfirmed).toContain("reasonably expects to be a non-UK resident in the 2027 to 2028 tax year");
+  });
+
   it("ends with the calendar for a caller with no sign-in, and with nothing more for one who has signed in", () => {
     const params = { businessType: "partnership" };
     const answer = mtdStartDate({ anonymous: true }, params);

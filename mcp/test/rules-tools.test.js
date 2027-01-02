@@ -130,6 +130,15 @@ describe("look_up_rule", () => {
     expect(holdsSourceQuote(undefined)).toBe(false);
   });
 
+  it("answers the exemptions from Making Tax Digital for Income Tax with HMRC's words on each new one", () => {
+    const [match] = lookUpRule({}, { query: "Making Tax Digital exemption for a foster carer" }).matches;
+    expect(match.id).toBe("itsa-mtd-exemptions");
+    for (const words of ["qualifying care relief", "foreign entertainer or sportsperson", "non-UK resident in the 2026 to 2027 tax year"]) {
+      expect(match.value).toContain(words);
+      expect(match.sources[0].quote).toContain(words);
+    }
+  });
+
   it("answers no match, and says not to give a figure from memory, for a rule it does not hold", () => {
     const answer = lookUpRule({}, { query: "inheritance tax nil rate band" });
     expect(answer.matches).toEqual([]);
