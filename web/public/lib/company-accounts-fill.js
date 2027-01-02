@@ -59,13 +59,16 @@ export function microEntityFill(page, accounts, fileName, size) {
     end: page.dayText(accounts.periodEnd),
   });
   const overMicro = page.canBeMicroEntity(size) ? "" : page.overMicroFileText(fileName);
-  const sizeTurns = page.sizeTurnsOnEmployeesText(size, fileName);
   const priorSentences = [
     window.priorYearColumn.bookPriorYearSentence(accounts.priorYearSource),
     keepsPrior ? window.priorYearColumn.noPriorYearSentence(fileName) : "",
     clearedSentence,
   ].filter(Boolean);
-  return { text: [filledText, overMicro, sizeTurns, dormantText, ...priorSentences].filter(Boolean).join(" "), next: page.microAdvice() };
+  return {
+    text: [filledText, overMicro, dormantText, ...priorSentences].filter(Boolean).join(" "),
+    next: page.microAdvice(),
+    ask: page.sizeTurnsOnEmployeesText(size, fileName),
+  };
 }
 
 function withLinesLeftOutAtZero(page, balanceSheet) {
@@ -140,8 +143,8 @@ export function smallCompanyFill(page, accounts, fileName, size) {
     "Check the figures, add the principal activity, the accounting policies, the date approved, the going concern answer and the statements, then preview.",
   );
   // This form takes a micro-entity's accounts too, so only a number that makes the company a larger one matters to it.
-  const sizeTurns = size.endsWith("-or-larger") ? page.sizeTurnsOnEmployeesText(size, fileName) : "";
-  return { text: [filledText, sizeTurns].filter(Boolean).join(" "), prior: prior.sentence, toType: prior.toType, next };
+  const ask = size.endsWith("-or-larger") ? page.sizeTurnsOnEmployeesText(size, fileName) : "";
+  return { text: filledText, prior: prior.sentence, toType: prior.toType, next, ask };
 }
 
 // The prior year of the small company form from the book, when the form shows one: the balance

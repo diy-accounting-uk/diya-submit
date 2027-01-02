@@ -68,8 +68,8 @@ export function companyFills(card) {
       "ch.books-ct-next",
       "Check the figures, add the UTR, the going concern answer, the statements and the declaration, then preview.",
     );
-    const sizeTurns = companySizes.sizeTurnsOnEmployeesText(size, fileName);
-    return { text: [filledText, sizeTurns, associatedCompaniesText(figures), keptSentence].filter(Boolean).join(" "), next };
+    const text = [filledText, associatedCompaniesText(figures), keptSentence].filter(Boolean).join(" ");
+    return { text, next, ask: companySizes.sizeTurnsOnEmployeesText(size, fileName) };
   }
 
   // Works the book's tax again when the person gives an answer that the book does not hold: the number of associated

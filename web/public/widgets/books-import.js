@@ -640,6 +640,7 @@
         toType = [],
         details = [],
         next = "",
+        ask = "",
         unplaced = [],
         workbook,
       } = typeof status === "string" ? { text: status } : status;
@@ -650,6 +651,7 @@
         list.append(...toType.map((name) => element("li", {}, name)));
         statusLine.append(list, next);
       }
+      if (ask) statusLine.append(element("p", { class: "books-import-ask" }, ask));
       if (details.length > 0) statusLine.append(detailsOf(details));
       unplacedList.replaceChildren(...unplaced.map((name) => element("li", {}, name)));
       unplacedFacts.open = false;

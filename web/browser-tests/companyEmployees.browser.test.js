@@ -141,7 +141,12 @@ for (const language of ["en", "cy"]) {
   test(`the micro-entity form and the tax return ask when the size turns on the employees (${language})`, async ({ page }) => {
     for (const url of [MICRO_URL, CT600_URL]) {
       await openForm(page, url, language);
-      await expect(await cardAfter(page, OVER_MICRO_TURNOVER)).toContainText(WORDS[language].unstated);
+      const status = await cardAfter(page, OVER_MICRO_TURNOVER);
+      const question = status.locator("p");
+      await expect(question).toHaveCount(1);
+      await expect(question).toContainText(WORDS[language].unstated);
+      const ofFill = await status.evaluate((card) => card.firstChild.textContent);
+      expect(ofFill, "what was filled").not.toContain(WORDS[language].unstated);
       await expect(page.locator("#averageEmployees")).toHaveValue("");
     }
   });
@@ -166,6 +171,18 @@ test("the small company form asks only when a number would make the company a la
   await expect(status).toContainText(
     "With 10 or fewer it is a micro-entity, and with 11 to 50 a small company. With more it is a larger one",
   );
+  const [above, below] = await status.evaluate((card) => {
+    const list = card.querySelector("ul").getBoundingClientRect();
+    const words = (node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return range.getBoundingClientRect();
+    };
+    const { previousSibling, nextSibling } = card.querySelector("ul");
+    return [list.top - words(previousSibling).bottom, words(nextSibling).top - list.bottom];
+  });
+  expect(above, "between the words and the list").toBeGreaterThan(7);
+  expect(below, "between the list and the words").toBeGreaterThan(7);
 });
 
 test("a link for the micro-entity form counts last year's turnover in the size, as the book itself does", async ({ page }) => {

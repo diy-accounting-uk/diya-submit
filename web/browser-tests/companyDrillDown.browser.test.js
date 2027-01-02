@@ -568,6 +568,12 @@ test.describe("Company lookup drill-down", () => {
       "Current year: the book's net assets are £19,226 and the file's £20,000.",
       { timeout: 30000 },
     );
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const field = await page.locator("#companyBooksAuthCode").boundingBox();
+      const button = await page.locator("#companyBooksCapitalForm button").boundingBox();
+      expect(button.y - (field.y + field.height), `between the code and its button at ${width}`).toBeGreaterThan(7);
+    }
   });
 
   test("an account with the default bundle alone is told which bundle files the accounts and the statement", async ({ page }) => {
