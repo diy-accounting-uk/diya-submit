@@ -4,7 +4,14 @@
 // app/unit-tests/scripts/deployApp.test.js
 
 import { describe, test, expect } from "vitest";
-import { webSyncCommands, siteCommitOf, parseEnvText, blankedSettings, blankedSettingsMessage } from "../../../scripts/deploy-app.js";
+import {
+  webSyncCommands,
+  siteCommitOf,
+  parseEnvText,
+  blankedSettings,
+  blankedSettingsMessage,
+  requireHeadersSwitch,
+} from "../../../scripts/deploy-app.js";
 import { VIDEO_LIST_CACHE_CONTROL } from "../../../scripts/lib/video/videoSiteFiles.mjs";
 
 const LIVE = ["COGNITO_CLIENT_ID=abc123", "", "GOOGLE_DRIVE_CLIENT_ID=drive-client", "GOOGLE_DRIVE_PICKER_API_KEY=live-key-value", ""].join(
@@ -25,6 +32,25 @@ describe("siteCommitOf", () => {
 
   test.each(["skipDocker", "skipLambdas", "skipWeb"])("is empty when a part keeps what an earlier deploy left: %s", (skipped) => {
     expect(siteCommitOf({ gitSha, treeChanges: "", flags: { ...wholeApp, [skipped]: true } })).toBe("");
+  });
+});
+
+describe("requireHeadersSwitch", () => {
+  test("stops a deployment whose functions all lack the switch", () => {
+    const functions = [
+      { name: "ci-x-app-hmrc-vat-return-post", headers: null },
+      { name: "ci-x-app-bundle-get", headers: "false" },
+    ];
+    expect(() => requireHeadersSwitch(functions, "ci-x-app")).toThrow("Run the whole deploy.yml");
+  });
+
+  test("lets a deployment with the switch go on, and one with no function", () => {
+    const functions = [
+      { name: "ci-x-app-hmrc-vat-return-post", headers: "true" },
+      { name: "ci-x-app-edge", headers: null },
+    ];
+    expect(() => requireHeadersSwitch(functions, "ci-x-app")).not.toThrow();
+    expect(() => requireHeadersSwitch([], "ci-x-app")).not.toThrow();
   });
 });
 

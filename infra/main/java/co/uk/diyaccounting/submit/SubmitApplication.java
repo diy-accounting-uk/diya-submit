@@ -40,6 +40,7 @@ import co.uk.diyaccounting.submit.stacks.McpStack;
 import co.uk.diyaccounting.submit.stacks.OpsStack;
 import co.uk.diyaccounting.submit.stacks.PublishStack;
 import co.uk.diyaccounting.submit.stacks.SelfDestructStack;
+import co.uk.diyaccounting.submit.utils.FraudPreventionSwitch;
 import co.uk.diyaccounting.submit.utils.KindCdk;
 import java.lang.reflect.Field;
 import java.nio.file.Paths;
@@ -192,6 +193,7 @@ public class SubmitApplication {
 
         // Determine environment and deployment name from env or appProps
         String envName = envOr("ENVIRONMENT_NAME", appProps.envName);
+        FraudPreventionSwitch.requireFor(envName);
         String deploymentName = envOr("DEPLOYMENT_NAME", appProps.deploymentName);
 
         // Determine primary environment (account/region) from CDK env

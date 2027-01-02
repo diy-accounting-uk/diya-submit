@@ -4,6 +4,7 @@
 // app/unit-tests/lib/fraudPreventionHeaderCheckQueue.test.js
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { needsFraudPreventionHeaders } from "@app/test-helpers/fraudPreventionPackage.js";
 
 const sqs = vi.hoisted(() => ({ send: vi.fn() }));
 
@@ -47,7 +48,8 @@ afterEach(() => {
 });
 
 describe("enqueueFraudPreventionHeaderCheck", () => {
-  it("sends one message for a new shape, with the shape and no header value", async () => {
+  it("sends one message for a new shape, with the shape and no header value", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: HEADERS, now: DAY_ONE });
     expect(sqs.send).toHaveBeenCalledTimes(1);
     const { QueueUrl, MessageBody } = sqs.send.mock.calls[0][0].input;
@@ -61,19 +63,22 @@ describe("enqueueFraudPreventionHeaderCheck", () => {
     }
   });
 
-  it("sends nothing more for the same shape on the same day, whatever the values", async () => {
+  it("sends nothing more for the same shape on the same day, whatever the values", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: HEADERS, now: DAY_ONE });
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: { ...HEADERS, "Gov-Client-Public-IP": "198.51.100.5" }, now: DAY_ONE });
     expect(sqs.send).toHaveBeenCalledTimes(1);
   });
 
-  it("sends again for the same shape on the next day", async () => {
+  it("sends again for the same shape on the next day", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: HEADERS, now: DAY_ONE });
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: HEADERS, now: DAY_TWO });
     expect(sqs.send).toHaveBeenCalledTimes(2);
   });
 
-  it("sends for a different shape", async () => {
+  it("sends for a different shape", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: HEADERS, now: DAY_ONE });
     const { "Gov-Client-Device-ID": _removed, ...other } = HEADERS;
     await enqueueFraudPreventionHeaderCheck({ api: API, headers: other, now: DAY_ONE });

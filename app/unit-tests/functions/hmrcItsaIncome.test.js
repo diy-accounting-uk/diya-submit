@@ -137,7 +137,7 @@ const onlyHmrcCall = () => {
 describe("the income add-on routes", () => {
   // The first request of a process looks up the vendor's public IP once; answer it before the tests.
   beforeAll(async () => {
-    const { detectVendorPublicIp } = await import("@app/lib/buildFraudHeaders.js");
+    const { detectVendorPublicIp } = await import("@app/lib/fraudPrevention.js");
     const fetchMock = setupFetchMock();
     fetchMock.mockResolvedValue(new Response("203.0.113.1", { status: 200 }));
     await detectVendorPublicIp();

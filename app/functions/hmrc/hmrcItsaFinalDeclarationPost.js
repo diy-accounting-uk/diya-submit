@@ -47,7 +47,7 @@ import { polledFiling } from "../../services/hmrcFilingOutcome.js";
 import { processFiling, sendFiling } from "../../services/hmrcFilingSend.js";
 import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
 import { filedAnswer } from "../../services/filedAnswer.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/fraudPrevention.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { publishActivityEvent, publishActivityFailureEvent, resolveActorClass } from "../../lib/activityAlert.js";
 import { emitMetric } from "../../lib/emfMetrics.js";

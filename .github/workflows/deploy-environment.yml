@@ -117,6 +117,13 @@ on:
       - 'app/lib/trustedEvents/**'
       - 'app/lib/githubIssueApi.js'
       - 'app/data/dynamoDbTrustedEventLedgerRepository.js'
+      # The image, and the closed package in it, of the worker that checks the fraud prevention headers
+      - 'closed-package.json'
+      - 'Dockerfile'
+      - 'scripts/closed-install.mjs'
+      - 'scripts/docker-build.sh'
+      - 'app/functions/hmrc/hmrcFphCheckWorker.js'
+      - 'app/lib/fraudPrevention.js'
       # Customer email Lambda source
       - 'app/functions/email/**'
       - 'app/lib/customerEmail*.js'

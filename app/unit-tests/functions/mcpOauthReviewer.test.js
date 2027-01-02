@@ -3,6 +3,7 @@
 
 import { createHash } from "node:crypto";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { needsFraudPreventionHeaders } from "@app/test-helpers/fraudPreventionPackage.js";
 
 const loggedLines = [];
 vi.mock("@app/lib/logger.js", async (importOriginal) => {
@@ -182,7 +183,10 @@ describe("the consent page", () => {
 });
 
 describe("the reviewer sign-in", () => {
-  it("signs the configured user in and answers a page that refreshes to the application with a code that holds no tokens", async () => {
+  it("signs the configured user in and answers a page that refreshes to the application with a code that holds no tokens", async ({
+    skip,
+  }) => {
+    needsFraudPreventionHeaders(skip);
     const asked = await consentPageFor();
     const result = await reviewerPost(asked);
     expect(result.statusCode).toBe(200);

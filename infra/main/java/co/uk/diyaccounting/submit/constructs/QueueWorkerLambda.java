@@ -5,6 +5,7 @@
 
 package co.uk.diyaccounting.submit.constructs;
 
+import co.uk.diyaccounting.submit.utils.FraudPreventionSwitch;
 import co.uk.diyaccounting.submit.utils.IntegrationCallAccess;
 import java.util.List;
 import java.util.Map;
@@ -111,7 +112,7 @@ public class QueueWorkerLambda {
                                 .tagOrDigest(baseImageTag)
                                 .cmd(List.of(workerHandler))
                                 .build()))
-                .environment(environment)
+                .environment(FraudPreventionSwitch.withSwitch(environment))
                 .functionName(workerFunctionName)
                 .timeout(workerTimeout)
                 .memorySize(256)

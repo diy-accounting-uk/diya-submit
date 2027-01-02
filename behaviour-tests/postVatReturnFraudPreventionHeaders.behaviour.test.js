@@ -40,6 +40,8 @@ import {
 } from "./helpers/fileHelper.js";
 import { exportAllTables } from "./helpers/dynamodb-export.js";
 import {
+  sendsFraudPreventionHeaders,
+  WITHOUT_FRAUD_PREVENTION_HEADERS,
   assertConsistentHashedSub,
   assertEssentialFraudPreventionHeadersPresent,
   assertFraudPreventionHeaders,
@@ -146,6 +148,7 @@ test.afterEach(async ({ page }, testInfo) => {
 });
 
 test("Verify fraud prevention headers for VAT return submission", async ({ page }, testInfo) => {
+  test.skip(!sendsFraudPreventionHeaders, WITHOUT_FRAUD_PREVENTION_HEADERS);
   test.skip(!isSyntheticMode(), "the fraud prevention headers validation feedback needs HMRC_ACCOUNT=synthetic");
 
   const testUrl = baseUrl;

@@ -7,6 +7,7 @@ package co.uk.diyaccounting.submit.constructs;
 
 import static co.uk.diyaccounting.submit.utils.Kind.infof;
 
+import co.uk.diyaccounting.submit.utils.FraudPreventionSwitch;
 import co.uk.diyaccounting.submit.utils.IntegrationCallAccess;
 import co.uk.diyaccounting.submit.utils.OperatorEmailsHelper;
 import java.util.ArrayList;
@@ -81,7 +82,7 @@ public class AsyncApiLambda extends ApiLambda {
 
         this.workerLambda = DockerImageFunction.Builder.create(scope, props.idPrefix() + "-worker-fn")
                 .code(DockerImageCode.fromEcr(repository, imageCodeProps))
-                .environment(props.environment())
+                .environment(FraudPreventionSwitch.withSwitch(props.environment()))
                 .functionName(props.workerFunctionName())
                 .timeout(props.workerLambdaTimeout())
                 .memorySize(props.workerMemorySize())

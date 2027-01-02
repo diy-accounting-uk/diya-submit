@@ -250,8 +250,13 @@ or `age` fails, the task is `not-done` with the error in the body.
   over the file and fail with `InvalidClientTokenId`. Start every command that calls AWS (the CLI,
   `scripts/proxy-secrets.sh`, a narrated `npm run video:record`) with
   `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN`.
-- The role may call `polly:SynthesizeSpeech` in eu-west-2 and read the two `ci/` secrets that
-  `scripts/proxy-secrets.sh` reads. Every other AWS call is denied.
+- The role may call `polly:SynthesizeSpeech` in eu-west-2, read the two `ci/` secrets that
+  `scripts/proxy-secrets.sh` reads, and read the store of the closed npm package. Every other AWS call is denied.
+- A worker starts without the closed package that builds HMRC's fraud prevention headers, and its code runs with
+  `DIYA_FRAUD_PREVENTION_HEADERS` `false`. When a task needs the headers, load the credentials, then run
+  `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY -u AWS_SESSION_TOKEN AWS_PROFILE=diya-submit-ci DIYA_FRAUD_PREVENTION_HEADERS=true npm run closed:install`
+  and put `DIYA_FRAUD_PREVENTION_HEADERS=true` before each command that runs the code. `npm ci` takes the package
+  out again. Never commit the package or a line of its code.
 - Never print, `cat`, copy or commit `~/.aws/credentials`, and never echo a variable that holds a
   key. A key in your transcript stays readable after the file expires.
 

@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import { expect } from "@playwright/test";
 import { createLogger } from "@app/lib/logger.js";
+import { FRAUD_PREVENTION_SPEC_VERSION } from "@app/lib/fraudPrevention.js";
 import { hashSub, initializeSalt, isSaltInitialized } from "@app/services/subHasher.js";
 
 const logger = createLogger({ source: "behaviour-tests/helpers/dynamodb-assertions.js" });
@@ -226,43 +227,13 @@ export async function assertConsistentHashedSub(exportFilePath, description = ""
   return authenticatedHashedSubs;
 }
 
-/**
- * HMRC Fraud Prevention headers that are intentionally NOT supplied.
- * These headers are documented to HMRC as not applicable for this application.
- *
- * - gov-vendor-license-ids: Open-source software with no license keys
- *
- * @see buildFraudHeaders.js for server-side header generation
- * @see submit.js buildGovClientHeaders() for client-side header generation
- */
-export const intentionallyNotSuppliedHeaders = [];
+// The lists of the headers are in the closed package with the headers, so a run that sends none has nothing to check.
+export const sendsFraudPreventionHeaders = FRAUD_PREVENTION_SPEC_VERSION !== "none";
+export const WITHOUT_FRAUD_PREVENTION_HEADERS = "DIYA_FRAUD_PREVENTION_HEADERS is not true, so no fraud prevention header is sent";
 
-/**
- * Essential HMRC Fraud Prevention headers that MUST be present in every HMRC API request.
- * These are generated client-side (browser) or server-side (buildFraudHeaders.js).
- * The Express server injects synthetic CloudFront headers in simulator mode so that
- * network-dependent headers (public IP, port, forwarded) are also available for testing.
- *
- * See HMRC spec: https://developer.service.hmrc.gov.uk/guides/fraud-prevention/connection-method/web-app-via-server/
- */
-export const essentialFraudPreventionHeaders = [
-  // Server-side (buildFraudHeaders.js)
-  "gov-client-connection-method",
-  "gov-client-user-ids",
-  "gov-client-public-ip",
-  "gov-client-public-port",
-  "gov-vendor-product-name",
-  "gov-vendor-version",
-  "gov-vendor-public-ip",
-  "gov-vendor-forwarded",
-  // Client-side (hmrc-service.js, passed as request headers)
-  "gov-client-multi-factor",
-  "gov-client-device-id",
-  "gov-client-browser-js-user-agent",
-  "gov-client-screens",
-  "gov-client-timezone",
-  "gov-client-window-size",
-];
+export const { intentionallyNotSuppliedHeaders, essentialFraudPreventionHeaders } = sendsFraudPreventionHeaders
+  ? await import("@diya-private/fraud-prevention/expected-headers")
+  : { intentionallyNotSuppliedHeaders: [], essentialFraudPreventionHeaders: [] };
 
 /**
  * Assert that essential fraud prevention headers are present in an HMRC API request.
@@ -270,6 +241,10 @@ export const essentialFraudPreventionHeaders = [
  * @param {string} context - Description of the request for error messages
  */
 export function assertEssentialFraudPreventionHeadersPresent(hmrcApiRequest, context = "HMRC API request") {
+  if (!sendsFraudPreventionHeaders) {
+    console.log(`[DynamoDB Assertions]: Skipping the header check of ${context}: ${WITHOUT_FRAUD_PREVENTION_HEADERS}`);
+    return;
+  }
   const requestHeaders = hmrcApiRequest.httpRequest?.headers || {};
   const headerKeysLower = Object.keys(requestHeaders).map((k) => k.toLowerCase());
 
@@ -289,6 +264,10 @@ export async function assertFraudPreventionHeaders(
   allValidFeedbackHeaders = false,
   filterByUserSub = null,
 ) {
+  if (!sendsFraudPreventionHeaders) {
+    console.log(`[DynamoDB Assertions]: Skipping the header check: ${WITHOUT_FRAUD_PREVENTION_HEADERS}`);
+    return;
+  }
   // When filterByUserSub is provided, only check records belonging to the current test user.
   // This prevents false failures in CI where the DynamoDB table contains historical records
   // from old test runs (e.g. before MFA was implemented).

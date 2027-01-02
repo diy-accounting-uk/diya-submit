@@ -54,6 +54,7 @@ class SubmitEnvironmentCollabRelayCdkTest {
         @SetEnvironmentVariable(key = "ENVIRONMENT_NAME", value = "ci"),
         @SetEnvironmentVariable(key = "DEPLOYMENT_NAME", value = "ci"),
         @SetEnvironmentVariable(key = "BASE_IMAGE_TAG", value = "env-collab-relay-test"),
+        @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
         @SetEnvironmentVariable(key = "COLLAB_COORDINATOR_PUBLIC_KEY_PATH", value = "target/no-such-coordinator.pub"),
         @SetEnvironmentVariable(
                 key = "GOOGLE_CLIENT_SECRET_ARN",
@@ -77,6 +78,7 @@ class SubmitEnvironmentCollabRelayCdkTest {
         @SetEnvironmentVariable(key = "ENVIRONMENT_NAME", value = "prod"),
         @SetEnvironmentVariable(key = "DEPLOYMENT_NAME", value = "prod"),
         @SetEnvironmentVariable(key = "BASE_IMAGE_TAG", value = "env-collab-relay-test"),
+        @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
         @SetEnvironmentVariable(
                 key = "GOOGLE_CLIENT_SECRET_ARN",
                 value = "arn:aws:secretsmanager:eu-west-2:111111111111:secret:relay-google-secret"),

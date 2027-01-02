@@ -232,7 +232,7 @@ export async function ingestHandler(event) {
     }
 
     // O28: read the MFA signal off the ID token sent in X-Id-Token, if any, to build
-    // Gov-Client-Multi-Factor server-side in buildFraudHeaders.js.
+    // Gov-Client-Multi-Factor server-side in the fraud prevention package (app/lib/fraudPrevention.js).
     const mfaContext = await extractMfaContext(headers, payload.sub);
 
     // Generate allow policy with JWT claims in context

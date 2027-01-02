@@ -132,6 +132,9 @@ on:
       - '.env.prod'
       - '**/cdk.json'
       - 'Dockerfile'
+      - 'closed-package.json'
+      - 'scripts/closed-install.mjs'
+      - 'scripts/docker-build.sh'
       - 'LICENSE'
       - 'package.json'
       - 'package-lock.json'
@@ -449,7 +452,7 @@ jobs:
         :(glob)app/data/** :(glob)app/functions/** :(glob)app/lib/** :(glob)app/services/**
         :(glob)mcp/lib/** :(glob)mcp/bin/** mcp/package.json mcp/package-lock.json
         :(glob)infra/main/** :(glob)web/public/** experiments.toml .env.ci .env.prod :(glob)**/cdk.json
-        Dockerfile LICENSE package.json package-lock.json pom.xml
+        Dockerfile closed-package.json scripts/closed-install.mjs scripts/docker-build.sh LICENSE package.json package-lock.json pom.xml
         web/public/submit.catalogue.toml submit.passes.toml lifecycle.toml referrals.toml running-costs.toml
         secrets-rotation.toml infra/stripe/stripe.toml infra/google/ads/ads.toml infra/microsoft/ads/msads.toml
         :(glob).github/actions/** .github/workflows/deploy.yml
@@ -807,6 +810,7 @@ jobs:
         timeout-minutes: 6
         with:
           npm-install: scripts
+          closed-package: read-role
 
       - run: npm run test:coverage
 

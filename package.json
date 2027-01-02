@@ -8,7 +8,8 @@
     "submit": "app/bin/main.js"
   },
   "scripts": {
-    "prepare": "node .githooks/install.mjs",
+    "prepare": "node .githooks/install.mjs && node scripts/closed-install.mjs",
+    "closed:install": "node scripts/closed-install.mjs",
     "build": "./mvnw clean verify && git restore web/public/submit.deployment-name.txt web/public/submit.environment-name.txt || true",
     "start": "npm run start:simulator",
     "site:screenshots": "node scripts/site-screenshots.mjs",
@@ -28,7 +29,7 @@
     "linting": "eslint .",
     "linting-fix": "eslint --fix . && git restore web/public/submit.deployment-name.txt web/public/submit.environment-name.txt || true",
     "lint:workflows": "./scripts/validate-workflows.sh",
-    "docker:build": "docker build -t submit-base:latest -f Dockerfile .",
+    "docker:build": "scripts/docker-build.sh --load -t submit-base:latest",
     "deploy:app": "node scripts/deploy-app.js",
     "deploy:app-ci": "npx dotenv run -q -f .env.ci -- npm run deploy:app --",
     "deploy:app-prod": "npx dotenv run -q -f .env.prod -- npm run deploy:app --",
@@ -479,6 +480,7 @@
   },
   "devDependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1197.0",
+    "@aws-sdk/client-codeartifact": "^3.1197.0",
     "@aws-sdk/client-dynamodb": "^3.1184.0",
     "@aws-sdk/lib-dynamodb": "^3.1197.0",
     "@axe-core/cli": "^4.14.1",

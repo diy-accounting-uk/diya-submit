@@ -348,6 +348,7 @@ class AnalyticsStackTest {
     @Nested
     @SetEnvironmentVariable.SetEnvironmentVariables({
         @SetEnvironmentVariable(key = "ENVIRONMENT_NAME", value = "prod"),
+        @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
         @SetEnvironmentVariable(key = "LAKE_ACCOUNT_ID", value = "240256170924"),
     })
     class WhenTheLakeIsInItsOwnAccount {

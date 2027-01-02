@@ -104,7 +104,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [HMRC-23](#hmrc-23-exchange-an-hmrc-oauth-code-for-a-token) Exchange an HMRC OAuth code for a token: use when an OAuth authorisation code from HMRC must become an access token.
     - [HMRC-24](#hmrc-24-verify-hmrc-agent-authorisation-for-a-client) Verify HMRC agent authorisation for a client: use when a practice must check its access token carries a delegated client relationship.
   - [HMRC API plumbing](#hmrc-api-plumbing-hmrc)
-    - [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers) Build HMRC fraud-prevention headers: use when a call to any HMRC API needs Gov-Client or Gov-Vendor fraud-prevention headers.
+    - [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package) Take HMRC's fraud prevention headers from the closed package: use when code needs a fraud prevention function, or a process must run with or without the closed package.
     - [HMRC-26](#hmrc-26-monitor-hmrc-fraud-prevention-header-compliance) Monitor HMRC fraud-prevention header compliance: use when HMRC's monthly fraud-prevention header feedback email must be checked or tracked.
     - [HMRC-27](#hmrc-27-validate-hmrc-identifiers-dates-and-amounts) Validate HMRC identifiers, dates and amounts: use when a VRN, NINO, UTR, period key, ISO date, tax year or amount must be validated.
     - [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations) Format and match HMRC obligations: use when a raw HMRC obligation must be shown to a customer or matched to entered dates.
@@ -118,7 +118,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [HMRC-36](#hmrc-36-provide-itsa-behaviour-test-step-helpers) Provide ITSA behaviour-test step helpers: use when an ITSA behaviour-test spec needs a shared init, fill, submit or verify step.
     - [HMRC-37](#hmrc-37-plan-the-hmrc-mtd-vat-and-itsa-rollout) Plan the HMRC MTD VAT and ITSA rollout: use when the path to HMRC production approval or the ITSA phase 2 build needs a plan.
     - [HMRC-38](#hmrc-38-check-readiness-for-the-itsa-recognition-email) Check readiness for the ITSA recognition email: use when the operator asks whether the Income Tax (MTD) recognition email can go to HMRC, or names a send day.
-    - [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it) Describe fraud prevention headers as a shape and build a synthetic request from it: use when the structure of an HMRC request's fraud prevention headers must leave the request path without any value in it, or a synthetic request with that structure must be built for HMRC's validator.
     - [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator) Queue a new fraud prevention header shape for HMRC's validator: use when a request to HMRC has a fraud prevention header structure that the validator consumer has not checked today.
     - [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values) Check a header shape with HMRC's validator using synthetic values: use when the structure of the fraud prevention headers that the service sends must be checked against HMRC's own validator, without any customer value reaching HMRC.
 - **[Companies House filing](#companies-house-filing-ch)**
@@ -250,6 +249,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap) Remove unlisted pages from the published sitemap: use when a deployed web root must not list pages for activities that the environment does not list, such as preview pages on prod.
     - [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment) Write the videos, the bundles and the home activity list into the deployed pages for the environment: use when the deployed videos pages and the bundles page must hold, in their HTML, only the videos and bundles that the environment lists, for a crawler or an assistant that runs no JavaScript.
     - [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job: use when a workflow job needs Node, the npm dependencies or a JDK, and you would otherwise write the setup-node, npm ci and setup-java steps again.
+    - [OPS-233](#ops-233-install-the-closed-npm-package) Install the closed npm package: use when a laptop, a workflow job or the Lambda image needs the closed package that closed-package.json pins, or its version changes.
     - [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role: use when a workflow job needs AWS credentials, and you would otherwise write the actions-role and deploy-role configure-aws-credentials steps again.
     - [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment: use when reading or changing the order in which the application stacks of one deployment deploy.
     - [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls: use when a `cdk deploy` job sits for an hour with one resource CREATE_IN_PROGRESS, or before it makes a change set, and the log shows nothing.
@@ -317,7 +317,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [OPS-34](#ops-34-validate-github-actions-workflow-files) Validate GitHub Actions workflow files: use when a workflow file's syntax or deployment-safety conventions need checking before a push.
     - [OPS-35](#ops-35-verify-third-party-console-configuration-against-declared-state) Verify third-party console configuration against declared state: use when a third-party console's live configuration must be checked against the declared infra/** state.
     - [OPS-36](#ops-36-configure-dependabot-dependency-updates) Configure Dependabot dependency updates: use when checking or changing which ecosystems Dependabot updates, or its schedule.
-    - [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request) Read the closed package from a pull request: use when a pull request's jobs must install the closed npm package, or its read role or its store changed.
     - [OPS-37](#ops-37-check-https-certificate-expiry) Check HTTPS certificate expiry: use when checking whether a served domain's certificate is close to expiry.
     - [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc) Renew the local TLS certificate by GitHub OIDC: use when the Let's Encrypt certificate for local.submit.diyaccounting.co.uk is within 30 days of expiry, or you want to prove that renewal works without an SSO session.
     - [OPS-38](#ops-38-run-the-weekly-compliance-test-check) Run the weekly compliance-test check: use when a compliance commitment's status needs re-checking, or a new commitment needs adding to compliance.toml.
@@ -552,7 +551,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
     - [DEV-02](#dev-02-simulate-local-app-oauth) Simulate local app OAuth: use when the proxy variant needs a login flow without the Docker mock-oauth2-server.
     - [DEV-03](#dev-03-simulate-hmrc-oauth) Simulate HMRC OAuth: use when a test needs HMRC's sign-in and grant-permission flow without a real HMRC account.
     - [DEV-04](#dev-04-simulate-companies-house-identity-and-filing) Simulate Companies House identity and filing: use when a test needs Companies House sign-in, company lookup or accounts filing without the real API.
-    - [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers) Simulate HMRC Agent Authorisation and fraud-prevention headers: use when a test needs an agent-client invitation flow or must check Gov-Client/Gov-Vendor headers.
+    - [DEV-05](#dev-05-simulate-hmrc-agent-authorisation) Simulate HMRC Agent Authorisation: use when a test needs an agent-client invitation flow.
     - [DEV-06](#dev-06-simulate-hmrc-test-user-provisioning-and-api-docs) Simulate HMRC test-user provisioning and API docs: use when a test needs a fresh HMRC sandbox-style test user, or a session needs the simulator's own API docs.
     - [DEV-07](#dev-07-simulate-the-public-demos-billing-and-oauth) Simulate the public demo's billing and OAuth: use when the public demo app needs a mock OAuth authorize URL, a mock token exchange, or fake Stripe billing.
   - [Simulator tax APIs](#simulator-tax-apis-dev)
@@ -1223,8 +1222,8 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [ITSA periodic and annual submissions](#itsa-periodic-and-annual-submissions-hmrc): [HMRC-12](#hmrc-12-submit-and-manage-self-employment-periodic-updates) Submit and manage self-employment periodic updates · [HMRC-13](#hmrc-13-submit-and-manage-the-self-employment-annual-summary) Submit and manage the self-employment annual summary · [HMRC-14](#hmrc-14-submit-and-manage-uk-property-periodic-updates) Submit and manage UK property periodic updates · [HMRC-15](#hmrc-15-submit-and-manage-the-uk-property-annual-summary) Submit and manage the UK property annual summary · [HMRC-39](#hmrc-39-submit-and-manage-foreign-property-periodic-updates-and-property-details) Submit and manage foreign property periodic updates and property details · [HMRC-40](#hmrc-40-submit-and-manage-the-foreign-property-annual-summary-and-its-adjustments) Submit and manage the foreign property annual summary and its adjustments
 - [ITSA year-end processing](#itsa-year-end-processing-hmrc): [HMRC-16](#hmrc-16-trigger-and-adjust-the-business-source-adjustable-summary) Trigger and adjust the Business Source Adjustable Summary · [HMRC-17](#hmrc-17-manage-itsa-losses-and-claims) Manage ITSA losses and claims · [HMRC-18](#hmrc-18-manage-itsa-tax-liability-adjustments) Manage ITSA tax liability adjustments · [HMRC-19](#hmrc-19-calculate-itsa-tax-liability) Calculate ITSA tax liability · [HMRC-20](#hmrc-20-retrieve-itsa-crystallisation-obligations) Retrieve ITSA crystallisation obligations · [HMRC-21](#hmrc-21-submit-the-itsa-final-declaration) Submit the ITSA final declaration · [HMRC-44](#hmrc-44-manage-a-subcontractors-cis-deductions-for-income-tax) Manage a subcontractor's CIS deductions for Income Tax · [HMRC-46](#hmrc-46-manage-a-persons-dividends-savings-employment-and-pensions-income-for-income-tax) Manage a person's dividends, savings, employment and pensions income for Income Tax
 - [Receipts and HMRC authentication](#receipts-and-hmrc-authentication-hmrc): [HMRC-22](#hmrc-22-store-and-retrieve-hmrc-submission-receipts) Store and retrieve HMRC submission receipts · [HMRC-23](#hmrc-23-exchange-an-hmrc-oauth-code-for-a-token) Exchange an HMRC OAuth code for a token · [HMRC-24](#hmrc-24-verify-hmrc-agent-authorisation-for-a-client) Verify HMRC agent authorisation for a client
-- [HMRC API plumbing](#hmrc-api-plumbing-hmrc): [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers) Build HMRC fraud-prevention headers · [HMRC-26](#hmrc-26-monitor-hmrc-fraud-prevention-header-compliance) Monitor HMRC fraud-prevention header compliance · [HMRC-27](#hmrc-27-validate-hmrc-identifiers-dates-and-amounts) Validate HMRC identifiers, dates and amounts · [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations) Format and match HMRC obligations · [HMRC-29](#hmrc-29-call-the-hmrc-api) Call the HMRC API · [HMRC-30](#hmrc-30-persist-async-hmrc-api-request-state) Persist async HMRC API request state
-- [HMRC infrastructure and test tooling](#hmrc-infrastructure-and-test-tooling-hmrc): [HMRC-31](#hmrc-31-wire-hmrc-lambda-handlers-into-cdk-stacks) Wire HMRC Lambda handlers into CDK stacks · [HMRC-32](#hmrc-32-register-and-verify-hmrc-developer-hub-application-config) Register and verify HMRC Developer Hub application config · [HMRC-33](#hmrc-33-drive-hmrcs-sandbox-authorisation-flow-for-test-scripts) Drive HMRC's sandbox authorisation flow for test scripts · [HMRC-34](#hmrc-34-file-a-full-itsa-tax-year-in-sandbox) File a full ITSA tax year in sandbox · [HMRC-36](#hmrc-36-provide-itsa-behaviour-test-step-helpers) Provide ITSA behaviour-test step helpers · [HMRC-37](#hmrc-37-plan-the-hmrc-mtd-vat-and-itsa-rollout) Plan the HMRC MTD VAT and ITSA rollout · [HMRC-38](#hmrc-38-check-readiness-for-the-itsa-recognition-email) Check readiness for the ITSA recognition email · [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it) Describe fraud prevention headers as a shape and build a synthetic request from it · [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator) Queue a new fraud prevention header shape for HMRC's validator · [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values) Check a header shape with HMRC's validator using synthetic values
+- [HMRC API plumbing](#hmrc-api-plumbing-hmrc): [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package) Take HMRC's fraud prevention headers from the closed package · [HMRC-26](#hmrc-26-monitor-hmrc-fraud-prevention-header-compliance) Monitor HMRC fraud-prevention header compliance · [HMRC-27](#hmrc-27-validate-hmrc-identifiers-dates-and-amounts) Validate HMRC identifiers, dates and amounts · [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations) Format and match HMRC obligations · [HMRC-29](#hmrc-29-call-the-hmrc-api) Call the HMRC API · [HMRC-30](#hmrc-30-persist-async-hmrc-api-request-state) Persist async HMRC API request state
+- [HMRC infrastructure and test tooling](#hmrc-infrastructure-and-test-tooling-hmrc): [HMRC-31](#hmrc-31-wire-hmrc-lambda-handlers-into-cdk-stacks) Wire HMRC Lambda handlers into CDK stacks · [HMRC-32](#hmrc-32-register-and-verify-hmrc-developer-hub-application-config) Register and verify HMRC Developer Hub application config · [HMRC-33](#hmrc-33-drive-hmrcs-sandbox-authorisation-flow-for-test-scripts) Drive HMRC's sandbox authorisation flow for test scripts · [HMRC-34](#hmrc-34-file-a-full-itsa-tax-year-in-sandbox) File a full ITSA tax year in sandbox · [HMRC-36](#hmrc-36-provide-itsa-behaviour-test-step-helpers) Provide ITSA behaviour-test step helpers · [HMRC-37](#hmrc-37-plan-the-hmrc-mtd-vat-and-itsa-rollout) Plan the HMRC MTD VAT and ITSA rollout · [HMRC-38](#hmrc-38-check-readiness-for-the-itsa-recognition-email) Check readiness for the ITSA recognition email · [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator) Queue a new fraud prevention header shape for HMRC's validator · [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values) Check a header shape with HMRC's validator using synthetic values
 <!-- /generated:area HMRC -->
 
 ### VAT filing (HMRC)
@@ -1248,7 +1247,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `app/functions/hmrc/hmrcVatReturnPost.js:ingestHandler`; `app/functions/hmrc/hmrcVatReturnPost.js:submitVat`
 - **Files:** app/functions/hmrc/hmrcVatReturnPost.js, app/unit-tests/functions/hmrcVatReturnPost.test.js, app/unit-tests/functions/hmrcVatReturnPost.activity.test.js, app/unit-tests/functions/hmrcVatReturnPost.worker.test.js, app/system-tests/hmrcVatJourney.system.test.js, app/system-tests/hmrcVatScenarios.system.test.js, app/system-tests/vatValidation.test.js, behaviour-tests/postVatReturn.behaviour.test.js, behaviour-tests/postVatReturnFraudPreventionHeaders.behaviour.test.js, behaviour-tests/vatSchemes.behaviour.test.js, behaviour-tests/vatValidation.behaviour.test.js, behaviour-tests/submitVat.behaviour.test.js, behaviour-tests/steps/behaviour-hmrc-vat-steps.js, web/public/hmrc/vat/submitVat.html, web/unit-tests/vatFlow.frontend.test.js, web/public/prefetch/prefetch-hmrc-vat-return-head.js
 - **Keywords:** vat return, submit vat, mtd vat, 9-box, period key, vat obligations, submitvat worker, vat scheme, fraud prevention headers, receipt
-- **Related:** HMRC-03, HMRC-07, HMRC-22, HMRC-25
+- **Related:** HMRC-03, HMRC-07, HMRC-22, HMRC-47
 
 #### HMRC-02 Retrieve a submitted VAT return
 
@@ -1574,7 +1573,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 ### HMRC API plumbing (HMRC)
 
 <!-- generated:group hmrc-api-plumbing-hmrc -->
-- [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers) Build HMRC fraud-prevention headers
+- [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package) Take HMRC's fraud prevention headers from the closed package
 - [HMRC-26](#hmrc-26-monitor-hmrc-fraud-prevention-header-compliance) Monitor HMRC fraud-prevention header compliance
 - [HMRC-27](#hmrc-27-validate-hmrc-identifiers-dates-and-amounts) Validate HMRC identifiers, dates and amounts
 - [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations) Format and match HMRC obligations
@@ -1582,15 +1581,15 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [HMRC-30](#hmrc-30-persist-async-hmrc-api-request-state) Persist async HMRC API request state
 <!-- /generated:group hmrc-api-plumbing-hmrc -->
 
-#### HMRC-25 Build HMRC fraud-prevention headers
+#### HMRC-47 Take HMRC's fraud prevention headers from the closed package
 
-- **Use when:** a call to any HMRC API needs Gov-Client or Gov-Vendor fraud-prevention headers.
-- **Does:** buildFraudHeaders.js constructs the Gov-Client and Gov-Vendor headers HMRC's fraud-prevention spec requires. It detects the vendor's public IP via checkip.amazonaws.com and caches it per Lambda cold start. It sends WEB_APP_VIA_SERVER for the browser, DESKTOP_APP_VIA_SERVER for the stdio MCP server and OTHER_VIA_SERVER for the hosted MCP endpoint, whose caller's address arrives signed in x-mcp-hosted-client.
-- **Run:** `import { buildFraudHeaders } from "app/lib/buildFraudHeaders.js"`
-- **Entry:** `app/lib/buildFraudHeaders.js:buildFraudHeaders`
-- **Files:** app/lib/buildFraudHeaders.js, app/lib/hostedClientAddress.js, app/unit-tests/lib/buildFraudHeaders.test.js, app/unit-tests/lib/hostedClientAddress.test.js
-- **Keywords:** fraud prevention headers, gov-client, gov-vendor, device id, vendor ip, checkip
-- **Related:** HMRC-26, HMRC-29
+- **Use when:** code needs a fraud prevention function, or a process must run with or without the closed package.
+- **Does:** fraudPrevention.js reads DIYA_FRAUD_PREVENTION_HEADERS. With true it imports @diya-private/fraud-prevention, gives the package Submit's salt, fetch, product name and logger, and exports its functions; a process without the package stops at its start. With false, the default, it exports the same names, sends no Gov-Client or Gov-Vendor header, passes HMRC's sandbox header Gov-Test-Scenario on, and needs no package.
+- **Run:** `import { buildFraudHeaders } from "app/lib/fraudPrevention.js"`
+- **Entry:** `app/lib/fraudPrevention.js:buildFraudHeaders`
+- **Files:** app/lib/fraudPrevention.js, app/unit-tests/lib/fraudPrevention.test.js
+- **Keywords:** fraud prevention headers, closed package, diya-private, DIYA_FRAUD_PREVENTION_HEADERS, optional package, gov-client, gov-vendor, device id, vendor ip, header shape, synthetic request
+- **Related:** HMRC-26, HMRC-29, HMRC-42
 
 #### HMRC-26 Monitor HMRC fraud-prevention header compliance
 
@@ -1600,7 +1599,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `scripts/lib/fraudPreventionHeaderReport.js:parseFraudPreventionHeaderReport`; `scripts/fraud-header-email-check.js:checkFraudPreventionHeaders`; `scripts/compliance-fraud-headers-rows.js:toRow`
 - **Files:** scripts/lib/fraudPreventionHeaderReport.js, app/unit-tests/scripts/fraudPreventionHeaderReport.test.js, scripts/fraud-header-email-check.js, app/unit-tests/scripts/fraudHeaderEmailCheck.test.js, scripts/compliance-fraud-headers-rows.js, app/unit-tests/scripts/complianceFraudHeadersRows.test.js, hmrc-fraud-prevention.md
 - **Keywords:** fraud prevention compliance, monthly feedback email, launchd, telegram alert, compliance dashboard, gyb mail mirror
-- **Related:** HMRC-25
+- **Related:** HMRC-47
 
 #### HMRC-27 Validate HMRC identifiers, dates and amounts
 
@@ -1630,7 +1629,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `app/services/hmrcApi.js:hmrcHttpGet`; `app/services/hmrcApi.js:sendToHmrc`; `app/services/hmrcApi.js:validateHmrcAccessToken`; `web/public/lib/services/hmrc-service.js`
 - **Files:** app/services/hmrcApi.js, app/unit-tests/services/hmrcApi.test.js, app/unit-tests/services/hmrcSendPath.test.js, web/public/lib/services/hmrc-service.js, web/unit-tests/hmrc-service.test.js
 - **Keywords:** hmrc http client, send path, fraud prevention header violation, error classification, access token validation, authorizedfetch, hmrc-service
-- **Related:** HMRC-25, HMRC-30, OPS-164
+- **Related:** HMRC-47, HMRC-30, OPS-164
 
 #### HMRC-30 Persist async HMRC API request state
 
@@ -1652,7 +1651,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [HMRC-36](#hmrc-36-provide-itsa-behaviour-test-step-helpers) Provide ITSA behaviour-test step helpers
 - [HMRC-37](#hmrc-37-plan-the-hmrc-mtd-vat-and-itsa-rollout) Plan the HMRC MTD VAT and ITSA rollout
 - [HMRC-38](#hmrc-38-check-readiness-for-the-itsa-recognition-email) Check readiness for the ITSA recognition email
-- [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it) Describe fraud prevention headers as a shape and build a synthetic request from it
 - [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator) Queue a new fraud prevention header shape for HMRC's validator
 - [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values) Check a header shape with HMRC's validator using synthetic values
 <!-- /generated:group hmrc-infrastructure-and-test-tooling-hmrc -->
@@ -1727,16 +1725,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Keywords:** itsa readiness, recognition email, production approval, sdst, minimum functionality standards, evidence, send day, 14-day window
 - **Related:** HMRC-34, HMRC-37
 
-#### HMRC-41 Describe fraud prevention headers as a shape and build a synthetic request from it
-
-- **Use when:** the structure of an HMRC request's fraud prevention headers must leave the request path without any value in it, or a synthetic request with that structure must be built for HMRC's validator.
-- **Does:** fraudPreventionHeaderShape reduces the headers of an HMRC request to a shape: the connection method, the header names, a class for each value (ipv4, uuid, timestamp, a list of key names) and the type of the multi-factor header. It holds no value from the request. The shapeHash is the SHA-256 of that shape. syntheticFraudPreventionHeaders builds a header set with the same structure from fixed test values, the addresses the caller passes and the current time, and uses no value of the request that the shape came from.
-- **Run:** `import { fraudPreventionHeaderShape, syntheticFraudPreventionHeaders } from "app/lib/fraudPreventionHeaderShape.js"`
-- **Entry:** `app/lib/fraudPreventionHeaderShape.js:fraudPreventionHeaderShape`; `app/lib/fraudPreventionHeaderShape.js:syntheticFraudPreventionHeaders`
-- **Files:** app/lib/fraudPreventionHeaderShape.js, app/unit-tests/lib/fraudPreventionHeaderShape.test.js
-- **Keywords:** fraud prevention headers, header shape, shape hash, synthetic headers, hmrc validator, no customer value
-- **Related:** HMRC-29, HMRC-42, HMRC-43
-
 #### HMRC-42 Queue a new fraud prevention header shape for HMRC's validator
 
 - **Use when:** a request to HMRC has a fraud prevention header structure that the validator consumer has not checked today.
@@ -1745,17 +1733,17 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `app/lib/fraudPreventionHeaderCheckQueue.js:enqueueFraudPreventionHeaderCheck`
 - **Files:** app/lib/fraudPreventionHeaderCheckQueue.js, app/unit-tests/lib/fraudPreventionHeaderCheckQueue.test.js
 - **Keywords:** fraud prevention headers, sqs, validator queue, shape sampling, best effort
-- **Related:** HMRC-41, HMRC-43
+- **Related:** HMRC-47, HMRC-43
 
 #### HMRC-43 Check a header shape with HMRC's validator using synthetic values
 
 - **Use when:** the structure of the fraud prevention headers that the service sends must be checked against HMRC's own validator, without any customer value reaching HMRC.
-- **Does:** hmrcFphCheckWorker.js is the SQS consumer for the queue that HMRC-42 fills. For each shape it builds a synthetic header set with HMRC-41, sends one GET to the sandbox validate endpoint under a client credentials token, and writes one result item for the shape and day. It skips a shape that already has a result that day. A pass has code VALID_HEADERS, a warn POTENTIALLY_INVALID_HEADERS and a fail INVALID_HEADERS; a fail counts the HmrcFphCheckFailed metric. A sandbox error or timeout writes no item, so SQS retries and then the dead letter queue raises its alarm.
+- **Does:** hmrcFphCheckWorker.js is the SQS consumer for the queue that HMRC-42 fills. For each shape it builds a synthetic header set with HMRC-47, sends one GET to the sandbox validate endpoint under a client credentials token, and writes one result item for the shape and day. It skips a shape that already has a result that day. A pass has code VALID_HEADERS, a warn POTENTIALLY_INVALID_HEADERS and a fail INVALID_HEADERS; a fail counts the HmrcFphCheckFailed metric. A sandbox error or timeout writes no item, so SQS retries and then the dead letter queue raises its alarm.
 - **Run:** no command; the worker runs on the hmrc-fph-check queue
 - **Entry:** `app/functions/hmrc/hmrcFphCheckWorker.js:workerHandler`; `app/functions/hmrc/hmrcFphCheckWorker.js:checkShape`
 - **Files:** app/functions/hmrc/hmrcFphCheckWorker.js, app/unit-tests/functions/hmrcFphCheckWorker.test.js, app/data/dynamoDbIntegrationCallRepository.js, infra/main/java/co/uk/diyaccounting/submit/constructs/QueueWorkerLambda.java, infra/main/java/co/uk/diyaccounting/submit/utils/FphCheckAccess.java
 - **Keywords:** fraud prevention headers, hmrc validator, test-api, client credentials, synthetic request, header check result, dead letter queue
-- **Related:** HMRC-41, HMRC-42, HMRC-29
+- **Related:** HMRC-47, HMRC-42, HMRC-29
 
 ## Companies House filing (CH)
 
@@ -2827,10 +2815,10 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 ## Operations and CI (OPS)
 
 <!-- generated:area OPS -->
-- [Deploy pipeline](#deploy-pipeline-ops): [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys) Cancel superseded push-triggered deploys · [OPS-02](#ops-02-derive-environment-and-deployment-names-from-a-branch) Derive environment and deployment names from a branch · [OPS-03](#ops-03-look-up-aws-resources-by-domain-convention) Look up AWS resources by domain convention · [OPS-04](#ops-04-update-route53cloudfront-origins-for-a-domain) Update Route53/CloudFront origins for a domain · [OPS-05](#ops-05-promote-a-ci-deployment-to-the-ci-apex) Promote a CI deployment to the CI apex · [OPS-06](#ops-06-run-the-full-deployment-pipeline) Run the full deployment pipeline · [OPS-07](#ops-07-lean-deploy-app-code-to-lambda-and-s3) Lean-deploy app code to Lambda and S3 · [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand) Deploy a single CDK stack on demand · [OPS-09](#ops-09-deploy-environment-stacks-and-populate-secrets) Deploy environment stacks and populate secrets · [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack) Build an environment image and deploy one environment stack · [OPS-157](#ops-157-write-an-environments-secrets-into-aws-secrets-manager) Write an environment's secrets into AWS Secrets Manager · [OPS-182](#ops-182-provision-the-customer-email-sender) Provision the customer email sender · [OPS-131](#ops-131-serve-the-404-page-and-extensionless-paths-at-the-edge) Serve the 404 page and extensionless paths at the edge · [OPS-132](#ops-132-enable-dynamodb-pitr-on-deploy) Enable DynamoDB PITR on deploy · [OPS-133](#ops-133-serve-the-root-domain-holding-page) Serve the root-domain holding page · [OPS-134](#ops-134-monitor-github-actions-ci-from-the-cli) Monitor GitHub Actions CI from the CLI · [OPS-135](#ops-135-look-up-the-cloudfront-distribution-serving-an-origin) Look up the CloudFront distribution serving an origin · [OPS-136](#ops-136-retrieve-cloudformation-stack-outputs) Retrieve CloudFormation stack outputs · [OPS-137](#ops-137-export-cognito-users-for-reporting-or-backup) Export Cognito users for reporting or backup · [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap) Remove unlisted pages from the published sitemap · [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment) Write the videos, the bundles and the home activity list into the deployed pages for the environment · [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job · [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role · [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment · [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls · [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try) Run a cdk deploy under the stall watchdog, with one more try · [OPS-149](#ops-149-finish-a-deployment) Finish a deployment · [OPS-150](#ops-150-build-a-deployment) Build a deployment · [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy) Check the account's IAM role headroom before a deploy
+- [Deploy pipeline](#deploy-pipeline-ops): [OPS-01](#ops-01-cancel-superseded-push-triggered-deploys) Cancel superseded push-triggered deploys · [OPS-02](#ops-02-derive-environment-and-deployment-names-from-a-branch) Derive environment and deployment names from a branch · [OPS-03](#ops-03-look-up-aws-resources-by-domain-convention) Look up AWS resources by domain convention · [OPS-04](#ops-04-update-route53cloudfront-origins-for-a-domain) Update Route53/CloudFront origins for a domain · [OPS-05](#ops-05-promote-a-ci-deployment-to-the-ci-apex) Promote a CI deployment to the CI apex · [OPS-06](#ops-06-run-the-full-deployment-pipeline) Run the full deployment pipeline · [OPS-07](#ops-07-lean-deploy-app-code-to-lambda-and-s3) Lean-deploy app code to Lambda and S3 · [OPS-08](#ops-08-deploy-a-single-cdk-stack-on-demand) Deploy a single CDK stack on demand · [OPS-09](#ops-09-deploy-environment-stacks-and-populate-secrets) Deploy environment stacks and populate secrets · [OPS-156](#ops-156-build-an-environment-image-and-deploy-one-environment-stack) Build an environment image and deploy one environment stack · [OPS-157](#ops-157-write-an-environments-secrets-into-aws-secrets-manager) Write an environment's secrets into AWS Secrets Manager · [OPS-182](#ops-182-provision-the-customer-email-sender) Provision the customer email sender · [OPS-131](#ops-131-serve-the-404-page-and-extensionless-paths-at-the-edge) Serve the 404 page and extensionless paths at the edge · [OPS-132](#ops-132-enable-dynamodb-pitr-on-deploy) Enable DynamoDB PITR on deploy · [OPS-133](#ops-133-serve-the-root-domain-holding-page) Serve the root-domain holding page · [OPS-134](#ops-134-monitor-github-actions-ci-from-the-cli) Monitor GitHub Actions CI from the CLI · [OPS-135](#ops-135-look-up-the-cloudfront-distribution-serving-an-origin) Look up the CloudFront distribution serving an origin · [OPS-136](#ops-136-retrieve-cloudformation-stack-outputs) Retrieve CloudFormation stack outputs · [OPS-137](#ops-137-export-cognito-users-for-reporting-or-backup) Export Cognito users for reporting or backup · [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap) Remove unlisted pages from the published sitemap · [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment) Write the videos, the bundles and the home activity list into the deployed pages for the environment · [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job · [OPS-233](#ops-233-install-the-closed-npm-package) Install the closed npm package · [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role · [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment · [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls · [OPS-228](#ops-228-run-a-cdk-deploy-under-the-stall-watchdog-with-one-more-try) Run a cdk deploy under the stall watchdog, with one more try · [OPS-149](#ops-149-finish-a-deployment) Finish a deployment · [OPS-150](#ops-150-build-a-deployment) Build a deployment · [OPS-221](#ops-221-check-the-accounts-iam-role-headroom-before-a-deploy) Check the account's IAM role headroom before a deploy
 - [ci slot pool and sweep](#ci-slot-pool-and-sweep-ops): [OPS-10](#ops-10-claim-release-and-track-a-ci-deployment-slot) Claim, release and track a CI deployment slot · [OPS-11](#ops-11-queue-ci-branch-deploys-in-creation-order) Queue CI branch deploys in creation order · [OPS-12](#ops-12-clean-up-expired-test-users) Clean up expired test users · [OPS-13](#ops-13-auto-destroy-stale-ci-deployments) Auto-destroy stale CI deployments · [OPS-14](#ops-14-destroy-a-named-prod-deployment-on-demand) Destroy a named prod deployment on demand · [OPS-14a](#ops-14a-wait-for-a-ci-slot-then-sweep-stale-stacks) Wait for a CI slot, then sweep stale stacks · [OPS-146](#ops-146-delete-a-deployments-app-stacks-in-parallel-waves) Delete a deployment's app stacks in parallel waves · [OPS-15](#ops-15-serialize-lane-test-user-rotation-jobs) Serialize lane test-user rotation jobs · [OPS-16](#ops-16-run-dynamodb-data-migrations) Run DynamoDB data migrations
 - [Alarms, triage and probes](#alarms-triage-and-probes-ops): [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing) Redact and gate unattended-agent output before publishing · [OPS-220](#ops-220-alarm-when-the-image-of-the-live-deployment-is-gone) Alarm when the image of the live deployment is gone · [OPS-18](#ops-18-run-alarm-triage) Run alarm triage · [OPS-19](#ops-19-kill-switch-to-stop-unattended-agent-workflows) Kill-switch to stop unattended agent workflows · [OPS-20](#ops-20-enforce-daily-run-budgets-for-agent-paths) Enforce daily run budgets for agent paths · [OPS-21](#ops-21-auto-close-resolved-alarm-issues) Auto-close resolved alarm issues · [OPS-22](#ops-22-verify-a-triage-draft-pr-stays-in-scope) Verify a triage draft-PR stays in scope · [OPS-23](#ops-23-raise-an-issue-from-a-probe-test-failure) Raise an issue from a probe-test failure · [OPS-24](#ops-24-gate-probes-on-the-main-apex-deploy) Gate probes on the main apex deploy · [OPS-25](#ops-25-record-dora-and-probe-metrics) Record DORA and probe metrics · [OPS-26](#ops-26-run-the-automated-test-suite-in-ci) Run the automated test suite in CI · [OPS-159](#ops-159-run-the-unit-system-and-browser-test-tiers-in-ci) Run the unit, system and browser test tiers in CI · [OPS-160](#ops-160-synth-the-cdk-app-for-the-ci-and-prod-environments-in-ci) Synth the CDK app for the ci and prod environments in CI · [OPS-161](#ops-161-run-the-simulator-proxy-and-exploratory-crawl-behaviour-tests-in-ci) Run the simulator, proxy and exploratory crawl behaviour tests in CI · [OPS-162](#ops-162-bundle-submitcss-at-publish-time) Bundle submit.css at publish time · [OPS-163](#ops-163-submit-the-declared-sitemaps-to-search-console-daily) Submit the declared sitemaps to Search Console daily · [OPS-197](#ops-197-check-the-runners-browser-install-in-one-job) Check the runner's browser install in one job · [OPS-27](#ops-27-run-probe-tests-against-deployed-environments) Run probe tests against deployed environments · [OPS-70](#ops-70-forward-operational-activity-events-to-telegram) Forward operational activity events to Telegram · [OPS-71](#ops-71-create-github-issues-from-cloudwatch-alarms) Create GitHub issues from CloudWatch alarms · [OPS-185](#ops-185-open-private-github-issues-from-trusted-aws-and-companies-house-events) Open private GitHub issues from trusted AWS and Companies House events · [OPS-186](#ops-186-verify-a-trusted-event-issue-against-its-source-record) Verify a trusted-event issue against its source record · [OPS-187](#ops-187-check-a-trusted-event-issue-against-its-source-and-label-the-result) Check a trusted-event issue against its source and label the result · [OPS-188](#ops-188-prove-the-trusted-event-path-on-ci-and-prod) Prove the trusted event path on ci and prod · [OPS-191](#ops-191-render-the-operator-dashboard-without-a-browser-session) Render the operator dashboard without a browser session · [OPS-192](#ops-192-judge-the-operator-dashboard-each-night-and-write-the-report) Judge the operator dashboard each night and write the report · [OPS-193](#ops-193-review-the-operator-dashboard-each-night) Review the operator dashboard each night · [OPS-194](#ops-194-run-a-read-only-nova-agent) Run a read-only Nova agent · [OPS-195](#ops-195-replay-the-alarm-triage-prompt-over-invented-alarms) Replay the alarm triage prompt over invented alarms · [OPS-72](#ops-72-forward-bedrock-budget-alerts) Forward Bedrock budget alerts · [OPS-73](#ops-73-detect-404-scan-rate-attacks) Detect 404 scan-rate attacks · [OPS-74](#ops-74-detect-waf-blocked-scan-attacks) Detect WAF-blocked scan attacks · [OPS-75](#ops-75-run-nightly-security-lake-analysis) Run nightly Security Lake analysis · [OPS-76](#ops-76-gather-alarm-evidence-for-investigation) Gather alarm evidence for investigation · [OPS-141](#ops-141-look-up-the-customer-behind-a-submission-failure-alarm) Look up the customer behind a submission-failure alarm · [OPS-77](#ops-77-silence-alarms-during-deployment-teardown) Silence alarms during deployment teardown · [OPS-78](#ops-78-verify-an-alarm-issues-claimed-transition) Verify an alarm issue's claimed transition · [OPS-79](#ops-79-track-an-alarm-familys-daily-remedy-budget) Track an alarm family's daily remedy budget · [OPS-80](#ops-80-build-aws-console-deep-links-for-operators) Build AWS console deep links for operators
-- [Security and compliance](#security-and-compliance-ops): [OPS-28](#ops-28-enforce-commit-identity-allowlist) Enforce commit identity allowlist · [OPS-29](#ops-29-verify-commit-signatures-on-pull-requests) Verify commit signatures on pull requests · [OPS-30](#ops-30-run-codeql-security-scanning) Run CodeQL security scanning · [OPS-32](#ops-32-detect-cloudformation-drift) Detect CloudFormation drift · [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants) Enforce workflow-to-workflow permission grants · [OPS-222](#ops-222-limit-the-size-of-tracked-code-files) Limit the size of tracked code files · [OPS-34](#ops-34-validate-github-actions-workflow-files) Validate GitHub Actions workflow files · [OPS-35](#ops-35-verify-third-party-console-configuration-against-declared-state) Verify third-party console configuration against declared state · [OPS-36](#ops-36-configure-dependabot-dependency-updates) Configure Dependabot dependency updates · [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request) Read the closed package from a pull request · [OPS-37](#ops-37-check-https-certificate-expiry) Check HTTPS certificate expiry · [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc) Renew the local TLS certificate by GitHub OIDC · [OPS-38](#ops-38-run-the-weekly-compliance-test-check) Run the weekly compliance-test check · [OPS-39](#ops-39-generate-a-software-bill-of-materials) Generate a software bill of materials · [OPS-218](#ops-218-read-dmarc-aggregate-reports) Read DMARC aggregate reports · [OPS-219](#ops-219-check-the-days-dmarc-reports) Check the day's DMARC reports
+- [Security and compliance](#security-and-compliance-ops): [OPS-28](#ops-28-enforce-commit-identity-allowlist) Enforce commit identity allowlist · [OPS-29](#ops-29-verify-commit-signatures-on-pull-requests) Verify commit signatures on pull requests · [OPS-30](#ops-30-run-codeql-security-scanning) Run CodeQL security scanning · [OPS-32](#ops-32-detect-cloudformation-drift) Detect CloudFormation drift · [OPS-33](#ops-33-enforce-workflow-to-workflow-permission-grants) Enforce workflow-to-workflow permission grants · [OPS-222](#ops-222-limit-the-size-of-tracked-code-files) Limit the size of tracked code files · [OPS-34](#ops-34-validate-github-actions-workflow-files) Validate GitHub Actions workflow files · [OPS-35](#ops-35-verify-third-party-console-configuration-against-declared-state) Verify third-party console configuration against declared state · [OPS-36](#ops-36-configure-dependabot-dependency-updates) Configure Dependabot dependency updates · [OPS-37](#ops-37-check-https-certificate-expiry) Check HTTPS certificate expiry · [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc) Renew the local TLS certificate by GitHub OIDC · [OPS-38](#ops-38-run-the-weekly-compliance-test-check) Run the weekly compliance-test check · [OPS-39](#ops-39-generate-a-software-bill-of-materials) Generate a software bill of materials · [OPS-218](#ops-218-read-dmarc-aggregate-reports) Read DMARC aggregate reports · [OPS-219](#ops-219-check-the-days-dmarc-reports) Check the day's DMARC reports
 - [Data protection and privacy](#data-protection-and-privacy-ops): [OPS-40](#ops-40-delete-a-customers-data-for-gdpr-erasure) Delete a customer's data for GDPR erasure · [OPS-41](#ops-41-export-a-customers-gdpr-subject-access-data) Export a customer's GDPR subject-access data · [OPS-227](#ops-227-hand-a-persons-address-to-a-workflow-with-a-request-id) Hand a person's address to a workflow with a request id · [OPS-42](#ops-42-guide-icogdpr-compliance) Guide ICO/GDPR compliance · [OPS-43](#ops-43-rotate-stored-email-address-hashes) Rotate stored email-address hashes · [OPS-168](#ops-168-roll-the-mcp-blob-key-without-breaking-sealed-data) Roll the MCP blob key without breaking sealed data · [OPS-183](#ops-183-replace-a-google-refresh-token-or-oauth-client-without-a-gap) Replace a Google refresh token or OAuth client without a gap · [OPS-184](#ops-184-run-a-full-key-rotation-with-the-operator) Run a full key rotation with the operator · [OPS-44](#ops-44-hash-and-rotate-the-subject-id-salt) Hash and rotate the subject-ID salt · [OPS-165](#ops-165-check-every-secret-against-its-rotation-schedule) Check every secret against its rotation schedule · [OPS-215](#ops-215-list-every-github-secret-and-variable-in-the-readme) List every GitHub secret and variable in the README · [OPS-45](#ops-45-manage-aws-secrets-manager-entries-and-rotation-tags) Manage AWS Secrets Manager entries and rotation tags · [OPS-166](#ops-166-roll-one-secret-without-an-environment-deploy) Roll one secret without an environment deploy · [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store) Rotate the user sub hash salt and re-key every store · [OPS-196](#ops-196-clear-test-records-out-of-the-customer-tables) Clear test records out of the customer tables · [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds) Expire the test items a table already holds · [OPS-170](#ops-170-check-public-surfaces-for-keys-in-the-rotation-set) Check public surfaces for keys in the rotation set · [OPS-210](#ops-210-scan-every-repository-and-branch-for-secrets) Scan every repository and branch for secrets · [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report) Report the security state of every repository in one ranked report · [OPS-46](#ops-46-query-and-persist-per-consumer-security-state-records) Query and persist per-consumer security-state records · [OPS-47](#ops-47-check-fraud-prevention-header-record-freshness) Check fraud-prevention header record freshness · [OPS-212](#ops-212-check-the-listing-register-against-the-bundle-catalogue-monthly) Check the listing register against the bundle catalogue monthly · [OPS-214](#ops-214-write-llmstxt-llms-fulltxt-and-a-markdown-copy-of-each-page-into-the-deployed-web-root) Write llms.txt, llms-full.txt and a Markdown copy of each page into the deployed web root · [OPS-48](#ops-48-verify-backup-health-daily) Verify backup health daily · [OPS-49](#ops-49-request-a-site-or-holding-page-certificate) Request a site or holding-page certificate · [OPS-50](#ops-50-drill-and-test-pitr-database-restoration) Drill and test PITR database restoration
 - [Video, publishing and accessibility](#video-publishing-and-accessibility-ops): [OPS-51](#ops-51-publish-build-artifacts-and-documentation) Publish build artifacts and documentation · [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy) Auto-record demo videos on prod deploy · [OPS-230](#ops-230-start-a-video-workflow-from-a-pushed-branch) Start a video workflow from a pushed branch · [OPS-53](#ops-53-verify-youtube-channel-consistency-weekly) Verify YouTube channel consistency weekly · [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys) Orchestrate demo-video recording journeys · [OPS-89](#ops-89-overlay-pointer-and-caption-cues-on-video) Overlay pointer and caption cues on video · [OPS-90](#ops-90-encode-captured-video-frames-and-captions) Encode captured video frames and captions · [OPS-232](#ops-232-cut-a-recorded-video-into-review-sheets) Cut a recorded video into review sheets · [OPS-91](#ops-91-validate-video-scene-scripts-and-timing) Validate video scene scripts and timing · [OPS-92](#ops-92-redact-secrets-from-video-artefacts) Redact secrets from video artefacts · [OPS-93](#ops-93-publish-demo-videos-to-youtube) Publish demo videos to YouTube · [OPS-94](#ops-94-play-demo-videos-on-the-public-site) Play demo videos on the public site · [OPS-231](#ops-231-upload-recordings-to-youtube-inside-the-days-units) Upload recordings to YouTube inside the day's units · [OPS-138](#ops-138-check-every-public-video-is-embedded-on-the-site) Check every public video is embedded on the site · [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release) Publish the videos to the live site without a release · [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes) Publish the videos from main when a video file changes · [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video) Build the walkthrough panel under each video · [OPS-140](#ops-140-record-a-real-spreadsheet-workbook-in-collabora-online) Record a real spreadsheet workbook in Collabora Online · [OPS-223](#ops-223-cut-a-course-video-into-one-video-for-each-lesson) Cut a course video into one video for each lesson · [OPS-224](#ops-224-take-the-ladder-walkthroughs-pictures-from-its-workbooks) Take the ladder walkthrough's pictures from its workbooks · [OPS-95](#ops-95-generate-wcag-accessibility-compliance-rows) Generate WCAG accessibility compliance rows · [OPS-96](#ops-96-scan-pages-for-accessibility-violations) Scan pages for accessibility violations · [OPS-97](#ops-97-compile-the-compliance-audit-report) Compile the compliance audit report
 - [Agent workflows](#agent-workflows-ops): [OPS-54](#ops-54-define-specialized-claude-code-sub-agent-personas) Define specialized Claude Code sub-agent personas · [OPS-55](#ops-55-configure-github-copilot-review-and-workspace-setup) Configure GitHub Copilot review and workspace setup · [OPS-56](#ops-56-structure-github-issues-prs-and-funding-links) Structure GitHub issues, PRs and funding links · [OPS-216](#ops-216-relay-signed-messages-from-cloud-workers-to-the-coordinator) Relay signed messages from cloud workers to the coordinator
@@ -2866,6 +2854,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [OPS-143](#ops-143-remove-unlisted-pages-from-the-published-sitemap) Remove unlisted pages from the published sitemap
 - [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment) Write the videos, the bundles and the home activity list into the deployed pages for the environment
 - [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job) Set up Node, npm dependencies and optionally Java for a job
+- [OPS-233](#ops-233-install-the-closed-npm-package) Install the closed npm package
 - [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role) Assume an AWS role by OIDC, with an optional chained deploy role
 - [OPS-147](#ops-147-deploy-the-application-stacks-of-a-deployment) Deploy the application stacks of a deployment
 - [OPS-148](#ops-148-stop-a-stack-deploy-that-stalls) Stop a stack deploy that stalls
@@ -3086,12 +3075,22 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### OPS-144 Set up Node, npm dependencies and optionally Java for a job
 
 - **Use when:** a workflow job needs Node, the npm dependencies or a JDK, and you would otherwise write the setup-node, npm ci and setup-java steps again.
-- **Does:** setup-toolchain installs Node with the npm cache, runs npm ci with one retry after a pause, and installs Temurin Java with the Maven cache when `java` is `'true'`. It holds the one copy of the Node and Java versions. The calling job runs actions/checkout first.
+- **Does:** setup-toolchain installs Node with the npm cache, runs npm ci with one retry after a pause, and installs Temurin Java with the Maven cache when `java` is `'true'`. With `closed-package: read-role` it also installs the closed npm package. It holds the one copy of the Node and Java versions. The calling job runs actions/checkout first.
 - **Run:** no command; see Does and Entry
 - **Entry:** `.github/actions/setup-toolchain/action.yml`
 - **Files:** .github/actions/setup-toolchain/action.yml
 - **Keywords:** setup node, npm ci, retry, setup java, temurin, toolchain, node version, java version
-- **Related:** OPS-145
+- **Related:** OPS-145, OPS-233
+
+#### OPS-233 Install the closed npm package
+
+- **Use when:** a laptop, a workflow job or the Lambda image needs the closed package that closed-package.json pins, or its version changes.
+- **Does:** closed-install.mjs does nothing unless DIYA_FRAUD_PREVENTION_HEADERS is true. Then it takes a CodeArtifact token with the caller's AWS credentials, installs the pinned version from the store of the environment's account with no change of package.json or package-lock.json, and removes the token. With --npmrc it writes the token's npmrc for a build secret and installs nothing. npm runs it after each npm install. .github/actions/closed-install runs it in a job and turns the headers on for the job's next steps, and scripts/docker-build.sh gives it to the image build.
+- **Run:** `DIYA_FRAUD_PREVENTION_HEADERS=true AWS_PROFILE=<profile> npm run closed:install`; `node scripts/closed-install.mjs --npmrc <file>`
+- **Entry:** `scripts/closed-install.mjs:closedInstall`; `.github/actions/closed-install/action.yml`; `scripts/docker-build.sh`
+- **Files:** scripts/closed-install.mjs, closed-package.json, scripts/docker-build.sh, .github/actions/closed-install/action.yml, .github/actions/setup-toolchain/action.yml, Dockerfile, app/unit-tests/scripts/closedInstall.test.js, app/unit-tests/closedPackageWiring.test.js
+- **Keywords:** closed package, private npm package, codeartifact, npm token, fraud prevention headers, closed:install, build secret
+- **Related:** OPS-229, HMRC-47, OPS-144
 
 #### OPS-145 Assume an AWS role by OIDC, with an optional chained deploy role
 
@@ -3146,12 +3145,12 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### OPS-150 Build a deployment
 
 - **Use when:** reading or changing how one deployment builds before its stacks deploy: the Maven package, the Docker image, the ECR pushes and the secret check.
-- **Does:** deploy-build.yml is called by deploy.yml. It packages the CDK jars, builds the base image, pushes it to ECR in eu-west-2 and us-east-1 tagged `app-<commit>`, tags it `live-<deployment>` in both regions, validates the required secrets, and reports each result to the caller.
+- **Does:** deploy-build.yml is called by deploy.yml. It packages the CDK jars, builds the layers of the image for the cache, adds the closed npm package and pushes the image to ECR in eu-west-2 and us-east-1 tagged `app-<commit>`, tags it `live-<deployment>` in both regions, validates the required secrets, and reports each result to the caller.
 - **Run:** no command; deploy.yml calls it (see OPS-06)
 - **Entry:** `.github/workflows/deploy-build.yml`
 - **Files:** .github/workflows/deploy-build.yml
 - **Keywords:** deploy build, maven package, docker build, push images, validate secrets, workflow_call, deploy phase
-- **Related:** OPS-06, OPS-147
+- **Related:** OPS-06, OPS-147, OPS-233
 
 #### OPS-221 Check the account's IAM role headroom before a deploy
 
@@ -3713,7 +3712,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [OPS-34](#ops-34-validate-github-actions-workflow-files) Validate GitHub Actions workflow files
 - [OPS-35](#ops-35-verify-third-party-console-configuration-against-declared-state) Verify third-party console configuration against declared state
 - [OPS-36](#ops-36-configure-dependabot-dependency-updates) Configure Dependabot dependency updates
-- [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request) Read the closed package from a pull request
 - [OPS-37](#ops-37-check-https-certificate-expiry) Check HTTPS certificate expiry
 - [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc) Renew the local TLS certificate by GitHub OIDC
 - [OPS-38](#ops-38-run-the-weekly-compliance-test-check) Run the weekly compliance-test check
@@ -3810,16 +3808,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Entry:** `.github/dependabot.yml`
 - **Files:** .github/dependabot.yml
 - **Keywords:** dependabot, dependency updates, package manager, grouping strategy, scheduled pr
-
-#### OPS-233 Read the closed package from a pull request
-
-- **Use when:** a pull request's jobs must install the closed npm package, or its read role or its store changed.
-- **Does:** closed-package-read.yml takes the read role of ci in a pull request's own job, Dependabot's included, and fetches the closed package from CodeArtifact. It fails when GitHub gives the job no identity token, when the role refuses it, or when the store lacks the version.
-- **Run:** `gh workflow run closed-package-read.yml --ref <branch>`
-- **Entry:** `.github/workflows/closed-package-read.yml`
-- **Files:** .github/workflows/closed-package-read.yml, infra/main/java/co/uk/diyaccounting/submit/names/ClosedPackageNames.java
-- **Keywords:** codeartifact, closed package, private npm package, read role, oidc, dependabot, pull request
-- **Related:** OPS-36
 
 #### OPS-37 Check HTTPS certificate expiry
 
@@ -6159,12 +6147,12 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 #### MCP-22 Read the machine for HMRC fraud prevention headers
 
 - **Use when:** a stdio MCP call to an HMRC route needs the device data of HMRC's desktop connection method, or a new device header must be added.
-- **Does:** desktopClientHeaders in mcp/lib/client-headers.js reads the machine that runs the stdio MCP server: a persistent device id, local IP addresses and their timestamp, MAC addresses, the operating system user, the timezone, the operating system and device model, and the screens. callSubmitApi sends the result on every route behind the custom authoriser, and app/lib/buildFraudHeaders.js passes it to HMRC under DESKTOP_APP_VIA_SERVER. The process has no window, so it sends no Gov-Client-Window-Size. The hosted Lambda passes its own headers instead.
+- **Does:** desktopClientHeaders in mcp/lib/client-headers.js reads the machine that runs the stdio MCP server: a persistent device id, local IP addresses and their timestamp, MAC addresses, the operating system user, the timezone, the operating system and device model, and the screens. callSubmitApi sends the result on every route behind the custom authoriser, and app/lib/fraudPrevention.js passes it to HMRC under DESKTOP_APP_VIA_SERVER. The process has no window, so it sends no Gov-Client-Window-Size. The hosted Lambda passes its own headers instead.
 - **Run:** no command; see Does and Entry
 - **Entry:** `mcp/lib/client-headers.js:desktopClientHeaders`
 - **Files:** mcp/lib/client-headers.js, mcp/test/client-headers.test.js
 - **Keywords:** fraud prevention headers, desktop app via server, device id, mac addresses, local ips, gov-client-screens, stdio mcp
-- **Related:** HMRC-25, MCP-07
+- **Related:** HMRC-47, MCP-07
 
 #### MCP-23 Validate and publish the MCP registry entry
 
@@ -6178,7 +6166,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 ## Developer workflow (DEV)
 
 <!-- generated:area DEV -->
-- [Simulator server & OAuth mocks](#simulator-server--oauth-mocks-dev): [DEV-01](#dev-01-run-the-http-simulator-server) Run the HTTP simulator server · [DEV-02](#dev-02-simulate-local-app-oauth) Simulate local app OAuth · [DEV-03](#dev-03-simulate-hmrc-oauth) Simulate HMRC OAuth · [DEV-04](#dev-04-simulate-companies-house-identity-and-filing) Simulate Companies House identity and filing · [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers) Simulate HMRC Agent Authorisation and fraud-prevention headers · [DEV-06](#dev-06-simulate-hmrc-test-user-provisioning-and-api-docs) Simulate HMRC test-user provisioning and API docs · [DEV-07](#dev-07-simulate-the-public-demos-billing-and-oauth) Simulate the public demo's billing and OAuth
+- [Simulator server & OAuth mocks](#simulator-server--oauth-mocks-dev): [DEV-01](#dev-01-run-the-http-simulator-server) Run the HTTP simulator server · [DEV-02](#dev-02-simulate-local-app-oauth) Simulate local app OAuth · [DEV-03](#dev-03-simulate-hmrc-oauth) Simulate HMRC OAuth · [DEV-04](#dev-04-simulate-companies-house-identity-and-filing) Simulate Companies House identity and filing · [DEV-05](#dev-05-simulate-hmrc-agent-authorisation) Simulate HMRC Agent Authorisation · [DEV-06](#dev-06-simulate-hmrc-test-user-provisioning-and-api-docs) Simulate HMRC test-user provisioning and API docs · [DEV-07](#dev-07-simulate-the-public-demos-billing-and-oauth) Simulate the public demo's billing and OAuth
 - [Simulator tax APIs](#simulator-tax-apis-dev): [DEV-08](#dev-08-simulate-hmrc-vat-mtd-api) Simulate HMRC VAT MTD API · [DEV-09](#dev-09-simulate-hmrc-itsa-mtd-api) Simulate HMRC ITSA MTD API
 - [Public demo simulator deployment & practice UI](#public-demo-simulator-deployment--practice-ui-dev): [DEV-12](#dev-12-prove-the-client-status-stack-and-fetchauth) Prove the client status-stack and fetch/auth · [DEV-13](#dev-13-generate-the-openapi-spec-from-cdk-route-definitions) Generate the OpenAPI spec from CDK route definitions
 - [Local dev environment & secrets](#local-dev-environment--secrets-dev): [DEV-14](#dev-14-start-the-proxy-and-simulator-local-dev-environments) Start the proxy and simulator local dev environments · [DEV-15](#dev-15-fetch-and-publish-proxy-variant-secrets) Fetch and publish proxy-variant secrets · [DEV-60](#dev-60-fetch-the-local-tls-certificate) Fetch the local TLS certificate · [DEV-16](#dev-16-manage-the-durable-cognito-test-user-lifecycle) Manage the durable Cognito test-user lifecycle
@@ -6194,7 +6182,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - [DEV-02](#dev-02-simulate-local-app-oauth) Simulate local app OAuth
 - [DEV-03](#dev-03-simulate-hmrc-oauth) Simulate HMRC OAuth
 - [DEV-04](#dev-04-simulate-companies-house-identity-and-filing) Simulate Companies House identity and filing
-- [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers) Simulate HMRC Agent Authorisation and fraud-prevention headers
+- [DEV-05](#dev-05-simulate-hmrc-agent-authorisation) Simulate HMRC Agent Authorisation
 - [DEV-06](#dev-06-simulate-hmrc-test-user-provisioning-and-api-docs) Simulate HMRC test-user provisioning and API docs
 - [DEV-07](#dev-07-simulate-the-public-demos-billing-and-oauth) Simulate the public demo's billing and OAuth
 <!-- /generated:group simulator-server--oauth-mocks-dev -->
@@ -6239,14 +6227,14 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - **Keywords:** companies house, xml gateway, govtalk, accounts filing, registered office, registered email, transaction lifecycle, company search
 - **Related:** DEV-01, DEV-03
 
-#### DEV-05 Simulate HMRC Agent Authorisation and fraud-prevention headers
+#### DEV-05 Simulate HMRC Agent Authorisation
 
-- **Use when:** a test needs an agent-client invitation flow or must check Gov-Client/Gov-Vendor headers.
-- **Does:** apiEndpoint in agent-authorisation.js implements POST /agents/{arn}/invitations, GET and DELETE .../invitations/{id}, and GET /agents/{arn}/relationships, tracking invitation status in memory. apiEndpoint in fraud-headers.js answers GET /test/fraud-prevention-headers/validate, returning VALID_HEADERS, POTENTIALLY_INVALID_HEADERS or INVALID_HEADERS, the codes HMRC returns.
-- **Run:** `import { apiEndpoint } from "app/http-simulator/routes/agent-authorisation.js"`; `import { apiEndpoint } from "app/http-simulator/routes/fraud-headers.js"`
-- **Entry:** `app/http-simulator/routes/agent-authorisation.js:apiEndpoint`; `app/http-simulator/routes/fraud-headers.js:apiEndpoint`
-- **Files:** app/http-simulator/routes/agent-authorisation.js, app/http-simulator/routes/fraud-headers.js
-- **Keywords:** agent authorisation, invitation, client relationship, fraud prevention headers, gov-client, gov-vendor, header validation
+- **Use when:** a test needs an agent-client invitation flow.
+- **Does:** apiEndpoint in agent-authorisation.js implements POST /agents/{arn}/invitations, GET and DELETE .../invitations/{id}, and GET /agents/{arn}/relationships, tracking invitation status in memory.
+- **Run:** `import { apiEndpoint } from "app/http-simulator/routes/agent-authorisation.js"`
+- **Entry:** `app/http-simulator/routes/agent-authorisation.js:apiEndpoint`
+- **Files:** app/http-simulator/routes/agent-authorisation.js
+- **Keywords:** agent authorisation, invitation, client relationship
 - **Related:** DEV-03
 
 #### DEV-06 Simulate HMRC test-user provisioning and API docs
@@ -7754,7 +7742,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - affiliate: [SITE-11](#site-11-promote-sibling-products-and-partners), [BILL-48](#bill-48-set-an-affiliates-tier-and-state), [BILL-49](#bill-49-read-an-affiliates-tier-and-state), [BILL-46](#bill-46-accrue-and-reverse-referral-commission-lines), [BILL-52](#bill-52-start-an-affiliate-application-through-stripe-connect), [BILL-53](#bill-53-read-the-callers-affiliate-application), [BILL-54](#bill-54-pay-referral-commission-in-cash-through-stripe-connect), [BILL-55](#bill-55-run-the-commission-journeys-on-ci-with-stripe-test-mode-events), [DATA-64](#data-64-publish-per-pass-figures-nightly)
 - affiliate earnings: [DEV-74](#dev-74-take-the-marketing-sites-picture-of-an-affiliates-earnings)
 - age: [OPS-216](#ops-216-relay-signed-messages-from-cloud-workers-to-the-coordinator), [DEV-65](#dev-65-lease-a-cloud-work-repository-and-start-a-worker-session), [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator), [DEV-69](#dev-69-make-the-sessions-own-one-hour-ci-aws-credentials)
-- agent authorisation: [HMRC-24](#hmrc-24-verify-hmrc-agent-authorisation-for-a-client), [BILL-12](#bill-12-invite-a-client-to-authorise-agent-access), [MCP-08](#mcp-08-manage-practice-clients-and-hmrc-agent-authorisation), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- agent authorisation: [HMRC-24](#hmrc-24-verify-hmrc-agent-authorisation-for-a-client), [BILL-12](#bill-12-invite-a-client-to-authorise-agent-access), [MCP-08](#mcp-08-manage-practice-clients-and-hmrc-agent-authorisation), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation)
 - agent output: [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing)
 - agent path: [OPS-20](#ops-20-enforce-daily-run-budgets-for-agent-paths)
 - agent persona: [HMRC-37](#hmrc-37-plan-the-hmrc-mtd-vat-and-itsa-rollout)
@@ -8032,6 +8020,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - build output: [SS-53](#ss-53-clean-up-stale-branches-and-worktrees)
 - build output cleanup: [DEV-34](#dev-34-clean-up-stale-deployments-and-branches)
 - build packages: [SS-09](#ss-09-build-package-zips-and-the-catalogue)
+- build secret: [OPS-233](#ops-233-install-the-closed-npm-package)
 - build sitemaps: [SS-25](#ss-25-generate-sitemaps)
 - build:redirects: [SS-24](#ss-24-compile-the-redirect-engine)
 - buildpurchaseevent: [SS-32](#ss-32-send-ga4-ecommerce-and-download-events)
@@ -8141,7 +8130,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - chat routing: [OPS-70](#ops-70-forward-operational-activity-events-to-telegram)
 - chatgpt-user: [DATA-75](#data-75-refresh-the-ai-vendors-published-address-ranges-in-the-lake-each-day)
 - check pass: [BILL-08](#bill-08-check-a-passs-validity)
-- checkip: [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers)
 - checkout: [BILL-24](#bill-24-create-a-stripe-checkout-session)
 - checkout lambda: [BILL-37](#bill-37-cdk-billing-app-stack)
 - checkout session: [BILL-25](#bill-25-retrieve-a-stripe-checkout-sessions-status)
@@ -8189,7 +8177,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - client credentials: [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
 - client fetch: [DEV-12](#dev-12-prove-the-client-status-stack-and-fetchauth)
 - client id: [HMRC-32](#hmrc-32-register-and-verify-hmrc-developer-hub-application-config), [CH-02](#ch-02-verify-the-companies-house-oauth-app-configuration)
-- client relationship: [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- client relationship: [DEV-05](#dev-05-simulate-hmrc-agent-authorisation)
 - client roster: [BILL-16](#bill-16-manage-practice-clients)
 - client secret: [HMRC-23](#hmrc-23-exchange-an-hmrc-oauth-code-for-a-token)
 - client_authorisation_status: [MCP-08](#mcp-08-manage-practice-clients-and-hmrc-agent-authorisation)
@@ -8197,7 +8185,8 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - clipping: [DEV-46](#dev-46-judge-screenshots-as-a-reader-sees-them)
 - close-when-gone: [OPS-195](#ops-195-replay-the-alarm-triage-prompt-over-invented-alarms)
 - closed list: [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release)
-- closed package: [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request)
+- closed package: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package), [OPS-233](#ops-233-install-the-closed-npm-package)
+- closed:install: [OPS-233](#ops-233-install-the-closed-npm-package)
 - cloud book: [MCP-03](#mcp-03-load-and-save-diya-gl-books-via-mcp)
 - cloud offload: [DEV-67](#dev-67-run-the-delivery-loop-with-the-cloud-workers-doing-the-compute)
 - cloud session: [DEV-65](#dev-65-lease-a-cloud-work-repository-and-start-a-worker-session)
@@ -8235,7 +8224,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - cloudwatch widget image: [DATA-65](#data-65-capture-aws-console-figures-as-images-for-the-operator-dashboard)
 - co-authored-by claude: [DATA-07](#data-07-pull-github-operator-effort-data)
 - code scanning: [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report), [DEV-34](#dev-34-clean-up-stale-deployments-and-branches)
-- codeartifact: [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request), [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
+- codeartifact: [OPS-233](#ops-233-install-the-closed-npm-package), [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - codeql: [OPS-30](#ops-30-run-codeql-security-scanning), [SS-40](#ss-40-run-codeql-scanning)
 - codes entry: [MCP-20](#mcp-20-take-companies-house-codes-on-a-page-instead-of-in-the-chat)
 - codes link: [MCP-20](#mcp-20-take-companies-house-codes-on-a-page-instead-of-in-the-chat)
@@ -8516,7 +8505,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - demo user: [MCP-26](#mcp-26-seed-the-demo-reviewer-user-and-its-two-sample-books)
 - demo video: [OPS-52](#ops-52-auto-record-demo-videos-on-prod-deploy), [OPS-88](#ops-88-orchestrate-demo-video-recording-journeys), [DEV-40](#dev-40-record-a-product-demo-video)
 - deny patterns: [OPS-17](#ops-17-redact-and-gate-unattended-agent-output-before-publishing)
-- dependabot: [OPS-36](#ops-36-configure-dependabot-dependency-updates), [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request), [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report), [DEV-34](#dev-34-clean-up-stale-deployments-and-branches)
+- dependabot: [OPS-36](#ops-36-configure-dependabot-dependency-updates), [OPS-211](#ops-211-report-the-security-state-of-every-repository-in-one-ranked-report), [DEV-34](#dev-34-clean-up-stale-deployments-and-branches)
 - dependabot alerts: [DEV-56](#dev-56-audit-the-workspaces-technical-debt)
 - dependency inventory: [OPS-39](#ops-39-generate-a-software-bill-of-materials)
 - dependency order: [OPS-146](#ops-146-delete-a-deployments-app-stacks-in-parallel-waves)
@@ -8574,7 +8563,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - developer site: [OPS-49](#ops-49-request-a-site-or-holding-page-certificate)
 - developer token: [DATA-62](#data-62-read-and-forecast-the-microsoft-advertising-account)
 - developer_token_not_approved: [DATA-35](#data-35-forecast-google-ads-keyword-performance)
-- device id: [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers), [MCP-22](#mcp-22-read-the-machine-for-hmrc-fraud-prevention-headers)
+- device id: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package), [MCP-22](#mcp-22-read-the-machine-for-hmrc-fraud-prevention-headers)
 - digital pass: [BILL-06](#bill-06-generate-a-token-charged-pass)
 - direct api gateway: [SITE-26](#site-26-check-that-an-api-request-came-through-cloudfront)
 - director change: [SITE-38](#site-38-read-and-change-an-accounts-due-list)
@@ -8609,11 +8598,13 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - diya-gl-cert: [SS-37](#ss-37-request-acm-certificates)
 - diya-gl-filings.json: [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment)
 - diya-gl.co.uk: [MCP-31](#mcp-31-open-a-vat-return-on-diya-glcouk-from-the-hosted-connector)
+- diya-private: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - diya-submit-ci: [OPS-69](#ops-69-assume-and-clear-local-aws-deployment-credentials)
 - diya-submit-ci-session: [DEV-69](#dev-69-make-the-sessions-own-one-hour-ci-aws-credentials)
 - diya-submit-mcp: [MCP-01](#mcp-01-expose-the-submission-mcp-server-and-tools)
 - diya-submit-plugin: [MCP-27](#mcp-27-sync-the-plugin-folder-to-the-public-plugin-repository)
 - diya-submit-prod: [OPS-69](#ops-69-assume-and-clear-local-aws-deployment-credentials)
+- diya_fraud_prevention_headers: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - diya_gl_base_url: [SS-44](#ss-44-run-spreadsheets-behaviour-tests)
 - diya_gl_snapshot: [SS-26](#ss-26-serve-the-diya-gl-product-pages-and-shell)
 - diyaccounting.co.uk: [OPS-133](#ops-133-serve-the-root-domain-holding-page)
@@ -8891,7 +8882,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - fraud prevention compliance: [HMRC-26](#hmrc-26-monitor-hmrc-fraud-prevention-header-compliance)
 - fraud prevention header: [OPS-47](#ops-47-check-fraud-prevention-header-record-freshness)
 - fraud prevention header violation: [HMRC-29](#hmrc-29-call-the-hmrc-api)
-- fraud prevention headers: [HMRC-01](#hmrc-01-submit-a-vat-return), [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers), [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it), [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator), [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values), [MCP-22](#mcp-22-read-the-machine-for-hmrc-fraud-prevention-headers), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- fraud prevention headers: [HMRC-01](#hmrc-01-submit-a-vat-return), [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package), [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator), [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values), [OPS-233](#ops-233-install-the-closed-npm-package), [MCP-22](#mcp-22-read-the-machine-for-hmrc-fraud-prevention-headers)
 - frc taxonomy: [CH-13](#ch-13-map-the-frc-ixbrl-taxonomy-and-validate-accounts)
 - fresh project bootstrap: [DATA-40](#data-40-enable-required-google-cloud-apis)
 - frontend bundle: [BILL-43](#bill-43-build-the-frontend-test-bundle)
@@ -8999,11 +8990,11 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - google workspace: [OPS-218](#ops-218-read-dmarc-aggregate-reports)
 - google-apply workflow: [DATA-40](#data-40-enable-required-google-cloud-apis)
 - google_application_credentials: [DATA-47](#data-47-authenticate-google-cloud-scripts-via-federated-credentials)
-- gov-client: [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- gov-client: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - gov-client header: [DEV-18](#dev-18-provide-shared-unitsystem-test-fixtures)
 - gov-client-screens: [MCP-22](#mcp-22-read-the-machine-for-hmrc-fraud-prevention-headers)
 - gov-test-scenario: [DEV-08](#dev-08-simulate-hmrc-vat-mtd-api)
-- gov-vendor: [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- gov-vendor: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - gov.uk: [SITE-22](#site-22-source-and-publish-sourced-tax-facts)
 - gov.uk quote: [SITE-33](#site-33-check-the-tax-sources-each-week)
 - government gateway: [CH-15](#ch-15-file-a-company-tax-return-with-hmrc), [CH-27](#ch-27-send-a-companys-own-company-tax-return-to-hmrc-as-a-test-in-live)
@@ -9047,8 +9038,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - header hidden: [CH-16](#ch-16-check-an-accounts-ixbrl-document-as-a-reader-sees-it)
 - header injection: [DEV-20](#dev-20-check-spdx-licence-headers)
 - header nav footer: [SITE-14](#site-14-render-page-chrome-and-widgets)
-- header shape: [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it)
-- header validation: [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- header shape: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - headless: [HMRC-33](#hmrc-33-drive-hmrcs-sandbox-authorisation-flow-for-test-scripts)
 - headless browser: [DEV-48](#dev-48-browse-the-deployed-site-with-a-headless-browser-mcp-server)
 - headline indicators: [SS-12](#ss-12-judge-reconciliation-reports-with-an-llm)
@@ -9091,7 +9081,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - hmrc stack: [HMRC-31](#hmrc-31-wire-hmrc-lambda-handlers-into-cdk-stacks)
 - hmrc token exchange: [HMRC-23](#hmrc-23-exchange-an-hmrc-oauth-code-for-a-token)
 - hmrc token expired: [HMRC-03](#hmrc-03-retrieve-vat-obligations)
-- hmrc validator: [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it), [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
+- hmrc validator: [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
 - hmrc vat: [MCP-05](#mcp-05-derive-vat-figures-via-mcp-tools)
 - hmrc vat api: [HMRC-02](#hmrc-02-retrieve-a-submitted-vat-return), [HMRC-04](#hmrc-04-retrieve-vat-liabilities), [HMRC-05](#hmrc-05-retrieve-vat-payments), [HMRC-06](#hmrc-06-retrieve-vat-penalties)
 - hmrc-api-requests: [DEV-17](#dev-17-export-and-embed-dynamodb-test-state-in-reports)
@@ -9195,7 +9185,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - interest: [SITE-03](#site-03-capture-feedback-interest)
 - invalidate: [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release)
 - investigation: [OPS-76](#ops-76-gather-alarm-evidence-for-investigation)
-- invitation: [BILL-12](#bill-12-invite-a-client-to-authorise-agent-access), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation-and-fraud-prevention-headers)
+- invitation: [BILL-12](#bill-12-invite-a-client-to-authorise-agent-access), [DEV-05](#dev-05-simulate-hmrc-agent-authorisation)
 - invite_client: [MCP-08](#mcp-08-manage-practice-clients-and-hmrc-agent-authorisation)
 - invoice de-duplication: [MCP-12](#mcp-12-read-invoices-from-the-local-mail-index)
 - invoice import: [MCP-12](#mcp-12-read-invoices-from-the-local-mail-index)
@@ -9551,7 +9541,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - no changes: [SS-52](#ss-52-preview-what-auto-merge-would-do)
 - no charge: [BILL-07](#bill-07-admin-issue-a-pass)
 - no consent needed: [DATA-58](#data-58-count-paid-landings-from-cloudfront-access-logs)
-- no customer value: [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it)
 - no javascript: [SITE-31](#site-31-write-the-faq-and-the-guide-into-the-page-html), [OPS-213](#ops-213-write-the-videos-the-bundles-and-the-home-activity-list-into-the-deployed-pages-for-the-environment)
 - no key file: [DATA-53](#data-53-reach-google-cloud-from-a-local-session-via-aws-sso)
 - no recalculation: [SS-16](#ss-16-write-workbooks-from-diya-gl-data)
@@ -9581,6 +9570,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - npm package: [OPS-51](#ops-51-publish-build-artifacts-and-documentation)
 - npm publish: [SS-20](#ss-20-publish-diya-gl-to-npm-ghcr-and-the-homebrew-tap)
 - npm test router: [DEV-66](#dev-66-work-rows-as-a-cloud-worker-for-the-coordinator)
+- npm token: [OPS-233](#ops-233-install-the-closed-npm-package)
 - npm-check-updates: [DEV-22](#dev-22-clean-and-update-local-build-state)
 - npx diya-gl: [SS-05](#ss-05-run-the-diya-gl-cli)
 - null-tolerant map: [OPS-126](#ops-126-provide-config-composition-helpers-for-cdk-code)
@@ -9609,7 +9599,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - offline conversion: [DATA-62](#data-62-read-and-forecast-the-microsoft-advertising-account)
 - offline conversions: [DATA-56](#data-56-upload-paid-conversions-to-google-ads)
 - og image: [SITE-25](#site-25-build-the-marketing-site-data-social-images-brand-shots-and-listing-packs)
-- oidc: [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role), [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request), [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc)
+- oidc: [OPS-145](#ops-145-assume-an-aws-role-by-oidc-with-an-optional-chained-deploy-role), [OPS-171](#ops-171-renew-the-local-tls-certificate-by-github-oidc)
 - oidc exchange: [DATA-47](#data-47-authenticate-google-cloud-scripts-via-federated-credentials)
 - oidc provider: [OPS-103](#ops-103-bootstrap-a-new-aws-account-for-cdk)
 - oidc subject: [OPS-103](#ops-103-bootstrap-a-new-aws-account-for-cdk)
@@ -9654,6 +9644,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - ops channel: [OPS-72](#ops-72-forward-bedrock-budget-alerts)
 - ops notifications: [OPS-70](#ops-70-forward-operational-activity-events-to-telegram)
 - ops stack: [OPS-119](#ops-119-provision-the-ops-stack)
+- optional package: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - org policy: [DATA-42](#data-42-sync-gcp-workload-identity-and-org-policy)
 - origin access control: [SS-35](#ss-35-cdk-spreadsheetsstack)
 - origin label: [OPS-56](#ops-56-structure-github-issues-prs-and-funding-links)
@@ -9871,7 +9862,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - privacy: [SITE-10](#site-10-serve-general-site-pages)
 - privacy banner: [SITE-15](#site-15-show-and-persist-cookie-consent)
 - private issue: [OPS-185](#ops-185-open-private-github-issues-from-trusted-aws-and-companies-house-events), [OPS-186](#ops-186-verify-a-trusted-event-issue-against-its-source-record), [OPS-187](#ops-187-check-a-trusted-event-issue-against-its-source-and-label-the-result), [OPS-188](#ops-188-prove-the-trusted-event-path-on-ci-and-prod)
-- private npm package: [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request), [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
+- private npm package: [OPS-233](#ops-233-install-the-closed-npm-package), [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - private report: [OPS-193](#ops-193-review-the-operator-dashboard-each-night)
 - private repository: [OPS-141](#ops-141-look-up-the-customer-behind-a-submission-failure-alarm), [OPS-210](#ops-210-scan-every-repository-and-branch-for-secrets)
 - privkey: [DEV-60](#dev-60-fetch-the-local-tls-certificate)
@@ -9933,7 +9924,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - publish videos workflow: [OPS-226](#ops-226-publish-the-videos-from-main-when-a-video-file-changes)
 - publish.json: [OPS-93](#ops-93-publish-demo-videos-to-youtube), [OPS-225](#ops-225-publish-the-videos-to-the-live-site-without-a-release), [DEV-41](#dev-41-publish-videos-to-the-youtube-channel)
 - publish.yml: [OPS-51](#ops-51-publish-build-artifacts-and-documentation)
-- pull request: [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request)
 - purchase reconciliation: [DATA-28](#data-28-sql-views-revenue-and-subscription)
 - purchases lines: [MCP-12](#mcp-12-read-invoices-from-the-local-mail-index)
 - push and pr trigger: [OPS-26](#ops-26-run-the-automated-test-suite-in-ci)
@@ -9972,7 +9962,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - re-key: [BILL-40](#bill-40-migrate-the-hashed-sub-salt), [OPS-169](#ops-169-rotate-the-user-sub-hash-salt-and-re-key-every-store)
 - re-record: [OPS-93](#ops-93-publish-demo-videos-to-youtube)
 - read only: [DEV-58](#dev-58-search-community-threads-for-the-campaign-skill)
-- read role: [OPS-233](#ops-233-read-the-closed-package-from-a-pull-request), [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
+- read role: [OPS-229](#ops-229-store-a-private-npm-package-in-codeartifact)
 - read-only: [DATA-44](#data-44-assert-google-oauth-client-configuration)
 - read-only agent: [OPS-194](#ops-194-run-a-read-only-nova-agent)
 - read-only aws query: [DEV-42](#dev-42-look-up-a-vat-submission-failure-alarms-customer)
@@ -10337,7 +10327,6 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - setup java: [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job)
 - setup node: [OPS-144](#ops-144-set-up-node-npm-dependencies-and-optionally-java-for-a-job)
 - sha256: [SITE-17](#site-17-trace-and-secure-client-requests)
-- shape hash: [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it)
 - shape sampling: [HMRC-42](#hmrc-42-queue-a-new-fraud-prevention-header-shape-for-hmrcs-validator)
 - share capital: [CH-29](#ch-29-read-plain-reports-on-a-company-from-its-companies-house-record)
 - share link: [OPS-139](#ops-139-build-the-walkthrough-panel-under-each-video)
@@ -10563,10 +10552,9 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - synthetic account: [DEV-54](#dev-54-run-a-behaviour-suite-with-synthetic-account-or-report)
 - synthetic bundle toggle: [SITE-14](#site-14-render-page-chrome-and-widgets)
 - synthetic data: [CH-12](#ch-12-generate-synthetic-test-companies)
-- synthetic headers: [HMRC-41](#hmrc-41-describe-fraud-prevention-headers-as-a-shape-and-build-a-synthetic-request-from-it)
 - synthetic items: [OPS-217](#ops-217-expire-the-test-items-a-table-already-holds)
 - synthetic period key: [HMRC-28](#hmrc-28-format-and-match-hmrc-obligations)
-- synthetic request: [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
+- synthetic request: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package), [HMRC-43](#hmrc-43-check-a-header-shape-with-hmrcs-validator-using-synthetic-values)
 - synthetic session: [DATA-24](#data-24-load-ga4-analytics-on-site-pages)
 - synthetic user: [OPS-12](#ops-12-clean-up-expired-test-users), [DEV-16](#dev-16-manage-the-durable-cognito-test-user-lifecycle)
 - synthetics runtime: [OPS-130](#ops-130-track-runtime-and-dependency-lifecycle)
@@ -10799,7 +10787,7 @@ Each entry has the same fields: Use when, Does, Run, Entry, Files, Keywords, Rel
 - vatreturncsverror: [HMRC-08](#hmrc-08-parse-vat-returns-from-a-bulk-csv-file)
 - vendor assert: [OPS-166](#ops-166-roll-one-secret-without-an-environment-deploy)
 - vendor console: [OPS-184](#ops-184-run-a-full-key-rotation-with-the-operator)
-- vendor ip: [HMRC-25](#hmrc-25-build-hmrc-fraud-prevention-headers)
+- vendor ip: [HMRC-47](#hmrc-47-take-hmrcs-fraud-prevention-headers-from-the-closed-package)
 - vendor ip ranges: [DATA-75](#data-75-refresh-the-ai-vendors-published-address-ranges-in-the-lake-each-day)
 - vendor price: [SITE-34](#site-34-check-the-compared-prices-each-month)
 - vendored library: [SITE-19](#site-19-generate-qr-codes)

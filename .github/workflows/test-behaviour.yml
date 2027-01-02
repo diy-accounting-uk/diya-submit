@@ -133,6 +133,8 @@ jobs:
 
       - name: Set up the toolchain
         uses: ./.github/actions/setup-toolchain
+        with:
+          closed-package: read-role
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
 
@@ -213,6 +215,9 @@ jobs:
         run: |
           npm install
           scripts/playwright-install-chromium.sh
+
+      - name: Install the closed package
+        uses: ./.github/actions/closed-install
 
       - name: Resolve the local hostname to loopback
         run: echo "127.0.0.1 local.submit.diyaccounting.co.uk" | sudo tee -a /etc/hosts

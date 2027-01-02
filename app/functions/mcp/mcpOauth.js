@@ -25,7 +25,7 @@ import { signBlob, verifyBlob } from "../../lib/mcpOauthBlob.js";
 import { loadBlobKeys, blobKeyRegistriesEqual } from "../../lib/mcpBlobKey.js";
 import { readSecret } from "../../lib/cachedSecret.js";
 import { sealFor, openFor } from "../../lib/codesSeal.js";
-import { firstPublicIp, forwardedIpsOf } from "../../lib/hostedClientAddress.js";
+import { firstPublicIp, forwardedIpsOf } from "../../lib/fraudPrevention.js";
 import { signInReviewer } from "../../lib/mcpReviewerSignIn.js";
 import { putReviewerCode, takeReviewerCode, reviewerCodeKey } from "../../data/dynamoDbReviewerCodeRepository.js";
 import {

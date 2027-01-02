@@ -30,6 +30,7 @@ import co.uk.diyaccounting.submit.stacks.SecurityBaselineStack;
 import co.uk.diyaccounting.submit.stacks.SecurityDetectionStack;
 import co.uk.diyaccounting.submit.stacks.StaticSiteStack;
 import co.uk.diyaccounting.submit.stacks.security.SecurityLakeStack;
+import co.uk.diyaccounting.submit.utils.FraudPreventionSwitch;
 import co.uk.diyaccounting.submit.utils.KindCdk;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -145,6 +146,7 @@ public class SubmitEnvironment {
 
         // Determine environment and deployment name from env or appProps
         var envName = envOr("ENVIRONMENT_NAME", appProps.envName);
+        FraudPreventionSwitch.requireFor(envName);
         var deploymentName = envOr("DEPLOYMENT_NAME", envName);
 
         // Determine primary environment (account/region) from CDK env

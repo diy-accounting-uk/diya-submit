@@ -62,6 +62,7 @@ import {
 } from "./steps/behaviour-hmrc-steps.js";
 import { exportAllTables } from "./helpers/dynamodb-export.js";
 import {
+  sendsFraudPreventionHeaders,
   assertHmrcApiRequestExists,
   assertConsistentHashedSub,
   assertEssentialFraudPreventionHeadersPresent,
@@ -102,7 +103,7 @@ const bundleTableName = getEnvVarAndLog("bundleTableName", "BUNDLE_DYNAMODB_TABL
 const hmrcApiRequestsTableName = getEnvVarAndLog("hmrcApiRequestsTableName", "HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME", null);
 const receiptsTableName = getEnvVarAndLog("receiptsTableName", "RECEIPTS_DYNAMODB_TABLE_NAME", null);
 // Enable fraud prevention header validation in synthetic mode (required for HMRC API compliance testing)
-const runFraudPreventionHeaderValidation = isSyntheticMode();
+const runFraudPreventionHeaderValidation = isSyntheticMode() && sendsFraudPreventionHeaders;
 // The dated 2024-25 filing and the probe assertions below hold for our own HTTP simulator
 // (app/http-simulator/routes/itsa-foreign-property-*.js) and not for the real HMRC sandbox.
 // isSyntheticMode() can't tell the two apart, so use TEST_HTTP_SIMULATOR (only .env.simulator

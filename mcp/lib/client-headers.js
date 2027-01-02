@@ -3,12 +3,12 @@
 
 // @capability MCP-22 Read the machine for HMRC fraud prevention headers
 // - **Use when:** a stdio MCP call to an HMRC route needs the device data of HMRC's desktop connection method, or a new device header must be added.
-// - **Does:** desktopClientHeaders in mcp/lib/client-headers.js reads the machine that runs the stdio MCP server: a persistent device id, local IP addresses and their timestamp, MAC addresses, the operating system user, the timezone, the operating system and device model, and the screens. callSubmitApi sends the result on every route behind the custom authoriser, and app/lib/buildFraudHeaders.js passes it to HMRC under DESKTOP_APP_VIA_SERVER. The process has no window, so it sends no Gov-Client-Window-Size. The hosted Lambda passes its own headers instead.
+// - **Does:** desktopClientHeaders in mcp/lib/client-headers.js reads the machine that runs the stdio MCP server: a persistent device id, local IP addresses and their timestamp, MAC addresses, the operating system user, the timezone, the operating system and device model, and the screens. callSubmitApi sends the result on every route behind the custom authoriser, and app/lib/fraudPrevention.js passes it to HMRC under DESKTOP_APP_VIA_SERVER. The process has no window, so it sends no Gov-Client-Window-Size. The hosted Lambda passes its own headers instead.
 // - **Run:** no command; see Does and Entry
 // - **Entry:** `mcp/lib/client-headers.js:desktopClientHeaders`
 // - **Files:** mcp/lib/client-headers.js, mcp/test/client-headers.test.js
 // - **Keywords:** fraud prevention headers, desktop app via server, device id, mac addresses, local ips, gov-client-screens, stdio mcp
-// - **Related:** HMRC-25, MCP-07
+// - **Related:** HMRC-47, MCP-07
 // @end-capability
 
 // client-headers.js -- what the stdio MCP server tells Submit about the machine it runs on, so

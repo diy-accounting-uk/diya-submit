@@ -353,42 +353,26 @@ class IdentityStackTest {
     }
 
     @Test
-    void ciCloudWorkerRoleMaySynthesizeSpeechAndReadOnlyTheProxySecrets() throws IOException {
+    void ciCloudWorkerRoleMaySynthesizeSpeechAndReadOnlyTheProxySecretsAndTheClosedPackage() throws IOException {
         Template template = Template.fromStack(synthIdentityStack("ci"));
         String roleLogicalId = cloudWorkerRoleLogicalId(template);
 
         var secretArns = proxySecretNamesFromScript().stream()
                 .map(name -> "arn:aws:secretsmanager:eu-west-2:111111111111:secret:" + name + "-??????")
                 .toList();
-        template.hasResourceProperties(
-                "AWS::IAM::Policy",
-                Map.of(
-                        "Roles",
-                        List.of(Map.of("Ref", roleLogicalId)),
-                        "PolicyDocument",
-                        Map.of(
-                                "Version",
-                                "2012-10-17",
-                                "Statement",
-                                List.of(
-                                        Map.of(
-                                                "Effect",
-                                                "Allow",
-                                                "Action",
-                                                "polly:SynthesizeSpeech",
-                                                "Resource",
-                                                "*",
-                                                "Condition",
-                                                Map.of("StringEquals", Map.of("aws:RequestedRegion", "eu-west-2"))),
-                                        Map.of(
-                                                "Effect",
-                                                "Allow",
-                                                "Action",
-                                                "secretsmanager:GetSecretValue",
-                                                "Resource",
-                                                secretArns))),
-                        "PolicyName",
-                        Match.anyValue()));
+        var expected = new ArrayList<Map<String, Object>>();
+        expected.add(Map.of(
+                "Effect",
+                "Allow",
+                "Action",
+                "polly:SynthesizeSpeech",
+                "Resource",
+                "*",
+                "Condition",
+                Map.of("StringEquals", Map.of("aws:RequestedRegion", "eu-west-2"))));
+        expected.add(Map.of("Effect", "Allow", "Action", "secretsmanager:GetSecretValue", "Resource", secretArns));
+        expected.addAll(CLOSED_PACKAGE_READ_STATEMENTS);
+        assertEquals(expected, statementsOf(template, roleLogicalId));
         assertEquals(1, policiesAttachedTo(template, roleLogicalId), "the cloud worker role has one policy");
         assertFalse(
                 template.toJSON().toString().contains("secret:prod/"), "the ci identity stack names no prod secret");
@@ -524,6 +508,7 @@ class IdentityStackTest {
                 List.of(
                         "athena:StartQueryExecution",
                         "athena:StopQueryExecution",
+                        "codeartifact:ReadFromRepository",
                         "cognito-idp:AdminCreateUser",
                         "cognito-idp:AdminDeleteUser",
                         "cognito-idp:AdminSetUserMFAPreference",
@@ -544,6 +529,9 @@ class IdentityStackTest {
                         "secretsmanager:PutSecretValue",
                         "ssm:PutParameter"),
                 notReads);
+        assertTrue(
+                statements.containsAll(CLOSED_PACKAGE_READ_STATEMENTS),
+                "the role reads the one repository of the closed package");
         assertTrue(
                 statements.contains(Map.of(
                         "Effect",

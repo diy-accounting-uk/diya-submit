@@ -18,8 +18,15 @@ vi.mock("@app/data/dynamoDbIntegrationCallRepository.js", () => repository);
 vi.mock("@app/lib/integrationCalls.js", () => ({ recordedFetch: http.recordedFetch }));
 vi.mock("@app/lib/cachedSecret.js", () => secret);
 vi.mock("@app/lib/emfMetrics.js", () => metrics);
-vi.mock("@app/lib/buildFraudHeaders.js", () => ({ detectVendorPublicIp: vi.fn().mockResolvedValue("198.51.100.20") }));
-vi.mock("@app/services/subHasher.js", () => ({ initializeSalt: vi.fn().mockResolvedValue(undefined) }));
+vi.mock("@app/lib/fraudPrevention.js", async (importOriginal) => ({
+  ...(await importOriginal()),
+  detectVendorPublicIp: vi.fn().mockResolvedValue("198.51.100.20"),
+  FRAUD_PREVENTION_SPEC_VERSION: "3.3",
+}));
+vi.mock("@app/services/subHasher.js", async (importOriginal) => ({
+  ...(await importOriginal()),
+  initializeSalt: vi.fn().mockResolvedValue(undefined),
+}));
 vi.mock("node:dns/promises", () => ({ default: dnsMock }));
 
 import {
@@ -29,8 +36,8 @@ import {
   resetSandboxAccessTokenForTest,
   workerHandler,
 } from "@app/functions/hmrc/hmrcFphCheckWorker.js";
-import { fraudPreventionHeaderShape } from "@app/lib/fraudPreventionHeaderShape.js";
-import { validateFraudHeaders } from "@app/http-simulator/routes/fraud-headers.js";
+import { fraudPreventionHeaderShape } from "@app/lib/fraudPrevention.js";
+import { needsFraudPreventionHeaders } from "@app/test-helpers/fraudPreventionPackage.js";
 
 const CUSTOMER_HEADERS = {
   "Gov-Client-Connection-Method": "WEB_APP_VIA_SERVER",
@@ -42,7 +49,7 @@ const CUSTOMER_HEADERS = {
   "Gov-Vendor-Public-IP": "198.51.100.9",
   "Gov-Vendor-Forwarded": "by=198.51.100.9&for=203.0.113.77",
 };
-const { shapeHash, shape } = fraudPreventionHeaderShape(CUSTOMER_HEADERS);
+const { shapeHash, shape } = fraudPreventionHeaderShape(CUSTOMER_HEADERS) ?? {};
 const MESSAGE = { shapeHash, api: "POST /organisations/vat/{vrn}/returns", shape };
 const NOW = new Date("2026-11-05T10:00:00.000Z");
 
@@ -116,7 +123,18 @@ describe("resultOfValidateAnswer", () => {
   });
 });
 
+describe("checkShape of a message that holds none", () => {
+  it("throws for a message with no valid shape", async () => {
+    await expect(checkShape({ shapeHash: "x", api: "GET /x", shape: { connectionMethod: "NOPE", headers: {} } }, NOW)).rejects.toThrow(
+      /valid shape/,
+    );
+    await expect(checkShape({ api: "GET /x" }, NOW)).rejects.toThrow(/valid shape/);
+  });
+});
+
 describe("checkShape", () => {
+  beforeEach(({ skip }) => needsFraudPreventionHeaders(skip));
+
   it("writes a pass item for the shape and day", async () => {
     stubValidate(200, { specVersion: "3.3", code: "VALID_HEADERS" });
     await expect(checkShape(MESSAGE, NOW)).resolves.toEqual({ skipped: false, result: "pass" });
@@ -198,17 +216,16 @@ describe("checkShape", () => {
     await expect(checkShape(MESSAGE, NOW)).rejects.toThrow(/aborted/);
     expect(repository.putFphCheckResultOnce).not.toHaveBeenCalled();
   });
-
-  it("throws for a message with no valid shape", async () => {
-    await expect(checkShape({ shapeHash: "x", api: "GET /x", shape: { connectionMethod: "NOPE", headers: {} } }, NOW)).rejects.toThrow(
-      /valid shape/,
-    );
-    await expect(checkShape({ api: "GET /x" }, NOW)).rejects.toThrow(/valid shape/);
-  });
 });
 
 describe("checkShape against the simulator's validator", () => {
-  function answerFromSimulator() {
+  beforeEach(({ skip }) => needsFraudPreventionHeaders(skip));
+
+  // The name is a variable because Vite resolves a literal one before the code runs.
+  const simulatorRoute = "@diya-private/fraud-prevention/simulator-route";
+
+  async function answerFromSimulator() {
+    const { validateFraudHeaders } = await import(/* @vite-ignore */ simulatorRoute);
     http.validate.mockImplementation(async (_url, init) => ({ status: 200, json: async () => validateFraudHeaders(init.headers) }));
   }
 
@@ -232,7 +249,7 @@ describe("checkShape against the simulator's validator", () => {
   };
 
   it("passes a complete web shape", async () => {
-    answerFromSimulator();
+    await answerFromSimulator();
     const described = fraudPreventionHeaderShape(WEB_SHAPE_HEADERS);
     await expect(checkShape({ shapeHash: described.shapeHash, api: "GET /x", shape: described.shape }, NOW)).resolves.toEqual({
       skipped: false,
@@ -242,7 +259,7 @@ describe("checkShape against the simulator's validator", () => {
   });
 
   it("fails a shape that lacks a required header and counts HmrcFphCheckFailed", async () => {
-    answerFromSimulator();
+    await answerFromSimulator();
     const { "Gov-Client-Device-ID": _removed, ...incomplete } = WEB_SHAPE_HEADERS;
     const described = fraudPreventionHeaderShape(incomplete);
     await expect(checkShape({ shapeHash: described.shapeHash, api: "GET /x", shape: described.shape }, NOW)).resolves.toEqual({
@@ -292,6 +309,8 @@ describe("sandboxAccessToken", () => {
 });
 
 describe("workerHandler", () => {
+  beforeEach(({ skip }) => needsFraudPreventionHeaders(skip));
+
   it("checks the shape in each queue record", async () => {
     stubValidate(200, { specVersion: "3.3", code: "VALID_HEADERS" });
     const body = JSON.stringify({ userId: "fph-check", requestId: shapeHash, payload: MESSAGE });

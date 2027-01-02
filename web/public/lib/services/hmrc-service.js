@@ -216,7 +216,7 @@ export async function getGovClientHeaders() {
   const govClientDeviceIDHeader = getOrCreateDeviceId();
 
   // Gov-Client-Multi-Factor: Extract from sessionStorage if MFA was detected during login.
-  // This is the fallback the server-built header (customAuthorizer.js + buildFraudHeaders.js,
+  // This is the fallback the server-built header (customAuthorizer.js + buildFraudHeaders,
   // from the verified ID token) uses when it has nothing -- the server value wins whenever it's
   // present.
   let govClientMultiFactorHeader;

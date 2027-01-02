@@ -7,7 +7,8 @@ import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { checkFraudPreventionHeaderRules } from "../../app/lib/fraudPreventionHeaderRules.js";
+import { checkFraudPreventionHeaderRules } from "../../app/lib/fraudPrevention.js";
+import { needsFraudPreventionHeaders } from "../../app/test-helpers/fraudPreventionPackage.js";
 import {
   desktopClientHeaders,
   deviceId,
@@ -121,13 +122,18 @@ describe("client-headers", () => {
     expect(screensHeader([])).toBeNull();
   });
 
-  it("builds headers that pass HMRC's format rules for the desktop method", async () => {
+  it("gives its own version, the user of the machine and the time that it read the addresses", async () => {
     const headers = await desktopClientHeaders(MACHINE);
-    const withServerVersion = { ...headers, "Gov-Vendor-Version": `submit=1.0.0&${headers["Gov-Vendor-Version"]}` };
 
     expect(headers["Gov-Vendor-Version"]).toBe(MCP_VENDOR_VERSION);
     expect(headers["Gov-Client-User-IDs"]).toMatch(/^os=.+/);
     expect(headers["Gov-Client-Local-IPs-Timestamp"]).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+  });
+
+  it("builds headers that pass HMRC's format rules for the desktop method", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
+    const headers = await desktopClientHeaders(MACHINE);
+    const withServerVersion = { ...headers, "Gov-Vendor-Version": `submit=1.0.0&${headers["Gov-Vendor-Version"]}` };
     expect(checkFraudPreventionHeaderRules(withServerVersion, "DESKTOP_APP_VIA_SERVER")).toEqual([]);
   });
 

@@ -8,7 +8,7 @@
 // - **Entry:** `app/services/hmrcApi.js:hmrcHttpGet`; `app/services/hmrcApi.js:sendToHmrc`; `app/services/hmrcApi.js:validateHmrcAccessToken`; `web/public/lib/services/hmrc-service.js`
 // - **Files:** app/services/hmrcApi.js, app/unit-tests/services/hmrcApi.test.js, app/unit-tests/services/hmrcSendPath.test.js, web/public/lib/services/hmrc-service.js, web/unit-tests/hmrc-service.test.js
 // - **Keywords:** hmrc http client, send path, fraud prevention header violation, error classification, access token validation, authorizedfetch, hmrc-service
-// - **Related:** HMRC-25, HMRC-30, OPS-164
+// - **Related:** HMRC-47, HMRC-30, OPS-164
 // @end-capability
 
 // app/services/hmrcApi.js
@@ -25,7 +25,7 @@ import {
 } from "../lib/httpResponseHelper.js";
 import { grantAccessTokenFromEvent, HMRC_GRANT_NOT_USABLE } from "../lib/mcpHmrcGrantAccess.js";
 import { putHmrcApiRequest } from "../data/dynamoDbHmrcApiRequestRepository.js";
-import { checkFraudPreventionHeaderRules } from "../lib/fraudPreventionHeaderRules.js";
+import { checkFraudPreventionHeaderRules } from "../lib/fraudPrevention.js";
 import { emitMetric } from "../lib/emfMetrics.js";
 import { integrationPathTemplate } from "../lib/dataMasking.js";
 import { HMRC_PRODUCTION_HOST, HMRC_SANDBOX_HOST, hmrcCallTarget } from "../lib/hmrcHosts.js";

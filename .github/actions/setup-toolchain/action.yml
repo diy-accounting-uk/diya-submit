@@ -3,12 +3,12 @@
 
 # @capability OPS-144 Set up Node, npm dependencies and optionally Java for a job
 # - **Use when:** a workflow job needs Node, the npm dependencies or a JDK, and you would otherwise write the setup-node, npm ci and setup-java steps again.
-# - **Does:** setup-toolchain installs Node with the npm cache, runs npm ci with one retry after a pause, and installs Temurin Java with the Maven cache when `java` is `'true'`. It holds the one copy of the Node and Java versions. The calling job runs actions/checkout first.
+# - **Does:** setup-toolchain installs Node with the npm cache, runs npm ci with one retry after a pause, and installs Temurin Java with the Maven cache when `java` is `'true'`. With `closed-package: read-role` it also installs the closed npm package. It holds the one copy of the Node and Java versions. The calling job runs actions/checkout first.
 # - **Run:** no command; see Does and Entry
 # - **Entry:** `.github/actions/setup-toolchain/action.yml`
 # - **Files:** .github/actions/setup-toolchain/action.yml
 # - **Keywords:** setup node, npm ci, retry, setup java, temurin, toolchain, node version, java version
-# - **Related:** OPS-145
+# - **Related:** OPS-145, OPS-233
 # @end-capability
 
 name: "Set up the toolchain"
@@ -31,6 +31,10 @@ inputs:
     description: "npm registry URL for publishing"
     required: false
     default: ""
+  closed-package:
+    description: "read-role installs the closed package with the role that reads its store, for a job with id-token: write and no GitHub environment; none leaves it out"
+    required: false
+    default: "none"
   java:
     description: "true adds setup-java"
     required: false
@@ -60,6 +64,12 @@ runs:
         FLAGS=""
         if [ "$NPM_INSTALL_MODE" = "ignore-scripts" ]; then FLAGS="--ignore-scripts"; fi
         timeout 120 npm ci --prefer-offline $FLAGS || { sleep 30; timeout 180 npm ci $FLAGS; }
+
+    - name: Install the closed package
+      if: ${{ inputs.closed-package == 'read-role' }}
+      uses: ./.github/actions/closed-install
+      with:
+        role-to-assume: arn:aws:iam::367191799875:role/submit-ci-closed-package-read-role
 
     - name: Setup Java
       if: ${{ inputs.java == 'true' }}

@@ -37,7 +37,7 @@ import { enforceBundles } from "../services/bundleManagement.js";
 import { loadCatalogFromRoot, isActivityListedInEnvironment } from "../services/productCatalog.js";
 import * as asyncApiServices from "../services/asyncApiServices.js";
 import { getAsyncRequest } from "../data/dynamoDbAsyncRequestRepository.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "./buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "./fraudPrevention.js";
 import { initializeSalt } from "../services/subHasher.js";
 
 const logger = createLogger({ source: "app/lib/hmrcAssistHandler.js" });

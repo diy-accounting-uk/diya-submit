@@ -124,7 +124,7 @@ describe("hmrcItsaCalculationTriggerPost ingestHandler", () => {
   beforeAll(async () => {
     // The vendor IP lookup runs once per module, so settle it before any test queues an HMRC
     // response - otherwise the first test's response is consumed by the lookup instead.
-    const { detectVendorPublicIp } = await import("@app/lib/buildFraudHeaders.js");
+    const { detectVendorPublicIp } = await import("@app/lib/fraudPrevention.js");
     await detectVendorPublicIp();
   });
 

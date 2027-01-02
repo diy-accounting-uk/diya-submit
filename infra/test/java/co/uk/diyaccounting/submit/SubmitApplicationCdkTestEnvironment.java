@@ -22,6 +22,7 @@ import org.junitpioneer.jupiter.SetEnvironmentVariable;
             value =
                     "arn:aws:secretsmanager:eu-west-2:111111111111:secret:tt-witheight/submit/hmrc/sandbox_client_secret"),
     @SetEnvironmentVariable(key = "BASE_IMAGE_TAG", value = "test"),
+    @SetEnvironmentVariable(key = "DIYA_FRAUD_PREVENTION_HEADERS", value = "true"),
     @SetEnvironmentVariable(key = "CLOUD_TRAIL_ENABLED", value = "true"),
     @SetEnvironmentVariable(key = "SELF_DESTRUCT_DELAY_HOURS", value = "1"),
     @SetEnvironmentVariable(key = "HTTP_API_URL", value = "https://test-api.example.com/"),

@@ -84,6 +84,7 @@ import {
   isGa4PurchaseHitFor,
   pollForPurchaseEvent,
 } from "./helpers/ga4PurchaseQuery.js";
+import { sendsFraudPreventionHeaders } from "./helpers/dynamodb-assertions.js";
 
 dotenvConfigIfNotBlank({ path: ".env" });
 
@@ -107,7 +108,7 @@ const runDynamoDb = getEnvVarAndLog("runDynamoDb", "TEST_DYNAMODB", null);
 const bundleTableName = getEnvVarAndLog("bundleTableName", "BUNDLE_DYNAMODB_TABLE_NAME", null);
 const hmrcApiRequestsTableName = getEnvVarAndLog("hmrcApiRequestsTableName", "HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME", null);
 const receiptsTableName = getEnvVarAndLog("receiptsTableName", "RECEIPTS_DYNAMODB_TABLE_NAME", null);
-const runFraudPreventionHeaderValidation = isSyntheticMode();
+const runFraudPreventionHeaderValidation = isSyntheticMode() && sendsFraudPreventionHeaders;
 const allowSyntheticObligations = isSyntheticMode();
 
 let mockOAuth2Process;

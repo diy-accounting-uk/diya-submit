@@ -18,7 +18,7 @@ const retentions = vi.hoisted(() => []);
 vi.mock("@app/lib/mcpHmrcGrantAccess.js", async (importOriginal) =>
   (await import("@app/test-helpers/hmrcGrantTestDouble.js")).hmrcGrantAccessDouble(await importOriginal()),
 );
-vi.mock("@app/lib/buildFraudHeaders.js", async (importOriginal) => ({
+vi.mock("@app/lib/fraudPrevention.js", async (importOriginal) => ({
   ...(await importOriginal()),
   detectVendorPublicIp: vi.fn(),
   buildFraudHeaders: vi.fn(() => ({ govClientHeaders: {}, govClientErrorMessages: [] })),

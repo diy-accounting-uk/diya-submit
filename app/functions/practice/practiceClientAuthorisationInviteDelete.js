@@ -29,7 +29,7 @@ import { HMRC_GRANT_NOT_USABLE } from "../../lib/mcpHmrcGrantAccess.js";
 import { registerLambdaRoute } from "../../lib/httpServerToLambdaAdaptor.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { practiceEnforcementResponse } from "../../lib/practiceEnforcement.js";
-import { buildFraudHeaders } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders } from "../../lib/fraudPrevention.js";
 import { cancelInvitation, agentAuthorisationErrorResponse } from "../../lib/hmrcAgentAuthorisation.js";
 import { getClient, getPracticeArn, setClientAuthorisation } from "../../data/dynamoDbPracticeClientRepository.js";
 import { corsOriginHeaders } from "../../lib/corsOrigins.js";

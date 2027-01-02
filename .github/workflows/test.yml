@@ -490,6 +490,7 @@ jobs:
         uses: ./.github/actions/setup-toolchain
         with:
           npm-install: scripts
+          closed-package: read-role
 
       # The full output overflows the job log's display limit, so it goes to a file kept as
       # an artifact and the console shows its last 29000 lines, where vitest's summary is.

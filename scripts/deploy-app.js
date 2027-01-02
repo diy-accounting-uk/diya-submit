@@ -227,7 +227,9 @@ function dockerBuildAndPush(config) {
 
   // Build ARM64 image
   console.log("Building ARM64 Docker image...");
-  run(`docker buildx build --platform linux/arm64 --provenance=false --load -t ${localTag} -f Dockerfile .`);
+  run(
+    `DIYA_FRAUD_PREVENTION_HEADERS=true ENVIRONMENT_NAME=${config.environmentName} scripts/docker-build.sh --platform linux/arm64 --provenance=false --load -t ${localTag}`,
+  );
 
   // Push to eu-west-2
   console.log(`\nPushing to ECR eu-west-2 (${config.ecrRepoEuw2})...`);
@@ -255,8 +257,28 @@ function dockerBuildAndPush(config) {
 
 // --- Step 3: Update Lambda functions ---
 
+/**
+ * Stops a deployment whose functions have no switch for the fraud prevention headers. An update of the code leaves
+ * their environment as it was, so the new image would send no header and HMRC would refuse its calls.
+ * @param {{name: string, headers: string | null}[]} functions
+ */
+export function requireHeadersSwitch(functions, appPrefix) {
+  if (functions.length === 0 || functions.some(({ headers }) => headers === "true")) return;
+  throw new Error(
+    `No function of ${appPrefix} has DIYA_FRAUD_PREVENTION_HEADERS=true, so HMRC would refuse the calls of this image. Run the whole deploy.yml for this deployment first.`,
+  );
+}
+
 async function updateLambdas(config) {
   console.log("=== Step 3: Update Lambda Functions ===\n");
+
+  // List the image Lambda functions with the deployment prefix; CDK helper functions are Zip packages
+  const functionsJson = runCapture(
+    `aws lambda list-functions --region ${AWS_REGION} --query "Functions[?starts_with(FunctionName, '${config.appPrefix}-') && PackageType=='Image'].{name:FunctionName,headers:Environment.Variables.DIYA_FRAUD_PREVENTION_HEADERS}" --output json`,
+  );
+  const found = JSON.parse(functionsJson);
+  requireHeadersSwitch(found, config.appPrefix);
+  const functions = found.map(({ name }) => name);
 
   const imageTag = applicationImageTag(config.gitSha);
   const imageUri = `${config.ecrUriEuw2}:${imageTag}`;
@@ -277,12 +299,6 @@ async function updateLambdas(config) {
     });
     console.log(`${repositoryName}:${imageTag} ${tagged.status} ${tagged.tag}`);
   }
-
-  // List the image Lambda functions with the deployment prefix; CDK helper functions are Zip packages
-  const functionsJson = runCapture(
-    `aws lambda list-functions --region ${AWS_REGION} --query "Functions[?starts_with(FunctionName, '${config.appPrefix}-') && PackageType=='Image'].FunctionName" --output json`,
-  );
-  const functions = JSON.parse(functionsJson);
 
   if (functions.length === 0) {
     console.log(`No Lambda functions found with prefix '${config.appPrefix}-'`);

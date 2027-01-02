@@ -157,11 +157,10 @@ gate_content_scan() {
 # The cache-only output keeps no image: Docker Desktop's docker driver loads a build with no named
 # output into the image store, one untagged image a run.
 gate_docker_build() {
-  docker buildx build \
+  DIYA_FRAUD_PREVENTION_HEADERS=true scripts/docker-build.sh \
     --platform linux/arm64 \
     --provenance=false \
-    --output type=cacheonly \
-    -f Dockerfile .
+    --output type=cacheonly
 }
 
 docker_trigger() {

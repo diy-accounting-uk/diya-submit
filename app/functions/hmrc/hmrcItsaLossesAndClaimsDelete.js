@@ -33,7 +33,7 @@ import * as asyncApiServices from "../../services/asyncApiServices.js";
 import { filingMayBeWithHmrc, oncePerFiling } from "../../services/hmrcFiling.js";
 import { polledFiling, processWithoutReceipt, sendWithoutReceipt } from "../../services/hmrcFilingOutcome.js";
 import { getAsyncRequest } from "../../data/dynamoDbAsyncRequestRepository.js";
-import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/buildFraudHeaders.js";
+import { buildFraudHeaders, detectVendorPublicIp } from "../../lib/fraudPrevention.js";
 import { initializeSalt } from "../../services/subHasher.js";
 import { publishActivityEvent, publishActivityFailureEvent, resolveActorClass } from "../../lib/activityAlert.js";
 import { emitMetric } from "../../lib/emfMetrics.js";

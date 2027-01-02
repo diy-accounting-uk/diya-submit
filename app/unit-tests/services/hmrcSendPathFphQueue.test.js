@@ -5,6 +5,7 @@
 // The header check queue is best effort: a customer's request to HMRC is never delayed or failed by it.
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { needsFraudPreventionHeaders } from "@app/test-helpers/fraudPreventionPackage.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
@@ -74,7 +75,8 @@ describe("sendToHmrc header check queue", () => {
     delete process.env.FPH_CHECK_QUEUE_URL;
   });
 
-  it("queues the shape of a production request with the API template and no header value", async () => {
+  it("queues the shape of a production request with the API template and no header value", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     await sendToHmrc(PRODUCTION_URL, { method: "GET", headers: HEADERS });
     await vi.waitFor(() => expect(sqs.send).toHaveBeenCalledTimes(1));
     const { MessageBody } = sqs.send.mock.calls[0][0].input;
@@ -83,7 +85,8 @@ describe("sendToHmrc header check queue", () => {
     expect(MessageBody).not.toContain("cognito=abc");
   });
 
-  it("queues the shape of a sandbox request once, however many requests share it", async () => {
+  it("queues the shape of a sandbox request once, however many requests share it", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     await sendToHmrc(SANDBOX_URL, { method: "GET", headers: HEADERS });
     await sendToHmrc(SANDBOX_URL, { method: "GET", headers: HEADERS });
     await vi.waitFor(() => expect(sqs.send).toHaveBeenCalledTimes(1));
@@ -104,7 +107,8 @@ describe("sendToHmrc header check queue", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
   });
 
-  it("returns the HMRC response when the queue send fails", async () => {
+  it("returns the HMRC response when the queue send fails", async ({ skip }) => {
+    needsFraudPreventionHeaders(skip);
     sqs.send.mockRejectedValue(new Error("queue unavailable"));
     const response = await sendToHmrc(PRODUCTION_URL, { method: "GET", headers: HEADERS });
     expect(response.status).toBe(200);

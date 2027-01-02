@@ -87,7 +87,7 @@ vi.mock("@aws-sdk/client-eventbridge", () => ({
   },
 }));
 
-import { detectVendorPublicIp } from "@app/lib/buildFraudHeaders.js";
+import { detectVendorPublicIp } from "@app/lib/fraudPrevention.js";
 import * as pensionReliefsGet from "@app/functions/hmrc/hmrcItsaPensionReliefsGet.js";
 import * as pensionReliefsPut from "@app/functions/hmrc/hmrcItsaPensionReliefsPut.js";
 import * as pensionReliefsDelete from "@app/functions/hmrc/hmrcItsaPensionReliefsDelete.js";

@@ -472,6 +472,11 @@ jobs:
           deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Install the closed package
+        uses: ./.github/actions/closed-install
+        with:
+          environment-name: ${{ needs.params.outputs.github-environment }}
+
       - name: 'Record ${{ needs.params.outputs.script }} on the simulator'
         if: ${{ env.CAPTURE_ENVIRONMENT_NAME == 'simulator' }}
         # The capture starts dynalite, the HTTP simulator and the site itself, so it needs no
@@ -611,6 +616,11 @@ jobs:
           actions-role-arn: ${{ vars.SUBMIT_ACTIONS_ROLE_ARN }}
           deploy-role-arn: ${{ vars.SUBMIT_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install the closed package
+        uses: ./.github/actions/closed-install
+        with:
+          environment-name: ${{ needs.params.outputs.github-environment }}
 
       - name: 'Record ${{ needs.params.outputs.script }}'
         run: |
