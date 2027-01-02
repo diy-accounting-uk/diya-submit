@@ -44,6 +44,15 @@ export function paintOnce() {
   requestAnimationFrame(() => requestAnimationFrame(() => pixel.remove()));
 }
 
+// Runs in the page. Resolves once the page has drawn two frames, so what was on the screen before is gone. A page that
+// draws nothing, such as one behind another window, is not waited for longer than a second.
+export function twoFramesDrawn() {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 1000);
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  }).then(() => undefined);
+}
+
 /**
  * Holds the capture's frames from each navigation of the page until its status has settled.
  *
