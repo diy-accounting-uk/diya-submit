@@ -292,7 +292,7 @@ function el(tag, className, text) {
 
 // A radio button that fills the business ID in on the next pages. HMRC's type is its label on the screen; two
 // businesses of one type differ by name and ID, so a screen reader hears the whole row.
-function businessRadio(business, index, isOnlyOne) {
+function businessRadio(business, index, isPicked) {
   const radio = document.createElement("input");
   radio.type = "radio";
   radio.name = "pickedBusiness";
@@ -300,21 +300,18 @@ function businessRadio(business, index, isOnlyOne) {
   radio.value = business.businessId;
   radio.setAttribute("aria-labelledby", ["type", "name", "id"].map((part) => `business-${index}-${part}`).join(" "));
   radio.addEventListener("change", () => window.CarriedIdentifiers.remember("businessId", radio.value));
-  if (isOnlyOne) {
-    radio.checked = true;
-    window.CarriedIdentifiers.remember("businessId", radio.value);
-  }
+  radio.checked = isPicked;
   return radio;
 }
 
-function businessRow(business, index, headings, isOnlyOne) {
+function businessRow(business, index, headings, isPicked) {
   const type = el("label", "", business.typeOfBusiness || "");
   type.id = `business-${index}-type`;
   const typeCell = el("td");
   if (business.businessId) {
     type.htmlFor = `business-${index}`;
     const choice = el("div", "choice");
-    choice.append(businessRadio(business, index, isOnlyOne), type);
+    choice.append(businessRadio(business, index, isPicked), type);
     typeCell.append(choice);
   } else {
     typeCell.append(type.textContent);
@@ -352,7 +349,12 @@ function displayBusinesses(businesses) {
   thead.append(headerRow);
 
   const tbody = document.createElement("tbody");
-  tbody.append(...businesses.map((business, index) => businessRow(business, index, headings, businesses.length === 1)));
+  // The only business is picked at once. With more, the one that an earlier page carried is, when HMRC lists it.
+  if (businesses.length === 1) window.CarriedIdentifiers.remember("businessId", businesses[0].businessId);
+  const carriedId = window.CarriedIdentifiers.recall("businessId");
+  tbody.append(
+    ...businesses.map((business, index) => businessRow(business, index, headings, !!carriedId && business.businessId === carriedId)),
+  );
 
   const table = el("table", "results-table");
   table.append(thead, tbody);

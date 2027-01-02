@@ -7563,10 +7563,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-se-period.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-se-period.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -7687,10 +7683,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-se-periods.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-se-periods.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -7771,10 +7763,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-se-view.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-se-view.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -7846,10 +7834,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-se-amend.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-se-amend.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-se-amend.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -7950,10 +7934,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-annual.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-annual.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-annual.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -8575,10 +8555,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-uk-period.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-uk-period.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -8695,10 +8671,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-uk-periods.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-uk-periods.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -8783,10 +8755,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-uk-view.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-uk-view.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -8866,10 +8834,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-uk-amend.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-uk-amend.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-uk-amend.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -8962,10 +8926,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-uk-annual.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-uk-annual.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-uk-annual.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -9094,10 +9054,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-uk-adjustments.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-uk-adjustments.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-uk-adjustments.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -9271,10 +9227,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-fp-details.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-fp-details.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -9407,10 +9359,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-fp-period.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-fp-period.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -9507,10 +9455,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-fp-periods.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-fp-periods.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -9594,10 +9538,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-fp-view.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-fp-view.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-fp-view.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -9683,10 +9623,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-fp-amend.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-fp-amend.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -9762,10 +9698,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-fp-annual.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-fp-annual.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-fp-annual.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -9846,10 +9778,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-fp-adjustments.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-fp-adjustments.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-fp-adjustments.tax-year-09a6de"]
 hash = "09a6de3cf95f"
@@ -10167,10 +10095,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
 
-[strings."itsa-adjustments.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
-
 [strings."itsa-adjustments.tax-year-09a6de"]
 hash = "09a6de3cf95f"
 cy = '''Blwyddyn dreth'''
@@ -10382,10 +10306,6 @@ cy = '''Mae hwn yn ddwy lythyren, chwe rhif a llythyren olaf, er enghraifft QQ 1
 [strings."itsa-losses.business-id-85b211"]
 hash = "85b2113f9982"
 cy = '''ID y busnes'''
-
-[strings."itsa-losses.filled-in-when-you-pick-a-96de5c"]
-hash = "96de5cc3ceb0"
-cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm. Fel arall, copïwch ef o Manylion y busnes, er enghraifft XAIS12345678910.'''
 
 [strings."itsa-losses.business-type-f697bb"]
 hash = "f697bb12b06c"
@@ -42784,3 +42704,83 @@ cy = '''Nid yw CThEF wedi rhoi ffigur y flwyddyn honno.'''
 [strings."itsa-tla.figure-none"]
 hash = "667222aa74bd"
 cy = '''Dim ffigur gan CThEF'''
+
+[strings."itsa-se-period.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-se-periods.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-se-view.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-se-amend.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-annual.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-uk-period.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-uk-periods.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-uk-view.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-uk-amend.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-uk-annual.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-uk-adjustments.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-details.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-period.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-periods.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-view.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-amend.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-annual.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-fp-adjustments.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-adjustments.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."itsa-losses.filled-in-when-you-pick-a-145ef4"]
+hash = "145ef4ddc2c6"
+cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''

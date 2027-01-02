@@ -177,6 +177,23 @@ window.authorizedFetch = window.authorizedFetch || function(){ return Promise.re
       expect(await carried(page)).toBe("XPRO00000000001");
     });
 
+    test("show the one that an earlier page carried as picked", async ({ page }) => {
+      await show(page, []);
+      await page.evaluate(() => window.CarriedIdentifiers.remember("businessId", "XPRO00000000001"));
+      await page.evaluate((list) => window.displayBusinesses(list), [TRADE, RENTAL]);
+      await expect(page.getByRole("radio", { name: /XPRO00000000001/ })).toBeChecked();
+      await expect(page.locator("#businessDetailsTable input:checked")).toHaveCount(1);
+      expect(await carried(page)).toBe("XPRO00000000001");
+    });
+
+    test("show nothing picked when HMRC does not list the one carried, which stays carried", async ({ page }) => {
+      await show(page, []);
+      await page.evaluate(() => window.CarriedIdentifiers.remember("businessId", "XFIS00000000009"));
+      await page.evaluate((list) => window.displayBusinesses(list), [TRADE, RENTAL]);
+      await expect(page.locator("#businessDetailsTable input:checked")).toHaveCount(0);
+      expect(await carried(page)).toBe("XFIS00000000009");
+    });
+
     test("of one type are told apart by name and ID", async ({ page }) => {
       await show(page, [TRADE, SECOND_TRADE]);
       await expect(page.getByRole("radio", { name: "self-employment Company X XBIS12345678901" })).toHaveCount(1);
