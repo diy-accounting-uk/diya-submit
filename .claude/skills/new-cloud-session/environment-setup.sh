@@ -62,6 +62,19 @@ node --version
 java -version
 age --version
 aws --version
+# Maven Central answers a VM's shared address with 429 ("exceeded rate limits"), so Maven reads Google's mirror of it.
+mkdir -p "$HOME/.m2"
+cat >"$HOME/.m2/settings.xml" <<'XML'
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <mirrors>
+    <mirror>
+      <id>google-maven-central</id>
+      <mirrorOf>central</mirrorOf>
+      <url>https://maven-central.storage-download.googleapis.com/maven2</url>
+    </mirror>
+  </mirrors>
+</settings>
+XML
 # Dependencies and the Playwright browser, in each work repository checkout (the script starts in
 # /home/user, one level above the checkout). The VM has no AWS credentials yet, so the closed package stays out;
 # the collaborate skill says how a worker installs it later.
@@ -69,6 +82,12 @@ export DIYA_FRAUD_PREVENTION_HEADERS=false
 for d in diya-submit-cloud-*/; do
 if [ -f "$d/package-lock.json" ]; then
 (cd "$d" && npm ci && (cd mcp && npm ci) && npx playwright install --with-deps chromium chromium-headless-shell)
+fi
+done
+# The Java build's dependencies, so that a gate downloads none. A failure here leaves the gate to fetch them.
+for d in diya-submit-cloud-*/ diya-spreadsheets-cloud-*/; do
+if [ -f "$d/pom.xml" ]; then
+(cd "$d" && ./mvnw -q -C dependency:go-offline) || echo "Maven's dependencies are not complete in $d"
 fi
 done
 # A diya-spreadsheets-cloud-<codename> checkout: the npm test router's calc tier recalculates the workbooks
