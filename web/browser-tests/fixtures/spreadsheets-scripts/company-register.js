@@ -246,9 +246,15 @@ function wordsOrCode(say, subject) {
   }
 }
 
-// 1234.5 as "1,234.50".
-function formatPounds(amount) {
-  return amount.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// 1234 as "1,234" and 1234.5 as "1,234.50": the pence show where there are some.
+function amountFigure(amount) {
+  var digits = Math.round(amount * 100) % 100 === 0 ? 0 : 2;
+  return amount.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+// -1234.5 as "-£1,234.50".
+function amountWords(amount) {
+  return (Math.round(amount * 100) < 0 ? "-£" : "£") + amountFigure(Math.abs(amount));
 }
 
 // The year of a filed set, as a sentence starts with it.
@@ -409,7 +415,9 @@ function holdingWords(holding) {
     shares:
       holding.shares === null
         ? textForReader("spreadsheets.generate.difference-holding-no-shares", "no number of shares")
-        : textForReader("spreadsheets.generate.difference-holding-shares", "{count} shares", { count: holding.shares }),
+        : Number(holding.shares) === 1
+          ? textForReader("spreadsheets.generate.difference-holding-shares-one", "{count} share", { count: holding.shares })
+          : textForReader("spreadsheets.generate.difference-holding-shares", "{count} shares", { count: holding.shares }),
   });
 }
 
@@ -500,35 +508,43 @@ var DIFFERENCES = {
     return textForReader(
       "spreadsheets.generate.difference-corporation-tax-owed",
       "{year}: the book owes {bookAmount} Corporation Tax and the file {fileAmount}.",
-      { year: wordsOrCode(filedYearWords, values.year), bookAmount: values.bookAmount, fileAmount: values.fileAmount },
+      {
+        year: wordsOrCode(filedYearWords, values.year),
+        bookAmount: amountWords(values.bookAmount),
+        fileAmount: amountWords(values.fileAmount),
+      },
     );
   },
   "corporation-tax-worked": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-corporation-tax-worked",
       "{year}: the book works {bookAmount} Corporation Tax; the file states {fileAmount}. The accounts filed keep the file's figure.",
-      { year: wordsOrCode(filedYearWords, values.year), bookAmount: values.bookAmount, fileAmount: values.fileAmount },
+      {
+        year: wordsOrCode(filedYearWords, values.year),
+        bookAmount: amountWords(values.bookAmount),
+        fileAmount: amountWords(values.fileAmount),
+      },
     );
   },
   "depreciation": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-depreciation",
       "{year}: a depreciation charge of {amount} falls on no asset held at the start of the year.",
-      { year: wordsOrCode(filedYearWords, values.year), amount: values.amount },
+      { year: wordsOrCode(filedYearWords, values.year), amount: amountWords(values.amount) },
     );
   },
   "disposal": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-disposal",
       "{year}: a disposal of {amount} net book value at no proceeds is not posted.",
-      { year: wordsOrCode(filedYearWords, values.year), amount: values.amount },
+      { year: wordsOrCode(filedYearWords, values.year), amount: amountWords(values.amount) },
     );
   },
   "fixed-assets-fall": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-fixed-assets-fall",
       "{year}: fixed assets fall by {amount} more than the charge and the disposals in the fixed asset note.",
-      { year: wordsOrCode(filedYearWords, values.year), amount: values.amount },
+      { year: wordsOrCode(filedYearWords, values.year), amount: amountWords(values.amount) },
     );
   },
   "fixed-assets-opening": function (values) {
@@ -537,9 +553,9 @@ var DIFFERENCES = {
       "{year}: the fixed asset note opens at a net book value of {noteValue} and the prior-year balance sheet states fixed assets of {balanceSheetValue}; the opening journal posts the gap of {gap} to the profit and loss account.",
       {
         year: wordsOrCode(filedYearWords, values.year),
-        noteValue: values.noteValue,
-        balanceSheetValue: values.balanceSheetValue,
-        gap: values.gap,
+        noteValue: amountWords(values.noteValue),
+        balanceSheetValue: amountWords(values.balanceSheetValue),
+        gap: amountWords(values.gap),
       },
     );
   },
@@ -547,35 +563,47 @@ var DIFFERENCES = {
     return textForReader(
       "spreadsheets.generate.difference-net-assets",
       "{year}: the book's net assets are {bookAmount} and the file's {fileAmount}.",
-      { year: wordsOrCode(filedYearWords, values.year), bookAmount: values.bookAmount, fileAmount: values.fileAmount },
+      {
+        year: wordsOrCode(filedYearWords, values.year),
+        bookAmount: amountWords(values.bookAmount),
+        fileAmount: amountWords(values.fileAmount),
+      },
     );
   },
   "profit-and-loss": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-profit-and-loss",
       "{year}: the book's profit and loss account is {bookAmount} and the file's {fileAmount}.",
-      { year: wordsOrCode(filedYearWords, values.year), bookAmount: values.bookAmount, fileAmount: values.fileAmount },
+      {
+        year: wordsOrCode(filedYearWords, values.year),
+        bookAmount: amountWords(values.bookAmount),
+        fileAmount: amountWords(values.fileAmount),
+      },
     );
   },
   "profit-before-tax": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-profit-before-tax",
       "{year}: the book's profit before tax is {bookAmount} and the file's {fileAmount}.",
-      { year: wordsOrCode(filedYearWords, values.year), bookAmount: values.bookAmount, fileAmount: values.fileAmount },
+      {
+        year: wordsOrCode(filedYearWords, values.year),
+        bookAmount: amountWords(values.bookAmount),
+        fileAmount: amountWords(values.fileAmount),
+      },
     );
   },
   "stocks": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-stocks",
       "{year}: the file states a change in stocks of {change} and its balance sheets a stock movement of {movement}.",
-      { year: wordsOrCode(filedYearWords, values.year), change: values.change, movement: values.movement },
+      { year: wordsOrCode(filedYearWords, values.year), change: amountWords(values.change), movement: amountWords(values.movement) },
     );
   },
   "capital": function (values) {
     return textForReader(
       "spreadsheets.generate.difference-capital",
       "The filed accounts show £{filed} called up share capital and the statement of capital £{stated}. The opening balance takes the filed figure; shares issued or bought back after the year end are a line in the new period.",
-      { filed: formatPounds(values.filed), stated: formatPounds(values.stated) },
+      { filed: amountFigure(values.filed), stated: amountFigure(values.stated) },
     );
   },
   "capital-currency": function (values) {
@@ -591,7 +619,7 @@ var DIFFERENCES = {
       : textForReader(
           "spreadsheets.generate.difference-first-period-issued",
           "The company has filed no accounts, so the book starts empty. The statement of capital gives £{issued} share capital issued; post it on the incorporation date.",
-          { issued: formatPounds(values.issued) },
+          { issued: amountFigure(values.issued) },
         );
   },
   "holding-left-out": function (values) {
@@ -608,14 +636,17 @@ var DIFFERENCES = {
     return wordsOfCode(NO_MEMBERS_REASONS, values.reason, values.hasPackage);
   },
   "officers-left-out": function (values) {
-    return textForReader("spreadsheets.generate.difference-officers-left-out", "The book leaves out {count} officer(s): {officers}.", {
+    var left = {
       count: values.officers.length,
       officers: values.officers
         .map(function (officer) {
           return wordsOfCode(OFFICER_REASONS, officer.reason, { name: officer.name, role: officer.role, places: values.places });
         })
         .join("; "),
-    });
+    };
+    return left.count === 1
+      ? textForReader("spreadsheets.generate.difference-officers-left-out-one", "The book leaves out {count} officer: {officers}.", left)
+      : textForReader("spreadsheets.generate.difference-officers-left-out", "The book leaves out {count} officers: {officers}.", left);
   },
   "period": function (values) {
     return textForReader(
@@ -625,10 +656,24 @@ var DIFFERENCES = {
     );
   },
   "periods-between": function (values) {
+    var dates = {
+      end: formatIsoDate(values.end),
+      nextEnd: formatIsoDate(values.nextEnd),
+      from: formatIsoDate(values.from),
+      to: formatIsoDate(values.to),
+    };
+    if (values.accountsEnd === null) {
+      return textForReader(
+        "spreadsheets.generate.difference-periods-between-no-figures",
+        "The book ends {end}, after the register's next period end {nextEnd}. The register has no accounts from {from} to {to}, so type the opening balances at {to}.",
+        dates,
+      );
+    }
+    dates.accountsEnd = formatIsoDate(values.accountsEnd);
     return textForReader(
-      "spreadsheets.generate.difference-periods-between",
-      "The book ends {end}, after the register's next period end {nextEnd}. The periods between are not on the register, so type the opening balances.",
-      { end: formatIsoDate(values.end), nextEnd: formatIsoDate(values.nextEnd) },
+      "spreadsheets.generate.difference-periods-between-opening",
+      "The book ends {end}, after the register's next period end {nextEnd}. The opening balances are those of the accounts to {accountsEnd}, the last on the register, so what the company did from {from} to {to} is not in them. Correct them from the accounts of that time.",
+      dates,
     );
   },
   "share-classes": function (values) {
@@ -714,6 +759,13 @@ var REGISTER_REFUSALS = {
   "profile-missing": function () {
     return textForReader("spreadsheets.generate.refusal-profile-missing", "Companies House gives no details of this company.");
   },
+  "tax-rates-not-loaded": function (values) {
+    return textForReader(
+      "spreadsheets.generate.refusal-tax-rates-not-loaded",
+      "The tax rates for the year ended {end} did not load. Check your connection, then try again.",
+      { end: formatIsoDate(values.end) },
+    );
+  },
   "tax-year-missing": function (values) {
     return textForReader(
       "spreadsheets.generate.refusal-tax-year-missing",
@@ -784,28 +836,28 @@ var PROFIT_LINES = {
     return textForReader(
       "spreadsheets.generate.unreadable-gross-profit",
       "The {year} gross profit of {stated} differs from the lines that make it, which give {worked}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, worked: values.worked },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), worked: amountWords(values.worked) },
     );
   },
   "operating-profit": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-operating-profit",
       "The {year} operating profit of {stated} differs from the lines that make it, which give {worked}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, worked: values.worked },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), worked: amountWords(values.worked) },
     );
   },
   "profit-before-tax": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-profit-before-tax",
       "The {year} profit before tax of {stated} differs from the lines that make it, which give {worked}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, worked: values.worked },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), worked: amountWords(values.worked) },
     );
   },
   "profit-for-year": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-profit-for-year",
       "The {year} profit for the year of {stated} differs from the lines that make it, which give {worked}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, worked: values.worked },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), worked: amountWords(values.worked) },
     );
   },
 };
@@ -819,21 +871,21 @@ var UNREADABLE_REASONS = {
     return textForReader(
       "spreadsheets.generate.unreadable-balance-capital-and-reserves",
       "The {year} balance sheet does not balance: fixed assets plus current assets less creditors is {worked}, the file states capital and reserves of {stated}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), worked: values.worked, stated: values.stated },
+      { year: wordsOrCode(filedYearInsideWords, values.year), worked: amountWords(values.worked), stated: amountWords(values.stated) },
     );
   },
   "balance-net-assets": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-balance-net-assets",
       "The {year} balance sheet does not balance: fixed assets plus current assets less creditors is {worked}, the file states net assets of {stated}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), worked: values.worked, stated: values.stated },
+      { year: wordsOrCode(filedYearInsideWords, values.year), worked: amountWords(values.worked), stated: amountWords(values.stated) },
     );
   },
   "capital-and-reserves-lines": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-capital-and-reserves-lines",
       "The {year} capital and reserves of {stated} differ from the lines under it, which add up to {lines}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, lines: values.lines },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), lines: amountWords(values.lines) },
     );
   },
   "companies-differ": function (values) {
@@ -857,21 +909,21 @@ var UNREADABLE_REASONS = {
     return textForReader(
       "spreadsheets.generate.unreadable-creditors-lines",
       "The {year} creditors within one year of {stated} differ from the lines under it, which add up to {lines}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, lines: values.lines },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), lines: amountWords(values.lines) },
     );
   },
   "creditors-no-maturity": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-creditors-no-maturity",
       "{year}: the creditors of {amount} state no maturity, and the file's net current assets and total assets less current liabilities do not place them within one year.",
-      { year: wordsOrCode(filedYearWords, values.year), amount: values.amount },
+      { year: wordsOrCode(filedYearWords, values.year), amount: amountWords(values.amount) },
     );
   },
   "current-assets-lines": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-current-assets-lines",
       "The {year} current assets of {stated} differ from the lines under it, which add up to {lines}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, lines: values.lines },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), lines: amountWords(values.lines) },
     );
   },
   "date-format": function (values) {
@@ -956,14 +1008,18 @@ var UNREADABLE_REASONS = {
     return textForReader(
       "spreadsheets.generate.unreadable-net-assets-and-capital-differ",
       "The {year} net assets ({netAssets}) differ from capital and reserves ({capitalAndReserves}).",
-      { year: wordsOrCode(filedYearInsideWords, values.year), netAssets: values.netAssets, capitalAndReserves: values.capitalAndReserves },
+      {
+        year: wordsOrCode(filedYearInsideWords, values.year),
+        netAssets: amountWords(values.netAssets),
+        capitalAndReserves: amountWords(values.capitalAndReserves),
+      },
     );
   },
   "net-current-assets": function (values) {
     return textForReader(
       "spreadsheets.generate.unreadable-net-current-assets",
       "The {year} net current assets are stated as {stated}; current assets less creditors within one year give {worked}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, worked: values.worked },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), worked: amountWords(values.worked) },
     );
   },
   "no-balance-sheet": function () {
@@ -1089,7 +1145,7 @@ var UNREADABLE_REASONS = {
     return textForReader(
       "spreadsheets.generate.unreadable-total-assets-less-current-liabilities",
       "The {year} total assets less current liabilities are stated as {stated}; the lines give {worked}.",
-      { year: wordsOrCode(filedYearInsideWords, values.year), stated: values.stated, worked: values.worked },
+      { year: wordsOrCode(filedYearInsideWords, values.year), stated: amountWords(values.stated), worked: amountWords(values.worked) },
     );
   },
   "units-differ": function (values) {

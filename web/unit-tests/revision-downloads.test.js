@@ -33,8 +33,8 @@ test("each difference of the book is a sentence", async () => {
     loadBundle: async () => bundle,
   });
   expect([...holder.querySelectorAll("#revisionDownloadsDifferences li")].map((item) => item.textContent)).toEqual([
-    "Prior year: the book's net assets are 8200 and the file's 8100.",
-    "Current year: a depreciation charge of 1250 falls on no asset held at the start of the year.",
+    "Prior year: the book's net assets are £8,200 and the file's £8,100.",
+    "Current year: a depreciation charge of £1,250 falls on no asset held at the start of the year.",
   ]);
   expect(holder.querySelector("#revisionDownloadBook")).not.toBeNull();
 });

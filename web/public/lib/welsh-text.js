@@ -5959,6 +5959,7 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.difference-holding-places":
     "Mae’r llyfr yn gadael daliad allan: {holding}, y tu hwnt i {count} lle y gofrestr aelodau.",
   "spreadsheets.generate.difference-holding-shares": "{count} o gyfranddaliadau",
+  "spreadsheets.generate.difference-holding-shares-one": "{count} gyfran",
   "spreadsheets.generate.difference-net-assets": "{year}: asedau net y llyfr yw {bookAmount} a rhai’r ffeil {fileAmount}.",
   "spreadsheets.generate.difference-no-capital":
     "Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw’r llyfr yn rhestru unrhyw aelodau.",
@@ -5973,10 +5974,13 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.difference-officer-places": "mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion",
   "spreadsheets.generate.difference-officer-role": "mae gan {name} ({role}) rôl nad yw’r llyfr yn ei chynnwys",
   "spreadsheets.generate.difference-officers-left-out": "Mae’r llyfr yn gadael {count} o swyddogion allan: {officers}.",
+  "spreadsheets.generate.difference-officers-left-out-one": "Mae’r llyfr yn gadael {count} swyddog allan: {officers}.",
   "spreadsheets.generate.difference-period":
     "Mae’r cyfnod yn rhedeg o {start} i {end}, nad yw’n ddeuddeg mis cyfan. Mae ffeil y llyfr ar gael; nid yw’r pecyn taenlenni ar gael.",
-  "spreadsheets.generate.difference-periods-between":
-    "Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.",
+  "spreadsheets.generate.difference-periods-between-no-figures":
+    "Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid oes gan y gofrestr gyfrifon o {from} hyd at {to}, felly teipiwch y balansau agoriadol ar {to}.",
+  "spreadsheets.generate.difference-periods-between-opening":
+    "Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Y balansau agoriadol yw rhai’r cyfrifon hyd at {accountsEnd}, yr olaf ar y gofrestr, felly nid yw’r hyn a wnaeth y cwmni o {from} hyd at {to} ynddynt. Cywirwch nhw o gyfrifon y cyfnod hwnnw.",
   "spreadsheets.generate.difference-prior-year": "Y flwyddyn flaenorol",
   "spreadsheets.generate.difference-profit-and-loss": "{year}: cyfrif elw a cholled y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.",
   "spreadsheets.generate.difference-profit-before-tax": "{year}: elw cyn treth y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.",
@@ -6030,6 +6034,8 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.refusal-period-reversed": "Mae’r cyfnod yn dechrau ar {start}, ar ôl ei ddiwedd ar {end}.",
   "spreadsheets.generate.refusal-period-start-missing": "Nid yw’r gofrestr yn rhoi dechrau ar gyfer y cyfnod cyfrifyddu nesaf.",
   "spreadsheets.generate.refusal-profile-missing": "Nid yw Tŷ’r Cwmnïau yn rhoi unrhyw fanylion am y cwmni hwn.",
+  "spreadsheets.generate.refusal-tax-rates-not-loaded":
+    "Ni lwythodd y cyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}. Gwiriwch eich cysylltiad, yna rhowch gynnig arall arni.",
   "spreadsheets.generate.refusal-tax-year-missing":
     "Nid oes gan yr adeiladwr pecynnau gyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}.",
   "spreadsheets.generate.role-cic-manager": "rheolwr cwmni buddiannau cymunedol",

@@ -68,7 +68,10 @@ function initCompanyLookup(getProductPeriods, selectPackage, periodChosen) {
     var periods = unfiledPeriods(answer, new Date().toISOString().slice(0, 10));
     var heading = document.createElement("h3");
     heading.textContent = answer.companyName + " (" + answer.companyNumber + ")";
+    // The button that was pressed is gone, so the focus goes to what it gave.
+    heading.tabIndex = -1;
     periodsBox.append(heading);
+    heading.focus({ preventScroll: true });
     if (periods.length === 0) {
       say(
         textForReader(

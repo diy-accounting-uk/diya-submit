@@ -62,6 +62,25 @@ function notTwelveMonthsMessage(start, end) {
   );
 }
 
+// Whether a period is twelve whole months, which the lookup's answer says before anything is loaded.
+function isTwelveMonthPeriod(start, end) {
+  return /-01$/.test(start) && /-01$/.test(dayAfterIso(end)) && start === dayAfterIso(addMonthsIso(end, -12));
+}
+
+// The start of the period that the lookup offers for this year end, or null where the answer does not say.
+function offeredPeriodStart(company, yearEnd) {
+  var offered = unfiledPeriods(company, new Date().toISOString().slice(0, 10)).find(function (period) {
+    return period.end === yearEnd;
+  });
+  return offered ? offered.start : null;
+}
+
+// The tax rates of a company's year: the financial year that its end falls in, which opens on 1 April.
+function taxRatesUrl(yearEnd) {
+  var year = Number(yearEnd.slice(0, 4)) - (Number(yearEnd.slice(5, 7)) < 4 ? 1 : 0);
+  return GENERATE_ASSET_ROOT + "/data/ltd-" + year + ".toml";
+}
+
 // A resource loader for the engine: the Company data and templates under the site's own folder.
 function generateResourceLoader() {
   function urlFor(path) {
@@ -69,7 +88,11 @@ function generateResourceLoader() {
   }
   function get(path) {
     return fetch(urlFor(path)).then(function (response) {
-      if (!response.ok) throw new Error('cannot read resource "' + path + '": ' + urlFor(path) + " returned " + response.status);
+      if (!response.ok) {
+        var error = new Error('cannot read resource "' + path + '": ' + urlFor(path) + " returned " + response.status);
+        error.status = response.status;
+        throw error;
+      }
       return response;
     });
   }
@@ -295,6 +318,14 @@ function generateButtonWords(company) {
     : textForReader("spreadsheets.generate.generate-company", "Generate {package} spreadsheets with optional donation", values);
 }
 
+function generatePromptWords(company) {
+  return textForReader(
+    "spreadsheets.generate.prompt",
+    "Generate a package for {company}, year ended {date}, filled in from what Companies House holds. The page loads the package builder (about {size}) when it builds the package.",
+    { company: company.name, date: formatIsoDate(company.yearEnd), size: GENERATE_LOAD_SIZE },
+  );
+}
+
 function initGeneratePackage() {
   var box = document.getElementById("company-generate");
   var prompt = document.getElementById("company-generate-prompt");
@@ -318,7 +349,7 @@ function initGeneratePackage() {
   }
 
   function list(label, items) {
-    var heading = document.createElement("h4");
+    var heading = document.createElement("h3");
     heading.textContent = label;
     var element = document.createElement("ul");
     element.className = "generate-list";
@@ -402,12 +433,43 @@ function initGeneratePackage() {
       event.preventDefault();
       sendGenerateEvent("add_to_cart", generatedDownloadEvent(0));
       build(company, "0", false);
+      // The link that was pressed is gone, so the focus goes to the line that says what the page does.
+      prompt.tabIndex = -1;
+      prompt.focus({ preventScroll: true });
     });
     skip.append(skipLink);
     if (facts.textContent) choice.append(facts);
     if (upsell) choice.append(upsell);
     choice.append(intro, amounts, skip);
     return choice;
+  }
+
+  // A year that no package can be built for, said in place of the donation choice. Returns whether it is one.
+  function refuseBeforeDonation(company) {
+    if (company.start && !isTwelveMonthPeriod(company.start, company.yearEnd)) {
+      clearResult();
+      say(notTwelveMonthsMessage(company.start, company.yearEnd));
+      showBookLink({ companyNumber: company.number, yearEnd: company.yearEnd });
+      return true;
+    }
+    if (company.hasNoRates) {
+      clearResult();
+      say(refusalWords({ code: "tax-year-missing", values: { end: company.yearEnd } }));
+      return true;
+    }
+    return false;
+  }
+
+  // Asks the site whether it has the rates of the year. Where it cannot answer, the build says what went wrong.
+  function lookForRates(company) {
+    fetch(taxRatesUrl(company.yearEnd), { method: "HEAD" }).then(
+      function (response) {
+        // The site's store answers 403 for a file that it does not have.
+        company.hasNoRates = response.status === 403 || response.status === 404;
+        if (company.hasNoRates && chosen === company && document.getElementById("company-generate-donate")) refuseBeforeDonation(company);
+      },
+      function () {},
+    );
   }
 
   function showDonateChoice(company) {
@@ -456,6 +518,7 @@ function initGeneratePackage() {
         if (chosen !== company) return;
         if (result.kind === "no-package") {
           button.classList.remove("hidden");
+          prompt.textContent = generatePromptWords(company);
           say(result.message);
           showBookLink(result);
           return;
@@ -471,7 +534,9 @@ function initGeneratePackage() {
       function (error) {
         button.disabled = false;
         button.classList.remove("hidden");
-        if (chosen === company) say(error.message);
+        if (chosen !== company) return;
+        prompt.textContent = generatePromptWords(company);
+        say(error.message);
       },
     );
   }
@@ -479,17 +544,14 @@ function initGeneratePackage() {
   function choose(company, yearEnd) {
     clearResult();
     say("");
-    chosen = company ? { number: company.companyNumber, name: company.companyName, yearEnd: yearEnd } : null;
+    chosen = company
+      ? { number: company.companyNumber, name: company.companyName, yearEnd: yearEnd, start: offeredPeriodStart(company, yearEnd) }
+      : null;
+    if (chosen) lookForRates(chosen);
     box.classList.toggle("hidden", !chosen);
     button.classList.remove("hidden");
     button.textContent = chosen ? generateButtonWords(chosen) : textForReader("spreadsheets.generate.generate", "Generate");
-    if (chosen) {
-      prompt.textContent = textForReader(
-        "spreadsheets.generate.prompt",
-        "Generate a package for {company}, year ended {date}, filled in from what Companies House holds. The page loads the package builder (about {size}) when it builds the package.",
-        { company: chosen.name, date: formatIsoDate(chosen.yearEnd), size: GENERATE_LOAD_SIZE },
-      );
-    }
+    if (chosen) prompt.textContent = generatePromptWords(chosen);
   }
 
   // Back from Stripe or PayPal with the entry an amount saved: paid builds the package; not paid
@@ -502,7 +564,7 @@ function initGeneratePackage() {
 
   button.setAttribute("aria-controls", "company-generate-result");
   button.addEventListener("click", function () {
-    if (!chosen) return;
+    if (!chosen || refuseBeforeDonation(chosen)) return;
     if (GENERATE_SKIP_DONATION === true) {
       build(chosen, "0", true);
       return;

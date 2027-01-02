@@ -32,6 +32,6 @@
 }
 
 #company-periods h3,
-#company-generate-result h4 {
+#company-generate-result h3 {
   margin-top: var(--space-4);
 }

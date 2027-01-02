@@ -10,6 +10,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { afterEach, describe, expect, test } from "vitest";
 import { REGISTER_DIFFERENCE_CODES, REGISTER_ERROR_CODES } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-register-book.js";
+import { registerDifferenceWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/register-difference-words.js";
 import { ACCOUNTS_DIFFERENCE_CODES } from "@diy-accounting-uk/diya-gl/dist/app/lib/ixbrl-summary-book.js";
 import { IXBRL_ERROR_CODES } from "@diy-accounting-uk/diya-gl/dist/app/lib/ixbrl-reader.js";
 import { SPREADSHEETS_SCRIPTS_DIR, loadCatalogue } from "../../scripts/build-welsh-pages.mjs";
@@ -27,6 +28,7 @@ const DIFFERENCES = {
   "first-period": [{ issued: null }, { issued: 1000 }],
   "holding-left-out": [
     { ...HOLDING, reason: "class" },
+    { ...HOLDING, shares: "1", reason: "class" },
     { ...HOLDING, reason: "not-whole" },
     { ...HOLDING, holder: null, reason: "no-holder" },
     { ...HOLDING, shareClass: null, shares: null, reason: "places" },
@@ -34,6 +36,7 @@ const DIFFERENCES = {
   "no-figures": [{ date: "2026-03-31" }],
   "no-members": ["no-capital", "not-looked-up"].flatMap((reason) => [true, false].map((hasPackage) => ({ reason, hasPackage }))),
   "officers-left-out": [
+    { places: 7, officers: [{ name: "Rowan Pike", role: "llp-member", reason: "role" }] },
     {
       places: 7,
       officers: [
@@ -44,7 +47,13 @@ const DIFFERENCES = {
     },
   ],
   "period": [{ start: "2025-04-01", end: "2026-03-31" }],
-  "periods-between": [{ end: "2027-03-31", nextEnd: "2026-03-31" }],
+  "periods-between": ["2025-03-31", null].map((accountsEnd) => ({
+    end: "2027-03-31",
+    nextEnd: "2026-03-31",
+    from: "2025-04-01",
+    to: "2026-03-31",
+    accountsEnd,
+  })),
   "share-classes": [
     { count: 2, carried: "every-class" },
     { count: 3, carried: "largest-class" },
@@ -75,6 +84,7 @@ const REFUSALS = {
   "period-reversed": [{ start: "2026-04-01", end: "2026-03-31" }],
   "period-start-missing": [{}],
   "profile-missing": [{}],
+  "tax-rates-not-loaded": [{ end: "2026-03-31" }],
   "tax-year-missing": [{ end: "2031-03-31" }],
 };
 
@@ -143,8 +153,8 @@ const filled = (text, values) =>
   text.replace(/\{([A-Za-z]+)\}/g, (whole, name) => (values && name in values ? String(values[name]) : whole));
 const inWelsh = (id, english, values) => filled(WELSH[id].cy, values);
 
-// A function of the spreadsheets site's script, in a page whose text is in the given language.
-function siteFunction(name, siteText) {
+// A function or a table of the spreadsheets site's script, in a page whose text is in the given language.
+function fromSite(name, siteText) {
   const page = vm.createContext({ siteText });
   page.globalThis = page;
   vm.runInContext(fs.readFileSync(path.join(SPREADSHEETS_SCRIPTS_DIR, "company-register.js"), "utf8"), page);
@@ -170,7 +180,7 @@ describe.each([
       const text = language === "cy" ? inWelsh : (id, english, given) => filled(english, given);
       globalThis.siteText = text;
       globalThis.siteLanguage = { chrome: () => language };
-      const ofSite = siteFunction(siteName, text);
+      const ofSite = fromSite(siteName, text);
       const own = values[code].map((given) => sentence({ code, values: given }));
       const site = values[code].map((given) => ofSite({ code, values: given }));
       expect(own, `${language}: one wording on both sites`).toEqual(site);
@@ -188,21 +198,21 @@ describe("the words of a sentence", () => {
   test("each role that Companies House gives has the same words on both sites", () => {
     for (const text of [(id, english, given) => filled(english, given), inWelsh]) {
       globalThis.siteText = text;
-      const roles = Object.keys(siteFunction("OFFICER_ROLES", text));
+      const roles = Object.keys(fromSite("OFFICER_ROLES", text));
       expect(roles.length).toBeGreaterThan(0);
       for (const role of roles) {
         const officers = { code: "officers-left-out", values: { places: 7, officers: [{ name: "Rowan Pike", role, reason: "role" }] } };
-        expect(differenceSentence(officers), role).toBe(siteFunction("differenceWords", text)(officers));
+        expect(differenceSentence(officers), role).toBe(fromSite("differenceWords", text)(officers));
         if (role.includes("-")) expect(differenceSentence(officers)).not.toContain(role);
       }
     }
   });
 
   test("a date and a role are in the reader's language", () => {
-    const officers = { code: "officers-left-out", values: DIFFERENCES["officers-left-out"][0] };
+    const officers = { code: "officers-left-out", values: DIFFERENCES["officers-left-out"][1] };
     const between = { code: "no-figures", values: { date: "2026-03-31" } };
     expect(differenceSentence(officers)).toBe(
-      "The book leaves out 3 officer(s): Rowan Pike (member of a limited liability partnership) holds a role the book does not carry; Priya Haldane (director) is past the 7 places of the officers sheet; Alex Moss (no role) holds a role the book does not carry.",
+      "The book leaves out 3 officers: Rowan Pike (member of a limited liability partnership) holds a role the book does not carry; Priya Haldane (director) is past the 7 places of the officers sheet; Alex Moss (no role) holds a role the book does not carry.",
     );
     expect(differenceSentence(between)).toContain("accounts to 31 March 2026,");
     globalThis.siteText = inWelsh;
@@ -211,13 +221,36 @@ describe("the words of a sentence", () => {
     expect(differenceSentence(between)).toContain("31 Mawrth 2026");
   });
 
-  test("an amount of the register is in pounds and pence, and an amount of the filed accounts as the file has it", () => {
+  test("a book for a later year says which accounts its opening balances are from, or that it has none", () => {
+    const [carried, none] = DIFFERENCES["periods-between"].map((values) => differenceSentence({ code: "periods-between", values }));
+    expect(carried).toContain("those of the accounts to 31 March 2025, the last on the register");
+    expect(none).toContain("no accounts from 1 April 2025 to 31 March 2026, so type the opening balances at 31 March 2026.");
+  });
+
+  test("an amount has its pound sign, a comma in its thousands, and its pence only when it has some", () => {
     expect(differenceSentence({ code: "capital", values: { filed: 1000, stated: 2500.5 } })).toContain(
-      "show £1,000.00 called up share capital and the statement of capital £2,500.50.",
+      "show £1,000 called up share capital and the statement of capital £2,500.50.",
     );
     expect(differenceSentence({ code: "net-assets", values: TWO_AMOUNTS })).toBe(
-      "Prior year: the book's net assets are 8200 and the file's 8100.5.",
+      "Prior year: the book's net assets are £8,200 and the file's £8,100.50.",
     );
+  });
+
+  test("an amount below zero has its minus before the pound sign", () => {
+    const sentence = differenceSentence({ code: "net-assets", values: { ...TWO_AMOUNTS, bookAmount: -10.5, fileAmount: -1000 } });
+    expect(sentence).toBe("Prior year: the book's net assets are -£10.50 and the file's -£1,000.");
+  });
+
+  test("the English of each difference is the package's own, which its assistant's tool gives", () => {
+    for (const [code, sets] of Object.entries(DIFFERENCES))
+      for (const values of sets) expect(differenceSentence({ code, values }), code).toBe(registerDifferenceWords({ code, values }));
+  });
+
+  test("a count of one has its own words", () => {
+    const [one] = DIFFERENCES["officers-left-out"];
+    expect(differenceSentence({ code: "officers-left-out", values: one })).toMatch(/^The book leaves out 1 officer: Rowan Pike/);
+    const holding = { ...HOLDING, shares: "1", reason: "class" };
+    expect(differenceSentence({ code: "holding-left-out", values: holding })).toContain("ORDINARY B, Rowan Pike, 1 share, in a class");
   });
 
   test("a code with no sentence is an error, and its name is no sentence for a person", () => {

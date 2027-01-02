@@ -1063,6 +1063,9 @@ test.describe("File small company accounts page - revising accounts from a recei
       );
       expect((await page.locator("#formCompanyName").locator("..").innerText()).trim()).toBe(`Company ${REVISED_COMPANY.name} (04549236).`);
       await expect(page.locator("#revisionDownloads")).toContainText("Download the accounts being amended");
+      await expect(page.locator("#revisionDownloadsDifferences")).toContainText(
+        "the book works £874 Corporation Tax; the file states £1,000.",
+      );
       await screenshot(page, "small-amend-banner-and-revision-section", width);
     });
   }

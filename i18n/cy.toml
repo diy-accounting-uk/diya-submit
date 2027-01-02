@@ -42182,12 +42182,8 @@ hash = "59dd4076b98c"
 cy = '''mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion'''
 
 [strings."spreadsheets.generate.difference-officers-left-out"]
-hash = "a1fca1c38e18"
+hash = "daa16060ef2d"
 cy = '''Mae’r llyfr yn gadael {count} o swyddogion allan: {officers}.'''
-
-[strings."spreadsheets.generate.difference-periods-between"]
-hash = "44a20f4e87d7"
-cy = '''Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.'''
 
 [strings."spreadsheets.generate.difference-no-figures"]
 hash = "7a8c66b8671b"
@@ -43524,3 +43520,23 @@ cy = '''Manylion'''
 [strings."books.opening-balances"]
 hash = "01cd4dd8042a"
 cy = '''Mae eich balansau agoriadol {amount} allan ohoni: mae asedau llai dyledion yn dod i {assets}, a chyfalaf cyfranddaliadau a chronfeydd wrth gefn i {capital}. Cywirwch nhw yn eich taenlen neu eich llyfr DIYA-GL a’i llwytho eto.'''
+
+[strings."spreadsheets.generate.difference-periods-between-opening"]
+hash = "5201e04208a2"
+cy = '''Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Y balansau agoriadol yw rhai’r cyfrifon hyd at {accountsEnd}, yr olaf ar y gofrestr, felly nid yw’r hyn a wnaeth y cwmni o {from} hyd at {to} ynddynt. Cywirwch nhw o gyfrifon y cyfnod hwnnw.'''
+
+[strings."spreadsheets.generate.difference-periods-between-no-figures"]
+hash = "9c637a7481ec"
+cy = '''Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid oes gan y gofrestr gyfrifon o {from} hyd at {to}, felly teipiwch y balansau agoriadol ar {to}.'''
+
+[strings."spreadsheets.generate.refusal-tax-rates-not-loaded"]
+hash = "fe4997ccf3cf"
+cy = '''Ni lwythodd y cyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}. Gwiriwch eich cysylltiad, yna rhowch gynnig arall arni.'''
+
+[strings."spreadsheets.generate.difference-officers-left-out-one"]
+hash = "df3fd28b55f2"
+cy = '''Mae’r llyfr yn gadael {count} swyddog allan: {officers}.'''
+
+[strings."spreadsheets.generate.difference-holding-shares-one"]
+hash = "69a89e987f1d"
+cy = '''{count} gyfran'''

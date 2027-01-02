@@ -103,6 +103,7 @@ function spreadsheetsScript(pathname) {
 }
 
 // The spreadsheets site's scripts as it serves them, with a package builder that answers at once.
+const AXE_CORE_PATH = path.join(process.cwd(), "node_modules/axe-core/axe.min.js");
 const COPIES_DIR = path.join(process.cwd(), "web/browser-tests/fixtures/spreadsheets-scripts");
 const PACKAGE_BUILDER = `
 export class IxbrlError extends Error {}
@@ -115,24 +116,28 @@ export const buildBookFromRegister = async ({ periodEnd, officers }) => ({
     { code: "fixed-assets-fall", values: { year: "prior-year", amount: 1250 } },
     { code: "net-assets", values: { year: "prior-year", bookAmount: 8200, fileAmount: 8100 } },
     { code: "no-figures", values: { date: "2025-03-31" } },
+    {
+      code: "periods-between",
+      values: { end: "2027-03-31", nextEnd: "2026-03-31", from: "2025-04-01", to: "2026-03-31", accountsEnd: "2025-03-31" },
+    },
     { code: "no-members", values: { reason: "not-looked-up", hasPackage: true } },
   ],
 });
 export const isTwelveWholeMonths = () => true;
 export const savePackageZip = async () => ({ zip: new Uint8Array([80, 75]), filename: "GB Accounts Company 2026-03-31 (Mar26) Excel 2007.zip" });
 `;
-// The package builder when it refuses to build the book.
-const REFUSING_BUILDER = PACKAGE_BUILDER.replace(
-  /export const buildBookFromRegister = [\s\S]*?\n}\);\n/,
-  `export const buildBookFromRegister = async () => {
-  throw Object.assign(new Error("English of the package"), {
-    name: "RegisterBookError",
-    code: "period-end-before-register",
-    values: { periodEnd: "2026-03-31", nextEnd: "2026-09-30" },
-  });
+// The package builder when it refuses to build the book, with the code and the values of the refusal.
+function refusingBuilder(code, values) {
+  return PACKAGE_BUILDER.replace(
+    /export const buildBookFromRegister = [\s\S]*?\n}\);\n/,
+    `export const buildBookFromRegister = async () => {
+  throw Object.assign(new Error("English of the package"), ${JSON.stringify({ name: "RegisterBookError", code, values })});
 };
 `,
-);
+  );
+}
+// The address of the tax rates of a company's year on the spreadsheets site.
+const RATES_PATH = /^\/generate\/assets\/data\/ltd-\d{4}\.toml$/;
 const COMPANY = { companyNumber: "00000001", companyName: "HARBOUR LANE JOINERY LIMITED", companyStatus: "active" };
 const DEADLINES = {
   ...COMPANY,
@@ -203,8 +208,12 @@ async function serveSite(page, account) {
           status: 200,
           contentType: "application/javascript",
           headers: { "Access-Control-Allow-Origin": "*" },
-          body: account.refuses ? REFUSING_BUILDER : PACKAGE_BUILDER,
+          body: account.builder ?? PACKAGE_BUILDER,
         });
+      }
+      if (RATES_PATH.test(url.pathname)) {
+        account.ratesRequests = [...(account.ratesRequests ?? []), `${request.method()} ${url.pathname}`];
+        return route.fulfill({ status: account.ratesStatus ?? 200, headers: { "Access-Control-Allow-Origin": "*" }, body: "" });
       }
       if (url.pathname === account.missingScript) return route.fulfill({ status: 404, body: "" });
       if (url.pathname in SPREADSHEETS_SCRIPTS) {
@@ -242,7 +251,7 @@ async function serveSite(page, account) {
       return json(route, 200, { status: "removed", downloads: account.downloads });
     }
     if (pathname === "/api/v1/public/company-deadlines") {
-      return json(route, 200, url.searchParams.has("q") ? { items: [COMPANY] } : DEADLINES);
+      return json(route, 200, url.searchParams.has("q") ? { items: [COMPANY] } : { ...DEADLINES, ...account.deadlines });
     }
     if (pathname === "/api/v1/public/company-register") return json(route, 200, REGISTER);
     if (pathname === "/api/v1/bundle") return json(route, 200, { bundles: [{ bundleId: "resident-pro" }], settings: {} });
@@ -258,6 +267,26 @@ async function serveSite(page, account) {
     }
     return route.fulfill({ status: 404, contentType: "text/plain", body: "Not found" });
   });
+}
+
+// What axe finds on the whole page, the order of its headings included.
+async function axeViolations(page) {
+  if (!(await page.evaluate(() => Boolean(window.axe)))) await page.addScriptTag({ path: AXE_CORE_PATH });
+  return page.evaluate(async () =>
+    (await window.axe.run()).violations.map(({ id, nodes }) => `${id}: ${nodes.map((node) => node.target).join(", ")}`),
+  );
+}
+
+// Chooses the company and its first year end with the keyboard, and leaves the focus on Generate.
+async function chooseYearEnd(page) {
+  await page.locator("#company-query").fill("harbour");
+  await page.keyboard.press("Enter");
+  await page.locator("#company-matches button").press("Enter");
+  await expect(page.locator("#company-periods h3")).toBeFocused();
+  expect(await axeViolations(page), "the year ends").toEqual([]);
+  await page.locator("#company-periods button").first().press("Enter");
+  await expect(page.locator("#company-generate-btn")).toBeVisible();
+  await page.locator("#company-generate-btn").focus();
 }
 
 test.describe("Download spreadsheets", () => {
@@ -496,12 +525,18 @@ test.describe("Download spreadsheets", () => {
         ready: "The package is ready.",
         headings: ["What is in the package", "Check these before you rely on the package"],
         differences: [
-          "The book leaves out 1 officer(s): Rowan Pike (member of a limited liability partnership) holds a role the book does not carry.",
-          "Prior year: fixed assets fall by 1250 more than the charge and the disposals in the fixed asset note.",
-          "Prior year: the book's net assets are 8200 and the file's 8100.",
+          "The book leaves out 1 officer: Rowan Pike (member of a limited liability partnership) holds a role the book does not carry.",
+          "Prior year: fixed assets fall by £1,250 more than the charge and the disposals in the fixed asset note.",
+          "Prior year: the book's net assets are £8,200 and the file's £8,100.",
           "The register holds accounts to 31 March 2025, but no figures could be read from them. Type the opening balances from the filed accounts.",
+          "The book ends 31 March 2027, after the register's next period end 31 March 2026. The opening balances are those of the accounts to 31 March 2025, the last on the register, so what the company did from 1 April 2025 to 31 March 2026 is not in them. Correct them from the accounts of that time.",
         ],
-        refusal: "The period end 31 March 2026 is before the register's next period end 30 September 2026.",
+        refusals: {
+          "period-end-before-register": "The period end 31 March 2026 is before the register's next period end 30 September 2026.",
+          "tax-rates-not-loaded": "The tax rates for the year ended 31 March 2026 did not load. Check your connection, then try again.",
+        },
+        noRates: "The package builder has no tax rates for the year ended 31 March 2026.",
+        notTwelveMonths: "No package is built for the period 10 April 2025 to 31 March 2026.",
         lastAccounts: "for the year ended 31 March 2025, are a PDF",
         again: "Download again",
       },
@@ -519,12 +554,19 @@ test.describe("Download spreadsheets", () => {
         ready: "Mae’r pecyn yn barod.",
         headings: ["Beth sydd yn y pecyn", "Gwiriwch y rhain cyn dibynnu ar y pecyn"],
         differences: [
-          "Mae’r llyfr yn gadael 1 o swyddogion allan: mae gan Rowan Pike (aelod o bartneriaeth atebolrwydd cyfyngedig) rôl nad yw’r llyfr yn ei chynnwys.",
-          "Y flwyddyn flaenorol: mae’r asedau sefydlog yn gostwng 1250 yn fwy na’r tâl a’r gwarediadau yn y nodyn asedau sefydlog.",
-          "Y flwyddyn flaenorol: asedau net y llyfr yw 8200 a rhai’r ffeil 8100.",
+          "Mae’r llyfr yn gadael 1 swyddog allan: mae gan Rowan Pike (aelod o bartneriaeth atebolrwydd cyfyngedig) rôl nad yw’r llyfr yn ei chynnwys.",
+          "Y flwyddyn flaenorol: mae’r asedau sefydlog yn gostwng £1,250 yn fwy na’r tâl a’r gwarediadau yn y nodyn asedau sefydlog.",
+          "Y flwyddyn flaenorol: asedau net y llyfr yw £8,200 a rhai’r ffeil £8,100.",
           "Mae’r gofrestr yn dal cyfrifon hyd at 31 Mawrth 2025, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.",
+          "Mae’r llyfr yn gorffen ar 31 Mawrth 2027, ar ôl diwedd cyfnod nesaf y gofrestr, 31 Mawrth 2026. Y balansau agoriadol yw rhai’r cyfrifon hyd at 31 Mawrth 2025, yr olaf ar y gofrestr, felly nid yw’r hyn a wnaeth y cwmni o 1 Ebrill 2025 hyd at 31 Mawrth 2026 ynddynt. Cywirwch nhw o gyfrifon y cyfnod hwnnw.",
         ],
-        refusal: "Mae diwedd y cyfnod, 31 Mawrth 2026, cyn diwedd cyfnod nesaf y gofrestr, 30 Medi 2026.",
+        refusals: {
+          "period-end-before-register": "Mae diwedd y cyfnod, 31 Mawrth 2026, cyn diwedd cyfnod nesaf y gofrestr, 30 Medi 2026.",
+          "tax-rates-not-loaded":
+            "Ni lwythodd y cyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar 31 Mawrth 2026. Gwiriwch eich cysylltiad, yna rhowch gynnig arall arni.",
+        },
+        noRates: "Nid oes gan yr adeiladwr pecynnau gyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar 31 Mawrth 2026.",
+        notTwelveMonths: "Ni chaiff pecyn ei adeiladu ar gyfer y cyfnod 10 Ebrill 2025 hyd at 31 Mawrth 2026.",
         lastAccounts: "ar gyfer y flwyddyn a ddaeth i ben 31 Mawrth 2025",
         again: "Lawrlwytho eto",
       },
@@ -554,22 +596,47 @@ test.describe("Download spreadsheets", () => {
       await generate.click();
       await expect(page.locator("#company-generate-status")).toHaveText(words.ready);
       await expect(page.locator("#company-generate-download")).toHaveText(words.again);
-      await expect(page.locator("#company-generate-result h4")).toHaveText(words.headings);
+      await expect(page.locator("#company-generate-result h3")).toHaveText(words.headings);
       await expect(page.locator("#company-generate-result ul").last().locator("li")).toHaveText(words.differences);
       await expect(page.locator("#company-generate-result")).toContainText(words.lastAccounts);
+      await expect(page.locator("#company-generate-prompt")).toBeFocused();
+      expect(account.ratesRequests).toEqual(["HEAD /generate/assets/data/ltd-2025.toml"]);
+      expect(await axeViolations(page)).toEqual([]);
     });
 
-    test(`a refusal to build the book gives its reason in ${language}, and no package`, async ({ page }) => {
-      await serveSite(page, { downloads: [], realScripts: true, refuses: true });
-      await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
-      await page.locator("#company-query").fill("harbour");
-      await page.locator("#company-search-btn").click();
-      await page.locator("#company-matches button").click();
-      await page.locator("#company-periods button").first().click();
-      await page.locator("#company-generate-btn").click();
-      await expect(page.locator("#company-generate-status")).toHaveText(words.refusal);
-      await expect(page.locator("#company-generate-result")).toBeEmpty();
-    });
+    for (const [code, refusal] of Object.entries(words.refusals)) {
+      test(`the refusal ${code} gives its reason in ${language}, and no package`, async ({ page }) => {
+        const values = { periodEnd: "2026-03-31", nextEnd: "2026-09-30", end: "2026-03-31" };
+        await serveSite(page, { downloads: [], realScripts: true, builder: refusingBuilder(code, values) });
+        await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+        await chooseYearEnd(page);
+        await page.keyboard.press("Enter");
+        await expect(page.locator("#company-generate-status")).toHaveText(refusal);
+        await expect(page.locator("#company-generate-result")).toBeEmpty();
+        await expect(page.locator("#company-generate-prompt")).toBeFocused();
+        expect(await axeViolations(page)).toEqual([]);
+      });
+    }
+
+    for (const [year, account, refusal] of [
+      ["with no tax rates on the spreadsheets site", { ratesStatus: 403 }, words.noRates],
+      ["that is not twelve whole months", { deadlines: { accountsNextPeriodStart: "2025-04-10" } }, words.notTwelveMonths],
+    ]) {
+      test(`a year ${year} is refused in ${language} before the package builder loads`, async ({ page }) => {
+        const loaded = [];
+        page.on("request", (request) => loaded.push(new URL(request.url()).pathname));
+        await serveSite(page, { downloads: [], realScripts: true, ...account });
+        await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+        const rates = page.waitForResponse((response) => response.url().endsWith("/generate/assets/data/ltd-2025.toml"));
+        await chooseYearEnd(page);
+        expect((await rates).request().method()).toBe("HEAD");
+        await page.keyboard.press("Enter");
+        await expect(page.locator("#company-generate-status")).toContainText(refusal);
+        await expect(page.locator("#company-generate-btn")).toBeFocused();
+        expect(loaded).not.toContain("/generate/engine/diya-gl-engine.js");
+        expect(await axeViolations(page)).toEqual([]);
+      });
+    }
   }
 
   for (const [language, pagePath, generated, stored, again] of [

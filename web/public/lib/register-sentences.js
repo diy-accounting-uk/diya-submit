@@ -11,7 +11,14 @@
 import { siteText } from "./engine-words.js";
 import { longDateText as day } from "./long-period.js";
 
-const pounds = (amount) => amount.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// An amount with pence only when it has some, as in "1,000" and "10.50".
+function amountFigure(amount) {
+  const digits = Math.round(amount * 100) % 100 === 0 ? 0 : 2;
+  return amount.toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+// The same with its sign and its pound sign, as in "-£10.50".
+const pounds = (amount) => (Math.round(amount * 100) < 0 ? "-£" : "£") + amountFigure(Math.abs(amount));
 
 const ROLES = {
   "cic-manager": () => siteText("spreadsheets.generate.role-cic-manager", "community interest company manager"),
@@ -85,14 +92,17 @@ function officerWords({ name, role, reason }, places) {
       });
 }
 
+function sharesWords(shares) {
+  if (shares === null) return siteText("spreadsheets.generate.difference-holding-no-shares", "no number of shares");
+  if (Number(shares) === 1) return siteText("spreadsheets.generate.difference-holding-shares-one", "{count} share", { count: shares });
+  return siteText("spreadsheets.generate.difference-holding-shares", "{count} shares", { count: shares });
+}
+
 function holdingWords({ shareClass, holder, shares }) {
   return siteText("spreadsheets.generate.difference-holding", "{shareClass}, {holder}, {shares}", {
     shareClass: shareClass ?? siteText("spreadsheets.generate.difference-holding-no-class", "unnamed class"),
     holder: holder ?? siteText("spreadsheets.generate.difference-holding-no-name", "no holder named"),
-    shares:
-      shares === null
-        ? siteText("spreadsheets.generate.difference-holding-no-shares", "no number of shares")
-        : siteText("spreadsheets.generate.difference-holding-shares", "{count} shares", { count: shares }),
+    shares: sharesWords(shares),
   });
 }
 
@@ -112,7 +122,7 @@ const DIFFERENCES = {
     siteText(
       "spreadsheets.generate.difference-capital",
       "The filed accounts show £{filed} called up share capital and the statement of capital £{stated}. The opening balance takes the filed figure; shares issued or bought back after the year end are a line in the new period.",
-      { filed: pounds(filed), stated: pounds(stated) },
+      { filed: amountFigure(filed), stated: amountFigure(stated) },
     ),
   "capital-currency": ({ currency }) =>
     siteText(
@@ -126,7 +136,7 @@ const DIFFERENCES = {
     return siteText(
       "spreadsheets.generate.difference-first-period-issued",
       "The company has filed no accounts, so the book starts empty. The statement of capital gives £{issued} share capital issued; post it on the incorporation date.",
-      { issued: pounds(issued) },
+      { issued: amountFigure(issued) },
     );
   },
   "holding-left-out": ({ holder, places, reason, shareClass, shares }) => {
@@ -180,23 +190,32 @@ const DIFFERENCES = {
       return siteText("spreadsheets.generate.difference-no-members", "The shareholders were not looked up, so the book lists no members.");
     throw unknown("no-members");
   },
-  "officers-left-out": ({ officers, places }) =>
-    siteText("spreadsheets.generate.difference-officers-left-out", "The book leaves out {count} officer(s): {officers}.", {
-      count: officers.length,
-      officers: officers.map((officer) => officerWords(officer, places)).join("; "),
-    }),
+  "officers-left-out": ({ officers, places }) => {
+    const left = { count: officers.length, officers: officers.map((officer) => officerWords(officer, places)).join("; ") };
+    return left.count === 1
+      ? siteText("spreadsheets.generate.difference-officers-left-out-one", "The book leaves out {count} officer: {officers}.", left)
+      : siteText("spreadsheets.generate.difference-officers-left-out", "The book leaves out {count} officers: {officers}.", left);
+  },
   "period": ({ end, start }) =>
     siteText(
       "spreadsheets.generate.difference-period",
       "The period runs {start} to {end}, which is not twelve whole months. The book file is available; the spreadsheet package is not.",
       { start: day(start), end: day(end) },
     ),
-  "periods-between": ({ end, nextEnd }) =>
-    siteText(
-      "spreadsheets.generate.difference-periods-between",
-      "The book ends {end}, after the register's next period end {nextEnd}. The periods between are not on the register, so type the opening balances.",
-      { end: day(end), nextEnd: day(nextEnd) },
-    ),
+  "periods-between": ({ end, nextEnd, from, to, accountsEnd }) => {
+    const dates = { end: day(end), nextEnd: day(nextEnd), from: day(from), to: day(to) };
+    if (accountsEnd === null)
+      return siteText(
+        "spreadsheets.generate.difference-periods-between-no-figures",
+        "The book ends {end}, after the register's next period end {nextEnd}. The register has no accounts from {from} to {to}, so type the opening balances at {to}.",
+        dates,
+      );
+    return siteText(
+      "spreadsheets.generate.difference-periods-between-opening",
+      "The book ends {end}, after the register's next period end {nextEnd}. The opening balances are those of the accounts to {accountsEnd}, the last on the register, so what the company did from {from} to {to} is not in them. Correct them from the accounts of that time.",
+      { ...dates, accountsEnd: day(accountsEnd) },
+    );
+  },
   "share-classes": ({ carried, count }) => {
     if (carried === "every-class")
       return siteText(
@@ -234,30 +253,30 @@ const DIFFERENCES = {
     siteText(
       "spreadsheets.generate.difference-corporation-tax-owed",
       "{year}: the book owes {bookAmount} Corporation Tax and the file {fileAmount}.",
-      { year: differenceYear(year), bookAmount, fileAmount },
+      { year: differenceYear(year), bookAmount: pounds(bookAmount), fileAmount: pounds(fileAmount) },
     ),
   "corporation-tax-worked": ({ bookAmount, fileAmount, year }) =>
     siteText(
       "spreadsheets.generate.difference-corporation-tax-worked",
       "{year}: the book works {bookAmount} Corporation Tax; the file states {fileAmount}. The accounts filed keep the file's figure.",
-      { year: differenceYear(year), bookAmount, fileAmount },
+      { year: differenceYear(year), bookAmount: pounds(bookAmount), fileAmount: pounds(fileAmount) },
     ),
   "depreciation": ({ amount, year }) =>
     siteText(
       "spreadsheets.generate.difference-depreciation",
       "{year}: a depreciation charge of {amount} falls on no asset held at the start of the year.",
-      { year: differenceYear(year), amount },
+      { year: differenceYear(year), amount: pounds(amount) },
     ),
   "disposal": ({ amount, year }) =>
     siteText("spreadsheets.generate.difference-disposal", "{year}: a disposal of {amount} net book value at no proceeds is not posted.", {
       year: differenceYear(year),
-      amount,
+      amount: pounds(amount),
     }),
   "fixed-assets-fall": ({ amount, year }) =>
     siteText(
       "spreadsheets.generate.difference-fixed-assets-fall",
       "{year}: fixed assets fall by {amount} more than the charge and the disposals in the fixed asset note.",
-      { year: differenceYear(year), amount },
+      { year: differenceYear(year), amount: pounds(amount) },
     ),
   "fixed-assets-opening": ({ balanceSheetValue, gap, noteValue, year }) =>
     siteText(
@@ -265,34 +284,34 @@ const DIFFERENCES = {
       "{year}: the fixed asset note opens at a net book value of {noteValue} and the prior-year balance sheet states fixed assets of {balanceSheetValue}; the opening journal posts the gap of {gap} to the profit and loss account.",
       {
         year: differenceYear(year),
-        noteValue,
-        balanceSheetValue,
-        gap,
+        noteValue: pounds(noteValue),
+        balanceSheetValue: pounds(balanceSheetValue),
+        gap: pounds(gap),
       },
     ),
   "net-assets": ({ bookAmount, fileAmount, year }) =>
     siteText("spreadsheets.generate.difference-net-assets", "{year}: the book's net assets are {bookAmount} and the file's {fileAmount}.", {
       year: differenceYear(year),
-      bookAmount,
-      fileAmount,
+      bookAmount: pounds(bookAmount),
+      fileAmount: pounds(fileAmount),
     }),
   "profit-and-loss": ({ bookAmount, fileAmount, year }) =>
     siteText(
       "spreadsheets.generate.difference-profit-and-loss",
       "{year}: the book's profit and loss account is {bookAmount} and the file's {fileAmount}.",
-      { year: differenceYear(year), bookAmount, fileAmount },
+      { year: differenceYear(year), bookAmount: pounds(bookAmount), fileAmount: pounds(fileAmount) },
     ),
   "profit-before-tax": ({ bookAmount, fileAmount, year }) =>
     siteText(
       "spreadsheets.generate.difference-profit-before-tax",
       "{year}: the book's profit before tax is {bookAmount} and the file's {fileAmount}.",
-      { year: differenceYear(year), bookAmount, fileAmount },
+      { year: differenceYear(year), bookAmount: pounds(bookAmount), fileAmount: pounds(fileAmount) },
     ),
   "stocks": ({ change, movement, year }) =>
     siteText(
       "spreadsheets.generate.difference-stocks",
       "{year}: the file states a change in stocks of {change} and its balance sheets a stock movement of {movement}.",
-      { year: differenceYear(year), change, movement },
+      { year: differenceYear(year), change: pounds(change), movement: pounds(movement) },
     ),
 };
 
@@ -337,6 +356,12 @@ const REFUSALS = {
   "period-start-missing": () =>
     siteText("spreadsheets.generate.refusal-period-start-missing", "The register gives no start for the next accounting period."),
   "profile-missing": () => siteText("spreadsheets.generate.refusal-profile-missing", "Companies House gives no details of this company."),
+  "tax-rates-not-loaded": ({ end }) =>
+    siteText(
+      "spreadsheets.generate.refusal-tax-rates-not-loaded",
+      "The tax rates for the year ended {end} did not load. Check your connection, then try again.",
+      { end: day(end) },
+    ),
   "tax-year-missing": ({ end }) =>
     siteText("spreadsheets.generate.refusal-tax-year-missing", "The package builder has no tax rates for the year ended {end}.", {
       end: day(end),
@@ -349,19 +374,19 @@ const UNREADABLE = {
     siteText(
       "spreadsheets.generate.unreadable-balance-capital-and-reserves",
       "The {year} balance sheet does not balance: fixed assets plus current assets less creditors is {worked}, the file states capital and reserves of {stated}.",
-      { year: accountsYear(year), worked, stated },
+      { year: accountsYear(year), worked: pounds(worked), stated: pounds(stated) },
     ),
   "balance-net-assets": ({ stated, worked, year }) =>
     siteText(
       "spreadsheets.generate.unreadable-balance-net-assets",
       "The {year} balance sheet does not balance: fixed assets plus current assets less creditors is {worked}, the file states net assets of {stated}.",
-      { year: accountsYear(year), worked, stated },
+      { year: accountsYear(year), worked: pounds(worked), stated: pounds(stated) },
     ),
   "capital-and-reserves-lines": ({ lines, stated, year }) =>
     siteText(
       "spreadsheets.generate.unreadable-capital-and-reserves-lines",
       "The {year} capital and reserves of {stated} differ from the lines under it, which add up to {lines}.",
-      { year: accountsYear(year), stated, lines },
+      { year: accountsYear(year), stated: pounds(stated), lines: pounds(lines) },
     ),
   "companies-differ": ({ numbers }) =>
     siteText("spreadsheets.generate.unreadable-companies-differ", "The files are for different companies ({numbers}).", {
@@ -375,19 +400,19 @@ const UNREADABLE = {
     siteText(
       "spreadsheets.generate.unreadable-creditors-lines",
       "The {year} creditors within one year of {stated} differ from the lines under it, which add up to {lines}.",
-      { year: accountsYear(year), stated, lines },
+      { year: accountsYear(year), stated: pounds(stated), lines: pounds(lines) },
     ),
   "creditors-no-maturity": ({ amount, year }) =>
     siteText(
       "spreadsheets.generate.unreadable-creditors-no-maturity",
       "{year}: the creditors of {amount} state no maturity, and the file's net current assets and total assets less current liabilities do not place them within one year.",
-      { year: differenceYear(year), amount },
+      { year: differenceYear(year), amount: pounds(amount) },
     ),
   "current-assets-lines": ({ lines, stated, year }) =>
     siteText(
       "spreadsheets.generate.unreadable-current-assets-lines",
       "The {year} current assets of {stated} differ from the lines under it, which add up to {lines}.",
-      { year: accountsYear(year), stated, lines },
+      { year: accountsYear(year), stated: pounds(stated), lines: pounds(lines) },
     ),
   "date-format": ({ format, text }) =>
     siteText("spreadsheets.generate.unreadable-date-format", "The date ‘{text}’ does not fit the format ‘{format}’.", { text, format }),
@@ -445,13 +470,13 @@ const UNREADABLE = {
     siteText(
       "spreadsheets.generate.unreadable-net-assets-and-capital-differ",
       "The {year} net assets ({netAssets}) differ from capital and reserves ({capitalAndReserves}).",
-      { year: accountsYear(year), netAssets, capitalAndReserves },
+      { year: accountsYear(year), netAssets: pounds(netAssets), capitalAndReserves: pounds(capitalAndReserves) },
     ),
   "net-current-assets": ({ stated, worked, year }) =>
     siteText(
       "spreadsheets.generate.unreadable-net-current-assets",
       "The {year} net current assets are stated as {stated}; current assets less creditors within one year give {worked}.",
-      { year: accountsYear(year), stated, worked },
+      { year: accountsYear(year), stated: pounds(stated), worked: pounds(worked) },
     ),
   "no-balance-sheet": () =>
     siteText("spreadsheets.generate.unreadable-no-balance-sheet", "This file has no balance sheet for its own year."),
@@ -547,25 +572,25 @@ const UNREADABLE = {
       return siteText(
         "spreadsheets.generate.unreadable-gross-profit",
         "The {year} gross profit of {stated} differs from the lines that make it, which give {worked}.",
-        { year: accountsYear(year), stated, worked },
+        { year: accountsYear(year), stated: pounds(stated), worked: pounds(worked) },
       );
     if (line === "operating-profit")
       return siteText(
         "spreadsheets.generate.unreadable-operating-profit",
         "The {year} operating profit of {stated} differs from the lines that make it, which give {worked}.",
-        { year: accountsYear(year), stated, worked },
+        { year: accountsYear(year), stated: pounds(stated), worked: pounds(worked) },
       );
     if (line === "profit-before-tax")
       return siteText(
         "spreadsheets.generate.unreadable-profit-before-tax",
         "The {year} profit before tax of {stated} differs from the lines that make it, which give {worked}.",
-        { year: accountsYear(year), stated, worked },
+        { year: accountsYear(year), stated: pounds(stated), worked: pounds(worked) },
       );
     if (line === "profit-for-year")
       return siteText(
         "spreadsheets.generate.unreadable-profit-for-year",
         "The {year} profit for the year of {stated} differs from the lines that make it, which give {worked}.",
-        { year: accountsYear(year), stated, worked },
+        { year: accountsYear(year), stated: pounds(stated), worked: pounds(worked) },
       );
     throw unknown("profit-lines");
   },
@@ -610,7 +635,7 @@ const UNREADABLE = {
     siteText(
       "spreadsheets.generate.unreadable-total-assets-less-current-liabilities",
       "The {year} total assets less current liabilities are stated as {stated}; the lines give {worked}.",
-      { year: accountsYear(year), stated, worked },
+      { year: accountsYear(year), stated: pounds(stated), worked: pounds(worked) },
     ),
   "units-differ": ({ id }) =>
     siteText("spreadsheets.generate.unreadable-units-differ", "The files define the unit ‘{id}’ differently.", { id }),

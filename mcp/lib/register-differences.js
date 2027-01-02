@@ -7,12 +7,12 @@
 import { differenceSentence, unreadableSentence } from "../../web/public/lib/register-sentences.js";
 
 /**
- * The differences between the register and the book, each with its sentence.
+ * The differences between the register and the book, each with its sentence as text, the name that the diya-gl tools give it.
  * @param {Array<{code: string, values: Object}>} differences
- * @returns {Array<{code: string, values: Object, sentence: string}>}
+ * @returns {Array<{code: string, values: Object, text: string}>}
  */
 export function differencesWithSentences(differences) {
-  return differences.map((difference) => ({ ...difference, sentence: differenceSentence(difference) }));
+  return differences.map((difference) => ({ ...difference, text: differenceSentence(difference) }));
 }
 
 /**
