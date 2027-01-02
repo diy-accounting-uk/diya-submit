@@ -23,6 +23,39 @@ const itemsOf = () => [...note.querySelectorAll("li")].map((item) => item.textCo
 const figure = (name, workbook, ours) => ({ name, workbook, ours });
 const row = (code, more = {}) => ({ file: "Sales.xlsx", sheet: "Month 01", row: 5, amount: 1200, code, values: {}, ...more });
 
+describe("a final date of trading, which no DIYA-GL book holds", () => {
+  const date = row("final-trading-date", {
+    file: "Financialaccounts.xlsx",
+    sheet: "Business Details",
+    row: 24,
+    amount: null,
+    values: { date: "2025-12-31" },
+  });
+  const paragraphs = () => [...note.querySelectorAll("p")].map((part) => part.textContent);
+
+  test("typed as a date has nothing to correct, and the person checks the capital allowances", () => {
+    showWorkbookAgreement(note, { leftOut: [date] });
+    expect(paragraphs()).toEqual([
+      "Your spreadsheet has a final date of trading, and we do not use it. There is nothing to correct in the spreadsheet. Capital allowances are worked out in another way for the year in which a trade ends, so check any that you claim:",
+    ]);
+    expect(itemsOf()).toEqual([
+      "Financialaccounts.xlsx, sheet Business Details, row 24: its final date of trading, 31 December 2025, is not in the book",
+    ]);
+  });
+
+  test("stands apart from a row that the person corrects", () => {
+    showWorkbookAgreement(note, { leftOut: [date, row("no-date")] });
+    expect(paragraphs()[0]).toContain("1 row of your workbook is not in this form");
+    expect(paragraphs()[1]).toContain("There is nothing to correct in the spreadsheet.");
+    expect(itemsOf()).toHaveLength(2);
+  });
+
+  test("typed as words is a row to correct", () => {
+    showWorkbookAgreement(note, { leftOut: [{ ...date, code: "final-trading-date-not-a-date", values: { typed: "end of Dec" } }] });
+    expect(paragraphs()[0]).toContain("Correct the row in your spreadsheet and load it again:");
+  });
+});
+
 describe("the figures of a workbook that differ", () => {
   test("each has the workbook's value and the one worked out", () => {
     showWorkbookAgreement(note, {

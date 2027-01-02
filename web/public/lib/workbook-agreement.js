@@ -133,10 +133,12 @@ function rowsPart(rows, one, many) {
 }
 
 const isInBook = ({ counted }) => counted === true;
+const isFinalTradingDate = ({ code }) => code === "final-trading-date";
+const isRowLeftOut = (row) => !isInBook(row) && !isFinalTradingDate(row);
 
 // The rows stand first, because a row that is left out changes the figures that the person files.
 function leftOutPart(leftOut, form) {
-  const absent = leftOut.filter((row) => !isInBook(row));
+  const absent = leftOut.filter(isRowLeftOut);
   const inForm = [
     () =>
       siteText(
@@ -178,6 +180,12 @@ function leftOutPart(leftOut, form) {
           "{count} rows count in a general account, because the letter is missing or unknown. Correct the letters in your spreadsheet and load it again:",
           values,
         ),
+    ),
+    ...rowsPart(leftOut.filter(isFinalTradingDate), () =>
+      siteText(
+        "workbook.final-trading-date",
+        "Your spreadsheet has a final date of trading, and we do not use it. There is nothing to correct in the spreadsheet. Capital allowances are worked out in another way for the year in which a trade ends, so check any that you claim:",
+      ),
     ),
   ];
 }
@@ -333,7 +341,7 @@ function reasonsPart({ interestTax, unread = [], explainsAll = false } = {}, dif
 function differingPart(differing, leftOut, formLines, form, causes) {
   if (differing.length === 0) return [];
   const isExplained = isExplainedBy(leftOut, differing);
-  const absent = leftOut.filter((row) => !isInBook(row)).length;
+  const absent = leftOut.filter(isRowLeftOut).length;
   const byRow =
     absent === 1
       ? siteText(

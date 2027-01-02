@@ -404,12 +404,16 @@ function periodText({ periodStart, periodEnd }) {
 }
 
 // A link's figures can be for dates a little away from the return's, and nothing on the page can say whether that
-// changes them, so the person reads both periods beside the boxes.
+// changes them, so the person reads both periods beside the boxes. What the records leave unsaid stands there too, because
+// the card that filled the boxes is folded away.
 function showPeriodNote() {
-  const check = window.booksImport.vatFillSource().route === "typed" ? null : linkCheck;
+  const isFilled = window.booksImport.vatFillSource().route !== "typed";
+  const check = isFilled ? linkCheck : null;
+  const ofRecords = isFilled ? fillNotes : {};
   const words = [otherDatesText(), nilText()];
-  Promise.all([vatStatement(), import("../../lib/vat-link-check.js")]).then(([statement, { linkCheckText }]) =>
-    statement.showPeriodNote([linkCheckText(check), ...words].filter(Boolean).join(" ")),
+  Promise.all([vatStatement(), import("../../lib/vat-link-check.js"), import("../../lib/vat-fill.js")]).then(
+    ([statement, { linkCheckText }, { recordsNoteText }]) =>
+      statement.showPeriodNote([linkCheckText(check), ...words, recordsNoteText(ofRecords)].filter(Boolean).join(" ")),
   );
 }
 

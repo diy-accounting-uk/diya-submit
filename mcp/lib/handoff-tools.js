@@ -121,8 +121,18 @@ export async function prepareVatReturn(session, { nothingOnDaysNotCovered, noneI
     figures[name] = value;
   }
   const period = { periodStart: derived.periodStart, periodEnd: derived.periodEnd };
-  const { entity, notCovered, leftOut, sideUnclear, ratesNote, paymentDatesNote } = derived;
-  const answer = { entity, period, figures, notCovered, leftOut, sideUnclear, ratesNote, paymentDatesNote };
+  const { entity, notCovered, leftOut, sideUnclear, ratesNote, paymentDatesNote, reverseChargeNote } = derived;
+  const answer = {
+    entity,
+    period,
+    figures,
+    notCovered,
+    leftOut,
+    sideUnclear,
+    ratesNote,
+    paymentDatesNote,
+    ...(reverseChargeNote && { reverseChargeNote }),
+  };
   const questions = questionFields(derived, { nothingOnDaysNotCovered, noneIsARefund });
   if (questions.instruction) return { ...answer, ...questions };
   const link = handoffLink(

@@ -42821,14 +42821,6 @@ cy = '''mae dibrisiant yn cael ei gyfrif yma yn y chwarteri pan oeddech yn berch
 hash = "474ba8a561b6"
 cy = '''mae’r golled neu’r elw ar werthu ased yn cael ei gyfrif yma yn chwarter y gwerthiant, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.'''
 
-[strings."vat.reverse-charge-unsaid-one"]
-hash = "0f23cf62dbba"
-cy = '''Mae gan 1 pryniant ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r anfoneb yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniant, a llwythwch y llyfr DIYA-GL hwnnw yma.'''
-
-[strings."vat.reverse-charge-unsaid-many"]
-hash = "ae92488a479d"
-cy = '''Mae gan {count} o bryniannau ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw eu hanfonebau yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniannau, a llwythwch y llyfr DIYA-GL hwnnw yma.'''
-
 [strings."spreadsheets.generate.difference-capital"]
 hash = "3b47f0ff2d46"
 cy = '''Mae’r cyfrifon a ffeiliwyd yn dangos £{filed} o gyfalaf cyfranddaliadau a alwyd a’r datganiad cyfalaf £{stated}. Mae’r balans agoriadol yn cymryd y ffigur a ffeiliwyd; mae cyfranddaliadau a ddyroddwyd neu a brynwyd yn ôl ar ôl diwedd y flwyddyn yn llinell yn y cyfnod newydd.'''
@@ -43540,3 +43532,39 @@ cy = '''Mae’r llyfr yn gadael {count} swyddog allan: {officers}.'''
 [strings."spreadsheets.generate.difference-holding-shares-one"]
 hash = "69a89e987f1d"
 cy = '''{count} gyfran'''
+
+[strings."vat.reverse-charge-low-one"]
+hash = "68344ff7c8b5"
+cy = '''Nid oes TAW ar 1 bil isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r bil yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.'''
+
+[strings."vat.reverse-charge-low-many"]
+hash = "f09d4c14d9a3"
+cy = '''Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.'''
+
+[strings."vat.reverse-charge-high-one"]
+hash = "8dfbfc7ed888"
+cy = '''Nid oes TAW ar 1 nodyn credyd isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r nodyn credyd yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.'''
+
+[strings."vat.reverse-charge-high-many"]
+hash = "1995902a7e91"
+cy = '''Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.'''
+
+[strings."vat.reverse-charge-add"]
+hash = "fce71661dafc"
+cy = '''I’w cywiro, agorwch {workbook} ac ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.'''
+
+[strings."vat.reverse-charge-take-off"]
+hash = "150fe6940af1"
+cy = '''I’w cywiro, agorwch {workbook} a thynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.'''
+
+[strings."vat.reverse-charge-own-boxes"]
+hash = "6a894d7ed64a"
+cy = '''I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro, a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW.'''
+
+[strings."workbook.final-trading-date"]
+hash = "85c4d66a23bf"
+cy = '''Mae gan eich taenlen ddyddiad masnachu olaf, ac nid ydym yn ei ddefnyddio. Nid oes dim i’w gywiro yn y daenlen. Mae lwfansau cyfalaf yn cael eu cyfrifo mewn ffordd arall ar gyfer y flwyddyn y daw masnach i ben ynddi, felly gwiriwch unrhyw rai rydych yn eu hawlio:'''
+
+[strings."vat.reverse-charge-where"]
+hash = "187191f7efb9"
+cy = '''Pwyswch “Newid y ffynhonnell” ar y dudalen hon i weld “Eich taenlen eich hun?”.'''

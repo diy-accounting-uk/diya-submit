@@ -10,6 +10,7 @@ import fs from "fs";
 import path from "path";
 import { deflateRawSync } from "zlib";
 import JSZip from "jszip";
+import { applyCellWrites } from "@diy-accounting-uk/diya-gl/dist/app/lib/spreadsheet-runner.js";
 import { loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
 import { FLAT_RATE_PRODUCTS, packageWithFlatRate, workbookOf } from "@app/test-helpers/flatRatePackage.js";
 import { withFlatRateScheme } from "@app/services/vatFlatRate.js";
@@ -366,6 +367,90 @@ test.describe("records on the VAT Flat Rate Scheme", () => {
       await expect(page.locator("#booksImportStatus")).not.toBeInViewport();
       await arrival.getByRole("link").click();
       await expect(page.locator("#booksImportStatus")).toBeInViewport({ ratio: 0.99 });
+    });
+  }
+});
+
+// The boxes are read-only, so the VAT of a reverse charge bill, which a spreadsheet cannot say, goes in on the VAT workbook.
+test.describe("a reverse charge bill of a spreadsheet", () => {
+  test.setTimeout(180_000);
+
+  for (const [product, { vatWorkbook }] of Object.entries(FLAT_RATE_PRODUCTS)) {
+    test(`its VAT, added to G9 and G15 of the ${product} VAT workbook, is in boxes 1, 3 and 4, and box 5 stays`, async ({ page }) => {
+      const packageBytes = await packageWithFlatRate(product, { rate: 0 });
+      await openVatForm(page);
+      await enterPeriod(page, JUNE_QUARTER);
+      await drop(page, "package.zip", packageBytes);
+      await expect(page.locator("#vatDueSales")).toHaveValue("5,310.00", PACKAGE_READ);
+      await expect(page.locator("#netVatDue")).toHaveValue("3,681.00");
+      for (const box of ["#vatDueSales", "#vatReclaimedCurrPeriod"]) await expect(page.locator(box)).not.toBeEditable();
+
+      const corrected = await applyCellWrites(await workbookOf(packageBytes, vatWorkbook), {
+        VATQtr1: { G9: 5310 + 1800, G13: 5310 + 1800, G15: 1629 + 1800, G17: 3681 },
+      });
+      await page.locator("#vatChangeSourceButton").click();
+      await page.locator("#ownSpreadsheet summary").click();
+      await page
+        .locator("#ownSpreadsheetFile")
+        .setInputFiles({ name: vatWorkbook, mimeType: "application/octet-stream", buffer: Buffer.from(corrected) });
+      await expect(page.locator("#ownSpreadsheetSheet")).toHaveValue("VATQtr1");
+      await page.locator("#ownSpreadsheetCell").fill("G9");
+      await page.locator("#ownSpreadsheetFill").click();
+      await expect(page.locator("#vatDueSales")).toHaveValue("7,110.00");
+      await expect(page.locator("#totalVatDue")).toHaveValue("7,110.00");
+      await expect(page.locator("#vatReclaimedCurrPeriod")).toHaveValue("3,429.00");
+      await expect(page.locator("#netVatDue")).toHaveValue("3,681.00");
+    });
+  }
+
+  for (const [language, words] of [
+    ["en", ["1 sub-contractor's bill has no VAT", "£1,800.00", "Press “Change the source” on this page"]],
+    ["cy", ["Nid oes TAW ar 1 bil isgontractwr", "£1,800.00", "Pwyswch “Newid y ffynhonnell” ar y dudalen hon"]],
+  ]) {
+    test(`is said once, beside the boxes, until other figures fill them or they are emptied (${language})`, async ({ page }) => {
+      const packageBytes = await packageWithFlatRate("se", { rate: 0 });
+      await openVatForm(page, { language });
+      await page.route(
+        (url) => url.pathname.endsWith("/lib/books-bundle.js") && !url.searchParams.has("engine"),
+        (route) =>
+          route.fulfill({
+            contentType: "application/javascript",
+            body: `export * from "./books-bundle.js?engine";
+              import { deriveVatReturn as derive } from "./books-bundle.js?engine";
+              export const deriveVatReturn = async (...given) => ({ ...(await derive(...given)), reverseChargeUnsaid: { entryNumbers: ["PUR-1"], vat: 1800 } });`,
+          }),
+      );
+      await enterPeriod(page, JUNE_QUARTER);
+      await drop(page, "package.zip", packageBytes);
+      const note = page.locator("#vatPeriodNote");
+      for (const text of words) await expect(note).toContainText(text, PACKAGE_READ);
+      await expect(note).toBeVisible();
+      await expect(note).toHaveAttribute("role", "status");
+      const said = await page.evaluate((text) => document.body.textContent.split(text).length - 1, words[0]);
+      expect(said).toBe(1);
+      const isAbove = (first, second) =>
+        page.evaluate(
+          (ids) => document.getElementById(ids[0]).compareDocumentPosition(document.getElementById(ids[1])) === 4,
+          [first, second],
+        );
+      expect(await isAbove("vatPeriodNote", "vatDueSales")).toBe(true);
+      expect(await isAbove("vatPeriodNote", "submitBtn")).toBe(true);
+
+      await page.reload({ waitUntil: "load" });
+      await expect(note).toContainText(words[0]);
+
+      await enterPeriod(page, { ...JUNE_QUARTER, periodEnd: "2025-07-31" });
+      await expect(page.locator("#vatDueSales")).toHaveValue("");
+      await expect(note).toHaveText("");
+      await enterPeriod(page, JUNE_QUARTER);
+      await expect(note).toContainText(words[0]);
+
+      await page.locator("#vatChangeSourceButton").click();
+      await page.locator("#ownSpreadsheet summary").click();
+      const ownBoxes = "1200.50\n0\n1200.50\n300.25\n900.25\n6002\n1501\n0\n0\n";
+      await page.locator("#ownSpreadsheetFile").setInputFiles({ name: "my-vat.csv", mimeType: "text/csv", buffer: Buffer.from(ownBoxes) });
+      await expect(page.locator("#vatDueSales")).toHaveValue("1,200.50");
+      await expect(note).toHaveText("");
     });
   }
 });

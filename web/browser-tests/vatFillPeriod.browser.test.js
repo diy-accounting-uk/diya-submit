@@ -345,7 +345,7 @@ test.describe("the period the VAT boxes were filled for", () => {
       await page.locator("#booksImportFile").setInputFiles({ name: "brickwork.zip", mimeType: "application/zip", buffer: await bookZip() });
       if (ofBook !== FILLS_NOTHING) {
         await expect(page.locator("#booksImportStatus")).toContainText("Filled the nine boxes from brickwork.zip");
-        const leftOut = expect(page.locator("#booksImportStatus"));
+        const leftOut = expect(page.locator("#vatPeriodNote"));
         await (ofBook === LEAVES_OUT ? leftOut : leftOut.not).toContainText(/\d+ entries dated before .+ are in no box/);
         await expect(page.locator("#vatDueSales")).not.toHaveValue("");
         await page.locator("#vatChangeSourceButton").click();
@@ -446,13 +446,15 @@ test.describe("the period the VAT boxes were filled for", () => {
     await enterPeriod(page, JANUARY_TO_MARCH);
     await loadBook(page);
     await enterPeriod(page, { ...JANUARY_TO_MARCH, periodStart: "2026-01-03" });
-    await expect(page.locator("#booksImportStatus")).toContainText("1 entry dated before 3 January 2026 is in no box");
+    await expect(page.locator("#vatPeriodNote")).toContainText("1 entry dated before 3 January 2026 is in no box");
+    await expect(page.locator("#vatPeriodNote")).toBeVisible();
+    await expect(page.locator("#booksImportStatus")).not.toContainText("in no box");
     expect(await page.evaluate(() => window.booksImport.vatFillSource())).toMatchObject({
       periodStart: "2026-01-03",
       periodEnd: "2026-03-31",
     });
     await enterPeriod(page, JANUARY_TO_MARCH);
-    await expect(page.locator("#booksImportStatus")).not.toContainText("in no box");
+    await expect(page.locator("#vatPeriodNote")).toHaveText("");
   });
 
   for (const [language, texts] of [

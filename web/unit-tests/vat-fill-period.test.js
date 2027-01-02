@@ -13,15 +13,15 @@ import { deflateRawSync } from "node:zlib";
 import JSZip from "jszip";
 import { beforeAll, describe, expect, test, vi } from "vitest";
 import { deriveVatReturn } from "@diy-accounting-uk/diya-gl";
-import { readBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
+import { readBookSource, writeBookJson } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
-import { savePackageZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { stampBook } from "@diy-accounting-uk/diya-gl/dist/app/lib/provenance.js";
 import { validatedVatFillSource } from "@app/services/vatFillSource.js";
 import { prepareVatReturn } from "../../mcp/lib/handoff-tools.js";
+import { reverseChargeNote } from "../../mcp/lib/vat-tools.js";
 
 vi.mock("../public/lib/book-store.js", async (importOriginal) => ({ ...(await importOriginal()), keepBook: async () => {} }));
-const { fillVat, applyVatHandoff } = await import("../public/lib/vat-fill.js");
+const { fillVat, applyVatHandoff, otherFileAnswer, recordsNoteText } = await import("../public/lib/vat-fill.js");
 
 const BOOKS = ["brickwork-pro-ltd-vat", "brickwork-pro-se-vat", "precision-code-ltd-full"];
 const OTHER_PERIODS = [
@@ -76,40 +76,124 @@ const bundle = {
 };
 const fill = (name, fields) => fillVat({ bundle, source: sources[name], fileName: `${name}.zip` }, formHolding(fields));
 
-describe("a sub-contractor's bill with a CIS deduction, which a spreadsheet holds with no word of the reverse charge", () => {
+describe("a sub-contractor's bill with no VAT, which a spreadsheet holds with no word of the reverse charge", () => {
   const QUARTER = { periodStart: "2025-04-01", periodEnd: "2025-06-30" };
-  let spreadsheet;
-  beforeAll(async () => {
-    const { book, lines } = sources["brickwork-pro-ltd-vat"];
-    const { zip } = await savePackageZip(book, lines);
-    spreadsheet = await readBookSource(zip, "accounts.zip", { products: PRODUCTS });
-  }, 120_000);
+  const unsaid = (vat, ...entryNumbers) => ({ entryNumbers, vat });
+  const fillSaying = (reverseChargeUnsaid, { name = "brickwork-pro-ltd-vat", period = QUARTER } = {}) => {
+    const fields = { ...period };
+    const answering = { ...bundle, deriveVatReturn: async (...args) => ({ ...(await deriveVatReturn(...args)), reverseChargeUnsaid }) };
+    return fillVat({ bundle: answering, source: sources[name], fileName: "accounts.zip" }, formHolding(fields)).then(
+      ({ message, notes }) => ({
+        message,
+        note: recordsNoteText(notes),
+        fields,
+      }),
+    );
+  };
 
-  test("is named with the VAT that box 1 and box 4 can lack, and box 5 is the DIYA-GL book's own", async () => {
-    const fromBook = { ...QUARTER };
-    const { message: ofBook } = await fill("brickwork-pro-ltd-vat", fromBook);
-    expect(ofBook).not.toContain("reverse charge");
-
-    const fromSpreadsheet = { ...QUARTER };
-    const { message } = await fillVat({ bundle, source: spreadsheet, fileName: "accounts.zip" }, formHolding(fromSpreadsheet));
-    expect(message).toContain("1 purchase has a CIS deduction and no VAT");
-    expect(message).toContain("box 1 and box 4 are each too low by up to £1,800.00, and box 5 is right.");
-    expect(Number(fromBook.vatDueSales) - Number(fromSpreadsheet.vatDueSales)).toBe(1800);
-    expect(Number(fromBook.vatReclaimedCurrPeriod) - Number(fromSpreadsheet.vatReclaimedCurrPeriod)).toBe(1800);
+  test.each([
+    [
+      "one bill",
+      unsaid(1800, "PUR-1"),
+      "1 sub-contractor's bill has no VAT",
+      "each too low by up to £1,800.00",
+      "add that VAT to G9 and to G15",
+    ],
+    [
+      "bills",
+      unsaid(3600, "PUR-1", "PUR-2"),
+      "2 sub-contractors' bills or credit notes have no VAT",
+      "each too low by up to £3,600.00",
+      "add that VAT to G9 and to G15",
+    ],
+    [
+      "one credit note",
+      unsaid(-100, "PUR-1"),
+      "1 sub-contractor's credit note has no VAT",
+      "each too high by up to £100.00",
+      "take that VAT off G9 and off G15",
+    ],
+    [
+      "credit notes that outweigh the bills",
+      unsaid(-250.5, "PUR-1", "PUR-2"),
+      "2 sub-contractors' bills or credit notes have no VAT",
+      "each too high by up to £250.50",
+      "take that VAT off G9 and off G15",
+    ],
+  ])("%s: the boxes fill, and the note beside them has the VAT, its side and the correction", async (_name, said, ...words) => {
+    const { message, note, fields } = await fillSaying(said);
+    for (const text of [...words, "box 5 is right", "open Vatreturns.xlsx and"]) expect(note).toContain(text);
+    expect(message).not.toContain("reverse charge");
+    expect(fields.vatDueSales).not.toBe("");
   });
 
-  test("counts several", async () => {
-    const source = {
-      ...spreadsheet,
-      lines: spreadsheet.lines.flatMap((line) =>
-        line["diya-gl:cisDeduction"] && line.sourceJournalID === "purchases"
-          ? [line, { ...line, entryNumber: `${line.entryNumber}-B` }]
-          : [line],
-      ),
+  test("a Self Employed return names its own VAT workbook", async () => {
+    const { note } = await fillSaying(unsaid(1800, "PUR-1"), { name: "brickwork-pro-se-vat" });
+    expect(note).toContain("open Vat.xlsx and add that VAT");
+  });
+
+  test("a period that is no whole quarter has no sheet there, so its boxes go in a spreadsheet of the person's own", async () => {
+    for (const periodStart of ["2025-05-14", "2025-05-01"]) {
+      const { note } = await fillSaying(unsaid(1800, "PUR-1"), { period: { ...QUARTER, periodStart } });
+      expect(note).toContain("work out the nine boxes in a spreadsheet of your own");
+      expect(note).not.toContain("G9");
+    }
+  });
+
+  test("a return with no such bill says nothing of the reverse charge", async () => {
+    expect((await fillSaying(undefined)).note).toBe("");
+  });
+
+  test("the form's note is the connector's, word for word, and then says where the card is", async () => {
+    for (const said of [unsaid(1800, "A"), unsaid(3600, "A", "B"), unsaid(-100, "A"), unsaid(-250.5, "A", "B")]) {
+      for (const period of [QUARTER, { ...QUARTER, periodStart: "2025-05-14" }]) {
+        const { note } = await fillSaying(said, { period });
+        const ofConnector = reverseChargeNote({ reverseChargeUnsaid: said, ...period }, "Company");
+        expect(note.endsWith(`${ofConnector} Press “Change the source” on this page to see “Your own spreadsheet?”.`)).toBe(true);
+      }
+    }
+  });
+
+  const OVER_THE_YEAR_END = { periodStart: "2026-02-01", periodEnd: "2026-04-30" };
+  const answering = (reverseChargeUnsaid) => ({
+    ...bundle,
+    deriveVatReturn: async (...args) => ({ ...(await deriveVatReturn(...args)), reverseChargeUnsaid }),
+  });
+
+  test.each([
+    ["each has one", unsaid(1800, "PUR-1"), unsaid(200, "PUR-9"), "2 sub-contractors' bills or credit notes have no VAT", "£2,000.00"],
+    ["the second has one", undefined, unsaid(200, "PUR-9"), "1 sub-contractor's bill has no VAT", "£200.00"],
+  ])("a return from two files adds the bills of both, and names no one workbook: %s", async (_name, first, second, ...words) => {
+    const source = sources["brickwork-pro-ltd-vat"];
+    const notCovered = [{ from: "2026-02-01", to: "2026-03-31", lines: 0 }];
+    const ofSecond = { ...answering(second) };
+    ofSecond.deriveVatReturn = async (...args) => ({ ...(await answering(second).deriveVatReturn(...args)), notCovered });
+    const file = { source, fileName: "next-year.zip" };
+    const other = await otherFileAnswer({ ...file, bundle: ofSecond }, OVER_THE_YEAR_END, formHolding({}));
+    const answers = { ...OVER_THE_YEAR_END, other };
+    const { notes } = await fillVat({ ...file, bundle: answering(first), answers }, formHolding({ ...OVER_THE_YEAR_END }));
+    for (const text of [...words, "in a spreadsheet of your own"]) expect(recordsNoteText(notes)).toContain(text);
+  });
+
+  test("a link's DIYA-GL book that came from a spreadsheet has the note too", async () => {
+    const figures = Object.fromEntries(BOXES.map((id) => [id, 1]));
+    const { book, lines } = sources["brickwork-pro-ltd-vat"];
+    const handoff = {
+      route: "diya-gl-book",
+      sourceFileName: "accounts.zip",
+      packageVersion: "4.0.0",
+      period: QUARTER,
+      figures,
+      notCovered: [],
+      leftOut: [],
+      leftOutCount: 0,
+      sideUnclear: [],
+      sideUnclearCount: 0,
+      carried: { product: "ltd", bookDeflated: deflateRawSync(writeBookJson(book, lines)).toString("base64url") },
     };
-    const { message } = await fillVat({ bundle, source, fileName: "accounts.zip" }, formHolding({ ...QUARTER }));
-    expect(message).toContain("2 purchases have a CIS deduction and no VAT");
-    expect(message).toContain("up to £3,600.00");
+    const page = { ...formHolding({}), loadBundle: async () => answering(unsaid(-100, "PUR-1")) };
+    const { notes } = await applyVatHandoff(handoff, page);
+    expect(recordsNoteText(notes)).toContain("open Vatreturns.xlsx and take that VAT off G9 and off G15");
   });
 });
 
@@ -167,23 +251,20 @@ describe.each(BOOKS)("the period of a fill from %s", (name) => {
     expect(fields).toEqual({ periodStart, periodEnd });
   });
 
-  test.each(LATER_STARTS)(
-    "is the form's for %s, and the message says which entries it leaves out",
-    async (_kind, periodStart, periodEnd) => {
-      const fields = { periodStart, periodEnd };
-      const { fillSource, message } = await fill(name, fields);
-      expect(fillSource).toMatchObject({ periodStart, periodEnd });
-      expect(fields).toMatchObject({ periodStart, periodEnd });
-      expect(message).toMatch(new RegExp(`\\d+ (entry|entries) dated before ${periodStart} (is|are) in no box`));
-    },
-  );
+  test.each(LATER_STARTS)("is the form's for %s, and the note says which entries it leaves out", async (_kind, periodStart, periodEnd) => {
+    const fields = { periodStart, periodEnd };
+    const { fillSource, notes } = await fill(name, fields);
+    expect(fillSource).toMatchObject({ periodStart, periodEnd });
+    expect(fields).toMatchObject({ periodStart, periodEnd });
+    expect(recordsNoteText(notes)).toMatch(new RegExp(`\\d+ (entry|entries) dated before ${periodStart} (is|are) in no box`));
+  });
 
   test.each(LONG_FIRST_PERIODS)("is the form's for %s, and no entry is said to be left out", async (_kind, periodStart, periodEnd) => {
     const fields = { periodStart, periodEnd };
-    const { fillSource, message } = await fill(name, fields);
+    const { fillSource, notes } = await fill(name, fields);
     expect(fillSource).toMatchObject({ periodStart, periodEnd });
     expect(fields).toMatchObject({ periodStart, periodEnd });
-    expect(message).not.toContain("in no box");
+    expect(recordsNoteText(notes)).not.toContain("in no box");
     const { period } = await prepareVatReturn(sources[name], { periodStart, periodEnd });
     expect(period).toEqual({ periodStart, periodEnd });
   });
@@ -233,8 +314,8 @@ describe("a period a few days from a quarter", () => {
     const whole = sources["brickwork-pro-ltd-vat"];
     const source = { ...whole, lines: whole.lines.filter((line) => /-1\d$/.test(line.postingDate)) };
     const page = formHolding({ periodStart: "2026-01-03", periodEnd: "2026-03-31" });
-    const { message } = await fillVat({ bundle, source, fileName: "book.zip" }, page);
-    expect(message).not.toContain("in no box");
+    const { notes } = await fillVat({ bundle, source, fileName: "book.zip" }, page);
+    expect(recordsNoteText(notes)).not.toContain("in no box");
   });
 
   const handedOff = (carried) => {

@@ -6679,10 +6679,21 @@ window.WELSH_TEXT = {
   "vat.record-value": "Gwerth",
   "vat.record-vat-due": "TAW sy’n ddyledus",
   "vat.record-vrn": "Rhif cofrestru TAW {vrn}",
-  "vat.reverse-charge-unsaid-many":
-    "Mae gan {count} o bryniannau ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw eu hanfonebau yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniannau, a llwythwch y llyfr DIYA-GL hwnnw yma.",
-  "vat.reverse-charge-unsaid-one":
-    "Mae gan 1 pryniant ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r anfoneb yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniant, a llwythwch y llyfr DIYA-GL hwnnw yma.",
+  "vat.reverse-charge-add":
+    "I’w cywiro, agorwch {workbook} ac ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
+  "vat.reverse-charge-high-many":
+    "Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-high-one":
+    "Nid oes TAW ar 1 nodyn credyd isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r nodyn credyd yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-low-many":
+    "Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-low-one":
+    "Nid oes TAW ar 1 bil isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r bil yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-own-boxes":
+    "I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro, a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW.",
+  "vat.reverse-charge-take-off":
+    "I’w cywiro, agorwch {workbook} a thynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5. Cadwch y ffeil a’i llwytho o dan “Eich taenlen eich hun?” ar y ffurflen TAW. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
+  "vat.reverse-charge-where": "Pwyswch “Newid y ffynhonnell” ar y dudalen hon i weld “Eich taenlen eich hun?”.",
   "vat.second-file-counts-twice":
     "Mae cofnodion ar gyfer yr un dyddiau yn y ddwy ffeil, felly gallai gwerthiant gael ei gyfrif ddwywaith. Rhowch gofnodion y cyfnod hwn mewn un llyfr DIYA-GL a llwythwch hwnnw.",
   "vat.second-file-other-number":
@@ -7120,6 +7131,8 @@ window.WELSH_TEXT = {
   "workbook.expenses": "treuliau o {amount}",
   "workbook.figure-differs": "Mae eich gweithlyfr yn dangos {workbook}. Ein ffigur ni yw {ours}.",
   "workbook.figure-error": "Mae eich gweithlyfr yn dangos y gwall {error} yn lle {name}. Ein ffigur ni yw {ours}.",
+  "workbook.final-trading-date":
+    "Mae gan eich taenlen ddyddiad masnachu olaf, ac nid ydym yn ei ddefnyddio. Nid oes dim i’w gywiro yn y daenlen. Mae lwfansau cyfalaf yn cael eu cyfrifo mewn ffordd arall ar gyfer y flwyddyn y daw masnach i ben ynddi, felly gwiriwch unrhyw rai rydych yn eu hawlio:",
   "workbook.form-lines": "Llenwyd y ffurflen hon o’r ffigurau yr ydym ni’n eu cyfrifo, gyda: {lines}.",
   "workbook.income-tax": "Treth Incwm ac Yswiriant Gwladol o {amount}",
   "workbook.interest-clear":

@@ -204,13 +204,16 @@ function filledMessage(file, start, end) {
 
 // The entries of the quarter dated before a VAT period that starts inside it, as a first one can. They are in no box, and a
 // start typed wrong would leave them out unseen.
-async function beforeStartText(bundle, { book, lines }, { periodStart, periodEnd, ...derived }) {
+async function entriesBeforeStart(bundle, { book, lines }, { periodStart, periodEnd, ...derived }) {
   const [year, month] = periodEnd.split("-").map(Number);
-  if (periodStart === new Date(Date.UTC(year, month - 3, 1)).toISOString().slice(0, 10)) return "";
+  if (periodStart === new Date(Date.UTC(year, month - 3, 1)).toISOString().slice(0, 10)) return undefined;
   const entriesOf = (answer) => new Set(Object.values(answer.lines).flatMap((boxLines) => boxLines.map(({ entryNumber }) => entryNumber)));
   const counted = entriesOf(derived);
   const count = [...entriesOf(await bundle.deriveVatReturn(book, lines, { periodEnd }))].filter((entry) => !counted.has(entry)).length;
-  if (count === 0) return "";
+  return count === 0 ? undefined : { count, periodStart };
+}
+
+function beforeStartText({ count, periodStart }) {
   const start = dayText(periodStart);
   return count === 1
     ? siteText(
@@ -225,27 +228,87 @@ async function beforeStartText(bundle, { book, lines }, { periodStart, periodEnd
       );
 }
 
-const UNSAID_PURCHASES = /(\d{1,6}) purchases? ha(?:s|ve) a CIS deduction and no VAT/;
-const UNSAID_VAT = /may each lack up to £([\d,]+\.\d\d)/;
+// The workbook of each product that holds the nine boxes, a sheet for each quarter.
+const VAT_WORKBOOKS = { Company: "Vatreturns.xlsx", SelfEmployed: "Vat.xlsx" };
 
-// A spreadsheet has no cell for the reverse charge, so a sub-contractor's bill with a CIS deduction and no VAT can be one. The
-// package says it in English.
-function reverseChargeText({ workbookDifference }) {
-  const count = UNSAID_PURCHASES.exec(workbookDifference ?? "")?.[1];
-  if (!count) return "";
-  const [, amount] = UNSAID_VAT.exec(workbookDifference);
-  const values = { count, amount: Number(amount.replaceAll(",", "")).toLocaleString("en-GB", { style: "currency", currency: "GBP" }) };
-  return count === "1"
+function isWholeQuarter({ periodStart, periodEnd }) {
+  const [[startYear, startMonth, startDay], [endYear, endMonth]] = [periodStart, periodEnd].map((day) => day.split("-").map(Number));
+  return startDay === 1 && (endYear - startYear) * 12 + endMonth - startMonth === 2;
+}
+
+// The boxes are read-only, so a correction goes in a spreadsheet that fills them.
+function boxesCorrectedText(workbook, isTooHigh) {
+  if (!workbook)
+    return siteText(
+      "vat.reverse-charge-own-boxes",
+      "To correct them, work out the nine boxes in a spreadsheet of your own, with box 1 and box 4 corrected, and load it under “Your own spreadsheet?” on the VAT form.",
+    );
+  return isTooHigh
     ? siteText(
-        "vat.reverse-charge-unsaid-one",
-        "1 purchase has a CIS deduction and no VAT, and a spreadsheet has no place to say that the reverse charge applies. If its invoice says that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right. To correct them, open the spreadsheet in DIYA-GL, give the purchase the reverse charge tax code, and load that DIYA-GL book here.",
-        values,
+        "vat.reverse-charge-take-off",
+        "To correct them, open {workbook} and take that VAT off G9 and off G15 on the sheet of your quarter, from VATQtr1 to VATQtr5. Save it and load it under “Your own spreadsheet?” on the VAT form. Choose that sheet, and G9 as the cell that holds box 1.",
+        { workbook },
       )
     : siteText(
-        "vat.reverse-charge-unsaid-many",
-        "{count} purchases have a CIS deduction and no VAT, and a spreadsheet has no place to say that the reverse charge applies. If their invoices say that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right. To correct them, open the spreadsheet in DIYA-GL, give the purchases the reverse charge tax code, and load that DIYA-GL book here.",
-        values,
+        "vat.reverse-charge-add",
+        "To correct them, open {workbook} and add that VAT to G9 and to G15 on the sheet of your quarter, from VATQtr1 to VATQtr5. Save it and load it under “Your own spreadsheet?” on the VAT form. Choose that sheet, and G9 as the cell that holds box 1.",
+        { workbook },
       );
+}
+
+// A spreadsheet has no cell for the reverse charge, so a sub-contractor's bill with no VAT can be one. Credit notes that
+// outweigh the bills make the VAT below nil.
+function reverseChargeText({ count, vat, workbook }) {
+  const isTooHigh = vat < 0;
+  const values = { count, amount: Math.abs(vat).toLocaleString("en-GB", { style: "currency", currency: "GBP" }) };
+  const tooHigh = () =>
+    count === 1
+      ? siteText(
+          "vat.reverse-charge-high-one",
+          "1 sub-contractor's credit note has no VAT, and a spreadsheet has no place to say that the reverse charge applies. If the credit note says that it does, box 1 and box 4 are each too high by up to {amount}, and box 5 is right.",
+          values,
+        )
+      : siteText(
+          "vat.reverse-charge-high-many",
+          "{count} sub-contractors' bills or credit notes have no VAT, and a spreadsheet has no place to say that the reverse charge applies. If they say that it does, box 1 and box 4 are each too high by up to {amount}, and box 5 is right.",
+          values,
+        );
+  const tooLow = () =>
+    count === 1
+      ? siteText(
+          "vat.reverse-charge-low-one",
+          "1 sub-contractor's bill has no VAT, and a spreadsheet has no place to say that the reverse charge applies. If the bill says that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right.",
+          values,
+        )
+      : siteText(
+          "vat.reverse-charge-low-many",
+          "{count} sub-contractors' bills or credit notes have no VAT, and a spreadsheet has no place to say that the reverse charge applies. If they say that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right.",
+          values,
+        );
+  // The card with the person's own spreadsheet is folded away while the boxes are filled.
+  const whereItIs = siteText("vat.reverse-charge-where", "Press “Change the source” on this page to see “Your own spreadsheet?”.");
+  return [isTooHigh ? tooHigh() : tooLow(), boxesCorrectedText(workbook, isTooHigh), whereItIs].join(" ");
+}
+
+/**
+ * The bills of a return that can be reverse charges, and the workbook whose sheet of the quarter has its boxes. The boxes of
+ * two files are on no one sheet.
+ * @param {object} derived - as deriveVatReturn of the engine answers it
+ * @param {string} [product] - the book's DIYA-GL product name
+ * @param {{reverseChargeUnsaid?: {entryNumbers: string[], vat: number}}} [other] - the second file of the return
+ * @returns {{count: number, vat: number, workbook?: string}|undefined}
+ */
+function reverseChargeOf(derived, product, other) {
+  const unsaid = [derived.reverseChargeUnsaid, other?.reverseChargeUnsaid].filter(Boolean);
+  const vat = Math.round(unsaid.reduce((total, bills) => total + bills.vat, 0) * 100) / 100;
+  if (vat === 0) return undefined;
+  const workbook = !other && isWholeQuarter(derived) ? VAT_WORKBOOKS[product] : undefined;
+  return { count: unsaid.reduce((total, { entryNumbers }) => total + entryNumbers.length, 0), vat, workbook };
+}
+
+/** What stands beside the boxes of what their records leave unsaid: entries before the period's start, and reverse charges. */
+export function recordsNoteText({ beforeStart, reverseCharge }) {
+  return [beforeStart && beforeStartText(beforeStart), reverseCharge && reverseChargeText(reverseCharge)].filter(Boolean).join(" ");
 }
 
 /**
@@ -352,7 +415,7 @@ export async function fillVat({ bundle, source, fileName, fileSha256, bookId, ni
     );
     throw Object.assign(refusal(text), { nilPeriod: period });
   }
-  const beforeStart = await beforeStartText(bundle, source, derived);
+  const beforeStart = await entriesBeforeStart(bundle, source, derived);
   const keptBookId = await keepReadBook(bundle, source, bookId);
   // The period can change while the book is read: these figures are then another period's, and the card fills again.
   if (page.fieldValue("periodEnd") !== periodEnd || page.fieldValue("periodStart") !== periodStart) throw page.refusal("");
@@ -366,13 +429,16 @@ export async function fillVat({ bundle, source, fileName, fileSha256, bookId, ni
   });
   const product = source.book.entityInformation?.["diya-gl:product"];
   return {
-    message: [filledMessage(fileName, derived.periodStart, derived.periodEnd), beforeStart, reverseChargeText(derived)]
-      .filter(Boolean)
-      .join(" "),
+    message: filledMessage(fileName, derived.periodStart, derived.periodEnd),
     fillSource,
     product,
     vatNumber: SPREADSHEET_SOURCE_KINDS.has(source.kind) ? undefined : bookNumber,
-    notes: { ...notesOf(whole), numberIsFor: isSpreadsheet || bookNumber ? undefined : businessNameOf(source.book) || fileName },
+    notes: {
+      ...notesOf(whole),
+      beforeStart,
+      reverseCharge: reverseChargeOf(derived, product, whole.said.otherFileName ? answers.other : undefined),
+      numberIsFor: isSpreadsheet || bookNumber ? undefined : businessNameOf(source.book) || fileName,
+    },
   };
 }
 
@@ -388,19 +454,20 @@ export async function otherFileAnswer({ bundle, source, fileName, fileSha256 }, 
   if (source.flatRate) throw page.refusal(bundle.flatRateRefusal(source.flatRate, period.periodEnd));
   try {
     const derived = await bundle.deriveVatReturn(source.book, source.lines, period);
-    return { fileName, fileSha256, derived: returnOfDerived(derived, vatNumberOf(source.book)) };
+    const { reverseChargeUnsaid } = derived;
+    return { fileName, fileSha256, derived: returnOfDerived(derived, vatNumberOf(source.book)), reverseChargeUnsaid };
   } catch (error) {
     throw page.refusal(`${page.withoutFinalStop(refusalText(error.message))}.`);
   }
 }
 
-// The return that the DIYA-GL book of a link gives for the link's period, or null when the book gives none for it. Figures at
+// What the engine answers of the DIYA-GL book of a link for the link's period, or null when the book gives none for it. Figures at
 // the standard rates are wrong for a book on the VAT Flat Rate Scheme, so a book that leaves the scheme or its percentage out refuses the link.
 async function returnOfCarriedBook(bundle, document, { periodStart, periodEnd }, page) {
   try {
     const bytes = new TextEncoder().encode(JSON.stringify(document));
     const { book, lines } = await bundle.readBookSource(bytes, "book.json");
-    return returnOfDerived(await bundle.deriveVatReturn(book, lines, { periodStart, periodEnd }), vatNumberOf(book));
+    return { derived: await bundle.deriveVatReturn(book, lines, { periodStart, periodEnd }), book };
   } catch (error) {
     if ([FLAT_RATE_WITHOUT_PERCENTAGE, FLAT_RATE_UNSAID].some((refusal) => refusal.test(error.message))) {
       throw page.refusal(`${refusalText(error.message)}. ${siteText("widget.books-nothing-filled", "Nothing filled.")}`);
@@ -432,9 +499,11 @@ export async function applyVatHandoff(handoff, page, answers) {
   const fileName = fileNameOfHandoff(handoff);
   const sourceName = fileName ?? siteText("vat-submit.assistant-link-source", "your assistant's link");
   let linkCheck;
+  let carried = null;
   if (book) {
     const bundle = await page.loadBundle();
-    const worked = await returnOfCarriedBook(bundle, book, handoff.period, page);
+    carried = await returnOfCarriedBook(bundle, book, handoff.period, page);
+    const worked = carried && returnOfDerived(carried.derived, vatNumberOf(carried.book));
     if (holdsAnotherFile(notCovered)) {
       // The book lacks the other file's lines, so the link's figures stand, and the book says only what is unclear in itself.
       if (worked && sideUnclearCount === 0) sent = { ...sent, sideUnclear: worked.sideUnclear, sideUnclearCount: worked.sideUnclearCount };
@@ -457,7 +526,14 @@ export async function applyVatHandoff(handoff, page, answers) {
   const keptBookId = book && product ? await keep({ bookId: bookId ?? newBookId(), product, book, source: "handoff" }) : bookId;
   page.boxes.forEach((id) => page.setField(id, page.figureText(figures[id])));
   const vatNumber = vatNumberOf(book?.book);
-  const notes = { ...notesOf(whole), numberIsFor: vatNumber ? undefined : businessNameOf(book?.book) || sourceName };
+  // The figures of another file can come with the link, and what that file says of a reverse charge does not.
+  const fileInLink = holdsAnotherFile(notCovered) ? {} : undefined;
+  const other = whole.said.otherFileName ? answers.other : fileInLink;
+  const notes = {
+    ...notesOf(whole),
+    reverseCharge: carried ? reverseChargeOf(carried.derived, carried.book.entityInformation?.["diya-gl:product"], other) : undefined,
+    numberIsFor: vatNumber ? undefined : businessNameOf(book?.book) || sourceName,
+  };
   fillVatNumber(vatNumber, page);
   const fillSource = withoutEmptyFields({
     route: handoff.route,
