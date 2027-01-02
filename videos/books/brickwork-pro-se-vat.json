@@ -12,7 +12,7 @@
       "defaultCurrency": "GBP",
       "entriesComment": "Subset: se-vat — extracted from BrickWork Pro Ltd master data",
       "diya-gl:formatVersion": "diya-gl/5",
-      "diya-gl:engineVersion": "1.2.132+49dbc21",
+      "diya-gl:engineVersion": "1.2.132+eba449d",
       "diya-gl:taxDataHash": "53f8c49acb4b",
       "diya-gl:templateHash": "5f4b898b4e7d",
       "diya-gl:templateScorecard": "8276 passed, 0 warnings, 0 failed",
