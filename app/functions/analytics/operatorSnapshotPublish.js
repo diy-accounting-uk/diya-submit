@@ -1716,7 +1716,7 @@ export async function countDiyaGlBooks(s3Client, Bucket) {
 }
 
 /**
- * The paying subscribers of the latest month with a charge, each row an acquisition channel and bundle
+ * The paying subscribers of the latest month, each row an acquisition channel and bundle
  * with its active subscribers, monthly recurring revenue, annualised recurring revenue and the
  * month's cash, and the four figures added over every row. A subscriber with no recorded channel
  * reads "unknown". The totals add the rows, so a customer paying for two bundles counts once in
@@ -1733,7 +1733,7 @@ export async function buildPaidSubscribers({ workGroup, database }) {
       `SELECT cast(month AS varchar) AS month, source, bundle_id, cast(active_subscribers AS double) AS subscribers,\n` +
       `       cast(mrr_gbp AS double) AS mrr_gbp, cast(arr_gbp AS double) AS arr_gbp, cast(cash_gbp AS double) AS cash_gbp\n` +
       `FROM   v_paid_subscribers_by_channel\n` +
-      `WHERE  month = (SELECT max(month) FROM v_paid_subscribers_by_channel WHERE cash_gbp > 0)\nORDER  BY mrr_gbp DESC, source, bundle_id`,
+      `WHERE  month = (SELECT max(month) FROM v_paid_subscribers_by_channel)\nORDER  BY mrr_gbp DESC, source, bundle_id`,
   });
   const entries = rows.map((row) => ({
     source: row.source,

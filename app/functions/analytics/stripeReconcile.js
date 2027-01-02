@@ -132,6 +132,7 @@ export function sanitizeBalanceTransaction(tx) {
     available_on: tx.available_on,
     source_id: resolveId(tx.source),
     description: tx.description ?? null,
+    charge_id: resolveId(tx.source?.charge),
   };
 }
 
@@ -225,6 +226,7 @@ export function sanitizeSubscription(subscription) {
     actor: subscription.metadata?.actor ?? null,
     price_interval: item?.price?.recurring?.interval ?? null,
     ended_at: subscription.ended_at ?? null,
+    livemode: subscription.livemode ?? null,
   };
 }
 
@@ -262,20 +264,37 @@ async function putEntityObject(s3Client, bucket, entity, dateStr, records) {
 /**
  * Reconcile Stripe activity into the lake: yesterday and today so far, or one explicit day.
  *
+ * `balanceTransactionsOf` writes the balance transactions of past days again and nothing else. Stripe
+ * never changes one, so that is safe for any day. A whole past day is not: its subscriptions are
+ * today's state, and its charges take the bundle that their subscription has today.
+ *
  * @param {{date?: string}} [event] - an explicit `date` ("YYYY-MM-DD") replaces the default pair
  *   of days, which is what a backfill invoke passes.
+ * @param {string[]} [event.balanceTransactionsOf] - "YYYY-MM-DD" days
  * @returns {Promise<{days: Array<{date: string, keys: object, counts: object}>}>}
  */
 export async function handler(event = {}) {
+  const { date, balanceTransactionsOf } = event;
+  if (date && balanceTransactionsOf) throw new Error("Pass either date or balanceTransactionsOf, not both");
+
   await initializeSalt();
 
-  const days = event.date ? [event.date] : recentPullDays();
+  const days = date ? [date] : recentPullDays();
   const isProd = process.env.ENVIRONMENT_NAME === "prod";
   const stripe = await getStripeClient({ test: !isProd });
 
   const bucket = process.env.ANALYTICS_LAKE_BUCKET_NAME;
   if (!bucket) {
     throw new Error("ANALYTICS_LAKE_BUCKET_NAME environment variable is required");
+  }
+
+  if (balanceTransactionsOf) {
+    const results = [];
+    for (const targetDate of balanceTransactionsOf) {
+      const { key, count } = await writeBalanceTransactions(stripe, bucket, targetDate);
+      results.push({ date: targetDate, keys: { balance_transactions: key }, counts: { balance_transactions: count } });
+    }
+    return { days: results };
   }
 
   // Neither list depends on the day, so one read serves every day of the run.
@@ -306,15 +325,21 @@ async function readDayIndependentLists(stripe) {
   return { rawSubscriptions, paymentLinkIdToBundleId };
 }
 
-async function reconcileDay(stripe, bucket, targetDate, rawSubscriptions, paymentLinkIdToBundleId) {
+async function writeBalanceTransactions(stripe, bucket, targetDate) {
   const { gte, lt } = computeDateWindow(targetDate);
-
   const balanceTransactions = (
     await listAllPages((params) => stripe.balanceTransactions.list(params), {
       created: { gte, lt },
       expand: ["data.source"],
     })
   ).map(sanitizeBalanceTransaction);
+  const key = await putEntityObject(getS3Client(), bucket, "balance_transactions", targetDate, balanceTransactions);
+  return { key, count: balanceTransactions.length };
+}
+
+async function reconcileDay(stripe, bucket, targetDate, rawSubscriptions, paymentLinkIdToBundleId) {
+  const { gte, lt } = computeDateWindow(targetDate);
+  const balanceTransactions = await writeBalanceTransactions(stripe, bucket, targetDate);
 
   // Fetched before charges so a subscription charge's bundle_id can resolve against it below.
   const subscriptions = rawSubscriptions.map(sanitizeSubscription);
@@ -351,13 +376,13 @@ async function reconcileDay(stripe, bucket, targetDate, rawSubscriptions, paymen
 
   const s3Client = getS3Client();
   const keys = {
-    balance_transactions: await putEntityObject(s3Client, bucket, "balance_transactions", targetDate, balanceTransactions),
+    balance_transactions: balanceTransactions.key,
     charges: await putEntityObject(s3Client, bucket, "charges", targetDate, charges),
     subscriptions: await putEntityObject(s3Client, bucket, "subscriptions", targetDate, subscriptions),
   };
 
   const counts = {
-    balance_transactions: balanceTransactions.length,
+    balance_transactions: balanceTransactions.count,
     charges: charges.length,
     subscriptions: subscriptions.length,
   };

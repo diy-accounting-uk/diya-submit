@@ -98,11 +98,6 @@ const TRANSFER_DESCRIPTION_BY_EVENT_CODE = new Map([
   ["T0403", "General withdrawal"],
 ]);
 
-// A hold placement reserves balance without moving it. This account's own
-// usage carries two event codes for one: T1501 (pending when placed) and
-// T2101 (already settled when placed, against a bank-deposit top-up -- see
-// the module comment). Both synthesise a description isHoldCandidate reads
-// as a hold; neither is ever a sale or purchase of its own.
 // A payment refund (T1107) and a payment reversal (T1106) hand money back against an earlier
 // receipt, named by the refund's own paypal_reference_id.
 export const REFUND_EVENT_CODES = new Set(["T1106", "T1107"]);
@@ -110,14 +105,45 @@ export const REFUND_EVENT_CODES = new Set(["T1106", "T1107"]);
 const CURRENCY_CONVERSION_EVENT_CODE = "T0200";
 const HOME_CURRENCY = "GBP";
 
-const HOLD_EVENT_CODES = new Set(["T1501", "T2101"]);
+// PayPal's own codes for a hold, a reserve or a review that keeps money back in the balance, and below
+// them its codes for the release of each. Neither moves money, so neither is a sale or a purchase, and
+// both sets are whole: a hold left out would post as a purchase when its release does not post.
+// T1501 (pending when placed) and T2101 (already settled when placed, against a bank-deposit top-up)
+// are the holds of this account's own usage.
+const HOLD_EVENT_CODES = new Set([
+  "T1110", // hold for a dispute investigation
+  "T1500", // general account hold
+  "T1501", // open authorization
+  "T1502", // ACH deposit
+  "T1503", // hold on available balance
+  "T2101", // general hold
+  "T2103", // reserve
+  "T2105", // payment review
+  "T2107", // payment hold
+  "T2111", // external hold
+  "T2114", // tax hold
+  "T2120", // merchant identity check
+  "T2122", // fees during that check
+  "T2124", // Duty Clear fee
+]);
 
-// T1105 releases a T1501/T2101 hold. The code alone says so: the hold can be
-// of an earlier day, so it is often not among the records read with its
-// release. Synthesised as an unambiguous "Reversal of ..." release label so
-// isReleaseCandidate accepts it the same way it accepts the statement PDF's
-// own unambiguous rows.
-const RELEASE_EVENT_CODES = new Set(["T1105"]);
+// The code alone makes a release: its hold can be of an earlier day, so it is
+// often not among the records read with it. Synthesised as an unambiguous
+// "Reversal of ..." release label so isReleaseCandidate accepts it the same way
+// it accepts the statement PDF's own unambiguous rows.
+const RELEASE_EVENT_CODES = new Set([
+  "T1105", // general account hold
+  "T1111", // hold for a dispute
+  "T2102", // general hold
+  "T2104", // reserve
+  "T2106", // payment review
+  "T2108", // payment hold
+  "T2112", // external hold
+  "T2115", // tax hold
+  "T2121", // merchant identity check
+  "T2123", // fees during that check
+  "T2125", // Duty Clear fee
+]);
 
 // "Other" (T9900): ambiguous by its own free-text label -- see the module
 // comment on why this route resolves it via paypal_reference_id rather than

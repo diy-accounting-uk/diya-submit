@@ -740,7 +740,7 @@ describe("operatorSnapshotPublish", () => {
           }
         });
 
-      test("reads the latest month with a charge by channel and bundle and adds the totals", async () => {
+      test("reads the latest month by channel and bundle and adds the totals", async () => {
         answerWith([
           ["2026-10-01", "google-ads", "resident-vat", "3", "27", "324", "108"],
           ["2026-10-01", "unknown", "resident-pro", "1", "19", "228", "0"],
@@ -751,7 +751,7 @@ describe("operatorSnapshotPublish", () => {
         const sql = mockAthenaSend.mock.calls.find(([command]) => command.constructor.name === "StartQueryExecutionCommand")[0].input
           .QueryString;
         expect(sql).toContain("FROM   v_paid_subscribers_by_channel");
-        expect(sql).toContain("SELECT max(month) FROM v_paid_subscribers_by_channel WHERE cash_gbp > 0");
+        expect(sql).toContain("SELECT max(month) FROM v_paid_subscribers_by_channel)");
         expect(result.month).toBe("2026-10-01");
         expect(result.rows[0]).toEqual({
           source: "google-ads",

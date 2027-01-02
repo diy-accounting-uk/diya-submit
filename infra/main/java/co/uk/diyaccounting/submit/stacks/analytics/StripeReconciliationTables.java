@@ -168,7 +168,8 @@ public class StripeReconciliationTables {
                 "created", "bigint",
                 "available_on", "bigint",
                 "source_id", "string",
-                "description", "string");
+                "description", "string",
+                "charge_id", "string");
     }
 
     private static List<CfnTable.ColumnProperty> buildChargeColumns() {
@@ -203,6 +204,7 @@ public class StripeReconciliationTables {
                 "bundle_id", "string",
                 "actor", "string",
                 "price_interval", "string",
-                "ended_at", "bigint");
+                "ended_at", "bigint",
+                "livemode", "boolean");
     }
 }

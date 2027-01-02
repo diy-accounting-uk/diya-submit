@@ -4,25 +4,30 @@
 -- Paying subscribers each month by acquisition source and bundle: active base, MRR, ARR and the cash
 -- that came in.
 --
--- A live, paid charge for a subscription bundle covers the months it pays for: the month of a monthly
--- charge, or twelve months from the month of a yearly one. Its customer is a paying subscriber in each
--- of them. A full refund ends the cover with the month before it. The end of the subscription does the
--- same, except that the month of the charge itself stays. A month after the present one has no row.
--- MRR is each charge net of refunds divided by the months it covers; ARR is twelve times MRR. cash_gbp
--- is what the month's own charges brought in, net of refunds made up to the end of the month.
+-- active_subscribers, mrr_gbp and arr_gbp come from the subscriptions alone. A live subscription counts
+-- once in each month from its start to its end, under the bundle and the price of the plan that runs on
+-- the month's last day, or on its own last day when it ends in the month. A yearly price counts a
+-- twelfth. A subscription that ends in a month in which the same account runs another to the month's end
+-- gives way to that one. ARR is twelve times MRR.
 --
--- A charge names its customer and bundle, which stripe_subscriptions joins to a subscription. Its
--- billing interval is the one in the first daily snapshot from the day of the charge that has one, so
--- a later change from monthly to yearly leaves an earlier charge as it was. A charge whose interval no
--- snapshot gives counts as a subscriber in its own month alone, and mrr_gbp and arr_gbp of its row are
--- NULL, because they are not known. A subscription that changes its bundle counts once a month, under the
--- bundle of its latest charge.
+-- The plan of a day is the latest daily row of the subscription up to that day. A month before its first
+-- row takes that first row. A row of before price_interval says its interval by the length of its period.
 --
--- The subscription's id is the dynamo_subscriptions subscription_id, which carries the hashed_sub that
--- dynamo_bundles keys its acquisition columns on. dynamo_bundles holds one change record per write, and
--- the bundle that carried the acquisition (a day pass) is not the paid bundle, so acquisition joins on
--- hashed_sub alone: the earliest record naming a source (utm_source, gclid, msclkid or ref) wins, and a
--- landing-time-only record names none. Accounts with no sourced record report source 'unknown'.
+-- An unpaid renewal counts while Stripe tries the payment again (past_due), because the customer keeps
+-- the bundle then. It counts no more when Stripe stops trying (unpaid). A refund without an end of the
+-- subscription changes cash_gbp alone, because the bundle stays and the next renewal is the whole price.
+-- The price is the plan's own: a coupon or a discount would lower cash_gbp and not mrr_gbp.
+--
+-- cash_gbp is the month's charges less the month's refunds and disputes: money that goes back belongs to
+-- the month it goes, under the bundle of its charge, and money that a won dispute or a failed refund
+-- returns to the month it returns, as in v_revenue_daily. A month can be below zero. Each comes from its
+-- balance transaction, whose charge_id names the charge. The charge-refunded event stands for a full
+-- refund whose balance transaction names no charge, and for no other.
+--
+-- The source is the account's: dynamo_subscriptions gives a subscription its hashed_sub, which
+-- dynamo_bundles keys its acquisition columns on. The earliest bundle record naming a source
+-- (utm_source, gclid, msclkid or ref) wins; a landing-time-only record names none. Accounts with no
+-- sourced record report source 'unknown'.
 CREATE OR REPLACE VIEW v_paid_subscribers_by_channel AS
 WITH acquisition AS (
   SELECT hashed_sub,
@@ -33,83 +38,76 @@ WITH acquisition AS (
   FROM   aliased_dynamo_bundles
   WHERE  acq_utm_source IS NOT NULL OR acq_gclid IS NOT NULL OR acq_msclkid IS NOT NULL OR acq_ref IS NOT NULL
   GROUP  BY hashed_sub),
-subscription_owner AS (
-  SELECT subscription_id, arbitrary(hashed_sub) AS hashed_sub
-  FROM   aliased_dynamo_subscriptions
-  WHERE  hashed_sub IS NOT NULL
-  GROUP  BY subscription_id),
 customer_account AS (
-  SELECT s.customer,
-         s.bundle_id,
-         arbitrary(o.hashed_sub) AS hashed_sub
+  SELECT s.customer, arbitrary(o.hashed_sub) AS hashed_sub
   FROM   aliased_stripe_subscriptions s
-  JOIN   subscription_owner o ON o.subscription_id = s.id
-  GROUP  BY s.customer, s.bundle_id),
-full_refunds AS (
-  SELECT json_extract_scalar(detail_json, '$.chargeId') AS charge_id,
-         min(date(date_trunc('month', event_ts))) AS refund_month
+  JOIN   aliased_dynamo_subscriptions o ON o.subscription_id = s.id
+  WHERE  o.hashed_sub IS NOT NULL
+  GROUP  BY s.customer),
+subscriptions AS (
+  SELECT s.id,
+         s.customer,
+         coalesce(arbitrary(a.hashed_sub), s.customer) AS account,
+         date(from_unixtime(min(s.created))) AS first_day,
+         date(from_unixtime(max(s.ended_at))) AS end_day
+  FROM   aliased_stripe_subscriptions s
+  LEFT JOIN customer_account a ON a.customer = s.customer
+  GROUP  BY s.id, s.customer
+  HAVING bool_or(s.livemode)),
+subscription_months AS (
+  SELECT s.*, m.month, least(last_day_of_month(m.month), coalesce(s.end_day, current_date), current_date) AS last_day
+  FROM   subscriptions s
+  CROSS JOIN UNNEST(sequence(date_trunc('month', s.first_day),
+                             least(coalesce(s.end_day, current_date), current_date), INTERVAL '1' MONTH)) AS m(month)),
+plans AS (
+  SELECT m.month, m.customer, m.account,
+         coalesce(date_trunc('month', m.end_day) = m.month, false) AS ends_here,
+         coalesce(max_by(p.plan, p.dt) FILTER (WHERE p.dt <= m.last_day), min_by(p.plan, p.dt)) AS plan
+  FROM   subscription_months m
+  JOIN   (SELECT id, dt,
+                 cast(ROW(bundle_id, status, unit_amount,
+                          CASE WHEN price_interval = 'year' THEN 12
+                               WHEN price_interval = 'month' THEN 1
+                               WHEN price_interval IS NULL AND current_period_end - current_period_start > 32 * 86400 THEN 12
+                               WHEN price_interval IS NULL AND current_period_end > current_period_start THEN 1 END)
+                      AS ROW(bundle_id varchar, status varchar, price_minor bigint, months integer)) AS plan
+          FROM   aliased_stripe_subscriptions) p ON p.id = m.id
+  GROUP  BY m.id, m.month, m.customer, m.account, m.end_day),
+running_plans AS (
+  SELECT *, bool_or(NOT ends_here) OVER (PARTITION BY account, month) AS account_runs_on
+  FROM   plans
+  WHERE  plan.status IN ('active', 'trialing', 'past_due') OR (plan.status = 'canceled' AND ends_here)),
+paid_charges AS (
+  SELECT id, customer, bundle_id, amount, date(date_trunc('month', from_unixtime(created))) AS month
+  FROM   aliased_stripe_charges
+  WHERE  livemode = true AND paid = true),
+returned AS (
+  SELECT charge_id, date(date_trunc('month', from_unixtime(created))) AS month, sum(amount) AS amount
+  FROM   stripe_balance_transactions
+  WHERE  charge_id IS NOT NULL
+    AND  (type IN ('refund', 'payment_refund', 'refund_failure') OR (type = 'adjustment' AND regexp_like(source_id, '^d[pu]_')))
+  GROUP  BY 1, 2),
+named_refunds AS (
+  SELECT charge_id FROM stripe_balance_transactions WHERE charge_id IS NOT NULL AND type IN ('refund', 'payment_refund')),
+full_refund_events AS (
+  SELECT json_extract_scalar(detail_json, '$.chargeId') AS charge_id, min(date(date_trunc('month', event_ts))) AS month
   FROM   activity_events_all
   WHERE  event = 'charge-refunded' AND json_extract_scalar(detail_json, '$.fullyRefunded') = 'true'
   GROUP  BY 1),
-paid_charges AS (
-  SELECT c.id,
-         c.customer,
-         c.bundle_id,
-         c.created,
-         date(date_trunc('month', from_unixtime(c.created))) AS paid_month,
-         c.amount - CASE WHEN c.refunded THEN 0 ELSE c.amount_refunded END AS net_minor,
-         r.refund_month
-  FROM   aliased_stripe_charges c
-  LEFT JOIN full_refunds r ON r.charge_id = c.id
-  WHERE  c.livemode = true
-    AND  c.paid = true
-    AND  (c.refunded = false OR r.refund_month IS NOT NULL)
-    AND  c.bundle_id IN ('resident-vat', 'resident-ltd', 'resident-pro', 'resident-tax-agent')),
-charge_subscription AS (
-  SELECT c.id AS charge_id,
-         date(from_unixtime(c.created)) AS paid_day,
-         max_by(s.id, s.created) AS subscription_id
-  FROM   paid_charges c
-  JOIN   aliased_stripe_subscriptions s
-         ON s.customer = c.customer AND s.bundle_id = c.bundle_id AND s.created <= c.created + 3600
-  GROUP  BY 1, 2),
-charge_interval AS (
-  SELECT cs.charge_id, min_by(s.price_interval, s.dt) AS price_interval
-  FROM   charge_subscription cs
-  JOIN   aliased_stripe_subscriptions s ON s.id = cs.subscription_id AND s.dt >= cs.paid_day
-  WHERE  s.price_interval IS NOT NULL
-  GROUP  BY cs.charge_id),
-subscription_end AS (
-  SELECT id, date(date_trunc('month', from_unixtime(max_by(ended_at, dt)))) AS end_month
-  FROM   aliased_stripe_subscriptions
-  GROUP  BY id),
-charge_cover AS (
-  SELECT c.*,
-         coalesce(cs.subscription_id, c.id) AS cover_id,
-         e.end_month,
-         CASE i.price_interval WHEN 'month' THEN 1 WHEN 'year' THEN 12 END AS months_covered
-  FROM   paid_charges c
-  LEFT JOIN charge_subscription cs ON cs.charge_id = c.id
-  LEFT JOIN charge_interval i ON i.charge_id = c.id
-  LEFT JOIN subscription_end e ON e.id = cs.subscription_id),
-covered_months AS (
-  SELECT date_add('month', n, c.paid_month) AS month,
-         c.customer,
-         max_by(c.bundle_id, c.created) OVER (PARTITION BY c.cover_id, date_add('month', n, c.paid_month)) AS bundle_id,
-         c.months_covered IS NULL AS interval_unknown,
-         c.net_minor / cast(c.months_covered AS double) AS monthly_minor
-  FROM   charge_cover c
-  CROSS JOIN UNNEST(sequence(0, coalesce(c.months_covered, 1) - 1)) AS t(n)
-  WHERE  date_add('month', n, c.paid_month) <= current_date
-    AND  (c.refund_month IS NULL OR date_add('month', n, c.paid_month) < c.refund_month)
-    AND  (n = 0 OR c.end_month IS NULL OR date_add('month', n, c.paid_month) < c.end_month)),
-month_figures AS (
-  SELECT month, customer, bundle_id, customer AS subscriber, interval_unknown, monthly_minor, cast(0 AS bigint) AS cash_minor
-  FROM   covered_months
+figures AS (
+  SELECT month, customer, plan.bundle_id AS bundle_id, customer AS subscriber, plan.months IS NULL AS interval_unknown,
+         plan.price_minor / cast(plan.months AS double) AS monthly_minor, cast(0 AS bigint) AS cash_minor
+  FROM   running_plans
+  WHERE  NOT (ends_here AND account_runs_on)
   UNION ALL
-  SELECT paid_month, customer, bundle_id, NULL, false, 0e0, net_minor
-  FROM   paid_charges
-  WHERE  refund_month IS NULL OR refund_month > paid_month)
+  SELECT month, customer, bundle_id, NULL, false, 0e0, amount FROM paid_charges
+  UNION ALL
+  SELECT r.month, c.customer, c.bundle_id, NULL, false, 0e0, r.amount
+  FROM   returned r JOIN paid_charges c ON c.id = r.charge_id
+  UNION ALL
+  SELECT e.month, c.customer, c.bundle_id, NULL, false, 0e0, -c.amount
+  FROM   full_refund_events e JOIN paid_charges c ON c.id = e.charge_id
+  WHERE  c.id NOT IN (SELECT charge_id FROM named_refunds))
 SELECT f.month,
        coalesce(a.utm_source,
                 CASE WHEN a.gclid IS NOT NULL THEN 'google-ads'
@@ -118,10 +116,12 @@ SELECT f.month,
                 'unknown') AS source,
        f.bundle_id,
        count(DISTINCT f.subscriber) AS active_subscribers,
-       CASE WHEN NOT bool_or(f.interval_unknown) THEN round(sum(f.monthly_minor) / 100, 2) END AS mrr_gbp,
-       CASE WHEN NOT bool_or(f.interval_unknown) THEN round(sum(f.monthly_minor) * 12 / 100, 2) END AS arr_gbp,
+       if(NOT bool_or(f.interval_unknown), round(sum(f.monthly_minor) / 100, 2)) AS mrr_gbp,
+       if(NOT bool_or(f.interval_unknown), round(sum(f.monthly_minor) * 12 / 100, 2)) AS arr_gbp,
        round(sum(f.cash_minor) / 1e2, 2) AS cash_gbp
-FROM   month_figures f
-LEFT JOIN customer_account ca ON ca.customer = f.customer AND ca.bundle_id = f.bundle_id
+FROM   figures f
+LEFT JOIN customer_account ca ON ca.customer = f.customer
 LEFT JOIN acquisition a ON a.hashed_sub = ca.hashed_sub
+WHERE  f.bundle_id IN ('resident-vat', 'resident-ltd', 'resident-se', 'resident-pro', 'resident-tax-agent')
 GROUP  BY 1, 2, 3
+HAVING count(DISTINCT f.subscriber) > 0 OR sum(f.cash_minor) <> 0

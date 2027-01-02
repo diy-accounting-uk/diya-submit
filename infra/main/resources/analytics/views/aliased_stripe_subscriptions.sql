@@ -16,6 +16,7 @@ SELECT t.id,
        t.unit_amount,
        t.price_interval,
        t.ended_at,
+       t.livemode,
        t.bundle_id,
        t.actor,
        t.dt

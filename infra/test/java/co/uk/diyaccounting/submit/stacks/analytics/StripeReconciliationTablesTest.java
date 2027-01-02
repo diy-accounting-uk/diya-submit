@@ -112,7 +112,8 @@ class StripeReconciliationTablesTest {
                                                 List.of(
                                                         Map.of("Name", "amount", "Type", "bigint"),
                                                         Map.of("Name", "net", "Type", "bigint"),
-                                                        Map.of("Name", "fee", "Type", "bigint"))))))))));
+                                                        Map.of("Name", "fee", "Type", "bigint"),
+                                                        Map.of("Name", "charge_id", "Type", "string"))))))))));
     }
 
     @Test
@@ -174,7 +175,7 @@ class StripeReconciliationTablesTest {
     }
 
     @Test
-    void subscriptionsCarryTheBillingIntervalAndTheEnd() {
+    void subscriptionsCarryTheBillingIntervalTheEndAndTheMode() {
         Template template = synthTemplate();
 
         template.hasResourceProperties(
@@ -190,6 +191,7 @@ class StripeReconciliationTablesTest {
                                         Match.arrayWith(
                                                 List.of(
                                                         Map.of("Name", "price_interval", "Type", "string"),
-                                                        Map.of("Name", "ended_at", "Type", "bigint"))))))))));
+                                                        Map.of("Name", "ended_at", "Type", "bigint"),
+                                                        Map.of("Name", "livemode", "Type", "boolean"))))))))));
     }
 }

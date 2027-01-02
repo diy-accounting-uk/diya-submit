@@ -1388,7 +1388,7 @@ function renderPaidSubscribers(paidSubscribers) {
   heading.textContent =
     "Paying subscribers by channel and bundle" + (paidSubscribers && paidSubscribers.month ? ", " + paidSubscribers.month.slice(0, 7) : "");
   heading.title =
-    "Customers whose subscription is paid for in the latest month, by the channel that first brought the account (from the click id or utm source) and by bundle. A yearly payment counts in each of its twelve months, with a twelfth of the payment in the monthly recurring revenue. Cash is what the month's own charges brought in, net of refunds.";
+    "Customers whose subscription runs in the latest month, by the channel that first brought the account (from the click id or utm source) and by bundle. Monthly recurring revenue is the price of each plan, a twelfth of it for a yearly one. Cash is the month's charges less the refunds and disputes of the month.";
   wrapper.appendChild(heading);
   if (!paidSubscribers || paidSubscribers.rows.length === 0) {
     const empty = document.createElement("p");
@@ -1400,7 +1400,7 @@ function renderPaidSubscribers(paidSubscribers) {
   const table = document.createElement("table");
   table.className = "observations data-table paid-subscribers-table";
   table.innerHTML =
-    '<thead><tr><th>Channel</th><th>Bundle</th><th title="Customers whose subscription is paid for in the month">Subscribers</th><th title="Monthly charges, and a twelfth of each yearly one, net of refunds">MRR</th><th title="Twelve times the monthly recurring revenue">ARR</th><th title="The month\'s own charges, net of refunds">Cash</th></tr></thead>';
+    '<thead><tr><th>Channel</th><th>Bundle</th><th title="Customers whose subscription runs in the month">Subscribers</th><th title="The price of each plan, a twelfth of it for a yearly one">MRR</th><th title="Twelve times the monthly recurring revenue">ARR</th><th title="The month\'s charges less the refunds and disputes of the month">Cash</th></tr></thead>';
   const tbody = document.createElement("tbody");
   const addRow = (className, cells) => {
     const row = document.createElement("tr");

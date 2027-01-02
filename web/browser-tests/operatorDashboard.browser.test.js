@@ -901,7 +901,7 @@ test.describe("Operator Dashboard", () => {
 
     const section = page.locator('.objective[data-objective-id="conversion-to-paid"]');
     await expect(section.locator(".paid-subscribers h3")).toHaveText("Paying subscribers by channel and bundle, 2026-10");
-    await expect(section.locator(".paid-subscribers h3")).toHaveAttribute("title", /A yearly payment counts in each of its twelve months/);
+    await expect(section.locator(".paid-subscribers h3")).toHaveAttribute("title", /a twelfth of it for a yearly one/);
     const rows = section.locator("tr.paid-subscribers-row");
     await expect(rows).toHaveCount(2);
     await expect(rows.nth(0).locator("td")).toHaveText(["google-ads", "resident-vat", "3", "£27.00", "£324.00", "£108.00"]);

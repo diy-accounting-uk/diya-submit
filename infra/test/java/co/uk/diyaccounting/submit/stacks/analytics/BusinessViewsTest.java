@@ -191,16 +191,31 @@ class BusinessViewsTest {
     }
 
     @Test
-    void paidSubscribersViewSpreadsAYearlyChargeOverItsTwelveMonthsAndNamesTheCashApart() {
+    void paidSubscribersViewTakesRecurringFiguresFromTheSubscriptionsAndNamesTheCashApart() {
         Template template = synthBusinessViews();
 
         var sql = sqlForView(template, "v_paid_subscribers_by_channel").replaceAll("--[^\\n]*", "");
-        assertTrue(sql.contains("WHEN 'month' THEN 1 WHEN 'year' THEN 12 END AS months_covered"), sql);
-        assertTrue(sql.contains("c.net_minor / cast(c.months_covered AS double)"), sql);
+        assertTrue(sql.contains("plan.price_minor / cast(plan.months AS double) AS monthly_minor"), sql);
+        assertTrue(sql.contains("plan.status IN ('active', 'trialing', 'past_due')"), sql);
+        assertTrue(sql.contains("'resident-se'"), sql);
         assertTrue(sql.contains("AS cash_gbp"), sql);
 
         var subscriptions = sqlForView(template, "aliased_stripe_subscriptions");
-        assertTrue(subscriptions.contains("t.price_interval") && subscriptions.contains("t.ended_at"), subscriptions);
+        for (var column : List.of("t.price_interval", "t.ended_at", "t.livemode")) {
+            assertTrue(subscriptions.contains(column), subscriptions);
+        }
+    }
+
+    @Test
+    void incomeViewsTakeARefundOrADisputeFromItsOwnBalanceTransactionAndNotFromTheCharge() {
+        Template template = synthBusinessViews();
+
+        for (var view : List.of("v_revenue_daily", "v_paid_subscribers_by_channel")) {
+            var sql = sqlForView(template, view).replaceAll("--[^\\n]*", "");
+            assertTrue(sql.contains("IN ('refund', 'payment_refund', 'refund_failure')"), sql);
+            assertTrue(sql.contains("source_id, '^d[pu]_')"), sql);
+            assertTrue(!sql.contains("amount_refunded"), sql);
+        }
     }
 
     @Test

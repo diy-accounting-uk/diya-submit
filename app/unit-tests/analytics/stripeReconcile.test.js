@@ -164,7 +164,17 @@ describe("stripeReconcile", () => {
         available_on: 1700100000,
         source_id: "ch_1",
         description: "Resident Pro",
+        charge_id: null,
       });
+    });
+
+    test.each([
+      ["refund", -600, "ch_1"],
+      ["refund_failure", 600, { id: "ch_1", object: "charge" }],
+      ["adjustment", -600, "ch_1"],
+    ])("a %s names the charge that it is about", (type, amount, charge) => {
+      const row = sanitizeBalanceTransaction({ id: "txn_2", type, amount, source: { id: "re_1", object: "refund", charge } });
+      expect(row).toMatchObject({ amount, source_id: "re_1", charge_id: "ch_1" });
     });
 
     test("reads a plain string source id when not expanded", () => {
@@ -338,9 +348,10 @@ describe("stripeReconcile", () => {
         customer: null,
         canceled_at: 1700000000,
         ended_at: 1702592000,
+        livemode: true,
         items: { data: [{ price: { id: "price_123", recurring: { interval } } }] },
       });
-      expect(row).toMatchObject({ price_interval: interval, canceled_at: 1700000000, ended_at: 1702592000 });
+      expect(row).toMatchObject({ price_interval: interval, canceled_at: 1700000000, ended_at: 1702592000, livemode: true });
     });
 
     test("a subscription that runs has no end", () => {
@@ -446,6 +457,23 @@ describe("stripeReconcile", () => {
         "curated/stripe/stripe_charges/dt=2026-08-20/charges.json.gz",
         "curated/stripe/stripe_subscriptions/dt=2026-08-20/subscriptions.json.gz",
       ]);
+    });
+
+    test("balanceTransactionsOf writes the balance transactions of those days and nothing else", async () => {
+      const result = await handler({ balanceTransactionsOf: ["2026-08-03", "2026-08-09"] });
+
+      expect(mockS3Send.mock.calls.map((call) => call[0].input.Key)).toEqual([
+        "curated/stripe/stripe_balance_transactions/dt=2026-08-03/balance_transactions.json.gz",
+        "curated/stripe/stripe_balance_transactions/dt=2026-08-09/balance_transactions.json.gz",
+      ]);
+      expect(result.days.map((day) => day.date)).toEqual(["2026-08-03", "2026-08-09"]);
+      expect(mockSubscriptionsList).not.toHaveBeenCalled();
+      expect(mockChargesList).not.toHaveBeenCalled();
+    });
+
+    test("a date and balanceTransactionsOf together are refused", async () => {
+      await expect(handler({ date: "2026-08-20", balanceTransactionsOf: ["2026-08-03"] })).rejects.toThrow(/not both/);
+      expect(mockS3Send).not.toHaveBeenCalled();
     });
 
     test("subscriptions list is a full snapshot, not date-filtered", async () => {
