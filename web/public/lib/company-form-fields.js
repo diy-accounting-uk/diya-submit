@@ -16,6 +16,7 @@
 
 import { CT600_FORM_FIELDS, DONATIONS_PAID_FIELD, SECOND_PERIOD_SUFFIX } from "./ct600-fields.js";
 import {
+  PRIOR_EMPLOYEES_FIELD,
   ACCOUNTS_REGIMES,
   MICRO_BALANCE_SHEET_FIELDS,
   MICRO_PROFIT_AND_LOSS_FIELDS,
@@ -62,6 +63,7 @@ const COMPANY_TAX_RETURN = {
     ...ids(PROFIT_AND_LOSS_FIELDS).map((id) => profitAndLossId("prior", id)),
     ...ids(BALANCE_SHEET_FIELDS).map((id) => balanceSheetId("prior", id)),
     ...ids([...MICRO_PROFIT_AND_LOSS_FIELDS, ...MICRO_BALANCE_SHEET_FIELDS]).map((id) => microId("prior", id)),
+    PRIOR_EMPLOYEES_FIELD,
   ],
   words: idsOf("principalActivity accountingPolicies tradeName"),
   figure: [

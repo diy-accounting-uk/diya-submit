@@ -30,6 +30,7 @@ import { parsePounds } from "./pounds.js";
 import {
   ACCOUNTS_REGIMES,
   ACCOUNTS_TEXT_FIELDS,
+  PRIOR_EMPLOYEES_FIELD,
   BALANCE_SHEET_FIELDS,
   FIXED_ASSET_CLASSES,
   FIXED_ASSET_FIELDS,
@@ -797,12 +798,16 @@ export function depreciationChargeOf(note) {
  */
 export function accountsFromValues(values, dateOfIncorporation) {
   const includePrior = values.includeComparatives === true;
+  const showsPriorYear = regimeOf(values) === "micro" ? !dateOfIncorporation : includePrior;
+  const priorEmployees =
+    showsPriorYear && !isBlank(values[PRIOR_EMPLOYEES_FIELD]) ? { priorAverageEmployees: Number(values[PRIOR_EMPLOYEES_FIELD]) } : {};
   if (regimeOf(values) === "micro") {
     const microDirectorsAdvances = microDirectorsAdvancesOf(values);
     return {
       periodStart: values.periodStart,
       periodEnd: values.periodEnd,
       averageEmployees: Number(values.averageEmployees),
+      ...priorEmployees,
       director: { name: String(values.directorName ?? "").trim(), dateApproved: values.directorDateApproved },
       ...(dateOfIncorporation ? { dateOfIncorporation } : {}),
       balanceSheet: {
@@ -824,6 +829,7 @@ export function accountsFromValues(values, dateOfIncorporation) {
     periodStart: values.periodStart,
     periodEnd: values.periodEnd,
     averageEmployees: Number(values.averageEmployees),
+    ...priorEmployees,
     director: { name: String(values.directorName ?? "").trim(), dateApproved: values.directorDateApproved },
     smallCompany: {
       filleted: false,
@@ -1486,6 +1492,9 @@ const REQUIRED_TEXT = [
   ["directorName", siteText("ch.ct600.problem-required-director-name", "Enter the director approving the accounts")],
 ];
 
+// An average can have a fraction.
+const isCount = (value) => !isBlank(value) && Number.isFinite(Number(value)) && Number(value) >= 0;
+
 function answerProblems(values, problem) {
   const micro = regimeOf(values) === "micro";
   const turnoverId = micro ? microId("current", "turnover") : "currentTurnover";
@@ -1529,6 +1538,12 @@ function answerProblems(values, problem) {
   }
   if (!/^\d+$/.test(String(values.averageEmployees ?? "").trim())) {
     problem("averageEmployees", siteText("ch.ct600.problem-employees", "Enter the average number of employees as a whole number"));
+  }
+  if (values.includeComparatives === true && !isCount(values[PRIOR_EMPLOYEES_FIELD])) {
+    problem(
+      PRIOR_EMPLOYEES_FIELD,
+      siteText("ch.ct600.problem-prior-employees", "Enter the average number of employees in the previous period"),
+    );
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(values.directorDateApproved ?? ""))) {
     problem("directorDateApproved", siteText("ch.ct600.problem-date-approved", "Enter the date the accounts were approved"));
@@ -1684,6 +1699,14 @@ function computationEntries({ accountingPeriods, ...figures }, amountText) {
   return entries;
 }
 
+/** The employees of this year and the previous one, for a source that states them. */
+function employeesEntries({ averageNumberOfEmployees, priorAverageNumberOfEmployees }) {
+  return [
+    ["averageEmployees", averageNumberOfEmployees],
+    [PRIOR_EMPLOYEES_FIELD, priorAverageNumberOfEmployees],
+  ].flatMap(([id, count]) => (typeof count === "number" ? [[id, text(count)]] : []));
+}
+
 function accountsEntries(accounts) {
   const entries = [];
   const sheetEntries = (prefix, sheet) => {
@@ -1722,6 +1745,7 @@ function accountsEntries(accounts) {
     );
   }
   if (accounts.averageEmployees !== undefined) entries.push(["averageEmployees", text(accounts.averageEmployees)]);
+  entries.push(...employeesEntries({ priorAverageNumberOfEmployees: accounts.priorAverageEmployees }));
   if (accounts.director?.name) entries.push(["directorName", accounts.director.name]);
   if (accounts.director?.dateApproved) entries.push(["directorDateApproved", accounts.director.dateApproved]);
   return entries;
@@ -1752,6 +1776,7 @@ export function formEntriesFromBook(figures, accounts, microAccounts) {
       periodEnd: accounts.periodEnd,
       // A book that does not say how many people the company had empties the field, and the form's check asks for the number.
       averageEmployees: accounts.averageNumberOfEmployees ?? "",
+      priorAverageEmployees: accounts.priorAverageNumberOfEmployees,
       // A book holds no approval date, so the field stays empty and the form's check asks for it.
       director: { name: accounts.directorName },
       smallCompany: {
@@ -1829,8 +1854,9 @@ function figureEntries(idOf, year, fields, figures) {
  * [element id, value] pairs. The regime the document is for is the regime the form opens on, and the
  * depreciation added back starts as the fixed asset note's charge for the year.
  * @param {object} mapped - mapIxbrlAccounts output
+ * @param {number} [priorAverageNumberOfEmployees] - the previous period's, which the reader does not map, when the document states it
  */
-export function formEntriesFromIxbrl(mapped) {
+export function formEntriesFromIxbrl(mapped, priorAverageNumberOfEmployees) {
   const micro = mapped.regime === "micro";
   const lines = (micro ? MICRO_BALANCE_SHEET_FIELDS : BALANCE_SHEET_FIELDS).map(({ id: field }) => field);
   const currentYear = foldBalanceSheetHeadings(mapped.balanceSheet.currentYear, lines);
@@ -1866,7 +1892,7 @@ export function formEntriesFromIxbrl(mapped) {
   }
   const tradeName = micro ? mapped.company?.name : mapped.principalActivity || mapped.company?.name;
   if (tradeName) entries.push(["tradeName", tradeName]);
-  if (typeof mapped.averageEmployees === "number") entries.push(["averageEmployees", text(mapped.averageEmployees)]);
+  entries.push(...employeesEntries({ averageNumberOfEmployees: mapped.averageEmployees, priorAverageNumberOfEmployees }));
   const directorName = mapped.signer || mapped.directors[0];
   if (directorName) entries.push(["directorName", directorName], ["declarantName", directorName]);
   if (mapped.approvalDate) entries.push(["directorDateApproved", mapped.approvalDate]);
@@ -1943,6 +1969,7 @@ export function formEntriesFromFigures(figures) {
   );
   const current = figures.profitAndLoss?.current;
   if (current) for (const { id: field } of PROFIT_AND_LOSS_FIELDS) entries.push([profitAndLossId("current", field), text(current[field])]);
+  entries.push(...employeesEntries(figures));
   if (figures.utr) entries.push(["utr", figures.utr]);
   if (figures.declarantName) entries.push(["declarantName", figures.declarantName]);
   if (figures.declarantStatus) entries.push(["declarantStatus", figures.declarantStatus]);
@@ -2148,7 +2175,8 @@ function regimeRow(values) {
 
 function accountsTextRows(values) {
   const micro = regimeOf(values) === "micro";
-  return ACCOUNTS_TEXT_FIELDS.filter((field) => !(micro && field.smallOnly)).map((field) => {
+  const isShown = ({ id, smallOnly }) => !(micro && smallOnly) && (id !== PRIOR_EMPLOYEES_FIELD || values.includeComparatives === true);
+  return ACCOUNTS_TEXT_FIELDS.filter(isShown).map((field) => {
     const typed = String(values[field.id] ?? "").trim();
     let value = typed === "" ? NOT_GIVEN : typed.replaceAll("\n", ", ");
     if (typed !== "" && field.type === "date") value = longDateText(typed);

@@ -377,8 +377,10 @@ export function companyFills(card) {
     if (heldEnd) expectedPeriod.periodEnd = heldEnd;
     const mapped = await mapIxbrlForPage(bundle, source.ixbrl, "any", expectedPeriod);
     const { formEntriesFromIxbrl, applyFormEntries } = await import("./ct600-fields.js");
+    const { priorAverageEmployeesOf } = await import("./accounts-revision.js");
+    const priorEmployees = priorAverageEmployeesOf(ixbrlText(source.ixbrl), mapped.period.end) ?? undefined;
     const { result: filled } = await loadIntoForm("ct600", { fileName, wholeBook: false }, () =>
-      applyFormEntries(formEntriesFromIxbrl(mapped)),
+      applyFormEntries(formEntriesFromIxbrl(mapped, priorEmployees)),
     );
     hooks.onFilled(undefined);
     return ixbrlStatus(

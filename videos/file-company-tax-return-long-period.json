@@ -720,6 +720,11 @@
           "instruction": "Tick each of the four statements, then tick the declaration for both returns."
         },
         {
+          "action": "fill",
+          "target": "#averageEmployeesPriorYear",
+          "value": "2"
+        },
+        {
           "action": "hold",
           "ms": 600
         }

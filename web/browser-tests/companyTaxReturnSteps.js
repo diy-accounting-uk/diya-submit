@@ -78,6 +78,7 @@ const LONG_ANSWERS = {
   accountingPolicies: "The accounts are prepared under FRS 102 section 1A.",
   directors: DIRECTOR,
   averageEmployees: "2",
+  averageEmployeesPriorYear: "1",
   directorName: DIRECTOR,
   directorDateApproved: "2026-06-30",
   declarantName: DIRECTOR,

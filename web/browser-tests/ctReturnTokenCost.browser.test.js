@@ -58,6 +58,7 @@ const LONG_ANSWERS = {
   accountingPolicies: "The accounts are prepared under FRS 102 section 1A.",
   directors: "Alex Example",
   averageEmployees: "2",
+  averageEmployeesPriorYear: "1",
   directorName: "Alex Example",
   directorDateApproved: "2026-06-30",
   declarantName: "Alex Example",
@@ -274,6 +275,7 @@ async function typeShortForm(page) {
   await page.locator("#regimeSmall").check();
   await page.locator("#utr").fill("8596148860");
   await page.locator("#directorDateApproved").fill("2026-09-15");
+  await page.locator("#averageEmployeesPriorYear").fill("1");
   for (const id of [
     "statementSection477Exemption",
     "statementMembersNotRequiredAudit",

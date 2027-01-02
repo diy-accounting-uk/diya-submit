@@ -437,7 +437,9 @@ test.describe("File Company Tax Return entry form", () => {
       ...CT600_FORM_FIELDS.filter((field) => ["whole-pounds", "pounds-and-pence"].includes(field.type) && !field.optional).map((f) => f.id),
       ...accountAmountIds().filter((id) => id.startsWith("current") && !OPTIONAL_CREDITOR_LINES.some((line) => id.endsWith(line))),
       ...FIXED_ASSET_CLASSES.flatMap(({ id: className }) => FIXED_ASSET_FIELDS.map(({ id: field }) => noteId(className, field))),
-      ...ACCOUNTS_TEXT_FIELDS.map((field) => field.id).filter((id) => !id.startsWith("directorsAdvance") && id !== "directorDateApproved"),
+      ...ACCOUNTS_TEXT_FIELDS.map((field) => field.id).filter(
+        (id) => !id.startsWith("directorsAdvance") && !["directorDateApproved", "averageEmployeesPriorYear"].includes(id),
+      ),
     ];
     for (const id of new Set(supplied)) {
       await expect(page.locator(`#${id}`), id).not.toHaveValue("");
@@ -446,6 +448,7 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#periodEnd")).toHaveValue("2026-03-31");
     await expect(page.locator("#currentTurnover")).toHaveValue("339200");
     await expect(page.locator("#directorDateApproved"), "a book holds no approval date").toHaveValue("");
+    await expect(page.locator("#averageEmployeesPriorYear"), "this book states no previous year").toHaveValue("");
     await expect(page.locator("#associatedCompanies"), "the book leaves the number the person typed").toHaveValue("2");
     await expect(page.locator("#includeFixedAssetNote")).toBeChecked();
     await expect(page.locator("#fixedAssetNoteFields")).toBeVisible();
@@ -1715,6 +1718,7 @@ test.describe("File Company Tax Return entry form", () => {
 
     await dropBook(page);
     await page.locator("#directorDateApproved").fill("2026-09-15");
+    await page.locator("#averageEmployeesPriorYear").fill("1");
     for (const id of [
       "statementSection477Exemption",
       "statementMembersNotRequiredAudit",

@@ -7,11 +7,15 @@
 
 import { expect, test } from "@playwright/test";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
+import { buildMicroEntityAccounts } from "@app/services/microEntityAccountsIxbrl.js";
+import { buildSmallCompanyAccounts } from "@app/services/smallCompanyAccountsIxbrl.js";
+import { SMALL_COMPANY_NOTES_CASE_INPUT } from "@app/test-helpers/accountsDocumentCases.js";
 import { bookInFormat } from "@app/test-helpers/bookFormats.js";
 import { createSession } from "../../mcp/lib/book-tools.js";
-import { prepareMicroEntityAccounts } from "../../mcp/lib/handoff-tools.js";
+import { prepareCompanyTaxReturn, prepareMicroEntityAccounts } from "../../mcp/lib/handoff-tools.js";
 import { CT600_URL, MICRO_URL, SMALL_URL, openAccountsPage } from "./booksImportPage.js";
 import { bank, bookFile, choose, cost, sale } from "./companyBook.js";
+import { completeTheAnswersTheBookLeaves } from "./companyTaxReturnForm.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
 
@@ -31,6 +35,33 @@ const WORDS = {
     asks: ["Nodwch nifer cyfartalog y gweithwyr", "Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol"],
     unstated: `Nid yw ${BOOK} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw.`,
   },
+};
+
+const MICRO_YEAR = {
+  fixedAssets: 1000,
+  currentAssets: 5000,
+  creditorsWithinOneYear: 2000,
+  creditorsAfterOneYear: 0,
+  calledUpShareCapital: 100,
+  profitAndLossAccount: 3900,
+  capitalAndReserves: 4000,
+};
+const MICRO_ENTITY_CASE_INPUT = {
+  companyNumber: COMPANY_NUMBER,
+  companyName: "Precision Code Ltd",
+  registeredOffice: { addressLine1: "1 Test Street", cityOrTown: "London", postalCode: "EC1A 1AA" },
+  periodStart: "2025-04-01",
+  periodEnd: "2026-03-31",
+  directorName: "Rowan Ashby",
+  dateOfApproval: "2026-06-30",
+  balanceSheet: { current: MICRO_YEAR, prior: MICRO_YEAR },
+  statementsAccepted: {
+    section477Exemption: true,
+    membersNotRequiredAudit: true,
+    directorsResponsibilities: true,
+    microEntityProvisions: true,
+  },
+  goingConcernBasis: "going-concern",
 };
 
 const ACCOUNTS_FORMS = [
@@ -148,4 +179,128 @@ test("a link for the micro-entity form counts last year's turnover in the size, 
   await expect(status).toContainText("over the micro-entity limits this year, or was last year", { timeout: 30_000 });
   await expect(status).toContainText("The book's previous year holds the figures entered for it.");
   await expect(page.locator("#averageEmployeesPriorYear")).toHaveValue("11");
+});
+
+test.describe("the previous year's employees on the tax return", () => {
+  const THIS_YEAR = "#averageEmployees";
+  const LAST_YEAR = "#averageEmployeesPriorYear";
+  const askOf = (page, language) => page.locator("#ct600-error-summary").getByRole("link", { name: WORDS[language].asks[1], exact: true });
+  // What the page would send: the preview's request, which the return and the accounts at Companies House both come from.
+  async function requestOf(page) {
+    const sent = page.waitForRequest((request) => request.method() === "POST" && /\/hmrc\/ct\//.test(request.url()));
+    await page.locator("#previewBtn").click();
+    return (await sent).postDataJSON();
+  }
+
+  for (const language of ["en", "cy"]) {
+    test(`is asked for in both kinds of accounts (${language})`, async ({ page }) => {
+      await openForm(page, CT600_URL, language);
+      await expect(page.locator(LAST_YEAR)).toHaveValue("");
+      for (const regime of ["#regimeMicro", "#regimeSmall"]) {
+        await page.locator(regime).check();
+        await page.locator(LAST_YEAR).fill("");
+        await page.locator("#previewBtn").click();
+        await expect(askOf(page, language), regime).toBeVisible();
+        await page.locator(LAST_YEAR).fill("0");
+        await page.locator("#previewBtn").click();
+        await expect(askOf(page, language), regime).toHaveCount(0);
+      }
+    });
+  }
+
+  test("first accounts show no box for it and ask for nothing", async ({ page }) => {
+    await openAccountsPage(page, CT600_URL, COMPANY_NUMBER, { dateOfCreation: "2025-04-01" });
+    await page.locator("#periodStart").fill("2025-04-01");
+    await page.locator("#periodEnd").fill("2026-03-31");
+    await expect(page.locator(LAST_YEAR)).toBeHidden();
+    await page.locator("#previewBtn").click();
+    await expect(page.locator("#ct600-error-summary")).toBeVisible();
+    await expect(askOf(page, "en")).toHaveCount(0);
+  });
+
+  for (const regime of ["micro", "small"]) {
+    test(`goes from a book through the ${regime} accounts' review into the request, and comes back from a draft`, async ({ page }) => {
+      await openForm(page, CT600_URL);
+      const document = bookInFormat("diya-gl/5", "company");
+      await choose(page, Buffer.from(JSON.stringify(document)), BOOK);
+      await expect(page.locator(LAST_YEAR)).toHaveValue("3", { timeout: 60_000 });
+      await page.locator(regime === "micro" ? "#regimeMicro" : "#regimeSmall").check();
+      await completeTheAnswersTheBookLeaves(page, { regime });
+      expect(await requestOf(page)).toMatchObject({ averageEmployees: 2, priorAverageEmployees: 3 });
+    });
+  }
+
+  test("a link of an assistant gives both years, and a book that states no previous year leaves the box to the person", async ({
+    page,
+  }) => {
+    const document = bookInFormat("diya-gl/5", "company");
+    const { link } = await prepareCompanyTaxReturn({ ...createSession(), ...document });
+    await openAccountsPage(page, CT600_URL + new URL(link).hash, COMPANY_NUMBER);
+    await expect(page.locator(THIS_YEAR)).toHaveValue("2", { timeout: 30_000 });
+    await expect(page.locator(LAST_YEAR)).toHaveValue("3");
+
+    delete document.book["diya-gl:priorYear"];
+    await choose(page, Buffer.from(JSON.stringify(document)), BOOK);
+    await expect(page.locator("#booksImportStatus")).toContainText(`from ${BOOK} for the period`, { timeout: 60_000 });
+    await expect(page.locator(LAST_YEAR)).toHaveValue("");
+  });
+
+  for (const [regime, build, accounts] of [
+    ["micro-entity", buildMicroEntityAccounts, MICRO_ENTITY_CASE_INPUT],
+    ["small company", buildSmallCompanyAccounts, SMALL_COMPANY_NOTES_CASE_INPUT],
+  ]) {
+    test(`is filled from a ${regime} accounts document that states it`, async ({ page }) => {
+      const input = { ...accounts, averageNumberOfEmployees: 5, priorAverageNumberOfEmployees: 4 };
+      await openAccountsPage(page, CT600_URL, input.companyNumber);
+      await page.locator("#booksImportFile").setInputFiles({
+        name: "accounts.xhtml",
+        mimeType: "application/xhtml+xml",
+        buffer: Buffer.from(build(input)),
+      });
+      await expect(page.locator(THIS_YEAR)).toHaveValue("5", { timeout: 60_000 });
+      await expect(page.locator(LAST_YEAR)).toHaveValue("4");
+    });
+  }
+
+  for (const [kind, values, restored] of [
+    ["saved when the box started at 0 comes back with the box empty", { averageEmployees: "0" }, ""],
+    ["saved then with another number keeps it", { averageEmployees: "4" }, "4"],
+    ["saved from now on keeps a typed 0", { averageEmployees: "0", averageEmployeesPriorYear: "" }, "0"],
+  ]) {
+    test(`a draft ${kind}, and every other answer stays`, async ({ page }) => {
+      const now = Date.now();
+      const draft = {
+        journey: "ct600",
+        companyNumber: COMPANY_NUMBER,
+        period: { periodStart: "2025-04-01", periodEnd: "2026-03-31" },
+        values: { periodStart: "2025-04-01", periodEnd: "2026-03-31", tradeName: "Kept trade", microCurrentTurnover: "1234", ...values },
+        savedAt: new Date(now - 60_000).toISOString(),
+        expiresAt: new Date(now + 86_400_000).toISOString(),
+      };
+      await page.addInitScript(
+        ([key, record]) => localStorage.getItem(key) ?? localStorage.setItem(key, record),
+        [`formDraft.ct600.user1.${COMPANY_NUMBER}`, JSON.stringify(draft)],
+      );
+      await openForm(page, CT600_URL);
+      await page.locator("#draftRestoreBtn").click();
+      await expect(page.locator("#tradeName")).toHaveValue("Kept trade");
+      await expect(page.locator("#microCurrentTurnover")).toHaveValue("1234");
+      await expect(page.locator(THIS_YEAR)).toHaveValue(restored);
+    });
+  }
+
+  test("a 0 that the person types is in the draft that the page saves, and comes back", async ({ page }) => {
+    await openForm(page, CT600_URL);
+    await page.locator(THIS_YEAR).fill("0");
+    await page.locator("#tradeName").fill("Kept trade");
+    await expect
+      .poll(() =>
+        page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "{}").values?.tradeName, `formDraft.ct600.user1.${COMPANY_NUMBER}`),
+      )
+      .toBe("Kept trade");
+    await openForm(page, CT600_URL);
+    await page.locator("#draftRestoreBtn").click();
+    await expect(page.locator("#tradeName")).toHaveValue("Kept trade");
+    await expect(page.locator(THIS_YEAR)).toHaveValue("0");
+  });
 });

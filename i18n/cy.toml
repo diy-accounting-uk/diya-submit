@@ -42804,3 +42804,11 @@ cy = '''Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei fain
 [strings."ch.books-size-micro-small-or-larger"]
 hash = "9a2fec270eb9"
 cy = '''Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid, a chyda {overMicro} i {small}, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.'''
+
+[strings."ch.ct600.average-employees-prior"]
+hash = "de93c9ab7049"
+cy = '''Nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
+
+[strings."ch.ct600.problem-prior-employees"]
+hash = "710c15ed81ab"
+cy = '''Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''

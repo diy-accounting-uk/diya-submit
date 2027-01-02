@@ -460,6 +460,11 @@
           "instruction": "Tick the declaration that the return is correct and complete."
         },
         {
+          "action": "fill",
+          "target": "#averageEmployeesPriorYear",
+          "value": "2"
+        },
+        {
           "action": "hold",
           "ms": 600
         }

@@ -20,6 +20,7 @@
 import { packageVersion } from "@diy-accounting-uk/diya-gl/dist/app/lib/package-version.js";
 import { SAMPLE_FIELD } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-sample-book.js";
 
+import { averageEmployeesOfBook, priorYearOfBook } from "../../app/services/microEntityAccountsFromResults.js";
 import { deriveCompanyTaxReturn, deriveMicroEntityAccounts, deriveSmallCompanyAccounts } from "./accounts-tools.js";
 import { businessOf } from "./book-tools.js";
 import { bookSourceName, sampleMarkerOf } from "./submit-tools.js";
@@ -324,6 +325,15 @@ export async function prepareSmallCompanyAccounts(session) {
   });
 }
 
+function employeesOfBook(book) {
+  const averageNumberOfEmployees = averageEmployeesOfBook(book);
+  const { priorAverageNumberOfEmployees } = priorYearOfBook(book);
+  return {
+    ...(averageNumberOfEmployees === undefined ? {} : { averageNumberOfEmployees }),
+    ...(priorAverageNumberOfEmployees === undefined ? {} : { priorAverageNumberOfEmployees }),
+  };
+}
+
 /**
  * prepare_company_tax_return: derives the Company Tax Return figures from the session's loaded
  * book, as derive_company_tax_return does, and answers the link that opens the Company Tax Return
@@ -332,7 +342,9 @@ export async function prepareSmallCompanyAccounts(session) {
  * @param {Object} session
  */
 export async function prepareCompanyTaxReturn(session) {
-  const { entity, ...handoff } = await deriveCompanyTaxReturn(session, {});
+  const { entity, ...derived } = await deriveCompanyTaxReturn(session, {});
+  // The accounts that go with the return give the employees of both years, which are no part of the tax figures.
+  const handoff = { ...derived, figures: { ...derived.figures, ...employeesOfBook(session.book) } };
   const link = handoffLink(COMPANY_TAX_RETURN_FORM_PATH, sampleMarked(session, withUnclearEntriesCapped(handoff)), session.client);
   return { link, entity, period: handoff.period, instruction: instructionFor(session, COMPANY_TAX_RETURN_FILING_SENTENCE) };
 }

@@ -1685,6 +1685,7 @@ window.WELSH_TEXT = {
   "ch.ct600.average-employees": "Nifer cyfartalog y gweithwyr yn ystod y cyfnod",
   "ch.ct600.average-employees-hint":
     "Nifer cyfartalog y bobl a gyflogodd y cwmni yn y cyfnod, gan gynnwys cyfarwyddwyr. Rhowch 0 os nad oes neb.",
+  "ch.ct600.average-employees-prior": "Nifer cyfartalog y gweithwyr yn y cyfnod blaenorol",
   "ch.ct600.book-loan-note":
     "Mae eich cofnodion yn dangos cyfrif benthyciad y cyfarwyddwr wedi’i orddrafftio o £{end} ar y diwedd a £{start} ar y dechrau.",
   "ch.ct600.box-1": "Enw’r cwmni",
@@ -2153,6 +2154,7 @@ window.WELSH_TEXT = {
   "ch.ct600.problem-note-depreciation": "Rhaid i Addasiadau, dibrisiant fod yn hafal i dâl y nodyn ar gyfer y flwyddyn, {charge}",
   "ch.ct600.problem-note-value": "Nid yw gwerth llyfr net y nodyn {value} yn hafal i’r asedau sefydlog {assets}",
   "ch.ct600.problem-pence": "Rhowch swm mewn punnoedd a cheiniogau, fel £600 neu £193.54",
+  "ch.ct600.problem-prior-employees": "Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol",
   "ch.ct600.problem-repayment-date": "Rhowch ddyddiad yr ad-daliad",
   "ch.ct600.problem-repayment-future": "Ni all ad-daliad gael ei ddyddio ar ôl heddiw",
   "ch.ct600.problem-repayment-in-period": "Mae ad-daliad ar ddiwedd y cyfnod neu cyn hynny yn perthyn i gyfrifon y cyfnod ei hun",

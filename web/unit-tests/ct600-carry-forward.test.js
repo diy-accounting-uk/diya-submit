@@ -116,6 +116,7 @@ describe("ct600-carry-forward", () => {
       regime: "small",
       balanceSheet: { currentYear: { fixedAssets: 8000, cashAtBank: 9000, calledUpShareCapital: 100 }, priorYear: { fixedAssets: 1 } },
       profitAndLoss: { currentYear: { turnover: 60000, costOfSales: 24000 } },
+      averageEmployees: 4,
     };
     const entries = Object.fromEntries(priorYearEntries(lastYearOfFiledAccounts(mapped)));
     expect(entries).toEqual({
@@ -126,6 +127,7 @@ describe("ct600-carry-forward", () => {
       priorCalledUpShareCapital: "100",
       priorTurnover: "60000",
       priorCostOfSales: "24000",
+      averageEmployeesPriorYear: "4",
     });
   });
 
@@ -140,10 +142,14 @@ describe("ct600-carry-forward", () => {
         profitAndLossAccount: 4732,
       },
       profitAndLoss: null,
+      averageEmployees: 0,
     };
+    const withNoCount = priorYearEntries(lastYearOfRegisterAccounts({ ...registerAccounts, averageEmployees: null }));
+    expect(withNoCount.map(([id]) => id)).not.toContain("averageEmployeesPriorYear");
     const entries = Object.fromEntries(priorYearEntries(lastYearOfRegisterAccounts(registerAccounts)));
     expect(entries).toEqual({
       regimeMicro: true,
+      averageEmployeesPriorYear: "0",
       microPriorFixedAssets: "800",
       microPriorCurrentAssets: "6000",
       microPriorCreditorsWithinOneYear: "1968",

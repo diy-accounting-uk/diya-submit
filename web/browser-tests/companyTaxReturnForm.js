@@ -278,6 +278,8 @@ export async function completeTheAnswersTheBookLeaves(page, { regime = "small" }
   if (regime === "small" && (await activity.inputValue()) === "") await activity.fill("Software consultancy");
   const employees = page.locator("#averageEmployees");
   if ((await employees.inputValue()) === "") await employees.fill("0");
+  const lastYear = page.locator("#averageEmployeesPriorYear");
+  if ((await lastYear.isVisible()) && (await lastYear.inputValue()) === "") await lastYear.fill("0");
   for (const id of [
     "statementSection477Exemption",
     "statementMembersNotRequiredAudit",
