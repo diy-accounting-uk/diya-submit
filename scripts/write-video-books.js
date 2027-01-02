@@ -27,6 +27,40 @@ const FIXED_ASSET_PURCHASES = accountOfLongCode("se", "fixed-asset-purchases");
 // The van is paid for with the bills of October in the fixture, and with those of May here.
 const VAN = { bought: "04-08", payment: "BNK-CR-002", paymentInFixture: "BNK-CR-007" };
 
+// The fixture's builder is registered for VAT and the Construction Industry Scheme and supplies the work on. A bill of its
+// sub-contractor is then under the VAT domestic reverse charge: it charges no VAT, and the builder accounts for that VAT.
+const SUBCONTRACTORS = accountOfLongCode("se", "subcontractors");
+const INSURANCE = accountOfLongCode("se", "insurance");
+// Each sub-contractor's bill in the fixture, and the bank payment that settles it with the month's other bills.
+const SUBCONTRACTOR_PAYMENTS = {
+  "CIS-001": "BNK-CR-003",
+  "CIS-002": "BNK-CR-006",
+  "CIS-003": "BNK-CR-009",
+  "CIS-004": "BNK-CR-012",
+};
+
+/** The builder's fixture with no VAT charged on its sub-contractors' bills or on its insurance, which is exempt. */
+function withVatAsCharged({ book, lines }) {
+  const isSubcontractorBill = ({ accountMainID }) => accountMainID === SUBCONTRACTORS;
+  const isInsurance = ({ accountMainID }) => accountMainID === INSURANCE;
+  const vatOf = ({ entryNumber, amount, taxCode, taxRate }) => {
+    if (taxCode !== "S") throw new Error(`${entryNumber} of the fixture has the tax code ${taxCode}, and its correction is for S`);
+    return amount - amount / (1 + taxRate);
+  };
+  const vatNotPaid = new Map(
+    lines.filter(isSubcontractorBill).map((bill) => [SUBCONTRACTOR_PAYMENTS[bill.documentReference], vatOf(bill)]),
+  );
+  const corrected = (line) => {
+    if (isSubcontractorBill(line)) return { ...line, amount: line.amount - vatOf(line), taxCode: "RC" };
+    if (isInsurance(line)) {
+      vatOf(line);
+      return { ...line, taxCode: "E", taxRate: 0 };
+    }
+    return vatNotPaid.has(line.documentReference) ? { ...line, amount: line.amount - vatNotPaid.get(line.documentReference) } : line;
+  };
+  return { book, lines: lines.map(corrected) };
+}
+
 const dayOf = (value) => (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
 
 /**
@@ -76,8 +110,8 @@ function hmrcListedBusinessBook(load) {
   return { bookName: "hill-street-builders-2024-25", data: { book: { ...book, entityInformation }, lines } };
 }
 
-// The builder's book as the year goes on: a bill for bricks that the first update left out, then the journal at the year
-// end that adds an invoice left out of the sales.
+// The builder's book after the first update: one with a bill for bricks that the update left out, and one at the year end,
+// with the journal that adds an invoice left out of the sales. The year-end book holds the first quarter as it was filed.
 const LEFT_OUT_BRICKS = {
   entryNumber: "TXN-9001",
   sourceJournalID: "purchases",
@@ -109,7 +143,7 @@ function builderBooks(load) {
   return [
     { bookName: "brickwork-pro-income-tax-2026-27", data: { book, lines } },
     { bookName: "brickwork-pro-se-vat-2026-27-corrected", data: { book, lines: [...lines, LEFT_OUT_BRICKS] } },
-    { bookName: "brickwork-pro-se-vat-2026-27-year-end", data: { book, lines: [...lines, LEFT_OUT_BRICKS, INVOICE_LEFT_OUT] } },
+    { bookName: "brickwork-pro-se-vat-2026-27-year-end", data: { book, lines: [...lines, INVOICE_LEFT_OUT] } },
   ];
 }
 
@@ -203,15 +237,16 @@ function foreignPropertyBook() {
 /** The text of each book file, by the name it has in videos/books/. */
 export function videoBooks() {
   const load = (fixtureName) => loadDiyaGlData(path.join(fixturesDirectory, fixtureName));
+  const loadBuilder = (fixtureName) => withVatAsCharged(load(fixtureName));
   const books = [
-    { bookName: "brickwork-pro-ltd-vat", data: load("brickwork-pro-ltd-vat") },
-    { bookName: BUILDER_FIXTURE, data: incomeTaxBook(0, load) },
+    { bookName: "brickwork-pro-ltd-vat", data: loadBuilder("brickwork-pro-ltd-vat") },
+    { bookName: BUILDER_FIXTURE, data: incomeTaxBook(0, loadBuilder) },
     ...LATER_YEAR_BOOKS.map(({ fixtureName, years, bookName }) => ({
       bookName,
-      data: shiftBookYears(load(fixtureName), years),
+      data: shiftBookYears(loadBuilder(fixtureName), years),
     })),
-    hmrcListedBusinessBook(load),
-    ...builderBooks(load),
+    hmrcListedBusinessBook(loadBuilder),
+    ...builderBooks(loadBuilder),
     ...landlordBooks(load),
     foreignPropertyBook(),
   ];

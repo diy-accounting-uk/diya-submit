@@ -4,8 +4,9 @@
 // app/unit-tests/video/writeVideoBooks.test.js
 
 import fs from "node:fs";
+import { deriveVatReturn } from "@diy-accounting-uk/diya-gl";
 import { ACCOUNT_CODES, chartOfBook, isOnChart } from "@diy-accounting-uk/diya-gl/dist/app/lib/account-codes.js";
-import { deriveItsaAnnualSubmission } from "@diy-accounting-uk/diya-gl/dist/app/lib/derivations/itsa.js";
+import { deriveItsaAnnualSubmission, deriveItsaQuarterlyUpdate } from "@diy-accounting-uk/diya-gl/dist/app/lib/derivations/itsa.js";
 import { describe, expect, test } from "vitest";
 import { DEFAULT_TRADING_NAME } from "@app/http-simulator/scenarios/business-details.js";
 import { videoBooks } from "../../../scripts/write-video-books.js";
@@ -59,6 +60,65 @@ describe("the DIYA-GL books the videos drop", () => {
       expect(isOnChart(chart, accountMainID), accountMainID).toBe(true);
       expect(declared, accountMainID).toContain(accountMainID);
     }
+  });
+
+  describe.each(Object.keys(written).filter((bookName) => /^(brickwork-pro|hill-street)/.test(bookName)))(
+    "%s, a builder's book",
+    (bookName) => {
+      const { lines } = JSON.parse(written[bookName]);
+      const linesOf = (account) => lines.filter(({ accountMainID }) => accountMainID === account);
+
+      test("has sub-contractors' bills under the reverse charge, with a deduction of a fifth of each bill", () => {
+        const bills = linesOf("subcontractors").map(({ amount, taxCode, taxRate, ...line }) => [
+          amount,
+          taxCode,
+          taxRate,
+          line["diya-gl:cisDeduction"],
+        ]);
+        expect(bills).toEqual([
+          [9000, "RC", 0.2, 1800],
+          [7500, "RC", 0.2, 1500],
+          [7500, "RC", 0.2, 1500],
+          [6000, "RC", 0.2, 1200],
+        ]);
+      });
+
+      test("pays each month's bills with no VAT for the sub-contractor", () => {
+        const paid = (reference) => lines.find(({ documentReference }) => documentReference === reference).amount;
+        expect(["BNK-CR-003", "BNK-CR-006", "BNK-CR-009", "BNK-CR-012"].map(paid)).toEqual([9918, 8718, 8718, 7518]);
+      });
+
+      test("has exempt insurance, whose whole premium is the cost", () => {
+        expect(linesOf("insurance").map(({ amount, taxCode, taxRate }) => [amount, taxCode, taxRate])).toEqual([[2160, "E", 0]]);
+      });
+    },
+  );
+
+  test.each([
+    ["brickwork-pro-ltd-vat", "2025-09-30"],
+    ["brickwork-pro-se-vat-2026-27", "2026-09-30"],
+  ])("the VAT videos' quarter of %s holds the reverse charge in box 1 and in box 4", async (bookName, periodEnd) => {
+    const { book, lines } = JSON.parse(written[bookName]);
+    const { boxes } = await deriveVatReturn(book, lines, { periodEnd });
+    expect(boxes).toMatchObject({ box1: 7080, box3: 7080, box4: 5364, box5: 1716, box6: 27900, box7: 26820 });
+  });
+
+  test("the HMRC Assist video says what its book works out to pay", async () => {
+    const { book, lines } = JSON.parse(written["brickwork-pro-se-vat-2026-27"]);
+    const { boxes } = await deriveVatReturn(book, lines, { periodEnd: "2026-09-30" });
+    const { scenes } = JSON.parse(fs.readFileSync("videos/vat-hmrc-assist.json", "utf8"));
+    const said = scenes.flatMap(({ steps }) => steps).find(({ target }) => target === "#submit-handoff-period-date").caption;
+    expect(said).toContain(`what you pay: £${boxes.box5.toLocaleString("en-GB")}.`);
+  });
+
+  test("the year-end book holds the first quarter as the videos file it", async () => {
+    const firstQuarterOf = async (bookName) => {
+      const { book, lines } = JSON.parse(written[bookName]);
+      return (await deriveItsaQuarterlyUpdate(book, lines, { periodEndDate: "2026-07-05" })).periods;
+    };
+    const filed = await firstQuarterOf("brickwork-pro-income-tax-2026-27");
+    expect(filed[0].periodExpenses).toMatchObject({ costOfGoods: 6825, otherExpenses: 2160 });
+    expect(await firstQuarterOf("brickwork-pro-se-vat-2026-27-year-end")).toEqual(filed);
   });
 
   describe.each([
