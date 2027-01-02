@@ -63,13 +63,14 @@ java -version
 age --version
 aws --version
 # Maven Central answers a VM's shared address with 429 ("exceeded rate limits"), so Maven reads Google's mirror of it.
+# Some dependencies name the same repository as maven-central in their own POM.
 mkdir -p "$HOME/.m2"
 cat >"$HOME/.m2/settings.xml" <<'XML'
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
   <mirrors>
     <mirror>
       <id>google-maven-central</id>
-      <mirrorOf>central</mirrorOf>
+      <mirrorOf>central,maven-central</mirrorOf>
       <url>https://maven-central.storage-download.googleapis.com/maven2</url>
     </mirror>
   </mirrors>
