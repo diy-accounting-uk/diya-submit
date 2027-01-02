@@ -1,6 +1,11 @@
 /* SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0 */
 /* Copyright (C) 2006-2026 DIY Accounting Limited */
 
+/* The browser keeps its own room for a list's arrow, so the shared padding beside it cuts a long year end on a phone. */
+#downloadForm select {
+  padding-right: 0;
+}
+
 /* The parts that the spreadsheets site's scripts add to the company lookup. Those scripts name them by classes of
    their own site. */
 #company-lookup .company-list {

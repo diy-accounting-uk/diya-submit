@@ -134,6 +134,17 @@ const REGISTER = {
   filedAccounts: { status: "pdf", madeUpDate: "2025-03-31" },
 };
 
+// A year end in each month, because the longest month is another one in each language.
+const YEAR_ENDS = Array.from({ length: 12 }, (_, month) => new Date(Date.UTC(2026, month + 1, 0)));
+const CATALOGUE_OF_EVERY_MONTH = [
+  '[[products]]\nid = "Company"\nname = "Company"\ndescription = "Accounting spreadsheet for limited companies."',
+  ...YEAR_ENDS.map((day) => {
+    const date = day.toISOString().slice(0, 10);
+    const label = day.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+    return `[[products.periods]]\ndate = "${date}"\nlabel = "${label}"\nshort = "${label}"\nformat = "Excel 2007"\nfilename = "GB Accounts Company ${date} Excel 2007.zip"`;
+  }),
+].join("\n\n");
+
 const HOSTILE_NAME = "<img src=x onerror=alert(1)>";
 
 function json(route, status, body) {
@@ -156,7 +167,9 @@ async function serveSite(page, account) {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin === SPREADSHEETS_ORIGIN) {
-      if (url.pathname === "/catalogue.toml") return route.fulfill({ status: 200, contentType: "text/plain", body: CATALOGUE });
+      if (url.pathname === "/catalogue.toml") {
+        return route.fulfill({ status: 200, contentType: "text/plain", body: account.catalogue ?? CATALOGUE });
+      }
       if (account.realScripts && url.pathname === "/generate/engine/diya-gl-engine.js") {
         return route.fulfill({
           status: 200,
@@ -314,6 +327,25 @@ test.describe("Download spreadsheets", () => {
     expect(loaded.note).toBe("function");
     await expect(page.locator("#company-search-btn")).toBeEnabled();
   });
+
+  for (const pagePath of ["/spreadsheets/download.html", "/cy/spreadsheets/download.html"]) {
+    test(`the list of year ends shows each one whole on ${pagePath}`, async ({ page }) => {
+      await serveSite(page, { downloads: [], catalogue: CATALOGUE_OF_EVERY_MONTH });
+      await page.goto(`${BASE}${pagePath}`, { waitUntil: "networkidle" });
+      await expect(page.locator("#period-select option")).toHaveCount(12);
+      for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        const [shown, needed] = await page.locator("#period-select").evaluate((select) => {
+          const own = select.getBoundingClientRect().width;
+          select.style.width = "max-content";
+          const whole = select.getBoundingClientRect().width;
+          select.style.width = "";
+          return [own, whole];
+        });
+        expect(shown, `at ${width}`).toBeGreaterThanOrEqual(needed);
+      }
+    });
+  }
 
   test("the year-end buttons and Download again look like the page's other buttons, with their words apart", async ({ page }) => {
     await serveSite(page, { downloads: [] });
