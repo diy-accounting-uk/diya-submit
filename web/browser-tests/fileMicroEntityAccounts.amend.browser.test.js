@@ -690,6 +690,7 @@ test.describe("File micro-entity accounts page - revising accounts from a receip
       window.renderMicroEntityAccounts = async (accounts) => ({ ixbrl: await window.buildPreviewIxbrl(accounts) });
     });
     await fillRevisionTexts(page);
+    await page.fill("#averageEmployeesPriorYear", "2");
     await page.fill("#directorDateApproved", "2026-11-20");
     await page.click("#previewBtn");
     await expect(page.locator("#previewView")).toBeVisible();

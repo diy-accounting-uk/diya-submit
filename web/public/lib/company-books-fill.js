@@ -46,7 +46,8 @@ export function companyFills(card) {
     }
     const { figures, accounts, microAccounts, workbookDifferences } = derived;
     refuseEmptyBook(accounts, fileName);
-    refuseLargerCompany(companySizes.sizeOfBookCompany(microAccounts), fileName, "ct600");
+    const size = companySizes.sizeOfBookCompany(microAccounts);
+    refuseLargerCompany(size, fileName, "ct600");
     await refuseOtherCompany(accounts, fileName, source.kind);
     await refuseRefunds(derived, fileName);
     const { formEntriesFromBook, applyFormEntries } = await import("./ct600-fields.js");
@@ -67,7 +68,8 @@ export function companyFills(card) {
       "ch.books-ct-next",
       "Check the figures, add the UTR, the going concern answer, the statements and the declaration, then preview.",
     );
-    return { text: [filledText, associatedCompaniesText(figures), keptSentence].filter(Boolean).join(" "), next };
+    const sizeTurns = companySizes.sizeTurnsOnEmployeesText(size, fileName);
+    return { text: [filledText, sizeTurns, associatedCompaniesText(figures), keptSentence].filter(Boolean).join(" "), next };
   }
 
   // Works the book's tax again when the person gives an answer that the book does not hold: the number of associated
@@ -497,7 +499,7 @@ export function companyFills(card) {
     await refuseOtherCompany(accounts, fileName, fileKind);
     await refuseRefunds(accounts, fileName);
     const { microEntityFill } = await import("./company-accounts-fill.js");
-    const page = { ...ACCOUNTS_PAGE, overMicroFileText: companySizes.overMicroFileText };
+    const page = { ...ACCOUNTS_PAGE, ...companySizes };
     const file = { fileName, wholeBook: true };
     const { result, keptSentence } = await loadIntoForm("micro-entity-accounts", file, () =>
       microEntityFill(page, accounts, fileName, size),
@@ -506,7 +508,8 @@ export function companyFills(card) {
     return withKeptSentence(result, keptSentence);
   }
 
-  async function applySmallCompanyAccounts(accounts, fileName, fileKind) {
+  async function applySmallCompanyAccounts(accounts, fileName, size, fileKind) {
+    refuseLargerCompany(size, fileName);
     refuseEmptyBook(accounts, fileName);
     refuseOtherPeriod(accounts, fileName);
     await refuseOtherCompany(accounts, fileName, fileKind);
@@ -514,7 +517,7 @@ export function companyFills(card) {
     const { smallCompanyFill } = await import("./company-accounts-fill.js");
     const file = { fileName, wholeBook: true };
     const { result, keptSentence } = await loadIntoForm("small-company-accounts", file, () =>
-      smallCompanyFill(ACCOUNTS_PAGE, accounts, fileName),
+      smallCompanyFill({ ...ACCOUNTS_PAGE, ...companySizes }, accounts, fileName, size),
     );
     showTaxDifferences(accounts.workbookDifferences);
     return withKeptSentence(result, keptSentence);
@@ -693,8 +696,7 @@ export function companyFills(card) {
     } catch (error) {
       throw noAccounts(error);
     }
-    refuseLargerCompany(companySizes.sizeOfBookCompany(microAccounts), fileName);
-    return applySmallCompanyAccounts(accounts, fileName, source.kind);
+    return applySmallCompanyAccounts(accounts, fileName, companySizes.sizeOfBookCompany(microAccounts), source.kind);
   }
 
   return {

@@ -156,22 +156,15 @@ test.describe("File small company accounts page", () => {
     await expect(page.locator("#currentBalanceSheetTotals")).toContainText("Does not match");
   });
 
-  test("each required line of both years and the average number of employees start at 0, and the request reads them as 0", async ({
+  test("each required line of both years starts at 0, the request reads it as 0, and the employees of both years start empty", async ({
     page,
   }) => {
     await openFormView(page, { established: true });
-    for (const id of [
-      "currentTurnover",
-      "currentFixedAssets",
-      "currentCalledUpShareCapital",
-      "priorTurnover",
-      "priorCashAtBank",
-      "averageEmployees",
-    ]) {
+    for (const id of ["currentTurnover", "currentFixedAssets", "currentCalledUpShareCapital", "priorTurnover", "priorCashAtBank"]) {
       await expect(page.locator(`#${id}`), id).toHaveValue("0");
     }
+    for (const id of ["averageEmployees", "averageEmployeesPriorYear"]) await expect(page.locator(`#${id}`), id).toHaveValue("");
     const payload = await page.evaluate(() => buildAccountsPayload());
-    expect(payload.averageEmployees).toBe(0);
     expect(payload.smallCompany.profitAndLoss.currentYear.turnover).toBe(0);
     expect(payload.smallCompany.balanceSheet.currentYear.fixedAssets).toBe(0);
   });
@@ -1154,6 +1147,7 @@ test.describe("File small company accounts page - revising accounts from a recei
     await page.fill("#revisionAmendments", "Stocks are now shown.");
     const tomorrow = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
     await page.fill("#directorDateApproved", tomorrow);
+    await page.fill("#averageEmployeesPriorYear", "2");
     await page.fill("#accountingPolicies", "The accounts are prepared under the historical cost convention.");
     await page.evaluate(() => document.getElementById("accountsForm").requestSubmit());
     await expect(page.locator(".error-summary")).toContainText(
@@ -1169,6 +1163,7 @@ test.describe("File small company accounts page - revising accounts from a recei
     await page.fill("#accountingPolicies", "The accounts are prepared under the historical cost convention.");
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
     await page.fill("#directorDateApproved", today);
+    await page.fill("#averageEmployeesPriorYear", "2");
     await page.evaluate(() => {
       document.getElementById("periodEnd").value = "2098-12-31";
     });

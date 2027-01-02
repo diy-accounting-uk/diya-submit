@@ -108,6 +108,7 @@ async function fillForm(page, years) {
     for (const [field, value] of Object.entries(figures)) await page.fill(`#${prefix}${upperFirst(field)}`, String(value));
   }
   await page.fill("#averageEmployees", "2");
+  await page.fill("#averageEmployeesPriorYear", "2");
   await page.fill("#directorName", "Jo Director");
   await page.fill("#directorDateApproved", "2026-01-15");
   for (const id of [
@@ -372,11 +373,12 @@ test.describe("File micro-entity accounts page - the balance sheet adds up", () 
     expect(accounts.directorsAdvances).toBeUndefined();
   });
 
-  test("a form left at its starting 0s previews, with every amount and the average number of employees at 0", async ({ page }) => {
+  test("a form left at its starting 0s previews once the employees are given, with every amount at 0", async ({ page }) => {
     await openFormView(page);
     await expect(page.locator("#currentFixedAssets")).toHaveValue("0");
     await expect(page.locator("#priorFixedAssets")).toHaveValue("0");
-    await expect(page.locator("#averageEmployees")).toHaveValue("0");
+    await expect(page.locator("#averageEmployees")).toHaveValue("");
+    await expect(page.locator("#averageEmployeesPriorYear")).toHaveValue("");
     await fillForm(page, {});
     await page.fill("#averageEmployees", "0");
     await page.click("#previewBtn");

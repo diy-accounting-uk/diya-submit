@@ -827,6 +827,12 @@ window.WELSH_TEXT = {
   "ch.books-side-more": "Mae {count} arall.",
   "ch.books-side-none": "Na, llenwch y ffurflen gyda nhw fel gwerthiannau a phryniannau",
   "ch.books-side-refund": "Ie, peidiwch â llenwi dim",
+  "ch.books-size-micro-or-small":
+    "Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid. Gyda mwy, mae’n gwmni bach, oni bai ei fod yn ficro-endid y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.",
+  "ch.books-size-micro-small-or-larger":
+    "Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid, a chyda {overMicro} i {small}, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.",
+  "ch.books-size-small-or-larger":
+    "Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {small} neu lai, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.",
   "ch.books.add-capital": "Ychwanegu’r cyfranddalwyr a’r cyfalaf",
   "ch.books.auth-code": "Cod dilysu’r cwmni (dewisol)",
   "ch.books.auth-code-hint":
@@ -2132,7 +2138,7 @@ window.WELSH_TEXT = {
   "ch.ct600.problem-amount": "Rhowch swm mewn punnoedd, fel £600 neu £1,200",
   "ch.ct600.problem-date-approved": "Rhowch y dyddiad y cafodd y cyfrifon eu cymeradwyo",
   "ch.ct600.problem-declaration": "Derbyniwch y datganiad cyn i chi weld rhagolwg o’r Ffurflen Dreth",
-  "ch.ct600.problem-employees": "Rhowch nifer cyfartalog y gweithwyr fel rhif cyfan",
+  "ch.ct600.problem-employees": "Nodwch nifer cyfartalog y gweithwyr fel rhif cyfan",
   "ch.ct600.problem-labelled": "{label}: {message}",
   "ch.ct600.problem-loan-amount": "Rhowch y swm sy’n dal yn ddyledus mewn punnoedd cyfan, uwchlaw 0",
   "ch.ct600.problem-loan-lent":

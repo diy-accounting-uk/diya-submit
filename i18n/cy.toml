@@ -16973,7 +16973,7 @@ cy = '''Rhowch enw’r fasnach (o leiaf 2 nod)'''
 
 [strings."ch.ct600.problem-employees"]
 hash = "64511c2ec292"
-cy = '''Rhowch nifer cyfartalog y gweithwyr fel rhif cyfan'''
+cy = '''Nodwch nifer cyfartalog y gweithwyr fel rhif cyfan'''
 
 # no HMRC Welsh found
 
@@ -42784,3 +42784,23 @@ cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm 
 [strings."itsa-losses.filled-in-when-you-pick-a-145ef4"]
 hash = "145ef4ddc2c6"
 cy = '''Caiff ei lenwi pan fyddwch yn dewis busnes ar y dangosfwrdd Treth Incwm neu ar Manylion y busnes. Mae’n edrych fel XAIS12345678910.'''
+
+[strings."ch-micro-entity.enter-the-average-number-of-employees-710c15"]
+hash = "710c15ed81ab"
+cy = '''Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
+
+[strings."ch-small-company.enter-the-average-number-of-employees-710c15"]
+hash = "710c15ed81ab"
+cy = '''Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
+
+[strings."ch.books-size-micro-or-small"]
+hash = "6a2e2d441879"
+cy = '''Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid. Gyda mwy, mae’n gwmni bach, oni bai ei fod yn ficro-endid y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.'''
+
+[strings."ch.books-size-small-or-larger"]
+hash = "9fce297116f4"
+cy = '''Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {small} neu lai, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.'''
+
+[strings."ch.books-size-micro-small-or-larger"]
+hash = "9a2fec270eb9"
+cy = '''Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid, a chyda {overMicro} i {small}, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.'''

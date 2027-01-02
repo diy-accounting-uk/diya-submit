@@ -173,6 +173,11 @@
           "action": "fill",
           "target": "#averageEmployees",
           "value": "2"
+        },
+        {
+          "action": "fill",
+          "target": "#averageEmployeesPriorYear",
+          "value": "2"
         }
       ]
     },

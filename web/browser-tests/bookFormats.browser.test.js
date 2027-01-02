@@ -131,6 +131,7 @@ test.describe("the average number of employees on a company's forms", () => {
         await openAccountsPage(page, url + new URL(link).hash, COMPANY_NUMBER);
         await expect(page.locator("#directorName")).toHaveValue("Rowan Ashby", { timeout: 30_000 });
         await expect(page.locator("#averageEmployees")).toHaveValue(value);
+        await expect(page.locator("#averageEmployeesPriorYear")).toHaveValue("3");
       }
     });
   }

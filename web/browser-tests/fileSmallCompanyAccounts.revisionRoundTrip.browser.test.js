@@ -286,6 +286,7 @@ test.describe("Revising small company accounts without a change", () => {
       });
       await page.fill("#revisionNonCompliance", "The profit and loss account was left out.");
       await page.fill("#revisionAmendments", "The full copy is filed.");
+      await page.fill("#averageEmployeesPriorYear", "2");
       await page.fill("#directorDateApproved", "2026-11-20");
       await page.evaluate(() => document.getElementById("accountsForm").requestSubmit());
       await expect(page.locator("#previewView")).toBeVisible();
@@ -322,6 +323,7 @@ test.describe("Revising small company accounts without a change", () => {
     }, original);
     await page.fill("#revisionNonCompliance", "The interest rate of an advance was stated wrongly.");
     await page.fill("#revisionAmendments", "The advances note states the rate charged.");
+    await page.fill("#averageEmployeesPriorYear", "2");
     await page.fill("#directorDateApproved", "2026-11-20");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => document.getElementById("accountsForm").requestSubmit());

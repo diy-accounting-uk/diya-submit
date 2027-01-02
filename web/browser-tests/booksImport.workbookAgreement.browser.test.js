@@ -207,7 +207,6 @@ for (const [form, url] of FORMS) {
     const [employee] = book.employees;
     book.employees = Object.values(TYPED_WAGES_NAMES).map((name, index) => ({ ...employee, employeeID: String(index + 1), name }));
     await openAccountsPage(page, url, PRECISION.number);
-    await expect(page.locator("#averageEmployees")).toHaveValue("0");
     await chooseFile(page, "book.zip", Buffer.from(await writeDiyaGlZip({ book, lines })));
     await expect(status(page)).toContainText(FILLED, { timeout: 120_000 });
     await expect(page.locator("#averageEmployees")).toHaveValue("");

@@ -250,6 +250,7 @@
           "keyWord": "statements"
         },
         { "action": "click", "target": "#goingConcernBasisYes" },
+        { "action": "fill", "target": "#averageEmployeesPriorYear", "value": "2" },
         { "action": "hold", "ms": 700 }
       ]
     },

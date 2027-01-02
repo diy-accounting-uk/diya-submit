@@ -434,8 +434,7 @@
       fill: companyFill("fillSmallCompanyAccounts"),
       applyHandoff: async ({ figures, sourceFileName }) => {
         companySizes = await import("../lib/company-size.js");
-        (await loadCompanyForms()).refuseLargerCompany(companySizes.sizeOfSmallAccounts(figures), sourceFileName);
-        return companyForms.applySmallCompanyAccounts(figures, sourceFileName);
+        return (await loadCompanyForms()).applySmallCompanyAccounts(figures, sourceFileName, companySizes.sizeOfSmallAccounts(figures));
       },
       watched: [],
     },
@@ -914,7 +913,7 @@
         throw noAccounts(error);
       }
       companyForms.refuseLargerCompany(size, fileName, kind);
-      if (kind !== "micro-entity-accounts" || size === "micro") return false;
+      if (kind !== "micro-entity-accounts" || companySizes.canBeMicroEntity(size)) return false;
       const { HANDOFF_KEY } = window.handoffArrival;
       const { text } = JSON.parse(sessionStorage.getItem(HANDOFF_KEY));
       const sentOn = { text: JSON.stringify({ ...JSON.parse(text), kind: "small-company-accounts" }), sentOn: true };

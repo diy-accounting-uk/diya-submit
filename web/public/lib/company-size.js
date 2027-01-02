@@ -63,6 +63,21 @@ export function companySize({ periodStart, periodEnd, thisYear, lastYear }) {
   return "small";
 }
 
+// The sizes that a year allows, from the fewest employees to the most, while their number is not known.
+const EMPLOYEES_OF_EACH_RANGE = [LIMITS.micro.employees, LIMITS.small.employees, LIMITS.small.employees + 1];
+
+/**
+ * A size for a number of employees that the accounts may not give. Without the number it is the size that holds for every
+ * number, or else the sizes that turn on it, in their order: "micro-or-small", "small-or-larger" or "micro-or-small-or-larger".
+ */
+function sizeForEmployees(employees, sizeWith) {
+  if (employees !== undefined) return sizeWith(employees);
+  return [...new Set(EMPLOYEES_OF_EACH_RANGE.map(sizeWith))].join("-or-");
+}
+
+/** Whether a company of a size can be a micro-entity, for some number of employees when its size turns on them. */
+export const canBeMicroEntity = (size) => size.split("-or-").includes("micro");
+
 // Every heading of a micro-entity's balance sheet that shows an asset.
 const ASSET_HEADINGS = ["calledUpShareCapitalNotPaid", "fixedAssets", "currentAssets", "prepaymentsAccruedIncome"];
 
@@ -74,41 +89,41 @@ function balanceSheetTotal(sheet) {
  * The size of a company from its small company accounts, which give no balance sheet total: it is "larger" only when
  * the turnover and the employees are both over the limits.
  * @param {object} accounts - smallCompanyAccountsFromBook output
- * @returns {"micro"|"small"|"larger"}
+ * @returns {string} a size, or the sizes that turn on the employees (sizeForEmployees)
  */
 export function sizeOfSmallAccounts({ periodStart, periodEnd, profitAndLoss, averageNumberOfEmployees, priorAverageNumberOfEmployees }) {
-  return companySize({
-    periodStart,
-    periodEnd,
-    thisYear: { turnover: profitAndLoss.currentYear.turnover, employees: averageNumberOfEmployees },
-    lastYear: { turnover: profitAndLoss.priorYear?.turnover, employees: priorAverageNumberOfEmployees },
-  });
+  return sizeForEmployees(averageNumberOfEmployees, (employees) =>
+    companySize({
+      periodStart,
+      periodEnd,
+      thisYear: { turnover: profitAndLoss.currentYear.turnover, employees },
+      lastYear: { turnover: profitAndLoss.priorYear?.turnover, employees: priorAverageNumberOfEmployees },
+    }),
+  );
 }
 
 /**
  * The size of a book's company, from its micro-entity accounts. A book gives last year's balance sheet by its opening
  * balances, and the turnover and employees only when it holds the year itself.
  * @param {object} microAccounts - microEntityAccountsFromBook output
- * @returns {"micro"|"small"|"larger"}
+ * @returns {string} a size, or the sizes that turn on the employees (sizeForEmployees)
  */
 export function sizeOfBookCompany(microAccounts) {
   const { periodStart, periodEnd, profitAndLoss, balanceSheet, averageNumberOfEmployees } = microAccounts;
   // A book that starts with no balances says nothing of last year.
   const lastTotal = balanceSheetTotal(balanceSheet.priorYear) || undefined;
-  return companySize({
-    periodStart,
-    periodEnd,
-    thisYear: {
-      turnover: profitAndLoss.turnover,
-      balanceSheetTotal: balanceSheetTotal(balanceSheet.currentYear),
-      employees: averageNumberOfEmployees ?? 0,
-    },
-    lastYear: {
-      turnover: microAccounts.priorYearProfitAndLoss?.turnover,
-      balanceSheetTotal: lastTotal,
-      employees: microAccounts.priorAverageNumberOfEmployees,
-    },
-  });
+  return sizeForEmployees(averageNumberOfEmployees, (employees) =>
+    companySize({
+      periodStart,
+      periodEnd,
+      thisYear: { turnover: profitAndLoss.turnover, balanceSheetTotal: balanceSheetTotal(balanceSheet.currentYear), employees },
+      lastYear: {
+        turnover: microAccounts.priorYearProfitAndLoss?.turnover,
+        balanceSheetTotal: lastTotal,
+        employees: microAccounts.priorAverageNumberOfEmployees,
+      },
+    }),
+  );
 }
 
 // page-chrome.js gives the text in the reader's language; without it the English stands.
@@ -138,6 +153,37 @@ export function overMicroFileText(fileName) {
     "The company in {file} is over the micro-entity limits this year, or was last year. File small company accounts, unless it was a micro-entity last year and this is its first year over the limits.",
     { file: fileName },
   );
+}
+
+/**
+ * What a form says when the file does not give the number of employees and the company's size turns on it, or "" when the
+ * size holds for every number.
+ * @param {string} size - from sizeOfBookCompany or sizeOfSmallAccounts
+ */
+export function sizeTurnsOnEmployeesText(size, fileName) {
+  const values = { file: fileName, micro: LIMITS.micro.employees, overMicro: LIMITS.micro.employees + 1, small: LIMITS.small.employees };
+  switch (size) {
+    case "micro-or-small":
+      return siteText(
+        "ch.books-size-micro-or-small",
+        "{file} does not say how many employees the company had, and its size turns on that number. With {micro} or fewer it is a micro-entity. With more it is a small company, unless it was a micro-entity last year and this is its first year over the limits. Enter the average number of employees.",
+        values,
+      );
+    case "small-or-larger":
+      return siteText(
+        "ch.books-size-small-or-larger",
+        "{file} does not say how many employees the company had, and its size turns on that number. With {small} or fewer it is a small company. With more it is a larger one, whose accounts Submit does not file, unless it was a small company last year and this is its first year over the limits. Enter the average number of employees.",
+        values,
+      );
+    case "micro-or-small-or-larger":
+      return siteText(
+        "ch.books-size-micro-small-or-larger",
+        "{file} does not say how many employees the company had, and its size turns on that number. With {micro} or fewer it is a micro-entity, and with {overMicro} to {small} a small company. With more it is a larger one, whose accounts Submit does not file, unless it was a small company last year and this is its first year over the limits. Enter the average number of employees.",
+        values,
+      );
+    default:
+      return "";
+  }
 }
 
 /** What the small company form says when a link for the micro-entity form came on to it. */

@@ -67,6 +67,14 @@ async function fillYear(page, prefix, year) {
   await loggedFill(page, `#${prefix}CapitalAndReserves`, String(year.capitalAndReserves), `${prefix} capital and reserves`);
 }
 
+// The form asks for the previous period's employees unless these are the company's first accounts or a source gave them.
+async function givePriorEmployeesWhenAsked(page) {
+  const box = page.locator("#averageEmployeesPriorYear");
+  if ((await box.isVisible()) && (await box.inputValue()) === "") {
+    await loggedFill(page, "#averageEmployeesPriorYear", "2", "Average employees in the previous period");
+  }
+}
+
 export async function fillInAccountsForm(page, accounts, screenshotPath = defaultScreenshotPath) {
   await test.step("The user fills in the period, balance sheet, employees and director", async () => {
     await loggedFill(page, "#periodStart", accounts.periodStart, "Period start");
@@ -75,6 +83,7 @@ export async function fillInAccountsForm(page, accounts, screenshotPath = defaul
     await fillYear(page, "prior", accounts.balanceSheet.priorYear);
     await loggedFill(page, "#averageEmployees", String(accounts.averageEmployees), "Average employees");
     await loggedFill(page, "#directorName", accounts.director.name, "Director name");
+    await givePriorEmployeesWhenAsked(page);
     await loggedFill(page, "#directorDateApproved", accounts.director.dateApproved, "Date approved");
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
@@ -271,6 +280,7 @@ export async function fillInSmallCompanyAccountsForm(
     await loggedFill(page, "#averageEmployees", String(accounts.averageEmployees), "Average employees");
     await loggedFill(page, "#directors", accounts.directors.join("\n"), "Directors");
     await loggedFill(page, "#directorName", accounts.directors[0], "Director name");
+    await givePriorEmployeesWhenAsked(page);
     await loggedFill(page, "#directorDateApproved", accounts.dateApproved, "Date approved");
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
@@ -401,6 +411,7 @@ export async function fillAccountsFormFromBook(page, bookZipFile, expectedStatus
  */
 export async function completeMicroEntityAnswersTheBookLeaves(page, dateApproved, screenshotPath = defaultScreenshotPath) {
   await test.step("The user adds the approval date and the statements the book does not hold", async () => {
+    await givePriorEmployeesWhenAsked(page);
     await loggedFill(page, "#directorDateApproved", dateApproved, "Date approved");
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
@@ -419,6 +430,7 @@ export async function completeSmallCompanyAnswersTheBookLeaves(page, answers, sc
   await test.step("The user adds the activity, the policies, the approval date and the statements the book does not hold", async () => {
     await loggedFill(page, "#principalActivity", answers.principalActivity, "Principal activity");
     await loggedFill(page, "#accountingPolicies", answers.accountingPolicies, "Accounting policies");
+    await givePriorEmployeesWhenAsked(page);
     await loggedFill(page, "#directorDateApproved", answers.dateApproved, "Date approved");
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
@@ -499,6 +511,7 @@ export async function describeTheRevision(
     await loggedFill(page, "#averageEmployees", String(averageEmployees), "Average employees");
     await loggedFill(page, "#revisionNonCompliance", nonCompliance, "What was wrong with the original accounts");
     await loggedFill(page, "#revisionAmendments", amendments, "What the revised accounts change");
+    await givePriorEmployeesWhenAsked(page);
     await loggedFill(page, "#directorDateApproved", dateApproved, "Date approved");
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
@@ -586,6 +599,7 @@ export async function describeTheSmallCompanyRevision(
     await loggedFill(page, "#accountingPolicies", accounts.accountingPolicies, "Accounting policies");
     await loggedFill(page, "#revisionNonCompliance", revision.nonCompliance, "What was wrong with the original accounts");
     await loggedFill(page, "#revisionAmendments", revision.amendments, "What the revised accounts change");
+    await givePriorEmployeesWhenAsked(page);
     await loggedFill(page, "#directorDateApproved", revision.dateApproved, "Date approved");
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
