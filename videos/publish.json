@@ -4155,7 +4155,7 @@
           "step": 0,
           "headline": "Your balance, always on screen",
           "caption": "The header shows how many tokens you have left.",
-          "instruction": "Read your token balance in the header; each filing uses one token.",
+          "instruction": "Read your token balance in the header; a VAT return uses one token.",
           "startSeconds": 11,
           "thumb": "videos/tokens/balance-0-thumb.webp",
           "full": "videos/tokens/balance-0.webp",

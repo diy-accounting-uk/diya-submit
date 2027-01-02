@@ -32,7 +32,7 @@ test.describe("signed-out bundles and usage pages", () => {
 
     const catalogue = page.locator("#catalogBundles");
     await expect(catalogue).toBeVisible();
-    await expect(page.getByText("Each filing uses one token.")).toHaveCount(1);
+    await expect(page.getByText("Each VAT return, set of accounts and Company Tax Return uses one token.")).toHaveCount(1);
     await expect(catalogue.locator("button[data-bundle-id]").first()).toBeVisible({ timeout: 15000 });
     await expect(catalogue.locator("button[data-bundle-id='day-guest']")).toBeVisible();
     await expect(catalogue).toContainText("3 tokens for 24 hours.");

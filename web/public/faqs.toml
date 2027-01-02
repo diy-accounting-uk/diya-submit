@@ -683,7 +683,7 @@ question = "What do the bundles cost?"
 answer = """
 {{bundle-prices}}
 
-Each filing uses one token. Cancel any time. See the [Bundles](bundles.html) page to subscribe.
+Each VAT return, set of accounts and Company Tax Return uses one token. Cancel any time. See the [Bundles](bundles.html) page to subscribe.
 """
 keywords = ["price", "cost", "how much", "subscription", "resident vat", "resident ltd", "resident pro", "resident tax agent", "day pass", "cancel", "pay"]
 priority = 34

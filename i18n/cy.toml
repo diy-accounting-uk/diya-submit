@@ -204,10 +204,6 @@ cy = '''Ffeiliwch Ffurflenni TAW gyda CThEF a chyfrifon cwmni gyda Thŷ’r Cwmn
 hash = "25c70059633b"
 cy = '''Ffeiliwch Ffurflenni TAW a chyfrifon cwmni o’ch taenlen'''
 
-[strings."index.intro"]
-hash = "01d3e357dd83"
-cy = '''Ffeiliwch Ffurflenni TAW a Ffurflenni Treth y Cwmni gyda CThEF, a chyfrifon a datganiadau cadarnhau gyda Thŷ’r Cwmnïau, o’ch taenlen eich hun. Mae Ffurflenni TAW yn costio £0.99 y mis neu £9.99 y flwyddyn. Rhowch gynnig arni am ddim: mewngofnodwch a gofynnwch am docyn diwrnod ar y dudalen <a href="bundles.html">Bundles</a>. Mae’n rhoi 3 chredyd (tokens) i chi am 24 awr, digon ar gyfer 3 Ffurflen TAW. Mae pob ffeilio yn defnyddio 1 credyd.'''
-
 [strings."index.feedback-label"]
 hash = "6fc1976630fa"
 cy = '''Rhannu adborth'''
@@ -399,10 +395,6 @@ cy = '''Mae Ffurflenni TAW i CThEF yn costio £0.99 y mis neu £9.99 y flwyddyn.
 [strings."get-started.pass-heading"]
 hash = "e0e5828b7087"
 cy = '''Y tocyn diwrnod am ddim'''
-
-[strings."get-started.pass-1"]
-hash = "718c0ec00cf9"
-cy = '''Rhowch gynnig arni am ddim: mewngofnodwch a gofynnwch am docyn diwrnod ar y dudalen <a href="bundles.html">Bundles</a>. Mae’n rhoi 3 chredyd (tokens) i chi am 24 awr, digon ar gyfer 3 Ffurflen TAW. Mae pob ffeilio yn defnyddio 1 credyd. Gall hyd at 100 o westeion ddal tocyn diwrnod ar yr un pryd. Os yw’r tocynnau i gyd yn cael eu defnyddio, rhowch gynnig eto y diwrnod wedyn.'''
 
 [strings."get-started.pass-2"]
 hash = "18ebbd18fb4d"
@@ -607,10 +599,6 @@ cy = '''Eich Bundles presennol'''
 [strings."bundles.choose-a-bundle-dc582f"]
 hash = "dc582fa2ba6a"
 cy = '''Dewiswch Bundle'''
-
-[strings."bundles.each-filing-uses-one-token-7cedfa"]
-hash = "7cedfa047fe0"
-cy = '''Mae pob ffeilio yn defnyddio un credyd (token).'''
 
 [strings."bundles.have-a-pass-35ffd0"]
 hash = "35ffd00d104e"
@@ -22590,10 +22578,6 @@ cy = '''Mae <strong>Resident VAT</strong> yn costio £9.99 y flwyddyn neu £0.99
 hash = "66a8ebf922de"
 cy = '''Mae’r <strong>Tocyn diwrnod</strong> am ddim ac yn rhoi 3 chredyd (tokens) am 24 awr. Gallwch gyflwyno Ffurflenni TAW i CThEF.'''
 
-[strings."help.each-filing-uses-one-token-cancel-630a47"]
-hash = "630a47c2a7c1"
-cy = '''Mae pob ffeilio yn defnyddio 1 credyd. Canslwch unrhyw bryd. Gweler y dudalen <a href="bundles.html" target="_blank" rel="noopener">Bundles</a> i danysgrifio.'''
-
 [strings."help.how-do-i-cancel-my-subscription-2acad2"]
 hash = "2acad2bd0017"
 cy = '''Sut ydw i’n canslo fy nhanysgrifiad?'''
@@ -42237,14 +42221,6 @@ cy = '''Cynhyrchu'''
 hash = "1cb223cff2d6"
 cy = '''Cynhyrchwch becyn ar gyfer {company}, y flwyddyn a ddaeth i ben {date}, wedi’i lenwi o’r hyn sydd gan Dŷ’r Cwmnïau. Mae’r dudalen yn llwytho’r adeiladwr pecynnau (tua {size}) pan fydd yn adeiladu’r pecyn.'''
 
-[strings."terms.a-token-pays-for-one-filing-a04361"]
-hash = "a0436152c98c"
-cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol, addasiad, colled, hawliad neu ddatganiad terfynol Hunanasesiad, ffeilio gyda Thŷ’r Cwmnïau a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
-
-[strings."terms.last-updated-30-december-2026-ca62b2"]
-hash = "ca62b2a92e43"
-cy = '''Diweddarwyd ddiwethaf: 30 Rhagfyr 2026'''
-
 [strings."ch-tax-return.company-number-or-name-e01fd6"]
 hash = "e01fd6972ec5"
 cy = '''Rhif neu enw’r cwmni'''
@@ -42736,3 +42712,27 @@ cy = '''{name}: cydnabyddiaeth heblaw arian parod'''
 [strings."rates.national-insurance-for-the-self-employed-526873"]
 hash = "526873ca1fa9"
 cy = '''Yswiriant Gwladol i’r hunangyflogedig'''
+
+[strings."index.intro"]
+hash = "89a2cce2c042"
+cy = '''Ffeiliwch Ffurflenni TAW a Ffurflenni Treth y Cwmni gyda CThEF, a chyfrifon a datganiadau cadarnhau gyda Thŷ’r Cwmnïau, o’ch taenlen eich hun. Mae Ffurflenni TAW yn costio £0.99 y mis neu £9.99 y flwyddyn. Rhowch gynnig arni am ddim: mewngofnodwch a gofynnwch am docyn diwrnod ar y dudalen <a href="bundles.html">Bundles</a>. Mae’n rhoi 3 chredyd (tokens) i chi am 24 awr, digon ar gyfer 3 Ffurflen TAW. Mae pob Ffurflen TAW, set o gyfrifon a Ffurflen Dreth y Cwmni yn defnyddio un credyd.'''
+
+[strings."get-started.pass-1"]
+hash = "061a1bda74cb"
+cy = '''Rhowch gynnig arni am ddim: mewngofnodwch a gofynnwch am docyn diwrnod ar y dudalen <a href="bundles.html">Bundles</a>. Mae’n rhoi 3 chredyd (tokens) i chi am 24 awr, digon ar gyfer 3 Ffurflen TAW. Mae pob Ffurflen TAW, set o gyfrifon a Ffurflen Dreth y Cwmni yn defnyddio un credyd. Gall hyd at 100 o westeion ddal tocyn diwrnod ar yr un pryd. Os yw’r tocynnau i gyd yn cael eu defnyddio, rhowch gynnig eto y diwrnod wedyn.'''
+
+[strings."bundles.each-vat-return-set-of-accounts-aab964"]
+hash = "aab9643cabc8"
+cy = '''Mae pob Ffurflen TAW, set o gyfrifon a Ffurflen Dreth y Cwmni yn defnyddio un credyd (token).'''
+
+[strings."help.each-vat-return-set-of-accounts-3576ec"]
+hash = "3576ec469c31"
+cy = '''Mae pob Ffurflen TAW, set o gyfrifon a Ffurflen Dreth y Cwmni yn defnyddio un credyd. Canslwch unrhyw bryd. Gweler y dudalen <a href="bundles.html" target="_blank" rel="noopener">Bundles</a> i danysgrifio.'''
+
+[strings."terms.last-updated-2-january-2027-3ff097"]
+hash = "3ff097d31bbb"
+cy = '''Diweddarwyd ddiwethaf: 2 Ionawr 2027'''
+
+[strings."terms.a-token-pays-for-one-filing-09c0de"]
+hash = "09c0deef5571"
+cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol, addasiad, colled, hawliad neu ddatganiad terfynol Hunanasesiad, set o gyfrifon a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw datganiad cadarnhau, na newid swyddfa gofrestredig neu gyfeiriad e-bost cofrestredig cwmni, yn costio credyd. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
