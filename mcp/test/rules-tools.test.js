@@ -78,7 +78,7 @@ describe("look_up_rule", () => {
 
   it("finds a deadline by its words and answers its words, quote, link and date read", () => {
     const { matches, guidance } = lookUpRule({}, { query: "accounts due 9 months" });
-    expect(matches.map((match) => match.id)).toEqual(["ch-accounts-9-months"]);
+    expect(matches[0].id).toBe("ch-accounts-9-months");
     expect(matches[0].display).toContain("9 months after the end of the company's financial year");
     expect(matches[0].sources[0]).toEqual(
       expect.objectContaining({
@@ -137,6 +137,45 @@ describe("look_up_rule", () => {
       expect(match.value).toContain(words);
       expect(match.sources[0].quote).toContain(words);
     }
+  });
+
+  it.each([
+    ["foster carer", "itsa-mtd-exemptions"],
+    ["exempt", "itsa-mtd-exemptions"],
+    ["digitally excluded", "itsa-mtd-exemptions"],
+    ["I go through bankruptcy, am I exempt from MTD?", "itsa-mtd-exemptions"],
+    ["do landlords have to use making tax digital", "itsa-mtd-over-50k-2026-04"],
+    ["quarterly update deadline", "itsa-quarterly-update-deadlines"],
+    ["when is self assessment due", "sa-balancing-payment"],
+    ["payments on account", "sa-payments-on-account"],
+    ["what is the personal allowance", "income-tax-personal-allowance-2025-26"],
+    ["mileage rate for my car", "mileage-car-first-10000-2025-26"],
+    ["late VAT return penalty", "vat-penalty-200"],
+    ["when do I pay my VAT", "vat-payment-same-deadline"],
+    ["VAT registration threshold", "vat-registration-threshold-2025-26"],
+    ["CIS deduction rate", "cis-deduction-registered-2025-26"],
+    ["corporation tax small profits", "corporation-tax-small-profits-rate-fy2025"],
+    ["when are company accounts due", "ch-accounts-9-months"],
+    ["confirmation statement deadline", "ch-confirmation-statement-12-months"],
+  ])("answers a person's question with the rule it is about first: %s", (query, id) => {
+    expect(findRules(query)[0]?.id).toBe(id);
+  });
+
+  it.each([
+    "student loan repayment",
+    "capital gains tax allowance",
+    "stamp duty on a house",
+    "holiday pay",
+    "company car tax",
+    "tax",
+    "what is it",
+  ])("answers no rule on a subject that it holds none about: %s", (query) => {
+    expect(findRules(query)).toEqual([]);
+  });
+
+  it("puts each rule that a title finds before one that its text finds", () => {
+    const ids = findRules("when is self assessment due").map((rule) => rule.id);
+    expect(ids).toEqual(["sa-balancing-payment", "sa-payments-on-account", "itsa-mtd-exemptions"]);
   });
 
   it("answers no match, and says not to give a figure from memory, for a rule it does not hold", () => {

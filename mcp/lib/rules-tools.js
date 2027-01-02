@@ -45,9 +45,20 @@ const NO_MATCH_GUIDANCE =
   "Companies House; do not give a figure from memory.";
 
 const MOST_MATCHES = 8;
-const IGNORED_WORDS = new Set(["a", "an", "and", "are", "for", "how", "is", "it", "of", "on", "the", "to", "what", "when", "which"]);
-// Words that most rules hold, which rank a match but never make one.
-const COMMON_WORDS = new Set(["tax", "rate", "rule"]);
+// The words of a question that name no subject.
+const IGNORED_WORDS = new Set(
+  (
+    "a about after all am an and any are as at be before by can do does for from get go goes had has have how i if in is it its me much " +
+    "must my need of on or our should that the their there they this through to up us we what when where which who why will with you your"
+  ).split(" "),
+);
+// The part of a question's subject words that a rule holds before it is an answer.
+const LEAST_SHARE = 0.6;
+
+function singular(word) {
+  if (word.length > 4 && word.endsWith("ies")) return `${word.slice(0, -3)}y`;
+  return word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word;
+}
 
 const wordsOf = (text) =>
   text
@@ -56,14 +67,31 @@ const wordsOf = (text) =>
     .split(" ")
     .map((word) => word.replace(/\.$/, ""))
     .filter((word) => word && !IGNORED_WORDS.has(word))
-    .map((word) => (word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word));
+    .map(singular);
 
-const SEARCH_WORDS = new Map(
-  RULES.map((rule) => [
-    rule.id,
-    new Set(wordsOf([rule.id.replace(/-/g, " "), rule.title, rule.period ?? "", ...rule.sources.map((source) => source.title)].join(" "))),
-  ]),
-);
+// "pay", "paying" and "payment" are one word to a title. They are three to a rule's text, which speaks of more than the
+// rule's subject.
+const stemOf = (word) => word.replace(/^(.{3,}?)(?:ment|ing|ion|ed)$/, "$1");
+
+const SEARCHED_RULES = RULES.map((rule, order) => {
+  const titles = wordsOf(
+    [rule.id.replace(/-/g, " "), rule.title, rule.period ?? "", ...rule.sources.map((source) => source.title)].join(" "),
+  );
+  return {
+    rule,
+    order,
+    words: new Set([...titles, ...(typeof rule.value === "string" ? wordsOf(rule.value) : [])]),
+    titleStems: new Set(titles.map(stemOf)),
+    ownTitleStems: new Set(wordsOf(rule.title).map(stemOf)),
+  };
+});
+
+const rulesWith = new Map();
+for (const { words } of SEARCHED_RULES) for (const word of words) rulesWith.set(word, (rulesWith.get(word) ?? 0) + 1);
+// A word that most rules hold ranks a match but never makes one.
+const isCommon = (word) => (rulesWith.get(word) ?? 0) > RULES.length / 2;
+// The fewer rules hold a word, the more it says about which one is meant.
+const weightOf = (words) => words.reduce((sum, word) => sum + Math.log(1 + RULES.length / (rulesWith.get(word) ?? 1)), 0);
 
 const answerOf = ({ id, title, period, date, value, display, sources }) => ({
   id,
@@ -76,24 +104,35 @@ const answerOf = ({ id, title, period, date, value, display, sources }) => ({
 });
 
 /**
- * The rules and rates whose fact id is the query, or whose id, title, period and source titles hold
- * most of its words other than the common ones, best first.
+ * The rules and rates whose fact id is the query, or that hold most of its words other than the common ones: first those
+ * that hold them in their id, title, period or source titles, then those that need their text for it, each best first.
  * @param {string} query
  * @returns {Array<object>}
  */
 export function findRules(query) {
   const exact = RULES_BY_ID.get(query.trim().toLowerCase());
   if (exact) return [exact];
-  const words = [...new Set(wordsOf(query))];
-  const telling = words.filter((word) => !COMMON_WORDS.has(word));
+  const asked = [...new Set(wordsOf(query))];
+  const telling = asked.filter((word) => !isCommon(word));
   if (telling.length === 0) return [];
-  const needed = Math.ceil(telling.length * 0.6);
-  return RULES.map((rule, order) => {
-    const held = SEARCH_WORDS.get(rule.id);
-    return { rule, order, telling: telling.filter((word) => held.has(word)).length, all: words.filter((word) => held.has(word)).length };
+  const needed = Math.ceil(telling.length * LEAST_SHARE);
+  return SEARCHED_RULES.map(({ rule, order, words, titleStems, ownTitleStems }) => {
+    const inTitles = telling.filter((word) => titleStems.has(stemOf(word)));
+    const held = telling.filter((word) => words.has(word));
+    return {
+      rule,
+      order,
+      isByTitle: inTitles.length >= needed,
+      isByText: held.length >= needed,
+      weight: weightOf(inTitles) + weightOf(held),
+      all: asked.filter((word) => titleStems.has(stemOf(word))).length,
+      shareOfTitle: telling.filter((word) => ownTitleStems.has(stemOf(word))).length / ownTitleStems.size,
+    };
   })
-    .filter(({ telling: count }) => count >= needed)
-    .sort((a, b) => b.telling - a.telling || b.all - a.all || a.order - b.order)
+    .filter(({ isByTitle, isByText }) => isByTitle || isByText)
+    .sort(
+      (a, b) => b.isByTitle - a.isByTitle || b.weight - a.weight || b.all - a.all || b.shareOfTitle - a.shareOfTitle || a.order - b.order,
+    )
     .slice(0, MOST_MATCHES)
     .map(({ rule }) => rule);
 }
