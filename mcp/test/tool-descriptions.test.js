@@ -60,6 +60,10 @@ describe("the descriptions prod's tools/list answers", () => {
     }
   });
 
+  it("stays under 150,000 bytes, which an assistant reads whole at the start of a conversation", async () => {
+    expect(Buffer.byteLength(JSON.stringify(await prodTools()))).toBeLessThan(150_000);
+  });
+
   it("names a tool that prod leaves out only for a connector that lists it", async () => {
     const leftOut = [...new Set([...HOSTED_TOOL_NAMES, ...Object.keys(TOOLS)])].filter((name) => !PROD_TOOLS.includes(name));
     for (const tool of await prodTools()) {

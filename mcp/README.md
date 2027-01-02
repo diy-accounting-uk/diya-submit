@@ -68,7 +68,7 @@ HMRC requires data about the device behind each request. The two surfaces send d
 
 | Tool | Does |
 |---|---|
-| `open_book` | Loads a book from a path: a directory of `book.toml` + `lines.jsonl`, or one file the engine reads (a workbook, a package zip, a diya-gl zip, a diya-gl JSON file). Answers the product, entity, period, line count and the book checks summary. |
+| `open_book` | Loads a book from a path: a directory of `book.toml` + `lines.jsonl`, or one file the engine reads (a workbook, a package zip, a diya-gl zip, a diya-gl JSON file). Answers the product, entity, period, line count and the book checks summary. `yearEnd` and `use` carry the person's answers about a package (below). |
 | `save_book` | Writes the session's book to a path as `diya-gl-dir`, `diya-gl-zip`, `json`, `xlsx` or `zip`. The last two compose the product's workbook from the site's templates. |
 | `derive_itsa_quarterly_update` | One period of HMRC's Self Employment Business API from a self-employed book: the period's own figures in a tax year filed as dated period summaries, the running total from 6 April in a year filed as cumulative period summaries (2025-26 on). `periodEndDate` picks the period; `quarterlyPeriodType` is `standard` or `calendar`. A field the book cannot source is omitted, never sent as zero. |
 | `derive_itsa_annual_submission` | The year's allowances and adjustments for the annual submission, restricted to the fields HMRC accepts for that tax year (`sa103-mtd-mapping.json`'s `api.years`). With `path`, also written as the JSON file the site's annual submission page imports. |
@@ -96,6 +96,15 @@ The filing tools call the deployed REST API at `DIYA_SUBMIT_BASE_URL` with the M
 
 One book per session, in memory. `open_book` replaces it. The Income Tax tools live in `lib/itsa-tools.js`
 and register through `registerItsaTools(server, session)`.
+
+## A package with a copy of a workbook
+
+A package zip can hold a workbook twice, such as `Purchases.xlsx` and `Purchases(AutoRecovered).xlsx`, or the whole package in two
+folders. The tool is then refused with each copy: its name, the day it was saved, its entries and their total. The assistant asks the
+person which one is right and calls again with the name in `use`, a list with one name for each question. A name that is no copy of the
+package is refused. These tools take `use`: `open_book` with `path`, `write_finance_package` with `bookPath`, and, on the hosted
+connector, `derive_vat_return`, `prepare_vat_return`, `prepare_micro_entity_accounts`, `prepare_small_company_accounts` and
+`check_tutorial_step` with `base64`.
 
 ## Test
 

@@ -10,25 +10,24 @@
 // input and writes the files it hands back to a local directory.
 
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { resolve as resolvePath } from "node:path";
+import { basename, resolve as resolvePath } from "node:path";
 
-import { extractBookFromFile } from "@diy-accounting-uk/diya-gl/dist/app/bin/export.js";
 import { nodeResourceLoader } from "@diy-accounting-uk/diya-gl/dist/app/lib/app-resources.js";
+import { frcSuiteConcepts } from "@diy-accounting-uk/diya-gl/dist/app/lib/frc-suite-concepts-node.js";
 import { loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
 import { saveWorkbookFiles } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 
-import {
-  declaresFlatRateScheme,
-  flatRatePackageRefusal,
-  flatRateWorkbookOf,
-  withFlatRateScheme,
-} from "../../../app/services/vatFlatRate.js";
+import { declaresFlatRateScheme, flatRatePackageRefusal } from "../../../app/services/vatFlatRate.js";
+import { readGivenFile, refuseUseWithoutAPackage } from "../copy-to-read.js";
 
 // The book and lines to write, from whichever of bookPath or book+lines the
 // caller gave. A directory is read as book.toml + lines.jsonl; a file is
 // read by content, the same sniffing open_book uses.
-async function resolveBook({ bookPath, book, lines }) {
-  if (book && lines) return { book, lines };
+async function resolveBook({ bookPath, book, lines, yearEnd, use }) {
+  if (book && lines) {
+    refuseUseWithoutAPackage(use);
+    return { book, lines };
+  }
   if (!bookPath) throw new Error("write_finance_package requires bookPath, or book and lines");
   const resolved = resolvePath(bookPath);
   if (!existsSync(resolved)) throw new Error(`No such file or directory: ${resolved}`);
@@ -36,10 +35,10 @@ async function resolveBook({ bookPath, book, lines }) {
     for (const name of ["book.toml", "lines.jsonl"]) {
       if (!existsSync(resolvePath(resolved, name))) throw new Error(`${resolved} has no ${name}`);
     }
+    refuseUseWithoutAPackage(use);
     return loadDiyaGlData(resolved);
   }
-  const read = await extractBookFromFile(resolved);
-  return (await flatRateWorkbookOf(readFileSync(resolved))) ? { ...read, book: withFlatRateScheme(read.book) } : read;
+  return readGivenFile(readFileSync(resolved), basename(resolved), { yearEnd, use, suiteConcepts: frcSuiteConcepts });
 }
 
 /**
@@ -52,14 +51,16 @@ async function resolveBook({ bookPath, book, lines }) {
  * @param {string} [params.bookPath] - a diya-gl-dir (book.toml + lines.jsonl), or any file the engine reads
  * @param {Object} [params.book] - a parsed book.toml, instead of bookPath
  * @param {Array} [params.lines] - parsed lines.jsonl entries, instead of bookPath
+ * @param {string} [params.yearEnd] - the year end that the person confirmed for a workbook in bookPath, YYYY-MM-DD
+ * @param {string[]} [params.use] - the names of the copies to read, for a package in bookPath that has a workbook twice
  * @param {string} [params.templatePackagePath] - the spreadsheets repository's app/ directory, read directly
  *   instead of fetching the workbook templates over the network on first use
  * @param {string} params.outputDir - the directory the package's own named directory is written under
  * @returns {Promise<{ outputDir: string, product: string, dirName: string, files: string[] }>}
  */
-export async function writeFinancePackage({ bookPath, book, lines, templatePackagePath, outputDir } = {}) {
+export async function writeFinancePackage({ bookPath, book, lines, yearEnd, use, templatePackagePath, outputDir } = {}) {
   if (!outputDir) throw new Error("write_finance_package requires outputDir");
-  const resolved = await resolveBook({ bookPath, book, lines });
+  const resolved = await resolveBook({ bookPath, book, lines, yearEnd, use });
   if (declaresFlatRateScheme(resolved.book)) throw new Error(flatRatePackageRefusal());
   const options = templatePackagePath ? { resources: nodeResourceLoader(resolvePath(templatePackagePath)) } : {};
 

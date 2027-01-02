@@ -25,11 +25,12 @@ import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, resolve as resolvePath } from "node:path";
 
-import { calculatedResultsFor, extractBookFromFile } from "@diy-accounting-uk/diya-gl/dist/app/bin/export.js";
+import { calculatedResultsFor } from "@diy-accounting-uk/diya-gl/dist/app/bin/export.js";
 import { runBookChecks, bookChecksJson } from "@diy-accounting-uk/diya-gl/dist/app/lib/book-checks.js";
 import { canonicalBookToml, canonicalLinesJsonl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-canonical.js";
 import { calculateFromDiyaGl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-calculator.js";
 import { readBookSource, writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
+import { frcSuiteConcepts } from "@diy-accounting-uk/diya-gl/dist/app/lib/frc-suite-concepts-node.js";
 import { leftOutInWords, leftOutReason } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
 import { agreementInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
 import { diyaGlToScenario, loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
@@ -41,10 +42,11 @@ import { calculateExpectedTax } from "@diy-accounting-uk/diya-gl/dist/app/lib/ta
 import { PROVENANCE_DATA } from "@diy-accounting-uk/diya-gl/dist/app/lib/provenance-data.js";
 
 import { reportOfBook } from "../../app/services/bookReport.js";
-import { declaresFlatRateScheme, flatRatePackageRefusal, flatRateWorkbookOf, withFlatRateScheme } from "../../app/services/vatFlatRate.js";
+import { declaresFlatRateScheme, flatRatePackageRefusal } from "../../app/services/vatFlatRate.js";
 import { storedCredentials } from "./auth.js";
 import { desktopClientHeaders } from "./client-headers.js";
 import { UNKNOWN_CLIENT } from "./client-kind.js";
+import { readGivenFile, refuseUseWithoutAPackage } from "./copy-to-read.js";
 
 export const SAVE_FORMATS = ["diya-gl-dir", "diya-gl-zip", "json", "xlsx", "zip"];
 
@@ -357,10 +359,12 @@ export function withNewerVersionNotice(handler) {
  * session's loaded book.
  * A workbook answers its own accounts against the figures worked out from its entries, and the rows that the book leaves out.
  * @param {Object} session
- * @param {{path: string, yearEnd?: string} | {cloud: true, bookId: string, clientId?: string}} params
+ * @param {{path: string, yearEnd?: string, use?: string[]} | {cloud: true, bookId: string, clientId?: string}} params - use names
+ *   each copy to read of a package that has a workbook twice
  */
-export async function openBook(session, { path, cloud, bookId, clientId, yearEnd } = {}) {
+export async function openBook(session, { path, cloud, bookId, clientId, yearEnd, use } = {}) {
   if (cloud) {
+    refuseUseWithoutAPackage(use);
     const summary = await openCloudBook(session, { bookId, clientId });
     session.newerVersionOf = null;
     return summary;
@@ -378,11 +382,15 @@ export async function openBook(session, { path, cloud, bookId, clientId, yearEnd
     for (const name of ["book.toml", "lines.jsonl"]) {
       if (!existsSync(resolvePath(resolved, name))) throw new Error(`${resolved} has no ${name}`);
     }
+    refuseUseWithoutAPackage(use);
     ({ book, lines } = loadDiyaGlData(resolved));
     kind = "diya-gl-dir";
   } else {
-    ({ book, lines, agreement, leftOut } = await extractBookFromFile(resolved, { yearEnd }));
-    if (await flatRateWorkbookOf(readFileSync(resolved))) book = withFlatRateScheme(book);
+    ({ book, lines, agreement, leftOut } = await readGivenFile(readFileSync(resolved), basename(resolved), {
+      yearEnd,
+      use,
+      suiteConcepts: frcSuiteConcepts,
+    }));
     kind = "file";
   }
 
