@@ -88,7 +88,7 @@ class SubmitApplicationCdkResourceTest extends SubmitApplicationCdkTestEnvironme
 
         infof("Created stack:", submitApplication.hmrcStack.getStackName());
         Template hmrcStackTemplate = Template.fromStack(submitApplication.hmrcStack);
-        hmrcStackTemplate.resourceCountIs("AWS::Lambda::Function", 51);
+        hmrcStackTemplate.resourceCountIs("AWS::Lambda::Function", 49);
         assertFunctionsNameHeaderCheckQueue(hmrcStackTemplate, "hmrc-fph-check-queue");
         // Every HMRC caller keeps a queue check pair of its own; the receipt read is the only
         // function under /api/v1/hmrc here that does not call HMRC.
@@ -102,7 +102,6 @@ class SubmitApplicationCdkResourceTest extends SubmitApplicationCdkTestEnvironme
                         "hmrc-itsa-business-details-get",
                         "hmrc-itsa-calculation-get",
                         "hmrc-itsa-calculation-trigger-post",
-                        "hmrc-itsa-calculations-get",
                         "hmrc-itsa-crystallisation-get",
                         "hmrc-itsa-final-declaration-post",
                         "hmrc-itsa-obligations-get",
@@ -168,7 +167,7 @@ class SubmitApplicationCdkResourceTest extends SubmitApplicationCdkTestEnvironme
 
         infof("Created stack:", submitApplication.hmrcItsaReliefsStack.getStackName());
         Template hmrcItsaReliefsStackTemplate = Template.fromStack(submitApplication.hmrcItsaReliefsStack);
-        hmrcItsaReliefsStackTemplate.resourceCountIs("AWS::Lambda::Function", 28);
+        hmrcItsaReliefsStackTemplate.resourceCountIs("AWS::Lambda::Function", 30);
         assertFunctionsNameHeaderCheckQueue(hmrcItsaReliefsStackTemplate, "hmrc-fph-check-queue");
         Template hmrcItsaAddOnsStackTemplate = Template.fromStack(submitApplication.hmrcItsaAddOnsStack);
         hmrcItsaAddOnsStackTemplate.resourceCountIs("AWS::Lambda::Function", 40);

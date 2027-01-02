@@ -141,10 +141,6 @@ public class HmrcStack extends Stack {
     public Function hmrcItsaCalculationGetLambda;
     public ILogGroup hmrcItsaCalculationGetLambdaLogGroup;
 
-    public AbstractApiLambdaProps hmrcItsaCalculationsGetLambdaProps;
-    public Function hmrcItsaCalculationsGetLambda;
-    public ILogGroup hmrcItsaCalculationsGetLambdaLogGroup;
-
     public AbstractApiLambdaProps hmrcItsaFinalDeclarationPostLambdaProps;
     public Function hmrcItsaFinalDeclarationPostLambda;
     public ILogGroup hmrcItsaFinalDeclarationPostLambdaLogGroup;
@@ -336,12 +332,6 @@ public class HmrcStack extends Stack {
                 this,
                 "ImportedHmrcItsaCalculationGetAsyncRequestsTable-%s".formatted(props.deploymentName()),
                 props.sharedNames().data.hmrcItsaCalculationGetAsyncRequestsTableName);
-
-        // Lookup existing DynamoDB HMRC ITSA calculations list async request table
-        ITable hmrcItsaCalculationsGetAsyncRequestsTable = Table.fromTableName(
-                this,
-                "ImportedHmrcItsaCalculationsGetAsyncRequestsTable-%s".formatted(props.deploymentName()),
-                props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName);
 
         // Lookup existing DynamoDB HMRC ITSA final declaration async request table
         ITable hmrcItsaFinalDeclarationPostAsyncRequestsTable = Table.fromTableName(
@@ -2523,98 +2513,6 @@ public class HmrcStack extends Stack {
                 "Granted DynamoDB and Secrets Manager salt permissions to %s and its worker",
                 this.hmrcItsaCalculationGetLambda.getFunctionName());
 
-        // ITSA tax calculations list
-        var itsaCalculationsGetLambdaEnv = new PopulatedMap<String, String>()
-                .with("DIY_SUBMIT_BASE_URL", props.sharedNames().publicBaseUrl)
-                .with("HMRC_BASE_URI", props.hmrcBaseUri())
-                .with("HMRC_SANDBOX_BASE_URI", props.hmrcSandboxBaseUri())
-                .with("BUNDLE_DYNAMODB_TABLE_NAME", props.sharedNames().data.bundlesTableName)
-                .with("HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME", hmrcApiRequestsTable.getTableName())
-                .with(
-                        "HMRC_ITSA_CALCULATIONS_GET_ASYNC_REQUESTS_TABLE_NAME",
-                        hmrcItsaCalculationsGetAsyncRequestsTable.getTableName())
-                .with("ACTIVITY_BUS_NAME", props.sharedNames().activity.activityBusName)
-                .with("ENVIRONMENT_NAME", props.envName());
-        IntegrationCallAccess.addEnv(
-                itsaCalculationsGetLambdaEnv,
-                props.sharedNames().data.integrationCallsTableName,
-                props.deploymentName());
-        if (props.mcpUserPoolClientId() != null && !props.mcpUserPoolClientId().isBlank()) {
-            itsaCalculationsGetLambdaEnv.with("COGNITO_MCP_CLIENT_ID", props.mcpUserPoolClientId());
-        }
-        withGrantEnv(itsaCalculationsGetLambdaEnv, grantStore, props);
-        var hmrcItsaCalculationsGetLambdaUrlOrigin = new AsyncApiLambda(
-                this,
-                AsyncApiLambdaProps.builder()
-                        .idPrefix(props.sharedNames().hmrc.hmrcItsaCalculationsGetIngestLambdaFunctionName)
-                        .baseImageTag(props.baseImageTag())
-                        .ecrRepositoryName(props.sharedNames().ecr.ecrRepositoryName)
-                        .ecrRepositoryArn(props.sharedNames().ecr.ecrRepositoryArn)
-                        .ingestFunctionName(props.sharedNames().hmrc.hmrcItsaCalculationsGetIngestLambdaFunctionName)
-                        .callsExternalApi(true)
-                        .ingestHandler(props.sharedNames().hmrc.hmrcItsaCalculationsGetIngestLambdaHandler)
-                        .ingestLambdaArn(props.sharedNames().hmrc.hmrcItsaCalculationsGetIngestLambdaArn)
-                        .ingestProvisionedConcurrencyAliasArn(props.sharedNames()
-                                .hmrc
-                                .hmrcItsaCalculationsGetIngestProvisionedConcurrencyLambdaAliasArn)
-                        .workerFunctionName(props.sharedNames().hmrc.hmrcItsaCalculationsGetWorkerLambdaFunctionName)
-                        .workerHandler(props.sharedNames().hmrc.hmrcItsaCalculationsGetWorkerLambdaHandler)
-                        .workerLambdaArn(props.sharedNames().hmrc.hmrcItsaCalculationsGetWorkerLambdaArn)
-                        .workerProvisionedConcurrencyAliasArn(props.sharedNames()
-                                .hmrc
-                                .hmrcItsaCalculationsGetWorkerProvisionedConcurrencyLambdaAliasArn)
-                        .workerQueueName(props.sharedNames().hmrc.hmrcItsaCalculationsGetLambdaQueueName)
-                        .workerDeadLetterQueueName(
-                                props.sharedNames().hmrc.hmrcItsaCalculationsGetLambdaDeadLetterQueueName)
-                        .workerProvisionedConcurrency(0)
-                        .workerLambdaTimeout(Duration.seconds(120))
-                        .queueVisibilityTimeout(Duration.seconds(140))
-                        .provisionedConcurrencyAliasName(props.sharedNames().provisionedConcurrencyAliasName)
-                        .httpMethod(props.sharedNames().hmrc.hmrcItsaCalculationsGetLambdaHttpMethod)
-                        .urlPath(props.sharedNames().hmrc.hmrcItsaCalculationsGetLambdaUrlPath)
-                        .jwtAuthorizer(props.sharedNames().hmrc.hmrcItsaCalculationsGetLambdaJwtAuthorizer)
-                        .customAuthorizer(props.sharedNames().hmrc.hmrcItsaCalculationsGetLambdaCustomAuthorizer)
-                        .environment(itsaCalculationsGetLambdaEnv)
-                        .build());
-
-        // Update API environment with SQS queue URL
-        itsaCalculationsGetLambdaEnv.put("SQS_QUEUE_URL", hmrcItsaCalculationsGetLambdaUrlOrigin.queue.getQueueUrl());
-
-        this.hmrcItsaCalculationsGetLambdaProps = hmrcItsaCalculationsGetLambdaUrlOrigin.apiProps;
-        this.hmrcItsaCalculationsGetLambda = hmrcItsaCalculationsGetLambdaUrlOrigin.ingestLambda;
-        grantGrantAccess(this.hmrcItsaCalculationsGetLambda, grantStore, props);
-        this.hmrcItsaCalculationsGetLambdaLogGroup = hmrcItsaCalculationsGetLambdaUrlOrigin.logGroup;
-        this.lambdaFunctionProps.add(this.hmrcItsaCalculationsGetLambdaProps);
-        infof(
-                "Created Async API Lambda %s for ITSA calculations list with ingestHandler %s and worker %s",
-                this.hmrcItsaCalculationsGetLambda.getNode().getId(),
-                props.sharedNames().hmrc.hmrcItsaCalculationsGetIngestLambdaHandler,
-                props.sharedNames().hmrc.hmrcItsaCalculationsGetWorkerLambdaHandler);
-
-        // Grant the ITSA calculations list Lambda and its worker permission to access DynamoDB Bundles Table
-        List.of(this.hmrcItsaCalculationsGetLambda, hmrcItsaCalculationsGetLambdaUrlOrigin.workerLambda)
-                .forEach(fn -> {
-                    bundlesTable.grant(fn, "dynamodb:Query");
-                    hmrcApiRequestsTable.grant(fn, "dynamodb:PutItem");
-                    hmrcItsaCalculationsGetAsyncRequestsTable.grant(fn, "dynamodb:GetItem", "dynamodb:UpdateItem");
-
-                    // Grant access to user sub hash salt secret in Secrets Manager
-                    SubHashSaltHelper.grantSaltAccess(fn, region, account, props.envName());
-
-                    // enforceBundles() grants the operator bundle to an email on the operator list
-                    OperatorEmailsHelper.grantOperatorEmailsAccess(fn, region, account, props.envName());
-
-                    // Grant EventBridge PutEvents permission
-                    fn.addToRolePolicy(PolicyStatement.Builder.create()
-                            .effect(Effect.ALLOW)
-                            .actions(List.of("events:PutEvents"))
-                            .resources(List.of(activityBusArn))
-                            .build());
-                });
-        infof(
-                "Granted DynamoDB and Secrets Manager salt permissions to %s and its worker",
-                this.hmrcItsaCalculationsGetLambda.getFunctionName());
-
         // ITSA final declaration
         var itsaFinalDeclarationPostLambdaEnv = new PopulatedMap<String, String>()
                 .with("DIY_SUBMIT_BASE_URL", props.sharedNames().publicBaseUrl)
@@ -2972,7 +2870,6 @@ public class HmrcStack extends Stack {
                         hmrcItsaBsasSelfEmploymentAdjustPostLambdaUrlOrigin,
                         hmrcItsaCalculationTriggerPostLambdaUrlOrigin,
                         hmrcItsaCalculationGetLambdaUrlOrigin,
-                        hmrcItsaCalculationsGetLambdaUrlOrigin,
                         hmrcItsaFinalDeclarationPostLambdaUrlOrigin,
                         myReceiptsLambdaUrlOrigin,
                         hmrcVatPaymentStartPostLambdaUrlOrigin,

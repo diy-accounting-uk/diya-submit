@@ -1716,12 +1716,10 @@ export async function countDiyaGlBooks(s3Client, Bucket) {
 }
 
 /**
- * The paying subscribers of the latest month, each row an acquisition channel and bundle
- * with its active subscribers, monthly recurring revenue, annualised recurring revenue and the
- * month's cash, and the four figures added over every row. A subscriber with no recorded channel
- * reads "unknown". The totals add the rows, so a customer paying for two bundles counts once in
- * each. A recurring figure is null when a charge's billing interval is not known, and so is its
- * total.
+ * The paying subscribers of the latest month: each acquisition channel and bundle, and the totals over
+ * every row, so a customer paying for two bundles counts once in each. A subscriber with no recorded
+ * channel reads "unknown". A recurring figure is null when a charge's billing interval is not known, and
+ * so is its total.
  *
  * @returns {Promise<{month: string|null, rows: Array<{source: string, bundleId: string, subscribers: number, mrrGbp: number|null, arrGbp: number|null, cashGbp: number}>, totals: {subscribers: number, mrrGbp: number|null, arrGbp: number|null, cashGbp: number}}>}
  */

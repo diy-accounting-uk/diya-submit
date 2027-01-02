@@ -345,21 +345,6 @@ public class HmrcNames {
     public boolean hmrcItsaCalculationGetLambdaJwtAuthorizer;
     public boolean hmrcItsaCalculationGetLambdaCustomAuthorizer;
 
-    public String hmrcItsaCalculationsGetIngestLambdaHandler;
-    public String hmrcItsaCalculationsGetIngestLambdaFunctionName;
-    public String hmrcItsaCalculationsGetIngestLambdaArn;
-    public String hmrcItsaCalculationsGetIngestProvisionedConcurrencyLambdaAliasArn;
-    public String hmrcItsaCalculationsGetWorkerLambdaHandler;
-    public String hmrcItsaCalculationsGetWorkerLambdaFunctionName;
-    public String hmrcItsaCalculationsGetWorkerLambdaArn;
-    public String hmrcItsaCalculationsGetWorkerProvisionedConcurrencyLambdaAliasArn;
-    public String hmrcItsaCalculationsGetLambdaQueueName;
-    public String hmrcItsaCalculationsGetLambdaDeadLetterQueueName;
-    public HttpMethod hmrcItsaCalculationsGetLambdaHttpMethod;
-    public String hmrcItsaCalculationsGetLambdaUrlPath;
-    public boolean hmrcItsaCalculationsGetLambdaJwtAuthorizer;
-    public boolean hmrcItsaCalculationsGetLambdaCustomAuthorizer;
-
     public String hmrcItsaFinalDeclarationPostIngestLambdaHandler;
     public String hmrcItsaFinalDeclarationPostIngestLambdaFunctionName;
     public String hmrcItsaFinalDeclarationPostIngestLambdaArn;
@@ -1415,50 +1400,6 @@ public class HmrcNames {
                         new ApiParameter("taxYear", "query", true, "Tax year in the format YYYY-YY"),
                         new ApiParameter(
                                 "calculationId", "query", true, "The calculation id from a triggered calculation"),
-                        new ApiParameter("Gov-Test-Scenario", "query", false, "HMRC sandbox test scenario"),
-                        new ApiParameter(
-                                "runFraudPreventionHeaderValidation",
-                                "query",
-                                false,
-                                "When true, validates HMRC Fraud Prevention Headers"))));
-
-        this.hmrcItsaCalculationsGetLambdaHttpMethod = HttpMethod.GET;
-        this.hmrcItsaCalculationsGetLambdaUrlPath = "/api/v1/hmrc/itsa/calculations";
-        this.hmrcItsaCalculationsGetLambdaJwtAuthorizer = false;
-        this.hmrcItsaCalculationsGetLambdaCustomAuthorizer = true;
-        var hmrcItsaCalculationsGetLambdaHandlerName = "hmrcItsaCalculationsGet.ingestHandler";
-        var hmrcItsaCalculationsGetLambdaWorkerHandlerName = "hmrcItsaCalculationsGet.workerHandler";
-        var hmrcItsaCalculationsGetLambdaHandlerDashed =
-                ResourceNameUtils.convertCamelCaseToDashSeparated(hmrcItsaCalculationsGetLambdaHandlerName);
-        this.hmrcItsaCalculationsGetIngestLambdaFunctionName =
-                "%s-%s".formatted(root.appResourceNamePrefix, hmrcItsaCalculationsGetLambdaHandlerDashed);
-        this.hmrcItsaCalculationsGetIngestLambdaHandler =
-                "%s/hmrc/%s".formatted(root.appLambdaHandlerPrefix, hmrcItsaCalculationsGetLambdaHandlerName);
-        this.hmrcItsaCalculationsGetIngestLambdaArn =
-                "%s-%s".formatted(root.appLambdaArnPrefix, hmrcItsaCalculationsGetLambdaHandlerDashed);
-        this.hmrcItsaCalculationsGetIngestProvisionedConcurrencyLambdaAliasArn =
-                "%s:%s".formatted(this.hmrcItsaCalculationsGetIngestLambdaArn, root.provisionedConcurrencyAliasName);
-        this.hmrcItsaCalculationsGetWorkerLambdaFunctionName =
-                "%s-worker".formatted(this.hmrcItsaCalculationsGetIngestLambdaFunctionName);
-        this.hmrcItsaCalculationsGetWorkerLambdaHandler =
-                "%s/hmrc/%s".formatted(root.appLambdaHandlerPrefix, hmrcItsaCalculationsGetLambdaWorkerHandlerName);
-        this.hmrcItsaCalculationsGetWorkerLambdaArn =
-                "%s-worker".formatted(this.hmrcItsaCalculationsGetIngestLambdaArn);
-        this.hmrcItsaCalculationsGetWorkerProvisionedConcurrencyLambdaAliasArn =
-                "%s:%s".formatted(this.hmrcItsaCalculationsGetWorkerLambdaArn, root.provisionedConcurrencyAliasName);
-        this.hmrcItsaCalculationsGetLambdaQueueName =
-                "%s-queue".formatted(this.hmrcItsaCalculationsGetIngestLambdaFunctionName);
-        this.hmrcItsaCalculationsGetLambdaDeadLetterQueueName =
-                "%s-dlq".formatted(this.hmrcItsaCalculationsGetIngestLambdaFunctionName);
-        root.publishedApiLambdas.add(new PublishedLambda(
-                this.hmrcItsaCalculationsGetLambdaHttpMethod,
-                this.hmrcItsaCalculationsGetLambdaUrlPath,
-                "List the ITSA tax calculations of a tax year",
-                "Lists the self assessment tax calculations that HMRC holds for a tax year",
-                "listItsaCalculations",
-                List.of(
-                        new ApiParameter("nino", "query", true, "National Insurance number"),
-                        new ApiParameter("taxYear", "query", true, "Tax year in the format YYYY-YY"),
                         new ApiParameter("Gov-Test-Scenario", "query", false, "HMRC sandbox test scenario"),
                         new ApiParameter(
                                 "runFraudPreventionHeaderValidation",

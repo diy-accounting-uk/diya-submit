@@ -1580,6 +1580,19 @@ export async function adjustBsasForeignProperty(
   );
 }
 
+// HMRC's authorization lacks a permission that the call needs, so the person authorizes again.
+function scopeRefusal(response, responseJson) {
+  const message =
+    responseJson.userMessage ||
+    siteText(
+      "widget.hmrc-scope-insufficient",
+      "Your HMRC authorization does not include the required permissions. Please try again to re-authorize.",
+    );
+  console.warn(message);
+  if (typeof window !== "undefined" && window.hmrcScopeCheck) window.hmrcScopeCheck.clearHmrcToken();
+  return hmrcRequestFailure(message, response, responseJson);
+}
+
 /**
  * Trigger an ITSA tax calculation (in-year estimate or intent-to-finalise) with HMRC. HMRC's
  * calculation runs asynchronously; the worker behind this endpoint waits and retrieves it, so
@@ -1626,19 +1639,7 @@ export async function triggerCalculation(
   });
   const responseJson = await response.json();
   if (!response.ok) {
-    if (responseJson?.reason === "hmrc_scope_insufficient") {
-      const message =
-        responseJson.userMessage ||
-        siteText(
-          "widget.hmrc-scope-insufficient",
-          "Your HMRC authorization does not include the required permissions. Please try again to re-authorize.",
-        );
-      console.warn(message);
-      if (typeof window !== "undefined" && window.hmrcScopeCheck) {
-        window.hmrcScopeCheck.clearHmrcToken();
-      }
-      throw hmrcRequestFailure(message, response, responseJson);
-    }
+    if (responseJson?.reason === "hmrc_scope_insufficient") throw scopeRefusal(response, responseJson);
     console.error(
       `Failed to trigger the tax calculation. Remote call failed: POST ${url} - Status: ${response.status} ${response.statusText} - Body: ${JSON.stringify(responseJson)}`,
     );
@@ -1647,6 +1648,37 @@ export async function triggerCalculation(
       response,
       responseJson,
     );
+  }
+  return responseJson;
+}
+
+/**
+ * One read of the calculations that HMRC holds.
+ * @param {string} path - the route
+ * @param {object} query - its own query
+ * @param {{hmrcGrantId: string, govClientHeaders: object, runFraudPreventionHeaderValidation: boolean, testScenario: string|null}} context
+ * @param {string} failed - what the person reads when the read fails
+ */
+async function readCalculations(path, query, context, failed) {
+  const params = new URLSearchParams(query);
+  if (context.testScenario) params.append("Gov-Test-Scenario", context.testScenario);
+  if (context.runFraudPreventionHeaderValidation) params.append("runFraudPreventionHeaderValidation", "true");
+  const url = `${path}?${params}`;
+  const headers = {
+    "x-mcp-hmrc-grant": context.hmrcGrantId,
+    "Content-Type": "application/json",
+    ...context.govClientHeaders,
+    "x-wait-time-ms": "0",
+  };
+
+  const response = await authorizedFetch(url, { method: "GET", headers });
+  const responseJson = await response.json();
+  if (!response.ok) {
+    if (responseJson?.reason === "hmrc_scope_insufficient") throw scopeRefusal(response, responseJson);
+    console.error(
+      `Remote call failed: GET ${url} - Status: ${response.status} ${response.statusText} - Body: ${JSON.stringify(responseJson)}`,
+    );
+    throw hmrcRequestFailure(`${failed}${failureReason(responseJson)}`, response, responseJson);
   }
   return responseJson;
 }
@@ -1671,44 +1703,12 @@ export async function getCalculation(
   runFraudPreventionHeaderValidation = false,
   testScenario = null,
 ) {
-  const params = new URLSearchParams({ nino, taxYear, calculationId });
-  if (testScenario) params.append("Gov-Test-Scenario", testScenario);
-  if (runFraudPreventionHeaderValidation) params.append("runFraudPreventionHeaderValidation", "true");
-  const url = `/api/v1/hmrc/itsa/calculation?${params}`;
-
-  const headers = {
-    "x-mcp-hmrc-grant": hmrcGrantId,
-    "Content-Type": "application/json",
-    ...govClientHeaders,
-    "x-wait-time-ms": "0",
-  };
-
-  const response = await authorizedFetch(url, { method: "GET", headers });
-  const responseJson = await response.json();
-  if (!response.ok) {
-    if (responseJson?.reason === "hmrc_scope_insufficient") {
-      const message =
-        responseJson.userMessage ||
-        siteText(
-          "widget.hmrc-scope-insufficient",
-          "Your HMRC authorization does not include the required permissions. Please try again to re-authorize.",
-        );
-      console.warn(message);
-      if (typeof window !== "undefined" && window.hmrcScopeCheck) {
-        window.hmrcScopeCheck.clearHmrcToken();
-      }
-      throw hmrcRequestFailure(message, response, responseJson);
-    }
-    console.error(
-      `Failed to retrieve the tax calculation. Remote call failed: GET ${url} - Status: ${response.status} ${response.statusText} - Body: ${JSON.stringify(responseJson)}`,
-    );
-    throw hmrcRequestFailure(
-      `${siteText("itsa.service-retrieve-the-tax-calculation", "Failed to retrieve the tax calculation.")}${failureReason(responseJson)}`,
-      response,
-      responseJson,
-    );
-  }
-  return responseJson;
+  return readCalculations(
+    "/api/v1/hmrc/itsa/calculation",
+    { nino, taxYear, calculationId },
+    { hmrcGrantId, govClientHeaders, runFraudPreventionHeaderValidation, testScenario },
+    siteText("itsa.service-retrieve-the-tax-calculation", "Failed to retrieve the tax calculation."),
+  );
 }
 
 /**
@@ -1729,44 +1729,12 @@ export async function getCalculations(
   runFraudPreventionHeaderValidation = false,
   testScenario = null,
 ) {
-  const params = new URLSearchParams({ nino, taxYear });
-  if (testScenario) params.append("Gov-Test-Scenario", testScenario);
-  if (runFraudPreventionHeaderValidation) params.append("runFraudPreventionHeaderValidation", "true");
-  const url = `/api/v1/hmrc/itsa/calculations?${params}`;
-
-  const headers = {
-    "x-mcp-hmrc-grant": hmrcGrantId,
-    "Content-Type": "application/json",
-    ...govClientHeaders,
-    "x-wait-time-ms": "0",
-  };
-
-  const response = await authorizedFetch(url, { method: "GET", headers });
-  const responseJson = await response.json();
-  if (!response.ok) {
-    if (responseJson?.reason === "hmrc_scope_insufficient") {
-      const message =
-        responseJson.userMessage ||
-        siteText(
-          "widget.hmrc-scope-insufficient",
-          "Your HMRC authorization does not include the required permissions. Please try again to re-authorize.",
-        );
-      console.warn(message);
-      if (typeof window !== "undefined" && window.hmrcScopeCheck) {
-        window.hmrcScopeCheck.clearHmrcToken();
-      }
-      throw hmrcRequestFailure(message, response, responseJson);
-    }
-    console.error(
-      `Failed to list the tax calculations. Remote call failed: GET ${url} - Status: ${response.status} ${response.statusText} - Body: ${JSON.stringify(responseJson)}`,
-    );
-    throw hmrcRequestFailure(
-      `${siteText("itsa.service-list-the-tax-calculations", "Failed to list the tax calculations.")}${failureReason(responseJson)}`,
-      response,
-      responseJson,
-    );
-  }
-  return responseJson;
+  return readCalculations(
+    "/api/v1/hmrc/itsa/calculations",
+    { nino, taxYear },
+    { hmrcGrantId, govClientHeaders, runFraudPreventionHeaderValidation, testScenario },
+    siteText("itsa.service-list-the-tax-calculations", "Failed to list the tax calculations."),
+  );
 }
 
 /**
@@ -1808,19 +1776,7 @@ export async function postFinalDeclaration(
   const response = await authorizedFetch(url, { method: "POST", headers, body, ...hmrcWritePollOptions() });
   const responseJson = await response.json();
   if (!response.ok) {
-    if (responseJson?.reason === "hmrc_scope_insufficient") {
-      const message =
-        responseJson.userMessage ||
-        siteText(
-          "widget.hmrc-scope-insufficient",
-          "Your HMRC authorization does not include the required permissions. Please try again to re-authorize.",
-        );
-      console.warn(message);
-      if (typeof window !== "undefined" && window.hmrcScopeCheck) {
-        window.hmrcScopeCheck.clearHmrcToken();
-      }
-      throw hmrcRequestFailure(message, response, responseJson);
-    }
+    if (responseJson?.reason === "hmrc_scope_insufficient") throw scopeRefusal(response, responseJson);
     // Token allowance used up - carry the reason and status so the caller can show the
     // submission-cost widget's own exhausted-balance sentence instead of a generic one.
     if (responseJson?.reason === "tokens_exhausted") {

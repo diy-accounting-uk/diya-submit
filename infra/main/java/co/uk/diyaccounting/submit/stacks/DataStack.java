@@ -985,67 +985,25 @@ public class DataStack extends Stack {
                 props.sharedNames().data.hmrcItsaPenaltiesGetAsyncRequestsTableName);
 
         // HMRC ITSA tax calculation trigger async request storage
-        this.hmrcItsaCalculationTriggerPostAsyncRequestsTable = ensureTable(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaCalculationTriggerPostAsyncRequestsTable",
-                props.sharedNames().data.hmrcItsaCalculationTriggerPostAsyncRequestsTableName,
-                "hashedSub",
-                "requestId");
-        ensureTimeToLive(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaCalculationTriggerPostAsyncTTL",
-                props.sharedNames().data.hmrcItsaCalculationTriggerPostAsyncRequestsTableName,
-                "ttl");
-        infof(
-                "Ensured HMRC ITSA calculation trigger async requests DynamoDB table with name %s",
+        this.hmrcItsaCalculationTriggerPostAsyncRequestsTable = ensureAsyncRequestsTable(
+                props,
+                "HmrcItsaCalculationTriggerPost",
                 props.sharedNames().data.hmrcItsaCalculationTriggerPostAsyncRequestsTableName);
 
         // HMRC ITSA tax calculation retrieve async request storage
-        this.hmrcItsaCalculationGetAsyncRequestsTable = ensureTable(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaCalculationGetAsyncRequestsTable",
-                props.sharedNames().data.hmrcItsaCalculationGetAsyncRequestsTableName,
-                "hashedSub",
-                "requestId");
-        ensureTimeToLive(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaCalculationGetAsyncTTL",
-                props.sharedNames().data.hmrcItsaCalculationGetAsyncRequestsTableName,
-                "ttl");
-        infof(
-                "Ensured HMRC ITSA calculation retrieve async requests DynamoDB table with name %s",
-                props.sharedNames().data.hmrcItsaCalculationGetAsyncRequestsTableName);
+        this.hmrcItsaCalculationGetAsyncRequestsTable = ensureAsyncRequestsTable(
+                props, "HmrcItsaCalculationGet", props.sharedNames().data.hmrcItsaCalculationGetAsyncRequestsTableName);
 
         // HMRC ITSA tax calculations list async request storage
-        this.hmrcItsaCalculationsGetAsyncRequestsTable = ensureTable(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaCalculationsGetAsyncRequestsTable",
-                props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName,
-                "hashedSub",
-                "requestId");
-        ensureTimeToLive(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaCalculationsGetAsyncTTL",
-                props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName,
-                "ttl");
-        infof(
-                "Ensured HMRC ITSA calculations list async requests DynamoDB table with name %s",
+        this.hmrcItsaCalculationsGetAsyncRequestsTable = ensureAsyncRequestsTable(
+                props,
+                "HmrcItsaCalculationsGet",
                 props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName);
 
         // HMRC ITSA final declaration async request storage
-        this.hmrcItsaFinalDeclarationPostAsyncRequestsTable = ensureTable(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaFinalDeclarationPostAsyncRequestsTable",
-                props.sharedNames().data.hmrcItsaFinalDeclarationPostAsyncRequestsTableName,
-                "hashedSub",
-                "requestId");
-        ensureTimeToLive(
-                this,
-                props.resourceNamePrefix() + "-HmrcItsaFinalDeclarationPostAsyncTTL",
-                props.sharedNames().data.hmrcItsaFinalDeclarationPostAsyncRequestsTableName,
-                "ttl");
-        infof(
-                "Ensured HMRC ITSA final declaration async requests DynamoDB table with name %s",
+        this.hmrcItsaFinalDeclarationPostAsyncRequestsTable = ensureAsyncRequestsTable(
+                props,
+                "HmrcItsaFinalDeclarationPost",
                 props.sharedNames().data.hmrcItsaFinalDeclarationPostAsyncRequestsTableName);
 
         // HMRC VAT Assist report async request storage
@@ -2679,5 +2637,14 @@ public class DataStack extends Stack {
         infof(
                 "DataStack %s created successfully for %s",
                 this.getNode().getId(), props.sharedNames().dashedDeploymentDomainName);
+    }
+
+    // The requests of an async route, by the hashed sub, until their time to live ends.
+    private ITable ensureAsyncRequestsTable(DataStackProps props, String idPrefix, String tableName) {
+        var id = "%s-%sAsync".formatted(props.resourceNamePrefix(), idPrefix);
+        ITable table = ensureTable(this, id + "RequestsTable", tableName, "hashedSub", "requestId");
+        ensureTimeToLive(this, id + "TTL", tableName, "ttl");
+        infof("Ensured async requests DynamoDB table with name %s", tableName);
+        return table;
     }
 }
