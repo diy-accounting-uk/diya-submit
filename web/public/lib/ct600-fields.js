@@ -742,6 +742,21 @@ function hasMicroPriorProfitAndLoss(values) {
   return MICRO_PROFIT_AND_LOSS_FIELDS.some(({ id: field }) => !isBlank(values[microId("prior", field)]));
 }
 
+/**
+ * Whether the accounts state last year's turnover, costs and profit as 0 for a company that kept profits or losses by then,
+ * as a book leaves them that carries last year's balance sheet alone. Its tax counts for neither.
+ * @param {Record<string, string|boolean>} values - the form's values by element id
+ */
+export function priorTradingIsEmpty(values) {
+  if (values.includeComparatives !== true) return false;
+  const [lines, idOf] = regimeOf(values) === "micro" ? [MICRO_PROFIT_AND_LOSS_FIELDS, microId] : [PROFIT_AND_LOSS_FIELDS, profitAndLossId];
+  const keptProfit =
+    regimeOf(values) === "micro" ? microId("prior", "profitAndLossAccount") : balanceSheetId("prior", "profitAndLossAccount");
+  return (
+    amountOf(values, keptProfit, true) !== 0 && lines.every(({ id }) => id === "tax" || amountOf(values, idOf("prior", id), true) === 0)
+  );
+}
+
 function microBalanceSheetOf(values, year) {
   const sheet = {};
   for (const { id: field } of MICRO_BALANCE_SHEET_FIELDS) sheet[field] = amountOf(values, microId(year, field), true);

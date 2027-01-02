@@ -8,7 +8,7 @@
 
 import { regimeOf } from "./company-accounts-fields.js";
 import { computationLineLabel } from "./company-tax-loss-fields.js";
-import { COMPUTATION_LINES, boxChangeTarget, lineChangeTarget, longPeriodOf, reviewAnswers } from "./ct600-fields.js";
+import { COMPUTATION_LINES, boxChangeTarget, lineChangeTarget, longPeriodOf, priorTradingIsEmpty, reviewAnswers } from "./ct600-fields.js";
 import { ct600RecordHtml } from "./filing-record.js";
 import { isIsoDate, longDateText, returnDueDate, taxDueDate } from "./long-period.js";
 import { changeLink } from "./review-change.js";
@@ -318,9 +318,21 @@ export function companyTaxReview({
     );
   }
 
+  function renderEmptyPriorTrading(values) {
+    const warning = element("emptyPriorTrading");
+    warning.hidden = !priorTradingIsEmpty(values);
+    warning.textContent = warning.hidden
+      ? ""
+      : siteText(
+          "ch.small.prior-profit-and-loss-empty",
+          "These accounts state last year's turnover, costs and profit as 0. If the company traded last year, go back to the form and type them from last year's accounts before you file.",
+        );
+  }
+
   function renderReview(preview, values) {
     renderSendTo(values);
     renderAnswers(values);
+    renderEmptyPriorTrading(values);
     const long = Array.isArray(preview.returns);
     element("singleReview").hidden = long;
     element("longReviews").hidden = !long;

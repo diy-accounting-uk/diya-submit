@@ -1310,6 +1310,36 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#review-row-statementMicroEntityProvisions")).toContainText("Yes");
   });
 
+  for (const [language, pageUrl, warning] of [
+    ["English", PAGE_URL, "These accounts state last year's turnover, costs and profit as 0."],
+    [
+      "Welsh",
+      PAGE_URL.replace("/companies-house/", "/cy/companies-house/"),
+      "Mae’r cyfrifon hyn yn nodi trosiant, costau ac elw’r llynedd fel 0.",
+    ],
+  ]) {
+    for (const [regime, turnover] of [
+      ["micro", "#microPriorTurnover"],
+      ["small", "#priorTurnover"],
+    ]) {
+      test(`the review of ${regime} accounts says in ${language} that last year's trading is 0, until it is typed`, async ({ page }) => {
+        await openForm(page, [], undefined, { pageUrl });
+        await dropBook(page, { regime, asSpreadsheets: true });
+        if (regime === "small") await page.locator("#accountingPolicies").fill("Historical cost basis.");
+        await completeTheAnswersTheBookLeaves(page, { regime });
+        await page.locator("#previewBtn").click();
+        await expect(page.locator("#emptyPriorTrading")).toBeVisible();
+        await expect(page.locator("#emptyPriorTrading")).toContainText(warning);
+
+        await page.locator("#backToFormBtn").click();
+        await page.locator(turnover).fill("98000");
+        await page.locator("#previewBtn").click();
+        await expect(page.locator("#previewView")).toBeVisible();
+        await expect(page.locator("#emptyPriorTrading")).toBeHidden();
+      });
+    }
+  }
+
   test("micro-entity accounts ask for the note on advances to directors and the preview sends it", async ({ page }) => {
     const previewRequests = [];
     await openForm(page, previewRequests);
