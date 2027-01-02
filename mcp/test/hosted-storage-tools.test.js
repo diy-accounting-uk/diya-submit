@@ -204,6 +204,14 @@ describe("records attached to the VAT return and accounts tools", () => {
       expect(answer.leftOut).not.toEqual(leftOut);
     }, 120_000);
 
+    it("says in words which bills can be reverse charges, and answers no field of their entry numbers", async () => {
+      const answer = await derive(await writtenPackage("mcp/test/fixtures/brickwork-pro-ltd-vat"));
+      expect(answer.reverseChargeNote).toContain("a spreadsheet has no place to say that the reverse charge applies");
+      expect(answer.reverseChargeNote).toContain("£1,800.00");
+      expect(answer).not.toHaveProperty("reverseChargeUnsaid");
+      expect(answer).not.toHaveProperty("workbookParts");
+    }, 120_000);
+
     it("asks for the year end, and works out the return with the one confirmed", async () => {
       const bytes = await asAnyPackage(await writtenPackage(), { yearEnd: "2026-06-30" });
       await expect(derive(bytes)).rejects.toMatchObject({ name: "YearEndQuestionError", suggested: "2026-03-31" });

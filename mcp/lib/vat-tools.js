@@ -98,6 +98,8 @@ export async function vatReturnOfSession(session, params = {}) {
   const derived = await deriveVatReturnFromBook(session.book, session.lines, params);
   delete derived.dueDate;
   const { reverseChargeUnsaid } = derived;
+  // Both name purchases by entry number, for a program that adds books up. reverseChargeNote says the same in words.
+  delete derived.workbookParts;
   delete derived.reverseChargeUnsaid;
   const lines = Object.fromEntries(Object.entries(derived.lines).map(([box, boxLines]) => [box, boxLines.map(lineForPerson)]));
   const leftOut = derived.leftOut.map(listedLineForPerson);

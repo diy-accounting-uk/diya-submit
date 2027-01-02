@@ -423,10 +423,10 @@ describe("the check counts open_book and checks answer", () => {
   // it, and its total is the engine's own. The company's total is the engine's own too: one check warns that the
   // spreadsheet package's VAT return charges no VAT on the company's bills under the reverse charge.
   const APP_TOTALS = {
-    "precision-code-ltd-full": { pass: 1205, attention: 8 },
-    "brickwork-pro-ltd-vat": { pass: 1125, attention: 1 },
-    "brickwork-pro-se-vat": { pass: 907, attention: 0 },
-    "landlord-uk-property": { pass: 667, attention: 0 },
+    "precision-code-ltd-full": { pass: 1206, attention: 8 },
+    "brickwork-pro-ltd-vat": { pass: 1126, attention: 1 },
+    "brickwork-pro-se-vat": { pass: 908, attention: 0 },
+    "landlord-uk-property": { pass: 668, attention: 0 },
   };
 
   it.each(Object.entries(APP_TOTALS))("answers the totals the DIYA-GL app shows for %s", async (dir, appTotals) => {
