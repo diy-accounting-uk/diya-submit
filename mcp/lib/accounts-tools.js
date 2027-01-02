@@ -26,6 +26,7 @@ import { packageVersion } from "@diy-accounting-uk/diya-gl/dist/app/lib/package-
 import { productOf } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
 
+import { bookDifferenceText } from "../../app/services/bookDifferences.js";
 import { companyBookResults } from "../../app/services/companyBookResults.js";
 import { ct600FiguresFromResults } from "../../app/services/ct600Figures.js";
 import { businessOf, loadedBookSummary } from "./book-tools.js";
@@ -192,6 +193,10 @@ async function lastFiledAccounts(session, companyNumber, filedAccounts) {
  * @param {Object} session
  * @param {{companyNumber: string, periodEnd?: string, codesEntryId?: string, madeUpDate?: string}} params
  */
+/** What the book says differently from the register or the filed accounts, each with its code and a sentence. */
+export const differencesInWords = (differences) =>
+  differences.map((difference) => ({ code: difference.code, text: bookDifferenceText(difference, (isoDate) => isoDate) }));
+
 export async function newBookFromCompaniesHouse(session, { companyNumber, periodEnd, codesEntryId, madeUpDate } = {}) {
   const number = companyNumberOf("new_book_from_companies_house", companyNumber);
   const route = companyRoute(number);
@@ -220,7 +225,7 @@ export async function newBookFromCompaniesHouse(session, { companyNumber, period
     ...(lastAccounts ? {} : { filedAccountsNotRead: notRead }),
     withCapital: Boolean(input.capital),
     openingBalances: book.openingBalances ?? null,
-    differences,
+    differences: differencesInWords(differences),
     ...(await loadedBookSummary(session)),
     ...diyaGlBookLink(book, lines),
   };

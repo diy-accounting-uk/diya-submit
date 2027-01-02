@@ -42302,40 +42302,40 @@ hash = "e6257c6ba8a9"
 cy = '''mae ei swm yn adio rhesi eraill y golofn'''
 
 [strings."workbook.reason-below"]
-hash = "b925c3607cd3"
-cy = '''mae o dan res {last}, y rhes olaf y mae’r ddalen yn ei hadio'''
+hash = "1e8e02fd21d5"
+cy = '''mae o dan res {lastRow}, y rhes olaf y mae’r ddalen yn ei hadio'''
 
 [strings."workbook.reason-date-words"]
-hash = "40a444707d45"
-cy = '''ei dyddiad yw “{words}”, ac nid dyddiad yw hwnnw'''
+hash = "fe55ed566947"
+cy = '''ei dyddiad yw “{typed}”, ac nid dyddiad yw hwnnw'''
 
 [strings."workbook.reason-no-date"]
 hash = "aae33737264c"
 cy = '''nid oes dyddiad ganddi'''
 
 [strings."workbook.reason-amount-words"]
-hash = "dea6ee0d555f"
-cy = '''ei swm yw “{words}”, ac nid rhif yw hwnnw'''
+hash = "14c7ba3c521e"
+cy = '''ei swm yw “{typed}”, ac nid rhif yw hwnnw'''
 
 [strings."workbook.reason-no-amount"]
 hash = "f1249674c3df"
 cy = '''mae ganddi ddyddiad ond dim swm'''
 
 [strings."workbook.reason-letter"]
-hash = "597433cf1f0f"
-cy = '''ei llythyren yw “{words}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}'''
+hash = "2d0641ed1f8c"
+cy = '''ei llythyren yw “{letter}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}'''
 
 [strings."workbook.reason-no-letter"]
 hash = "cacd8b241776"
 cy = '''nid oes llythyren ganddi, felly mae’n cyfrif yn: {account}'''
 
 [strings."workbook.reason-column-words"]
-hash = "1dcfcbd59ad9"
-cy = '''mae colofn {column} yn dal “{words}”, ac nid rhif yw hwnnw'''
+hash = "9d86ef77b587"
+cy = '''mae colofn {column} yn dal “{typed}”, ac nid rhif yw hwnnw'''
 
 [strings."workbook.reason-no-place"]
-hash = "9861d4dcfce0"
-cy = '''nid oes lle i ffigur yn y golofn hon yn y rhes “{words}”'''
+hash = "c4d7a5ead699"
+cy = '''nid oes lle i ffigur yn y golofn hon yn y rhes “{caption}”'''
 
 [strings."workbook.reason-no-day"]
 hash = "8ae13f04d8d7"
@@ -42812,3 +42812,187 @@ cy = '''Nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
 [strings."ch.ct600.problem-prior-employees"]
 hash = "710c15ed81ab"
 cy = '''Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol'''
+
+[strings."books.difference-current-year"]
+hash = "07e958351b97"
+cy = '''Y flwyddyn gyfredol'''
+
+[strings."books.difference-prior-year"]
+hash = "ff70f6c507a4"
+cy = '''Y flwyddyn flaenorol'''
+
+[strings."books.difference-holding-no-class"]
+hash = "9e4861d59bf7"
+cy = '''dosbarth heb enw'''
+
+[strings."books.difference-holding-no-name"]
+hash = "4ac8994d8522"
+cy = '''dim deiliad wedi'i enwi'''
+
+[strings."books.difference-holding-no-shares"]
+hash = "e6a8d14065e3"
+cy = '''dim nifer o gyfranddaliadau'''
+
+[strings."books.difference-holding-shares"]
+hash = "8a4433f563cf"
+cy = '''{count} o gyfranddaliadau'''
+
+[strings."books.difference-holding"]
+hash = "0ea56f96e96c"
+cy = '''{shareClass}, {holder}, {shares}'''
+
+[strings."books.difference-holding-class"]
+hash = "be67514cccf5"
+cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, mewn dosbarth nad yw'r llyfr yn ei gynnwys.'''
+
+[strings."books.difference-holding-not-whole"]
+hash = "6b4bbdc8b328"
+cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, nad yw'n nifer cyfan o gyfranddaliadau.'''
+
+[strings."books.difference-holding-no-holder"]
+hash = "fec263ec4878"
+cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, heb ddeiliad.'''
+
+[strings."books.difference-holding-places"]
+hash = "4a6390aa3361"
+cy = '''Mae'r llyfr yn gadael daliad allan: {holding}, y tu hwnt i {count} lle y gofrestr aelodau.'''
+
+[strings."books.difference-officer-role"]
+hash = "308dbe14ac8e"
+cy = '''mae gan {name} ({role}) rôl nad yw'r llyfr yn ei chynnwys'''
+
+[strings."books.difference-officer-places"]
+hash = "59dd4076b98c"
+cy = '''mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion'''
+
+[strings."books.difference-no-capital-package"]
+hash = "cedc3880a9dc"
+cy = '''Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw'r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.'''
+
+[strings."books.difference-no-capital"]
+hash = "27c4b70a2e88"
+cy = '''Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw'r llyfr yn rhestru unrhyw aelodau.'''
+
+[strings."books.difference-no-members-package"]
+hash = "a2139166a3da"
+cy = '''Ni chwiliwyd am y cyfranddalwyr, felly nid yw'r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.'''
+
+[strings."books.difference-no-members"]
+hash = "178c8c0051f1"
+cy = '''Ni chwiliwyd am y cyfranddalwyr, felly nid yw'r llyfr yn rhestru unrhyw aelodau.'''
+
+[strings."books.difference-capital"]
+hash = "3b47f0ff2d46"
+cy = '''Mae'r cyfrifon a ffeiliwyd yn dangos £{filed} o gyfalaf cyfranddaliadau a alwyd a'r datganiad cyfalaf £{stated}. Mae'r balans agoriadol yn cymryd y ffigur a ffeiliwyd; mae cyfranddaliadau a ddyroddwyd neu a brynwyd yn ôl ar ôl diwedd y flwyddyn yn llinell yn y cyfnod newydd.'''
+
+[strings."books.difference-capital-currency"]
+hash = "a2c37f56ac85"
+cy = '''Mae'r datganiad cyfalaf mewn {currency}, nid GBP, felly nid yw'r llyfr yn cynnwys unrhyw aelodau.'''
+
+[strings."books.difference-first-period"]
+hash = "e6e95eb9fc04"
+cy = '''Nid yw'r cwmni wedi ffeilio unrhyw gyfrifon, felly mae'r llyfr yn dechrau'n wag.'''
+
+[strings."books.difference-first-period-issued"]
+hash = "29199c08864c"
+cy = '''Nid yw'r cwmni wedi ffeilio unrhyw gyfrifon, felly mae'r llyfr yn dechrau'n wag. Mae'r datganiad cyfalaf yn rhoi £{issued} o gyfalaf cyfranddaliadau a ddyroddwyd; cofnodwch ef ar y dyddiad corffori.'''
+
+[strings."books.difference-no-figures"]
+hash = "7a8c66b8671b"
+cy = '''Mae'r gofrestr yn dal cyfrifon hyd at {date}, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o'r cyfrifon a ffeiliwyd.'''
+
+[strings."books.difference-no-role"]
+hash = "b535d402fe11"
+cy = '''dim rôl'''
+
+[strings."books.difference-officers-left-out"]
+hash = "a1fca1c38e18"
+cy = '''Mae'r llyfr yn gadael {count} o swyddogion allan: {officers}.'''
+
+[strings."books.difference-period"]
+hash = "61a4a88b2274"
+cy = '''Mae'r cyfnod yn rhedeg o {start} i {end}, nad yw'n ddeuddeg mis cyfan. Mae ffeil y llyfr ar gael; nid yw'r pecyn taenlenni ar gael.'''
+
+[strings."books.difference-periods-between"]
+hash = "44a20f4e87d7"
+cy = '''Mae'r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw'r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.'''
+
+[strings."books.difference-share-classes-every"]
+hash = "33a41750dd6b"
+cy = '''Nifer dosbarthiadau cyfranddaliadau'r cwmni yw {count} ac mae'r llyfr yn nodi un gwerth enwol, felly mae'n dal aelodau pob dosbarth.'''
+
+[strings."books.difference-share-classes-largest"]
+hash = "f97198993852"
+cy = '''Nifer dosbarthiadau cyfranddaliadau'r cwmni yw {count} ac mae'r llyfr yn nodi un gwerth enwol, felly mae'n dal aelodau'r dosbarth â'r gwerth enwol mwyaf.'''
+
+[strings."books.difference-shareholders-no-date"]
+hash = "391b7ec80028"
+cy = '''Nodir yr aelodau fel yr oeddent ar ddyddiad nad yw'r gofrestr yn ei roi; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.'''
+
+[strings."books.difference-shareholders-date"]
+hash = "053e95abc53d"
+cy = '''Nodir yr aelodau fel yr oeddent ar {date}; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.'''
+
+[strings."books.difference-shareholdings-total"]
+hash = "e883cc1ee6e6"
+cy = '''Cyfanswm daliadau'r cyfranddaliadau {shareClass} yw {held} ac mae'r datganiad cyfalaf yn rhoi {stated}.'''
+
+[strings."books.difference-corporation-tax-owed"]
+hash = "0c49a656cc28"
+cy = '''{year}: mae'r llyfr yn dangos {bookAmount} o Dreth Gorfforaeth yn ddyledus a'r ffeil {fileAmount}.'''
+
+[strings."books.difference-corporation-tax-worked"]
+hash = "b3f21c76b50c"
+cy = '''{year}: mae'r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae'r ffeil yn nodi {fileAmount}. Mae'r cyfrifon a ffeiliwyd yn cadw ffigur y ffeil.'''
+
+[strings."books.difference-depreciation"]
+hash = "bda0156a2aca"
+cy = '''{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a ddaliwyd ar ddechrau'r flwyddyn.'''
+
+[strings."books.difference-disposal"]
+hash = "1ed20ca67d7b"
+cy = '''{year}: ni chofnodir gwarediad o {amount} o werth llyfr net heb unrhyw enillion.'''
+
+[strings."books.difference-fixed-assets-fall"]
+hash = "ab22d0ffe968"
+cy = '''{year}: mae'r asedau sefydlog yn gostwng {amount} yn fwy na'r tâl a'r gwarediadau yn y nodyn asedau sefydlog.'''
+
+[strings."books.difference-fixed-assets-opening"]
+hash = "16b430550857"
+cy = '''{year}: mae'r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae'r dyddlyfr agoriadol yn cofnodi'r bwlch o {gap} yn y cyfrif elw a cholled.'''
+
+[strings."books.difference-net-assets"]
+hash = "ff2a5c7f7d3c"
+cy = '''{year}: asedau net y llyfr yw {bookAmount} a rhai'r ffeil {fileAmount}.'''
+
+[strings."books.difference-profit-and-loss"]
+hash = "c1edc55fcf99"
+cy = '''{year}: cyfrif elw a cholled y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.'''
+
+[strings."books.difference-profit-before-tax"]
+hash = "a70b9c063a97"
+cy = '''{year}: elw cyn treth y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.'''
+
+[strings."books.difference-stocks"]
+hash = "416c18213aab"
+cy = '''{year}: mae'r ffeil yn nodi newid mewn stociau o {change} a'i mantolenni symudiad stoc o {movement}.'''
+
+[strings."workbook.reason-final-date-words"]
+hash = "139c5c9ee271"
+cy = '''nid yw ei dyddiad masnachu olaf, “{typed}”, yn y llyfr'''
+
+[strings."itsa.difference-depreciation"]
+hash = "58fd5578e2e6"
+cy = '''mae dibrisiant yn cael ei gyfrif yma yn y chwarteri pan oeddech yn berchen ar yr ased, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.'''
+
+[strings."itsa.difference-asset-sale"]
+hash = "474ba8a561b6"
+cy = '''mae’r golled neu’r elw ar werthu ased yn cael ei gyfrif yma yn chwarter y gwerthiant, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.'''
+
+[strings."vat.reverse-charge-unsaid-one"]
+hash = "0f23cf62dbba"
+cy = '''Mae gan 1 pryniant ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r anfoneb yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniant, a llwythwch y llyfr DIYA-GL hwnnw yma.'''
+
+[strings."vat.reverse-charge-unsaid-many"]
+hash = "ae92488a479d"
+cy = '''Mae gan {count} o bryniannau ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw eu hanfonebau yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniannau, a llwythwch y llyfr DIYA-GL hwnnw yma.'''

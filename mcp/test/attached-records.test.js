@@ -47,11 +47,11 @@ describe("the records that a call carries", () => {
 
   it("are refused with the faults first, then the example of book_format to copy", async () => {
     const rows = (
-      await refusalOf({ linesJsonl: `${lineWith({ taxCode: "QQ" })}\n${lineWith({ entryNumber: "TXN-0002", colour: "red" })}` })
+      await refusalOf({ linesJsonl: `${lineWith({ taxCode: "QQ" })}\n${lineWith({ entryNumber: "TXN-0002", taxCode: "ZZ" })}` })
     ).split("\n");
     expect(rows.slice(1, -1)).toEqual([
       '- lines.jsonl, line 1 (TXN-0001), taxCode: "QQ" must be one of "S", "R", "Z", "E", "OS", "RC", "NA"',
-      '- lines.jsonl, line 2 (TXN-0002): "colour" is not a field that a DIYA-GL book has here. Take it out.',
+      '- lines.jsonl, line 2 (TXN-0002), taxCode: "ZZ" must be one of "S", "R", "Z", "E", "OS", "RC", "NA"',
     ]);
     expect(rows.at(-1)).toContain("Call book_format and copy its example");
   });
@@ -64,38 +64,30 @@ describe("the records that a call carries", () => {
   });
 
   it("are refused with the line's place and entry number", async () => {
-    const { postingDate, ...undated } = JSON.parse(lineWith({ taxCode: "QQ", colour: "red" }));
+    const { postingDate, ...undated } = JSON.parse(lineWith({ taxCode: "QQ" }));
     expect(postingDate).toBeTruthy();
     expect(await faultsOf({ linesJsonl: JSON.stringify(undated) })).toEqual([
       "- lines.jsonl, line 1 (TXN-0001): must have required property 'postingDate'",
-      '- lines.jsonl, line 1 (TXN-0001): "colour" is not a field that a DIYA-GL book has here. Take it out.',
       '- lines.jsonl, line 1 (TXN-0001), taxCode: "QQ" must be one of "S", "R", "Z", "E", "OS", "RC", "NA"',
     ]);
   });
 
-  it("are refused with each field that the format does not have, wherever it is in book.toml", async () => {
-    const bookToml = BOOK_TOML.replace("[entityInformation]", "[entityInformation]\ncolour = 1\nshade = 2").replace(
+  it("are read with each field that the format does not have, and keep it", async () => {
+    const bookToml = BOOK_TOML.replace("[entityInformation]", "[entityInformation]\ncolour = 1").replace(
       '[accounts.sales."4000"]',
-      '[accounts.sales."4000"]\nfoo = 1',
+      '[accounts.sales."4000"]\nshade = "dark"',
     );
-    const has = "is not a field that a DIYA-GL book has here. Take it out.";
-    expect(await faultsOf({ bookToml })).toEqual([
-      `- book.toml, entityInformation: "colour" ${has}`,
-      `- book.toml, entityInformation: "shade" ${has}`,
-      `- book.toml, accounts, sales, 4000: "foo" ${has}`,
-    ]);
+    const linesJsonl = LINES_JSONL.replace(FIRST_LINE, lineWith({ foo: "bar" }));
+    const { book, lines } = await read({ bookToml, linesJsonl });
+    expect(book.entityInformation.colour).toBe(1);
+    expect(Object.values(book.accounts.sales).map(({ shade }) => shade)).toContain("dark");
+    expect(lines[0].foo).toBe("bar");
+    expect(lines[0].entryNumber).toBe(JSON.parse(FIRST_LINE).entryNumber);
   });
 
-  it("keep the mark of a sample: a field of a later format asks for that format", async () => {
+  it("keep the mark of a sample, which a later format than theirs has", async () => {
     const mark = '\n["diya-gl:sample"]\nscenario = "marlow-joinery"\nasOf = 2025-07-01\n';
-    const [fault, ...others] = await faultsOf({ bookToml: BOOK_TOML + mark });
-    expect(others).toEqual([]);
-    const [, format] = fault.match(/^- book\.toml: "diya-gl:sample" belongs to the format (diya-gl\/\d)\. Keep it, and give documentInfo/);
-    const inItsFormat = BOOK_TOML.replace("[documentInfo]", `[documentInfo]\n"diya-gl:formatVersion" = "${format}"`).replaceAll(
-      "[[members]]",
-      "[[members]]\nnominalValue = 1",
-    );
-    const { book } = await read({ bookToml: inItsFormat + mark });
+    const { book } = await read({ bookToml: BOOK_TOML + mark });
     expect(book["diya-gl:sample"].scenario).toBe("marlow-joinery");
   });
 

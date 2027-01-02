@@ -209,7 +209,8 @@ describe.each(CASES)("a %s book of a %s", (format, kind) => {
       if (!less || (field === "documentInfo.diya-gl:formatVersion" && format !== "diya-gl/3")) continue;
       tried.push(field);
       if (BOOK_REFUSED_WITHOUT[field]) {
-        await expect(figuresOf(kind, less), field).rejects.toThrow(BOOK_REFUSED_WITHOUT[field]);
+        const refusal = await figuresOf(kind, less).catch((error) => error);
+        expect([refusal.message, ...refusal.details].join("\n"), field).toMatch(BOOK_REFUSED_WITHOUT[field]);
         continue;
       }
       const figures = await figuresOf(kind, less);

@@ -18,8 +18,8 @@ const RECORDS = "videos/assets/assistant-vat";
 const ORIGIN = "https://submit.example";
 
 const handoffOf = (address) => JSON.parse(Buffer.from(new URL(address, ORIGIN).hash.slice("#books=".length), "base64url").toString("utf8"));
-// The engine that made the book, and the workbook templates that it had, are no part of what the link opens.
-const PACKAGE_STAMPS = ["diya-gl:engineVersion", "diya-gl:templateHash", "diya-gl:templateScorecard"];
+// The engine that made the book, and the tax data and the workbook templates that it had, are no part of what the link opens.
+const PACKAGE_STAMPS = ["diya-gl:engineVersion", "diya-gl:taxDataHash", "diya-gl:templateHash", "diya-gl:templateScorecard"];
 const withoutPackageStamps = (key, value) => (PACKAGE_STAMPS.includes(key) ? undefined : value);
 const bookOf = ({ bookDeflated }) =>
   JSON.parse(inflateRawSync(Buffer.from(bookDeflated, "base64url")).toString("utf8"), withoutPackageStamps);

@@ -5,15 +5,10 @@
 // published schema as diya-gl.co.uk and Submit's forms check a DIYA-GL book. Records that those pages would not
 // open are refused here, with each fault's entry and field, so that no link leads to a page that refuses them.
 
-import {
-  nodeResourceLoader,
-  SCHEMA_RESOURCES,
-  SCHEMA_VERSIONS,
-  schemaVersionOf,
-} from "@diy-accounting-uk/diya-gl/dist/app/lib/app-resources.js";
+import { nodeResourceLoader, SCHEMA_RESOURCES, schemaVersionOf } from "@diy-accounting-uk/diya-gl/dist/app/lib/app-resources.js";
 import { writeBookJson } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { readDiyaGlFiles } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
-import { isUnknownField, validateBook, validateLines } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-schema.js";
+import { validateBook, validateLines } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-schema.js";
 import { migrateToV5 } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-v5.js";
 
 const FAULTS_SHOWN = 10;
@@ -42,8 +37,6 @@ function refuseUnreadableRows(linesJsonl) {
   if (faults.length > 0) throw refusal(faults);
 }
 
-const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([name]) => name !== key));
-
 const stepsOf = (pointer) =>
   pointer
     .split("/")
@@ -51,12 +44,6 @@ const stepsOf = (pointer) =>
     .map((step) => step.replaceAll("~1", "/").replaceAll("~0", "~"));
 
 const valueAt = (value, steps) => steps.reduce((inner, step) => inner?.[step], value);
-
-function withValueAt(value, [step, ...rest], content) {
-  if (step === undefined) return content;
-  if (Array.isArray(value)) return value.map((item, index) => (String(index) === step ? withValueAt(item, rest, content) : item));
-  return { ...value, [step]: withValueAt(value[step], rest, content) };
-}
 
 // The part of a published schema that a place in a book answers to.
 function schemaAt(root, steps) {
@@ -72,66 +59,35 @@ function schemaAt(root, steps) {
 // one entry to another, name both already and have no place.
 const FAULT = /^(book|line \d+ \([^)]*\): )(\S*) (must .+)$/;
 
-// The library says that an object holds a field too many and not which: it is one whose removal takes a fault away.
-function unknownFields(part, steps, error) {
-  const count = (whole) => part.errorsOf(whole).filter((fault) => fault === error).length;
-  const before = count(part.whole);
-  const object = valueAt(part.whole, steps);
-  return Object.keys(object).filter((key) => count(withValueAt(part.whole, steps, without(object, key))) < before);
-}
-
 function explained(error, part) {
   const [, , pointer, words] = error.match(FAULT) ?? [];
-  if (!words) return [`${part.place}: ${error.replace(/^line \d+ \([^)]*\): /, "")}`];
+  if (!words) return `${part.place}: ${error.replace(/^line \d+ \([^)]*\): /, "")}`;
   const steps = stepsOf(pointer);
   const place = [part.place, ...steps].join(", ");
-  if (isUnknownField(error)) {
-    return unknownFields(part, steps, error).map((key) => {
-      const format = part.laterFormats.find(({ schema }) => schemaAt(schema, steps)?.properties?.[key])?.format;
-      // A field of a later format can say what the book is, as the mark of a sample does, so it stays.
-      const advice = format
-        ? `belongs to the format ${format}. Keep it, and give documentInfo the field "diya-gl:formatVersion" = "${format}"`
-        : "is not a field that a DIYA-GL book has here. Take it out";
-      return `${place}: "${key}" ${advice}.`;
-    });
-  }
   const allowed = schemaAt(part.schema, steps)?.enum;
-  if (!allowed || !words.includes("allowed values")) return [`${place}: ${words}`];
-  return [
-    `${place}: ${JSON.stringify(valueAt(part.whole, steps))} must be one of ${allowed.map((value) => JSON.stringify(value)).join(", ")}`,
-  ];
+  if (!allowed || !words.includes("allowed values")) return `${place}: ${words}`;
+  return `${place}: ${JSON.stringify(valueAt(part.whole, steps))} must be one of ${allowed.map((value) => JSON.stringify(value)).join(", ")}`;
 }
 
-// The published schema of the records' own version, and those of the versions after it with the format that names each.
-async function formatsOf(versions, file) {
-  const [own, ...later] = await Promise.all(
-    versions.map(async (version) => ({
-      format: version.replace("v", "diya-gl/"),
-      schema: JSON.parse(await nodeResourceLoader().readText(SCHEMA_RESOURCES[version][file])),
-    })),
-  );
-  return { schema: own.schema, laterFormats: later };
-}
+const schemaOf = async (version, file) => JSON.parse(await nodeResourceLoader().readText(SCHEMA_RESOURCES[version][file]));
 
 async function refuseFaults(book, lines) {
   const bookErrors = [...new Set(validateBook(book).errors)];
   const lineErrors = [...new Set(validateLines(lines, book).errors)];
   const count = bookErrors.length + lineErrors.length;
   if (count === 0) return;
-  const versions = SCHEMA_VERSIONS.slice(SCHEMA_VERSIONS.indexOf(schemaVersionOf(book)));
-  const [bookFormats, lineFormats] = await Promise.all(["book", "lines"].map((file) => formatsOf(versions, file)));
-  const bookPart = { place: "book.toml", whole: book, ...bookFormats, errorsOf: (whole) => validateBook(whole).errors };
+  const version = schemaVersionOf(book);
+  const [bookSchema, lineSchema] = await Promise.all(["book", "lines"].map((file) => schemaOf(version, file)));
+  const bookPart = { place: "book.toml", whole: book, schema: bookSchema };
   const linePart = (error) => {
     const [label, number] = error.match(/^line (\d+) \([^)]*\)/);
-    // One line checked alone is always the first, and its label goes with its entry number.
-    const errorsOf = (line) => validateLines([line], book).errors.map((fault) => fault.replace(/^line 1 \([^)]*\)/, label));
-    return { place: `lines.jsonl, ${label}`, whole: lines[number - 1], ...lineFormats, errorsOf };
+    return { place: `lines.jsonl, ${label}`, whole: lines[number - 1], schema: lineSchema };
   };
   const faults = [
-    ...bookErrors.slice(0, FAULTS_SHOWN).flatMap((error) => explained(error, bookPart)),
-    ...lineErrors.slice(0, FAULTS_SHOWN).flatMap((error) => explained(error, linePart(error))),
+    ...bookErrors.slice(0, FAULTS_SHOWN).map((error) => explained(error, bookPart)),
+    ...lineErrors.slice(0, FAULTS_SHOWN).map((error) => explained(error, linePart(error))),
   ];
-  throw refusal(faults, Math.max(count, faults.length));
+  throw refusal(faults, count);
 }
 
 /**

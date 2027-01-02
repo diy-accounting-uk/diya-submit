@@ -66,9 +66,10 @@ export function registerCapital(filingData) {
  * year's book from the register.
  * @param {object} bundle - the books bundle
  * @param {{profile: object, officers?: object[], filedDocument?: string, filingData?: object}} register
- * @returns {Promise<{filed: {texts: object}|null, next: {texts: object, start: string, end: string, differences: object[]}, unread: string|null}>}
+ * @param {(iso: string) => string} formatDate - writes the dates of the differences
+ * @returns {Promise<{filed: {texts: object}|null, next: {texts: object, start: string, end: string, differences: string[]}, unread: string|null}>}
  */
-export async function companyBooks(bundle, { profile, officers, filedDocument, filingData }) {
+export async function companyBooks(bundle, { profile, officers, filedDocument, filingData }, formatDate) {
   const input = { profile: registerProfile(profile), officers: registerOfficers(officers), ...registerCapital(filingData) };
   let filed = null;
   let unread = null;
@@ -89,7 +90,7 @@ export async function companyBooks(bundle, { profile, officers, filedDocument, f
       texts: bookTexts(bundle, next.book, next.lines),
       start: next.book.documentInfo.periodCoveredStart,
       end: next.book.documentInfo.periodCoveredEnd,
-      differences: next.differences,
+      differences: next.differences.map((difference) => bundle.bookDifferenceText(difference, formatDate)),
     },
   };
 }
@@ -111,40 +112,6 @@ async function newestFiledDocument(companyNumber, { getFiledAccounts, getFiledAc
   const newest = sets.find((set) => set.ixbrl);
   if (!newest) return null;
   return (await getFiledAccountsDocument(companyNumber, newest.transactionId)).document;
-}
-
-const wholePounds = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
-const poundsAndPence = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: 2 });
-const ISO_DATE_IN_TEXT = /(\d{4}-\d{2}-\d{2})/;
-const WHOLE_NUMBER = /-?\d+/g;
-const FRACTION_AT_START = /^\.\d+/;
-const pounds = (amount) => (Number.isInteger(amount) ? wholePounds : poundsAndPence).format(amount);
-
-/**
- * A difference the book builder found, with its dates written as the page writes dates and, in the
- * lines that compare the book with the filed accounts, each figure as an amount in pounds.
- * @param {{code: string, text: string}} difference
- * @param {(iso: string) => string} formatDate
- */
-export function differenceText({ code, text }, formatDate) {
-  const writeFigure = code === "filed-accounts" ? (figure) => pounds(Number(figure)) : (figure) => figure;
-  const writeNumbers = (segment) => {
-    let written = "";
-    let consumed = 0;
-    for (const { 0: integer, index } of segment.matchAll(WHOLE_NUMBER)) {
-      if (index < consumed) continue;
-      let end = index + integer.length;
-      const fraction = FRACTION_AT_START.exec(segment.slice(end));
-      if (fraction) end += fraction[0].length;
-      written += segment.slice(consumed, index) + writeFigure(segment.slice(index, end));
-      consumed = end;
-    }
-    return written + segment.slice(consumed);
-  };
-  return text
-    .split(ISO_DATE_IN_TEXT)
-    .map((part, position) => (position % 2 === 1 ? formatDate(part) : writeNumbers(part)))
-    .join("");
 }
 
 async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books) {
@@ -189,7 +156,7 @@ async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books
   if (next.differences.length > 0) {
     review.appendChild(element("p", { class: "hint" }, siteText("ch.books.differences", "What to check in the book:")));
     const list = element("ul", { id: "companyBooksDifferences" });
-    for (const difference of next.differences) list.appendChild(element("li", {}, differenceText(difference, formatDate)));
+    for (const difference of next.differences) list.appendChild(element("li", {}, difference));
     review.appendChild(list);
   }
   const actions = element("p", { class: "revision-downloads-actions", id: "companyBooksActions" });
@@ -321,7 +288,7 @@ export async function renderCompanyBooks(holder, { profile, diyaGlBaseUrl, forma
   ]);
   const register = { profile, officers, filedDocument };
   try {
-    await renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, await companyBooks(bundle, register));
+    await renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, await companyBooks(bundle, register, formatDate));
     status.textContent = "";
   } catch (error) {
     console.error("Could not make the company's books:", error);
@@ -334,7 +301,11 @@ export async function renderCompanyBooks(holder, { profile, diyaGlBaseUrl, forma
         companyAuthCode,
         madeUpDate: window.companiesHouseLabels.confirmationStatementDateToFile(profile.confirmationStatementNextMadeUpTo),
       });
-      await renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, await companyBooks(bundle, { ...register, filingData }));
+      await renderBooks(
+        holder,
+        { profile, diyaGlBaseUrl, formatDate },
+        await companyBooks(bundle, { ...register, filingData }, formatDate),
+      );
     }),
   );
 }

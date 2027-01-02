@@ -3,7 +3,8 @@
 
 // tool-error-text.js -- what a tool that failed answers. A DIYA-GL book in a format later than the
 // library reads gets words of its own: the library's tell the person to reload a page, and a chat has none. So does a
-// change after which the saved book would not open: the library's name edits that the connector has no tool for.
+// change after which the saved book would not open: the library's name edits that the connector has no tool for. A refusal
+// of the library that has its reasons in a list, which a page shows behind "Details", has them under its message.
 
 import { LaterFormatError } from "@diy-accounting-uk/diya-gl/dist/app/lib/app-resources.js";
 import { BookWouldNotOpenError } from "@diy-accounting-uk/diya-gl/dist/app/lib/book-opens.js";
@@ -26,5 +27,6 @@ const wouldNotOpenRefusal = ({ inPlainWords }) =>
 export function toolErrorText(err) {
   if (err instanceof LaterFormatError) return laterFormatRefusal(err);
   if (err instanceof BookWouldNotOpenError) return wouldNotOpenRefusal(err);
-  return err?.message ?? String(err);
+  const message = err?.message ?? String(err);
+  return err?.details?.length > 0 ? [message, ...err.details.map((detail) => `- ${detail}`)].join("\n") : message;
 }

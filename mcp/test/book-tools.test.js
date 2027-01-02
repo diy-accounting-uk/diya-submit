@@ -153,7 +153,9 @@ describe("open_book", () => {
       expect(agreement.figures.find(({ name }) => name === "Turnover").workbook).toBeGreaterThan(
         agreement.figures.find(({ name }) => name === "Turnover").ours,
       );
-      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", sheet: "Apr", row: 5, reason: "it has no date" })]);
+      expect(leftOut).toEqual([
+        expect.objectContaining({ file: "Sales.xlsx", sheet: "Apr", row: 5, code: "no-date", reason: "it has no date" }),
+      ]);
       expect(leftOutSummary).toBe(leftOutInWords(leftOut));
     }, 120_000);
 
@@ -222,6 +224,21 @@ describe("save_book of a v3 book", () => {
     expect(saved).toContain("Gwerthiant");
     expect(saved).toContain("diya-gl:filings");
   });
+});
+
+describe("save_book as a package", () => {
+  it("answers each reverse charge line that the workbook holds without its tax code", async () => {
+    const session = createSession();
+    await openBook(session, { path: join(FIXTURES, "brickwork-pro-ltd-vat") });
+    const { codeLost, leftOut } = await saveBook(session, { path: join(scratch, "package.zip"), format: "zip" });
+    expect(codeLost.map(({ entryNumber }) => entryNumber)).toEqual(
+      session.lines
+        .filter(({ taxCode, sourceJournalID }) => taxCode === "RC" && sourceJournalID !== "bank")
+        .map(({ entryNumber }) => entryNumber),
+    );
+    expect(codeLost.find(({ counterparty }) => counterparty === "JB Plastering").reason).toContain("its VAT leaves box 1 and box 4");
+    expect(leftOut).toBeUndefined();
+  }, 120_000);
 });
 
 describe("save_book round trips", () => {

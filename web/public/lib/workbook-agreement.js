@@ -4,10 +4,10 @@
 // web/public/lib/workbook-agreement.js
 // What a page says of a spreadsheet whose own accounts are not the figures that its entries give: each figure that
 // differs, with the workbook's value and the one worked out, and each row that the DIYA-GL book leaves out or counts in a
-// general account. The figures and the rows are the diya-gl package's. It gives its reasons in English, so each of them has
-// its text here too.
+// general account. The figures and the rows are the diya-gl package's, and it gives the reason of a row as a code and values.
 
-import { siteText, textFor } from "./engine-words.js";
+import { siteText } from "./engine-words.js";
+import { longDateText } from "./long-period.js";
 
 const MOST_LINES = 10;
 
@@ -68,35 +68,38 @@ function figureSentence({ name, workbook, error, ours }) {
   });
 }
 
-// Each text below takes the function that says it (lib/engine-words.js).
-const GENERAL_ACCOUNTS = [
-  (siteText, values) => siteText("workbook.account-other-expenses", "other expenses", values),
-  (siteText, values) => siteText("workbook.account-first-sales", "the first kind of sale", values),
-  (siteText, values) => siteText("workbook.account-direct-costs", "other direct costs", values),
-];
-const REASONS = [
-  (siteText, values) => siteText("workbook.reason-total", "its amount adds up other rows of the column", values),
-  (siteText, values) => siteText("workbook.reason-below", "it is below row {last}, the last row that the sheet adds up", values),
-  (siteText, values) => siteText("workbook.reason-date-words", "its date is “{words}”, which is not a date", values),
-  (siteText, values) => siteText("workbook.reason-no-date", "it has no date", values),
-  (siteText, values) => siteText("workbook.reason-amount-words", "its amount is “{words}”, which is not a number", values),
-  (siteText, values) => siteText("workbook.reason-no-amount", "it has a date and no amount", values),
-  (siteText, values) =>
+const GENERAL_ACCOUNTS = {
+  "other-expenses": () => siteText("workbook.account-other-expenses", "other expenses"),
+  "first-kind-of-sale": () => siteText("workbook.account-first-sales", "the first kind of sale"),
+  "other-direct-costs": () => siteText("workbook.account-direct-costs", "other direct costs"),
+};
+const withAccount = (values) => ({ ...values, account: GENERAL_ACCOUNTS[values.account]() });
+
+// Why a row is left out, or counts in a general account, by the package's code for it.
+export const ROW_REASONS = {
+  "column-total": () => siteText("workbook.reason-total", "its amount adds up other rows of the column"),
+  "below-last-row": (values) => siteText("workbook.reason-below", "it is below row {lastRow}, the last row that the sheet adds up", values),
+  "no-date": () => siteText("workbook.reason-no-date", "it has no date"),
+  "date-not-a-date": (values) => siteText("workbook.reason-date-words", "its date is “{typed}”, which is not a date", values),
+  "no-amount": () => siteText("workbook.reason-no-amount", "it has a date and no amount"),
+  "amount-not-a-number": (values) => siteText("workbook.reason-amount-words", "its amount is “{typed}”, which is not a number", values),
+  "column-not-a-number": (values) =>
+    siteText("workbook.reason-column-words", "column {column} holds “{typed}”, which is not a number", values),
+  "no-place-on-row": (values) =>
+    siteText("workbook.reason-no-place", "the row “{caption}” has no place for a figure in this column", values),
+  "no-day": () => siteText("workbook.reason-no-day", "the sheet has no day in column B of this row"),
+  "no-letter": (values) => siteText("workbook.reason-no-letter", "it has no letter, so it counts in {account}", withAccount(values)),
+  "unknown-letter": (values) =>
     siteText(
       "workbook.reason-letter",
-      "its letter is “{words}”, which the sheet does not have, so it counts in {account}",
+      "its letter is “{letter}”, which the sheet does not have, so it counts in {account}",
       withAccount(values),
     ),
-  (siteText, values) => siteText("workbook.reason-no-letter", "it has no letter, so it counts in {account}", withAccount(values)),
-  (siteText, values) => siteText("workbook.reason-column-words", "column {column} holds “{words}”, which is not a number", values),
-  (siteText, values) => siteText("workbook.reason-no-place", "the row “{words}” has no place for a figure in this column", values),
-  (siteText, values) => siteText("workbook.reason-no-day", "the sheet has no day in column B of this row", values),
-  (siteText, values) => siteText("workbook.reason-final-date", "its final date of trading, {date}, is not in the book", values),
-];
-
-function withAccount(values) {
-  return values && { ...values, account: textFor(GENERAL_ACCOUNTS, values.account) ?? values.account };
-}
+  "final-trading-date": ({ date }) =>
+    siteText("workbook.reason-final-date", "its final date of trading, {date}, is not in the book", { date: longDateText(date) }),
+  "final-trading-date-not-a-date": (values) =>
+    siteText("workbook.reason-final-date-words", "its final date of trading, “{typed}”, is not in the book", values),
+};
 
 function create(tag, attributes, ...children) {
   const node = document.createElement(tag);
@@ -110,8 +113,7 @@ const HOLDS_AMOUNTS_WITH_VAT = new Set(["Sales.xlsx", "Purchases.xlsx"]);
 const amountOfRow = (file, amount) =>
   HOLDS_AMOUNTS_WITH_VAT.has(file) ? siteText("workbook.amount-with-vat", "{amount} with VAT", { amount: money(amount) }) : money(amount);
 
-// A reason with no text here is the package's own English, and is marked as such.
-function rowItem({ file, sheet, row, amount, reason }) {
+function rowItem({ file, sheet, row, amount, code, values }) {
   const place =
     amount === null
       ? siteText("workbook.row", "{file}, sheet {sheet}, row {row}: ", { file, sheet, row })
@@ -121,8 +123,7 @@ function rowItem({ file, sheet, row, amount, reason }) {
           row,
           amount: amountOfRow(file, amount),
         });
-  const inWords = textFor(REASONS, reason);
-  return create("li", {}, place, inWords ?? create("span", { lang: "en" }, reason));
+  return create("li", {}, place, ROW_REASONS[code](values));
 }
 
 function listOf(items) {

@@ -441,14 +441,15 @@ test.describe("books import on the ITSA quarterly update page", () => {
     await chooseFile(page, "brickwork-se.diya-gl.zip", await zippedBook("brickwork-pro-se-vat"));
 
     await expect(page.locator("#booksImportStatus")).toContainText(
-      "Filled 11 figures from brickwork-se.diya-gl.zip for the period ending 5 July 2025.",
+      "Filled 9 figures from brickwork-se.diya-gl.zip for the period ending 5 July 2025.",
     );
     await expect(page.locator("#booksImportStatus")).not.toContainText("The form has no field");
     await expect(page.locator("#booksImportStatus")).not.toContainText("Disallowable");
     await expect(page.locator("#booksImportStatus")).not.toContainText("adminCosts");
-    await expect(page.locator("#depreciationDisallowable")).toHaveValue("300.00");
+    // The van is bought on 1 September, so this quarter has none of its depreciation.
+    await expect(page.locator("#depreciationDisallowable")).toHaveValue("");
     await expect(page.locator("#adminCostsDisallowable")).toHaveValue("");
-    await expect(page.locator("#depreciation")).toHaveValue("300.00");
+    await expect(page.locator("#depreciation")).toHaveValue("");
     await expect(page.locator("#adminCosts")).toHaveValue("360.00");
     await expect(page.locator("#consolidatedExpenses")).toHaveValue("");
     await expect(page.locator("#turnover")).toHaveValue("28,050.00");
@@ -486,16 +487,16 @@ test.describe("books import on the ITSA quarterly update page", () => {
   test("the period body carries the itemised expenses, or the total alone, never both", async ({ page }) => {
     await openPage(page, QUARTERLY_URL);
     await page.locator("#taxYear").selectOption("2025-26");
-    await page.locator("#periodEndDate").fill("2025-07-05");
+    await page.locator("#periodEndDate").fill("2025-10-05");
     await chooseFile(page, "brickwork-se.diya-gl.zip", await zippedBook("brickwork-pro-se-vat"));
-    await expect(page.locator("#adminCosts")).toHaveValue("360.00");
+    await expect(page.locator("#adminCosts")).toHaveValue("630.00");
 
     const itemised = await page.evaluate(() =>
       readPeriodData(Object.fromEntries([...document.querySelectorAll("input")].map((i) => [i.id, i.value]))),
     );
-    expect(itemised.periodExpenses).toMatchObject({ costOfGoods: 6825, adminCosts: 360, depreciation: 300, otherExpenses: 2160 });
+    expect(itemised.periodExpenses).toMatchObject({ adminCosts: 630, depreciation: 400 });
     expect(itemised.periodExpenses).not.toHaveProperty("consolidatedExpenses");
-    expect(itemised.periodDisallowableExpenses).toEqual({ depreciationDisallowable: 300 });
+    expect(itemised.periodDisallowableExpenses).toEqual({ depreciationDisallowable: 400 });
 
     const problem = await page.evaluate(() => {
       document.getElementById("consolidatedExpenses").value = "9000";

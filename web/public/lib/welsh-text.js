@@ -316,6 +316,64 @@ window.WELSH_TEXT = {
   "accounts-line.staff-costs-hint": "Cyflogau, Yswiriant Gwladol y cyflogwr a chyfraniadau pensiwn.",
   "accounts-line.trade-debtors": "O hynny, dyledwyr masnach",
   "accounts-line.trade-debtors-hint": "Y rhan o’r dyledwyr sydd gan gwsmeriaid yn ddyledus am werthiannau.",
+  "books.difference-capital":
+    "Mae'r cyfrifon a ffeiliwyd yn dangos £{filed} o gyfalaf cyfranddaliadau a alwyd a'r datganiad cyfalaf £{stated}. Mae'r balans agoriadol yn cymryd y ffigur a ffeiliwyd; mae cyfranddaliadau a ddyroddwyd neu a brynwyd yn ôl ar ôl diwedd y flwyddyn yn llinell yn y cyfnod newydd.",
+  "books.difference-capital-currency": "Mae'r datganiad cyfalaf mewn {currency}, nid GBP, felly nid yw'r llyfr yn cynnwys unrhyw aelodau.",
+  "books.difference-corporation-tax-owed":
+    "{year}: mae'r llyfr yn dangos {bookAmount} o Dreth Gorfforaeth yn ddyledus a'r ffeil {fileAmount}.",
+  "books.difference-corporation-tax-worked":
+    "{year}: mae'r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae'r ffeil yn nodi {fileAmount}. Mae'r cyfrifon a ffeiliwyd yn cadw ffigur y ffeil.",
+  "books.difference-current-year": "Y flwyddyn gyfredol",
+  "books.difference-depreciation": "{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a ddaliwyd ar ddechrau'r flwyddyn.",
+  "books.difference-disposal": "{year}: ni chofnodir gwarediad o {amount} o werth llyfr net heb unrhyw enillion.",
+  "books.difference-first-period": "Nid yw'r cwmni wedi ffeilio unrhyw gyfrifon, felly mae'r llyfr yn dechrau'n wag.",
+  "books.difference-first-period-issued":
+    "Nid yw'r cwmni wedi ffeilio unrhyw gyfrifon, felly mae'r llyfr yn dechrau'n wag. Mae'r datganiad cyfalaf yn rhoi £{issued} o gyfalaf cyfranddaliadau a ddyroddwyd; cofnodwch ef ar y dyddiad corffori.",
+  "books.difference-fixed-assets-fall":
+    "{year}: mae'r asedau sefydlog yn gostwng {amount} yn fwy na'r tâl a'r gwarediadau yn y nodyn asedau sefydlog.",
+  "books.difference-fixed-assets-opening":
+    "{year}: mae'r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae'r dyddlyfr agoriadol yn cofnodi'r bwlch o {gap} yn y cyfrif elw a cholled.",
+  "books.difference-holding": "{shareClass}, {holder}, {shares}",
+  "books.difference-holding-class": "Mae'r llyfr yn gadael daliad allan: {holding}, mewn dosbarth nad yw'r llyfr yn ei gynnwys.",
+  "books.difference-holding-no-class": "dosbarth heb enw",
+  "books.difference-holding-no-holder": "Mae'r llyfr yn gadael daliad allan: {holding}, heb ddeiliad.",
+  "books.difference-holding-no-name": "dim deiliad wedi'i enwi",
+  "books.difference-holding-no-shares": "dim nifer o gyfranddaliadau",
+  "books.difference-holding-not-whole": "Mae'r llyfr yn gadael daliad allan: {holding}, nad yw'n nifer cyfan o gyfranddaliadau.",
+  "books.difference-holding-places": "Mae'r llyfr yn gadael daliad allan: {holding}, y tu hwnt i {count} lle y gofrestr aelodau.",
+  "books.difference-holding-shares": "{count} o gyfranddaliadau",
+  "books.difference-net-assets": "{year}: asedau net y llyfr yw {bookAmount} a rhai'r ffeil {fileAmount}.",
+  "books.difference-no-capital":
+    "Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw'r llyfr yn rhestru unrhyw aelodau.",
+  "books.difference-no-capital-package":
+    "Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw'r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.",
+  "books.difference-no-figures":
+    "Mae'r gofrestr yn dal cyfrifon hyd at {date}, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o'r cyfrifon a ffeiliwyd.",
+  "books.difference-no-members": "Ni chwiliwyd am y cyfranddalwyr, felly nid yw'r llyfr yn rhestru unrhyw aelodau.",
+  "books.difference-no-members-package":
+    "Ni chwiliwyd am y cyfranddalwyr, felly nid yw'r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.",
+  "books.difference-no-role": "dim rôl",
+  "books.difference-officer-places": "mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion",
+  "books.difference-officer-role": "mae gan {name} ({role}) rôl nad yw'r llyfr yn ei chynnwys",
+  "books.difference-officers-left-out": "Mae'r llyfr yn gadael {count} o swyddogion allan: {officers}.",
+  "books.difference-period":
+    "Mae'r cyfnod yn rhedeg o {start} i {end}, nad yw'n ddeuddeg mis cyfan. Mae ffeil y llyfr ar gael; nid yw'r pecyn taenlenni ar gael.",
+  "books.difference-periods-between":
+    "Mae'r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw'r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.",
+  "books.difference-prior-year": "Y flwyddyn flaenorol",
+  "books.difference-profit-and-loss": "{year}: cyfrif elw a cholled y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.",
+  "books.difference-profit-before-tax": "{year}: elw cyn treth y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.",
+  "books.difference-share-classes-every":
+    "Nifer dosbarthiadau cyfranddaliadau'r cwmni yw {count} ac mae'r llyfr yn nodi un gwerth enwol, felly mae'n dal aelodau pob dosbarth.",
+  "books.difference-share-classes-largest":
+    "Nifer dosbarthiadau cyfranddaliadau'r cwmni yw {count} ac mae'r llyfr yn nodi un gwerth enwol, felly mae'n dal aelodau'r dosbarth â'r gwerth enwol mwyaf.",
+  "books.difference-shareholders-date":
+    "Nodir yr aelodau fel yr oeddent ar {date}; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.",
+  "books.difference-shareholders-no-date":
+    "Nodir yr aelodau fel yr oeddent ar ddyddiad nad yw'r gofrestr yn ei roi; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.",
+  "books.difference-shareholdings-total":
+    "Cyfanswm daliadau'r cyfranddaliadau {shareClass} yw {held} ac mae'r datganiad cyfalaf yn rhoi {stated}.",
+  "books.difference-stocks": "{year}: mae'r ffeil yn nodi newid mewn stociau o {change} a'i mantolenni symudiad stoc o {movement}.",
   "books.later-format":
     "Gwnaed y llyfr DIYA-GL hwn gyda fersiwn mwy newydd o DIYA-GL nag y mae’r dudalen hon yn ei darllen. Ail-lwythwch y dudalen ac agorwch y llyfr eto. Os gwelwch y neges hon eto, ysgrifennwch at support@diyaccounting.co.uk",
   "books.package-part":
@@ -4903,7 +4961,11 @@ window.WELSH_TEXT = {
   "itsa.definition-turnover":
     "Yr enillion, y ffioedd, y gwerthiannau neu’r arian a enillwyd gan eich busnes. Incwm sy’n gysylltiedig â rhedeg y busnes.",
   "itsa.difference-amounts": "{figure}: {here} yma, {there} yn eich taenlen",
+  "itsa.difference-asset-sale":
+    "mae’r golled neu’r elw ar werthu ased yn cael ei gyfrif yma yn chwarter y gwerthiant, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.",
   "itsa.difference-cash-charge": "mae tâl ar y cyfrif arian parod wedi’i gyfrif yma.",
+  "itsa.difference-depreciation":
+    "mae dibrisiant yn cael ei gyfrif yma yn y chwarteri pan oeddech yn berchen ar yr ased, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.",
   "itsa.difference-entertainment": "nid oes ganddi golofn ar gyfer adloniant busnes. Ni ellir hawlio dim ohono.",
   "itsa.difference-entertainment-twice": "mae’n tynnu rhan hysbysebu oddi ar adloniant busnes hefyd.",
   "itsa.difference-heading": "Nid ffigurau eich taenlen yw {count} ffigur",
@@ -6453,6 +6515,10 @@ window.WELSH_TEXT = {
   "vat.record-value": "Gwerth",
   "vat.record-vat-due": "TAW sy’n ddyledus",
   "vat.record-vrn": "Rhif cofrestru TAW {vrn}",
+  "vat.reverse-charge-unsaid-many":
+    "Mae gan {count} o bryniannau ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw eu hanfonebau yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniannau, a llwythwch y llyfr DIYA-GL hwnnw yma.",
+  "vat.reverse-charge-unsaid-one":
+    "Mae gan 1 pryniant ddidyniad CIS a dim TAW, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r anfoneb yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir. I’w cywiro, agorwch y daenlen yn DIYA-GL, rhowch god treth y tâl gwrthdro i’r pryniant, a llwythwch y llyfr DIYA-GL hwnnw yma.",
   "vat.second-file-counts-twice":
     "Mae cofnodion ar gyfer yr un dyddiau yn y ddwy ffeil, felly gallai gwerthiant gael ei gyfrif ddwywaith. Rhowch gofnodion y cyfnod hwn mewn un llyfr DIYA-GL a llwythwch hwnnw.",
   "vat.second-file-other-number":
@@ -6898,17 +6964,18 @@ window.WELSH_TEXT = {
   "workbook.other-operating-income": "incwm gweithredu arall o {amount}",
   "workbook.profit": "elw cyn treth o {amount}",
   "workbook.read-above": "Darllenwch y rhybudd am eich gweithlyfr uchod.",
-  "workbook.reason-amount-words": "ei swm yw “{words}”, ac nid rhif yw hwnnw",
-  "workbook.reason-below": "mae o dan res {last}, y rhes olaf y mae’r ddalen yn ei hadio",
-  "workbook.reason-column-words": "mae colofn {column} yn dal “{words}”, ac nid rhif yw hwnnw",
-  "workbook.reason-date-words": "ei dyddiad yw “{words}”, ac nid dyddiad yw hwnnw",
+  "workbook.reason-amount-words": "ei swm yw “{typed}”, ac nid rhif yw hwnnw",
+  "workbook.reason-below": "mae o dan res {lastRow}, y rhes olaf y mae’r ddalen yn ei hadio",
+  "workbook.reason-column-words": "mae colofn {column} yn dal “{typed}”, ac nid rhif yw hwnnw",
+  "workbook.reason-date-words": "ei dyddiad yw “{typed}”, ac nid dyddiad yw hwnnw",
   "workbook.reason-final-date": "nid yw ei dyddiad masnachu olaf, {date}, yn y llyfr",
-  "workbook.reason-letter": "ei llythyren yw “{words}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}",
+  "workbook.reason-final-date-words": "nid yw ei dyddiad masnachu olaf, “{typed}”, yn y llyfr",
+  "workbook.reason-letter": "ei llythyren yw “{letter}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}",
   "workbook.reason-no-amount": "mae ganddi ddyddiad ond dim swm",
   "workbook.reason-no-date": "nid oes dyddiad ganddi",
   "workbook.reason-no-day": "nid oes diwrnod yng ngholofn B y rhes hon ar y ddalen",
   "workbook.reason-no-letter": "nid oes llythyren ganddi, felly mae’n cyfrif yn: {account}",
-  "workbook.reason-no-place": "nid oes lle i ffigur yn y golofn hon yn y rhes “{words}”",
+  "workbook.reason-no-place": "nid oes lle i ffigur yn y golofn hon yn y rhes “{caption}”",
   "workbook.reason-total": "mae ei swm yn adio rhesi eraill y golofn",
   "workbook.row": "{file}, dalen {sheet}, rhes {row}: ",
   "workbook.row-amount": "{file}, dalen {sheet}, rhes {row}, {amount}: ",

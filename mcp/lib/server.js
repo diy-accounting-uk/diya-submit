@@ -686,7 +686,8 @@ export const TOOLS = {
       "Save the session's loaded DIYA-GL book to the filesystem. Formats: diya-gl-dir (book.toml + lines.jsonl into a " +
       "directory; the default for a path with no extension), diya-gl-zip, json, xlsx (the product's recalculating " +
       "workbook) and zip (the product's package). xlsx and zip fetch the template from spreadsheets.diyaccounting.co.uk " +
-      "on first use. With cloud: true, writes to the DIY Accounting Submit account by bookId instead (a practice client's book set with " +
+      "on first use. For these two, leftOut lists each line that the workbook has no place for, and codeLost each reverse " +
+      "charge line that it holds without its tax code, each with the reason: tell the person each one. With cloud: true, writes to the DIY Accounting Submit account by bookId instead (a practice client's book set with " +
       "clientId), signed in as the session's credentials; carries the if-match etag from the session's last cloud " +
       "open or save of the same bookId.",
     inputSchema: {

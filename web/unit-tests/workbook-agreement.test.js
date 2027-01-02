@@ -9,6 +9,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { AGREEMENT_FIGURES } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
+import { LEFT_OUT_REASONS } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
 import { YearEndNotUsableError, YearEndQuestionError } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-layouts.js";
 import { formLinesOf, showWorkbookAgreement } from "../public/lib/workbook-agreement.js";
 import { askYearEnd, readWithYearEnd, yearEndQuestionOf } from "../public/lib/year-end-question.js";
@@ -20,7 +21,7 @@ beforeEach(() => {
 });
 const itemsOf = () => [...note.querySelectorAll("li")].map((item) => item.textContent);
 const figure = (name, workbook, ours) => ({ name, workbook, ours });
-const row = (reason, more = {}) => ({ file: "Sales.xlsx", sheet: "Month 01", row: 5, amount: 1200, reason, ...more });
+const row = (code, more = {}) => ({ file: "Sales.xlsx", sheet: "Month 01", row: 5, amount: 1200, code, values: {}, ...more });
 
 describe("the figures of a workbook that differ", () => {
   test("each has the workbook's value and the one worked out", () => {
@@ -94,9 +95,9 @@ describe("the rows that a DIYA-GL book leaves out", () => {
   test("each has its file, tab, row, amount and reason, apart from those that count in a general account", () => {
     showWorkbookAgreement(note, {
       leftOut: [
-        row("it has no date"),
-        row('its amount is "tbc", which is not a number', { amount: null }),
-        row('its letter is "Q", which the sheet does not have, so it counts in the first kind of sale', { counted: true }),
+        row("no-date"),
+        row("amount-not-a-number", { amount: null, values: { typed: "tbc" } }),
+        row("unknown-letter", { counted: true, values: { letter: "Q", account: "first-kind-of-sale" } }),
       ],
     });
     expect([...note.querySelectorAll("p")].map((line) => line.textContent)).toEqual([
@@ -111,41 +112,30 @@ describe("the rows that a DIYA-GL book leaves out", () => {
     expect(note.querySelector("[lang]")).toBeNull();
   });
 
-  // The words of the engine's own source, with a word in place of each value. A name in the first group ends the sentence of
-  // an unknown letter.
-  const engineReasons = () => {
-    const source = ["xlsx-exporter.js", "left-out-rows.js"]
-      .map((name) => readFileSync(join(process.cwd(), "node_modules/@diy-accounting-uk/diya-gl/dist/app/lib", name), "utf8"))
-      .join("\n")
-      .replace(/\$\{\w+ \? `[^`]*` : \w+\}/g, "${value}");
-    const accounts = [...source.matchAll(/unknownLetter\([^;]*?, "([^"]+)"\)/g)].map(([, account]) => account);
-    const reasons = [...source.matchAll(/(["`])((?:its? |the row |the sheet |column )(?:\$\{[^}]*\}|(?!\1|\$\{).)*(?:\$\{[^}]*\})?)\1/g)]
-      .map(([, , words]) => words.replace(/\$\{[^}]*\}/g, "some"))
-      .filter((words) => !/^the (?:row|sheet) (?!"|has no )/.test(words));
-    const endsWithAccount = (words) => /letter/.test(words);
-    return [...new Set(reasons)].flatMap((words) =>
-      endsWithAccount(words) ? accounts.map((account) => `${words}, so it counts in ${account}`) : [words],
-    );
-  };
+  const VALUES = { lastRow: 89, typed: "tbc", column: "D", caption: "Van", letter: "Q", account: "other-expenses", date: "2026-03-31" };
 
-  test("every reason in the engine has a text of the page", () => {
-    const reasons = engineReasons();
-    expect(reasons.length).toBeGreaterThanOrEqual(15);
-    const withNoText = reasons.filter((reason) => {
-      showWorkbookAgreement(note, { leftOut: [row(reason)] });
-      return note.querySelector("[lang]") !== null;
-    });
-    expect(withNoText, "write a text in lib/workbook-agreement.js and i18n/cy.toml for each of these").toEqual([]);
+  test.each(Object.keys(LEFT_OUT_REASONS))("the page says what the engine says of the code %s", (code) => {
+    showWorkbookAgreement(note, { leftOut: [row(code, { values: VALUES })] });
+    const said = itemsOf()[0].split(" with VAT: ")[1];
+    const byEngine = LEFT_OUT_REASONS[code](VALUES)
+      .replace(/"([^"]*)"/g, "“$1”")
+      .replace("2026-03-31", "31 March 2026");
+    expect(said).toBe(byEngine);
+  });
+
+  test.each(["other-expenses", "first-kind-of-sale", "other-direct-costs"])("the account %s is named as the engine names it", (account) => {
+    showWorkbookAgreement(note, { leftOut: [row("no-letter", { counted: true, values: { account } })] });
+    expect(itemsOf()[0]).toContain(LEFT_OUT_REASONS["no-letter"]({ account }));
   });
 
   test.each([
-    ["the sales row with its VAT", [row("it has no date")], [figure("Turnover", 341700, 340700)], true],
-    ["the sales row without VAT", [row("it has no date")], [figure("Turnover", 341900, 340700)], true],
-    ["another amount than the row", [row("it has no date")], [figure("Turnover", 342700, 340700)], false],
-    ["a cost, and a sales row", [row("it has no date")], [figure("Turnover", 341700, 340700), figure("Expenses", 9, 1)], false],
-    ["a purchase", [row("it has no date", { file: "Purchases.xlsx" })], [figure("Expenses", 2000, 1000)], true],
-    ["a row of the bank", [row("it has no date", { file: "Currentaccount.xlsx" })], [figure("Net assets", 2, 1)], false],
-    ["a row in one workbook", [row("it has no date", { file: "a.xlsx", sheet: "SalesApr" })], [figure("Turnover", 1200, 0)], true],
+    ["the sales row with its VAT", [row("no-date")], [figure("Turnover", 341700, 340700)], true],
+    ["the sales row without VAT", [row("no-date")], [figure("Turnover", 341900, 340700)], true],
+    ["another amount than the row", [row("no-date")], [figure("Turnover", 342700, 340700)], false],
+    ["a cost, and a sales row", [row("no-date")], [figure("Turnover", 341700, 340700), figure("Expenses", 9, 1)], false],
+    ["a purchase", [row("no-date", { file: "Purchases.xlsx" })], [figure("Expenses", 2000, 1000)], true],
+    ["a row of the bank", [row("no-date", { file: "Currentaccount.xlsx" })], [figure("Net assets", 2, 1)], false],
+    ["a row in one workbook", [row("no-date", { file: "a.xlsx", sheet: "SalesApr" })], [figure("Turnover", 1200, 0)], true],
   ])("the rows come first, and join the figures when they are the whole difference: %s", (_kind, leftOut, differing, isExplained) => {
     showWorkbookAgreement(note, { leftOut, differing });
     const [first, second] = [...note.querySelectorAll("p")].map((line) => line.textContent);
@@ -169,20 +159,15 @@ describe("the rows that a DIYA-GL book leaves out", () => {
   });
 
   test("a page that saves a book says what the book has and what to do before it is used", () => {
-    showWorkbookAgreement(note, { leftOut: [row("it has no date")], differing: [figure("Net assets", 9, 1)], form: "book" });
+    showWorkbookAgreement(note, { leftOut: [row("no-date")], differing: [figure("Net assets", 9, 1)], form: "book" });
     expect(note.textContent).toContain("not in the DIYA-GL book, so its figures can be too low or too high.");
     expect(note.textContent).toContain("The DIYA-GL book has the other entries.");
     expect(note.textContent).toContain("Compare these figures with your records before you use the DIYA-GL book.");
     expect(note.textContent).not.toContain("before you file");
   });
 
-  test("a reason that the page has no text for is marked as English", () => {
-    showWorkbookAgreement(note, { leftOut: [row("a reason of a later engine")] });
-    expect(note.querySelector('[lang="en"]').textContent).toBe("a reason of a later engine");
-  });
-
   test("a list longer than 10 ends with a count", () => {
-    showWorkbookAgreement(note, { leftOut: Array.from({ length: 13 }, (_, index) => row("it has no date", { row: 5 + index })) });
+    showWorkbookAgreement(note, { leftOut: Array.from({ length: 13 }, (_, index) => row("no-date", { row: 5 + index })) });
     expect(itemsOf()).toHaveLength(11);
     expect(itemsOf().at(-1)).toBe("and 3 more");
   });

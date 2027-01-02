@@ -15,6 +15,7 @@ import { readBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-
 import { TOOLS as DIYA_GL_TOOLS } from "@diy-accounting-uk/diya-gl/dist/app/lib/mcp/diya-gl-tools.js";
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
 
+import { differencesInWords } from "./accounts-tools.js";
 import { registerInput } from "./register-input.js";
 import { callSubmitApi, getConfirmationStatementData } from "./submit-tools.js";
 import { saveNewBook } from "./hosted-write-tools.js";
@@ -51,7 +52,7 @@ async function newBookFromRegister(session, { companyNumber, periodEnd, codesEnt
     fromFiledAccounts: Boolean(lastAccounts),
     ...(lastAccounts ? {} : { filedAccountsNotRead: unread }),
     withCapital: Boolean(input.capital),
-    differences: built.differences,
+    differences: differencesInWords(built.differences),
   };
 }
 

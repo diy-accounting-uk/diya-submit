@@ -432,7 +432,10 @@ describe("a company's filed accounts and its next DIYA-GL book from Companies Ho
       withCapital: false,
       period: { start: "2025-07-01", end: "2026-06-30" },
     });
-    expect(Array.isArray(answer.differences)).toBe(true);
+    expect(answer.differences).toContainEqual({
+      code: "no-members",
+      text: "The shareholders were not looked up, so the book lists no members. Add them to the register of members in the spreadsheet package.",
+    });
     const filed = FILED_EXPECTED[MICRO_DOCUMENT].balanceSheet;
     const opening = answer.openingBalances;
     expect(opening.tradeCreditors).toBe(filed.creditorsWithinOneYear);

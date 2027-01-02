@@ -337,11 +337,11 @@ test.describe("one total of the expenses", () => {
   const pounds = (amount) => amount.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const amountIn = async (page, id) => Number((await page.locator(`#${id}`).inputValue()).replace(/,/g, ""));
 
-  async function fill(page, file, answers) {
+  async function fill(page, file, { periodEndDate = "2025-07-05", answers } = {}) {
     const sent = await serveAccount(page, { answers });
     await page.goto(SITE_ORIGIN + PERIOD_PAGE);
     await identify(page, "2025-26");
-    await page.locator("#periodEndDate").fill("2025-07-05");
+    await page.locator("#periodEndDate").fill(periodEndDate);
     await load(page, file);
     return sent;
   }
@@ -354,7 +354,11 @@ test.describe("one total of the expenses", () => {
   }
 
   test("is the person's choice under £90,000, says what it leaves out, and goes to HMRC alone", async ({ page }) => {
-    const sent = await fill(page, bookFile({ keep }), { "POST /api/v1/hmrc/itsa/self-employment/period": { model: "cumulative" } });
+    // The van of the records is bought in the second quarter, so the first has no depreciation.
+    const sent = await fill(page, bookFile({ keep }), {
+      periodEndDate: "2025-10-05",
+      answers: { "POST /api/v1/hmrc/itsa/self-employment/period": { model: "cumulative" } },
+    });
     await expect(page.locator("#expenseBasisItemised")).toBeChecked({ timeout: 60_000 });
     await expect(page.locator("#expenseBasis-hint")).toHaveText("You can send one total when your turnover for the year is under £90,000.");
     await expect(page.locator("#consolidatedExpenses")).toBeHidden();
@@ -376,8 +380,8 @@ test.describe("one total of the expenses", () => {
     await expect(page.locator("#consolidatedExpenses")).toBeHidden();
 
     await page.locator("#expenseBasisTotal").check();
-    await page.locator("#periodEndDate").fill("2025-10-05");
-    await expect(status(page)).toContainText("for the period ending 5 October 2025", { timeout: 60_000 });
+    await page.locator("#periodEndDate").fill("2026-01-05");
+    await expect(status(page)).toContainText("for the period ending 5 January 2026", { timeout: 60_000 });
     await expect(page.locator("#expenseBasisTotal")).toBeChecked();
     const total = await amountIn(page, "consolidatedExpenses");
     expect(total).toBeGreaterThan(sum - depreciation);
@@ -390,7 +394,7 @@ test.describe("one total of the expenses", () => {
   });
 
   test("fills with no choice when the book asks for it", async ({ page }) => {
-    await fill(page, bookFile({ keep, change: asksForTotal }));
+    await fill(page, bookFile({ keep, change: asksForTotal }), { periodEndDate: "2025-10-05" });
     await expect(page.locator("#expenseBasis-hint")).toHaveText("Your DIYA-GL book asks for one total of the expenses.", {
       timeout: 60_000,
     });
@@ -543,9 +547,12 @@ test.describe("records that leave something open", () => {
     const { zip } = await savePackageZip(book, [...lines, LOAN], {});
     await load(page, { name: "Self Employed.zip", mimeType: "application/zip", buffer: Buffer.from(zip) });
     const differences = page.locator("#recordsDifferences");
-    await expect(differences.locator("h4")).toHaveText("2 figures are not your spreadsheet's", { timeout: 60_000 });
-    await expect(differences.locator("li").first()).toHaveText(
+    await expect(differences.locator("h4")).toHaveText("4 figures are not your spreadsheet's", { timeout: 60_000 });
+    await expect(differences).toContainText(
       "Interest on bank and other loans: £100.00 here, £0.00 in your spreadsheet: it counts loan interest with professional fees.",
+    );
+    await expect(differences).toContainText(
+      "£0.00 here, £300.00 in your spreadsheet: depreciation is counted here in the quarters that you own the asset in, and your spreadsheet spreads it over the whole year.",
     );
     await page.screenshot({ path: `${SCREENSHOT_DIR}/differences.png`, fullPage: true });
   });

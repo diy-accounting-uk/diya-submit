@@ -162,9 +162,7 @@ function nodeAbsentPlugin(resources) {
 // Overtype detection compares an uploaded workbook's formulas to the product
 // templates, which are not part of the published package and are too large to
 // ship in the bundle. The filing derivations never read its result.
-const OVERTYPE_SIDECAR_STUB_SOURCE = `export const BST_TEMPLATE_PATH = "";
-export async function overtypedCells() { return {}; }
-export async function ltdOvertypeBaseline() { return {}; }`;
+const OVERTYPE_SIDECAR_STUB_SOURCE = "export async function overtypedIn() { return {}; }";
 
 function overtypeSidecarAbsentPlugin() {
   return {
@@ -288,6 +286,7 @@ export { mapIxbrlAccounts } from "@diy-accounting-uk/diya-gl/dist/app/lib/ixbrl-
 export { writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 export { accountName, accountNameFromSentence } from "./app/services/accountNames.js";
 export { propertyMarkRefusal } from "./app/services/propertyMarks.js";
+export { bookDifferenceText } from "./app/services/bookDifferences.js";
 export { reportOfBook } from "./app/services/bookReport.js";
 export { selfEmploymentAdjustmentsFromBook } from "./app/services/selfEmploymentAdjustments.js";
 export { selfEmploymentSourcesFromBook } from "./app/services/selfEmploymentSources.js";

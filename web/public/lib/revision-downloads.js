@@ -8,6 +8,7 @@
 // fragment, which no server receives.
 
 import { bookTexts, diyaGlBookAddress } from "./diya-gl-link.js";
+import { longDateText } from "./long-period.js";
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
@@ -42,7 +43,7 @@ export async function bookOfFiledAccounts(bundle, filedDocument) {
   return {
     json: bundle.writeBookJson(read.book, read.lines),
     texts: bookTexts(bundle, read.book, read.lines),
-    differences: read.differences ?? [],
+    differences: (read.differences ?? []).map((difference) => bundle.bookDifferenceText(difference, longDateText)),
   };
 }
 

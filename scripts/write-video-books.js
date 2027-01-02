@@ -39,8 +39,8 @@ const dayOf = (value) => (value instanceof Date ? value.toISOString() : String(v
 /**
  * The builder's book as the Income Tax videos show it. A trader who claims the annual investment allowance keeps
  * traditional accounts, because the cash basis has no capital allowance for a van. The year is the tax year, so each
- * quarter holds its own days, and the van is bought in the first quarter, because the book spreads its depreciation over
- * all four.
+ * quarter holds its own days, and the van is bought in the first quarter, because the depreciation starts in the quarter
+ * of the purchase.
  */
 function incomeTaxBook(years, load) {
   const { book, lines } = shiftBookYears(load(BUILDER_FIXTURE), years);

@@ -30,7 +30,7 @@ import { runBookChecks, bookChecksJson } from "@diy-accounting-uk/diya-gl/dist/a
 import { canonicalBookToml, canonicalLinesJsonl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-canonical.js";
 import { calculateFromDiyaGl } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-calculator.js";
 import { readBookSource, writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
-import { leftOutInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
+import { leftOutInWords, leftOutReason } from "@diy-accounting-uk/diya-gl/dist/app/lib/left-out-rows.js";
 import { agreementInWords } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
 import { diyaGlToScenario, loadDiyaGlData } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-loader.js";
 import { validateBook, validateLines } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-schema.js";
@@ -405,7 +405,10 @@ export async function openBook(session, { path, cloud, bookId, clientId, yearEnd
 /** What the read says of a workbook, for an answer: whether its accounts agree with its entries, and the rows left out. */
 export const workbookAnswer = ({ agreement, leftOut }) => ({
   ...(agreement && { agreement: { ...agreement, summary: agreementInWords(agreement) } }),
-  ...(leftOut && { leftOut, leftOutSummary: leftOutInWords(leftOut) }),
+  ...(leftOut && {
+    leftOut: leftOut.map((row) => ({ ...row, reason: leftOutReason(row) })),
+    leftOutSummary: leftOutInWords(leftOut),
+  }),
 });
 
 function refuseUnlessValid(book, lines) {
@@ -609,6 +612,7 @@ export async function saveBook(session, { path, format, cloud, bookId, clientId,
   }
 
   let bytes;
+  let lost = {};
   if (chosen === "json") {
     bytes = Buffer.from(writeBookJson(book, lines), "utf8");
   } else if (chosen === "diya-gl-zip") {
@@ -617,11 +621,23 @@ export async function saveBook(session, { path, format, cloud, bookId, clientId,
     bytes = Buffer.from(await writeDiyaGlZip({ book, lines, report: reportOfBook(book, lines), bookchecks }));
   } else if (chosen === "zip") {
     if (declaresFlatRateScheme(book)) throw new Error(flatRatePackageRefusal());
-    bytes = Buffer.from((await savePackageZip(book, lines)).zip);
+    const { zip, leftOut, codeLost } = await savePackageZip(book, lines);
+    bytes = Buffer.from(zip);
+    lost = { leftOut, codeLost };
   } else {
-    bytes = Buffer.from((await saveWorkbook(book, lines)).workbook);
+    const { workbook, leftOut, codeLost } = await saveWorkbook(book, lines);
+    bytes = Buffer.from(workbook);
+    lost = { leftOut, codeLost };
   }
   mkdirSync(resolvePath(resolved, ".."), { recursive: true });
   writeFileSync(resolved, bytes);
-  return { path: resolved, format: chosen, files: [basename(resolved)], lineCount: lines.length, bytes: bytes.length };
+  return {
+    path: resolved,
+    format: chosen,
+    files: [basename(resolved)],
+    lineCount: lines.length,
+    bytes: bytes.length,
+    ...(lost.leftOut && { leftOut: lost.leftOut }),
+    ...(lost.codeLost && { codeLost: lost.codeLost }),
+  };
 }

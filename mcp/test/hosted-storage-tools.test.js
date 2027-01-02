@@ -199,7 +199,7 @@ describe("records attached to the VAT return and accounts tools", () => {
       const answer = await derive(await withUndatedSales(await writtenPackage()));
       const { agreement, leftOut, leftOutSummary } = answer.workbook;
       expect(agreement).toMatchObject({ state: "differs", summary: agreementInWords(agreement) });
-      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", row: 5, reason: "it has no date" })]);
+      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", row: 5, code: "no-date", reason: "it has no date" })]);
       expect(leftOutSummary).toBe(leftOutInWords(leftOut));
       expect(answer.leftOut).not.toEqual(leftOut);
     }, 120_000);

@@ -15,6 +15,7 @@ import { beforeAll, describe, expect, test, vi } from "vitest";
 import { deriveVatReturn } from "@diy-accounting-uk/diya-gl";
 import { readBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
+import { savePackageZip } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { stampBook } from "@diy-accounting-uk/diya-gl/dist/app/lib/provenance.js";
 import { validatedVatFillSource } from "@app/services/vatFillSource.js";
 import { prepareVatReturn } from "../../mcp/lib/handoff-tools.js";
@@ -74,6 +75,43 @@ const bundle = {
   readBookSource: (bytes, name) => readBookSource(bytes, name, { products: PRODUCTS }),
 };
 const fill = (name, fields) => fillVat({ bundle, source: sources[name], fileName: `${name}.zip` }, formHolding(fields));
+
+describe("a sub-contractor's bill with a CIS deduction, which a spreadsheet holds with no word of the reverse charge", () => {
+  const QUARTER = { periodStart: "2025-04-01", periodEnd: "2025-06-30" };
+  let spreadsheet;
+  beforeAll(async () => {
+    const { book, lines } = sources["brickwork-pro-ltd-vat"];
+    const { zip } = await savePackageZip(book, lines);
+    spreadsheet = await readBookSource(zip, "accounts.zip", { products: PRODUCTS });
+  }, 120_000);
+
+  test("is named with the VAT that box 1 and box 4 can lack, and box 5 is the DIYA-GL book's own", async () => {
+    const fromBook = { ...QUARTER };
+    const { message: ofBook } = await fill("brickwork-pro-ltd-vat", fromBook);
+    expect(ofBook).not.toContain("reverse charge");
+
+    const fromSpreadsheet = { ...QUARTER };
+    const { message } = await fillVat({ bundle, source: spreadsheet, fileName: "accounts.zip" }, formHolding(fromSpreadsheet));
+    expect(message).toContain("1 purchase has a CIS deduction and no VAT");
+    expect(message).toContain("box 1 and box 4 are each too low by up to £1,800.00, and box 5 is right.");
+    expect(Number(fromBook.vatDueSales) - Number(fromSpreadsheet.vatDueSales)).toBe(1800);
+    expect(Number(fromBook.vatReclaimedCurrPeriod) - Number(fromSpreadsheet.vatReclaimedCurrPeriod)).toBe(1800);
+  });
+
+  test("counts several", async () => {
+    const source = {
+      ...spreadsheet,
+      lines: spreadsheet.lines.flatMap((line) =>
+        line["diya-gl:cisDeduction"] && line.sourceJournalID === "purchases"
+          ? [line, { ...line, entryNumber: `${line.entryNumber}-B` }]
+          : [line],
+      ),
+    };
+    const { message } = await fillVat({ bundle, source, fileName: "accounts.zip" }, formHolding({ ...QUARTER }));
+    expect(message).toContain("2 purchases have a CIS deduction and no VAT");
+    expect(message).toContain("up to £3,600.00");
+  });
+});
 
 // The quarters that run over the start and the end of the books' accounting year, with the days that the books do not hold.
 const OVER_A_YEAR_END = [

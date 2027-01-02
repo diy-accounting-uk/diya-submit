@@ -28,7 +28,7 @@ describe("books-bundle.js", () => {
     expect(bundle.reportOfBook(book, [], product).values.length).toBeGreaterThan(0);
   });
 
-  it("exposes the book reader, the register book builder, the book writers and the report builder, the seven filing derivations, the self-employment adjustments and sources, the names of accounts, the CT600 figures and long period model, the two accounts derivations, the workbook cell reader, the finder of the VAT Flat Rate Scheme and the figures of a workbook that differ", async () => {
+  it("exposes the book reader, the register book builder, the book writers and the report builder, the seven filing derivations, the self-employment adjustments and sources, the names of accounts, the words of a difference, the CT600 figures and long period model, the two accounts derivations, the workbook cell reader, the finder of the VAT Flat Rate Scheme and the figures of a workbook that differ", async () => {
     const bundle = await import(bundleUrl);
     expect(Object.keys(bundle).sort()).toEqual([
       "RegisterBookError",
@@ -36,6 +36,7 @@ describe("books-bundle.js", () => {
       "accountNameFromSentence",
       "accountingPeriodsOf",
       "annualInvestmentAllowanceMaximum",
+      "bookDifferenceText",
       "buildBookFromRegister",
       "canonicalBookToml",
       "canonicalLinesJsonl",
@@ -220,9 +221,10 @@ describe("books-bundle.js with a v3 book", () => {
     expect(source.lines).toHaveLength(171);
   });
 
-  it("refuses the v3 fields in a book that states v2", async () => {
-    await expect(zippedBook(bookWithVersion("diya-gl/2"))).rejects.toThrow(
-      /made with a newer version of DIYA-GL, or holds a field that no version knows/,
-    );
+  it("opens a book that states v2 and has the v3 fields, which v5 knows", async () => {
+    const source = await zippedBook(bookWithVersion("diya-gl/2"));
+    expect(source.book.documentInfo["diya-gl:formatVersion"]).toBe("diya-gl/5");
+    expect(source.lines).toHaveLength(171);
+    expect(source).not.toHaveProperty("unknown");
   });
 });

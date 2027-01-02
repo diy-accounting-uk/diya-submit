@@ -9,7 +9,7 @@ import { decodeBookFragment } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya
 import { parse as parseToml } from "smol-toml";
 import { buildMicroEntityAccounts } from "@app/services/microEntityAccountsIxbrl.js";
 import { microInputFromTestServiceCase } from "@app/test-helpers/accountsDocumentCases.js";
-import { companyBooks, differenceText, registerCapital, registerOfficers, registerProfile } from "../public/lib/company-books.js";
+import { companyBooks, registerCapital, registerOfficers, registerProfile } from "../public/lib/company-books.js";
 import { diyaGlBookAddress } from "../public/lib/diya-gl-link.js";
 
 const bundleUrl = pathToFileURL(path.join(process.cwd(), "web/public/lib/books-bundle.js")).href;
@@ -43,6 +43,8 @@ function profileOf(input) {
     sicCodes: ["62012"],
   };
 }
+
+const formatDate = (iso) => `[${iso}]`;
 
 describe("company-books", () => {
   test("the builder's inputs hold the register's names, office, roles, dates and holdings, and no birth date, nationality or address", () => {
@@ -103,11 +105,15 @@ describe("company-books", () => {
     const filedDocument = buildMicroEntityAccounts(MICRO_INPUT);
     const profile = profileOf(MICRO_INPUT);
 
-    const books = await companyBooks(bundle, {
-      profile,
-      officers: [{ name: "BRAMWELL, Eleanor", officerRole: "director" }],
-      filedDocument,
-    });
+    const books = await companyBooks(
+      bundle,
+      {
+        profile,
+        officers: [{ name: "BRAMWELL, Eleanor", officerRole: "director" }],
+        filedDocument,
+      },
+      formatDate,
+    );
 
     expect(books.unread).toBeNull();
     expect(books.filed).not.toBeNull();
@@ -130,33 +136,13 @@ describe("company-books", () => {
     const bundle = await import(bundleUrl);
     const profile = profileOf(MICRO_INPUT);
 
-    const books = await companyBooks(bundle, { profile, filedDocument: "<html><body>Scanned accounts</body></html>" });
+    const books = await companyBooks(bundle, { profile, filedDocument: "<html><body>Scanned accounts</body></html>" }, formatDate);
 
     expect(books.filed).toBeNull();
     expect(books.unread).toEqual(expect.any(String));
     expect(books.next.texts.lines.trim()).toBe("");
-    expect(books.next.differences.map((difference) => difference.code)).toContain("no-figures");
-  });
-
-  test("a difference shows its dates as the page writes dates, and amounts in pounds where it compares the book with the filed accounts", () => {
-    const formatDate = (iso) => `[${iso}]`;
-    expect(
-      differenceText(
-        {
-          code: "filed-accounts",
-          text: "Current year: the book works 1710 Corporation Tax; the file states -1700.5. The accounts filed keep the file's figure.",
-        },
-        formatDate,
-      ),
-    ).toBe("Current year: the book works £1,710 Corporation Tax; the file states -£1,700.50. The accounts filed keep the file's figure.");
-    expect(
-      differenceText(
-        { code: "no-figures", text: "The register holds accounts to 2025-03-31 and no figures from them reached the builder." },
-        formatDate,
-      ),
-    ).toBe("The register holds accounts to [2025-03-31] and no figures from them reached the builder.");
-    expect(differenceText({ code: "officers-left-out", text: "The book leaves out 2 officer(s): A; B." }, formatDate)).toBe(
-      "The book leaves out 2 officer(s): A; B.",
+    expect(books.next.differences).toContain(
+      `The register holds accounts to [${MICRO_INPUT.periodEnd}], but no figures could be read from them. Type the opening balances from the filed accounts.`,
     );
   });
 
@@ -174,10 +160,10 @@ describe("company-books", () => {
       shareholdings: [{ shareClass: "ORDINARY", numberHeld: shares, shareholders: [{ forename: "Eleanor", surname: "Bramwell" }] }],
     };
 
-    const books = await companyBooks(bundle, { profile, filedDocument: buildMicroEntityAccounts(MICRO_INPUT), filingData });
+    const books = await companyBooks(bundle, { profile, filedDocument: buildMicroEntityAccounts(MICRO_INPUT), filingData }, formatDate);
 
     const book = parseToml(books.next.texts.toml);
     expect(JSON.stringify(book.members)).toContain("Bramwell");
-    expect(books.next.differences.map((difference) => difference.code)).not.toContain("no-members");
+    expect(books.next.differences.join(" ")).not.toContain("lists no members");
   });
 });

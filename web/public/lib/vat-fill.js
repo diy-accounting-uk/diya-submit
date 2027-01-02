@@ -225,6 +225,29 @@ async function beforeStartText(bundle, { book, lines }, { periodStart, periodEnd
       );
 }
 
+const UNSAID_PURCHASES = /(\d{1,6}) purchases? ha(?:s|ve) a CIS deduction and no VAT/;
+const UNSAID_VAT = /may each lack up to £([\d,]+\.\d\d)/;
+
+// A spreadsheet has no cell for the reverse charge, so a sub-contractor's bill with a CIS deduction and no VAT can be one. The
+// package says it in English.
+function reverseChargeText({ workbookDifference }) {
+  const count = UNSAID_PURCHASES.exec(workbookDifference ?? "")?.[1];
+  if (!count) return "";
+  const [, amount] = UNSAID_VAT.exec(workbookDifference);
+  const values = { count, amount: Number(amount.replaceAll(",", "")).toLocaleString("en-GB", { style: "currency", currency: "GBP" }) };
+  return count === "1"
+    ? siteText(
+        "vat.reverse-charge-unsaid-one",
+        "1 purchase has a CIS deduction and no VAT, and a spreadsheet has no place to say that the reverse charge applies. If its invoice says that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right. To correct them, open the spreadsheet in DIYA-GL, give the purchase the reverse charge tax code, and load that DIYA-GL book here.",
+        values,
+      )
+    : siteText(
+        "vat.reverse-charge-unsaid-many",
+        "{count} purchases have a CIS deduction and no VAT, and a spreadsheet has no place to say that the reverse charge applies. If their invoices say that it does, box 1 and box 4 are each too low by up to {amount}, and box 5 is right. To correct them, open the spreadsheet in DIYA-GL, give the purchases the reverse charge tax code, and load that DIYA-GL book here.",
+        values,
+      );
+}
+
 /**
  * The records of a file for the VAT form. Spreadsheets on the VAT Flat Rate Scheme come back with no book to derive from:
  * fillVat refuses them, with the workbook that holds the person's own figures.
@@ -343,7 +366,9 @@ export async function fillVat({ bundle, source, fileName, fileSha256, bookId, ni
   });
   const product = source.book.entityInformation?.["diya-gl:product"];
   return {
-    message: [filledMessage(fileName, derived.periodStart, derived.periodEnd), beforeStart].filter(Boolean).join(" "),
+    message: [filledMessage(fileName, derived.periodStart, derived.periodEnd), beforeStart, reverseChargeText(derived)]
+      .filter(Boolean)
+      .join(" "),
     fillSource,
     product,
     vatNumber: SPREADSHEET_SOURCE_KINDS.has(source.kind) ? undefined : bookNumber,

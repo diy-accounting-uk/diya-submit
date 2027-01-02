@@ -8192,7 +8192,7 @@
     }
   ],
   "bookFormat": {
-    "diyaGlVersion": "1.2.131",
+    "diyaGlVersion": "1.2.132",
     "files": [
       { "name": "book.toml", "holds": "the business, the period, the chart of accounts, the tax settings and the registers, in TOML" },
       { "name": "lines.jsonl", "holds": "the transaction lines, one JSON object a line" },
@@ -8510,7 +8510,7 @@
       {
         "name": "diya-gl:incomeTax",
         "type": "number",
-        "description": "diya-gl: extension — PAYE income tax deducted. Payroll lines only."
+        "description": "diya-gl: extension — PAYE income tax deducted, and below nil a refund of tax paid to the employee. Payroll lines only."
       },
       {
         "name": "diya-gl:employeeNI",
