@@ -110,6 +110,11 @@
   overflow-wrap: anywhere;
 }
 
+/* A tool's name is one long word: it breaks before it leaves a narrow card. */
+.harness-config p {
+  overflow-wrap: anywhere;
+}
+
 .harness-chat {
   display: flex;
   flex-direction: column;

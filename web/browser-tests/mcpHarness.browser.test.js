@@ -202,6 +202,29 @@ test.describe("MCP chat harness", () => {
     }
   });
 
+  test("keeps the longest tool names inside the card at each width", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.route("**/api/v1/dev/mcp-harness/tools", (route) =>
+      route.fulfill({
+        json: { tools: [{ name: "get_confirmation_statement_data_sandbox" }, { name: "render_small_company_accounts_sandbox" }] },
+      }),
+    );
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("#toolList")).toContainText("get_confirmation_statement_data_sandbox");
+      const room = await page.locator("#toolList").evaluate((list) => {
+        const text = document.createRange();
+        text.selectNodeContents(list);
+        const card = list.closest(".harness-config");
+        const inside = card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight);
+        return inside - Math.max(...[...text.getClientRects()].map((line) => line.right));
+      });
+      expect(room, `at ${width} wide`).toBeGreaterThanOrEqual(-0.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+
   test("says that nothing is filed live only where the server runs on the simulators", async ({ page }) => {
     await setupRoutes(page, OBLIGATIONS);
     await page.addInitScript(() => {
