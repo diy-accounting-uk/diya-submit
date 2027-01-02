@@ -115,10 +115,12 @@ describe("spreadsheets on the VAT Flat Rate Scheme", () => {
     ],
   };
 
-  test("are refused with the tab of the form's period, before the book is read", async () => {
-    const bundle = { flatRateRefusal, flatRateWorkbookOf: async () => records, readBookSource: vi.fn() };
-    const source = await readVatSource(bundle, new Uint8Array(), "package.zip");
-    expect(bundle.readBookSource).not.toHaveBeenCalled();
+  test("are refused with the tab of the form's period, by the workbooks that the read used", async () => {
+    const read = { product: "se", book: {}, lines: [], workbookSet: {} };
+    const bundle = { flatRateRefusal, flatRateWorkbookIn: vi.fn(async () => records), readBookSource: vi.fn(async () => read) };
+    const source = await readVatSource(bundle, new Uint8Array(), "package.zip", { use: ["Sales.xlsx"] });
+    expect(bundle.readBookSource.mock.calls[0][2]).toEqual({ use: ["Sales.xlsx"] });
+    expect(bundle.flatRateWorkbookIn).toHaveBeenCalledWith(read.workbookSet);
     await expect(fillVat({ bundle, source, fileName: "package.zip" }, formWith({ periodEnd: "2025-09-30" }))).rejects.toThrow(
       "Choose the sheet VATQtr2, and G9 as the cell that holds box 1.",
     );

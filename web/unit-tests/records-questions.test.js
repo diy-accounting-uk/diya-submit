@@ -119,6 +119,40 @@ describe("the figures that are not the spreadsheet's", () => {
     expect(container.hidden).toBe(true);
   });
 
+  it("say once for two assets that depreciation starts in the quarter of the purchase", async () => {
+    const book = buildNewBook(
+      { product: "se", businessName: "City Joinery", yearEnd: "2026-04-05" },
+      await loadTaxDataForBook(buildNewBook({ product: "se", businessName: "City Joinery", yearEnd: "2026-04-05" })),
+    );
+    const asset = (entryNumber, postingDate, amount, accountMainID, more) => ({
+      entryNumber,
+      postingDate,
+      accountMainID,
+      amount,
+      documentType: "invoice",
+      documentReference: entryNumber,
+      detailComment: "Van",
+      ...more,
+    });
+    const lines = [
+      asset("P-1", "2025-09-01", 8000, "fixed-asset-purchases", { "sourceJournalID": "purchases", "diya-gl:assetID": "VAN-1" }),
+      asset("P-2", "2025-10-20", 6000, "fixed-asset-purchases", { "sourceJournalID": "purchases", "diya-gl:assetID": "VAN-2" }),
+    ];
+    const { periods } = await deriveItsaQuarterlyUpdate(book, lines, {});
+    const [first] = periods[0].workbookDifferences.filter(({ field }) => field.endsWith(".depreciation"));
+    showDifferences(container, [
+      {
+        label: "Depreciation",
+        figure: first.figure,
+        workbookFigure: first.workbookFigure,
+        reasons: first.causes.map(({ reason }) => reason),
+      },
+    ]);
+    expect(container.querySelector("li").textContent).toMatch(
+      /^Depreciation: £0\.00 here, £[\d,.]+ in your spreadsheet: depreciation is counted here in the quarters that you own the asset in, and your spreadsheet spreads it over the whole year\.$/,
+    );
+  });
+
   it("say that the spreadsheet has one column for bank interest and bank charges", async () => {
     const start = { product: "bst", businessName: "City Cabs", yearEnd: "2026-04-05" };
     const book = buildNewBook(start, await loadTaxDataForBook(buildNewBook(start)));

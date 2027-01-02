@@ -90,6 +90,7 @@ function rowHolder(container, { className, heading, level, removable }) {
     remove.addEventListener("click", () => {
       row.remove();
       offerRemovalWhileAnotherIsLeft(container);
+      nameAllotmentRows();
       renderAfter();
     });
     row.appendChild(remove);
@@ -137,12 +138,26 @@ function firstTableCurrency() {
   return select ? select.value : CURRENCIES[0];
 }
 
+// One allotment of several goes by its number, in the form and in the review.
+function allotmentName(index, count) {
+  return count > 1
+    ? window.siteText("ch.allot.allotment-number", "Allotment {number}", { number: index + 1 })
+    : window.siteText("ch.allot.allotment", "Allotment");
+}
+
+function nameAllotmentRows() {
+  const headings = document.querySelectorAll("#allotmentRows > .allotment-row > h4");
+  headings.forEach((heading, index) => {
+    heading.textContent = allotmentName(index, headings.length);
+  });
+}
+
 function addAllotmentRow() {
   const container = document.getElementById("allotmentRows");
   const n = ++rowNumber;
   const row = rowHolder(container, {
     className: "allotment-row",
-    heading: window.siteText("ch.allot.allotment", "Allotment"),
+    heading: allotmentName(0, 1),
     level: 3,
     removable: true,
   });
@@ -172,6 +187,7 @@ function addAllotmentRow() {
       multiline: true,
     }),
   );
+  nameAllotmentRows();
 }
 
 // A table of the classes held before the allotment in one currency, with its total unpaid.
@@ -623,9 +639,11 @@ function reviewRows() {
         : formatDate(form.startDate),
     ],
   ];
-  form.allotments.forEach((allotment) => {
+  form.allotments.forEach((allotment, index) => {
+    const isOneOfSeveral = form.allotments.length > 1;
+    const name = allotmentName(index, form.allotments.length);
     rows.push([
-      window.siteText("ch.allot.review-allotted", "Shares allotted"),
+      isOneOfSeveral ? name : window.siteText("ch.allot.review-allotted", "Shares allotted"),
       window.siteText(
         "ch.allot.review-allotment",
         "{number} {name} shares of {currency} {nominal} each; {paid} paid and {unpaid} unpaid on each share",
@@ -640,7 +658,12 @@ function reviewRows() {
       ),
     ]);
     if (allotment.consideration)
-      rows.push([window.siteText("ch.allot.review-consideration", "Non-cash consideration"), allotment.consideration]);
+      rows.push([
+        isOneOfSeveral
+          ? window.siteText("ch.allot.review-consideration-of", "{name}: non-cash consideration", { name })
+          : window.siteText("ch.allot.review-consideration", "Non-cash consideration"),
+        allotment.consideration,
+      ]);
   });
   capitals.forEach((capital) => {
     const currency = capital.currency;

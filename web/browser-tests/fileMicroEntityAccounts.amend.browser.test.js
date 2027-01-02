@@ -163,10 +163,12 @@ async function openAmend(
   await serveFile(page, "**/lib/company-size.js", "lib/company-size.js");
   await serveFile(page, "**/lib/workbook-agreement.js", "lib/workbook-agreement.js");
   await serveFile(page, "**/lib/engine-words.js", "lib/engine-words.js");
+  await serveFile(page, "**/lib/ten-lines.js", "lib/ten-lines.js");
   await serveFile(page, "**/lib/company-tax-differences.js", "lib/company-tax-differences.js");
   await serveFile(page, "**/lib/pounds.js", "lib/pounds.js");
   await serveFile(page, "**/lib/accounts-revision.js", "lib/accounts-revision.js");
   await serveFile(page, "**/lib/revision-downloads.js", "lib/revision-downloads.js");
+  await serveFile(page, "**/lib/register-sentences.js", "lib/register-sentences.js");
   await serveFile(page, "**/lib/diya-gl-link.js", "lib/diya-gl-link.js");
   await serveFile(page, "**/lib/diya-gl-site.js", "lib/diya-gl-site.js");
   await serveFile(page, "**/lib/companies-house-held-filing.js", "lib/companies-house-held-filing.js");
@@ -690,6 +692,7 @@ test.describe("File micro-entity accounts page - revising accounts from a receip
       window.renderMicroEntityAccounts = async (accounts) => ({ ixbrl: await window.buildPreviewIxbrl(accounts) });
     });
     await fillRevisionTexts(page);
+    await page.fill("#averageEmployeesPriorYear", "2");
     await page.fill("#directorDateApproved", "2026-11-20");
     await page.click("#previewBtn");
     await expect(page.locator("#previewView")).toBeVisible();

@@ -32,13 +32,29 @@ test.describe("signed-out bundles and usage pages", () => {
 
     const catalogue = page.locator("#catalogBundles");
     await expect(catalogue).toBeVisible();
-    await expect(page.getByText("Each filing uses one token.")).toHaveCount(1);
+    await expect(page.getByText("Each VAT return, set of accounts and Company Tax Return uses one token.")).toHaveCount(1);
     await expect(catalogue.locator("button[data-bundle-id]").first()).toBeVisible({ timeout: 15000 });
     await expect(catalogue.locator("button[data-bundle-id='day-guest']")).toBeVisible();
     await expect(catalogue).toContainText("3 tokens for 24 hours.");
     await expect(catalogue).toContainText("100 tokens each month.");
     await expect(catalogue.getByRole("button", { name: /Subscribe £9.99\/yr — Resident VAT/ })).toBeVisible();
   });
+
+  for (const [environment, isOffered] of [
+    ["prod", false],
+    ["ci", true],
+  ]) {
+    test(`on ${environment} the token line ${isOffered ? "names" : "leaves out"} Income Tax, as the bundles below it do`, async ({
+      page,
+    }) => {
+      await serveRealSite(page, { signedIn: false });
+      await page.route("**/submit.environment-name.txt*", (route) => route.fulfill({ contentType: "text/plain", body: environment }));
+      await page.goto(`${SITE_ORIGIN}/bundles.html`, { waitUntil: "load" });
+      await expect(page.locator("#catalogBundles button[data-bundle-id='resident-vat']").first()).toBeVisible({ timeout: 15000 });
+      await expect(page.locator("#catalogBundles button[data-bundle-id='resident-se']")).toHaveCount(isOffered ? 2 : 0);
+      await expect(page.getByText("Each Income Tax submission uses one token too.")).toBeVisible({ visible: isOffered });
+    });
+  }
 
   test("a day pass at its cap says all day passes are in use", async ({ page }) => {
     await serveRealSite(page, {

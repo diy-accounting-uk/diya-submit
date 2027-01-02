@@ -50,6 +50,7 @@ import { BUSINESS_TYPES, TAX_YEARS, mtdStartDate } from "./mtd-start-tools.js";
 import { lookUpRule, RULE_FACTS_BY_TOOL, withRuleSources } from "./rules-tools.js";
 import { runForClients, RUN_FOR_CLIENTS_TOOLS } from "./batch-tools.js";
 import { moveBookToClient, listClients, addClient, inviteClient, clientAuthorisationStatus } from "./practice-tools.js";
+import { USE_INPUT } from "./copy-to-read.js";
 import { toolErrorText } from "./tool-error-text.js";
 import { ADDS, CHANGES, CHANGES_OUTSIDE, READS, READS_OUTSIDE } from "./tool-annotations.js";
 import {
@@ -649,7 +650,8 @@ export const TOOLS = {
       "workbook that is not in the DIYA-GL book, with the file, the sheet, the row, the amount and the reason; an entry " +
       "with counted is in the book, in a general account. Tell the person each one. When the call is refused with a " +
       "question about the year end, ask the person and call again " +
-      "with yearEnd. Replaces the session's loaded book.",
+      "with yearEnd. When it is refused because the package has a workbook twice, show the person each copy, ask which " +
+      "one is right, and call again with its name in use: never choose for them. Replaces the session's loaded book.",
     inputSchema: {
       path: z
         .string()
@@ -659,6 +661,7 @@ export const TOOLS = {
         .string()
         .optional()
         .describe("YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with path only"),
+      ...USE_INPUT,
       cloud: z.boolean().optional().describe("Open bookId from the DIY Accounting Submit account instead of the filesystem"),
       bookId: z.string().optional().describe("The cloud book's id; required with cloud: true"),
       clientId: z.string().optional().describe("A practice client's id, to open that client's book instead of the practice's own"),
@@ -686,7 +689,8 @@ export const TOOLS = {
       "Save the session's loaded DIYA-GL book to the filesystem. Formats: diya-gl-dir (book.toml + lines.jsonl into a " +
       "directory; the default for a path with no extension), diya-gl-zip, json, xlsx (the product's recalculating " +
       "workbook) and zip (the product's package). xlsx and zip fetch the template from spreadsheets.diyaccounting.co.uk " +
-      "on first use. With cloud: true, writes to the DIY Accounting Submit account by bookId instead (a practice client's book set with " +
+      "on first use. For these two, leftOut lists each line that the workbook has no place for, and codeLost each reverse " +
+      "charge line that it holds without its tax code, each with the reason: tell the person each one. With cloud: true, writes to the DIY Accounting Submit account by bookId instead (a practice client's book set with " +
       "clientId), signed in as the session's credentials; carries the if-match etag from the session's last cloud " +
       "open or save of the same bookId.",
     inputSchema: {
@@ -712,6 +716,11 @@ export const TOOLS = {
       bookPath: z.string().optional().describe("Path to the book: a directory of book.toml + lines.jsonl, or one file the engine reads"),
       book: z.record(z.string(), z.any()).optional().describe("A parsed book.toml, instead of bookPath"),
       lines: z.array(z.record(z.string(), z.any())).optional().describe("Parsed lines.jsonl entries, instead of bookPath"),
+      yearEnd: z
+        .string()
+        .optional()
+        .describe("YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with bookPath only"),
+      ...USE_INPUT,
       templatePackagePath: z
         .string()
         .optional()

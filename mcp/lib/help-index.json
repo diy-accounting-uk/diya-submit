@@ -12,9 +12,9 @@
       "source": "Submit guide",
       "title": "View your VAT obligations online, Making Tax Digital for VAT",
       "section": "VAT",
-      "summary": "Read what this page does: it lists the VAT periods HMRC expects a return for. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Obligations (HMRC) on the Activities page.",
+      "summary": "Start on the Activities page. VAT Obligations (HMRC) lists your VAT periods, and when each return is due. Check that the header shows you signed in; if it does not, choose Sign in first.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-obligations",
-      "text": "VAT See your VAT periods Already signed in Open VAT Obligations Enter your VAT number Choose the start date Ask HMRC for access The answer Read what this page does: it lists the VAT periods HMRC expects a return for. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Obligations (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to search between; both are optional. Choose Retrieve obligations; the first request sends you to HMRC to give permission. Read each period's due date and status in the obligations table."
+      "text": "VAT See your VAT periods Already signed in Open VAT Obligations Enter your VAT number Choose the start date Ask HMRC for access The answer Start on the Activities page. VAT Obligations (HMRC) lists your VAT periods, and when each return is due. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Obligations (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to search between; both are optional. Choose Retrieve obligations; the first request sends you to HMRC to give permission. Read each period's due date and status in the obligations table."
     },
     {
       "source": "Submit guide",
@@ -68,25 +68,25 @@
       "source": "Submit guide",
       "title": "Check how much VAT you owe HMRC, VAT liabilities",
       "section": "VAT",
-      "summary": "Read what this page does: it shows the VAT HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page. Enter your VAT registration number.",
+      "summary": "Start on the Activities page. VAT Liabilities (HMRC) shows the VAT that HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-liabilities",
-      "text": "VAT See what you owe Already signed in Open VAT Liabilities Enter your VAT number Choose the start date Ask HMRC for access The answer Read what this page does: it shows the VAT HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve liabilities; the first request sends you to HMRC to give permission. Read each outstanding amount and its due date in the liabilities table."
+      "text": "VAT See what you owe Already signed in Open VAT Liabilities Enter your VAT number Choose the start date Ask HMRC for access The answer Start on the Activities page. VAT Liabilities (HMRC) shows the VAT that HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve liabilities; the first request sends you to HMRC to give permission. Read each outstanding amount and its due date in the liabilities table."
     },
     {
       "source": "Submit guide",
       "title": "Check the VAT payments HMRC has received",
       "section": "VAT",
-      "summary": "Read what this page does: it shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page. Enter your VAT registration number.",
+      "summary": "Start on the Activities page. VAT Payments (HMRC) shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-payments",
-      "text": "VAT See your VAT payments Already signed in Open VAT Payments Enter your VAT number Choose the start date Ask HMRC for access The answer Read what this page does: it shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve payments; the first request sends you to HMRC to give permission. Read each payment and its date in the payments table."
+      "text": "VAT See your VAT payments Already signed in Open VAT Payments Enter your VAT number Choose the start date Ask HMRC for access The answer Start on the Activities page. VAT Payments (HMRC) shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve payments; the first request sends you to HMRC to give permission. Read each payment in the payments table, with the date HMRC received it, or Pending."
     },
     {
       "source": "Submit guide",
       "title": "Check VAT penalty points, HMRC late submission penalties",
       "section": "VAT",
-      "summary": "Read what this page does: it shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page.",
+      "summary": "Start on the Activities page. VAT Penalties (HMRC) shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-penalties",
-      "text": "VAT Check for penalty points Already signed in Open VAT Penalties Enter your VAT number Ask HMRC for access The answer Read what this page does: it shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page. Enter your VAT registration number; this page has no dates to set. Choose Retrieve penalties; the first request sends you to HMRC to give permission. Read the penalty points and charges that HMRC holds for the last 24 months."
+      "text": "VAT Check for penalty points Already signed in Open VAT Penalties Enter your VAT number Ask HMRC for access The answer Start on the Activities page. VAT Penalties (HMRC) shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page. Enter your VAT registration number; this page has no dates to set. Choose Retrieve penalties; the first request sends you to HMRC to give permission. Read the penalty points and charges that HMRC holds for the last 24 months."
     },
     {
       "source": "Submit guide",
@@ -276,9 +276,9 @@
       "source": "Submit guide",
       "title": "What a filing costs and what you have left",
       "section": "Bundles and your account",
-      "summary": "Read your token balance in the header; each filing uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens.",
+      "summary": "Read your token balance in the header; a VAT return uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#tokens",
-      "text": "Bundles and your account Your balance, always on screen Open token usage What gave you tokens What spent them What a filing costs Read your token balance in the header; each filing uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens. When you have too few tokens for a filing, follow the link under its button to Bundles to get more."
+      "text": "Bundles and your account Your balance, always on screen Open token usage What gave you tokens What spent them What a filing costs Read your token balance in the header; a VAT return uses one token. Choose the token balance in the header to open the token usage page. Read the table of bundles that gave you tokens. Read the list of activities that spent tokens. When you have too few tokens for a filing, follow the link under its button to Bundles to get more."
     },
     {
       "source": "Submit guide",
@@ -390,7 +390,7 @@
       "section": "MTD VAT Return in ChatGPT, Claude or Gemini",
       "summary": "The connector works out a VAT return or a company's accounts from your records. For those, you need the three things below. Two tools need no account and no records. A DIY Accounting Submit account.",
       "url": "https://submit.diyaccounting.co.uk/mcp.html#what-you-need",
-      "text": "The connector works out a VAT return or a company's accounts from your records. For those, you need the three things below. Two tools need no account and no records. A DIY Accounting Submit account. Sign in or create one ; the assistant signs in with the same account. Your records, one of two ways. Attach them to the chat to file: a DIYA-GL book, a package zip or a spreadsheet workbook. The connector works them out and saves nothing. Or keep them in your account with Resident Pro : a DIYA-GL book (one business's sales, purchases and bank lines) you save in Accounting , signed in with the same account. The tools that keep or change a book need Resident Pro. The business registered for VAT, and the book holding the whole of the VAT quarter you want to work out."
+      "text": "The connector works out a VAT return or a company's accounts from your records. For those, you need the three things below. Two tools need no account and no records. A DIY Accounting Submit account. Sign in or create one ; the assistant signs in with the same account. Your records, one of two ways. Attach them to the chat to file: a DIYA-GL book, a package zip or a spreadsheet workbook. The connector works them out and saves nothing. When a package zip has the same workbook twice, the assistant shows you the day each copy was saved, its entries and their total, and asks which one is right. Or keep them in your account with Resident Pro : a DIYA-GL book (one business's sales, purchases and bank lines) you save in Accounting , signed in with the same account. The tools that keep or change a book need Resident Pro. The business registered for VAT, and the book holding the whole of the VAT quarter you want to work out."
     },
     {
       "source": "Submit guide",
@@ -420,9 +420,9 @@
       "source": "Submit guide",
       "title": "MTD VAT Return in ChatGPT, Claude or Gemini: The submission MCP on your computer",
       "section": "MTD VAT Return in ChatGPT, Claude or Gemini",
-      "summary": "The submission MCP takes a customer's DIYA-GL book and files the VAT return to HMRC and the micro-entity accounts to Companies House . It works out the figures a filing needs, shows them for confirmation, and only then sends the filing.",
+      "summary": "The submission MCP takes a customer's DIYA-GL book and files the VAT return to HMRC and the micro-entity or small company accounts to Companies House , and a company's confirmation statement .",
       "url": "https://submit.diyaccounting.co.uk/mcp.html",
-      "text": "The submission MCP takes a customer's DIYA-GL book and files the VAT return to HMRC and the micro-entity accounts to Companies House . It works out the figures a filing needs, shows them for confirmation, and only then sends the filing. It also works out the Self Employment quarterly update and annual submission figures for Income Tax (MTD). Run it from npm It needs Node.js 24 or later. Run it without installing: npx @diy-accounting-uk/diya-submit Run it from Docker The image runs the same server over stdin and stdout, so a client starts it with docker run -i : docker run -i --rm ghcr.io/diy-accounting-uk/diya-submit-mcp Connect a client Add the server to an MCP client such as Claude Desktop or Claude Code. For the npm package the client's configuration entry is: { \"mcpServers\": { \"diya-submit\": { \"command\": \"npx\", \"args\": [\"-y\", \"@diy-accounting-uk/diya-submit\"], \"env\": { \"DIYA_SUBMIT_BASE_URL\": \"https://submit.diyaccounting.co.uk\", \"DIYA_SUBMIT_AUTH_DOMAIN\": \"prod-auth.diyaccounting.co.uk\", \"DIYA_SUBMIT_MCP_CLIENT_ID\": \"5gpesn0rvb5vidtupcrgakq6tg\" } } } } For the Docker image, set \"command\": \"docker\" and \"args\": [\"run\", \"-i\", \"--rm\", \"-e\", \"DIYA_SUBMIT_BASE_URL\", \"-e\", \"DIYA_SUBMIT_AUTH_DOMAIN\", \"-e\", \"DIYA_SUBMIT_MCP_CLIENT_ID\", \"ghcr.io/diy-accounting-uk/diya-submit-mcp\"] with the same env block. Sign in Ask the client to run sign_in . It opens the same sign-in page the web app uses, catches the answer on a local address, and keeps a refresh token in ~/.config/diya-submit"
+      "text": "The submission MCP takes a customer's DIYA-GL book and files the VAT return to HMRC and the micro-entity or small company accounts to Companies House , and a company's confirmation statement . It works out the figures a filing needs, shows them for confirmation, and only then sends the filing. It also works out and files the Self Employment quarterly update and annual submission for Income Tax (MTD). Run it from npm It needs Node.js 24 or later. Run it without installing: npx @diy-accounting-uk/diya-submit Run it from Docker The image runs the same server over stdin and stdout, so a client starts it with docker run -i : docker run -i --rm ghcr.io/diy-accounting-uk/diya-submit-mcp Connect a client Add the server to an MCP client such as Claude Desktop or Claude Code. For the npm package the client's configuration entry is: { \"mcpServers\": { \"diya-submit-local\": { \"command\": \"npx\", \"args\": [\"-y\", \"@diy-accounting-uk/diya-submit\"], \"env\": { \"DIYA_SUBMIT_BASE_URL\": \"https://submit.diyaccounting.co.uk\", \"DIYA_SUBMIT_AUTH_DOMAIN\": \"prod-auth.diyaccounting.co.uk\", \"DIYA_SUBMIT_MCP_CLIENT_ID\": \"5gpesn0rvb5vidtupcrgakq6tg\" } } } } For the Docker image, set \"command\": \"docker\" and \"args\": [\"run\", \"-i\", \"--rm\", \"-e\", \"DIYA_SUBMIT_BASE_URL\", \"-e\", \"DIYA_SUBMIT_AUTH_DOMAIN\", \"-e\", \"DIYA_SUBMIT_MCP_CLIENT_ID\", \"ghcr.io/diy-accounting-uk/diya-submit-mcp\"] with the same env block. Sign in Ask the client to run sign_in . It opens the same sign-in page the web app uses, catches the answer on a"
     },
     {
       "source": "Submit guide",
@@ -446,7 +446,7 @@
       "section": "Rates and allowances",
       "summary": "Tax years run from 6 April to 5 April.",
       "url": "https://submit.diyaccounting.co.uk/rates.html",
-      "text": "Tax years run from 6 April to 5 April. Income tax Rate or allowance 2025-26 2026-27 Source Personal Allowance £12,570 £12,570 12 Income limit for Personal Allowance £100,000 £100,000 12 Basic rate 20% 20% 10 Basic rate band £37,700 £37,700 10 Higher rate 40% 40% 11 Additional rate threshold £125,140 £125,140 9 Additional rate 45% 45% 9 National Insurance Rate or allowance 2025-26 2026-27 Source Class 4 lower profits limit £12,570 £12,570 15 Class 4 upper profits limit £50,270 £50,270 15 Class 4 main rate 6% 6% 16 Class 4 additional rate 2% 2% 16 Class 2 weekly rate (voluntary) £3.50 £3.65 14 Class 2 small profits threshold £6,845 £7,105 14 Capital allowances Rate or allowance 2025-26 2026-27 Source Annual Investment Allowance limit £1 million £1 million 1 Main pool writing down allowance 18% 14% 3 , 4 Special rate pool writing down allowance 6% 6% 4 Mileage allowances Rate or allowance 2025-26 2026-27 Source Cars and vans, first 10,000 business miles 45p 55p 13 Cars and vans, over 10,000 business miles 25p 25p 13 Business miles at the higher rate 10,000 10,000 13 Construction Industry Scheme deductions Rate or allowance 2025-26 2026-27 Source Registered subcontractor 20% 20% 5 Subcontractor not registered 30% 30% 5 Gross payment status No deduction No deduction 6"
+      "text": "Tax years run from 6 April to 5 April. Income tax Rate or allowance 2025-26 2026-27 Source Personal Allowance £12,570 £12,570 12 Income limit for Personal Allowance £100,000 £100,000 12 Basic rate 20% 20% 10 Basic rate band £37,700 £37,700 10 Higher rate 40% 40% 11 Additional rate threshold £125,140 £125,140 9 Additional rate 45% 45% 9 National Insurance for the self-employed Rate or allowance 2025-26 2026-27 Source Class 4 lower profits limit £12,570 £12,570 15 Class 4 upper profits limit £50,270 £50,270 15 Class 4 main rate 6% 6% 16 Class 4 additional rate 2% 2% 16 Class 2 weekly rate (voluntary) £3.50 £3.65 14 Class 2 small profits threshold £6,845 £7,105 14 Capital allowances Rate or allowance 2025-26 2026-27 Source Annual Investment Allowance limit £1 million £1 million 1 Main pool writing down allowance 18% 14% 3 , 4 Special rate pool writing down allowance 6% 6% 4 Mileage allowances Rate or allowance 2025-26 2026-27 Source Cars and vans, first 10,000 business miles 45p 55p 13 Cars and vans, over 10,000 business miles 25p 25p 13 Business miles at the higher rate 10,000 10,000 13 Construction Industry Scheme deductions Rate or allowance 2025-26 2026-27 Source Registered subcontractor 20% 20% 5 Subcontractor not registered 30% 30% 5 Gross payment status No deduction No deduction 6"
     },
     {
       "source": "Submit guide",
@@ -8192,7 +8192,7 @@
     }
   ],
   "bookFormat": {
-    "diyaGlVersion": "1.2.131",
+    "diyaGlVersion": "1.2.132",
     "files": [
       { "name": "book.toml", "holds": "the business, the period, the chart of accounts, the tax settings and the registers, in TOML" },
       { "name": "lines.jsonl", "holds": "the transaction lines, one JSON object a line" },
@@ -8510,7 +8510,7 @@
       {
         "name": "diya-gl:incomeTax",
         "type": "number",
-        "description": "diya-gl: extension — PAYE income tax deducted. Payroll lines only."
+        "description": "diya-gl: extension — PAYE income tax deducted, and below nil a refund of tax paid to the employee. Payroll lines only."
       },
       {
         "name": "diya-gl:employeeNI",

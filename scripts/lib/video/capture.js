@@ -15,7 +15,7 @@
 import fs from "fs";
 import path from "path";
 import { frameFileName } from "./encode.js";
-import { paintOnce } from "./settledPage.js";
+import { paintOnce, twoFramesDrawn } from "./settledPage.js";
 
 // Section 4.4: once a wait is compressing, the video runs `factor` times as fast as the wait. One frame in every
 // `factor` is kept, and the time that the video leaves out is taken off the time of every later frame. The recorder
@@ -117,6 +117,9 @@ export class CdpScreencastCapture {
     try {
       return await take();
     } finally {
+      // Chrome sends one more frame of the screenshot's own shape after the screenshot is over, so the page draws itself
+      // again before a frame counts. A page that another replaces, or that closes, has nothing to draw.
+      await this.page.evaluate(twoFramesDrawn).catch(() => {});
       this.screenshots -= 1;
       this.notBeforeMs = Math.max(this.notBeforeMs, Date.now());
       // A page that stands still sends no frame of what changed while the frames were kept out. A page that another

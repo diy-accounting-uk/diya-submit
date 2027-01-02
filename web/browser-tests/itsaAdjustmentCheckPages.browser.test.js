@@ -19,7 +19,9 @@ const WIDTHS = [1440, 390, 320];
 
 const BSAS_API = "/api/v1/hmrc/itsa/bsas";
 const LIABILITY_API = "/api/v1/hmrc/itsa/tax-liability-adjustments";
-const CALCULATION_API = "/api/v1/hmrc/itsa/calculation/trigger";
+const CALCULATION_API = "/api/v1/hmrc/itsa/calculation";
+const CALCULATIONS_API = "/api/v1/hmrc/itsa/calculations";
+const TRIGGER_API = "/api/v1/hmrc/itsa/calculation/trigger";
 const REFUSED = {
   status: 400,
   body: { message: "refused", error: { hmrcResponseCode: 400, responseBody: { code: "RULE_X", message: "HMRC says no" } } },
@@ -420,20 +422,65 @@ test.describe("The check page of taxLiabilityAdjustments.html, beyond the figure
     expect(held).toHaveLength(1);
   });
 
-  for (const [language, file, yearOfLoss, earlierYear] of [
-    ["English", "taxLiabilityAdjustments.html", "Tax year of the loss", "Tax year 2023-24."],
-    ["Welsh", "../../cy/hmrc/itsa/taxLiabilityAdjustments.html", "Blwyddyn dreth y golled", "Blwyddyn dreth 2023-24."],
+  const totalDue = (amount) => ({ calculation: { taxCalculation: { totalIncomeTaxAndNicsDue: amount } } });
+  const FINAL_ID = "c432a56d-e811-474c-a26a-76fc3bcaefe5";
+  const AMENDED_ID = "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c";
+  const calculation = (calculationId, calculationType, day, calculationOutcome = "PROCESSED") => ({
+    calculationId,
+    calculationType,
+    calculationTimestamp: `2025-${day}T10:00:00.000Z`,
+    calculationTrigger: "attended",
+    calculationOutcome,
+  });
+  const noneFound = () => ({
+    status: 404,
+    body: { message: "Not found", error: { hmrcResponseCode: 404, responseBody: { code: "MATCHING_RESOURCE_NOT_FOUND" } } },
+  });
+  // The calculations that the page reads by their id, as it asks for them.
+  const calculationReads = (page) => {
+    const reads = [];
+    page.on("request", (request) => {
+      const { pathname, searchParams } = new URL(request.url());
+      if (pathname === CALCULATION_API)
+        reads.push({ calculationId: searchParams.get("calculationId"), taxYear: searchParams.get("taxYear") });
+    });
+    return reads;
+  };
+  const askedOf = (sent, api) => sent.filter(({ path: asked }) => asked === api);
+
+  for (const { language, file, yearOfLoss, final, estimate } of [
+    {
+      language: "English",
+      file: "taxLiabilityAdjustments.html",
+      yearOfLoss: "Tax year of the loss",
+      final: "This is the final figure for 2023-24, from your final declaration.",
+      estimate: "This is an estimate for 2023-24. HMRC has no final declaration from you for that year, so the figure can change.",
+    },
+    {
+      language: "Welsh",
+      file: "../../cy/hmrc/itsa/taxLiabilityAdjustments.html",
+      yearOfLoss: "Blwyddyn dreth y golled",
+      final: "Dyma’r ffigur terfynol ar gyfer 2023-24, o’ch datganiad terfynol.",
+      estimate:
+        "Amcangyfrif ar gyfer 2023-24 yw hwn. Nid oes gan CThEF ddatganiad terfynol gennych ar gyfer y flwyddyn honno, felly gall y ffigur newid.",
+    },
   ]) {
-    test(`the ${language} page takes the year of the loss, and asks HMRC for the calculation of the year before it`, async ({ page }) => {
+    test(`the ${language} page reads the final calculation of a declared year, and asks HMRC for no new one`, async ({ page }) => {
+      const read = calculationReads(page);
       const sent = await openSignedInPage(page, file, {
-        answers: { [LIABILITY_API]: {}, [CALCULATION_API]: { calculation: { taxCalculation: { totalIncomeTaxAndNicsDue: 1234.5 } } } },
+        answers: {
+          [LIABILITY_API]: {},
+          [CALCULATIONS_API]: { calculations: [calculation(FINAL_ID, "final-declaration", "06-01")] },
+          [CALCULATION_API]: totalDue(1234.5),
+        },
       });
       await expect(page.locator("label[for=taxYear]")).toHaveText(yearOfLoss);
       await reachLiabilityForm(page);
-      await expect(page.locator("#earlierYear")).toHaveText(earlierYear);
       await page.locator("#showEarlierYearBtn").click();
       await expect(page.locator("#earlierYearFigure")).toHaveText("£1,234.50");
-      expect(sent.filter(({ path }) => path === CALCULATION_API).map(({ body }) => body.taxYear)).toEqual(["2023-24"]);
+      await expect(page.locator("#earlierYearKind")).toHaveText(final);
+      expect(read).toEqual([{ calculationId: FINAL_ID, taxYear: "2023-24" }]);
+      expect(askedOf(sent, TRIGGER_API)).toEqual([]);
 
       await fillLiabilityForm(page);
       await page.locator("#saveBtn").click();
@@ -441,7 +488,288 @@ test.describe("The check page of taxLiabilityAdjustments.html, beyond the figure
       await expect(page.locator("#adjustmentsResults .filing-result")).toBeVisible();
       expect(sent.at(-1).body.taxYear).toBe("2024-25");
     });
+
+    test(`the ${language} page asks HMRC for an estimate of a year with no calculation`, async ({ page }) => {
+      const sent = await openSignedInPage(page, file, {
+        answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: noneFound, [TRIGGER_API]: totalDue(1234.5) },
+      });
+      await reachLiabilityForm(page);
+      await page.locator("#showEarlierYearBtn").click();
+      await expect(page.locator("#earlierYearFigure")).toHaveText("£1,234.50");
+      await expect(page.locator("#earlierYearKind")).toHaveText(estimate);
+      expect(askedOf(sent, TRIGGER_API).map(({ body }) => [body.taxYear, body.calculationType])).toEqual([["2023-24", "in-year"]]);
+    });
   }
+
+  const NO_FIGURE = { metadata: { calculationId: FINAL_ID }, messages: { errors: [{ id: "C15507", text: "Not valid" }] } };
+  const figure = (page) => page.locator("#earlierYearFigure");
+  const kind = (page) => page.locator("#earlierYearKind");
+  const failure = (page) => page.locator("#failureDetail");
+  const ask = (page) => page.locator("#showEarlierYearBtn").click();
+  const pause = () => {
+    let release;
+    const released = new Promise((resolve) => (release = resolve));
+    return { released, release };
+  };
+
+  // Answers each read of a calculation by its id.
+  const answerReadsById = (page, answers) =>
+    page.route(`**${CALCULATION_API}?*`, (route) =>
+      route.fulfill({ json: answers[new URL(route.request().url()).searchParams.get("calculationId")] }),
+    );
+
+  test("HMRC's figure stands clear of the button that asks for it", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", { answers: { [LIABILITY_API]: {} } });
+    await reachLiabilityForm(page);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+      const [button, label] = await Promise.all(
+        ["#showEarlierYearBtn", "#showEarlierYearBtn + dl dt"].map((at) => page.locator(at).boundingBox()),
+      );
+      expect(label.y - (button.y + button.height), `at ${width} wide`).toBeGreaterThanOrEqual(8);
+    }
+  });
+
+  test("the latest declared calculation is the one that is read after an amendment", async ({ page }) => {
+    const read = calculationReads(page);
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: {
+        [LIABILITY_API]: {},
+        [CALCULATIONS_API]: {
+          calculations: [
+            calculation(FINAL_ID, "final-declaration", "06-01"),
+            calculation(AMENDED_ID, "confirm-amendment", "07-01"),
+            calculation("00000002", "in-year", "09-01"),
+          ],
+        },
+        [CALCULATION_API]: totalDue(900),
+      },
+    });
+    await reachLiabilityForm(page);
+    await ask(page);
+    await expect(figure(page)).toHaveText("£900.00");
+    await expect(kind(page)).toHaveText("This is the final figure for 2023-24, from your final declaration.");
+    expect(read).toEqual([{ calculationId: AMENDED_ID, taxYear: "2023-24" }]);
+  });
+
+  test("a declared calculation with no figure is not called final, and no estimate is asked for", async ({ page }) => {
+    const sent = await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: {
+        [LIABILITY_API]: {},
+        [CALCULATIONS_API]: { calculations: [calculation(FINAL_ID, "final-declaration", "06-01")] },
+        [CALCULATION_API]: NO_FIGURE,
+        [TRIGGER_API]: totalDue(1234.5),
+      },
+    });
+    await reachLiabilityForm(page);
+    await ask(page);
+    await expect(figure(page)).toHaveText("No figure from HMRC");
+    await expect(kind(page)).toHaveText(
+      "HMRC lists your final declaration for 2023-24 with no figure. Find the total in your Self Assessment account on GOV.UK.",
+    );
+    expect(askedOf(sent, TRIGGER_API)).toEqual([]);
+  });
+
+  test("an estimate with no figure is not called an estimate of the year", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: noneFound, [TRIGGER_API]: NO_FIGURE },
+    });
+    await reachLiabilityForm(page);
+    await ask(page);
+    await expect(figure(page)).toHaveText("No figure from HMRC");
+    await expect(kind(page)).toHaveText(
+      "HMRC gave no figure with its estimate for 2023-24. Check what you sent to HMRC for that year, then show it again.",
+    );
+  });
+
+  for (const [what, outcome] of [
+    ["a later amendment with no figure", "PROCESSED"],
+    ["a later amendment that HMRC refused", "REJECTED"],
+  ]) {
+    test(`the figure of an earlier declaration is not called final beside ${what}`, async ({ page }) => {
+      await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+        answers: {
+          [LIABILITY_API]: {},
+          [CALCULATIONS_API]: {
+            calculations: [
+              calculation(FINAL_ID, "final-declaration", "06-01"),
+              calculation(AMENDED_ID, "confirm-amendment", "07-01", outcome),
+            ],
+          },
+        },
+      });
+      await answerReadsById(page, { [FINAL_ID]: totalDue(900), [AMENDED_ID]: NO_FIGURE });
+      await reachLiabilityForm(page);
+      await ask(page);
+      await expect(figure(page)).toHaveText("£900.00");
+      await expect(kind(page)).toHaveText(
+        "This is the figure of an earlier declaration for 2023-24, and not the final one. HMRC has a later amendment with no figure yet. Show it again later.",
+      );
+    });
+  }
+
+  test("an estimate beside a declaration that HMRC could not calculate does not say that there is no declaration", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: {
+        [LIABILITY_API]: {},
+        [CALCULATIONS_API]: { calculations: [calculation(FINAL_ID, "final-declaration", "06-01", "ERROR")] },
+        [TRIGGER_API]: totalDue(1234.5),
+      },
+    });
+    await reachLiabilityForm(page);
+    await ask(page);
+    await expect(figure(page)).toHaveText("£1,234.50");
+    await expect(kind(page)).toHaveText(
+      "This is an estimate for 2023-24. HMRC also lists a calculation for a final declaration, with no figure, so the figure can change.",
+    );
+  });
+
+  for (const [what, answer, hmrcWords] of [
+    [
+      "refuses the list",
+      {
+        status: 400,
+        body: {
+          message: "refused",
+          error: { hmrcResponseCode: 400, responseBody: { code: "RULE_TAX_YEAR_NOT_SUPPORTED", message: "The tax year is not supported" } },
+        },
+      },
+      "The tax year is not supported (RULE_TAX_YEAR_NOT_SUPPORTED)",
+    ],
+    [
+      "cannot answer",
+      { status: 503, body: { message: "unavailable", error: { hmrcResponseCode: 503 } } },
+      "HMRC could not take the request just now. Try again later.",
+    ],
+  ]) {
+    for (const [request, answers] of [
+      ["the list", { [CALCULATIONS_API]: () => answer }],
+      [
+        "the calculation",
+        {
+          [CALCULATIONS_API]: { calculations: [calculation(FINAL_ID, "final-declaration", "06-01")] },
+          [CALCULATION_API]: () => answer,
+        },
+      ],
+    ]) {
+      test(`the failure panel gives HMRC's words when HMRC ${what}, for ${request}`, async ({ page }) => {
+        const sent = await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+          answers: { [LIABILITY_API]: {}, [TRIGGER_API]: totalDue(1234.5), ...answers },
+        });
+        await reachLiabilityForm(page);
+        await ask(page);
+        await expect(failure(page)).toContainText(hmrcWords);
+        await expect(failure(page).locator('[data-part="sent"]')).toHaveText("HMRC has not given that year's figure.");
+        await expect(figure(page)).toHaveText("Could not retrieve HMRC's calculation for that year.");
+        await expect(page.locator("#showEarlierYearBtn")).toBeEnabled();
+        expect(askedOf(sent, TRIGGER_API)).toEqual([]);
+      });
+    }
+  }
+
+  test("the failure panel of one year goes when the person chooses another, and when they ask again", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: noneFound, [TRIGGER_API]: () => REFUSED, [CALCULATION_API]: totalDue(900) },
+    });
+    await reachLiabilityForm(page);
+    await ask(page);
+    await expect(failure(page)).toBeVisible();
+    await page.locator("#earlierYear").selectOption("2022-23");
+    await expect(failure(page)).toHaveCount(0);
+
+    await ask(page);
+    await expect(failure(page)).toBeVisible();
+    const held = pause();
+    await page.route(`**${CALCULATIONS_API}?*`, async (route) => {
+      await held.released;
+      await route.fulfill({
+        json: {
+          calculations: [{ ...calculation(FINAL_ID, "final-declaration", "06-01"), calculationOutcome: undefined, finalDeclaration: true }],
+        },
+      });
+    });
+    await ask(page);
+    await expect(failure(page)).toHaveCount(0);
+    held.release();
+    await expect(figure(page)).toHaveText("£900.00");
+    await expect(kind(page)).toHaveText("This is the final figure for 2022-23, from your final declaration.");
+    await expect(failure(page)).toHaveCount(0);
+  });
+
+  test("a figure that HMRC does not say is declared is not called final", async ({ page }) => {
+    const unsaid = { calculationId: FINAL_ID, calculationType: "final-declaration", calculationTimestamp: "2023-06-01T10:00:00.000Z" };
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: { calculations: [unsaid] }, [CALCULATION_API]: totalDue(900) },
+    });
+    await reachLiabilityForm(page);
+    await page.locator("#earlierYear").selectOption("2022-23");
+    await ask(page);
+    await expect(figure(page)).toHaveText("£900.00");
+    await expect(kind(page)).toHaveText(
+      "HMRC does not say whether you declared this figure for 2022-23. Check it against your tax return for that year.",
+    );
+  });
+
+  test("a refusal that arrives after another person's load shows nothing on their form", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", { answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: noneFound } });
+    const held = pause();
+    await page.route(`**${TRIGGER_API}`, async (route) => {
+      await held.released;
+      await route.fulfill({ status: REFUSED.status, json: REFUSED.body });
+    });
+    await reachLiabilityForm(page);
+    await ask(page);
+    await fillLiabilityForm(page);
+    await page.locator("#saveBtn").click();
+    await fileFromCheckPage(page);
+    await page.locator("#newSearchBtn").click();
+    await page.locator("#nino").fill("AB123456C");
+    await page.locator("#taxYear").selectOption("2025-26");
+    await page.locator("#loadBtn").click();
+    await expect(page.locator("#earlierYear")).toHaveValue("2024-25");
+    await expect(page.locator("#showEarlierYearBtn")).toBeEnabled();
+
+    const refused = page.waitForResponse((response) => response.url().includes(TRIGGER_API));
+    held.release();
+    await refused;
+    await page.waitForTimeout(500);
+    await expect(failure(page)).toHaveCount(0);
+    await expect(figure(page)).toHaveText("Not yet retrieved");
+    await expect(kind(page)).toBeEmpty();
+  });
+
+  test("up to 2022-23 a calculation that is ready to declare, and not declared, is not final", async ({ page }) => {
+    const ready = {
+      calculationId: FINAL_ID,
+      calculationType: "final-declaration",
+      calculationTimestamp: "2023-06-01T10:00:00.000Z",
+      intentToSubmitFinalDeclaration: true,
+      finalDeclaration: false,
+    };
+    const sent = await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: { calculations: [ready] }, [TRIGGER_API]: totalDue(700) },
+    });
+    await reachLiabilityForm(page);
+    await page.locator("#earlierYear").selectOption("2022-23");
+    await page.locator("#showEarlierYearBtn").click();
+    await expect(page.locator("#earlierYearKind")).toContainText("This is an estimate for 2022-23.");
+    expect(askedOf(sent, TRIGGER_API).map(({ body }) => body.taxYear)).toEqual(["2022-23"]);
+  });
+
+  test("the person chooses among the three years that a loss can reach, and another year clears the figure", async ({ page }) => {
+    await openSignedInPage(page, "taxLiabilityAdjustments.html", {
+      answers: { [LIABILITY_API]: {}, [CALCULATIONS_API]: noneFound, [TRIGGER_API]: totalDue(1234.5) },
+    });
+    await reachLiabilityForm(page);
+    const earlierYear = page.locator("#earlierYear");
+    await expect(earlierYear.locator("option")).toHaveText(["2023-24", "2022-23", "2021-22"]);
+    await expect(earlierYear).toHaveValue("2023-24");
+    await page.locator("#showEarlierYearBtn").click();
+    await expect(page.locator("#earlierYearFigure")).toHaveText("£1,234.50");
+    await earlierYear.selectOption("2021-22");
+    await expect(page.locator("#earlierYearFigure")).toHaveText("Not yet retrieved");
+    await expect(page.locator("#earlierYearKind")).toBeEmpty();
+  });
 
   test("Load another puts the earlier year's figure back in the language of the page", async ({ page }) => {
     await openSignedInPage(page, "../../cy/hmrc/itsa/taxLiabilityAdjustments.html", { answers: { [LIABILITY_API]: {} } });

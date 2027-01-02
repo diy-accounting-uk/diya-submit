@@ -818,7 +818,7 @@ test("Click through: a book with no activity ticks the dormant box on the micro-
     page,
     bookZipFile,
     "so the dormant box is ticked",
-    { currentCalledUpShareCapital: "100", currentProfitAndLossAccount: "0", priorProfitAndLossAccount: "0", averageEmployees: "0" },
+    { currentCalledUpShareCapital: "100", currentProfitAndLossAccount: "0", priorProfitAndLossAccount: "0", averageEmployees: "" },
     screenshotPath,
   );
   await expect(page.locator("#dormant")).toBeChecked();

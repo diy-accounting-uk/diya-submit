@@ -8,6 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, test, expect, vi, beforeEach, afterEach } from "vitest";
 import { CdpScreencastCapture, isPageAtItsOwnSize } from "../../../scripts/lib/video/capture.js";
+import { paintOnce, twoFramesDrawn } from "../../../scripts/lib/video/settledPage.js";
 
 const viewport = { width: 1920, height: 1080 };
 
@@ -152,9 +153,23 @@ describe("CdpScreencastCapture", () => {
     const capture = new CdpScreencastCapture({ page, framesDir: dir });
     await capture.start();
     await page.screenshot();
-    expect(page.evaluate).toHaveBeenCalledTimes(1);
+    expect(page.evaluate.mock.calls.map(([run]) => run)).toEqual([twoFramesDrawn, paintOnce]);
     page.evaluate.mockRejectedValue(new Error("Execution context was destroyed"));
     await expect(page.screenshot()).resolves.toBe("a still");
+  });
+
+  test("keeps out the frame that a screenshot sends after it is over, until the page has drawn itself again", async () => {
+    let drawn;
+    page.evaluate.mockImplementation((run) => (run === twoFramesDrawn ? new Promise((resolve) => (drawn = resolve)) : Promise.resolve()));
+    const capture = new CdpScreencastCapture({ page, framesDir: dir });
+    await capture.start();
+    const shot = page.screenshot();
+    await vi.waitFor(() => expect(drawn).toBeTypeOf("function"));
+    await sendFrame(frame("the part of the page", 1920, 1080, 1, Date.now() + 1));
+    drawn();
+    await shot;
+    await sendFrame(frame("the page", 1920, 1080, 2, Date.now() + 1));
+    expect(written()).toEqual(["the page"]);
   });
 
   test("writes frames again after a screenshot that fails, and passes its error on", async () => {

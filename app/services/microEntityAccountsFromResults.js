@@ -170,12 +170,14 @@ export function priorYearOfBook(book) {
 const TOTALS_OF_WAGES = new Set(Object.values(TYPED_WAGES_NAMES));
 
 /**
- * The number of people in the book's employees table. Wages that a person typed in the accounts workbook stand there as
- * totals, which are no people; a table that holds nothing else does not say how many there were.
+ * The number of people in the book's employees table. A book with no table does not say how many there were: a workbook
+ * with no payslips makes one, whatever the company paid. An empty table says that there were none. Wages that a person
+ * typed in the accounts workbook stand there as totals, which are no people, so a table of totals alone does not say either.
  * @param {Object} book
  * @returns {number|undefined}
  */
-export function averageEmployeesOfBook({ employees = [] }) {
+export function averageEmployeesOfBook({ employees }) {
+  if (!employees) return undefined;
   const people = employees.filter(({ name }) => !TOTALS_OF_WAGES.has(name));
   return people.length === 0 && employees.length > 0 ? undefined : people.length;
 }
@@ -187,7 +189,7 @@ export function averageEmployeesOfBook({ employees = [] }) {
  */
 export function averageEmployeesNote(count) {
   return count === undefined
-    ? "The book holds the wages as totals and names no employee, so it gives no average number of employees; enter it before filing."
+    ? "The book names no employee and does not say that there were none, so it gives no average number of employees; ask for it before filing."
     : "The average number of employees is the count of the book's employees table; confirm it before filing.";
 }
 

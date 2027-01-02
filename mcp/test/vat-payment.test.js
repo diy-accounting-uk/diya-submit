@@ -41,10 +41,10 @@ describe("prepare_vat_payment", () => {
     const answer = await prepareVatPayment(session, { periodEnd: "2025-06-30" });
 
     expect(answer).toMatchObject({
-      amount: 1821,
+      amount: 3681,
       direction: "pay",
       period: { periodStart: "2025-04-01", periodEnd: "2025-06-30" },
-      summary: "You owe HMRC £1,821.00.",
+      summary: "You owe HMRC £3,681.00.",
       instruction: VAT_PAYMENT_SENTENCE,
     });
     expect(answer.link).toBe(`${SITE}/hmrc/vat/vatLiabilities.html?utm_source=claude&utm_medium=mcp`);

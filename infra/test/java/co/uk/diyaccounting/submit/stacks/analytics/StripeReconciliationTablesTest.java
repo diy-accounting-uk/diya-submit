@@ -112,7 +112,8 @@ class StripeReconciliationTablesTest {
                                                 List.of(
                                                         Map.of("Name", "amount", "Type", "bigint"),
                                                         Map.of("Name", "net", "Type", "bigint"),
-                                                        Map.of("Name", "fee", "Type", "bigint"))))))))));
+                                                        Map.of("Name", "fee", "Type", "bigint"),
+                                                        Map.of("Name", "charge_id", "Type", "string"))))))))));
     }
 
     @Test
@@ -171,5 +172,26 @@ class StripeReconciliationTablesTest {
                                 Match.objectLike(Map.of(
                                         "Columns",
                                         Match.arrayWith(List.of(Map.of("Name", "actor", "Type", "string"))))))))));
+    }
+
+    @Test
+    void subscriptionsCarryTheBillingIntervalTheEndAndTheMode() {
+        Template template = synthTemplate();
+
+        template.hasResourceProperties(
+                "AWS::Glue::Table",
+                Match.objectLike(Map.of(
+                        "TableInput",
+                        Match.objectLike(Map.of(
+                                "Name",
+                                "stripe_subscriptions",
+                                "StorageDescriptor",
+                                Match.objectLike(Map.of(
+                                        "Columns",
+                                        Match.arrayWith(
+                                                List.of(
+                                                        Map.of("Name", "price_interval", "Type", "string"),
+                                                        Map.of("Name", "ended_at", "Type", "bigint"),
+                                                        Map.of("Name", "livemode", "Type", "boolean"))))))))));
     }
 }

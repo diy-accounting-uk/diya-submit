@@ -453,7 +453,8 @@
           "dwellMs": 600,
           "caption": "Open the total and see the figures behind it.",
           "headline": "Open the total",
-          "keyWord": "Open"
+          "keyWord": "Open",
+          "instruction": "Choose Go to view a period summary on the Self Assessment dashboard."
         },
         {
           "action": "type",
@@ -482,7 +483,8 @@
           "caption": "Retrieve it from HMRC.",
           "headline": "Retrieve it",
           "keyWord": "Retrieve",
-          "headlineBeside": true
+          "headlineBeside": true,
+          "instruction": "Choose Retrieve period summary."
         },
         {
           "action": "await",
@@ -495,11 +497,22 @@
           "action": "point",
           "target": "#periodDetails",
           "dwellMs": 900,
-          "caption": "The same sample in full: the income, then the expenses.",
+          "caption": "The same sample in full, with the income first.",
           "headline": "The sample in full",
           "keyWord": "sample",
-          "instruction": "Choose Retrieve period summary, then read the rental income, other income and repairs for the year to date.",
+          "instruction": "Read the income for the year to date.",
           "headlineBeside": true
+        },
+        {
+          "action": "point",
+          "scrollTo": "#periodDetails .customer-copy-section[aria-label='Expenses']",
+          "target": "#periodDetails .customer-copy-section[aria-label='Expenses']",
+          "headlineBeside": true,
+          "dwellMs": 900,
+          "caption": "Then the expenses, to the end of the list.",
+          "headline": "The sample's expenses",
+          "keyWord": "expenses",
+          "instruction": "Read each expense, to the end of the list."
         },
         {
           "action": "still",
@@ -568,12 +581,17 @@
         {
           "action": "fill",
           "target": "#rentARoomAmountClaimed",
-          "value": "",
-          "caption": "Two boxes that you type hold amounts of the sample. Clear both.",
-          "headline": "Clear the sample's two boxes",
+          "value": ""
+        },
+        {
+          "action": "point",
+          "target": "#residentialFinancialCostsCarriedForward",
+          "headlineBeside": true,
+          "dwellMs": 700,
+          "caption": "One box that you type still holds an amount of the sample. Clear it.",
+          "headline": "Clear the sample's amount",
           "keyWord": "Clear",
-          "instruction": "Clear any amount in the two boxes that you type and that is not your own claim.",
-          "headlineBeside": true
+          "instruction": "Clear any amount in the two boxes that you type and that is not your own claim."
         },
         {
           "action": "fill",

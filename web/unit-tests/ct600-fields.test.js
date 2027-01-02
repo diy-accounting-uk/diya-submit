@@ -222,6 +222,7 @@ describe("the precision-code-ltd book filling the form", () => {
     values.companyType = "no";
     values.loansMade = "no";
     values.declarantStatus = "Director";
+    values.averageEmployeesPriorYear = "2";
     values.directorDateApproved = "2026-09-15";
     values.declarationAccepted = true;
     values.goingConcernBasis = "going-concern";
@@ -316,6 +317,20 @@ describe("the precision-code-ltd book filling the form", () => {
     expect(documents.boxes).toEqual(fromBook.boxes);
   });
 
+  test.each(["micro", "small"])("the %s accounts give last year's employees, and first accounts give none", (accountsRegime) => {
+    const values = { ...valuesFromEntries(bookEntries), accountsRegime, averageEmployeesPriorYear: "0" };
+    expect(accountsFromValues(values).priorAverageEmployees).toBe(0);
+    const first = accountsFromValues({ ...values, includeComparatives: false }, values.periodStart);
+    expect(first).not.toHaveProperty("priorAverageEmployees");
+    expect(accountsFromValues({ ...values, averageEmployeesPriorYear: "" })).not.toHaveProperty("priorAverageEmployees");
+    for (const typed of ["", "none", "-1"]) {
+      const asked = formProblems({ ...values, averageEmployeesPriorYear: typed }).map(({ target }) => target);
+      expect(asked, typed).toContain("averageEmployeesPriorYear");
+    }
+    const ofFirst = formProblems({ ...values, includeComparatives: false, averageEmployeesPriorYear: "" }).map(({ target }) => target);
+    expect(ofFirst).not.toContain("averageEmployeesPriorYear");
+  });
+
   test("the accounts read from the form keep the period, the directors and the note", () => {
     const accounts = accountsFromValues(valuesFromEntries(bookEntries));
     expect(accounts.smallCompany.directors.length).toBeGreaterThan(0);
@@ -328,6 +343,7 @@ describe("the form's own checks", () => {
   function complete() {
     const values = Object.fromEntries(bookEntries);
     Object.assign(values, {
+      averageEmployeesPriorYear: "2",
       directorDateApproved: "2026-09-15",
       utr: "8596148860",
       companyType: "no",
@@ -753,6 +769,7 @@ describe("a micro-entity's accounts", () => {
     const values = Object.fromEntries(microBookEntries);
     values.accountsRegime = values.regimeMicro === true ? "micro" : "small";
     Object.assign(values, {
+      averageEmployeesPriorYear: "2",
       directorDateApproved: "2026-09-15",
       utr: "8596148860",
       companyType: "no",
@@ -963,6 +980,7 @@ describe("a period of account longer than 12 months", () => {
   function longValues(extra = {}) {
     const values = Object.fromEntries(bookEntries);
     Object.assign(values, {
+      averageEmployeesPriorYear: "2",
       directorDateApproved: "2026-09-15",
       utr: "8596148860",
       companyType: "no",

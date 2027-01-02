@@ -89,7 +89,8 @@ describe("derive_itsa_quarterly_update", () => {
     expect(period.covers).toEqual(["2025-04-06 to 2025-07-05", "2025-07-06 to 2025-10-05"]);
     expect(period.periodIncome.turnover).toBe(28050 + 27900);
     expect(period.periodExpenses.paymentsToSubcontractors).toBe(9000 + 7500);
-    expect(period.periodDisallowableExpenses.depreciationDisallowable).toBe(600);
+    // The year's 1,200 on a van bought on 1 September is in the three quarters that the business owned it in.
+    expect(period.periodDisallowableExpenses.depreciationDisallowable).toBe(400);
   });
 
   test("with no period named every period is answered and the last covers the whole year", async () => {
@@ -101,6 +102,11 @@ describe("derive_itsa_quarterly_update", () => {
     expect(last.periodDates.periodEndDate).toBe("2026-04-05");
     const turnoverOfEach = [28050, 27900, 27750, 28800];
     expect(last.periodIncome.turnover).toBe(turnoverOfEach.reduce((a, b) => a + b, 0));
+  });
+
+  test("no quarter before a purchase has depreciation of it, and the year has the whole charge", async () => {
+    const { periods } = await deriveItsaQuarterlyUpdate(session);
+    expect(periods.map((period) => period.periodDisallowableExpenses.depreciationDisallowable)).toEqual([0, 400, 800, 1200]);
   });
 
   test("a slot the template cannot source is omitted, never sent as zero", async () => {

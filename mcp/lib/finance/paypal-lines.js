@@ -26,11 +26,10 @@
 //   - a hold placement (T1501, T2101 in this account's own usage -- see
 //     below) -- it reserves balance without moving it, never a sale or
 //     purchase of its own
-//   - the settled row that releases one again (T1105), matched to its own
-//     hold placement via paypal_reference_id -- the Transaction Search API
-//     carries this link directly, so this route does not need
-//     paypal-statement-lines.js's chooseReleaseRows (built for the
-//     statement PDF's free text, which carries no such id)
+//   - the settled row that releases one again (T1105) -- its event code says
+//     what it is, also when its hold is of an earlier day, so this route does
+//     not need paypal-statement-lines.js's chooseReleaseRows (built for the
+//     statement PDF's free text, which carries no such code)
 //
 // T2101/T9900: this account's own usage debits a hold-sized amount under
 // T2101 against the same day's T0300 bank-deposit top-up, and later credits

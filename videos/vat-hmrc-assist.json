@@ -364,9 +364,12 @@
         {
           "action": "fill",
           "target": "#submit-handoff-period-date",
-          "crop": { "from": "#submit-handoff > div > :first-child", "to": "#submit-handoff div:has(> #submit-handoff-go)" },
+          "crop": {
+            "from": "#submit-handoff .editable-field:has(#submit-handoff-period-date)",
+            "to": "#submit-handoff div:has(> #submit-handoff-go)"
+          },
           "value": "{{submittedPeriodEnd}}",
-          "caption": "Enter the last day of the open period. The book works out what you pay: £216.",
+          "caption": "Enter the last day of the open period. The book works out what you pay: £1,716.",
           "headline": "Choose the period",
           "keyWord": "period",
           "instruction": "Enter the last day of the open period that HMRC listed on the VAT form."

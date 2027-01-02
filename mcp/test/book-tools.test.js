@@ -153,7 +153,9 @@ describe("open_book", () => {
       expect(agreement.figures.find(({ name }) => name === "Turnover").workbook).toBeGreaterThan(
         agreement.figures.find(({ name }) => name === "Turnover").ours,
       );
-      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", sheet: "Apr", row: 5, reason: "it has no date" })]);
+      expect(leftOut).toEqual([
+        expect.objectContaining({ file: "Sales.xlsx", sheet: "Apr", row: 5, code: "no-date", reason: "it has no date" }),
+      ]);
       expect(leftOutSummary).toBe(leftOutInWords(leftOut));
     }, 120_000);
 
@@ -222,6 +224,21 @@ describe("save_book of a v3 book", () => {
     expect(saved).toContain("Gwerthiant");
     expect(saved).toContain("diya-gl:filings");
   });
+});
+
+describe("save_book as a package", () => {
+  it("answers each reverse charge line that the workbook holds without its tax code", async () => {
+    const session = createSession();
+    await openBook(session, { path: join(FIXTURES, "brickwork-pro-ltd-vat") });
+    const { codeLost, leftOut } = await saveBook(session, { path: join(scratch, "package.zip"), format: "zip" });
+    expect(codeLost.map(({ entryNumber }) => entryNumber)).toEqual(
+      session.lines
+        .filter(({ taxCode, sourceJournalID }) => taxCode === "RC" && sourceJournalID !== "bank")
+        .map(({ entryNumber }) => entryNumber),
+    );
+    expect(codeLost.find(({ counterparty }) => counterparty === "JB Plastering").reason).toContain("its VAT leaves box 1 and box 4");
+    expect(leftOut).toBeUndefined();
+  }, 120_000);
 });
 
 describe("save_book round trips", () => {
@@ -403,12 +420,14 @@ describe("the check counts open_book and checks answer", () => {
   // its compliance checks), read from the app at diya-gl.co.uk with each fixture's book.toml and
   // lines.jsonl loaded. The landlord book is one the engine works out only with its tax year's data; it
   // holds property accounts and no trade, so the checks of a trade's categories and VAT do not run on
-  // it, and its total is the engine's own.
+  // it, and its total is the engine's own. The company's total is the engine's own too: one check warns that the
+  // spreadsheet package's VAT return charges no VAT on the company's bills under the reverse charge, and one that the sale of
+  // the van does not name its asset.
   const APP_TOTALS = {
-    "precision-code-ltd-full": { pass: 1205, attention: 8 },
-    "brickwork-pro-ltd-vat": { pass: 1126, attention: 0 },
-    "brickwork-pro-se-vat": { pass: 907, attention: 0 },
-    "landlord-uk-property": { pass: 667, attention: 0 },
+    "precision-code-ltd-full": { pass: 1205, attention: 9 },
+    "brickwork-pro-ltd-vat": { pass: 1126, attention: 1 },
+    "brickwork-pro-se-vat": { pass: 908, attention: 0 },
+    "landlord-uk-property": { pass: 668, attention: 0 },
   };
 
   it.each(Object.entries(APP_TOTALS))("answers the totals the DIYA-GL app shows for %s", async (dir, appTotals) => {

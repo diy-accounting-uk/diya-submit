@@ -251,10 +251,18 @@ export function showEmpty() {
   detail.hidden = true;
 }
 
-/** Says beside the boxes that their figures' dates are not the return's, or nothing when text is empty. */
-export function showPeriodNote(text) {
+/**
+ * Says beside the boxes what the person needs to know of their figures, each note as a paragraph, or nothing for no notes.
+ * @param {string[]} notes - in the order in which the person acts on them
+ */
+export function showPeriodNote(notes) {
   const note = document.getElementById("vatPeriodNote");
-  if (note.textContent !== text) note.textContent = text;
+  // The note is a live region, which speaks each time its content is written, so the same words are not written again.
+  const said = [...note.children].map((part) => part.textContent);
+  if (said.length === notes.length && said.every((text, index) => text === notes[index])) return;
+  const parts = notes.map((text) => element("span", { class: "vat-note__part" }, text));
+  // A space parts the notes for a reader that hears or copies them as one text.
+  note.replaceChildren(...parts.flatMap((part, index) => (index === 0 ? [part] : [" ", part])));
 }
 
 // The routes whose boxes the engine works out from records that may not say that the business is on the VAT Flat Rate

@@ -392,7 +392,7 @@ function showAdjustmentResult(adjustDetails) {
   } else if (figures.length > 0) {
     const adjusted = el("div", { id: "adjustedFigures" });
     HmrcFieldTable.mountResultsTable(adjusted, columns, figures);
-    parts.push(el("h4", { textContent: siteText("itsa-fp-adjustments.what-you-adjusted", "What you adjusted") }), adjusted);
+    parts.push(el("h4", { ariaLevel: "3", textContent: siteText("itsa-fp-adjustments.what-you-adjusted", "What you adjusted") }), adjusted);
   }
   if (summaryCalculation) {
     const totals = el("div", { id: "adjustedTotals" });
@@ -405,7 +405,7 @@ function showAdjustmentResult(adjustDetails) {
       ],
       totalsAfterAdjustment(summaryCalculation, adjustDetails),
     );
-    parts.push(el("h4", { textContent: siteText("itsa-fp-adjustments.year-end-totals", "Your year-end totals") }), totals);
+    parts.push(el("h4", { ariaLevel: "3", textContent: siteText("itsa-fp-adjustments.year-end-totals", "Your year-end totals") }), totals);
   }
   parts.push(el("p", { id: "adjustmentEndsNote", className: "hint", textContent: ENDS_WITH_UPDATE }));
   container.replaceChildren(...parts);

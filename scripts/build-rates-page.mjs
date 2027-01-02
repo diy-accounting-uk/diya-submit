@@ -58,7 +58,7 @@ export const RATE_TABLES = [
   },
   {
     id: "national-insurance",
-    caption: "National Insurance",
+    caption: "National Insurance for the self-employed",
     period: "tax-year",
     group: "self-employed",
     rows: [

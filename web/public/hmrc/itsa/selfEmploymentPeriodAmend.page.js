@@ -242,10 +242,7 @@ async function loadCurrentTotal({ nino, businessId, taxYear }) {
       const hmrcAccount = await window.readHmrcAccount();
       const authResponseUrl = await window.authUrlBuilder.buildHmrcAuthUrl(state, oauthScope, hmrcAccount || "live");
 
-      showStatus(
-        siteText("widget.hmrc-auth-redirecting", "Redirecting to HMRC for authentication at {url}...", { url: authResponseUrl }),
-        "info",
-      );
+      showStatus(siteText("widget.hmrc-auth-redirecting", "Opening HMRC's sign-in page..."), "info");
       try {
         window.__correlation?.prepareRedirect?.();
       } catch {}
@@ -505,10 +502,7 @@ async function sendCheckedAmendment({ amendData, testScenario, runFraudPreventio
 
       const authResponseUrl = await window.authUrlBuilder.buildHmrcAuthUrl(state, oauthScope, hmrcAccount || "live");
 
-      showStatus(
-        siteText("widget.hmrc-auth-redirecting", "Redirecting to HMRC for authentication at {url}...", { url: authResponseUrl }),
-        "info",
-      );
+      showStatus(siteText("widget.hmrc-auth-redirecting", "Opening HMRC's sign-in page..."), "info");
 
       try {
         window.__correlation?.prepareRedirect?.();

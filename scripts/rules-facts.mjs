@@ -31,7 +31,7 @@ export const SOURCED_RULE_FACTS = [
     id: "itsa-mtd-exemptions",
     title: "Making Tax Digital for Income Tax: exemptions",
     value:
-      "Some people are exempt from Making Tax Digital for Income Tax, such as people who are digitally excluded. HMRC gives some exemptions automatically and others need an application. Some are permanent and some last until April 2027 at the earliest. A person who is exempt still sends a Self Assessment tax return.",
+      "Some people are exempt from Making Tax Digital for Income Tax, such as people who are digitally excluded. HMRC gives some exemptions automatically and others need an application. Some are permanent and some last until April 2027 at the earliest. Autumn Budget 2026 announced more. These people are exempt until further notice: a person who is eligible for qualifying care relief, such as a foster carer; a non-UK resident foreign entertainer or sportsperson; and a person for whom HMRC cannot provide a digital service, for example because they are insolvent and blocked from signing up. These people are exempt until their residence status is confirmed: a person who becomes a non-UK resident in the 2026 to 2027 tax year, and a person who reasonably expects to be a non-UK resident in the 2027 to 2028 tax year. A person who is exempt still sends a Self Assessment tax return.",
   },
   {
     id: "itsa-qualifying-income",
@@ -90,7 +90,7 @@ export const SOURCED_RULE_FACTS = [
   {
     id: "ct-s455-rate-2022-04",
     kind: "rate",
-    title: "Corporation Tax: section 455 tax on a loan to a participator",
+    title: "Corporation Tax: section 455 tax on a loan to a participator, such as a director who holds shares",
     period: "loans made from 6 April 2022 to 5 April 2026",
     value: 0.3375,
     display: "33.75%",
@@ -98,7 +98,7 @@ export const SOURCED_RULE_FACTS = [
   {
     id: "ct-s455-rate-2026-04",
     kind: "rate",
-    title: "Corporation Tax: section 455 tax on a loan to a participator",
+    title: "Corporation Tax: section 455 tax on a loan to a participator, such as a director who holds shares",
     period: "loans made from 6 April 2026",
     value: 0.3575,
     display: "35.75%",

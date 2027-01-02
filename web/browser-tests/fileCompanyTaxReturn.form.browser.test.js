@@ -437,7 +437,9 @@ test.describe("File Company Tax Return entry form", () => {
       ...CT600_FORM_FIELDS.filter((field) => ["whole-pounds", "pounds-and-pence"].includes(field.type) && !field.optional).map((f) => f.id),
       ...accountAmountIds().filter((id) => id.startsWith("current") && !OPTIONAL_CREDITOR_LINES.some((line) => id.endsWith(line))),
       ...FIXED_ASSET_CLASSES.flatMap(({ id: className }) => FIXED_ASSET_FIELDS.map(({ id: field }) => noteId(className, field))),
-      ...ACCOUNTS_TEXT_FIELDS.map((field) => field.id).filter((id) => !id.startsWith("directorsAdvance") && id !== "directorDateApproved"),
+      ...ACCOUNTS_TEXT_FIELDS.map((field) => field.id).filter(
+        (id) => !id.startsWith("directorsAdvance") && !["directorDateApproved", "averageEmployeesPriorYear"].includes(id),
+      ),
     ];
     for (const id of new Set(supplied)) {
       await expect(page.locator(`#${id}`), id).not.toHaveValue("");
@@ -446,6 +448,7 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#periodEnd")).toHaveValue("2026-03-31");
     await expect(page.locator("#currentTurnover")).toHaveValue("339200");
     await expect(page.locator("#directorDateApproved"), "a book holds no approval date").toHaveValue("");
+    await expect(page.locator("#averageEmployeesPriorYear"), "this book states no previous year").toHaveValue("");
     await expect(page.locator("#associatedCompanies"), "the book leaves the number the person typed").toHaveValue("2");
     await expect(page.locator("#includeFixedAssetNote")).toBeChecked();
     await expect(page.locator("#fixedAssetNoteFields")).toBeVisible();
@@ -672,11 +675,12 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#workedTaxSteps details.worked-tax__steps")).toHaveAttribute("open", "");
   });
 
-  test("the accounts lines of both years and the average number of employees start at 0", async ({ page }) => {
+  test("the accounts lines of both years start at 0, and the average number of employees starts empty", async ({ page }) => {
     await openForm(page);
-    for (const id of ["currentTurnover", "priorTurnover", "currentFixedAssets", "currentCalledUpShareCapital", "averageEmployees"]) {
+    for (const id of ["currentTurnover", "priorTurnover", "currentFixedAssets", "currentCalledUpShareCapital"]) {
       await expect(page.locator(`#${id}`), id).toHaveValue("0");
     }
+    await expect(page.locator("#averageEmployees")).toHaveValue("");
     await page.locator("#regimeMicro").check();
     await expect(page.locator("#microCurrentTurnover")).toHaveValue("0");
     await expect(page.locator("#directorsAdvanceMade")).toHaveValue("");
@@ -1306,6 +1310,36 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#review-row-statementMicroEntityProvisions")).toContainText("Yes");
   });
 
+  for (const [language, pageUrl, warning] of [
+    ["English", PAGE_URL, "These accounts state last year's turnover, costs and profit as 0."],
+    [
+      "Welsh",
+      PAGE_URL.replace("/companies-house/", "/cy/companies-house/"),
+      "Mae’r cyfrifon hyn yn nodi trosiant, costau ac elw’r llynedd fel 0.",
+    ],
+  ]) {
+    for (const [regime, turnover] of [
+      ["micro", "#microPriorTurnover"],
+      ["small", "#priorTurnover"],
+    ]) {
+      test(`the review of ${regime} accounts says in ${language} that last year's trading is 0, until it is typed`, async ({ page }) => {
+        await openForm(page, [], undefined, { pageUrl });
+        await dropBook(page, { regime, asSpreadsheets: true });
+        if (regime === "small") await page.locator("#accountingPolicies").fill("Historical cost basis.");
+        await completeTheAnswersTheBookLeaves(page, { regime });
+        await page.locator("#previewBtn").click();
+        await expect(page.locator("#emptyPriorTrading")).toBeVisible();
+        await expect(page.locator("#emptyPriorTrading")).toContainText(warning);
+
+        await page.locator("#backToFormBtn").click();
+        await page.locator(turnover).fill("98000");
+        await page.locator("#previewBtn").click();
+        await expect(page.locator("#previewView")).toBeVisible();
+        await expect(page.locator("#emptyPriorTrading")).toBeHidden();
+      });
+    }
+  }
+
   test("micro-entity accounts ask for the note on advances to directors and the preview sends it", async ({ page }) => {
     const previewRequests = [];
     await openForm(page, previewRequests);
@@ -1714,6 +1748,7 @@ test.describe("File Company Tax Return entry form", () => {
 
     await dropBook(page);
     await page.locator("#directorDateApproved").fill("2026-09-15");
+    await page.locator("#averageEmployeesPriorYear").fill("1");
     for (const id of [
       "statementSection477Exemption",
       "statementMembersNotRequiredAudit",

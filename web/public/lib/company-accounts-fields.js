@@ -835,6 +835,9 @@ export const FIXED_ASSET_FIELDS = [
   },
 ];
 
+/** The number of employees that accounts give for the previous year, which first accounts do not have. */
+export const PRIOR_EMPLOYEES_FIELD = "averageEmployeesPriorYear";
+
 export const ACCOUNTS_TEXT_FIELDS = [
   {
     id: "principalActivity",
@@ -959,6 +962,14 @@ export const ACCOUNTS_TEXT_FIELDS = [
       "ch.ct600.average-employees-hint",
       "The average number of people the company employed in the period, directors included. Enter 0 for none.",
     ),
+    reference: "CA 411(1)",
+    termSource: companiesActSection(411),
+  },
+  {
+    id: PRIOR_EMPLOYEES_FIELD,
+    label: siteText("ch.ct600.average-employees-prior", "Average number of employees in the previous period"),
+    type: "count",
+    hint: siteText("ch.accounts.field-prior-employees-hint", "The same average for the previous period, as last year's accounts give it."),
     reference: "CA 411(1)",
     termSource: companiesActSection(411),
   },

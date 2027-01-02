@@ -1,0 +1,179 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+[documentInfo]
+entriesType = "journal"
+language = "en"
+creationDate = 2026-04-10
+periodCoveredStart = 2025-04-01
+periodCoveredEnd = 2026-03-31
+defaultCurrency = "GBP"
+entriesComment = "A made-up company with one of each kind of entry"
+"diya-gl:formatVersion" = "diya-gl/3"
+
+[entityInformation]
+organizationIdentifier = "Fernhill Signs Ltd"
+organizationDescription = "Sign making"
+taxAuthorityIdentifier = "HMRC"
+"diya-gl:product" = "Company"
+"diya-gl:vatRegistered" = true
+"diya-gl:basisOfAccounting" = "accrual"
+"diya-gl:vatNumber" = "123456789"
+"diya-gl:companyNumber" = "00000007"
+
+[[directors]]
+name = "Rowan Ashby"
+role = "Director"
+shares = 100
+appointed = 2022-04-01
+
+[[employees]]
+employeeID = "P-1"
+name = "Rowan Ashby"
+role = "Director"
+grossPay = 1000.00
+payFrequency = "monthly"
+taxCode = "1257L"
+niCategory = "A"
+startDate = 2022-04-01
+isDirector = true
+
+[[employees]]
+employeeID = "P-2"
+name = "Lee Marsh"
+role = "Fitter"
+grossPay = 1500.00
+payFrequency = "monthly"
+taxCode = "1257L"
+niCategory = "A"
+startDate = 2024-06-01
+isDirector = false
+
+[accounts.sales."4000"]
+accountMainDescription = "Product A - Consultancy"
+"diya-gl:column" = "O"
+
+[accounts.sales."4003"]
+accountMainDescription = "Other Direct Income"
+"diya-gl:column" = "R"
+
+[accounts.purchases."5000"]
+accountMainDescription = "Direct materials for resale"
+"diya-gl:column" = "O"
+
+[accounts.purchases."5100"]
+accountMainDescription = "Directors wages (non-PAYE)"
+"diya-gl:column" = "R"
+
+[accounts.purchases."5101"]
+accountMainDescription = "Employee wages (non-PAYE)"
+"diya-gl:column" = "S"
+
+[accounts.purchases."5200"]
+accountMainDescription = "Premises - rent and rates"
+"diya-gl:column" = "T"
+
+[accounts.purchases."5501"]
+accountMainDescription = "General admin (telephone, postage, stationery)"
+"diya-gl:column" = "AA"
+
+[accounts.purchases."5800"]
+accountMainDescription = "Legal and professional fees"
+"diya-gl:column" = "AF"
+
+[accounts.bank."1200"]
+accountMainDescription = "Current account"
+accountType = "bank"
+
+[accounts.capital."3000"]
+accountMainDescription = "Share capital"
+
+[accounts.capital."3100"]
+accountMainDescription = "Retained earnings"
+
+[accounts.capital."3200"]
+accountMainDescription = "Dividends"
+
+[accounts.assets."0030"]
+accountMainDescription = "Computer equipment"
+
+[accounts.assets."1100"]
+accountMainDescription = "Stock"
+
+[accounts.assets."1300"]
+accountMainDescription = "Trade debtors"
+
+[accounts.liabilities."2100"]
+accountMainDescription = "Trade creditors"
+
+[accounts.liabilities."2200"]
+accountMainDescription = "VAT liability"
+
+[accounts.liabilities."2300"]
+accountMainDescription = "Corporation Tax liability"
+
+[accounts.liabilities."2400"]
+accountMainDescription = "PAYE/NI liability"
+
+[accounts.liabilities."2500"]
+accountMainDescription = "Directors loan account"
+
+[accounts.liabilities."2600"]
+accountMainDescription = "Long term creditors falling due after more than one year"
+
+[openingBalances]
+longTermCreditors = 5000.00
+shareCapital = 100.00
+retainedEarnings = 10900.00
+
+[openingBalances.fixedAssetCost]
+computerTechnology = 3000.00
+
+[openingBalances.fixedAssetDepreciation]
+computerTechnology = 1000.00
+
+[openingBalances.bankAccounts]
+"1200" = 14000.00
+
+[[fixedAssets]]
+assetID = "FA-1"
+class = "computerTechnology"
+description = "Workshop computer"
+cost = 3000.00
+accumulatedDepreciation = 1000.00
+
+[[dividends]]
+declaredDate = 2025-12-01
+boardMeetingDate = 2025-12-01
+amount = 1000.00
+
+[[members]]
+memberID = "M-1"
+name = "Rowan Ashby"
+shares = 100
+nominalValue = 1.00
+acquiredDate = 2022-04-01
+
+[[charges]]
+chargeDate = 2024-02-01
+description = "the workshop equipment"
+valuation = 5000.00
+holder = "Example Lending Ltd"
+terms = "Repayable on demand"
+
+[tax.vat]
+standardRate = 0.2000
+reducedRate = 0.0500
+registrationThreshold = 90000.00
+flatRateScheme = false
+
+[tax.corporationTax]
+smallProfitsRate = 0.1900
+smallProfitsLimit = 50000.00
+mainRate = 0.2500
+mainRateThreshold = 250000.00
+associatedCompanies = 0
+
+[tax.capitalAllowances]
+annualInvestmentAllowance = 1000000.00
+mainRateWDA = 0.1800
+specialRateWDA = 0.0600

@@ -684,8 +684,10 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
 }
 
 /* A note is a live region, so it stays in the page while it is empty and then takes no room. */
+/* The name of a file is one long word. */
 .vat-note {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .vat-note:not(:empty) {
@@ -693,6 +695,15 @@ details.form-fold > summary > :is(h3, h4).form-fold__title {
   padding: var(--space-3) var(--space-4);
   border-left: 4px solid var(--c-records);
   background: var(--c-paper);
+}
+
+/* Each note of several is a paragraph of its own. */
+.vat-note__part {
+  display: block;
+}
+
+.vat-note__part + .vat-note__part {
+  margin-top: var(--space-3);
 }
 
 /* Why the boxes are empty, and a question, stand clear of the notice over them. */
@@ -1324,4 +1335,9 @@ details.totals-help {
 
 .form-group > .secondary-button + .hint {
   margin-top: var(--space-2);
+}
+
+/* HMRC's figure stands clear of the button that asks for it. */
+#showEarlierYearBtn + dl {
+  margin-top: var(--space-4);
 }

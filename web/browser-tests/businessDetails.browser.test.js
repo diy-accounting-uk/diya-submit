@@ -119,35 +119,98 @@ window.authorizedFetch = window.authorizedFetch || function(){ return Promise.re
     await expect(ninoInput).toHaveValue("AB123456C");
   });
 
-  test("displays a table row per business when results render", async ({ page }) => {
-    await page.route("**/*.js", async (route) => {
-      const request = route.request();
-      if (request.resourceType() === "script") {
-        await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
-      } else {
-        await route.continue();
-      }
-    });
-    await serveItsaPageScripts(page);
-    await serveCarriedIdentifiers(page);
+  test.describe("the businesses that HMRC lists", () => {
+    const TRADE = { typeOfBusiness: "self-employment", businessId: "XBIS12345678901", tradingName: "Company X" };
+    const SECOND_TRADE = { typeOfBusiness: "self-employment", businessId: "XBIS12345678902", tradingName: "Company Y" };
+    const RENTAL = { typeOfBusiness: "uk-property", businessId: "XPRO00000000001" };
 
-    const modifiedHtml = businessDetailsHtmlContent.replace("<head>", '<head><base href="http://localhost:3000/hmrc/itsa/">');
-    await page.setContent(modifiedHtml, {
-      url: "http://localhost:3000/hmrc/itsa/businessDetails.html",
-      waitUntil: "domcontentloaded",
-    });
-    await delay(200);
+    async function show(page, businesses) {
+      await page.route("**/*.js", async (route) => {
+        const request = route.request();
+        if (request.resourceType() === "script") {
+          await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
+        } else {
+          await route.continue();
+        }
+      });
+      await serveItsaPageScripts(page);
+      await serveCarriedIdentifiers(page);
+      const url = "http://localhost:3000/hmrc/itsa/businessDetails.html";
+      await page.route(url, (route) => route.fulfill({ status: 200, contentType: "text/html", body: businessDetailsHtmlContent }));
+      await page.goto(url, { waitUntil: "load" });
+      await page.evaluate((list) => {
+        document.getElementById("businessDetailsResults").style.display = "block";
+        window.displayBusinesses(list);
+      }, businesses);
+    }
 
-    await page.evaluate(() => {
-      window.displayBusinesses([
-        { typeOfBusiness: "self-employment", businessId: "XBIS12345678901", tradingName: "Company X" },
-        { typeOfBusiness: "uk-property", businessId: "XPRO00000000001" },
-      ]);
+    const carried = (page) => page.evaluate(() => window.CarriedIdentifiers.recall("businessId"));
+
+    test("show a row each, as one named choice with nothing picked", async ({ page }) => {
+      await show(page, [TRADE, RENTAL]);
+      const rows = page.locator("#businessDetailsTable table tbody tr");
+      await expect(rows).toHaveCount(2);
+      await expect(rows.nth(0)).toContainText("Company X");
+      await expect(rows.nth(1)).toContainText("uk-property");
+      await expect(page.getByRole("group", { name: "Pick the business for the next pages" }).getByRole("radio")).toHaveCount(2);
+      await expect(page.locator("#businessDetailsTable input:checked")).toHaveCount(0);
+      expect(await carried(page)).toBe("");
     });
 
-    const rows = page.locator("#businessDetailsTable table tbody tr");
-    await expect(rows).toHaveCount(2);
-    await expect(rows.nth(0)).toContainText("Company X");
-    await expect(rows.nth(1)).toContainText("uk-property");
+    test("carry the ID of the one that the person picks, and of the last one picked", async ({ page }) => {
+      await show(page, [TRADE, RENTAL]);
+      await page.getByText("uk-property", { exact: true }).click();
+      await expect(page.getByRole("radio", { name: /XPRO00000000001/ })).toBeChecked();
+      expect(await carried(page)).toBe("XPRO00000000001");
+      await page.getByRole("radio", { name: /XBIS12345678901/ }).check();
+      expect(await carried(page)).toBe("XBIS12345678901");
+      expect(new URL(page.url()).search).toBe("");
+    });
+
+    test("are picked by keyboard", async ({ page }) => {
+      await show(page, [TRADE, RENTAL]);
+      await page.getByRole("radio").first().focus();
+      await page.keyboard.press("Space");
+      expect(await carried(page)).toBe("XBIS12345678901");
+      await page.keyboard.press("ArrowDown");
+      await expect(page.getByRole("radio").nth(1)).toBeChecked();
+      expect(await carried(page)).toBe("XPRO00000000001");
+    });
+
+    test("show the one that an earlier page carried as picked", async ({ page }) => {
+      await show(page, []);
+      await page.evaluate(() => window.CarriedIdentifiers.remember("businessId", "XPRO00000000001"));
+      await page.evaluate((list) => window.displayBusinesses(list), [TRADE, RENTAL]);
+      await expect(page.getByRole("radio", { name: /XPRO00000000001/ })).toBeChecked();
+      await expect(page.locator("#businessDetailsTable input:checked")).toHaveCount(1);
+      expect(await carried(page)).toBe("XPRO00000000001");
+    });
+
+    test("show nothing picked when HMRC does not list the one carried, which stays carried", async ({ page }) => {
+      await show(page, []);
+      await page.evaluate(() => window.CarriedIdentifiers.remember("businessId", "XFIS00000000009"));
+      await page.evaluate((list) => window.displayBusinesses(list), [TRADE, RENTAL]);
+      await expect(page.locator("#businessDetailsTable input:checked")).toHaveCount(0);
+      expect(await carried(page)).toBe("XFIS00000000009");
+    });
+
+    test("of one type are told apart by name and ID", async ({ page }) => {
+      await show(page, [TRADE, SECOND_TRADE]);
+      await expect(page.getByRole("radio", { name: "self-employment Company X XBIS12345678901" })).toHaveCount(1);
+      await expect(page.getByRole("radio", { name: "self-employment Company Y XBIS12345678902" })).toHaveCount(1);
+    });
+
+    test("when there is one, it is picked at once", async ({ page }) => {
+      await show(page, [RENTAL]);
+      await expect(page.getByRole("radio")).toBeChecked();
+      expect(await carried(page)).toBe("XPRO00000000001");
+    });
+
+    test("without an ID give no choice, because there is nothing to carry", async ({ page }) => {
+      await show(page, [{ typeOfBusiness: "uk-property" }]);
+      await expect(page.locator("#businessDetailsTable tbody tr")).toContainText("uk-property");
+      await expect(page.getByRole("radio")).toHaveCount(0);
+      expect(await carried(page)).toBe("");
+    });
   });
 });

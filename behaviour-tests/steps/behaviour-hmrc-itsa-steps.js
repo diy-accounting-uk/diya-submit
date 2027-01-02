@@ -794,7 +794,9 @@ export async function fillInItsaUkPropertyAnnualLoad(page, annualQuery = {}, scr
     if (taxYear) await loggedSelectOption(page, "#taxYear", taxYear, "the tax year", { screenshotPath });
     await page.waitForTimeout(50);
 
-    if (testScenario || runFraudPreventionHeaderValidation) {
+    // An empty scenario is a pick too: the page starts on one that loads a submission.
+    const picksScenario = testScenario !== undefined;
+    if (picksScenario || runFraudPreventionHeaderValidation) {
       if (isSyntheticMode()) {
         await page.waitForFunction(() => sessionStorage.getItem("hmrcAccount") === "synthetic", { timeout: 10000 });
       }
@@ -805,8 +807,8 @@ export async function fillInItsaUkPropertyAnnualLoad(page, annualQuery = {}, scr
       });
       const devSection = page.locator("#developerSection");
       await expect(devSection).toBeVisible({ timeout: 5000 });
-      if (testScenario) {
-        await loggedSelectOption(page, "#testScenario", String(testScenario), "a developer test scenario", { screenshotPath });
+      if (picksScenario) {
+        await loggedSelectOption(page, "#testScenario", { value: testScenario }, "a developer test scenario", { screenshotPath });
       }
       if (runFraudPreventionHeaderValidation) {
         await page.locator("#runFraudPreventionHeaderValidation").check();
@@ -1138,6 +1140,43 @@ export async function verifyItsaLossesSaveResults(page, screenshotPath = default
     await expect(page.locator("#lossesResults .filing-result h3")).toHaveText("Losses and claims saved");
     await expect(page.locator("#lossesResults .filing-result")).toContainText("Tax year");
     await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-losses-saved.png`, readerView: true });
+  });
+}
+
+/** Opens the year of the loss on the Tax liability adjustments page, and asks HMRC for the calculation of the year before it. */
+export async function showEarlierYearLiability(page, { hmrcNino, taxYear }, screenshotPath = defaultScreenshotPath) {
+  await test.step("The user asks for the earlier year's calculated liability", async () => {
+    const origin = new URL(page.url()).origin;
+    await page.goto(`${origin}/hmrc/itsa/taxLiabilityAdjustments.html`, { waitUntil: "domcontentloaded", timeout: 30_000 });
+    await loggedFill(page, "#nino", hmrcNino, "Entering National Insurance number", { screenshotPath });
+    await loggedSelectOption(page, "#taxYear", taxYear, "the tax year of the loss", { screenshotPath });
+    if (isSyntheticMode()) {
+      await page.evaluate(() => {
+        sessionStorage.setItem("showDeveloperOptions", "true");
+        window.dispatchEvent(new CustomEvent("developer-mode-changed", { detail: { enabled: true } }));
+      });
+      await loggedSelectOption(page, "#calculationTestScenario", "UK_SE_GIFTAID_EXAMPLE", "a calculation test scenario", {
+        screenshotPath,
+      });
+    }
+    await loggedClick(page, "#loadBtn", "Loading the tax liability adjustments", { screenshotPath });
+    await waitForSuccessOrError(page, {
+      successSelector: "#adjustmentsEditForm",
+      description: "Tax liability adjustments form",
+      timeout: 450_000,
+      screenshotPath,
+    });
+    await loggedClick(page, "#showEarlierYearBtn", "Asking for the earlier year's calculated liability", { screenshotPath });
+  });
+}
+
+export async function verifyEarlierYearFinalFigure(page, earlierYear, screenshotPath = defaultScreenshotPath) {
+  await test.step("The user reads the final figure of the earlier year", async () => {
+    await expect(page.locator("#earlierYearKind")).toHaveText(`This is the final figure for ${earlierYear}, from your final declaration.`, {
+      timeout: 120_000,
+    });
+    await expect(page.locator("#earlierYearFigure")).toContainText("£");
+    await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-earlier-year-final-figure.png`, readerView: true });
   });
 }
 

@@ -6,7 +6,11 @@
 // declaration endpoints
 
 import { ADD_ONS_CALCULATION_SCENARIO } from "./itsa-calculation-add-ons.js";
-import { calculationMetadata, selfEmploymentIncomeSource, startYearOf } from "./itsa-calculation-shape.js";
+import { calculationMetadata, selfEmploymentIncomeSource, startYearOf, taxYearPeriod } from "./itsa-calculation-shape.js";
+
+// HMRC's list says how a calculation ended from 2023-24, and which days it covers from 2025-26.
+const FIRST_YEAR_WITH_CALCULATION_OUTCOME = 2023;
+const FIRST_YEAR_WITH_CALCULATION_PERIOD = 2025;
 
 const triggerErrorScenarios = {
   NO_INCOME_SUBMISSIONS_EXIST: {
@@ -204,6 +208,59 @@ export function getCalculationForScenario(scenario, nino, taxYear, calculationId
   if (builder) return { calculation: builder(nino, taxYear, calculationId, calculationType) };
 
   return NOT_FOUND_RESPONSE;
+}
+
+/** The calculations HMRC's published example lists for a year: one that the person declared, and one made in the year. */
+function exampleCalculations(taxYear) {
+  const startYear = startYearOf(taxYear);
+  const { from, to } = taxYearPeriod(taxYear);
+  const declared = {
+    calculationId: "c432a56d-e811-474c-a26a-76fc3bcaefe5",
+    calculationTimestamp: `${startYear + 1}-07-12T07:51:43.112Z`,
+    calculationType: "final-declaration",
+  };
+  const inYear = {
+    calculationId: "f2fb30e5-4ab6-4a29-b3c1-c7264259ff1c",
+    calculationTimestamp: `${startYear + 1}-06-22T08:53:44.122Z`,
+    calculationType: "in-year",
+  };
+  if (startYear < FIRST_YEAR_WITH_CALCULATION_OUTCOME) {
+    const common = { requestedBy: "customer", taxYear, totalIncomeTaxAndNicsDue: 1900 };
+    return [
+      {
+        ...declared,
+        ...common,
+        intentToSubmitFinalDeclaration: true,
+        finalDeclaration: true,
+        finalDeclarationTimestamp: `${startYear + 1}-07-13T07:51:43.112Z`,
+      },
+      { ...inYear, ...common, intentToSubmitFinalDeclaration: false, finalDeclaration: false },
+    ];
+  }
+  const period = startYear >= FIRST_YEAR_WITH_CALCULATION_PERIOD ? { fromDate: from, toDate: to } : {};
+  return [
+    { ...declared, calculationTrigger: "attended", calculationOutcome: "PROCESSED", liabilityAmount: 1900, ...period },
+    { ...inYear, calculationTrigger: "unattended", calculationOutcome: "REJECTED" },
+  ];
+}
+
+const INCORRECT_TEST_SCENARIO = {
+  status: 400,
+  body: { code: "RULE_INCORRECT_GOV_TEST_SCENARIO", message: "The supplied Gov-Test-Scenario is not valid" },
+};
+
+/**
+ * Get the list-calculations response for a Gov-Test-Scenario header. HMRC takes NOT_FOUND and DYNAMIC
+ * here and refuses the names that its retrieve endpoint takes.
+ * @param {string|undefined} scenario - Gov-Test-Scenario header value
+ * @param {string} taxYear
+ * @returns {{calculations: object[]}|{status: number, body: object}}
+ */
+export function getCalculationsForScenario(scenario, taxYear) {
+  const scenarioUpper = String(scenario ?? "").toUpperCase();
+  if (scenarioUpper === "NOT_FOUND") return NOT_FOUND_RESPONSE;
+  if (scenarioUpper === "" || scenarioUpper === "DYNAMIC") return { calculations: exampleCalculations(taxYear) };
+  return INCORRECT_TEST_SCENARIO;
 }
 
 const finalDeclarationErrorScenarios = {

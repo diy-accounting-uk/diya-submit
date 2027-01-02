@@ -125,7 +125,7 @@
           "holdMs": 1200,
           "headline": "See your VAT payments",
           "keyWord": "payments",
-          "instruction": "Read what this page does: it shows the VAT payments HMRC has received."
+          "instruction": "Start on the Activities page. VAT Payments (HMRC) shows the VAT payments HMRC has received."
         },
         {
           "action": "caption",
@@ -221,9 +221,9 @@
           "until": "#paymentsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "HMRC answers with whatever payments it has on file.",
-          "headline": "HMRC sends the answer",
-          "keyWord": "answer"
+          "caption": "HMRC's test service answers with example payments, from 2018.",
+          "headline": "Example payments",
+          "keyWord": "Example"
         },
         {
           "action": "scroll",
@@ -236,11 +236,11 @@
         {
           "action": "point",
           "target": "#paymentsTable",
-          "caption": "Any payment against the account shows here, with its date.",
+          "caption": "Each payment shows here, with the date HMRC received it, or Pending.",
           "headline": "Read each payment",
           "keyWord": "payment",
           "dwellMs": 600,
-          "instruction": "Read each payment and its date in the payments table."
+          "instruction": "Read each payment in the payments table, with the date HMRC received it, or Pending."
         },
         {
           "action": "hold",

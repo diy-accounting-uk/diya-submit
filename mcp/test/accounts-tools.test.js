@@ -241,7 +241,7 @@ describe("derive_company_tax_return", () => {
     expect(answer.packageVersion).toMatch(/^\d+\.\d+\.\d+/);
     expect(answer.period).toEqual({ periodStart: "2025-04-01", periodEnd: "2026-03-31" });
     expect(answer.figures.depreciation).toBe(1200);
-    expect(answer.figures.workingSheet.tradingProfit).toBe(7969);
+    expect(answer.figures.workingSheet.tradingProfit).toBe(7609);
     expect(answer.figures.profitAndLoss.current).toBeDefined();
     expect(answer.workbookDifferences).toEqual([]);
   });
@@ -432,7 +432,12 @@ describe("a company's filed accounts and its next DIYA-GL book from Companies Ho
       withCapital: false,
       period: { start: "2025-07-01", end: "2026-06-30" },
     });
-    expect(Array.isArray(answer.differences)).toBe(true);
+    expect(answer.differences).toContainEqual({
+      code: "no-members",
+      values: { reason: "not-looked-up", hasPackage: true },
+      text: "The shareholders were not looked up, so the book lists no members. Add them to the register of members in the spreadsheet package.",
+    });
+    for (const { code, text } of answer.differences) expect(text, code).toMatch(/\.$/);
     const filed = FILED_EXPECTED[MICRO_DOCUMENT].balanceSheet;
     const opening = answer.openingBalances;
     expect(opening.tradeCreditors).toBe(filed.creditorsWithinOneYear);
@@ -442,6 +447,19 @@ describe("a company's filed accounts and its next DIYA-GL book from Companies Ho
     expect(carried.toml).toContain("PRYS");
     expect(JSON.stringify(session.book)).not.toMatch(/1971|Welsh/);
     expect(carried.toml).not.toMatch(/1971|Welsh/);
+  });
+
+  it("for a later year end, says in words which accounts the opening balances are from", async () => {
+    const routes = companiesHouseRoutes({ sets: [NEWEST_SET] });
+    vi.stubGlobal("fetch", routes.fetch);
+
+    const answer = await newBookFromCompaniesHouse(signedInSession(), { companyNumber: "99000001", periodEnd: "2027-06-30" });
+
+    expect(answer.differences).toContainEqual({
+      code: "periods-between",
+      values: { end: "2027-06-30", nextEnd: "2026-06-30", from: "2025-07-01", to: "2026-06-30", accountsEnd: "2025-06-30" },
+      text: "The book ends 30 June 2027, after the register's next period end 30 June 2026. The opening balances are those of the accounts to 30 June 2025, the last on the register, so what the company did from 1 July 2025 to 30 June 2026 is not in them. Correct them from the accounts of that time.",
+    });
   });
 
   it("with a codesEntryId, writes in the statement of capital and the shareholders by name only", async () => {
@@ -485,7 +503,7 @@ describe("a company's filed accounts and its next DIYA-GL book from Companies Ho
     const answer = await newBookFromCompaniesHouse(session, { companyNumber: "99000001" });
 
     expect(answer.fromFiledAccounts).toBe(false);
-    expect(answer.filedAccountsNotRead).toMatch(/prior-year/);
+    expect(answer.filedAccountsNotRead).toBe("This file has no prior-year balance sheet; both years are needed unless the company is new.");
     expect(session.book.documentInfo.periodCoveredEnd).toContain("2026-06-30");
     expect(answer.bookLink.startsWith("https://ci.diya-gl.co.uk/ltd.html#book=")).toBe(true);
   });

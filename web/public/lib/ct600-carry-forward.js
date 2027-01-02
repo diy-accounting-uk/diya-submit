@@ -14,6 +14,7 @@ import {
   ACCOUNTS_REGIMES,
   BALANCE_SHEET_FIELDS,
   MICRO_BALANCE_SHEET_FIELDS,
+  PRIOR_EMPLOYEES_FIELD,
   PROFIT_AND_LOSS_FIELDS,
   balanceSheetId,
   microId,
@@ -70,14 +71,19 @@ function entriesOf(idOf, fields, figures) {
 /**
  * The accounts' prior-year column from last year's accounts: the regime they were, their balance
  * sheet and, for small company accounts, their profit and loss account, all as this form's last year.
- * @param {{regime: "micro"|"small", balanceSheet: object, profitAndLoss?: object|null}} accounts - one year of accounts
+ * @param {{regime: "micro"|"small", balanceSheet: object, profitAndLoss?: object|null, averageEmployees?: number|null}} accounts - one year of accounts
  */
-export function priorYearEntries({ regime, balanceSheet, profitAndLoss }) {
+export function priorYearEntries({ regime, balanceSheet, profitAndLoss, averageEmployees }) {
+  const employees = Number.isFinite(averageEmployees) ? [[PRIOR_EMPLOYEES_FIELD, String(averageEmployees)]] : [];
   const micro = regime === "micro";
   const regimeId = ACCOUNTS_REGIMES.find((choice) => choice.value === (micro ? "micro" : "small")).id;
   if (micro) {
     const lines = MICRO_BALANCE_SHEET_FIELDS.map(({ id: field }) => field);
-    return [[regimeId, true], ...entriesOf(microId, MICRO_BALANCE_SHEET_FIELDS, foldBalanceSheetHeadings(balanceSheet, lines))];
+    return [
+      [regimeId, true],
+      ...entriesOf(microId, MICRO_BALANCE_SHEET_FIELDS, foldBalanceSheetHeadings(balanceSheet, lines)),
+      ...employees,
+    ];
   }
   const lines = BALANCE_SHEET_FIELDS.map(({ id: field }) => field);
   return [
@@ -85,17 +91,28 @@ export function priorYearEntries({ regime, balanceSheet, profitAndLoss }) {
     ["includeComparatives", true],
     ...entriesOf(balanceSheetId, BALANCE_SHEET_FIELDS, foldBalanceSheetHeadings(balanceSheet, lines)),
     ...entriesOf(profitAndLossId, PROFIT_AND_LOSS_FIELDS, profitAndLoss),
+    ...employees,
   ];
 }
 
 /** One year of accounts from the accounts filed with a return, as the diya-gl reader mapped them: their current year. */
 export function lastYearOfFiledAccounts(mapped) {
-  return { regime: mapped.regime, balanceSheet: mapped.balanceSheet.currentYear, profitAndLoss: mapped.profitAndLoss?.currentYear ?? null };
+  return {
+    regime: mapped.regime,
+    balanceSheet: mapped.balanceSheet.currentYear,
+    profitAndLoss: mapped.profitAndLoss?.currentYear ?? null,
+    averageEmployees: mapped.averageEmployees,
+  };
 }
 
 /** One year of accounts from the register, as the last-accounts route maps them. */
 export function lastYearOfRegisterAccounts(accounts) {
-  return { regime: accounts.regime, balanceSheet: accounts.balanceSheet, profitAndLoss: accounts.profitAndLoss?.figures ?? null };
+  return {
+    regime: accounts.regime,
+    balanceSheet: accounts.balanceSheet,
+    profitAndLoss: accounts.profitAndLoss?.figures ?? null,
+    averageEmployees: accounts.averageEmployees,
+  };
 }
 
 /**

@@ -83,7 +83,8 @@ class HmrcItsaReliefsStackTest {
                 data.hmrcItsaChildBenefitChargeGetAsyncRequestsTableName,
                 data.hmrcItsaChildBenefitChargePutAsyncRequestsTableName,
                 data.hmrcItsaChildBenefitChargeDeleteAsyncRequestsTableName,
-                data.hmrcItsaIncomeSummaryGetAsyncRequestsTableName);
+                data.hmrcItsaIncomeSummaryGetAsyncRequestsTableName,
+                data.hmrcItsaCalculationsGetAsyncRequestsTableName);
         var routes = SHARED_NAMES.hmrcItsaReliefs.routes();
         for (int i = 0; i < routes.size(); i++) {
             var tableEnv = ResourceNameUtils.convertCamelCaseToDashSeparated(routes.get(i).handlerFile)

@@ -56,6 +56,16 @@ test.describe("Pass Redeemer widget on an activity page", () => {
     await page.route("**/widgets/pass-redeemer.js", (route) =>
       route.fulfill({ status: 200, contentType: "application/javascript", body: passRedeemerJsContent }),
     );
+    await page.route("**/lib/bundles-href.js", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/javascript",
+        body: fs.readFileSync("web/public/lib/bundles-href.js", "utf-8"),
+      }),
+    );
+    await page.route("**/companies-house/fileCompanyTaxReturn.html*", (route) =>
+      route.fulfill({ status: 200, contentType: "text/html", body: activityPageHtml }),
+    );
     await page.route("**/pass.html*", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<h1>Pass page</h1>" }));
     return posts;
   }
@@ -80,6 +90,17 @@ test.describe("Pass Redeemer widget on an activity page", () => {
       await expect(page).toHaveURL("http://localhost:3000/pass.html?pass=word-word-word-word&next=" + encodeURIComponent("/activity.html"));
       expect(posts).toEqual([]);
       expect(await page.evaluate(() => window.__storageWrites)).toEqual([]);
+    });
+
+    test(`${who}: next keeps the answer that the return goes to HMRC alone, and nothing else of the query`, async ({ page }) => {
+      await setup(page, { signedIn });
+      const form = "/companies-house/fileCompanyTaxReturn.html";
+      await page.goto(`http://localhost:3000${form}?companyNumber=00000007&sendTo=hmrc&pass=word-word-word-word`, {
+        waitUntil: "domcontentloaded",
+      });
+      await expect(page).toHaveURL(
+        "http://localhost:3000/pass.html?pass=word-word-word-word&next=" + encodeURIComponent(`${form}?sendTo=hmrc`),
+      );
     });
 
     test(`${who}: no pass parameter does nothing`, async ({ page }) => {

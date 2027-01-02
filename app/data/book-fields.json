@@ -1,0 +1,631 @@
+{
+  "filings": [
+    "vat-return",
+    "micro-entity-accounts",
+    "small-company-accounts",
+    "company-tax-return",
+    "itsa-quarterly-update",
+    "itsa-annual-submission",
+    "itsa-adjustments",
+    "itsa-cis-deductions",
+    "uk-property",
+    "foreign-property"
+  ],
+  "absent": {
+    "ask": "The person gives it: the form leaves its box empty, or says what the book needs.",
+    "leave-out": "The filing goes without it, by the filing's own rule.",
+    "nil": "It counts as none."
+  },
+  "fields": [
+    {
+      "field": "documentInfo",
+      "firstFormat": "diya-gl/2",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "itsa-cis-deductions",
+        "uk-property",
+        "foreign-property"
+      ],
+      "required": true
+    },
+    {
+      "field": "documentInfo.periodCoveredStart",
+      "firstFormat": "diya-gl/2",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "itsa-cis-deductions",
+        "uk-property",
+        "foreign-property"
+      ],
+      "required": true
+    },
+    {
+      "field": "documentInfo.periodCoveredEnd",
+      "firstFormat": "diya-gl/2",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "itsa-cis-deductions",
+        "uk-property",
+        "foreign-property"
+      ],
+      "required": true
+    },
+    {
+      "field": "documentInfo.diya-gl:engineVersion",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "documentInfo.diya-gl:formatVersion",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "documentInfo.diya-gl:reconciledCommit",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "documentInfo.diya-gl:taxDataHash",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "documentInfo.diya-gl:templateHash",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "entityInformation",
+      "firstFormat": "diya-gl/2",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "itsa-cis-deductions",
+        "uk-property",
+        "foreign-property"
+      ],
+      "required": true
+    },
+    {
+      "field": "entityInformation.organizationIdentifier",
+      "firstFormat": "diya-gl/2",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "itsa-cis-deductions",
+        "uk-property",
+        "foreign-property"
+      ],
+      "required": true
+    },
+    {
+      "field": "entityInformation.organizationDescription",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts", "company-tax-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "entityInformation.diya-gl:companyNumber",
+      "firstFormat": "diya-gl/2",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "entityInformation.diya-gl:product",
+      "firstFormat": "diya-gl/2",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "uk-property",
+        "foreign-property"
+      ],
+      "required": true
+    },
+    {
+      "field": "entityInformation.diya-gl:vatNumber",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "entityInformation.diya-gl:vatRegistered",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return", "uk-property"],
+      "absent": {
+        "vat-return": "ask",
+        "uk-property": "nil"
+      }
+    },
+    {
+      "field": "accounts",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-adjustments", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "accounts.sales",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-adjustments", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "accounts.purchases",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-adjustments", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "accounts.sales.*.diya-gl:ukPropertyField",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.sales.*.diya-gl:foreignPropertyField",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.purchases.*.diya-gl:ukPropertyField",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.purchases.*.diya-gl:foreignPropertyField",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.bank.*.diya-gl:ukPropertyField",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.bank.*.diya-gl:foreignPropertyField",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.capital.*.diya-gl:ukPropertyField",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.capital.*.diya-gl:foreignPropertyField",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.assets.*.diya-gl:ukPropertyField",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.assets.*.diya-gl:foreignPropertyField",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.liabilities.*.diya-gl:ukPropertyField",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "accounts.liabilities.*.diya-gl:foreignPropertyField",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "directors",
+      "firstFormat": "diya-gl/2",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "directors[].name",
+      "firstFormat": "diya-gl/2",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "required": true
+    },
+    {
+      "field": "employees",
+      "firstFormat": "diya-gl/2",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "employees[].name",
+      "firstFormat": "diya-gl/2",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "required": true
+    },
+    {
+      "field": "diya-gl:priorYear",
+      "firstFormat": "diya-gl/4",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "diya-gl:priorYear.source",
+      "firstFormat": "diya-gl/4",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "required": true
+    },
+    {
+      "field": "diya-gl:priorYear.averageEmployees",
+      "firstFormat": "diya-gl/4",
+      "filings": ["micro-entity-accounts", "small-company-accounts", "company-tax-return"],
+      "absent": "ask"
+    },
+    {
+      "field": "diya-gl:priorYear.profitAndLoss",
+      "firstFormat": "diya-gl/4",
+      "filings": ["small-company-accounts"],
+      "absent": "ask"
+    },
+    {
+      "field": "charges",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "charges[].description",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "charges[].holder",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "dividends",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "dividends[].declaredDate",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "dividends[].boardMeetingDate",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "required": true
+    },
+    {
+      "field": "dividends[].amount",
+      "firstFormat": "diya-gl/2",
+      "filings": ["small-company-accounts"],
+      "required": true
+    },
+    {
+      "field": "tax",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return", "itsa-quarterly-update", "itsa-adjustments"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "tax.vat",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "tax.vat.flatRateScheme",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "tax.vat.flatRatePercentage",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "tax.selfEmployment",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-quarterly-update", "itsa-adjustments"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "tax.selfEmployment.consolidatedExpenses",
+      "firstFormat": "diya-gl/4",
+      "filings": ["itsa-quarterly-update", "itsa-adjustments"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "diya-gl:properties",
+      "firstFormat": "diya-gl/4",
+      "filings": ["uk-property", "foreign-property"],
+      "absent": {
+        "uk-property": "leave-out",
+        "foreign-property": "ask"
+      }
+    },
+    {
+      "field": "diya-gl:properties[].propertyRef",
+      "firstFormat": "diya-gl/4",
+      "filings": ["uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "diya-gl:properties[].name",
+      "firstFormat": "diya-gl/4",
+      "filings": ["uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "diya-gl:properties[].location",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "required": true
+    },
+    {
+      "field": "diya-gl:sample",
+      "firstFormat": "diya-gl/4",
+      "filings": [
+        "vat-return",
+        "micro-entity-accounts",
+        "small-company-accounts",
+        "company-tax-return",
+        "itsa-quarterly-update",
+        "itsa-annual-submission",
+        "itsa-adjustments",
+        "itsa-cis-deductions",
+        "uk-property",
+        "foreign-property"
+      ],
+      "absent": "leave-out"
+    },
+    {
+      "field": "fixedAssets",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "openingBalances",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "openingBalances.bankAccounts",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "partners",
+      "firstFormat": "diya-gl/4",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "partners[].partnerID",
+      "firstFormat": "diya-gl/4",
+      "filings": [],
+      "required": true
+    },
+    {
+      "field": "lines[].accountMainID",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-quarterly-update", "itsa-adjustments", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "lines[].amount",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return", "itsa-adjustments", "itsa-cis-deductions", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "lines[].postingDate",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-quarterly-update", "itsa-cis-deductions", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "lines[].sourceJournalID",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-quarterly-update", "itsa-cis-deductions", "uk-property", "foreign-property"],
+      "required": true
+    },
+    {
+      "field": "lines[].entryNumber",
+      "firstFormat": "diya-gl/2",
+      "filings": ["vat-return", "uk-property", "foreign-property"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].debitCreditCode",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-adjustments", "foreign-property"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].documentReference",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-adjustments", "itsa-cis-deductions", "uk-property", "foreign-property"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].detailComment",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-cis-deductions"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].documentType",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-cis-deductions"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].postingStatus",
+      "firstFormat": "diya-gl/2",
+      "filings": ["uk-property", "foreign-property"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].taxRate",
+      "firstFormat": "diya-gl/2",
+      "filings": ["foreign-property"],
+      "absent": "nil"
+    },
+    {
+      "field": "lines[].diya-gl:bankCode",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-cis-deductions"],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:cisDeduction",
+      "firstFormat": "diya-gl/2",
+      "filings": ["itsa-cis-deductions"],
+      "absent": "nil"
+    },
+    {
+      "field": "lines[].diya-gl:propertyRef",
+      "firstFormat": "diya-gl/4",
+      "filings": ["foreign-property"],
+      "absent": "ask"
+    },
+    {
+      "field": "lines[].amountCurrency",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].documentDate",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].lineItemComment",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].measurableQuantity",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].measurableUnitOfMeasure",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:assetID",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:bankAccountID",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:employeeID",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:grossPay",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:incomeTax",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:employeeNI",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:employerNI",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    },
+    {
+      "field": "lines[].diya-gl:netPay",
+      "firstFormat": "diya-gl/2",
+      "filings": [],
+      "absent": "leave-out"
+    }
+  ]
+}

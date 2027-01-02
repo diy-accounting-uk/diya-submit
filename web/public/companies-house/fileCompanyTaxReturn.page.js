@@ -51,6 +51,7 @@ import {
   ACCOUNTS_REGIMES,
   ACCOUNTS_REGIME_QUESTION,
   ACCOUNTS_TEXT_FIELDS,
+  PRIOR_EMPLOYEES_FIELD,
   BALANCE_SHEET_FIELDS,
   FIXED_ASSET_CLASSES,
   FIXED_ASSET_FIELDS,
@@ -594,6 +595,7 @@ function accountsTextGroup(field) {
     );
   }
   const group = textGroup(field);
+  if (id === PRIOR_EMPLOYEES_FIELD) group.id = `${id}Group`;
   if (id === "directorsAdvanceTerms") {
     group
       .querySelector(`#${id}-hint`)
@@ -605,11 +607,6 @@ function accountsTextGroup(field) {
         create("a", { href: SECTION_413_URL, target: "_blank", rel: "noopener" }, siteText("ch.ct.advance-terms-link", "Section 413")),
         siteText("ch.ct.advance-terms-needs", " needs all three."),
       );
-  }
-  if (id === "averageEmployees") {
-    const input = group.querySelector("input");
-    input.setAttribute("value", "0");
-    input.value = "0";
   }
   return group;
 }
@@ -1302,6 +1299,7 @@ function toggleSections() {
   applyFirstAccountsRule();
   const oneYear = !element("includeComparatives").checked;
   for (const table of element("formSections").querySelectorAll(".ledger--years")) table.classList.toggle("ledger--one-year", oneYear);
+  element(`${PRIOR_EMPLOYEES_FIELD}Group`).hidden = oneYear;
   element("fixedAssetNoteFields").style.display = element("includeFixedAssetNote").checked ? "block" : "none";
 }
 
@@ -1758,7 +1756,9 @@ function orderOfTarget(target) {
 // One problem per target: the form's own checks first, then the model's, in the order the form shows them.
 function evaluate(values) {
   const merged = new Map();
-  const ownProblems = formProblems(values);
+  // Accounts that are filed already are locked as they went, and ones filed before the form had this box gave no number.
+  const isLocked = ({ target }) => target === PRIOR_EMPLOYEES_FIELD && element(target).disabled;
+  const ownProblems = formProblems(values).filter((problem) => !isLocked(problem));
   const fromModel = modelProblems(values).filter((problem) => !isCoveredByLoanRowField(problem, ownProblems));
   for (const problem of [...ownProblems, ...fromModel]) {
     if (!merged.has(problem.target)) merged.set(problem.target, problem);
@@ -2408,10 +2408,17 @@ function companyToKeep() {
   return company && !agentClient && !sending.amendment && !sending.sentAlone && !readSavedJoint() ? company.companyNumber : null;
 }
 
+// The box for the employees once started at 0, and the browser can hold answers from then, where nobody typed the 0. They
+// have no box for the previous year's employees, which came after it.
+function withoutStarting0(values) {
+  const isFromThen = !(PRIOR_EMPLOYEES_FIELD in values);
+  return isFromThen && values.averageEmployees === "0" ? { ...values, averageEmployees: "" } : values;
+}
+
 // Puts back answers this browser kept, but for the statements and the declaration, which go with one return.
 async function putAnswersBack(values, workbook) {
   const { askForStatementsAgain } = await bundleTrip;
-  fillValues({ ...values, ...Object.fromEntries(STATEMENT_IDS.map((id) => [id, false])) });
+  fillValues({ ...withoutStarting0(values), ...Object.fromEntries(STATEMENT_IDS.map((id) => [id, false])) });
   setDefaults();
   refresh();
   askForStatementsAgain(element("returnForm"));

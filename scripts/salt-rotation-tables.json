@@ -173,6 +173,10 @@
       "sortKey": "requestId"
     },
     {
+      "table": "hmrc-itsa-calculations-get-async-requests",
+      "sortKey": "requestId"
+    },
+    {
       "table": "hmrc-itsa-final-declaration-post-async-requests",
       "sortKey": "requestId"
     },

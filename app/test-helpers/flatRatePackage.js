@@ -19,9 +19,10 @@ export const FLAT_RATE_PRODUCTS = {
   se: { book: "brickwork-pro-se-vat", vatWorkbook: "Vat.xlsx", rateCell: "H4" },
 };
 
-// The quarter to 30 June 2025 of the fixture books: sales of 33,660 with VAT, at 12.5%.
-export const FLAT_RATE_BOXES = { box1: 4207.5, box3: 4207.5, box4: 0, box5: 4207.5, box6: 33660.4, box7: 0 };
-const VAT_TAB = { G9: 4207.5, G11: 0, G13: 4207.5, G15: 0, G17: 4207.5, G21: 33660.4, G23: 0, B19: "FLAT RATE SCHEME APPLIED" };
+// The quarter to 30 June 2025 of the fixture books: sales of 33,360, at 12.5% on all but the 1,500 that is a
+// reverse charge sale.
+export const FLAT_RATE_BOXES = { box1: 3982.5, box3: 3982.5, box4: 0, box5: 3982.5, box6: 33360.4, box7: 0 };
+const VAT_TAB = { G9: 3982.5, G11: 0, G13: 3982.5, G15: 0, G17: 3982.5, G21: 33360.4, G23: 0, B19: "FLAT RATE SCHEME APPLIED" };
 
 async function rewrite(zip, fileName, writes) {
   const entry = Object.keys(zip.files).find((name) => name.endsWith(`/${fileName}`));

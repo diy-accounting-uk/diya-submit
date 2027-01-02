@@ -336,6 +336,11 @@
           "value": "2"
         },
         {
+          "action": "fill",
+          "target": "#averageEmployeesPriorYear",
+          "value": "2"
+        },
+        {
           "action": "type",
           "target": "#directorName",
           "text": "Sam Patel",

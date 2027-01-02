@@ -13,21 +13,28 @@
 
 -- How much money arrived each day, by product, from Stripe and PayPal?
 --
--- Stripe: reads the charges table directly rather than balance transactions: charges carry
--- bundle_id (the product), balance transactions do not. Amounts are minor units; divide by 100
--- once, here, rather than in every caller. Stripe test-mode traffic lives under separate
--- test-mode API keys and never reaches this table, so no actor-style filter applies.
+-- A refund belongs to the day it is made, as a negative amount under the product of the receipt that it
+-- gives back. The day of the receipt keeps the whole receipt, and charges counts receipts only.
+--
+-- Stripe: a receipt comes from the charges table, because a charge carries bundle_id (the product) and
+-- a balance transaction does not. A refund comes from its balance transaction, which has its own day and
+-- amount, and a refund that fails gives the amount back. A dispute follows the same rule: its money goes on
+-- the day of its adjustment, with Stripe's fee in net_revenue_gbp, and a won one returns it on the day of
+-- the second adjustment. The amount_refunded of a charge is not read: it
+-- is the same money, as it stood when the charge was. charge_id names the charge of a refund or a dispute;
+-- one whose row has none counts under 'unknown'. Amounts are minor units; divide by 100 once, here, rather
+-- than in every caller. Stripe test-mode traffic lives under separate test-mode API keys and never
+-- reaches these tables, so no actor-style filter applies.
 --
 -- PayPal: settled receipts, labelled donation-paypal (a donation payment) or
 -- paypal-other-receipt (any other incoming payment), and refunds as negative rows. amount is
 -- already pounds, gross of PayPal's fee: for a receipt in another currency it is the pound
 -- figure PayPal's conversion credited (the pull job leaves out a receipt it cannot match to a
--- conversion). A refund row names its receipt in refund_of and takes that receipt's product, so
--- a refund on a later day lowers the same product's revenue; charges counts receipts only.
+-- conversion). A refund row names its receipt in refund_of and takes that receipt's product.
 -- The table is empty in an environment with no PayPal credentials.
 --
 -- net_revenue_gbp is revenue_gbp after payment fees. Stripe's fee comes from the charge's balance
--- transaction (joined on source_id), taken in full because Stripe does not return the fee on a
+-- transaction (joined on source_id) and stays whole, because Stripe does not return the fee on a
 -- refund; a charge whose balance transaction has not landed yet carries no fee until it does.
 -- PayPal's fee comes from the receipt row; a refund row carries no fee.
 CREATE OR REPLACE VIEW v_revenue_daily AS
@@ -36,15 +43,25 @@ WITH stripe_fees AS (
   FROM   stripe_balance_transactions
   WHERE  type IN ('charge', 'payment')
   GROUP  BY source_id
+),
+stripe_movements AS (
+  SELECT c.created, c.bundle_id, 1 AS charges, c.amount AS gross_minor, c.amount - coalesce(f.fee_minor, 0) AS net_minor
+  FROM   stripe_charges c
+  LEFT   JOIN stripe_fees f ON f.source_id = c.id
+  WHERE  c.paid = true
+  UNION ALL
+  SELECT t.created, c.bundle_id, 0, t.amount, t.net
+  FROM   stripe_balance_transactions t
+  LEFT   JOIN stripe_charges c ON c.id = t.charge_id
+  WHERE  t.type IN ('refund', 'payment_refund', 'refund_failure')
+     OR  (t.type = 'adjustment' AND regexp_like(t.source_id, '^d[pu]_'))
 )
-SELECT date(from_unixtime(c.created)) AS day,
-       coalesce(c.bundle_id, 'unknown') AS product,
-       count(*) AS charges,
-       sum(c.amount - c.amount_refunded) / 100.0 AS revenue_gbp,
-       sum(c.amount - c.amount_refunded - coalesce(f.fee_minor, 0)) / 100.0 AS net_revenue_gbp
-FROM   stripe_charges c
-LEFT   JOIN stripe_fees f ON f.source_id = c.id
-WHERE  c.paid = true
+SELECT date(from_unixtime(created)) AS day,
+       coalesce(bundle_id, 'unknown') AS product,
+       sum(charges) AS charges,
+       sum(gross_minor) / 100.0 AS revenue_gbp,
+       sum(net_minor) / 100.0 AS net_revenue_gbp
+FROM   stripe_movements
 GROUP  BY 1, 2
 UNION ALL
 SELECT date(date_parse(p.date, '%Y-%m-%d')) AS day,

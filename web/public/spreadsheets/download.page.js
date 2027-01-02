@@ -288,6 +288,17 @@ window.siteText =
     }).observe(lookup, { childList: true, subtree: true });
   }
 
+  // Generate hides its button while it builds, so the focus goes to the line above it that says what the page does.
+  function keepFocusWhileGenerating() {
+    const button = document.getElementById("company-generate-btn");
+    const prompt = document.getElementById("company-generate-prompt");
+    button.addEventListener("click", () => {
+      if (!button.classList.contains("hidden")) return;
+      prompt.tabIndex = -1;
+      prompt.focus({ preventScroll: true });
+    });
+  }
+
   // Each package Generate builds is recorded on the list by its company number and year end.
   function recordGeneratedPackages() {
     const build = window.generatePackageFromRegister;
@@ -313,6 +324,7 @@ window.siteText =
     styleAddedButtons();
     recordGeneratedPackages();
     generatePackage = window.initGeneratePackage();
+    keepFocusWhileGenerating();
     window.initCompanyLookup(
       () => selectedProduct()?.periods || [],
       (packageIndex) => {

@@ -5,7 +5,9 @@ import { describe, test, expect, vi } from "vitest";
 import fs from "node:fs";
 import JSZip from "jszip";
 
-import { flatRateRefusal, flatRateWorkbookOf } from "@app/services/vatFlatRate.js";
+import { readBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
+import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
+import { flatRateRefusal, flatRateWorkbookIn, flatRateWorkbookOf } from "@app/services/vatFlatRate.js";
 import { asAnyPackage } from "@app/test-helpers/workbookPackages.js";
 import { FLAT_RATE_PRODUCTS, packageWithFlatRate, workbookOf } from "@app/test-helpers/flatRatePackage.js";
 
@@ -50,6 +52,18 @@ describe.each(Object.entries(FLAT_RATE_PRODUCTS))("the VAT Flat Rate Scheme in a
     expect(await flatRateWorkbookOf(flat)).toMatchObject({ workbook: vatWorkbook });
     expect(await flatRateWorkbookOf(await workbookOf(await packageWithFlatRate(product), vatWorkbook))).toBeNull();
   });
+});
+
+test.each([
+  ["Sales.xlsx", undefined],
+  ["Sales(1).xlsx", "Vatreturns.xlsx"],
+])("of two sales workbooks, the one that the person picked says whether the scheme applies: %s", async (pick, workbook) => {
+  const zip = await JSZip.loadAsync(await packageWithFlatRate("ltd"));
+  const sales = Object.keys(zip.files).find((name) => name.endsWith("/Sales.xlsx"));
+  zip.file(sales.replace("Sales.xlsx", "Sales(1).xlsx"), await workbookOf(await packageWithFlatRate("ltd", { rate: 12.5 }), "Sales.xlsx"));
+  const bytes = await zip.generateAsync({ type: "nodebuffer" });
+  const { workbookSet } = await readBookSource(bytes, "company.zip", { products: PRODUCTS, use: [pick] });
+  expect((await flatRateWorkbookIn(workbookSet))?.workbook).toBe(workbook);
 });
 
 test.each([

@@ -118,7 +118,8 @@
             </li>
             <li>
               Your records, one of two ways. Attach them to the chat to file: a DIYA-GL book, a package zip or a spreadsheet workbook. The
-              connector works them out and saves nothing. Or keep them in your account with
+              connector works them out and saves nothing. When a package zip has the same workbook twice, the assistant shows you the day
+              each copy was saved, its entries and their total, and asks which one is right. Or keep them in your account with
               <a href="bundles.html">Resident Pro</a>: a DIYA-GL book (one business's sales, purchases and bank lines) you save in
               <a href="/accounting/">Accounting</a>, signed in with the same account. The tools that keep or change a book need Resident
               Pro.
@@ -459,12 +460,13 @@
               data-listed-activity="file-micro-entity-accounts"
               hidden
             >
-              and the micro-entity accounts to Companies House</span
-            >. It works out the figures a filing needs, shows them for confirmation, and only then sends the filing.<span
+              and the micro-entity or small company accounts to Companies House</span
+            ><span data-listed-activity="file-confirmation-statement" hidden>, and a company's confirmation statement</span>. It works out
+            the figures a filing needs, shows them for confirmation, and only then sends the filing.<span
               data-listed-activity="self-employed"
               hidden
             >
-              It also works out the Self Employment quarterly update and annual submission figures for Income Tax (MTD).</span
+              It also works out and files the Self Employment quarterly update and annual submission for Income Tax (MTD).</span
             >
           </p>
           <h3>Run it from npm</h3>
@@ -479,7 +481,7 @@
           </p>
           <pre><code id="mcpClientConfig">{
   "mcpServers": {
-    "diya-submit": {
+    "diya-submit-local": {
       "command": "npx",
       "args": ["-y", "@diy-accounting-uk/diya-submit"],
       "env": {
@@ -502,9 +504,9 @@
           <p>
             Ask the client to run <code>sign_in</code>. It opens the same sign-in page the web app uses, catches the answer on a local
             address, and keeps a refresh token in <code>~/.config/diya-submit/credentials.json</code> readable only by you. Run
-            <code>sign_out</code> to revoke it. HMRC's own grant stays a browser step, and a Companies House authentication code is passed
-            on the one call that files and is not stored. In the Docker image the credentials file lives inside the container, so mount a
-            volume at <code>/home/node/.config/diya-submit</code> to keep the sign-in between runs.
+            <code>sign_out</code> to revoke it. HMRC's own grant stays a browser step. You type a Companies House authentication code on a
+            page that the assistant links to, so it never appears in the chat. In the Docker image the credentials file lives inside the
+            container, so mount a volume at <code>/home/node/.config/diya-submit</code> to keep the sign-in between runs.
           </p>
           <h3>Tools</h3>
           <dl>
@@ -525,6 +527,20 @@
               </dt>
               <dd>Render the filing, file confirmed accounts with Companies House, and check the filing's outcome.</dd>
             </div>
+            <div data-listed-activity="file-small-company-accounts" hidden>
+              <dt>
+                <code>derive_small_company_accounts</code>, <code>render_small_company_accounts_sandbox</code>,
+                <code>submit_small_company_accounts_sandbox</code>
+              </dt>
+              <dd>Work out a small company's accounts, render the filing, and file confirmed accounts with Companies House.</dd>
+            </div>
+            <div data-listed-activity="file-confirmation-statement" hidden>
+              <dt>
+                <code>get_confirmation_statement_data_sandbox</code>, <code>render_confirmation_statement_sandbox</code>,
+                <code>submit_confirmation_statement_sandbox</code>
+              </dt>
+              <dd>Read what Companies House holds for a company, render its confirmation statement, and file it once you confirm it.</dd>
+            </div>
             <div data-listed-activity="file-revised-accounts" hidden>
               <dt><code>revision</code> on the accounts tools</dt>
               <dd>
@@ -541,12 +557,14 @@
             </div>
             <div data-listed-activity="self-employed" hidden>
               <dt><code>derive_itsa_quarterly_update</code>, <code>derive_itsa_annual_submission</code></dt>
-              <dd>The Self Employment figures for one quarter and for the year, from a self-employed book.</dd>
+              <dd>The Self Employment figures for one quarter and for the year, from the DIYA-GL book of a sole trader.</dd>
+              <dt><code>submit_itsa_quarterly_update</code>, <code>submit_itsa_annual_submission</code></dt>
+              <dd>Send HMRC the quarterly update or the annual submission from those figures, once you confirm them.</dd>
             </div>
           </dl>
           <p>
-            A submit tool takes the figures the derive tool returned, never a book, so you see and approve the figures before anything
-            reaches HMRC or Companies House.
+            The assistant shows you the figures, and you confirm them before it sends anything to HMRC or Companies House. The VAT return
+            takes its boxes from the open DIYA-GL book, because HMRC does not permit typed figures.
           </p>
         </div>
 

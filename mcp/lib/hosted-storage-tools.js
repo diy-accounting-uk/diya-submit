@@ -9,12 +9,9 @@
 
 import { z } from "zod";
 
-import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
-import { readBookSource } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
-
-import { flatRateWorkbookOf, withFlatRateScheme } from "../../app/services/vatFlatRate.js";
 import { readRecordTexts } from "./attached-records.js";
 import { attachedRecordsGiven, baseUrl, workbookAnswer } from "./book-tools.js";
+import { readGivenFile, refuseUseWithoutAPackage, USE_INPUT } from "./copy-to-read.js";
 import { publicBaseUrl } from "./handoff-tools.js";
 import { TOOLS } from "./server.js";
 
@@ -121,6 +118,7 @@ export const ATTACHED_RECORDS_INPUT = {
     .describe(
       "YYYY-MM-DD: the year end of a workbook in base64, as the person gave it. Leave it out at first; when the call is refused with a question about the year end, ask the person and call again with it",
     ),
+  ...USE_INPUT,
 };
 
 function refuseOverTheLimit(params) {
@@ -139,22 +137,18 @@ const IN_MEMORY_BOOK_FIELDS = ["book", "lines", "product", "cloud", "sourcePath"
 
 /**
  * The book and lines of records given in the call, read in memory.
- * @param {{bookToml?: string, linesJsonl?: string, base64?: string, fileName?: string, yearEnd?: string}} params
+ * @param {{bookToml?: string, linesJsonl?: string, base64?: string, fileName?: string, yearEnd?: string, use?: string[]}} params
  * @returns {Promise<{book: Object, lines: Object[], agreement?: Object, leftOut?: Object[]}>} agreement and leftOut are a workbook's
  */
 export async function readAttachedRecords(params) {
   refuseOverTheLimit(params);
   if (params.base64) {
     const bytes = new Uint8Array(Buffer.from(params.base64, "base64"));
-    const read = await readBookSource(bytes, params.fileName || "records.zip", { products: PRODUCTS, yearEnd: params.yearEnd });
-    const usesFlatRate = await flatRateWorkbookOf(bytes);
-    return {
-      book: usesFlatRate ? withFlatRateScheme(read.book) : read.book,
-      lines: read.lines,
-      agreement: read.agreement,
-      leftOut: read.leftOut,
-    };
+    const { yearEnd, use } = params;
+    const { book, lines, agreement, leftOut } = await readGivenFile(bytes, params.fileName || "records.zip", { yearEnd, use });
+    return { book, lines, agreement, leftOut };
   }
+  refuseUseWithoutAPackage(params.use);
   return readRecordTexts(params);
 }
 
@@ -167,9 +161,12 @@ export async function readAttachedRecords(params) {
  */
 export function withAttachedRecords(handler) {
   return async (session, params = {}) => {
-    const { bookToml, linesJsonl, base64, fileName, yearEnd, ...rest } = params;
-    if (!attachedRecordsGiven(params)) return handler(session, rest);
-    const { book, lines, agreement, leftOut } = await readAttachedRecords({ bookToml, linesJsonl, base64, fileName, yearEnd });
+    const { bookToml, linesJsonl, base64, fileName, yearEnd, use, ...rest } = params;
+    if (!attachedRecordsGiven(params)) {
+      refuseUseWithoutAPackage(use);
+      return handler(session, rest);
+    }
+    const { book, lines, agreement, leftOut } = await readAttachedRecords({ bookToml, linesJsonl, base64, fileName, yearEnd, use });
     const inMemory = { ...session, book, lines, cloud: null, sourcePath: fileName || undefined };
     try {
       const answer = await handler(inMemory, rest);

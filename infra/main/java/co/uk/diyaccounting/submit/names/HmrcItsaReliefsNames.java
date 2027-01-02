@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import software.amazon.awscdk.services.apigatewayv2.HttpMethod;
 
-/** The names of the Income Tax add-on Lambdas: pension reliefs, Gift Aid, state benefits, Child Benefit charge and the income summary. */
+/** The names of the Income Tax add-on Lambdas: pension reliefs, Gift Aid, state benefits, Child Benefit charge, the income summary and the list of calculations. */
 public class HmrcItsaReliefsNames {
 
     public static final String PENSION_RELIEFS_URL_PATH = "/api/v1/hmrc/itsa/pension-reliefs";
@@ -22,6 +22,8 @@ public class HmrcItsaReliefsNames {
     public static final String STATE_BENEFIT_AMOUNTS_URL_PATH = "/api/v1/hmrc/itsa/state-benefit-amounts";
     public static final String CHILD_BENEFIT_CHARGE_URL_PATH = "/api/v1/hmrc/itsa/child-benefit-charge";
     public static final String INCOME_SUMMARY_URL_PATH = "/api/v1/hmrc/itsa/income-summary";
+
+    public static final String CALCULATIONS_URL_PATH = "/api/v1/hmrc/itsa/calculations";
 
     public final AsyncRoute pensionReliefsGet;
     public final AsyncRoute pensionReliefsPut;
@@ -37,6 +39,7 @@ public class HmrcItsaReliefsNames {
     public final AsyncRoute childBenefitChargePut;
     public final AsyncRoute childBenefitChargeDelete;
     public final AsyncRoute incomeSummaryGet;
+    public final AsyncRoute calculationsGet;
 
     public HmrcItsaReliefsNames(SubmitSharedNames.SubmitSharedNamesProps props, SubmitSharedNames root) {
         var testOptions = List.of(
@@ -276,6 +279,19 @@ public class HmrcItsaReliefsNames {
                                         "self-employment, uk-property or foreign-property"),
                                 new ApiParameter("businessId", "query", true, "HMRC business id")),
                         testOptions)));
+
+        this.calculationsGet = new AsyncRoute(root, "hmrcItsaCalculationsGet", HttpMethod.GET, CALCULATIONS_URL_PATH);
+        root.publishedApiLambdas.add(new PublishedLambda(
+                HttpMethod.GET,
+                CALCULATIONS_URL_PATH,
+                "List the ITSA tax calculations of a tax year",
+                "Lists the self assessment tax calculations that HMRC holds for a tax year",
+                "listItsaCalculations",
+                withOptions(
+                        List.of(
+                                new ApiParameter("nino", "query", true, "National Insurance number"),
+                                new ApiParameter("taxYear", "query", true, "Tax year in the format YYYY-YY")),
+                        testOptions)));
     }
 
     public List<AsyncRoute> routes() {
@@ -293,7 +309,8 @@ public class HmrcItsaReliefsNames {
                 childBenefitChargeGet,
                 childBenefitChargePut,
                 childBenefitChargeDelete,
-                incomeSummaryGet);
+                incomeSummaryGet,
+                calculationsGet);
     }
 
     private static List<ApiParameter> withOptions(List<ApiParameter> parameters, List<ApiParameter> options) {

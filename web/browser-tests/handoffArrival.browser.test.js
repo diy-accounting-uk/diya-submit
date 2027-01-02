@@ -724,14 +724,14 @@ test.describe("the next step for a VAT return that arrived with its DIYA-GL book
     const note = page.locator("#vatPeriodNote");
     const words =
       "The link's figures were not those of the DIYA-GL book that came with it, so the boxes hold the book's: " +
-      "box 1 is £5,580.00 in the book and was £55.80 in the link; box 6 is £27,900 in the book and was £279 in the link.";
+      "box 1 is £7,080.00 in the book and was £55.80 in the link; box 6 is £27,900 in the book and was £279 in the link.";
     for (const again of [false, true]) {
       if (again) await page.goto(SITE + FORM, { waitUntil: "load" });
-      await expect(page.locator("#vatDueSales")).toHaveValue("5,580.00");
+      await expect(page.locator("#vatDueSales")).toHaveValue("7,080.00");
       await expect(page.locator("#totalValueSalesExVAT")).toHaveValue("27,900");
-      await expect(page.locator("#netVatDue")).toHaveValue("216.00");
+      await expect(page.locator("#netVatDue")).toHaveValue("1,716.00");
       await expect(note).toHaveText(words);
-      await expect(page.locator("#handoffArrival .handoff-arrival-summary")).toHaveText(`${SUMMARY} £216.00 to pay.`);
+      await expect(page.locator("#handoffArrival .handoff-arrival-summary")).toHaveText(`${SUMMARY} £1,716.00 to pay.`);
       await expect(page.locator(NEXT)).toHaveText(EXPECTED);
     }
   });
@@ -749,7 +749,7 @@ test.describe("the next step for a VAT return that arrived with its DIYA-GL book
     await page.goto("about:blank");
     await page.goto(SITE + FORM + fragmentOf({ ...rest, figures, product, bookId, bookDeflated }), { waitUntil: "load" });
     await expect(page.locator("#vatPeriodNote")).toContainText("The figures are the link's. They could not be worked out");
-    await expect(page.locator("#vatDueSales")).toHaveValue("5,580.00");
+    await expect(page.locator("#vatDueSales")).toHaveValue("7,080.00");
   });
 
   test("a period changed and changed back keeps the book's number, so another number still turns Submit off", async ({ page }) => {
@@ -759,7 +759,7 @@ test.describe("the next step for a VAT return that arrived with its DIYA-GL book
     await page.fill("#periodEnd", "2025-10-31");
     await expect(page.locator("#vatDueSales")).toHaveValue("");
     await page.fill("#periodEnd", QUARTER.end);
-    await expect(page.locator("#vatDueSales")).toHaveValue("5,580.00");
+    await expect(page.locator("#vatDueSales")).toHaveValue("7,080.00");
     await expect(page.locator("#vatNumberNote")).toHaveText("From your DIYA-GL book.");
     await page.fill("#vatNumber", OTHER_NUMBER);
     await expect(page.locator("#submitBtn")).toBeDisabled();
@@ -862,7 +862,7 @@ test.describe("the next step for a VAT return that arrived with its DIYA-GL book
     await expect(page.locator("#handoffArrivalConnect")).toBeVisible();
     await page.goto(SITE + FORM, { waitUntil: "load" });
     await expect(page.locator("#handoffArrival .handoff-arrival-summary")).toContainText(SUMMARY);
-    await expect(page.locator("#vatDueSales")).toHaveValue("5,580.00");
+    await expect(page.locator("#vatDueSales")).toHaveValue("7,080.00");
   });
 
   test("the page that comes back keeps the return's line, the boxes and the next step", async ({ page }) => {

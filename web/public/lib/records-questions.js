@@ -238,6 +238,22 @@ const DIFFERENCE_REASONS = [
     "the workbook has one column for bank interest and bank charges",
     () => siteText("itsa.difference-one-bank-column", "it has one column for bank interest and bank charges. HMRC has a figure for each."),
   ],
+  [
+    "depreciation from the quarter of a purchase to that of a sale",
+    () =>
+      siteText(
+        "itsa.difference-depreciation",
+        "depreciation is counted here in the quarters that you own the asset in, and your spreadsheet spreads it over the whole year.",
+      ),
+  ],
+  [
+    "the loss or profit on a sale in the quarter of the sale",
+    () =>
+      siteText(
+        "itsa.difference-asset-sale",
+        "the loss or profit on the sale of an asset is counted here in the quarter of the sale, and your spreadsheet spreads it over the whole year.",
+      ),
+  ],
   ["the workbook prints the year in whole pounds", () => siteText("itsa.difference-whole-pounds", "it has the year in whole pounds.")],
 ];
 

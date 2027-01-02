@@ -272,7 +272,7 @@ describe("System: hosted MCP endpoint through Express", () => {
     const attached = await client.callTool({ name: "prepare_vat_return", arguments: { periodEnd: "2025-06-30", bookToml, linesJsonl } });
     const cardLink = attached._meta["diyaccounting/filingLink"];
     expect(cardLink).toMatch(
-      /\/ltd\.html\?view=file-vat&to=2025-06-30&.*#boxes=5610\.00,0\.00,5610\.00,3789\.00,1821\.00,28050\.00,18945\.00,0\.00,0\.00&book=[\w-]+$/,
+      /\/ltd\.html\?view=file-vat&to=2025-06-30&.*#boxes=7110\.00,0\.00,7110\.00,3429\.00,3681\.00,28050\.00,19305\.00,0\.00,0\.00&book=[\w-]+$/,
     );
     const carried = cardLink.split("&book=")[1];
     for (const seen of [attached.content, attached.structuredContent]) {
@@ -397,6 +397,9 @@ describe("System: hosted MCP endpoint through Express", () => {
       await saveBook(other, { cloud: true, bookId: BOOK_ID });
     }
 
+    // Box 1 also holds the VAT of a bill under the reverse charge, which the doubled sales do not change.
+    const VAT_ON_SALES_OF_THE_QUARTER = 5310;
+
     it("is named in the next answer that works out figures, once, whichever instance answers", async () => {
       const token = signedAccessToken({ sub: "two-instances" });
       const { client, transport } = await connectClient(token);
@@ -419,7 +422,7 @@ describe("System: hosted MCP endpoint through Express", () => {
 
       const told = await third(token, transport.sessionId, DERIVE);
       expect(told.bookChanged).toBe(CHANGED);
-      expect(told.boxes.box1).toBe(before.boxes.box1 * 2);
+      expect(told.boxes.box1).toBe(before.boxes.box1 + VAT_ON_SALES_OF_THE_QUARTER);
       expect(await third(token, transport.sessionId, DERIVE)).not.toHaveProperty("bookChanged");
       const fourth = await newInstance();
       expect(await fourth(token, transport.sessionId, DERIVE)).not.toHaveProperty("bookChanged");

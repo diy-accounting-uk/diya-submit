@@ -552,6 +552,30 @@ test.describe("Company lookup drill-down", () => {
     await expect(page.locator("#companyBooksAuthCode")).toHaveValue("SIMCS01");
   });
 
+  test("what to check in the book gives each amount of the last accounts in pounds", async ({ page }) => {
+    const filedDocument = fs
+      .readFileSync(path.join(process.cwd(), "app/unit-tests/fixtures/filed-accounts/builder-small-company-both-years.xhtml"), "utf8")
+      .replaceAll("04549236", "00000001");
+    const profile = {
+      ...PROFILE,
+      accountsLastPeriodEnd: "2026-03-31",
+      accountsNextPeriodStart: "2026-04-01",
+      accountsNextPeriodEnd: "2027-03-31",
+    };
+    await serveSite(page, { bundles: [], submitEnv: "DIYA_GL_BASE_URL=https://ci.diya-gl.co.uk/\n", filedDocument, profile });
+    await page.goto(`${BASE}/companies-house/company/00000001`, { waitUntil: "networkidle" });
+    await expect(page.locator("#companyBooksDifferences li").filter({ hasText: "net assets" })).toHaveText(
+      "Current year: the book's net assets are £19,226 and the file's £20,000.",
+      { timeout: 30000 },
+    );
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const field = await page.locator("#companyBooksAuthCode").boundingBox();
+      const button = await page.locator("#companyBooksCapitalForm button").boundingBox();
+      expect(button.y - (field.y + field.height), `between the code and its button at ${width}`).toBeGreaterThan(7);
+    }
+  });
+
   test("an account with the default bundle alone is told which bundle files the accounts and the statement", async ({ page }) => {
     const apiRequests = [];
     await serveSite(page, { bundles: [], apiRequests });

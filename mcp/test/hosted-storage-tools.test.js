@@ -199,9 +199,17 @@ describe("records attached to the VAT return and accounts tools", () => {
       const answer = await derive(await withUndatedSales(await writtenPackage()));
       const { agreement, leftOut, leftOutSummary } = answer.workbook;
       expect(agreement).toMatchObject({ state: "differs", summary: agreementInWords(agreement) });
-      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", row: 5, reason: "it has no date" })]);
+      expect(leftOut).toEqual([expect.objectContaining({ file: "Sales.xlsx", row: 5, code: "no-date", reason: "it has no date" })]);
       expect(leftOutSummary).toBe(leftOutInWords(leftOut));
       expect(answer.leftOut).not.toEqual(leftOut);
+    }, 120_000);
+
+    it("says in words which bills can be reverse charges, and answers no field of their entry numbers", async () => {
+      const answer = await derive(await writtenPackage("mcp/test/fixtures/brickwork-pro-ltd-vat"));
+      expect(answer.reverseChargeNote).toContain("a spreadsheet has no place to say that the reverse charge applies");
+      expect(answer.reverseChargeNote).toContain("£1,800.00");
+      expect(answer).not.toHaveProperty("reverseChargeUnsaid");
+      expect(answer).not.toHaveProperty("workbookParts");
     }, 120_000);
 
     it("asks for the year end, and works out the return with the one confirmed", async () => {

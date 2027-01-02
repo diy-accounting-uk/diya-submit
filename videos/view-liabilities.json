@@ -121,11 +121,11 @@
       "steps": [
         {
           "action": "caption",
-          "text": "HMRC keeps a running total of what you owe on VAT.",
+          "text": "HMRC keeps a record of the VAT you owe.",
           "holdMs": 1200,
           "headline": "See what you owe",
           "keyWord": "owe",
-          "instruction": "Read what this page does: it shows the VAT HMRC says you owe."
+          "instruction": "Start on the Activities page. VAT Liabilities (HMRC) shows the VAT that HMRC says you owe."
         },
         {
           "action": "caption",
@@ -221,9 +221,9 @@
           "until": "#liabilitiesResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "HMRC answers with whatever it currently has on file.",
-          "headline": "HMRC sends the answer",
-          "keyWord": "answer"
+          "caption": "HMRC's test service answers with example amounts, from 2018.",
+          "headline": "Example amounts",
+          "keyWord": "Example"
         },
         {
           "action": "scroll",

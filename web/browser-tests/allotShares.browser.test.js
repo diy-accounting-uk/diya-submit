@@ -1008,7 +1008,7 @@ for (const [language, prefix, button, dates] of [
     "Welsh",
     "/cy",
     "Chwilio am gyfrannau’r cwmni",
-    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfranddaliadau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad. Ffurflen Tŷ’r Cwmnïau SH01 (yn Saesneg).",
+    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfrannau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad. Ffurflen Tŷ’r Cwmnïau SH01 (yn Saesneg).",
   ],
 ]) {
   test(`the ${language} form says once how to give the dates, and its rows have one heading order and one look`, async ({ page }) => {
@@ -1027,5 +1027,55 @@ for (const [language, prefix, button, dates] of [
       }),
     );
     expect(new Set(looks).size).toBe(1);
+  });
+}
+
+for (const [language, prefix, button, names] of [
+  [
+    "English",
+    "",
+    "Look up the company's shares",
+    { one: "Allotment", each: ["Allotment 1", "Allotment 2"], shares: "Shares allotted", consideration: "non-cash consideration" },
+  ],
+  [
+    "Welsh",
+    "/cy",
+    "Chwilio am gyfrannau’r cwmni",
+    {
+      one: "Clustnodiad",
+      each: ["Clustnodiad 1", "Clustnodiad 2"],
+      shares: "Cyfrannau a glustnodwyd",
+      consideration: "cydnabyddiaeth heblaw arian parod",
+    },
+  ],
+]) {
+  test(`each of several allotments goes by its number on the form and in the review, in ${language}`, async ({ page }) => {
+    await serveSite(page);
+    await page.goto(`${SITE}${prefix}/companies-house/allotShares.html`, { waitUntil: "networkidle" });
+    await lookUp(page, { button });
+    const headings = page.locator("#allotmentRows .allotment-row > h4");
+    const terms = page.locator("#reviewList dt");
+    await expect(headings).toHaveText([names.one]);
+    await page.locator("#startDate").fill("2026-11-02");
+    await fillAllotment(page, { shareClass: "Ordinary", number: "50", nominal: "1", paid: "2.5" });
+    await page.locator("#addAllotmentBtn").click();
+    await expect(headings).toHaveText(names.each);
+    await fillAllotment(page, { shareClass: "Ordinary", number: "20", nominal: "1", paid: "3", consideration: "A workbench." }, 1);
+    expect(await bestPracticeFaults(page)).toEqual([]);
+
+    await page.locator("#continueBtn").click();
+    await expect(terms.filter({ hasText: /^(Allotment|Clustnodiad) \d/ })).toHaveText([
+      ...names.each,
+      `${names.each[1]}: ${names.consideration}`,
+    ]);
+    await expect(terms.filter({ hasText: names.shares })).toHaveCount(0);
+    expect(await bestPracticeFaults(page)).toEqual([]);
+
+    await page.locator("#changeBtn").click();
+    await page.locator("#allotmentRows .remove-row").first().click();
+    await expect(headings).toHaveText([names.one]);
+    await page.locator("#continueBtn").click();
+    await expect(terms.filter({ hasText: names.shares })).toHaveCount(1);
+    await expect(terms.filter({ hasText: names.each[0] })).toHaveCount(0);
   });
 }

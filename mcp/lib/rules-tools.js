@@ -45,9 +45,20 @@ const NO_MATCH_GUIDANCE =
   "Companies House; do not give a figure from memory.";
 
 const MOST_MATCHES = 8;
-const IGNORED_WORDS = new Set(["a", "an", "and", "are", "for", "how", "is", "it", "of", "on", "the", "to", "what", "when", "which"]);
-// Words that most rules hold, which rank a match but never make one.
-const COMMON_WORDS = new Set(["tax", "rate", "rule"]);
+// The words of a question that name no subject.
+const IGNORED_WORDS = new Set(
+  (
+    "a about after all am an and any are as at be before by can do does for from get go goes had has have how i if in is it its me much " +
+    "must my need of on or our should that the their there they this through to up us we what when where which who why will with you your"
+  ).split(" "),
+);
+// The part of a question's subject words that a rule holds before it is an answer.
+const LEAST_SHARE = 0.6;
+
+function singular(word) {
+  if (word.length > 4 && word.endsWith("ies")) return `${word.slice(0, -3)}y`;
+  return word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word;
+}
 
 const wordsOf = (text) =>
   text
@@ -56,14 +67,98 @@ const wordsOf = (text) =>
     .split(" ")
     .map((word) => word.replace(/\.$/, ""))
     .filter((word) => word && !IGNORED_WORDS.has(word))
-    .map((word) => (word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word));
+    .map(singular);
 
-const SEARCH_WORDS = new Map(
-  RULES.map((rule) => [
-    rule.id,
-    new Set(wordsOf([rule.id.replace(/-/g, " "), rule.title, rule.period ?? "", ...rule.sources.map((source) => source.title)].join(" "))),
-  ]),
-);
+// "pay", "paying" and "payment" are one word to a title. They are three to a rule's text, which speaks of more than the
+// rule's subject.
+const stemOf = (word) => word.replace(/^(.{3,}?)(?:ment|ing|ion|ed)$/, "$1");
+
+const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+const DATE = new RegExp(`(?:\\b(\\d{1,2})(?:st|nd|rd|th)? )?\\b(${MONTHS.join("|")}) (20\\d\\d)\\b`, "i");
+// "2026-27", "2026 to 2027", "26/27" and "FY2026", and no amount of money.
+const SPAN_OF_YEARS = /(?<![\d£,.])(?:fy ?)?(?:(20\d\d)(?: to |[-/–])(?:20)?(\d\d)|(\d\d)[-/–](\d\d))\b/gi;
+const YEAR = /(?<![\d£,.])(?:fy ?)?(20\d\d)\b/i;
+const two = (number) => String(number).padStart(2, "0");
+// A tax year and a financial year both hold 6 April of the year that they start in.
+const dayOfYear = (year) => `${year}-04-06`;
+
+const isoDateOf = ([, day, month, year]) => `${year}-${two(MONTHS.indexOf(month.toLowerCase()) + 1)}-${two(day ?? 1)}`;
+
+/** The first and the last day that a rate holds, from the words of its period; the last is undefined while it has no end. */
+function daysOfPeriod(period) {
+  const [, taxYear] = /^tax year (\d{4})-\d\d$/.exec(period) ?? [];
+  if (taxYear) return { start: dayOfYear(taxYear), end: `${Number(taxYear) + 1}-04-05` };
+  const [, financialYear] = /^financial year (\d{4})$/.exec(period) ?? [];
+  if (financialYear) return { start: `${financialYear}-04-01`, end: `${Number(financialYear) + 1}-03-31` };
+  const [start, end] = [...period.matchAll(new RegExp(DATE, "gi"))].map(isoDateOf);
+  if (!start) throw new Error(`No dates in the period of a rate: ${period}`);
+  return { start, end };
+}
+
+const isHeldOn = ({ start, end }, day) => start <= day && (!end || day <= end);
+
+/**
+ * A question with each span of years as the year it starts in, the words that say when, and the day that they name.
+ * @param {string} query
+ */
+function questionOf(query) {
+  const text = query.replace(SPAN_OF_YEARS, (span, year, yearAfter, shortYear, shortYearAfter) => {
+    const start = year ?? `20${shortYear}`;
+    return (Number(start) + 1) % 100 === Number(yearAfter ?? shortYearAfter) ? start : span;
+  });
+  const date = DATE.exec(text);
+  const [, year] = YEAR.exec(text) ?? [];
+  const dayOfYearNamed = year ? dayOfYear(year) : null;
+  return {
+    asked: [...new Set(wordsOf(text.replace(/\bfy ?(?=20\d\d\b)/gi, "")))],
+    dateWords: new Set(wordsOf(date?.[0] ?? year ?? "")),
+    namedDay: date ? isoDateOf(date) : dayOfYearNamed,
+  };
+}
+
+const withoutDates = (rule) => ({
+  id: rule.id.replace(/-(?:fy)?20\d\d(?:-\d\d)?$/, ""),
+  period: rule.period.replace(new RegExp(DATE, "gi"), "").replace(/\d{4}(?:-\d\d)?/, ""),
+});
+
+// The years of one rate are one rule to a search, which then puts them in order by their days.
+const yearsOf = (rule) => (rule.period ? RULES.filter(({ title, period }) => period && title === rule.title) : [rule]);
+
+const SEARCHED_RULES = RULES.map((rule, order) => {
+  const titles = yearsOf(rule).flatMap((year) => {
+    const { id, period } = year.period ? withoutDates(year) : { id: year.id, period: "" };
+    return wordsOf([id.replace(/-/g, " "), year.title, period, ...year.sources.map((source) => source.title)].join(" "));
+  });
+  return {
+    rule,
+    order,
+    days: rule.period ? daysOfPeriod(rule.period) : null,
+    words: new Set([...titles, ...(typeof rule.value === "string" ? wordsOf(rule.value) : [])]),
+    titleStems: new Set(titles.map(stemOf)),
+    ownTitleStems: new Set(wordsOf(rule.title).map(stemOf)),
+  };
+});
+
+function placeOn(days, day) {
+  if (isHeldOn(days, day)) return 0;
+  return days.start > day ? 1 : 2;
+}
+
+// The rate that holds on the day stands first, then the next one, then the earlier ones, newest first.
+function compareDays(a, b, day) {
+  const place = placeOn(a, day);
+  const nearestFirst = place === 1 ? a.start.localeCompare(b.start) : b.start.localeCompare(a.start);
+  return place - placeOn(b, day) || nearestFirst;
+}
+
+const todayInTheUk = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+
+const rulesWith = new Map();
+for (const { words } of SEARCHED_RULES) for (const word of words) rulesWith.set(word, (rulesWith.get(word) ?? 0) + 1);
+// A word that most rules hold ranks a match but never makes one.
+const isCommon = (word) => (rulesWith.get(word) ?? 0) > RULES.length / 2;
+// The fewer rules hold a word, the more it says about which one is meant.
+const weightOf = (words) => words.reduce((sum, word) => sum + Math.log(1 + RULES.length / (rulesWith.get(word) ?? 1)), 0);
 
 const answerOf = ({ id, title, period, date, value, display, sources }) => ({
   id,
@@ -76,24 +171,46 @@ const answerOf = ({ id, title, period, date, value, display, sources }) => ({
 });
 
 /**
- * The rules and rates whose fact id is the query, or whose id, title, period and source titles hold
- * most of its words other than the common ones, best first.
+ * The rules and rates whose fact id is the query, or that hold most of its words other than the common ones: first those
+ * that hold them in their id, title, period or source titles, then those that need their text for it, each best first.
+ * The years of one rate stand in order from the day that the query names, or from today.
  * @param {string} query
+ * @param {string} [today] - as 2026-04-06
  * @returns {Array<object>}
  */
-export function findRules(query) {
+export function findRules(query, today = todayInTheUk()) {
   const exact = RULES_BY_ID.get(query.trim().toLowerCase());
   if (exact) return [exact];
-  const words = [...new Set(wordsOf(query))];
-  const telling = words.filter((word) => !COMMON_WORDS.has(word));
+  const { asked, dateWords, namedDay } = questionOf(query);
+  const telling = asked.filter((word) => !isCommon(word));
   if (telling.length === 0) return [];
-  const needed = Math.ceil(telling.length * 0.6);
-  return RULES.map((rule, order) => {
-    const held = SEARCH_WORDS.get(rule.id);
-    return { rule, order, telling: telling.filter((word) => held.has(word)).length, all: words.filter((word) => held.has(word)).length };
+  const needed = Math.ceil(telling.length * LEAST_SHARE);
+  return SEARCHED_RULES.map(({ rule, order, days, words, titleStems, ownTitleStems }) => {
+    const isDateHeld = days && namedDay && isHeldOn(days, namedDay);
+    const isInTitles = (word) => (days && dateWords.has(word) ? isDateHeld : titleStems.has(stemOf(word)));
+    const inTitles = telling.filter(isInTitles);
+    const held = telling.filter((word) => (days && dateWords.has(word) ? isDateHeld : words.has(word)));
+    return {
+      rule,
+      order,
+      days,
+      isByTitle: inTitles.length >= needed,
+      isByText: held.length >= needed,
+      weight: weightOf(inTitles) + weightOf(held),
+      all: asked.filter(isInTitles).length,
+      shareOfTitle: telling.filter((word) => ownTitleStems.has(stemOf(word))).length / ownTitleStems.size,
+    };
   })
-    .filter(({ telling: count }) => count >= needed)
-    .sort((a, b) => b.telling - a.telling || b.all - a.all || a.order - b.order)
+    .filter(({ isByTitle, isByText }) => isByTitle || isByText)
+    .sort(
+      (a, b) =>
+        b.isByTitle - a.isByTitle ||
+        b.weight - a.weight ||
+        b.all - a.all ||
+        b.shareOfTitle - a.shareOfTitle ||
+        (a.days && b.days ? compareDays(a.days, b.days, namedDay ?? today) : 0) ||
+        a.order - b.order,
+    )
     .slice(0, MOST_MATCHES)
     .map(({ rule }) => rule);
 }

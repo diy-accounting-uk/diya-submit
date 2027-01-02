@@ -146,7 +146,6 @@ import {
   measureDescription,
   OBJECTIVE_GUIDANCE,
   buildCostDrivers,
-  buildPaidSubscribers,
   buildSpreadsheetsDownloads,
   buildPageVisitors,
   buildIntegrations,
@@ -723,37 +722,6 @@ describe("operatorSnapshotPublish", () => {
       expect(sql).toContain("date_add('day', -90, current_date)");
       expect(result.rows[0]).toEqual({ package: "Company", yearEnd: "2026-03-31", downloads: 40, days: 20, donations: 3 });
       expect(result.totals).toEqual({ downloads: 52 });
-    });
-
-    test("buildPaidSubscribers reads the latest month by channel and bundle and adds the totals", async () => {
-      mockAthenaSend.mockImplementation((command) => {
-        switch (command.constructor.name) {
-          case "StartQueryExecutionCommand":
-            return Promise.resolve({ QueryExecutionId: "q" });
-          case "GetQueryExecutionCommand":
-            return Promise.resolve({ QueryExecution: { Status: { State: "SUCCEEDED" } } });
-          default:
-            return Promise.resolve({
-              ResultSet: resultSetOfRows(
-                ["month", "source", "bundle_id", "subscribers", "mrr_gbp", "arr_gbp"],
-                [
-                  ["2026-10-01", "google-ads", "resident-vat", "3", "27", "324"],
-                  ["2026-10-01", "unknown", "resident-pro", "1", "19", "228"],
-                ],
-              ),
-            });
-        }
-      });
-
-      const result = await buildPaidSubscribers({ workGroup: "wg", database: "db" });
-
-      const sql = mockAthenaSend.mock.calls.find(([command]) => command.constructor.name === "StartQueryExecutionCommand")[0].input
-        .QueryString;
-      expect(sql).toContain("FROM   v_paid_subscribers_by_channel");
-      expect(sql).toContain("SELECT max(month)");
-      expect(result.month).toBe("2026-10-01");
-      expect(result.rows[0]).toEqual({ source: "google-ads", bundleId: "resident-vat", subscribers: 3, mrrGbp: 27, arrGbp: 324 });
-      expect(result.totals).toEqual({ subscribers: 4, mrrGbp: 46, arrGbp: 552 });
     });
 
     test("shortResourceName drops the partition, service, region and account from an ARN", () => {

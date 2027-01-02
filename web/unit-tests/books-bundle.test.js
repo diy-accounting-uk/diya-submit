@@ -28,7 +28,7 @@ describe("books-bundle.js", () => {
     expect(bundle.reportOfBook(book, [], product).values.length).toBeGreaterThan(0);
   });
 
-  it("exposes the book reader, the register book builder, the book writers and the report builder, the seven filing derivations, the self-employment adjustments and sources, the names of accounts, the CT600 figures and long period model, the two accounts derivations, the workbook cell reader, the finder of the VAT Flat Rate Scheme and the figures of a workbook that differ", async () => {
+  it("exposes the book reader, the register book builder, the book writers and the report builder, the seven filing derivations, the self-employment adjustments and sources, the names of accounts, the words of a difference, the CT600 figures and long period model, the two accounts derivations, the workbook cell reader, the finder of the VAT Flat Rate Scheme and the figures of a workbook that differ", async () => {
     const bundle = await import(bundleUrl);
     expect(Object.keys(bundle).sort()).toEqual([
       "RegisterBookError",
@@ -50,12 +50,15 @@ describe("books-bundle.js", () => {
       "deriveUkPropertyPeriod",
       "deriveVatReturn",
       "differingFigures",
+      "figuresHeldBack",
       "flatRateRefusal",
+      "flatRateWorkbookIn",
       "flatRateWorkbookOf",
       "isCompanyPackage",
       "ltdTaxData",
       "mapIxbrlAccounts",
       "microEntityAccountsFromBook",
+      "openingBalanceDifference",
       "propertyMarkRefusal",
       "readBookSource",
       "readBookSources",
@@ -177,7 +180,7 @@ function bookWithVersion(formatVersion) {
         '[accounts.sales."4000"]\n',
         '[accounts.sales."4000"]\n"diya-gl:accountClass" = "income"\n"diya-gl:summaryConcept" = "TurnoverRevenue"\n"diya-gl:labels" = { cy = "Gwerthiant" }\n',
       ) +
-    '\n[["diya-gl:filings"]]\nkind = "vat"\nperiodStart = 2025-04-01\nperiodEnd = 2025-06-30\nfiledDate = 2025-08-01\nreference = "123456789012"\nfigures = { box1 = 5610, box5 = 1821 }\n'
+    '\n[["diya-gl:filings"]]\nkind = "vat"\nperiodStart = 2025-04-01\nperiodEnd = 2025-06-30\nfiledDate = 2025-08-01\nreference = "123456789012"\nfigures = { box1 = 7110, box5 = 3681 }\n'
   );
 }
 
@@ -200,7 +203,7 @@ describe("books-bundle.js with a v3 book", () => {
     const [filing] = source.book["diya-gl:filings"];
     expect(filing.kind).toBe("vat");
     expect(filing.reference).toBe("123456789012");
-    expect({ ...filing.figures }).toEqual({ box1: 5610, box5: 1821 });
+    expect({ ...filing.figures }).toEqual({ box1: 7110, box5: 3681 });
     expect(source.lines).toHaveLength(171);
   });
 
@@ -210,7 +213,7 @@ describe("books-bundle.js with a v3 book", () => {
     const v3 = await zippedBook(bookWithVersion("diya-gl/3"));
     const v2 = await zippedBook(fs.readFileSync(path.join(BRICKWORK_DIRECTORY, "book.toml"), "utf8"));
     const derived = await deriveVatReturn(v3.book, v3.lines, period);
-    expect(derived.boxes).toEqual(expect.objectContaining({ box1: 5610, box4: 3789, box5: 1821 }));
+    expect(derived.boxes).toEqual(expect.objectContaining({ box1: 7110, box4: 3429, box5: 3681 }));
     expect(derived).toEqual(await deriveVatReturn(v2.book, v2.lines, period));
   });
 
@@ -220,9 +223,10 @@ describe("books-bundle.js with a v3 book", () => {
     expect(source.lines).toHaveLength(171);
   });
 
-  it("refuses the v3 fields in a book that states v2", async () => {
-    await expect(zippedBook(bookWithVersion("diya-gl/2"))).rejects.toThrow(
-      /made with a newer version of DIYA-GL, or holds a field that no version knows/,
-    );
+  it("opens a book that states v2 and has the v3 fields, which v5 knows", async () => {
+    const source = await zippedBook(bookWithVersion("diya-gl/2"));
+    expect(source.book.documentInfo["diya-gl:formatVersion"]).toBe("diya-gl/5");
+    expect(source.lines).toHaveLength(171);
+    expect(source).not.toHaveProperty("unknown");
   });
 });

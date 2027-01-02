@@ -4,6 +4,7 @@
 // app/http-simulator/routes/itsa-calculations.js
 // HMRC Individual Calculations (MTD) 8.0 endpoints
 // Handles: POST /individuals/calculations/{nino}/self-assessment/{taxYear}/trigger/{calculationType}
+//          GET  /individuals/calculations/{nino}/self-assessment/{taxYear}
 //          GET  /individuals/calculations/{nino}/self-assessment/{taxYear}/{calculationId}
 //          POST /individuals/calculations/{nino}/self-assessment/{taxYear}/{calculationId}/{calculationType}
 
@@ -11,6 +12,7 @@ import { randomUUID } from "crypto";
 import {
   getCalculationTriggerErrorForScenario,
   getCalculationForScenario,
+  getCalculationsForScenario,
   getFinalDeclarationErrorForScenario,
 } from "../scenarios/itsa-calculations.js";
 import { ADD_ONS_CALCULATION_SCENARIO, applyAddOns } from "../scenarios/itsa-calculation-add-ons.js";
@@ -109,6 +111,27 @@ export function apiEndpoint(app) {
     res.setHeader("Content-Type", "application/json");
     res.setHeader("x-correlationid", randomUUID());
     res.status(202).json({ calculationId });
+  });
+
+  // GET /individuals/calculations/{nino}/self-assessment/{taxYear}
+  app.get("/individuals/calculations/:nino/self-assessment/:taxYear", (req, res) => {
+    const { nino, taxYear } = req.params;
+
+    console.log(`[http-simulator:itsa-calculations] GET /individuals/calculations/${nino}/self-assessment/${taxYear}`);
+
+    if (!isValidNino(nino)) {
+      return res.status(400).json({ code: "FORMAT_NINO", message: "The provided NINO is invalid" });
+    }
+    if (!isValidTaxYear(taxYear)) {
+      return res.status(400).json({ code: "FORMAT_TAX_YEAR", message: "The provided tax year is invalid" });
+    }
+
+    const result = getCalculationsForScenario(req.headers["gov-test-scenario"], taxYear);
+    if (result.status) {
+      return res.status(result.status).json(result.body);
+    }
+    res.setHeader("x-correlationid", randomUUID());
+    res.json(result);
   });
 
   // GET /individuals/calculations/{nino}/self-assessment/{taxYear}/{calculationId}

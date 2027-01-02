@@ -171,6 +171,11 @@ describe("new_book_from_register on the hosted connector", () => {
 
     expect(answer.fromFiledAccounts).toBe(false);
     expect(answer.filedAccountsNotRead).toBe("none");
+    expect(answer.differences).toContainEqual({
+      code: "no-figures",
+      values: { date: "2025-06-30" },
+      text: "The register holds accounts to 30 June 2025, but no figures could be read from them. Type the opening balances from the filed accounts.",
+    });
     expect(JSON.stringify(opened.book.directors)).toContain("Owen PRYS");
   });
 

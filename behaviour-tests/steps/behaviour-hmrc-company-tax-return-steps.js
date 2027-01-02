@@ -57,9 +57,25 @@ async function zippedFixtureBook(bookDirectory, companyNumber) {
 
 // The fixture book is a micro-entity by size, so the card opens the form on the micro-entity
 // accounts; regime "small" files the small company accounts the same book also gives.
+// The form asks for the previous period's employees unless these are the company's first accounts or a source gave them.
+async function givePriorEmployeesWhenAsked(page) {
+  const box = page.locator("#averageEmployeesPriorYear");
+  if ((await box.isVisible()) && (await box.inputValue()) === "") {
+    await loggedFill(page, "#averageEmployeesPriorYear", "2", "Average number of employees in the previous period");
+  }
+}
+
 export async function fillInCompanyTaxReturnForm(
   page,
-  { utr, declarantName, regime = "small", utrIsSecret = false, bookDirectory = FIXTURE_BOOK_DIRECTORY, directorsAdvanceTerms },
+  {
+    utr,
+    declarantName,
+    regime = "small",
+    utrIsSecret = false,
+    bookDirectory = FIXTURE_BOOK_DIRECTORY,
+    directorsAdvanceTerms,
+    employeesTheBookLeaves,
+  },
   screenshotPath = defaultScreenshotPath,
 ) {
   await test.step(`The user enters the UTR, drops the company's book, keeps the ${regime} accounts, and enters the approval date, the declarant, the statements and the declaration`, async () => {
@@ -76,8 +92,13 @@ export async function fillInCompanyTaxReturnForm(
     await page.check(regime === "micro" ? "#regimeMicro" : "#regimeSmall");
     // A book holds no approval date, so the customer gives it.
     await loggedFill(page, "#directorDateApproved", "2026-09-15", "Date the directors approved the accounts");
+    if (employeesTheBookLeaves !== undefined) {
+      await expect(page.locator("#averageEmployees")).toHaveValue("");
+      await loggedFill(page, "#averageEmployees", employeesTheBookLeaves, "Average number of employees");
+    }
     if (directorsAdvanceTerms) await loggedFill(page, "#directorsAdvanceTerms", directorsAdvanceTerms, "Terms of the director's advance");
     await loggedFill(page, "#declarantName", declarantName, "Declarant name");
+    await givePriorEmployeesWhenAsked(page);
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
     await page.check("#statementDirectorsResponsibilities");
@@ -116,6 +137,7 @@ export async function fillInCompanyTaxReturnFormFromIxbrl(
     for (const [id, value] of Object.entries(MICRO_PROFIT_AND_LOSS_ANSWERS)) {
       await loggedFill(page, `#${id}`, value, id);
     }
+    await givePriorEmployeesWhenAsked(page);
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
     await page.check("#statementDirectorsResponsibilities");
@@ -174,6 +196,7 @@ export async function typeInCompanyTaxReturnForm(page, screenshotPath = defaultS
       await loggedFill(page, `#${id}`, value, id);
     }
     await typeInLastYear(page);
+    await givePriorEmployeesWhenAsked(page);
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
     await page.check("#statementDirectorsResponsibilities");
@@ -848,6 +871,7 @@ export async function typeInLongPeriodCompanyTaxReturnForm(page, screenshotPath 
     await page.check("#loansMadeAp2Yes");
     await loggedFill(page, "#loanName1Ap2", "Alex Example", "Return 2 participator");
     await loggedFill(page, "#loanAmount1Ap2", "15000", "Return 2 loan amount");
+    await givePriorEmployeesWhenAsked(page);
     await page.check("#statementSection477Exemption");
     await page.check("#statementMembersNotRequiredAudit");
     await page.check("#statementDirectorsResponsibilities");

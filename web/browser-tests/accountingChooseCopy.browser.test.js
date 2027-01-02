@@ -422,3 +422,14 @@ test.describe("the dialog fits the screen and passes axe-core", () => {
           }
         });
 });
+
+test("a copy that the account took is said to be there when this browser keeps no note of it", async ({ page }) => {
+  await open(page);
+  await ask(page);
+  await page.evaluate(() => {
+    window.DiyaGlAutosave.noteInAccount = () => Promise.reject(new DOMException("blocked", "QuotaExceededError"));
+  });
+  await use(page, "In this browser");
+  await expect(page.locator(outcome.message)).toContainText("your account now has this browser's copy", { timeout: 30_000 });
+  await expect(page.locator(outcome.problem)).toBeHidden();
+});

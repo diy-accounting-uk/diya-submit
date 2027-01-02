@@ -316,18 +316,51 @@ window.WELSH_TEXT = {
   "accounts-line.staff-costs-hint": "Cyflogau, Yswiriant Gwladol y cyflogwr a chyfraniadau pensiwn.",
   "accounts-line.trade-debtors": "O hynny, dyledwyr masnach",
   "accounts-line.trade-debtors-hint": "Y rhan o’r dyledwyr sydd gan gwsmeriaid yn ddyledus am werthiannau.",
+  "books.changed-file": "Nid yw {file} yn y zip hwn. Rhowch holl weithlyfrau’r pecyn mewn un zip a’i lwytho eto.",
+  "books.changed-heading":
+    "Dyma ein pecyn {package}, ond nid ein pennawd ni sydd yng nghell {cell} y ddalen “{sheet}” yn {file}. Rhowch “{heading}” yn ôl, cadwch y ffeil, a llwythwch y zip eto.",
+  "books.changed-heading-of-file":
+    "Dyma ein pecyn {package}, ond nid ein pennawd ni sydd yng nghell {cell} y ddalen “{sheet}”. Rhowch “{heading}” yn ôl, cadwch y ffeil, a llwythwch hi eto.",
+  "books.changed-sheet":
+    "Dyma ein pecyn {package}, ond nid yw’r ddalen “{sheet}” yn {file}. Os gwnaethoch ailenwi’r ddalen, rhowch yr enw “{sheet}” iddi eto, cadwch y ffeil, a llwythwch y zip eto. Os gwnaethoch ei dileu, llwythwch gopi o’r zip o’r adeg cyn hynny.",
+  "books.changed-sheet-of-file":
+    "Dyma ein pecyn {package}, ond nid oes ganddo ddalen “{sheet}”. Os gwnaethoch ailenwi’r ddalen, rhowch yr enw “{sheet}” iddi eto, cadwch y ffeil, a llwythwch hi eto. Os gwnaethoch ei dileu, llwythwch gopi o’r ffeil o’r adeg cyn hynny.",
+  "books.detail-file": "mae {file} ar goll",
+  "books.detail-heading": "{file}, dalen “{sheet}”, cell {cell}: nid yw’r pennawd “{heading}” yno",
+  "books.detail-heading-of-file": "dalen “{sheet}”, cell {cell}: nid yw’r pennawd “{heading}” yno",
+  "books.detail-name": "rhaid i “{name}” gael yr enw {file}",
+  "books.detail-sheet": "{file}: mae’r ddalen “{sheet}” ar goll",
+  "books.detail-sheet-of-file": "mae’r ddalen “{sheet}” ar goll",
+  "books.invalid-book":
+    "Nid yw’r llyfr DIYA-GL hwn yn y ffurf yr ydym yn ei darllen. Agorwch gopi cynharach ohono, neu anfonwch ef at support@diyaccounting.co.uk.",
   "books.later-format":
     "Gwnaed y llyfr DIYA-GL hwn gyda fersiwn mwy newydd o DIYA-GL nag y mae’r dudalen hon yn ei darllen. Ail-lwythwch y dudalen ac agorwch y llyfr eto. Os gwelwch y neges hon eto, ysgrifennwch at support@diyaccounting.co.uk",
+  "books.old-xls": "Mae’r ffeil hon yn y fformat .xls hŷn. Agorwch hi yn Excel neu LibreOffice a’i chadw fel .xlsx.",
+  "books.older-package": "Dyma un o’n pecynnau hŷn: {package}.",
+  "books.older-package-next":
+    "Does dim o’i le ar eich ffeil. Nid ydym yn darllen y pecyn hwn eto. Anfonwch y zip at support@diyaccounting.co.uk a byddwn yn dweud wrthych pan fyddwn.",
+  "books.older-package-type": "Neu teipiwch eich ffigurau yn y ffurflen.",
+  "books.older-package-year": "Dyma un o’n pecynnau hŷn: {package}, blwyddyn hyd at {day}.",
+  "books.opening-balances":
+    "Mae eich balansau agoriadol {amount} allan ohoni: mae asedau llai dyledion yn dod i {assets}, a chyfalaf cyfranddaliadau a chronfeydd wrth gefn i {capital}. Cywirwch nhw yn eich taenlen neu eich llyfr DIYA-GL a’i llwytho eto.",
   "books.package-part":
     "Un gweithlyfr o becyn yw’r ffeil hon. Rhowch holl weithlyfrau’r pecyn mewn un ffeil zip, a dewiswch y ffeil honno.",
+  "books.renamed-file":
+    "Nid yw {file} yn y zip hwn, ac mae {names} yno yn ei le. Rhowch yr enw {file} iddo, rhowch yr holl weithlyfrau mewn un zip, a’i lwytho eto.",
+  "books.renamed-files":
+    "Nid yw {file} yn y zip hwn, ac mae’r rhain yno yn ei le: {names}. Rhowch yr enw {file} i’r un cywir, rhowch yr holl weithlyfrau mewn un zip, a’i lwytho eto.",
   "books.unknown":
     "Nid un o’n taenlenni ni yw hon. Mae’r dudalen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
   "books.unknown-company":
     "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecyn Company, llyfr DIYA-GL a ffeil gyfrifon iXBRL.",
+  "books.unknown-need":
+    "Mae’r cofnodion hyn yn defnyddio rhywbeth na all y dudalen hon ei gyfrifo eto: {words}. Ail-lwythwch y dudalen. Nid yw eich cofnodion wedi newid.",
   "books.unknown-sole-trader":
     "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
   "books.unknown-vat":
     "Nid un o’n taenlenni ni yw hon. Mae’r ffurflen hon yn darllen ein pecynnau Company, Self Employed, Basic Sole Trader a Taxi Driver, a llyfrau DIYA-GL.",
+  "books.unreadable-workbook":
+    "Nid yw “{file}” yn agor. Mae ganddo gyfrinair, neu mae wedi’i ddifrodi. Agorwch ef yn eich rhaglen daenlenni, tynnwch y cyfrinair, cadwch ef, a llwythwch y zip eto.",
   "bundles.active-subscription": "Tanysgrifiad gweithredol",
   "bundles.added": "Wedi’i ychwanegu ✓",
   "bundles.added-name": "Wedi’i ychwanegu ✓ {name}",
@@ -611,6 +644,7 @@ window.WELSH_TEXT = {
   "ch.allot.after-totals": "Cyfansymiau",
   "ch.allot.after-unpaid": "Cyfanswm y swm agregedig heb ei dalu: {amount}",
   "ch.allot.allotment": "Clustnodiad",
+  "ch.allot.allotment-number": "Clustnodiad {number}",
   "ch.allot.before-class": "Dosbarth o gyfrannau a ddelid cynt",
   "ch.allot.before-from-register":
     "Dyma’r cyfalaf cyfrannau sydd gan Dŷ’r Cwmnïau ar gyfer y cwmni. Rhaid i’r ffurflen ddechrau ohono: mae Submit yn ei wirio yn erbyn y gofrestr eto pan fyddwch yn ffeilio, ac nid yw’n anfon ffurflen sy’n wahanol. Ffeiliwch yn gyntaf glustnodiad cynharach nad yw ar y gofrestr eto.",
@@ -674,6 +708,7 @@ window.WELSH_TEXT = {
   "ch.allot.review-class-line": "{number} o gyfrannau, gwerth nominal agregedig {currency} {nominal}. {rights}",
   "ch.allot.review-company": "Cwmni",
   "ch.allot.review-consideration": "Cydnabyddiaeth heblaw arian parod",
+  "ch.allot.review-consideration-of": "{name}: cydnabyddiaeth heblaw arian parod",
   "ch.allot.review-dates": "Dyddiadau clustnodi",
   "ch.allot.review-period": "{from} i {to}",
   "ch.allot.review-totals-currency": "Cyfalaf wedyn: cyfansymiau yn {currency}",
@@ -825,6 +860,12 @@ window.WELSH_TEXT = {
   "ch.books-side-more": "Mae {count} arall.",
   "ch.books-side-none": "Na, llenwch y ffurflen gyda nhw fel gwerthiannau a phryniannau",
   "ch.books-side-refund": "Ie, peidiwch â llenwi dim",
+  "ch.books-size-micro-or-small":
+    "Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid. Gyda mwy, mae’n gwmni bach, oni bai ei fod yn ficro-endid y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.",
+  "ch.books-size-micro-small-or-larger":
+    "Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {micro} neu lai, mae’n ficro-endid, a chyda {overMicro} i {small}, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.",
+  "ch.books-size-small-or-larger":
+    "Nid yw {file} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw. Gyda {small} neu lai, mae’n gwmni bach. Gyda mwy, mae’n gwmni mwy, ac nid yw Submit yn ffeilio cyfrifon cwmnïau o’r fath, oni bai ei fod yn gwmni bach y llynedd ac mai dyma ei flwyddyn gyntaf dros y terfynau. Nodwch nifer cyfartalog y gweithwyr.",
   "ch.books.add-capital": "Ychwanegu’r cyfranddalwyr a’r cyfalaf",
   "ch.books.auth-code": "Cod dilysu’r cwmni (dewisol)",
   "ch.books.auth-code-hint":
@@ -835,6 +876,8 @@ window.WELSH_TEXT = {
   "ch.books.differences": "Beth i’w wirio yn y llyfr:",
   "ch.books.download-package": "Lawrlwytho’r flwyddyn nesaf fel pecyn taenlen",
   "ch.books.failed": "Nid oedd modd gwneud y llyfrau DIYA-GL: {reason}",
+  "ch.books.failed-unexpected":
+    "Nid oedd modd creu’r llyfrau DIYA-GL o’r hyn sydd gan Dŷ’r Cwmnïau. Rhowch gynnig arall arni yn nes ymlaen.",
   "ch.books.first-period": "Nid yw’r cwmni wedi ffeilio cyfrifon eto, felly mae’r llyfr yn dechrau heb falansau agoriadol.",
   "ch.books.heading": "Cofnodion cyfrifyddu yn DIYA-GL",
   "ch.books.intro":
@@ -1677,6 +1720,7 @@ window.WELSH_TEXT = {
   "ch.ct600.average-employees": "Nifer cyfartalog y gweithwyr yn ystod y cyfnod",
   "ch.ct600.average-employees-hint":
     "Nifer cyfartalog y bobl a gyflogodd y cwmni yn y cyfnod, gan gynnwys cyfarwyddwyr. Rhowch 0 os nad oes neb.",
+  "ch.ct600.average-employees-prior": "Nifer cyfartalog y gweithwyr yn y cyfnod blaenorol",
   "ch.ct600.book-loan-note":
     "Mae eich cofnodion yn dangos cyfrif benthyciad y cyfarwyddwr wedi’i orddrafftio o £{end} ar y diwedd a £{start} ar y dechrau.",
   "ch.ct600.box-1": "Enw’r cwmni",
@@ -2130,7 +2174,7 @@ window.WELSH_TEXT = {
   "ch.ct600.problem-amount": "Rhowch swm mewn punnoedd, fel £600 neu £1,200",
   "ch.ct600.problem-date-approved": "Rhowch y dyddiad y cafodd y cyfrifon eu cymeradwyo",
   "ch.ct600.problem-declaration": "Derbyniwch y datganiad cyn i chi weld rhagolwg o’r Ffurflen Dreth",
-  "ch.ct600.problem-employees": "Rhowch nifer cyfartalog y gweithwyr fel rhif cyfan",
+  "ch.ct600.problem-employees": "Nodwch nifer cyfartalog y gweithwyr fel rhif cyfan",
   "ch.ct600.problem-labelled": "{label}: {message}",
   "ch.ct600.problem-loan-amount": "Rhowch y swm sy’n dal yn ddyledus mewn punnoedd cyfan, uwchlaw 0",
   "ch.ct600.problem-loan-lent":
@@ -2145,6 +2189,7 @@ window.WELSH_TEXT = {
   "ch.ct600.problem-note-depreciation": "Rhaid i Addasiadau, dibrisiant fod yn hafal i dâl y nodyn ar gyfer y flwyddyn, {charge}",
   "ch.ct600.problem-note-value": "Nid yw gwerth llyfr net y nodyn {value} yn hafal i’r asedau sefydlog {assets}",
   "ch.ct600.problem-pence": "Rhowch swm mewn punnoedd a cheiniogau, fel £600 neu £193.54",
+  "ch.ct600.problem-prior-employees": "Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol",
   "ch.ct600.problem-repayment-date": "Rhowch ddyddiad yr ad-daliad",
   "ch.ct600.problem-repayment-future": "Ni all ad-daliad gael ei ddyddio ar ôl heddiw",
   "ch.ct600.problem-repayment-in-period": "Mae ad-daliad ar ddiwedd y cyfnod neu cyn hynny yn perthyn i gyfrifon y cyfnod ei hun",
@@ -3647,7 +3692,7 @@ window.WELSH_TEXT = {
   "chform.reference-many": "Ffurflenni {forms}, adran {section}",
   "chform.reference-one": "Ffurflen {form}, adran {section}",
   "chform.sh01-dates":
-    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfranddaliadau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad.",
+    "Os clustnodwyd pob cyfran ar un diwrnod, rhowch y diwrnod hwnnw fel yr O ddyddiad. Ar gyfer cyfrannau a glustnodwyd dros gyfnod, rhowch y ddau ddyddiad.",
   "chform.tm-one-appointment": "Mae pob ffeilio yn dod ag un penodiad i ben.",
   "chrome.about": "Amdanom ni",
   "chrome.activity-granted": "Gweithgaredd: mynediad wedi’i roi",
@@ -4155,6 +4200,7 @@ window.WELSH_TEXT = {
     "Un hawliad ar gyfer pob adeilad mewn porthladd rhydd neu barth buddsoddi. Ni ellir ei ddefnyddio gyda’r lwfans incwm masnachu.",
   "itsa-annual.sba-intro": "Un hawliad ar gyfer pob adeilad. Ni ellir ei ddefnyddio gyda’r lwfans incwm masnachu.",
   "itsa-business-details.could-not-retrieve": "Methwyd ag adalw manylion y busnes",
+  "itsa-business-details.pick-business": "Dewiswch y busnes ar gyfer y tudalennau nesaf",
   "itsa-business-details.retrieve-failed": "Methwyd ag adalw manylion y busnes.",
   "itsa-business-details.retrieve-failed-reason": "Methwyd ag adalw manylion y busnes: {reason}",
   "itsa-business-details.retrieved": "Mae manylion y busnes wedi’u hadalw.",
@@ -4683,12 +4729,25 @@ window.WELSH_TEXT = {
     "Mae gan CThEF ostyngiad drwy gario’n ôl ar gyfer y flwyddyn dreth hon. Pan fyddwch yn ffeilio, bydd CThEF yn ei ddileu, ac ni fydd gan y flwyddyn yr un.",
   "itsa-tla.class4-note":
     "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
-  "itsa-tla.earlier-year": "Blwyddyn dreth {year}.",
   "itsa-tla.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
-  "itsa-tla.failure-figure-not-calculated": "Nid yw CThEF wedi cyfrifo ffigur y flwyddyn honno.",
+  "itsa-tla.failure-figure-not-given": "Nid yw CThEF wedi rhoi ffigur y flwyddyn honno.",
   "itsa-tla.failure-not-deleted": "Mae’r addasiadau i’r rhwymedigaeth dreth gan CThEF o hyd.",
   "itsa-tla.failure-not-sent": "Nid yw CThEF wedi cael yr addasiadau i’r rhwymedigaeth dreth.",
+  "itsa-tla.figure-before-amendment":
+    "Dyma ffigur datganiad cynharach ar gyfer {year}, ac nid y ffigur terfynol. Mae gan CThEF ddiwygiad diweddarach heb ffigur eto. Dangoswch ef eto yn nes ymlaen.",
+  "itsa-tla.figure-estimate":
+    "Amcangyfrif ar gyfer {year} yw hwn. Nid oes gan CThEF ddatganiad terfynol gennych ar gyfer y flwyddyn honno, felly gall y ffigur newid.",
+  "itsa-tla.figure-estimate-beside-declaration":
+    "Amcangyfrif ar gyfer {year} yw hwn. Mae CThEF hefyd yn rhestru cyfrifiad ar gyfer datganiad terfynol, heb ffigur, felly gall y ffigur newid.",
   "itsa-tla.figure-failed": "Nid oedd modd adalw cyfrifiad CThEF ar gyfer y flwyddyn honno.",
+  "itsa-tla.figure-final": "Dyma’r ffigur terfynol ar gyfer {year}, o’ch datganiad terfynol.",
+  "itsa-tla.figure-none": "Dim ffigur gan CThEF",
+  "itsa-tla.figure-none-declared":
+    "Mae CThEF yn rhestru eich datganiad terfynol ar gyfer {year} heb ffigur. Dewch o hyd i’r cyfanswm yn eich cyfrif Hunanasesiad ar GOV.UK.",
+  "itsa-tla.figure-none-estimate":
+    "Ni roddodd CThEF ffigur gyda’i amcangyfrif ar gyfer {year}. Gwiriwch yr hyn a anfonoch at CThEF ar gyfer y flwyddyn honno, yna dangoswch ef eto.",
+  "itsa-tla.figure-not-said-declared":
+    "Nid yw CThEF yn dweud a wnaethoch ddatgan y ffigur hwn ar gyfer {year}. Gwiriwch ef yn erbyn eich ffurflen dreth ar gyfer y flwyddyn honno.",
   "itsa-tla.income-tax-note":
     "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.load-failed": "Methwyd â llwytho’r addasiadau i’r rhwymedigaeth dreth: {reason}",
@@ -4879,7 +4938,11 @@ window.WELSH_TEXT = {
   "itsa.definition-turnover":
     "Yr enillion, y ffioedd, y gwerthiannau neu’r arian a enillwyd gan eich busnes. Incwm sy’n gysylltiedig â rhedeg y busnes.",
   "itsa.difference-amounts": "{figure}: {here} yma, {there} yn eich taenlen",
+  "itsa.difference-asset-sale":
+    "mae’r golled neu’r elw ar werthu ased yn cael ei gyfrif yma yn chwarter y gwerthiant, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.",
   "itsa.difference-cash-charge": "mae tâl ar y cyfrif arian parod wedi’i gyfrif yma.",
+  "itsa.difference-depreciation":
+    "mae dibrisiant yn cael ei gyfrif yma yn y chwarteri pan oeddech yn berchen ar yr ased, ac mae eich taenlen yn ei rannu dros y flwyddyn gyfan.",
   "itsa.difference-entertainment": "nid oes ganddi golofn ar gyfer adloniant busnes. Ni ellir hawlio dim ohono.",
   "itsa.difference-entertainment-twice": "mae’n tynnu rhan hysbysebu oddi ar adloniant busnes hefyd.",
   "itsa.difference-heading": "Nid ffigurau eich taenlen yw {count} ffigur",
@@ -5472,6 +5535,7 @@ window.WELSH_TEXT = {
   "itsa.self-employment": "Hunangyflogaeth",
   "itsa.service-delete-tax-liability-adjustments": "Methwyd â dileu’r addasiadau i’r rhwymedigaeth dreth.",
   "itsa.service-file-the-quarterly-update": "Methwyd â chyflwyno’r diweddariad chwarterol.",
+  "itsa.service-list-the-tax-calculations": "Methwyd â rhestru’r cyfrifiadau treth.",
   "itsa.service-retrieve-business-details": "Methwyd ag adalw manylion y busnes.",
   "itsa.service-retrieve-losses-and-claims": "Methwyd ag adalw’r colledion a’r hawliadau.",
   "itsa.service-retrieve-obligations": "Methwyd ag adalw’r rhwymedigaethau.",
@@ -5804,6 +5868,7 @@ window.WELSH_TEXT = {
   "records.download-starting": "Mae eich lawrlwythiad yn dechrau.",
   "records.download-xlsx": "Gweithlyfr",
   "records.download-zip": "Zip pecyn",
+  "records.list-again": "Rhowch gynnig arall arni",
   "records.list-failed": "Nid oedd modd rhestru eich llyfrau DIYA-GL: {reason}",
   "records.no-books": "Nid oes llyfr DIYA-GL wedi’i gadw yn eich cyfrif eto.",
   "records.upload-failed": "Ni chafodd y ffeil ei chadw: {reason}",
@@ -5864,31 +5929,72 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.contents-officers": "Cyfarwyddwyr ac ysgrifennydd: {count}, yn Companysecretary.xlsx.",
   "spreadsheets.generate.contents-opening-balance":
     "Mantolen agoriadol ar y ddalen OpenAccounts, o’r cyfrifon a ffeiliwyd ar gyfer y flwyddyn a ddaeth i ben {date}.",
+  "spreadsheets.generate.difference-capital":
+    "Mae’r cyfrifon a ffeiliwyd yn dangos £{filed} o gyfalaf cyfranddaliadau a alwyd a’r datganiad cyfalaf £{stated}. Mae’r balans agoriadol yn cymryd y ffigur a ffeiliwyd; mae cyfranddaliadau a ddyroddwyd neu a brynwyd yn ôl ar ôl diwedd y flwyddyn yn llinell yn y cyfnod newydd.",
+  "spreadsheets.generate.difference-capital-currency":
+    "Mae’r datganiad cyfalaf mewn {currency}, nid GBP, felly nid yw’r llyfr yn cynnwys unrhyw aelodau.",
   "spreadsheets.generate.difference-corporation-tax-owed":
-    "{year}: mae ar y llyfr {bookAmount} o Dreth Gorfforaeth ac ar y ffeil {fileAmount}.",
+    "{year}: mae’r llyfr yn dangos {bookAmount} o Dreth Gorfforaeth yn ddyledus a’r ffeil {fileAmount}.",
   "spreadsheets.generate.difference-corporation-tax-worked":
-    "{year}: mae’r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae’r ffeil yn nodi {fileAmount}. Mae’r cyfrifon a ffeilir yn cadw ffigur y ffeil.",
+    "{year}: mae’r llyfr yn cyfrifo {bookAmount} o Dreth Gorfforaeth; mae’r ffeil yn nodi {fileAmount}. Mae’r cyfrifon a ffeiliwyd yn cadw ffigur y ffeil.",
   "spreadsheets.generate.difference-current-year": "Y flwyddyn gyfredol",
   "spreadsheets.generate.difference-depreciation":
     "{year}: nid yw tâl dibrisiant o {amount} yn perthyn i unrhyw ased a ddaliwyd ar ddechrau’r flwyddyn.",
-  "spreadsheets.generate.difference-disposal": "{year}: nid yw gwarediad â gwerth llyfr net o {amount}, heb dderbyniadau, wedi’i bostio.",
+  "spreadsheets.generate.difference-disposal": "{year}: ni chofnodir gwarediad o {amount} o werth llyfr net heb unrhyw enillion.",
   "spreadsheets.generate.difference-first-period": "Nid yw’r cwmni wedi ffeilio unrhyw gyfrifon, felly mae’r llyfr yn dechrau’n wag.",
+  "spreadsheets.generate.difference-first-period-issued":
+    "Nid yw’r cwmni wedi ffeilio unrhyw gyfrifon, felly mae’r llyfr yn dechrau’n wag. Mae’r datganiad cyfalaf yn rhoi £{issued} o gyfalaf cyfranddaliadau a ddyroddwyd; cofnodwch ef ar y dyddiad corffori.",
   "spreadsheets.generate.difference-fixed-assets-fall":
-    "{year}: mae asedau sefydlog yn gostwng {amount} yn fwy na’r tâl dibrisiant a’r gwarediadau yn y nodyn asedau sefydlog.",
+    "{year}: mae’r asedau sefydlog yn gostwng {amount} yn fwy na’r tâl a’r gwarediadau yn y nodyn asedau sefydlog.",
   "spreadsheets.generate.difference-fixed-assets-opening":
-    "{year}: mae’r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae’r dyddlyfr agoriadol yn postio’r bwlch o {gap} i’r cyfrif elw a cholled.",
-  "spreadsheets.generate.difference-net-assets": "{year}: {bookAmount} yw asedau net y llyfr a {fileAmount} yw rhai’r ffeil.",
+    "{year}: mae’r nodyn asedau sefydlog yn agor ar werth llyfr net o {noteValue} ac mae mantolen y flwyddyn flaenorol yn nodi asedau sefydlog o {balanceSheetValue}; mae’r dyddlyfr agoriadol yn cofnodi’r bwlch o {gap} yn y cyfrif elw a cholled.",
+  "spreadsheets.generate.difference-holding": "{shareClass}, {holder}, {shares}",
+  "spreadsheets.generate.difference-holding-class":
+    "Mae’r llyfr yn gadael daliad allan: {holding}, mewn dosbarth nad yw’r llyfr yn ei gynnwys.",
+  "spreadsheets.generate.difference-holding-no-class": "dosbarth heb enw",
+  "spreadsheets.generate.difference-holding-no-holder": "Mae’r llyfr yn gadael daliad allan: {holding}, heb ddeiliad.",
+  "spreadsheets.generate.difference-holding-no-name": "dim deiliad wedi’i enwi",
+  "spreadsheets.generate.difference-holding-no-shares": "dim nifer o gyfranddaliadau",
+  "spreadsheets.generate.difference-holding-not-whole":
+    "Mae’r llyfr yn gadael daliad allan: {holding}, nad yw’n nifer cyfan o gyfranddaliadau.",
+  "spreadsheets.generate.difference-holding-places":
+    "Mae’r llyfr yn gadael daliad allan: {holding}, y tu hwnt i {count} lle y gofrestr aelodau.",
+  "spreadsheets.generate.difference-holding-shares": "{count} o gyfranddaliadau",
+  "spreadsheets.generate.difference-holding-shares-one": "{count} gyfran",
+  "spreadsheets.generate.difference-net-assets": "{year}: asedau net y llyfr yw {bookAmount} a rhai’r ffeil {fileAmount}.",
+  "spreadsheets.generate.difference-no-capital":
+    "Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw’r llyfr yn rhestru unrhyw aelodau.",
+  "spreadsheets.generate.difference-no-capital-package":
+    "Nid oes datganiad cyfalaf i roi gwerth pob cyfranddaliad, felly nid yw’r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.",
   "spreadsheets.generate.difference-no-figures":
-    "Mae gan y gofrestr gyfrifon hyd at {date}, ond nid oedd modd darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.",
+    "Mae’r gofrestr yn dal cyfrifon hyd at {date}, ond ni ellid darllen unrhyw ffigurau ohonynt. Teipiwch y balansau agoriadol o’r cyfrifon a ffeiliwyd.",
+  "spreadsheets.generate.difference-no-members": "Ni chwiliwyd am y cyfranddalwyr, felly nid yw’r llyfr yn rhestru unrhyw aelodau.",
+  "spreadsheets.generate.difference-no-members-package":
+    "Ni chwiliwyd am y cyfranddalwyr, felly nid yw’r llyfr yn rhestru unrhyw aelodau. Ychwanegwch nhw at y gofrestr aelodau yn y pecyn taenlenni.",
   "spreadsheets.generate.difference-no-role": "dim rôl",
-  "spreadsheets.generate.difference-officer-places": "mae {name} ({role}) y tu hwnt i’r {count} lle ar y ddalen swyddogion",
+  "spreadsheets.generate.difference-officer-places": "mae {name} ({role}) y tu hwnt i {count} lle y daflen swyddogion",
   "spreadsheets.generate.difference-officer-role": "mae gan {name} ({role}) rôl nad yw’r llyfr yn ei chynnwys",
-  "spreadsheets.generate.difference-officers-left-out": "Mae’r llyfr yn gadael {count} swyddog allan: {officers}.",
-  "spreadsheets.generate.difference-periods-between":
-    "Mae’r llyfr yn dod i ben ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid yw’r cyfnodau rhyngddynt ar y gofrestr, felly teipiwch y balansau agoriadol.",
+  "spreadsheets.generate.difference-officers-left-out": "Mae’r llyfr yn gadael {count} o swyddogion allan: {officers}.",
+  "spreadsheets.generate.difference-officers-left-out-one": "Mae’r llyfr yn gadael {count} swyddog allan: {officers}.",
+  "spreadsheets.generate.difference-period":
+    "Mae’r cyfnod yn rhedeg o {start} i {end}, nad yw’n ddeuddeg mis cyfan. Mae ffeil y llyfr ar gael; nid yw’r pecyn taenlenni ar gael.",
+  "spreadsheets.generate.difference-periods-between-no-figures":
+    "Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Nid oes gan y gofrestr gyfrifon o {from} hyd at {to}, felly teipiwch y balansau agoriadol ar {to}.",
+  "spreadsheets.generate.difference-periods-between-opening":
+    "Mae’r llyfr yn gorffen ar {end}, ar ôl diwedd cyfnod nesaf y gofrestr, {nextEnd}. Y balansau agoriadol yw rhai’r cyfrifon hyd at {accountsEnd}, yr olaf ar y gofrestr, felly nid yw’r hyn a wnaeth y cwmni o {from} hyd at {to} ynddynt. Cywirwch nhw o gyfrifon y cyfnod hwnnw.",
   "spreadsheets.generate.difference-prior-year": "Y flwyddyn flaenorol",
-  "spreadsheets.generate.difference-profit-and-loss": "{year}: {bookAmount} yw cyfrif elw a cholled y llyfr a {fileAmount} yw un y ffeil.",
-  "spreadsheets.generate.difference-profit-before-tax": "{year}: {bookAmount} yw elw cyn treth y llyfr a {fileAmount} yw un y ffeil.",
+  "spreadsheets.generate.difference-profit-and-loss": "{year}: cyfrif elw a cholled y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.",
+  "spreadsheets.generate.difference-profit-before-tax": "{year}: elw cyn treth y llyfr yw {bookAmount} ac un y ffeil {fileAmount}.",
+  "spreadsheets.generate.difference-share-classes-every":
+    "Nifer dosbarthiadau cyfranddaliadau’r cwmni yw {count} ac mae’r llyfr yn nodi un gwerth enwol, felly mae’n dal aelodau pob dosbarth.",
+  "spreadsheets.generate.difference-share-classes-largest":
+    "Nifer dosbarthiadau cyfranddaliadau’r cwmni yw {count} ac mae’r llyfr yn nodi un gwerth enwol, felly mae’n dal aelodau’r dosbarth â’r gwerth enwol mwyaf.",
+  "spreadsheets.generate.difference-shareholders-date":
+    "Nodir yr aelodau fel yr oeddent ar {date}; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.",
+  "spreadsheets.generate.difference-shareholders-no-date":
+    "Nodir yr aelodau fel yr oeddent ar ddyddiad nad yw’r gofrestr yn ei roi; nid yw cyfranddaliadau a ddyroddwyd, a brynwyd yn ôl neu a drosglwyddwyd ers hynny yn y llyfr.",
+  "spreadsheets.generate.difference-shareholdings-total":
+    "Cyfanswm daliadau’r cyfranddaliadau {shareClass} yw {held} ac mae’r datganiad cyfalaf yn rhoi {stated}.",
   "spreadsheets.generate.difference-stocks":
     "{year}: mae’r ffeil yn nodi newid mewn stociau o {change} a’i mantolenni symudiad stoc o {movement}.",
   "spreadsheets.generate.differences-heading": "Gwiriwch y rhain cyn dibynnu ar y pecyn",
@@ -5914,7 +6020,153 @@ window.WELSH_TEXT = {
   "spreadsheets.generate.prompt":
     "Cynhyrchwch becyn ar gyfer {company}, y flwyddyn a ddaeth i ben {date}, wedi’i lenwi o’r hyn sydd gan Dŷ’r Cwmnïau. Mae’r dudalen yn llwytho’r adeiladwr pecynnau (tua {size}) pan fydd yn adeiladu’r pecyn.",
   "spreadsheets.generate.ready": "Mae’r pecyn yn barod.",
+  "spreadsheets.generate.refusal-accounts-of-other-company":
+    "Mae’r cyfrifon a ffeiliwyd ar gyfer cwmni {filedNumber}, nid {companyNumber}.",
+  "spreadsheets.generate.refusal-accounts-period-end":
+    "Mae’r cyfrifon a ffeiliwyd yn gorffen ar {filedEnd}; mae’r cyfnod nesaf yn dechrau ar {start}, felly rhaid iddynt orffen ar {expectedEnd}.",
+  "spreadsheets.generate.refusal-company-name-missing": "Nid yw Tŷ’r Cwmnïau yn rhoi enw ar gyfer y cwmni hwn.",
+  "spreadsheets.generate.refusal-company-number-format":
+    "Nid yw rhif y cwmni {companyNumber} yn wyth digid nac yn ddwy lythyren a chwe digid.",
+  "spreadsheets.generate.refusal-company-number-missing": "Nid yw Tŷ’r Cwmnïau yn rhoi rhif ar gyfer y cwmni hwn.",
+  "spreadsheets.generate.refusal-period-end-before-register":
+    "Mae diwedd y cyfnod, {periodEnd}, cyn diwedd cyfnod nesaf y gofrestr, {nextEnd}.",
+  "spreadsheets.generate.refusal-period-end-format": "Nid yw diwedd y cyfnod, {periodEnd}, yn ddyddiad.",
+  "spreadsheets.generate.refusal-period-end-missing": "Nid yw’r gofrestr yn rhoi diwedd ar gyfer y cyfnod cyfrifyddu nesaf.",
+  "spreadsheets.generate.refusal-period-reversed": "Mae’r cyfnod yn dechrau ar {start}, ar ôl ei ddiwedd ar {end}.",
+  "spreadsheets.generate.refusal-period-start-missing": "Nid yw’r gofrestr yn rhoi dechrau ar gyfer y cyfnod cyfrifyddu nesaf.",
+  "spreadsheets.generate.refusal-profile-missing": "Nid yw Tŷ’r Cwmnïau yn rhoi unrhyw fanylion am y cwmni hwn.",
+  "spreadsheets.generate.refusal-tax-rates-not-loaded":
+    "Ni lwythodd y cyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}. Gwiriwch eich cysylltiad, yna rhowch gynnig arall arni.",
+  "spreadsheets.generate.refusal-tax-year-missing":
+    "Nid oes gan yr adeiladwr pecynnau gyfraddau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}.",
+  "spreadsheets.generate.role-cic-manager": "rheolwr cwmni buddiannau cymunedol",
+  "spreadsheets.generate.role-corporate-director": "cyfarwyddwr corfforaethol",
+  "spreadsheets.generate.role-corporate-llp-designated-member": "aelod dynodedig corfforaethol o bartneriaeth atebolrwydd cyfyngedig",
+  "spreadsheets.generate.role-corporate-llp-member": "aelod corfforaethol o bartneriaeth atebolrwydd cyfyngedig",
+  "spreadsheets.generate.role-corporate-manager-of-an-eeig": "rheolwr corfforaethol Grŵp Buddiannau Economaidd Ewropeaidd",
+  "spreadsheets.generate.role-corporate-managing-officer": "swyddog rheoli corfforaethol",
+  "spreadsheets.generate.role-corporate-member-of-a-management-organ": "aelod corfforaethol o organ reoli",
+  "spreadsheets.generate.role-corporate-member-of-a-supervisory-organ": "aelod corfforaethol o organ oruchwylio",
+  "spreadsheets.generate.role-corporate-member-of-an-administrative-organ": "aelod corfforaethol o organ weinyddol",
+  "spreadsheets.generate.role-corporate-nominee-director": "cyfarwyddwr enwebedig corfforaethol",
+  "spreadsheets.generate.role-corporate-nominee-secretary": "ysgrifennydd enwebedig corfforaethol",
+  "spreadsheets.generate.role-corporate-secretary": "ysgrifennydd corfforaethol",
+  "spreadsheets.generate.role-director": "cyfarwyddwr",
+  "spreadsheets.generate.role-general-partner-in-a-limited-partnership": "partner cyffredinol mewn partneriaeth gyfyngedig",
+  "spreadsheets.generate.role-judicial-factor": "ffactor barnwrol",
+  "spreadsheets.generate.role-limited-partner-in-a-limited-partnership": "partner cyfyngedig mewn partneriaeth gyfyngedig",
+  "spreadsheets.generate.role-llp-designated-member": "aelod dynodedig o bartneriaeth atebolrwydd cyfyngedig",
+  "spreadsheets.generate.role-llp-member": "aelod o bartneriaeth atebolrwydd cyfyngedig",
+  "spreadsheets.generate.role-manager-of-an-eeig": "rheolwr Grŵp Buddiannau Economaidd Ewropeaidd",
+  "spreadsheets.generate.role-managing-officer": "swyddog rheoli",
+  "spreadsheets.generate.role-member-of-a-management-organ": "aelod o organ reoli",
+  "spreadsheets.generate.role-member-of-a-supervisory-organ": "aelod o organ oruchwylio",
+  "spreadsheets.generate.role-member-of-an-administrative-organ": "aelod o organ weinyddol",
+  "spreadsheets.generate.role-nominee-director": "cyfarwyddwr enwebedig",
+  "spreadsheets.generate.role-nominee-secretary": "ysgrifennydd enwebedig",
+  "spreadsheets.generate.role-person-authorised-to-accept": "person a awdurdodwyd i dderbyn cyflwyniad dogfennau",
+  "spreadsheets.generate.role-person-authorised-to-represent": "person a awdurdodwyd i gynrychioli’r cwmni",
+  "spreadsheets.generate.role-person-authorised-to-represent-and-accept":
+    "person a awdurdodwyd i gynrychioli’r cwmni a derbyn cyflwyniad dogfennau",
+  "spreadsheets.generate.role-receiver-and-manager": "derbynnydd a rheolwr",
+  "spreadsheets.generate.role-secretary": "ysgrifennydd",
   "spreadsheets.generate.skip-donation": "Lawrlwytho heb roi rhodd",
+  "spreadsheets.generate.unreadable-accounts-alone": "Agorwch y ffeiliau cyfrifon ar eu pen eu hunain.",
+  "spreadsheets.generate.unreadable-balance-capital-and-reserves":
+    "Nid yw’r fantolen ar gyfer {year} yn mantoli: mae asedau sefydlog ynghyd ag asedau cyfredol llai credydwyr yn rhoi {worked}, ac mae’r ffeil yn nodi cyfalaf a chronfeydd wrth gefn o {stated}.",
+  "spreadsheets.generate.unreadable-balance-net-assets":
+    "Nid yw’r fantolen ar gyfer {year} yn mantoli: mae asedau sefydlog ynghyd ag asedau cyfredol llai credydwyr yn rhoi {worked}, ac mae’r ffeil yn nodi asedau net o {stated}.",
+  "spreadsheets.generate.unreadable-capital-and-reserves-lines":
+    "Ar gyfer {year}, mae cyfalaf a chronfeydd wrth gefn o {stated} yn wahanol i’r llinellau oddi tano, sy’n dod i {lines}.",
+  "spreadsheets.generate.unreadable-companies-differ": "Mae’r ffeiliau ar gyfer cwmnïau gwahanol ({numbers}).",
+  "spreadsheets.generate.unreadable-context-incomplete": "Mae gan y ffeil gyd-destun (‘{id}’) heb endid na chyfnod.",
+  "spreadsheets.generate.unreadable-contexts-differ": "Mae’r ffeiliau’n diffinio’r cyd-destun ‘{id}’ yn wahanol.",
+  "spreadsheets.generate.unreadable-creditors-lines":
+    "Ar gyfer {year}, mae credydwyr o fewn blwyddyn o {stated} yn wahanol i’r llinellau oddi tano, sy’n dod i {lines}.",
+  "spreadsheets.generate.unreadable-creditors-no-maturity":
+    "{year}: nid yw’r credydwyr o {amount} yn nodi pryd y maent yn ddyledus, ac nid yw asedau cyfredol net y ffeil na chyfanswm ei hasedau llai rhwymedigaethau cyfredol yn eu gosod o fewn blwyddyn.",
+  "spreadsheets.generate.unreadable-current-assets-lines":
+    "Ar gyfer {year}, mae asedau cyfredol o {stated} yn wahanol i’r llinellau oddi tano, sy’n dod i {lines}.",
+  "spreadsheets.generate.unreadable-current-year": "y flwyddyn gyfredol",
+  "spreadsheets.generate.unreadable-date-format": "Nid yw’r dyddiad ‘{text}’ yn cyd-fynd â’r fformat ‘{format}’.",
+  "spreadsheets.generate.unreadable-dormant": "Mae’r ffeil hon ar gyfer cwmni segur; defnyddiwch y dudalen cyfrifon segur.",
+  "spreadsheets.generate.unreadable-fact-context-missing":
+    "Mae’r ffaith {fact} yn cyfeirio at y cyd-destun ‘{context}’, nad yw’r ffeil yn ei ddiffinio.",
+  "spreadsheets.generate.unreadable-fact-currency":
+    "Nodir y ffaith {fact} mewn {unit}; mae DIYA-GL yn darllen punnoedd sterling (GBP), cyfranddaliadau a rhifau pur.",
+  "spreadsheets.generate.unreadable-fact-stated-twice":
+    "Nodir {fact} ddwywaith ar gyfer yr un cyfnod gyda gwerthoedd gwahanol ({first} a {second}).",
+  "spreadsheets.generate.unreadable-fact-unit-missing":
+    "Mae’r ffaith {fact} yn cyfeirio at yr uned ‘{unit}’, nad yw’r ffeil yn ei diffinio.",
+  "spreadsheets.generate.unreadable-format-unknown": "Mae’r ffeil yn defnyddio’r fformat ‘{format}’, nad yw DIYA-GL yn ei ddarllen.",
+  "spreadsheets.generate.unreadable-format-unregistered":
+    "Mae’r ffeil yn defnyddio’r fformat ‘{format}’, nad yw mewn cofrestr drawsnewid y mae DIYA-GL yn ei darllen.",
+  "spreadsheets.generate.unreadable-gross-profit":
+    "Ar gyfer {year}, mae elw gros o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.",
+  "spreadsheets.generate.unreadable-instance-in-set": "Enghraifft XBRL yw ‘{name}’; un ffeil yw enghraifft.",
+  "spreadsheets.generate.unreadable-instance-in-set-unnamed": "Enghraifft XBRL yw un o’r ffeiliau; un ffeil yw enghraifft.",
+  "spreadsheets.generate.unreadable-languages-companies-differ": "Mae’r cyfrifon Saesneg a Chymraeg ar gyfer cwmnïau gwahanol.",
+  "spreadsheets.generate.unreadable-languages-figures-differ": "Mae’r cyfrifon Saesneg a Chymraeg yn wahanol yn {fact}.",
+  "spreadsheets.generate.unreadable-languages-periods-differ": "Mae’r cyfrifon Saesneg a Chymraeg ar gyfer cyfnodau gwahanol.",
+  "spreadsheets.generate.unreadable-net-assets-and-capital-differ":
+    "Ar gyfer {year}, mae’r asedau net ({netAssets}) yn wahanol i’r cyfalaf a’r cronfeydd wrth gefn ({capitalAndReserves}).",
+  "spreadsheets.generate.unreadable-net-current-assets":
+    "Ar gyfer {year}, nodir asedau cyfredol net o {stated}; mae asedau cyfredol llai credydwyr o fewn blwyddyn yn rhoi {worked}.",
+  "spreadsheets.generate.unreadable-no-balance-sheet": "Nid oes gan y ffeil hon fantolen ar gyfer ei blwyddyn ei hun.",
+  "spreadsheets.generate.unreadable-no-default-target":
+    "Nid oes gan y set unrhyw ffeithiau ar gyfer y targed rhagosodedig; mae ei ffeithiau ar gyfer y targedau {targets}.",
+  "spreadsheets.generate.unreadable-no-file": "Nid oes ffeil i’w darllen.",
+  "spreadsheets.generate.unreadable-no-period": "Nid yw’r ffeil hon yn nodi cyfnod cyfrifyddu.",
+  "spreadsheets.generate.unreadable-no-prior-year-balance-sheet":
+    "Nid oes gan y ffeil hon fantolen ar gyfer y flwyddyn flaenorol; mae angen y ddwy flynedd oni bai bod y cwmni’n newydd.",
+  "spreadsheets.generate.unreadable-not-dormant":
+    "Nid yw’r ffeil hon ar gyfer cwmni segur; mae’r dudalen cyfrifon segur yn cymryd ffeil cwmni segur.",
+  "spreadsheets.generate.unreadable-not-ixbrl": "Nid yw ‘{name}’ yn ddogfen Inline XBRL nac yn enghraifft XBRL.",
+  "spreadsheets.generate.unreadable-not-ixbrl-unnamed": "Nid yw’r ffeil hon yn ddogfen Inline XBRL nac yn enghraifft XBRL.",
+  "spreadsheets.generate.unreadable-number-format": "Nid yw’r rhif ‘{text}’ yn cyd-fynd â’r fformat ‘{format}’.",
+  "spreadsheets.generate.unreadable-operating-profit":
+    "Ar gyfer {year}, mae elw gweithredu o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.",
+  "spreadsheets.generate.unreadable-other-company":
+    "Mae’r ffeil hon ar gyfer cwmni {companyNumber}; y cwmni y chwiliwyd amdano yw {expectedNumber}.",
+  "spreadsheets.generate.unreadable-other-period-end":
+    "Mae cyfrifon y ffeil hon yn gorffen ar {end}; roedd disgwyl iddynt orffen ar {expectedEnd}.",
+  "spreadsheets.generate.unreadable-other-period-start":
+    "Mae cyfrifon y ffeil hon yn dechrau ar {start}; roedd disgwyl iddynt ddechrau ar {expectedStart}.",
+  "spreadsheets.generate.unreadable-prefix-concept": "Mae gan y ffeil enw cysyniad ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.",
+  "spreadsheets.generate.unreadable-prefix-format": "Mae gan y ffeil fformat ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.",
+  "spreadsheets.generate.unreadable-prefix-measure": "Mae gan y ffeil fesur ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.",
+  "spreadsheets.generate.unreadable-prefix-member": "Mae gan y ffeil aelod dimensiwn ‘{text}’ nad yw ei ragddodiad wedi’i ddatgan.",
+  "spreadsheets.generate.unreadable-prior-year": "y flwyddyn flaenorol",
+  "spreadsheets.generate.unreadable-profit-and-loss-one-year":
+    "Mae gan y ffeil hon gyfrif elw a cholled ar gyfer un flwyddyn ond nid y llall; mae angen y ddwy flynedd oni bai bod y cwmni’n newydd.",
+  "spreadsheets.generate.unreadable-profit-before-tax":
+    "Ar gyfer {year}, mae elw cyn treth o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.",
+  "spreadsheets.generate.unreadable-profit-for-year":
+    "Ar gyfer {year}, mae elw am y flwyddyn o {stated} yn wahanol i’r llinellau sy’n ei wneud, sy’n rhoi {worked}.",
+  "spreadsheets.generate.unreadable-regime-micro": "Cyfrifon micro-endid yw’r ffeil hon; mae’r dudalen hon yn cymryd cyfrifon cwmni bach.",
+  "spreadsheets.generate.unreadable-regime-small": "Cyfrifon cwmni bach yw’r ffeil hon; mae’r dudalen hon yn cymryd cyfrifon micro-endid.",
+  "spreadsheets.generate.unreadable-set-contexts-elsewhere":
+    "Mae’r ffeil hon yn un rhan o set o ddogfennau: mae ei chyd-destunau mewn ffeil arall. Agorwch holl ffeiliau’r set gyda’i gilydd, neu’r zip.",
+  "spreadsheets.generate.unreadable-set-fact-continues":
+    "Mae’r ffeil hon yn un rhan o set o ddogfennau: mae ffaith yn parhau mewn ffeil arall. Agorwch holl ffeiliau’r set gyda’i gilydd, neu’r zip.",
+  "spreadsheets.generate.unreadable-suite-date":
+    "Mae’r ffeil hon yn defnyddio tacsonomeg UK GAAP {date}; y gyfres y gellir ei darllen yw un {readDate}.",
+  "spreadsheets.generate.unreadable-suite-no-date":
+    "Mae’r ffeil hon yn defnyddio tacsonomeg UK GAAP ac nid yw’n rhoi dyddiad ar ei chyfer; y gyfres y gellir ei darllen yw un {readDate}.",
+  "spreadsheets.generate.unreadable-suite-not-read":
+    "Mae’r ffeil hon yn defnyddio tacsonomeg {suite}; dim ond cyfrifon FRS 102 ac FRS 105 y gellir eu darllen.",
+  "spreadsheets.generate.unreadable-suites-differ": "Mae’r ffeiliau’n enwi cyfresi tacsonomeg gwahanol ({suites}).",
+  "spreadsheets.generate.unreadable-tax-tables-missing": "Nid oes gan DIYA-GL dablau treth ar gyfer y flwyddyn a ddaeth i ben ar {end}.",
+  "spreadsheets.generate.unreadable-total-assets-less-current-liabilities":
+    "Ar gyfer {year}, nodir cyfanswm asedau llai rhwymedigaethau cyfredol o {stated}; mae’r llinellau’n rhoi {worked}.",
+  "spreadsheets.generate.unreadable-units-differ": "Mae’r ffeiliau’n diffinio’r uned ‘{id}’ yn wahanol.",
+  "spreadsheets.generate.unreadable-xml-malformed": "Nid yw’r ffeil yn XML dilys.",
+  "spreadsheets.generate.unreadable-zip-folder-of-several":
+    "Mae’r zip yn dal mwy nag un ffeil gyfrifon yn ‘{directory}/’; mae ffolder pecyn yn dal un.",
+  "spreadsheets.generate.unreadable-zip-folder-unknown":
+    "Mae’r zip yn dal cyfrifon mewn ffolder nad yw DIYA-GL yn ei adnabod; agorwch y ffeil gyfrifon ar ei phen ei hun.",
+  "spreadsheets.generate.unreadable-zip-no-own-accounts":
+    "Mae’r zip yn dal sawl ffolder ac nid yw’r un ohonynt yn gyfrifon y cwmni ei hun; agorwch y ffeil gyfrifon ar ei phen ei hun.",
   "spreadsheets.generated-name": "Pecyn cwmni ar gyfer {number}, y flwyddyn a ddaeth i ben {date}",
   "spreadsheets.linked-note.panel-image":
     "Panel Workbook Links Excel: The linked workbook is open and will refresh automatically (mae’r gweithlyfr cysylltiedig ar agor a bydd yn adnewyddu’n awtomatig).",
@@ -6336,7 +6588,7 @@ window.WELSH_TEXT = {
   "vat.fill-source-unnamed-book": "O’ch llyfr DIYA-GL",
   "vat.first-lines": "Dyma’r {shown} cyntaf o {count}.",
   "vat.flat-rate-any-tab":
-    "Mae’r naw blwch yn y gweithlyfr TAW yr ydych yn ei gadw, {workbook}. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.",
+    "Mae’r naw blwch yn y gweithlyfr TAW yr ydych yn ei gadw, {workbook}. Ar y dudalen hon, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch ddalen eich chwarter, o VATQtr1 i VATQtr5, a G9 fel y gell sy’n dal blwch 1.",
   "vat.flat-rate-cannot":
     "Mae’r cofnodion hyn yn defnyddio Cynllun Cyfradd Unffurf TAW, ac ni all Submit gyfrifo’r Ffurflen honno ohonynt eto. Ni lenwyd dim.",
   "vat.flat-rate-changed":
@@ -6350,7 +6602,7 @@ window.WELSH_TEXT = {
   "vat.flat-rate-package":
     "Mae’r cofnodion hyn yn defnyddio Cynllun Cyfradd Unffurf TAW, ac ni all Submit ysgrifennu eu pecyn taenlenni eto. Defnyddiwch y gweithlyfr yr ydych yn ei gadw. Gellir cadw’r cofnodion o hyd fel zip DIYA-GL neu fel JSON.",
   "vat.flat-rate-tab":
-    "Mae’r naw blwch yn eich gweithlyfr TAW {workbook}. Ar y ffurflen TAW, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch y ddalen {sheet}, a G9 fel y gell sy’n dal blwch 1.",
+    "Mae’r naw blwch yn eich gweithlyfr TAW {workbook}. Ar y dudalen hon, agorwch “Eich taenlen eich hun?” a llwythwch {workbook}. Dewiswch y ddalen {sheet}, a G9 fel y gell sy’n dal blwch 1.",
   "vat.left-out-bank-vat":
     "mae’n nodi TAW ar linell banc, a dim ond gwerthiannau a phryniannau y mae’r blychau’n eu cymryd. Rhowch y gost fel pryniant, neu’r incwm fel gwerthiant, gyda’r TAW honno.",
   "vat.left-out-heading": "Mae {count} llinell o’ch cofnodion heb fod mewn unrhyw flwch",
@@ -6428,6 +6680,20 @@ window.WELSH_TEXT = {
   "vat.record-value": "Gwerth",
   "vat.record-vat-due": "TAW sy’n ddyledus",
   "vat.record-vrn": "Rhif cofrestru TAW {vrn}",
+  "vat.reverse-charge-add":
+    "I’w cywiro, agorwch {workbook}, ychwanegwch y TAW honno at G9 ac at G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5, a chadwch y ffeil. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
+  "vat.reverse-charge-high-many":
+    "Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-high-one":
+    "Nid oes TAW ar 1 nodyn credyd isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r nodyn credyd yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy uchel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-low-many":
+    "Nid oes TAW ar {count} o filiau neu nodiadau credyd isgontractwyr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os ydynt yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-low-one":
+    "Nid oes TAW ar 1 bil isgontractwr, ac nid oes lle mewn taenlen i ddweud bod y tâl gwrthdro yn berthnasol. Os yw’r bil yn dweud ei fod, mae blwch 1 a blwch 4 ill dau yn rhy isel o hyd at {amount}, ac mae blwch 5 yn gywir.",
+  "vat.reverse-charge-own-boxes":
+    "I’w cywiro, cyfrifwch y naw blwch mewn taenlen eich hun, gyda blwch 1 a blwch 4 wedi’u cywiro. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”.",
+  "vat.reverse-charge-take-off":
+    "I’w cywiro, agorwch {workbook}, tynnwch y TAW honno oddi ar G9 ac oddi ar G15 ar ddalen eich chwarter, o VATQtr1 i VATQtr5, a chadwch y ffeil. Pwyswch “Newid y ffynhonnell” ar y dudalen hon, a’i llwytho o dan “Eich taenlen eich hun?”. Dewiswch y ddalen honno, a G9 fel y gell sy’n dal blwch 1.",
   "vat.second-file-counts-twice":
     "Mae cofnodion ar gyfer yr un dyddiau yn y ddwy ffeil, felly gallai gwerthiant gael ei gyfrif ddwywaith. Rhowch gofnodion y cyfnod hwn mewn un llyfr DIYA-GL a llwythwch hwnnw.",
   "vat.second-file-other-number":
@@ -6569,6 +6835,7 @@ window.WELSH_TEXT = {
   "widget.books-count-figure-one": "1 ffigur",
   "widget.books-count-figures": "{count} ffigur",
   "widget.books-covers": "Mae’r llyfr hwn yn cwmpasu {covered}.",
+  "widget.books-details": "Manylion",
   "widget.books-drive": "Dewis o Google Drive",
   "widget.books-drive-failed": "Methu agor Google Drive: {reason}.",
   "widget.books-drive-sheet":
@@ -6731,7 +6998,7 @@ window.WELSH_TEXT = {
   "widget.get-day-pass": "Cael tocyn diwrnod",
   "widget.go-to-message": "Ewch i’r neges",
   "widget.hmrc-auth-failed": "Methodd y dilysu: {reason}",
-  "widget.hmrc-auth-redirecting": "Yn eich anfon i CThEF i fewngofnodi yn {url}...",
+  "widget.hmrc-auth-redirecting": "Yn agor tudalen mewngofnodi CThEF...",
   "widget.hmrc-auth-starting": "Yn dechrau mewngofnodi gyda CThEF...",
   "widget.hmrc-not-answered": "Nid yw CThEF wedi ateb eto.",
   "widget.hmrc-request-dropped":
@@ -6826,6 +7093,29 @@ window.WELSH_TEXT = {
     "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ffeilio.",
   "workbook.check-book":
     "Efallai fod rhywun wedi teipio dros fformiwla yn y gweithlyfr. Cymharwch y ffigurau hyn â’ch cofnodion cyn i chi ddefnyddio’r llyfr DIYA-GL.",
+  "workbook.copy-ask": "Pa un sy’n gywir?",
+  "workbook.copy-ask-outside": "Sut hoffech chi fynd ymlaen?",
+  "workbook.copy-does-not-open": "Ni ellir defnyddio “{name}”: nid yw’n agor, oherwydd bod ganddo gyfrinair neu ei fod wedi’i ddifrodi.",
+  "workbook.copy-entries": "{count} o gofnodion sy’n dod i {total}",
+  "workbook.copy-every-figure": "mae’r cyfrifon yn darllen pob ffigur ohono",
+  "workbook.copy-folders": "Mae gan y zip hwn {count} o becynnau, pob un mewn ffolder.",
+  "workbook.copy-more": "Mae {count} arall yn y zip. Tynnwch y rhai nad oes eu hangen arnoch allan, a llwythwch ef eto.",
+  "workbook.copy-no-entries": "dim cofnodion",
+  "workbook.copy-none-usable": "Rhowch gopi y gellir ei ddarllen yn y zip, a llwythwch y zip eto.",
+  "workbook.copy-not-used": "Ni ellir darllen y copi hwnnw gyda’r pecyn hwn. Dewiswch un arall.",
+  "workbook.copy-of-file": "Mae gan y zip hwn {count} o gopïau o {file}.",
+  "workbook.copy-one-entry": "1 cofnod sy’n dod i {total}",
+  "workbook.copy-other-layout": "Ni ellir defnyddio “{name}”: mae mewn cynllun arall, nad yw’n mynd gyda’r pecyn hwn.",
+  "workbook.copy-outside":
+    "Mae’r cyfrifon yn darllen ffigurau o “{file}”, nad yw’n un o ffeiliau’r pecyn. Rhowch ei gofnodion mewn ffeil o’r pecyn a llwythwch y zip eto, neu darllenwch y pecyn hebddo.",
+  "workbook.copy-saved": "cadwyd ddiwethaf ar {day}",
+  "workbook.copy-shared":
+    "Mae gan y zip hwn {count} o gopïau o {file}, ac mae’r cyfrifon yn darllen rhai misoedd o bob un. Rhowch gofnodion y ddau mewn un ffeil a llwythwch y zip eto, neu dewiswch yr un i’w ddarllen.",
+  "workbook.copy-some-figures": "mae’r cyfrifon yn darllen {tabs} ohono",
+  "workbook.copy-tabs-and": "a",
+  "workbook.copy-tabs-to": "i",
+  "workbook.copy-without": "Darllen y pecyn hebddo",
+  "workbook.copy-workbooks": "Mae gan y zip hwn {count} o’n gweithlyfrau ni.",
   "workbook.corporation-tax": "Treth Gorfforaeth o {amount}",
   "workbook.cost-of-sales": "cost gwerthiannau o {amount}",
   "workbook.counted":
@@ -6842,6 +7132,8 @@ window.WELSH_TEXT = {
   "workbook.expenses": "treuliau o {amount}",
   "workbook.figure-differs": "Mae eich gweithlyfr yn dangos {workbook}. Ein ffigur ni yw {ours}.",
   "workbook.figure-error": "Mae eich gweithlyfr yn dangos y gwall {error} yn lle {name}. Ein ffigur ni yw {ours}.",
+  "workbook.final-trading-date":
+    "Mae gan eich taenlen ddyddiad masnachu olaf, ac nid ydym yn ei ddefnyddio. Nid oes dim i’w gywiro yn y daenlen. Mae lwfansau cyfalaf yn cael eu cyfrifo mewn ffordd arall ar gyfer y flwyddyn y daw masnach i ben ynddi, felly gwiriwch unrhyw rai rydych yn eu hawlio:",
   "workbook.form-lines": "Llenwyd y ffurflen hon o’r ffigurau yr ydym ni’n eu cyfrifo, gyda: {lines}.",
   "workbook.income-tax": "Treth Incwm ac Yswiriant Gwladol o {amount}",
   "workbook.interest-clear":
@@ -6869,21 +7161,26 @@ window.WELSH_TEXT = {
   "workbook.name-turnover": "y trosiant",
   "workbook.net-assets": "asedau net o {amount}",
   "workbook.net-liabilities": "rhwymedigaethau net o {amount}",
+  "workbook.not-read": "Ni ddarllenwyd y rhain, oherwydd nad ydynt yn ffeiliau o’r pecyn: {files}.",
+  "workbook.not-read-one": "Ni ddarllenwyd {files}, oherwydd nad yw’n un o ffeiliau’r pecyn.",
+  "workbook.not-used": "Ni ddefnyddiwyd y rhain, oherwydd eich bod wedi dewis copi arall: {files}.",
+  "workbook.not-used-one": "Ni ddefnyddiwyd {files}, oherwydd eich bod wedi dewis copi arall.",
   "workbook.other-direct-costs": "costau uniongyrchol eraill o {amount}",
   "workbook.other-operating-income": "incwm gweithredu arall o {amount}",
   "workbook.profit": "elw cyn treth o {amount}",
   "workbook.read-above": "Darllenwch y rhybudd am eich gweithlyfr uchod.",
-  "workbook.reason-amount-words": "ei swm yw “{words}”, ac nid rhif yw hwnnw",
-  "workbook.reason-below": "mae o dan res {last}, y rhes olaf y mae’r ddalen yn ei hadio",
-  "workbook.reason-column-words": "mae colofn {column} yn dal “{words}”, ac nid rhif yw hwnnw",
-  "workbook.reason-date-words": "ei dyddiad yw “{words}”, ac nid dyddiad yw hwnnw",
+  "workbook.reason-amount-words": "ei swm yw “{typed}”, ac nid rhif yw hwnnw",
+  "workbook.reason-below": "mae o dan res {lastRow}, y rhes olaf y mae’r ddalen yn ei hadio",
+  "workbook.reason-column-words": "mae colofn {column} yn dal “{typed}”, ac nid rhif yw hwnnw",
+  "workbook.reason-date-words": "ei dyddiad yw “{typed}”, ac nid dyddiad yw hwnnw",
   "workbook.reason-final-date": "nid yw ei dyddiad masnachu olaf, {date}, yn y llyfr",
-  "workbook.reason-letter": "ei llythyren yw “{words}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}",
+  "workbook.reason-final-date-words": "nid yw ei dyddiad masnachu olaf, “{typed}”, yn y llyfr",
+  "workbook.reason-letter": "ei llythyren yw “{letter}”, nad yw ar y ddalen, felly mae’n cyfrif yn: {account}",
   "workbook.reason-no-amount": "mae ganddi ddyddiad ond dim swm",
   "workbook.reason-no-date": "nid oes dyddiad ganddi",
   "workbook.reason-no-day": "nid oes diwrnod yng ngholofn B y rhes hon ar y ddalen",
   "workbook.reason-no-letter": "nid oes llythyren ganddi, felly mae’n cyfrif yn: {account}",
-  "workbook.reason-no-place": "nid oes lle i ffigur yn y golofn hon yn y rhes “{words}”",
+  "workbook.reason-no-place": "nid oes lle i ffigur yn y golofn hon yn y rhes “{caption}”",
   "workbook.reason-total": "mae ei swm yn adio rhesi eraill y golofn",
   "workbook.row": "{file}, dalen {sheet}, rhes {row}: ",
   "workbook.row-amount": "{file}, dalen {sheet}, rhes {row}, {amount}: ",

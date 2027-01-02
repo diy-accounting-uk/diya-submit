@@ -1388,7 +1388,7 @@ function renderPaidSubscribers(paidSubscribers) {
   heading.textContent =
     "Paying subscribers by channel and bundle" + (paidSubscribers && paidSubscribers.month ? ", " + paidSubscribers.month.slice(0, 7) : "");
   heading.title =
-    "Customers with a paid subscription charge in the latest month, by the channel that first brought the account (from the click id or utm source) and by bundle. Monthly recurring revenue is the month's charges net of refunds; annual is twelve times that.";
+    "Customers whose subscription runs in the latest month, by the channel that first brought the account (from the click id or utm source) and by bundle. Monthly recurring revenue is the price of each plan, a twelfth of it for a yearly one. Cash is the month's charges less the refunds and disputes of the month.";
   wrapper.appendChild(heading);
   if (!paidSubscribers || paidSubscribers.rows.length === 0) {
     const empty = document.createElement("p");
@@ -1400,7 +1400,7 @@ function renderPaidSubscribers(paidSubscribers) {
   const table = document.createElement("table");
   table.className = "observations data-table paid-subscribers-table";
   table.innerHTML =
-    '<thead><tr><th>Channel</th><th>Bundle</th><th title="Customers with a paid charge in the month">Subscribers</th><th title="The month\'s charges net of refunds">MRR</th><th title="Twelve times the monthly recurring revenue">ARR</th></tr></thead>';
+    '<thead><tr><th>Channel</th><th>Bundle</th><th title="Customers whose subscription runs in the month">Subscribers</th><th title="The price of each plan, a twelfth of it for a yearly one">MRR</th><th title="Twelve times the monthly recurring revenue">ARR</th><th title="The month\'s charges less the refunds and disputes of the month">Cash</th></tr></thead>';
   const tbody = document.createElement("tbody");
   const addRow = (className, cells) => {
     const row = document.createElement("tr");
@@ -1419,6 +1419,7 @@ function renderPaidSubscribers(paidSubscribers) {
       formatValue("count", entry.subscribers),
       formatValue("gbp", entry.mrrGbp),
       formatValue("gbp", entry.arrGbp),
+      formatValue("gbp", entry.cashGbp),
     ]),
   );
   addRow("paid-subscribers-total", [
@@ -1427,6 +1428,7 @@ function renderPaidSubscribers(paidSubscribers) {
     formatValue("count", paidSubscribers.totals.subscribers),
     formatValue("gbp", paidSubscribers.totals.mrrGbp),
     formatValue("gbp", paidSubscribers.totals.arrGbp),
+    formatValue("gbp", paidSubscribers.totals.cashGbp),
   ]);
   table.appendChild(tbody);
   wrapper.appendChild(scrollRegion(table, heading.textContent));

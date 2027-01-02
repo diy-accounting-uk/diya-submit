@@ -4,7 +4,13 @@
 // web/unit-tests/company-size.test.js
 
 import { describe, expect, test } from "vitest";
-import { companySize, sizeOfBookCompany, sizeOfSmallAccounts } from "../public/lib/company-size.js";
+import {
+  canBeMicroEntity,
+  companySize,
+  sizeOfBookCompany,
+  sizeOfSmallAccounts,
+  sizeTurnsOnEmployeesText,
+} from "../public/lib/company-size.js";
 
 const NEW = { periodStart: "2025-04-06", periodEnd: "2026-04-05" };
 const EARLIER = { periodStart: "2025-04-05", periodEnd: "2026-04-04" };
@@ -85,5 +91,64 @@ describe("the size of a company", () => {
     const lastYearOver = { priorAverageNumberOfEmployees: 11 };
     expect(book(atLimit, atLimit, lastYearOver)).toBe("micro");
     expect(book(atLimit, { ...atLimit, prepaymentsAccruedIncome: 60_001 }, lastYearOver)).toBe("small");
+  });
+});
+
+describe("the size of a company whose employees the accounts do not give", () => {
+  const bookCompany = ({ turnover = 1, total = 1, employees, lastYear = {}, period = NEW }) =>
+    sizeOfBookCompany({
+      ...period,
+      averageNumberOfEmployees: employees,
+      profitAndLoss: { turnover },
+      balanceSheet: { currentYear: { currentAssets: total }, priorYear: {} },
+      ...lastYear,
+    });
+
+  test.each([
+    ["within both other micro limits", { turnover: 1_000_000, total: 500_000 }, "micro"],
+    ["over the micro turnover alone", { turnover: 1_000_001, total: 500_000 }, "micro-or-small"],
+    ["over the micro total alone", { turnover: 1_000_000, total: 500_001 }, "micro-or-small"],
+    ["over both other micro limits", { turnover: 1_000_001, total: 500_001 }, "small"],
+    ["over the small turnover alone", { turnover: 15_000_001, total: 500_001 }, "small-or-larger"],
+    ["over the small turnover, within the micro total", { turnover: 15_000_001, total: 500_000 }, "micro-or-small-or-larger"],
+    ["over both other small limits", { turnover: 15_000_001, total: 7_500_001 }, "larger"],
+    ["over an earlier year's micro turnover alone", { turnover: 632_001, total: 316_000, period: EARLIER }, "micro-or-small"],
+  ])("%s", (_kind, accounts, size) => {
+    expect(bookCompany(accounts)).toBe(size);
+    const sizes = new Set([0, 10, 11, 50, 51, 5000].map((employees) => bookCompany({ ...accounts, employees })));
+    expect([...sizes].join("-or-"), "the sizes of every number of employees").toBe(size);
+  });
+
+  test("over the micro limits last year, it is small for every number this year", () => {
+    const lastYear = { priorAverageNumberOfEmployees: 11, priorYearProfitAndLoss: { turnover: 1_000_001 } };
+    expect(bookCompany({ turnover: 1_000_001, total: 500_000, lastYear })).toBe("small");
+  });
+
+  test("small company accounts turn on them when the turnover is over the small limit", () => {
+    const size = (turnover) => sizeOfSmallAccounts({ ...NEW, profitAndLoss: { currentYear: { turnover } } });
+    expect(size(15_000_001)).toBe("small-or-larger");
+    expect(size(15_000_000)).toBe("small");
+  });
+
+  test("a form asks for them when the size turns on them, and says nothing when it does not", () => {
+    for (const size of ["micro", "small", "larger"]) expect(sizeTurnsOnEmployeesText(size, "book.json")).toBe("");
+    for (const [size, words] of [
+      ["micro-or-small", "With 10 or fewer it is a micro-entity. With more it is a small company"],
+      ["small-or-larger", "With 50 or fewer it is a small company. With more it is a larger one"],
+      [
+        "micro-or-small-or-larger",
+        "With 10 or fewer it is a micro-entity, and with 11 to 50 a small company. With more it is a larger one",
+      ],
+    ]) {
+      const text = sizeTurnsOnEmployeesText(size, "book.json");
+      expect(text).toContain("book.json does not say how many employees the company had");
+      expect(text).toContain(words);
+      expect(text).toMatch(/Enter the average number of employees\.$/);
+    }
+    expect(["micro", "micro-or-small", "micro-or-small-or-larger", "small", "small-or-larger", "larger"].filter(canBeMicroEntity)).toEqual([
+      "micro",
+      "micro-or-small",
+      "micro-or-small-or-larger",
+    ]);
   });
 });

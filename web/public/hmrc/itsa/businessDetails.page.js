@@ -207,10 +207,7 @@ async function handleFormSubmission(event) {
       const authResponseUrl = await window.authUrlBuilder.buildHmrcAuthUrl(state, oauthScope, hmrcAccount || "live");
       console.log("Generated HMRC Auth URL:", authResponseUrl);
 
-      showStatus(
-        siteText("widget.hmrc-auth-redirecting", "Redirecting to HMRC for authentication at {url}...", { url: authResponseUrl }),
-        "info",
-      );
+      showStatus(siteText("widget.hmrc-auth-redirecting", "Opening HMRC's sign-in page..."), "info");
 
       try {
         window.__correlation?.prepareRedirect?.();
@@ -293,6 +290,44 @@ function el(tag, className, text) {
   return node;
 }
 
+// A radio button that fills the business ID in on the next pages. HMRC's type is its label on the screen; two
+// businesses of one type differ by name and ID, so a screen reader hears the whole row.
+function businessRadio(business, index, isPicked) {
+  const radio = document.createElement("input");
+  radio.type = "radio";
+  radio.name = "pickedBusiness";
+  radio.id = `business-${index}`;
+  radio.value = business.businessId;
+  radio.setAttribute("aria-labelledby", ["type", "name", "id"].map((part) => `business-${index}-${part}`).join(" "));
+  radio.addEventListener("change", () => window.CarriedIdentifiers.remember("businessId", radio.value));
+  radio.checked = isPicked;
+  return radio;
+}
+
+function businessRow(business, index, headings, isPicked) {
+  const type = el("label", "", business.typeOfBusiness || "");
+  type.id = `business-${index}-type`;
+  const typeCell = el("td");
+  if (business.businessId) {
+    type.htmlFor = `business-${index}`;
+    const choice = el("div", "choice");
+    choice.append(businessRadio(business, index, isPicked), type);
+    typeCell.append(choice);
+  } else {
+    typeCell.append(type.textContent);
+  }
+  const nameCell = el("td", "", business.tradingName || "-");
+  nameCell.id = `business-${index}-name`;
+  const idCell = el("td", "", business.businessId || "");
+  idCell.id = `business-${index}-id`;
+  const row = document.createElement("tr");
+  [typeCell, nameCell, idCell].forEach((cell, column) => {
+    cell.dataset.label = headings[column];
+    row.append(cell);
+  });
+  return row;
+}
+
 function displayBusinesses(businesses) {
   const tableContainer = document.getElementById("businessDetailsTable");
 
@@ -303,29 +338,33 @@ function displayBusinesses(businesses) {
     return;
   }
 
-  const headerRow = document.createElement("tr");
-  [
+  const headings = [
     siteText("itsa.business-type", "Business type"),
     siteText("itsa.trading-name", "Trading name"),
     siteText("itsa.business-id", "Business ID"),
-  ].forEach((heading) => headerRow.append(el("th", "", heading)));
+  ];
+  const headerRow = document.createElement("tr");
+  headings.forEach((heading) => headerRow.append(el("th", "", heading)));
   const thead = document.createElement("thead");
   thead.append(headerRow);
 
   const tbody = document.createElement("tbody");
-  businesses.forEach((business) => {
-    const row = document.createElement("tr");
-    row.append(
-      el("td", "", business.typeOfBusiness || ""),
-      el("td", "", business.tradingName || "-"),
-      el("td", "", business.businessId || ""),
-    );
-    tbody.append(row);
-  });
+  // The only business is picked at once. With more, the one that an earlier page carried is, when HMRC lists it.
+  if (businesses.length === 1) window.CarriedIdentifiers.remember("businessId", businesses[0].businessId);
+  const carriedId = window.CarriedIdentifiers.recall("businessId");
+  tbody.append(
+    ...businesses.map((business, index) => businessRow(business, index, headings, !!carriedId && business.businessId === carriedId)),
+  );
 
-  const table = el("table", "results-table");
+  const table = el("table", "results-table business-picker");
   table.append(thead, tbody);
-  tableContainer.replaceChildren(table);
+  const picker = document.createElement("fieldset");
+  // The card is the frame: a second one leaves a narrow phone too little width for a business type.
+  Object.assign(picker.style, { border: "0", margin: "0", padding: "0" });
+  const legend = el("legend", "", siteText("itsa-business-details.pick-business", "Pick the business for the next pages"));
+  legend.style.padding = "0";
+  picker.append(legend, table);
+  tableContainer.replaceChildren(picker);
 }
 
 document.getElementById("toggleSearchCriteriaBtn")?.addEventListener("click", () => {

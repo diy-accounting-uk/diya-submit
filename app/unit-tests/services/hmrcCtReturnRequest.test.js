@@ -200,6 +200,35 @@ describe("buildCtReturnDocuments", () => {
   });
 });
 
+describe("the previous year's employees in the accounts of the return", () => {
+  const COUNT = /<ix:nonFraction name="[a-z-]*:?AverageNumberEmployeesDuringPeriod" contextRef="([^"]+)"[^>]*>([^<]+)</g;
+  const countsOf = (document) => [...document.matchAll(COUNT)].map(([, , count]) => count);
+  const accountsOf = (body) => {
+    const errors = [];
+    const { request } = { request: extractAndValidateCtReturnParameters({ body: JSON.stringify(body) }, errors, UNSENT) };
+    expect(errors).toEqual([]);
+    return buildCtReturnDocuments(request).accountsIxbrl;
+  };
+  const UNSENT = { requireReviewedBoxes: false, requireGatewayCredentials: false };
+
+  test.each([
+    ["small company", buildCtReturnBodyFromBook],
+    ["micro-entity", buildMicroCtReturnBodyFromBook],
+  ])(
+    "%s accounts carry them in the tag of this year's, on the previous period, and leave them out when none are given",
+    async (_kind, build) => {
+      const body = await build();
+      const document = accountsOf({ ...body, priorAverageEmployees: 7 });
+      expect(countsOf(document)).toEqual([String(body.averageEmployees), "7"]);
+      const [[, thisYear], [, lastYear]] = [...document.matchAll(COUNT)];
+      const contextEnd = (id) => new RegExp(`id="${id}">[\\s\\S]*?<xbrli:endDate>([^<]+)<`).exec(document)[1];
+      expect(contextEnd(thisYear)).toBe(body.periodEnd);
+      expect(contextEnd(lastYear) < body.periodStart).toBe(true);
+      expect(countsOf(accountsOf(body))).toEqual([String(body.averageEmployees)]);
+    },
+  );
+});
+
 describe("a micro-entity's Company Tax Return", () => {
   let microBody;
 

@@ -43,12 +43,12 @@ export function flatRateRefusal({ workbook, tabs, rateChanges }, periodEnd) {
   const instead = sheet
     ? siteText(
         "vat.flat-rate-tab",
-        "Your VAT workbook {workbook} has the nine boxes. On the VAT form, open “Your own spreadsheet?” and load {workbook}. Choose the sheet {sheet}, and G9 as the cell that holds box 1.",
+        "Your VAT workbook {workbook} has the nine boxes. On this page, open “Your own spreadsheet?” and load {workbook}. Choose the sheet {sheet}, and G9 as the cell that holds box 1.",
         { workbook, sheet },
       )
     : siteText(
         "vat.flat-rate-any-tab",
-        "The VAT workbook that you keep, {workbook}, has the nine boxes. On the VAT form, open “Your own spreadsheet?” and load {workbook}. Choose the sheet of your quarter, from VATQtr1 to VATQtr5, and G9 as the cell that holds box 1.",
+        "The VAT workbook that you keep, {workbook}, has the nine boxes. On this page, open “Your own spreadsheet?” and load {workbook}. Choose the sheet of your quarter, from VATQtr1 to VATQtr5, and G9 as the cell that holds box 1.",
         { workbook },
       );
   // The workbook's own boxes 6 and 7 follow the scheme of the quarter's last month.
@@ -118,8 +118,7 @@ async function openWorkbook(zip) {
   return { sheets: [...paths.keys()], cellsOf };
 }
 
-async function workbooksOf(kind, bytes) {
-  const set = await (kind === "workbook" ? workbookSetFromWorkbook("workbook.xlsx", bytes) : workbookSetFromZipBytes(bytes));
+async function workbooksOf(set) {
   return Promise.all(set.names().map(async (name) => openWorkbook(await set.zip(name))));
 }
 
@@ -183,7 +182,16 @@ async function vatTabs(workbook) {
 export async function flatRateWorkbookOf(bytes) {
   const kind = await detectBookSource(bytes);
   if (!["workbook", "package-zip", "package-set"].includes(kind)) return null;
-  const workbooks = await workbooksOf(kind, bytes);
+  return flatRateWorkbookIn(await (kind === "workbook" ? workbookSetFromWorkbook("workbook.xlsx", bytes) : workbookSetFromZipBytes(bytes)));
+}
+
+/**
+ * As flatRateWorkbookOf, for the workbooks that a read used. A zip can hold a second copy that the person did not pick, and
+ * that copy says nothing of their records.
+ * @param {object} set - the workbookSet of the engine's read
+ */
+export async function flatRateWorkbookIn(set) {
+  const workbooks = await workbooksOf(set);
   const sales = (await Promise.all(workbooks.filter(holding("OpeningDebtors", "ClosingDebtors")).map(salesTabs))).flat();
   const vat = (await Promise.all(workbooks.filter(holding("VATQtr1", "Vatinterface")).map(vatTabs))).flat();
   const deciding = sales.length > 0 ? sales : vat;

@@ -125,6 +125,14 @@ async function shoot(page, name) {
 
 const status = (page) => page.locator("#booksImportStatus");
 
+async function bestPracticeFaults(page) {
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  return page.evaluate(async () => {
+    const { violations } = await window.axe.run(document, { runOnly: ["best-practice"] });
+    return violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`);
+  });
+}
+
 test.describe("foreign property year-end adjustments", () => {
   test("shows HMRC's figures for each country of a foreign property summary", async ({ page }) => {
     const calls = await openPage(page, { summary: COUNTRY_SUMMARY });
@@ -262,6 +270,27 @@ test.describe("foreign property year-end adjustments", () => {
     await expect(page.locator(".foreign-summary-entry h4")).toHaveText(["France", "Spain"]);
     await expect(page.locator("#adjust-1-totalRentsReceived")).toHaveValue("-£500.00");
   });
+
+  for (const [language, welsh, names] of [
+    ["English", false, ["What you adjusted", "Your year-end totals"]],
+    ["Welsh", true, ["Beth a addaswyd gennych", "Eich cyfansymiau diwedd blwyddyn"]],
+  ]) {
+    test(`the figures of the result stand one level under its heading, in ${language}`, async ({ page }) => {
+      await openPage(page, { summary: COUNTRY_SUMMARY, welsh });
+      await trigger(page, "2025-26");
+      await fillFromForeignBook(page, { lines: JOURNALS });
+      await page.locator("#submitAdjustmentBtn").click();
+      await page.locator("#itsaCheckConfirmation").check();
+      await page.locator("#itsaCheckFileBtn").click();
+      await expect(page.locator("#adjustedTotals table")).toBeVisible();
+      const levels = await page
+        .locator("#adjustmentResults :is(h2, h3, h4)")
+        .evaluateAll((headings) => headings.map((heading) => heading.getAttribute("aria-level") ?? heading.tagName[1]));
+      expect(levels).toEqual(["2", "3", "3"]);
+      await expect(page.locator("#adjustmentSummary h4")).toHaveText(names);
+      expect(await bestPracticeFaults(page)).toEqual([]);
+    });
+  }
 
   test("confirms the summary with no adjustment, through the check page", async ({ page }) => {
     const calls = await openPage(page, { summary: COUNTRY_SUMMARY });

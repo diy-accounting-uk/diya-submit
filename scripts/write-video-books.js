@@ -24,16 +24,23 @@ const BUILDER_FIXTURE = "brickwork-pro-se-vat";
 // The same business a year on, for a video that files the period HMRC holds open now.
 const LATER_YEAR_BOOKS = [{ fixtureName: BUILDER_FIXTURE, years: 1, bookName: "brickwork-pro-se-vat-2026-27" }];
 const FIXED_ASSET_PURCHASES = accountOfLongCode("se", "fixed-asset-purchases");
-// The van is paid for with the bills of October in the fixture, and with those of May here.
-const VAN = { bought: "04-08", payment: "BNK-CR-002", paymentInFixture: "BNK-CR-007" };
+// The van is paid for with the bills of October in the fixture, and with those of May here. Its VAT is reclaimed in the
+// quarter that it is bought in, so the VAT payment of each quarter moves with it.
+const VAN = {
+  bought: "04-08",
+  payment: "BNK-CR-002",
+  paymentInFixture: "BNK-CR-007",
+  vatPayment: "BNK-RV-002",
+  vatPaymentInFixture: "BNK-RV-003",
+};
 
 const dayOf = (value) => (value instanceof Date ? value.toISOString() : String(value)).slice(0, 10);
 
 /**
  * The builder's book as the Income Tax videos show it. A trader who claims the annual investment allowance keeps
  * traditional accounts, because the cash basis has no capital allowance for a van. The year is the tax year, so each
- * quarter holds its own days, and the van is bought in the first quarter, because the book spreads its depreciation over
- * all four.
+ * quarter holds its own days, and the van is bought in the first quarter, because the depreciation starts in the quarter
+ * of the purchase.
  */
 function incomeTaxBook(years, load) {
   const { book, lines } = shiftBookYears(load(BUILDER_FIXTURE), years);
@@ -41,11 +48,14 @@ function incomeTaxBook(years, load) {
   const firstDay = `${startYear}-04-06`;
   const vanBought = `${startYear}-${VAN.bought}`;
   const van = lines.find(({ accountMainID }) => accountMainID === FIXED_ASSET_PURCHASES);
-  const amountPaid = ({ documentReference, amount }) => {
-    if (documentReference === VAN.payment) return amount + van.amount;
-    if (documentReference === VAN.paymentInFixture) return amount - van.amount;
-    return amount;
+  const vanVat = van.amount - van.amount / (1 + van.taxRate);
+  const changeOfPayment = {
+    [VAN.payment]: van.amount,
+    [VAN.paymentInFixture]: -van.amount,
+    [VAN.vatPayment]: -vanVat,
+    [VAN.vatPaymentInFixture]: vanVat,
   };
+  const amountPaid = ({ documentReference, amount }) => amount + (changeOfPayment[documentReference] ?? 0);
   const dayInTheYear = (line) => {
     if (line === van) return vanBought;
     return dayOf(line.postingDate) < firstDay ? firstDay : line.postingDate;
@@ -76,8 +86,8 @@ function hmrcListedBusinessBook(load) {
   return { bookName: "hill-street-builders-2024-25", data: { book: { ...book, entityInformation }, lines } };
 }
 
-// The builder's book as the year goes on: a bill for bricks that the first update left out, then the journal at the year
-// end that adds an invoice left out of the sales.
+// The builder's book after the first update: one with a bill for bricks that the update left out, and one at the year end,
+// with the journal that adds an invoice left out of the sales. The year-end book holds the first quarter as it was filed.
 const LEFT_OUT_BRICKS = {
   entryNumber: "TXN-9001",
   sourceJournalID: "purchases",
@@ -109,7 +119,7 @@ function builderBooks(load) {
   return [
     { bookName: "brickwork-pro-income-tax-2026-27", data: { book, lines } },
     { bookName: "brickwork-pro-se-vat-2026-27-corrected", data: { book, lines: [...lines, LEFT_OUT_BRICKS] } },
-    { bookName: "brickwork-pro-se-vat-2026-27-year-end", data: { book, lines: [...lines, LEFT_OUT_BRICKS, INVOICE_LEFT_OUT] } },
+    { bookName: "brickwork-pro-se-vat-2026-27-year-end", data: { book, lines: [...lines, INVOICE_LEFT_OUT] } },
   ];
 }
 

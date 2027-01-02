@@ -162,9 +162,7 @@ function nodeAbsentPlugin(resources) {
 // Overtype detection compares an uploaded workbook's formulas to the product
 // templates, which are not part of the published package and are too large to
 // ship in the bundle. The filing derivations never read its result.
-const OVERTYPE_SIDECAR_STUB_SOURCE = `export const BST_TEMPLATE_PATH = "";
-export async function overtypedCells() { return {}; }
-export async function ltdOvertypeBaseline() { return {}; }`;
+const OVERTYPE_SIDECAR_STUB_SOURCE = "export async function overtypedIn() { return {}; }";
 
 function overtypeSidecarAbsentPlugin() {
   return {
@@ -272,7 +270,9 @@ useSchemas(SCHEMAS);
 useCanonicalSchemas(SCHEMAS);
 import { readBookSource as readBookSourceWith, readBookSources as readBookSourcesWith } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-interchange.js";
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
-export const readBookSource = (bytes, name, { yearEnd } = {}) => readBookSourceWith(bytes, name, { products: PRODUCTS, yearEnd });
+export const readBookSource = (bytes, name, { yearEnd, use } = {}) => readBookSourceWith(bytes, name, { products: PRODUCTS, yearEnd, use });
+export { openingBalanceDifference } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-edits-opening.js";
+export { figuresHeldBack } from "@diy-accounting-uk/diya-gl/dist/app/lib/book-needs.js";
 export { differingFigures } from "@diy-accounting-uk/diya-gl/dist/app/lib/workbook-agreement.js";
 export const readBookSources = (files, deps = {}) => readBookSourcesWith(files, { products: PRODUCTS, ...deps });
 export { deriveVatReturn, deriveItsaQuarterlyUpdate, deriveItsaAnnualSubmission, deriveUkPropertyPeriod, deriveUkPropertyAnnual, deriveForeignPropertyPeriod, deriveForeignPropertyAnnual } from "@diy-accounting-uk/diya-gl";
@@ -308,7 +308,7 @@ export async function readWorkbookCells(bytes) {
   return { sheetNames, cell, vatTab: (sheet) => vatTabOf(sheetNames, sheet, (ref) => cell(sheet, ref)) };
 }
 import { vatTabOf } from "./app/services/vatFlatRate.js";
-export { flatRateRefusal, flatRateWorkbookOf, withFlatRateScheme } from "./app/services/vatFlatRate.js";
+export { flatRateRefusal, flatRateWorkbookIn, flatRateWorkbookOf, withFlatRateScheme } from "./app/services/vatFlatRate.js";
 export { isCompanyPackage } from "./app/services/companyPackage.js";
 export { stampBook } from "@diy-accounting-uk/diya-gl/dist/app/lib/provenance.js";
 export { buildBookFromRegister, RegisterBookError } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-register-book.js";

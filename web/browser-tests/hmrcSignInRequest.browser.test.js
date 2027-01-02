@@ -205,6 +205,25 @@ test("a press goes to HMRC's sign-in, and its return sends what was pressed", as
   await expect.poll(() => writesOf(sent), { timeout: 15_000 }).toHaveLength(1);
 });
 
+test("while HMRC's sign-in opens, the page says so and shows no address", async ({ page }) => {
+  await serve(page);
+  // Playwright reads nothing from a page that is on its way to another, so the page gives each status as it shows it.
+  const shown = [];
+  await page.exposeFunction("recordStatus", (text) => shown.push(text));
+  await page.addInitScript(() =>
+    document.addEventListener("DOMContentLoaded", () => {
+      const status = document.getElementById("statusMessagesContainer");
+      if (status) new MutationObserver(() => window.recordStatus(status.textContent)).observe(status, { childList: true, subtree: true });
+    }),
+  );
+  await page.goto(`${SITE_ORIGIN}/hmrc/itsa/businessDetails.html`);
+  await page.fill("#nino", YEAR.nino);
+  await page.locator("#retrieveBtn").click();
+  await page.waitForURL(/\/oauth\/authorize/);
+  expect(shown.join("\n")).toContain("Opening HMRC's sign-in page...");
+  expect(shown.join("\n")).not.toMatch(/https?:|client_id|state=/);
+});
+
 test("the browser's Back button from HMRC's sign-in brings back the page with nothing waiting", async ({ page }) => {
   await serve(page);
   const calculation = SENDING_PAGES.find(({ name }) => name === "taxCalculation");

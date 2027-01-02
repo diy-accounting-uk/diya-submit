@@ -58,11 +58,11 @@
     }
   },
   "exemptions": {
-    "text": "Some people are exempt from Making Tax Digital for Income Tax, such as people who are digitally excluded. HMRC gives some exemptions automatically and others need an application. Some are permanent and some last until April 2027 at the earliest. A person who is exempt still sends a Self Assessment tax return.",
+    "text": "Some people are exempt from Making Tax Digital for Income Tax, such as people who are digitally excluded. HMRC gives some exemptions automatically and others need an application. Some are permanent and some last until April 2027 at the earliest. Autumn Budget 2026 announced more. These people are exempt until further notice: a person who is eligible for qualifying care relief, such as a foster carer; a non-UK resident foreign entertainer or sportsperson; and a person for whom HMRC cannot provide a digital service, for example because they are insolvent and blocked from signing up. These people are exempt until their residence status is confirmed: a person who becomes a non-UK resident in the 2026 to 2027 tax year, and a person who reasonably expects to be a non-UK resident in the 2027 to 2028 tax year. A person who is exempt still sends a Self Assessment tax return.",
     "source": {
       "title": "Find out if you can get an exemption from Making Tax Digital for Income Tax",
       "url": "https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax",
-      "retrieved": "2026-12-30"
+      "retrieved": "2027-01-02"
     }
   }
 }

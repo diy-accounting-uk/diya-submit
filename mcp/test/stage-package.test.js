@@ -74,16 +74,21 @@ describe("the staged package", () => {
   });
 
   test("vendors the app/services modules the tools import", () => {
-    expect(vendored).toEqual(expect.arrayContaining(["services/microEntityAccounts.js", "services/paypalTransactions.js"]));
-    for (const name of vendored) expect(existsSync(join(staged, "lib", "vendored", "app", name)), name).toBe(true);
+    expect(vendored).toEqual(expect.arrayContaining(["app/services/microEntityAccounts.js", "app/services/paypalTransactions.js"]));
+    for (const name of vendored) expect(existsSync(join(staged, "lib", "vendored", name)), name).toBe(true);
+  });
+
+  test("vendors the module of the pages that the tools import, with what it imports", () => {
+    expect(vendored).toEqual(expect.arrayContaining(["web/public/lib/register-sentences.js", "web/public/lib/engine-words.js"]));
+    for (const name of vendored) expect(existsSync(join(staged, "lib", "vendored", name)), name).toBe(true);
   });
 
   test("vendors the modules a vendored module imports relatively, keeping the layout", () => {
     expect(vendored).toEqual(
       expect.arrayContaining([
-        "services/smallCompanyAccounts.js",
-        "services/smallCompanyAccountsFromResults.js",
-        "services/ct600Figures.js",
+        "app/services/smallCompanyAccounts.js",
+        "app/services/smallCompanyAccountsFromResults.js",
+        "app/services/ct600Figures.js",
       ]),
     );
     const fromResults = readFileSync(join(staged, "lib", "vendored", "app", "services", "smallCompanyAccountsFromResults.js"), "utf8");
@@ -92,7 +97,7 @@ describe("the staged package", () => {
 
   test("leaves no import that reaches outside the package", () => {
     for (const file of javascriptFilesUnder(join(staged, "lib"))) {
-      expect(readFileSync(file, "utf8"), file).not.toMatch(/from\s+["'](\.\.\/)+app\//);
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/from\s+["'](\.\.\/){2,}(app|web)\//);
     }
   });
 

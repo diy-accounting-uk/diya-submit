@@ -16,7 +16,6 @@ import {
   FIXTURE_DAILY_CHARTS,
   FIXTURE_REVIEWED_CHARTS,
   FIXTURE_COST_DRIVERS,
-  FIXTURE_PAID_SUBSCRIBERS,
   FIXTURE_PAGE_VISITORS,
   FIXTURE_SNAPSHOT_WITH_CHARTS,
   FIXTURE_DATA,
@@ -893,25 +892,6 @@ test.describe("Operator Dashboard", () => {
       "£1,250.00",
     );
     await expect(panel.locator('.company-accounts-row[data-observation-id="company-runway-months"] td').nth(1)).toHaveText("14.25 months");
-  });
-
-  test("lists paying subscribers by channel and bundle under Conversion to paid, or says none are published", async ({ page }) => {
-    await setupRoutes(page, { snapshotBody: { ...FIXTURE_SNAPSHOT, paidSubscribers: FIXTURE_PAID_SUBSCRIBERS } });
-    await loadDashboard(page);
-
-    const section = page.locator('.objective[data-objective-id="conversion-to-paid"]');
-    await expect(section.locator(".paid-subscribers h3")).toHaveText("Paying subscribers by channel and bundle, 2026-10");
-    await expect(section.locator(".paid-subscribers h3")).toHaveAttribute("title", /Customers with a paid subscription charge/);
-    const rows = section.locator("tr.paid-subscribers-row");
-    await expect(rows).toHaveCount(2);
-    await expect(rows.nth(0).locator("td")).toHaveText(["google-ads", "resident-vat", "3", "£27.00", "£324.00"]);
-    await expect(section.locator("tr.paid-subscribers-total td")).toHaveText(["All channels", "All bundles", "4", "£46.00", "£552.00"]);
-
-    await setupRoutes(page);
-    await loadDashboard(page);
-    await expect(page.locator('.objective[data-objective-id="conversion-to-paid"] .paid-subscribers')).toContainText(
-      "No paying subscribers published yet.",
-    );
   });
 
   test("shows the income, costs, share, budget and what is left to spend", async ({ page }) => {

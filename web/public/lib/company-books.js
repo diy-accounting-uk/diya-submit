@@ -10,6 +10,7 @@
 // holdings only: no date of birth, nationality or shareholder's address reaches it.
 
 import { bookTexts, diyaGlBookAddress } from "./diya-gl-link.js";
+import { differenceSentence, refusalSentence, unreadableSentence } from "./register-sentences.js";
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
@@ -78,7 +79,9 @@ export async function companyBooks(bundle, { profile, officers, filedDocument, f
       filed = { texts: bookTexts(bundle, read.book, read.lines) };
       input.lastAccounts = read.accounts;
     } catch (error) {
-      unread = error.message;
+      if (error.name === "IxbrlError") unread = unreadableSentence(error);
+      else if (error.name === "UnknownBookSourceError") unread = unreadableSentence({ code: "not-ixbrl", values: { name: null } });
+      else throw error;
     }
   }
   const next = await bundle.buildBookFromRegister(input);
@@ -111,40 +114,6 @@ async function newestFiledDocument(companyNumber, { getFiledAccounts, getFiledAc
   const newest = sets.find((set) => set.ixbrl);
   if (!newest) return null;
   return (await getFiledAccountsDocument(companyNumber, newest.transactionId)).document;
-}
-
-const wholePounds = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
-const poundsAndPence = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", minimumFractionDigits: 2 });
-const ISO_DATE_IN_TEXT = /(\d{4}-\d{2}-\d{2})/;
-const WHOLE_NUMBER = /-?\d+/g;
-const FRACTION_AT_START = /^\.\d+/;
-const pounds = (amount) => (Number.isInteger(amount) ? wholePounds : poundsAndPence).format(amount);
-
-/**
- * A difference the book builder found, with its dates written as the page writes dates and, in the
- * lines that compare the book with the filed accounts, each figure as an amount in pounds.
- * @param {{code: string, text: string}} difference
- * @param {(iso: string) => string} formatDate
- */
-export function differenceText({ code, text }, formatDate) {
-  const writeFigure = code === "filed-accounts" ? (figure) => pounds(Number(figure)) : (figure) => figure;
-  const writeNumbers = (segment) => {
-    let written = "";
-    let consumed = 0;
-    for (const { 0: integer, index } of segment.matchAll(WHOLE_NUMBER)) {
-      if (index < consumed) continue;
-      let end = index + integer.length;
-      const fraction = FRACTION_AT_START.exec(segment.slice(end));
-      if (fraction) end += fraction[0].length;
-      written += segment.slice(consumed, index) + writeFigure(segment.slice(index, end));
-      consumed = end;
-    }
-    return written + segment.slice(consumed);
-  };
-  return text
-    .split(ISO_DATE_IN_TEXT)
-    .map((part, position) => (position % 2 === 1 ? formatDate(part) : writeNumbers(part)))
-    .join("");
 }
 
 async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books) {
@@ -189,7 +158,7 @@ async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books
   if (next.differences.length > 0) {
     review.appendChild(element("p", { class: "hint" }, siteText("ch.books.differences", "What to check in the book:")));
     const list = element("ul", { id: "companyBooksDifferences" });
-    for (const difference of next.differences) list.appendChild(element("li", {}, differenceText(difference, formatDate)));
+    for (const difference of next.differences) list.appendChild(element("li", {}, differenceSentence(difference)));
     review.appendChild(list);
   }
   const actions = element("p", { class: "revision-downloads-actions", id: "companyBooksActions" });
@@ -219,6 +188,18 @@ async function renderBooks(holder, { profile, diyaGlBaseUrl, formatDate }, books
   review.appendChild(actions);
   holder.querySelector("#companyBooksReview")?.remove();
   holder.appendChild(review);
+}
+
+// Why the shareholders and the capital did not reach the book: the package's refusal, or what the register's route answered.
+function notAddedReason(error) {
+  if (error.name === "RegisterBookError") return refusalSentence(error);
+  if (error.body?.reason === "made-up-date-after-today") {
+    return siteText(
+      "ch.cs.made-up-date-after-today",
+      "This date is after today. Companies House reads the register only up to today, so file this statement on or after the date it is made up to.",
+    );
+  }
+  return error.message;
 }
 
 function capitalForm(onCode) {
@@ -266,13 +247,7 @@ function capitalForm(onCode) {
       status.textContent = siteText("ch.books.capital-added", "The shareholders and the share capital are in the book.");
     } catch (error) {
       console.error("Could not add the shareholders and capital to the book:", error);
-      status.textContent =
-        error.body?.reason === "made-up-date-after-today"
-          ? siteText(
-              "ch.cs.made-up-date-after-today",
-              "This date is after today. Companies House reads the register only up to today, so file this statement on or after the date it is made up to.",
-            )
-          : error.message;
+      status.textContent = notAddedReason(error);
     } finally {
       button.disabled = false;
     }
@@ -325,7 +300,10 @@ export async function renderCompanyBooks(holder, { profile, diyaGlBaseUrl, forma
     status.textContent = "";
   } catch (error) {
     console.error("Could not make the company's books:", error);
-    status.textContent = siteText("ch.books.failed", "The DIYA-GL books could not be made: {reason}", { reason: error.message });
+    status.textContent =
+      error.name === "RegisterBookError"
+        ? siteText("ch.books.failed", "The DIYA-GL books could not be made: {reason}", { reason: refusalSentence(error) })
+        : siteText("ch.books.failed-unexpected", "The DIYA-GL books could not be made from what Companies House holds. Try again later.");
     return;
   }
   holder.appendChild(

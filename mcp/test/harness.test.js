@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
+import { readFileSync } from "node:fs";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createSession } from "../lib/book-tools.js";
@@ -24,6 +26,18 @@ describe("harness tool calls", () => {
     const { serverName, tools } = await listHarnessTools(sessionWithBearer());
     expect(serverName).toBe("diya-submit");
     expect(tools.map((tool) => tool.name)).toContain("list_vat_obligations");
+  });
+
+  it("has every filing tool that the site and the README name, and no other", async () => {
+    const { tools } = await listHarnessTools(sessionWithBearer());
+    const filingTools = tools.map((tool) => tool.name).filter((name) => name.startsWith("submit_"));
+    const connectorPage = readFileSync(new URL("../../web/public/mcp.html", import.meta.url), "utf8");
+    const ownServerSection = connectorPage.slice(connectorPage.indexOf("The submission MCP on your computer"));
+    const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+    const toolTable = readme.slice(readme.indexOf("## Tools"));
+    const filingToolsNamedIn = (text) => [...new Set(text.match(/\bsubmit_\w+/g))].sort();
+    expect(filingToolsNamedIn(ownServerSection)).toEqual(filingTools.sort());
+    expect(filingToolsNamedIn(toolTable)).toEqual(filingTools.sort());
   });
 
   it("calls list_vat_obligations through the MCP client and parses the answer", async () => {

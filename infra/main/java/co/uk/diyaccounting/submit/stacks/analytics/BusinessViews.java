@@ -136,7 +136,7 @@ public class BusinessViews extends Construct {
                     List.of("activity_events_all", "aliased_dynamo_passes")),
             new ViewDefinition(
                     "v_revenue_daily",
-                    "Stripe and PayPal revenue each day, by product, gross and net of payment fees",
+                    "Stripe and PayPal receipts less refunds and disputes each day, by product, gross and net of payment fees",
                     List.of("stripe_charges", "stripe_balance_transactions", "paypal_donations")),
             new ViewDefinition(
                     "v_hmrc_failures_by_class",
@@ -321,8 +321,10 @@ public class BusinessViews extends Construct {
                     List.of("activity_events_all")),
             new ViewDefinition(
                     "v_paid_subscribers_by_channel",
-                    "Live paid subscribers each month by acquisition source and bundle: active base, MRR and ARR",
+                    "Live paid subscribers each month by acquisition source and bundle: active base, MRR, ARR and cash",
                     List.of(
+                            "activity_events_all",
+                            "stripe_balance_transactions",
                             "aliased_stripe_charges",
                             "aliased_stripe_subscriptions",
                             "aliased_dynamo_subscriptions",

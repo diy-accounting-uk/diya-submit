@@ -128,10 +128,10 @@ describe("the review card page", () => {
       const rows = [...window.document.querySelectorAll("tbody tr")].map((row) => [...row.children].map((cell) => cell.textContent));
       expect(rows).toHaveLength(9);
       expect(rows.map((row) => row[0])).toEqual(["Box 1", "Box 2", "Box 3", "Box 4", "Box 5", "Box 6", "Box 7", "Box 8", "Box 9"]);
-      expect(rows[0][2]).toBe("£5,610.00");
-      expect(rows[4][2]).toBe("£1,821.00");
+      expect(rows[0][2]).toBe("£7,110.00");
+      expect(rows[4][2]).toBe("£3,681.00");
       expect(rows[5][2]).toBe("£28,050");
-      expect(rows[6][2]).toBe("£18,945");
+      expect(rows[6][2]).toBe("£19,305");
       expect(text(window, ".period")).toBe("BrickWork Pro Ltd, 1 April to 30 June 2025");
       expect(window.document.querySelectorAll("button")).toHaveLength(0);
       expect(text(window, "#rates-note")).toBe(derived.ratesNote);
@@ -143,7 +143,7 @@ describe("the review card page", () => {
       deliver({ jsonrpc: "2.0", method: "ui/notifications/tool-result", params: { content: [], structuredContent: prepared } });
       const amounts = [...window.document.querySelectorAll("tbody tr")].map((row) => row.lastElementChild.textContent);
       expect(text(window, "#rates-note")).toBe(prepared.ratesNote);
-      expect(amounts).toEqual(["£5,610.00", "£0.00", "£5,610.00", "£3,789.00", "£1,821.00", "£28,050", "£18,945", "£0", "£0"]);
+      expect(amounts).toEqual(["£7,110.00", "£0.00", "£7,110.00", "£3,429.00", "£3,681.00", "£28,050", "£19,305", "£0", "£0"]);
       const button = window.document.getElementById("open-form");
       expect(button.textContent).toBe("Open the VAT form with the figures");
       button.click();

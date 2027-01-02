@@ -25,6 +25,7 @@ import {
 import { deriveCompanyTaxReturn, deriveMicroEntityAccounts, deriveSmallCompanyAccounts } from "../lib/accounts-tools.js";
 import { deriveVatReturn } from "../lib/vat-tools.js";
 import { createServer, TOOLS } from "../lib/server.js";
+import { sizeOfBookCompany, sizeOfSmallAccounts } from "../../web/public/lib/company-size.js";
 import { HOSTED_TOOL_NAMES, hostedToolNames } from "../lib/hosted-tools.js";
 
 const FIXTURES = resolve(dirname(fileURLToPath(import.meta.url)), "fixtures");
@@ -189,6 +190,36 @@ describe("the accounts and Company Tax Return links", () => {
     expect(answer.instruction).toBe(ACCOUNTS_FILING_SENTENCE);
   });
 
+  it("each link of a company carries the figures of the previous year that its form reads", async () => {
+    const priorYear = {
+      periodStart: "2024-04-01",
+      periodEnd: "2025-03-31",
+      source: "entered",
+      averageEmployees: 11,
+      profitAndLoss: { salesTurnover: 1_200_000, purchases: 400_000 },
+    };
+    const withLastYear = { ...session, book: { ...session.book, "diya-gl:priorYear": priorYear } };
+    const derivedMicro = await deriveMicroEntityAccounts(withLastYear);
+    const micro = decodeFragment((await prepareMicroEntityAccounts(withLastYear)).link).figures;
+    expect(micro.priorYearProfitAndLoss).toMatchObject({ turnover: 1_200_000 });
+    expect(micro).toMatchObject({ priorAverageNumberOfEmployees: 11, priorYearSource: "entered" });
+    expect(sizeOfBookCompany(micro)).toBe(sizeOfBookCompany(derivedMicro));
+    const withoutLastYearsTurnover = { ...micro, priorYearProfitAndLoss: undefined };
+    expect([sizeOfBookCompany(micro), sizeOfBookCompany(withoutLastYearsTurnover)], "last year's turnover decides").toEqual([
+      "small",
+      "micro",
+    ]);
+
+    const taxReturn = decodeFragment((await prepareCompanyTaxReturn(withLastYear)).link).figures;
+    expect(taxReturn).toMatchObject({ averageNumberOfEmployees: 3, priorAverageNumberOfEmployees: 11 });
+
+    const derivedSmall = await deriveSmallCompanyAccounts(withLastYear);
+    const small = decodeFragment((await prepareSmallCompanyAccounts(withLastYear)).link).figures;
+    expect(small).toMatchObject({ priorAverageNumberOfEmployees: 11, priorYearSource: "entered" });
+    expect(small.profitAndLoss.priorYear).toEqual(derivedSmall.profitAndLoss.priorYear);
+    expect(sizeOfSmallAccounts(small)).toBe(sizeOfSmallAccounts(derivedSmall));
+  });
+
   it("prepare_small_company_accounts links to the small company form with both formats, the balance sheet and the note", async () => {
     const derived = await deriveSmallCompanyAccounts(session);
     const answer = await prepareSmallCompanyAccounts(session);
@@ -211,7 +242,9 @@ describe("the accounts and Company Tax Return links", () => {
     const answer = await prepareCompanyTaxReturn(session);
     expect(entity).toBe("Precision Code Ltd");
     expect(new URL(answer.link).pathname).toBe("/companies-house/fileCompanyTaxReturn.html");
-    expect(decodeFragment(answer.link)).toEqual(derived);
+    const { averageNumberOfEmployees } = await deriveMicroEntityAccounts(session);
+    expect(averageNumberOfEmployees).toBe(3);
+    expect(decodeFragment(answer.link)).toEqual({ ...derived, figures: { ...derived.figures, averageNumberOfEmployees } });
     expect(answer.period).toEqual(derived.period);
     expect(answer.instruction).toBe(COMPANY_TAX_RETURN_FILING_SENTENCE);
   });

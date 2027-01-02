@@ -41,6 +41,49 @@ function lineForPerson(line) {
 // The library's note on the VAT Cash Accounting Scheme, which paymentDatesNote says beside the boxes.
 const isPaymentDatesNote = (note) => note.includes("VAT Cash Accounting Scheme");
 
+// The workbook of each product that holds the nine boxes, a sheet for each quarter.
+const VAT_WORKBOOKS = { Company: "Vatreturns.xlsx", SelfEmployed: "Vat.xlsx" };
+
+const OWN_BOXES =
+  "To correct them, work out the nine boxes in a spreadsheet of your own, with box 1 and box 4 corrected, and load it under “Your own spreadsheet?” on the VAT form.";
+
+function isWholeQuarter({ periodStart, periodEnd }) {
+  const [[startYear, startMonth, startDay], [endYear, endMonth]] = [periodStart, periodEnd].map((day) => day.split("-").map(Number));
+  return startDay === 1 && (endYear - startYear) * 12 + endMonth - startMonth === 2;
+}
+
+/**
+ * What the VAT form says of a spreadsheet's sub-contractors' bills with no VAT, which can be reverse charges: the VAT that
+ * box 1 and box 4 can each lack, or hold too much of, and how to correct them.
+ * @param {{reverseChargeUnsaid: {entryNumbers: string[], vat: number}, periodStart: string, periodEnd: string}} derived
+ * @param {string} product - the book's DIYA-GL product name
+ */
+export function reverseChargeNote({ reverseChargeUnsaid: { entryNumbers, vat }, ...period }, product) {
+  const count = entryNumbers.length;
+  const amount = Math.abs(vat).toLocaleString("en-GB", { style: "currency", currency: "GBP" });
+  const workbook = isWholeQuarter(period) && VAT_WORKBOOKS[product];
+  if (vat < 0) {
+    const tooHigh =
+      count === 1
+        ? `1 sub-contractor's credit note has no VAT, and a spreadsheet has no place to say that the reverse charge applies. If the credit note says that it does, box 1 and box 4 are each too high by up to ${amount}, and box 5 is right.`
+        : `${count} sub-contractors' bills or credit notes have no VAT, and a spreadsheet has no place to say that the reverse charge applies. If they say that it does, box 1 and box 4 are each too high by up to ${amount}, and box 5 is right.`;
+    const takeOff = `To correct them, open ${workbook} and take that VAT off G9 and off G15 on the sheet of your quarter, from VATQtr1 to VATQtr5. Save it and load it under “Your own spreadsheet?” on the VAT form. Choose that sheet, and G9 as the cell that holds box 1.`;
+    return [tooHigh, workbook ? takeOff : OWN_BOXES].join(" ");
+  }
+  const tooLow =
+    count === 1
+      ? `1 sub-contractor's bill has no VAT, and a spreadsheet has no place to say that the reverse charge applies. If the bill says that it does, box 1 and box 4 are each too low by up to ${amount}, and box 5 is right.`
+      : `${count} sub-contractors' bills or credit notes have no VAT, and a spreadsheet has no place to say that the reverse charge applies. If they say that it does, box 1 and box 4 are each too low by up to ${amount}, and box 5 is right.`;
+  const add = `To correct them, open ${workbook} and add that VAT to G9 and to G15 on the sheet of your quarter, from VATQtr1 to VATQtr5. Save it and load it under “Your own spreadsheet?” on the VAT form. Choose that sheet, and G9 as the cell that holds box 1.`;
+  return [tooLow, workbook ? add : OWN_BOXES].join(" ");
+}
+
+// The library ends its own text on the same bills with a tax code that nobody can give, and names them by entry number.
+function withoutLibraryNote(text, entryNumbers) {
+  const named = text.indexOf(`(${entryNumbers.join(", ")})`);
+  return named < 0 ? text : text.slice(0, text.lastIndexOf(". ", named) + 1);
+}
+
 /**
  * The VAT return of the session's loaded book, with the business it belongs to: a person can have the books of several
  * businesses open in several chats. It covers the quarter ending on periodEnd, or the days from periodStart to it.
@@ -54,9 +97,18 @@ export async function vatReturnOfSession(session, params = {}) {
   // The workbook's due date is a month after the period ends, not HMRC's deadline, so the answer leaves it out.
   const derived = await deriveVatReturnFromBook(session.book, session.lines, params);
   delete derived.dueDate;
+  const { reverseChargeUnsaid } = derived;
+  // Both name purchases by entry number, for a program that adds books up. reverseChargeNote says the same in words.
+  delete derived.workbookParts;
+  delete derived.reverseChargeUnsaid;
   const lines = Object.fromEntries(Object.entries(derived.lines).map(([box, boxLines]) => [box, boxLines.map(lineForPerson)]));
   const leftOut = derived.leftOut.map(listedLineForPerson);
   const sideUnclear = derived.sideUnclear.map(listedLineForPerson);
+  const notes = derived.notes.filter((note) => !isPaymentDatesNote(note));
+  const ofReverseCharge = reverseChargeUnsaid && {
+    reverseChargeNote: reverseChargeNote({ ...derived, reverseChargeUnsaid }, session.book.entityInformation?.["diya-gl:product"]),
+    workbookDifference: withoutLibraryNote(derived.workbookDifference ?? "", reverseChargeUnsaid.entryNumbers) || null,
+  };
   return {
     entity: businessOf(session.book),
     ...questionFields(derived),
@@ -66,7 +118,8 @@ export async function vatReturnOfSession(session, params = {}) {
     sideUnclear,
     ratesNote: vatRatesNote(derived.scheme),
     paymentDatesNote: vatPaymentDatesNote(),
-    notes: derived.notes.filter((note) => !isPaymentDatesNote(note)),
+    notes: reverseChargeUnsaid ? notes.map((note) => withoutLibraryNote(note, reverseChargeUnsaid.entryNumbers)).filter(Boolean) : notes,
+    ...ofReverseCharge,
   };
 }
 

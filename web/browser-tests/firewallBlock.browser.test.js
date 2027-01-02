@@ -96,6 +96,7 @@ test("a joint filing: the accounts and the return did not go, and nothing was fi
   await page.locator("#regimeSmall").check();
   await page.locator("#utr").fill("8596148860");
   await page.locator("#directorDateApproved").fill("2026-09-15");
+  await page.locator("#averageEmployeesPriorYear").fill("1");
   for (const id of [
     "statementSection477Exemption",
     "statementMembersNotRequiredAudit",

@@ -223,6 +223,7 @@ test.describe("a link that holds a company's DIYA-GL book", () => {
         ["principalActivity", "Bricklaying"],
         ["accountingPolicies", "Historical cost basis, under FRS 102 section 1A."],
         ["directorDateApproved", "2026-06-30"],
+        ["averageEmployeesPriorYear", "2"],
       ])
         await page.locator(`#${id}`).fill(answer);
       for (const id of [

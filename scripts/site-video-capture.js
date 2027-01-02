@@ -858,7 +858,7 @@ async function main() {
             if (!offCamera) {
               await overlayChapter(page, scene.chapter);
               await overlaySuppress(page, overlayConfig.suppress);
-              if (step.caption && !readOut && !captionHideAt) await holdCaption(startMs);
+              if (step.caption && !readOut && !captionHideAt) await holdCaption(elapsed());
               // A real navigation replaces the whole document, so even a headline already shown
               // by onTargetRect before the navigation started (a click that also navigates) is
               // gone from the fresh one and has to be put back, the same as the chapter label

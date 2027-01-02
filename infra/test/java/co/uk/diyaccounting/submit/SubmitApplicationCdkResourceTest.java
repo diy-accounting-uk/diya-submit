@@ -167,7 +167,7 @@ class SubmitApplicationCdkResourceTest extends SubmitApplicationCdkTestEnvironme
 
         infof("Created stack:", submitApplication.hmrcItsaReliefsStack.getStackName());
         Template hmrcItsaReliefsStackTemplate = Template.fromStack(submitApplication.hmrcItsaReliefsStack);
-        hmrcItsaReliefsStackTemplate.resourceCountIs("AWS::Lambda::Function", 28);
+        hmrcItsaReliefsStackTemplate.resourceCountIs("AWS::Lambda::Function", 30);
         assertFunctionsNameHeaderCheckQueue(hmrcItsaReliefsStackTemplate, "hmrc-fph-check-queue");
         Template hmrcItsaAddOnsStackTemplate = Template.fromStack(submitApplication.hmrcItsaAddOnsStack);
         hmrcItsaAddOnsStackTemplate.resourceCountIs("AWS::Lambda::Function", 40);
@@ -482,7 +482,7 @@ class SubmitApplicationCdkResourceTest extends SubmitApplicationCdkTestEnvironme
         // Every route the two API stacks build: one per method on a path, a HEAD route beside each GET
         // route and on the two token paths, and an OPTIONS preflight route per books path.
         assertEquals(
-                317,
+                319,
                 apiStackTemplate.findResources("AWS::ApiGatewayV2::Route").size()
                         + apiRoutesStackTemplate
                                 .findResources("AWS::ApiGatewayV2::Route")

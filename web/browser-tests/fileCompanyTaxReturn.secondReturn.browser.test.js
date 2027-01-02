@@ -41,8 +41,12 @@ test.describe("File Company Tax Return entry form", () => {
       return { values, boxes: body.returns.map((entry) => entry.boxes) };
     }
 
-    async function openSecond(page, { returnsInProgress = [], list = [], jointFilingId, sendTo, open = true, practice, query = "" } = {}) {
+    async function openSecond(
+      page,
+      { returnsInProgress = [], list = [], jointFilingId, sendTo, open = true, practice, query = "", unheld } = {},
+    ) {
       const { values, boxes } = await filedReturnOne(page);
+      delete values[unheld];
       const submission = longSubmission();
       const longPeriod = { filingId: FILING_ID, part: 1, parts: 2 };
       delete submission.previewBody;
@@ -123,6 +127,16 @@ test.describe("File Company Tax Return entry form", () => {
       expect(sent).not.toHaveProperty("amended");
       await expect(page.locator("#returnRecord .customer-copy-title")).toHaveText(["Your copy of the Company Tax Return 2 of 2"]);
       await expect(page.locator("#amendPanel")).toBeHidden();
+    });
+
+    test("sends return 2 of a filing whose locked accounts hold no employees for the previous year", async ({ page }) => {
+      const { submission } = await openSecond(page, { returnsInProgress: [refusedSecond], unheld: "averageEmployeesPriorYear" });
+      await expect(page.locator("#averageEmployeesPriorYear")).toBeDisabled();
+      await expect(page.locator("#averageEmployeesPriorYear")).toHaveValue("");
+      await reviewSecond(page);
+      await sendBoth(page);
+      await expect.poll(() => submission.requests.length, { timeout: 30_000 }).toBe(1);
+      expect(submission.requests[0]).not.toHaveProperty("priorAverageEmployees");
     });
 
     test("sends no accounts and no code for a filing whose accounts went to Companies House, and keeps the joint filing id", async ({

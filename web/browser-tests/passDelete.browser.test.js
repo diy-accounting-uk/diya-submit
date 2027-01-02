@@ -105,4 +105,39 @@ test.describe("delete generated passes", () => {
     await expect(page.locator(".pass-delete")).toHaveCount(1);
     expect(deleteRequests).toEqual([["ocean-purple-forest-dawn"]]);
   });
+
+  for (const pagePath of ["/bundles.html", "/cy/bundles.html"]) {
+    test(`a long code wraps beside its checkbox, and Select all stands in line with Delete selected, on ${pagePath}`, async ({ page }) => {
+      const long = {
+        ...passes[0],
+        code: "strawberry-thunderstorm-butterfly-watermelon",
+        bundleId: "day-guest",
+        validFrom: "2026-12-01T00:00:00.000Z",
+      };
+      await serveRealSite(page, {
+        signedIn: true,
+        apiHandler: (url) => (url.pathname === "/api/v1/pass/my-passes" ? { passes: [long], count: 1 } : undefined),
+      });
+      await page.goto(`${SITE_ORIGIN}${pagePath}`, { waitUntil: "domcontentloaded" });
+      const code = page.locator("#generatedPassesList .pass-code");
+      await expect(code).toHaveText(long.code);
+      for (const width of [1440, 390, 320]) {
+        await page.setViewportSize({ width, height: 900 });
+        const box = await page.locator("#generatedPassesList .pass-select").boundingBox();
+        const words = await code.boundingBox();
+        expect(words.x, `the code is right of its checkbox at ${width}`).toBeGreaterThan(box.x + box.width);
+        expect(Math.abs(words.y - box.y), `the code starts at its checkbox at ${width}`).toBeLessThan(4);
+        const card = await page.locator("#generatedPassesList .bundle-row").boundingBox();
+        expect(words.x + words.width, `the code stays in its card at ${width}`).toBeLessThanOrEqual(card.x + card.width);
+
+        const all = await page.locator("#selectAllPasses").boundingBox();
+        const label = await page.locator(".pass-select-all").boundingBox();
+        const remove = await page.locator("#deleteSelectedPassesBtn").boundingBox();
+        const middle = ({ y, height }) => y + height / 2;
+        expect(Math.abs(middle(all) - middle(label)), `the checkbox is at the middle of Select all at ${width}`).toBeLessThan(1);
+        if (remove.y < label.y + label.height) expect(Math.abs(middle(remove) - middle(label)), `one line at ${width}`).toBeLessThan(1);
+        else expect(Math.abs(remove.x - label.x), `one left edge at ${width}`).toBeLessThan(1);
+      }
+    });
+  }
 });

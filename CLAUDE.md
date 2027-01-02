@@ -37,6 +37,22 @@ In any text that a customer or an assistant's user reads (pages, widgets, FAQs, 
 
 Code identifiers keep "book" (`books-import.js`, `/api/v1/books`, `open_book`, `book.toml`). The reason: "books" reads as jargon; a sole trader says "my records" or "my spreadsheet".
 
+## What DIYA-GL reads: the policy (operator, 2026-12-30)
+
+**We read what we gave out.** DIYA-GL opens every accounts package that our site gave out on or after 1 January 2025 for a year that ends after 5 April 2024, and every DIYA-GL book that any release of ours wrote. A person never has to copy their records into a newer package.
+
+**A cell that DIYA-GL reads does not move and does not change its meaning.** A new figure gets a new cell. A change to a template that touches a read cell, a tab name or a file name is a new layout: it comes with a new entry in the list of supported layouts, its reader and its fixture, in the same pull request. The entries of older layouts stay as they are.
+
+**A new heading is never required.** The guard asks only for what every supported layout has, or for what the entry of that one layout names.
+
+**A new field in a book is optional.** A book without it opens and files. A program that does not know a field keeps it, says so, and refuses nothing for it. A field that changes a figure is named in the book's `diya-gl:needs`, and a program that does not know that name opens the book and holds back the figures.
+
+**We never show a figure in silence that differs from the workbook's own.**
+
+The matrix test holds all of this. It runs before each release of the engine and of submit.
+
+Here it is held by `app/data/book-fields.json`, the fields of a book that Submit's forms read, and by the tests that put each format of a book through each form. The layouts of the packages, with their lock and their matrix, are in `diya-spreadsheets`.
+
 ## Worktree and branch removal is the operator's
 
 `git worktree remove`, `git branch -d` and `git branch -D` are denied to the session in this environment; that is the environment, not a problem to solve. When a worktree or a local branch is no longer needed (its content is proven on the batch or on `main`), print the removal as one command for the operator, in a fenced block with the `!` prefix, at the moment it stops being needed, and again in every `/board` render's Part 5 until it is gone.

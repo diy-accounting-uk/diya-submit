@@ -150,6 +150,26 @@ describe("a tax calculation has the shape HMRC defines for its tax year", () => 
   });
 });
 
+describe("the list of a year's calculations has the shape HMRC defines for its tax year", () => {
+  const PATH = "/individuals/calculations/{nino}/self-assessment/{taxYear}";
+  const root = definition("hmrc-mtd-individual-calculations-api-8.0");
+  const list = (taxYear, scenario) =>
+    request(app)
+      .get(`/individuals/calculations/${NINO}/self-assessment/${taxYear}`)
+      .set(scenario ? { "Gov-Test-Scenario": scenario } : {});
+
+  test.each(["2022-23", ...TAX_YEARS])("%s", async (taxYear) => {
+    const { body } = await list(taxYear).expect(200);
+    expect(answerDifferences(root, PATH, taxYear, body).join("\n")).toBe("");
+    expect(body.calculations.map(({ calculationType }) => calculationType)).toEqual(["final-declaration", "in-year"]);
+  });
+
+  test("a year with no calculation is not found, and a scenario of the retrieve endpoint is refused", async () => {
+    expect((await list("2025-26", "NOT_FOUND")).status).toBe(404);
+    expect((await list("2025-26", "UK_SE_GIFTAID_EXAMPLE")).body.code).toBe("RULE_INCORRECT_GOV_TEST_SCENARIO");
+  });
+});
+
 describe("an adjustable summary has the shape HMRC defines for its tax year", () => {
   const root = definition("hmrc-mtd-business-source-adjustable-summary-api-7.0");
   const SCENARIOS = {

@@ -121,6 +121,10 @@ input.hmrc-assist-highlight {
   color: var(--c-ink);
 }
 
+.books-import-drop button {
+  margin: 0;
+}
+
 .books-import-drop ~ fieldset {
   margin-top: var(--space-4);
 }
@@ -144,6 +148,16 @@ input.hmrc-assist-highlight {
   margin: var(--space-3) 0;
   color: var(--c-ink);
   white-space: normal;
+}
+
+/* What the file leaves for the person to answer, apart from what it filled */
+.books-import-ask {
+  margin: var(--space-3) 0 0;
+  color: var(--c-ink);
+}
+
+.books-import-status > ul {
+  margin: var(--space-2) 0 var(--space-3);
 }
 
 /* The two companies of the question about a DIYA-GL book that gives no company number, beside each other */
@@ -221,6 +235,10 @@ input.hmrc-assist-highlight {
 }
 
 /* The amend view's DIYA-GL book actions: a gap between buttons that wrap onto a second row. */
+#companyBooksCapitalForm button {
+  margin-top: var(--space-3);
+}
+
 .revision-downloads-actions {
   display: flex;
   flex-wrap: wrap;

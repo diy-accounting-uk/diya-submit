@@ -681,6 +681,12 @@
           "note": "The package holds no approval date."
         },
         {
+          "action": "fill",
+          "target": "#averageEmployees",
+          "value": "0",
+          "note": "The package holds no payslip, so it does not say how many employees the company had."
+        },
+        {
           "action": "type",
           "target": "#tradeName",
           "text": "Software development",
@@ -870,6 +876,11 @@
             "name": "Statements"
           },
           "instruction": "Tick the declaration that the return is correct and complete."
+        },
+        {
+          "action": "fill",
+          "target": "#averageEmployeesPriorYear",
+          "value": "0"
         },
         {
           "action": "hold",

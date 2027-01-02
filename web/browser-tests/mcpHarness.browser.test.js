@@ -180,13 +180,64 @@ test.describe("MCP chat harness", () => {
     const hosted = page.locator("#hostedServer");
     const own = page.locator("#ownServer");
     await expect(own.locator("#toolList")).toHaveText("Its 1 tools: list_vat_obligations.");
-    await expect(own).toContainText("It files VAT returns and Companies House accounts.");
-    await expect(own.locator("#configStdio")).toHaveText("claude mcp add diya-submit -- node mcp/bin/diya-submit-mcp.js");
+    await expect(own).toContainText(
+      "It files VAT returns, Self Employment quarterly updates and annual submissions for Income Tax, and accounts and confirmation statements at Companies House.",
+    );
+    await expect(own.locator("#configStdio")).toHaveText("claude mcp add diya-submit-local -- node mcp/bin/diya-submit-mcp.js");
     await expect(own.locator("#conversationServer")).toContainText("signs in as a test account of its own and not as you");
     await expect(own.locator("#conversationServer")).not.toContainText("simulator");
     await expect(hosted).toContainText("it files nothing: you check the figures and file in your browser");
     await expect(hosted.locator("#configHosted, #configConnector")).toHaveCount(2);
     await expect(hosted.locator("#toolList, #conversationServer")).toHaveCount(0);
+  });
+
+  test("keeps the two hyphens of the command on one line on a phone", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    for (const width of [320, 375, 390, 412]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+      const separator = page.locator("#configStdio span");
+      await expect(separator).toHaveText("--");
+      expect(await separator.evaluate((span) => span.getClientRects().length)).toBe(1);
+    }
+  });
+
+  test("keeps each control on one line on the narrowest phone", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#toolList")).toContainText("list_vat_obligations");
+    const lines = await page.locator(".harness-controls button").evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const text = document.createRange();
+        text.selectNodeContents(button);
+        return new Set([...text.getClientRects()].map(({ top }) => top)).size;
+      }),
+    );
+    expect(lines).toEqual([1, 1, 1]);
+  });
+
+  test("keeps the longest tool names inside the card at each width", async ({ page }) => {
+    await setupRoutes(page, OBLIGATIONS);
+    await page.route("**/api/v1/dev/mcp-harness/tools", (route) =>
+      route.fulfill({
+        json: { tools: [{ name: "get_confirmation_statement_data_sandbox" }, { name: "render_small_company_accounts_sandbox" }] },
+      }),
+    );
+    for (const width of [320, 390, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto("http://localhost:3000/mcp-harness.html", { waitUntil: "domcontentloaded" });
+      await expect(page.locator("#toolList")).toContainText("get_confirmation_statement_data_sandbox");
+      const room = await page.locator("#toolList").evaluate((list) => {
+        const text = document.createRange();
+        text.selectNodeContents(list);
+        const card = list.closest(".harness-config");
+        const inside = card.getBoundingClientRect().right - parseFloat(getComputedStyle(card).paddingRight);
+        return inside - Math.max(...[...text.getClientRects()].map((line) => line.right));
+      });
+      expect(room, `at ${width} wide`).toBeGreaterThanOrEqual(-0.5);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    }
   });
 
   test("says that nothing is filed live only where the server runs on the simulators", async ({ page }) => {

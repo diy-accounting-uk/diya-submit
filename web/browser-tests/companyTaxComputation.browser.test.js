@@ -25,6 +25,14 @@ function bookWithSale() {
 }
 const profit = [sale("2025-05-01", 40000)];
 
+async function bestPracticeFaults(page) {
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  return page.evaluate(async () => {
+    const { violations } = await window.axe.run(document, { runOnly: ["best-practice"] });
+    return violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ target }) => target.join(" ")).join(", ")}`);
+  });
+}
+
 test("the return and both sets of accounts hold the computation's tax, and each shows where the spreadsheet's figures part", async ({
   page,
   context,
@@ -71,6 +79,23 @@ test("the table is in Welsh for a reader of Welsh, with each reason and its caus
   await expect(panel(page)).not.toContainText("The ");
   await expect(panel(page).locator("[lang=en]")).toHaveCount(0);
 });
+
+for (const form of ["tax", "small", "micro"]) {
+  for (const language of ["en", "cy"]) {
+    test(`the table stands one level under its card, and is the one region of its name (${form}, ${language})`, async ({ page }) => {
+      await page.addInitScript((siteLanguage) => localStorage.setItem("siteLanguage", siteLanguage), language);
+      await open(page, form);
+      await page
+        .locator("#booksImportFile")
+        .setInputFiles({ name: "precision.json", mimeType: "application/json", buffer: bookWithSale() });
+      await expect(panel(page)).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator("#booksImportHeading")).toHaveJSProperty("tagName", "H2");
+      await expect(panel(page).getByRole("heading")).toHaveJSProperty("tagName", "H3");
+      await expect(page.locator("[aria-labelledby=companyTaxDifferencesHeading]")).toHaveCount(1);
+      expect(await bestPracticeFaults(page)).toEqual([]);
+    });
+  }
+}
 
 // £40,000 of profit is charged at 19%, £7,600. With one associated company the tax is £8,725, and after £4,000 of losses
 // of earlier years £36,000 is taxed: 25% less 3/200 of £89,000, £7,665.

@@ -32,9 +32,11 @@ import {
   fillInItsaLossesLoad,
   initItsaBusinessDetails,
   initItsaLossesAndClaims,
+  showEarlierYearLiability,
   submitItsaBusinessDetailsForm,
   submitItsaLossesLoadForm,
   submitItsaLossesSaveForm,
+  verifyEarlierYearFinalFigure,
   verifyItsaBusinessDetailsResults,
   verifyItsaLossesLoadResults,
   verifyItsaLossesSaveResults,
@@ -294,6 +296,10 @@ test("Click through: Load and save ITSA Losses and Claims with HMRC", async ({ p
   await submitItsaLossesSaveForm(page, screenshotPath);
   await verifyItsaLossesSaveResults(page, screenshotPath);
 
+  const yearBeforeTheLoss = "2025-26";
+  await showEarlierYearLiability(page, { hmrcNino: testNino, taxYear }, screenshotPath);
+  await verifyEarlierYearFinalFigure(page, yearBeforeTheLoss, screenshotPath);
+
   await goToHomePageUsingMainNav(page, screenshotPath);
 
   /* ****************** */
@@ -321,6 +327,9 @@ test("Click through: Load and save ITSA Losses and Claims with HMRC", async ({ p
       { url: "/api/v1/hmrc/itsa/business/details", method: "GET" },
       { url: "/api/v1/hmrc/itsa/losses-and-claims", method: "GET" },
       { url: "/api/v1/hmrc/itsa/losses-and-claims", method: "PUT" },
+      { url: "/api/v1/hmrc/itsa/tax-liability-adjustments", method: "GET" },
+      { url: "/api/v1/hmrc/itsa/calculations", method: "GET" },
+      { url: "/api/v1/hmrc/itsa/calculation", method: "GET" },
       { url: "/test/fraud-prevention-headers/validate", method: "GET" },
     ],
     env: {
@@ -401,6 +410,13 @@ test("Click through: Load and save ITSA Losses and Claims with HMRC", async ({ p
     putRequests.forEach((putRequest, index) => {
       assertEssentialFraudPreventionHeadersPresent(putRequest, `PUT losses and claims request ${index + 1}`);
     });
+
+    assertHmrcApiRequestExists(
+      hmrcApiRequestsFile,
+      "GET",
+      `/individuals/calculations/${testNino}/self-assessment/${yearBeforeTheLoss}`,
+      "ITSA calculations of the earlier year",
+    );
 
     if (runFraudPreventionHeaderValidation) {
       await assertFraudPreventionHeaders(hmrcApiRequestsFile, true, true, false, userSub);

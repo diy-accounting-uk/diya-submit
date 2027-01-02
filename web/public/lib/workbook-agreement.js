@@ -4,12 +4,11 @@
 // web/public/lib/workbook-agreement.js
 // What a page says of a spreadsheet whose own accounts are not the figures that its entries give: each figure that
 // differs, with the workbook's value and the one worked out, and each row that the DIYA-GL book leaves out or counts in a
-// general account. The figures and the rows are the diya-gl package's. It gives its reasons in English, so each of them has
-// its text here too.
+// general account. The figures and the rows are the diya-gl package's, and it gives the reason of a row as a code and values.
 
-import { siteText, textFor } from "./engine-words.js";
-
-const MOST_LINES = 10;
+import { siteText } from "./engine-words.js";
+import { longDateText } from "./long-period.js";
+import { tenLines } from "./ten-lines.js";
 
 const money = (amount) =>
   `${amount < 0 ? "-" : ""}£${Math.abs(amount).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -68,35 +67,38 @@ function figureSentence({ name, workbook, error, ours }) {
   });
 }
 
-// Each text below takes the function that says it (lib/engine-words.js).
-const GENERAL_ACCOUNTS = [
-  (siteText, values) => siteText("workbook.account-other-expenses", "other expenses", values),
-  (siteText, values) => siteText("workbook.account-first-sales", "the first kind of sale", values),
-  (siteText, values) => siteText("workbook.account-direct-costs", "other direct costs", values),
-];
-const REASONS = [
-  (siteText, values) => siteText("workbook.reason-total", "its amount adds up other rows of the column", values),
-  (siteText, values) => siteText("workbook.reason-below", "it is below row {last}, the last row that the sheet adds up", values),
-  (siteText, values) => siteText("workbook.reason-date-words", "its date is “{words}”, which is not a date", values),
-  (siteText, values) => siteText("workbook.reason-no-date", "it has no date", values),
-  (siteText, values) => siteText("workbook.reason-amount-words", "its amount is “{words}”, which is not a number", values),
-  (siteText, values) => siteText("workbook.reason-no-amount", "it has a date and no amount", values),
-  (siteText, values) =>
+const GENERAL_ACCOUNTS = {
+  "other-expenses": () => siteText("workbook.account-other-expenses", "other expenses"),
+  "first-kind-of-sale": () => siteText("workbook.account-first-sales", "the first kind of sale"),
+  "other-direct-costs": () => siteText("workbook.account-direct-costs", "other direct costs"),
+};
+const withAccount = (values) => ({ ...values, account: GENERAL_ACCOUNTS[values.account]() });
+
+// Why a row is left out, or counts in a general account, by the package's code for it.
+export const ROW_REASONS = {
+  "column-total": () => siteText("workbook.reason-total", "its amount adds up other rows of the column"),
+  "below-last-row": (values) => siteText("workbook.reason-below", "it is below row {lastRow}, the last row that the sheet adds up", values),
+  "no-date": () => siteText("workbook.reason-no-date", "it has no date"),
+  "date-not-a-date": (values) => siteText("workbook.reason-date-words", "its date is “{typed}”, which is not a date", values),
+  "no-amount": () => siteText("workbook.reason-no-amount", "it has a date and no amount"),
+  "amount-not-a-number": (values) => siteText("workbook.reason-amount-words", "its amount is “{typed}”, which is not a number", values),
+  "column-not-a-number": (values) =>
+    siteText("workbook.reason-column-words", "column {column} holds “{typed}”, which is not a number", values),
+  "no-place-on-row": (values) =>
+    siteText("workbook.reason-no-place", "the row “{caption}” has no place for a figure in this column", values),
+  "no-day": () => siteText("workbook.reason-no-day", "the sheet has no day in column B of this row"),
+  "no-letter": (values) => siteText("workbook.reason-no-letter", "it has no letter, so it counts in {account}", withAccount(values)),
+  "unknown-letter": (values) =>
     siteText(
       "workbook.reason-letter",
-      "its letter is “{words}”, which the sheet does not have, so it counts in {account}",
+      "its letter is “{letter}”, which the sheet does not have, so it counts in {account}",
       withAccount(values),
     ),
-  (siteText, values) => siteText("workbook.reason-no-letter", "it has no letter, so it counts in {account}", withAccount(values)),
-  (siteText, values) => siteText("workbook.reason-column-words", "column {column} holds “{words}”, which is not a number", values),
-  (siteText, values) => siteText("workbook.reason-no-place", "the row “{words}” has no place for a figure in this column", values),
-  (siteText, values) => siteText("workbook.reason-no-day", "the sheet has no day in column B of this row", values),
-  (siteText, values) => siteText("workbook.reason-final-date", "its final date of trading, {date}, is not in the book", values),
-];
-
-function withAccount(values) {
-  return values && { ...values, account: textFor(GENERAL_ACCOUNTS, values.account) ?? values.account };
-}
+  "final-trading-date": ({ date }) =>
+    siteText("workbook.reason-final-date", "its final date of trading, {date}, is not in the book", { date: longDateText(date) }),
+  "final-trading-date-not-a-date": (values) =>
+    siteText("workbook.reason-final-date-words", "its final date of trading, “{typed}”, is not in the book", values),
+};
 
 function create(tag, attributes, ...children) {
   const node = document.createElement(tag);
@@ -110,8 +112,7 @@ const HOLDS_AMOUNTS_WITH_VAT = new Set(["Sales.xlsx", "Purchases.xlsx"]);
 const amountOfRow = (file, amount) =>
   HOLDS_AMOUNTS_WITH_VAT.has(file) ? siteText("workbook.amount-with-vat", "{amount} with VAT", { amount: money(amount) }) : money(amount);
 
-// A reason with no text here is the package's own English, and is marked as such.
-function rowItem({ file, sheet, row, amount, reason }) {
+function rowItem({ file, sheet, row, amount, code, values }) {
   const place =
     amount === null
       ? siteText("workbook.row", "{file}, sheet {sheet}, row {row}: ", { file, sheet, row })
@@ -121,15 +122,10 @@ function rowItem({ file, sheet, row, amount, reason }) {
           row,
           amount: amountOfRow(file, amount),
         });
-  const inWords = textFor(REASONS, reason);
-  return create("li", {}, place, inWords ?? create("span", { lang: "en" }, reason));
+  return create("li", {}, place, ROW_REASONS[code](values));
 }
 
-function listOf(items) {
-  const more = items.length - MOST_LINES;
-  const last = more > 0 ? [create("li", {}, siteText("workbook.more", "and {count} more", { count: more }))] : [];
-  return create("ul", {}, ...items.slice(0, MOST_LINES), ...last);
-}
+const listOf = (items) => create("ul", {}, ...tenLines(items, (text) => create("li", {}, text)));
 
 function rowsPart(rows, one, many) {
   if (rows.length === 0) return [];
@@ -137,10 +133,12 @@ function rowsPart(rows, one, many) {
 }
 
 const isInBook = ({ counted }) => counted === true;
+const isFinalTradingDate = ({ code }) => code === "final-trading-date";
+const isRowLeftOut = (row) => !isInBook(row) && !isFinalTradingDate(row);
 
 // The rows stand first, because a row that is left out changes the figures that the person files.
 function leftOutPart(leftOut, form) {
-  const absent = leftOut.filter((row) => !isInBook(row));
+  const absent = leftOut.filter(isRowLeftOut);
   const inForm = [
     () =>
       siteText(
@@ -182,6 +180,12 @@ function leftOutPart(leftOut, form) {
           "{count} rows count in a general account, because the letter is missing or unknown. Correct the letters in your spreadsheet and load it again:",
           values,
         ),
+    ),
+    ...rowsPart(leftOut.filter(isFinalTradingDate), () =>
+      siteText(
+        "workbook.final-trading-date",
+        "Your spreadsheet has a final date of trading, and we do not use it. There is nothing to correct in the spreadsheet. Capital allowances are worked out in another way for the year in which a trade ends, so check any that you claim:",
+      ),
     ),
   ];
 }
@@ -337,7 +341,7 @@ function reasonsPart({ interestTax, unread = [], explainsAll = false } = {}, dif
 function differingPart(differing, leftOut, formLines, form, causes) {
   if (differing.length === 0) return [];
   const isExplained = isExplainedBy(leftOut, differing);
-  const absent = leftOut.filter((row) => !isInBook(row)).length;
+  const absent = leftOut.filter(isRowLeftOut).length;
   const byRow =
     absent === 1
       ? siteText(
@@ -359,18 +363,34 @@ function differingPart(differing, leftOut, formLines, form, causes) {
   ];
 }
 
+// The workbooks of the zip that no form reads, because they are no file of the package.
+function notReadPart(notRead) {
+  if (notRead.length === 0) return [];
+  const files = tenLines(notRead.map((path) => `“${path.split("/").at(-1)}”`)).join(", ");
+  return [
+    create(
+      "p",
+      {},
+      notRead.length === 1
+        ? siteText("workbook.not-read-one", "{files} was not read, because it is no file of the package.", { files })
+        : siteText("workbook.not-read", "These were not read, because they are no files of the package: {files}.", { files }),
+    ),
+  ];
+}
+
 /**
  * Shows the warning of a workbook, or takes the one before it away when there is nothing to say.
  * @param {HTMLElement} container
  * @param {object} [read]
  * @param {object[]} [read.differing] - the figures that differ, as differingFigures of the books bundle gives them
  * @param {object[]} [read.leftOut] - the rows, as the read of the workbook gives them
+ * @param {string[]} [read.notRead] - the workbooks of the zip that are no file of the package
  * @param {{line: string, amount: number, regime?: string}[]} [read.formLines] - as formLinesOf gives them
  * @param {object} [read.causes] - why the figures differ, as the read of the workbook gives them
  * @param {string} [read.form] - the kind of the card, or "book" for a DIYA-GL book saved from the workbook
  */
-export function showWorkbookAgreement(container, { differing = [], leftOut = [], formLines = [], form, causes } = {}) {
-  const parts = [...leftOutPart(leftOut, form), ...differingPart(differing, leftOut, formLines, form, causes)];
+export function showWorkbookAgreement(container, { differing = [], leftOut = [], notRead = [], formLines = [], form, causes } = {}) {
+  const parts = [...leftOutPart(leftOut, form), ...differingPart(differing, leftOut, formLines, form, causes), ...notReadPart(notRead)];
   container.replaceChildren(...parts);
   container.hidden = parts.length === 0;
 }

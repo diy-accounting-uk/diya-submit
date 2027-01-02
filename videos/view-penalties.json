@@ -125,7 +125,7 @@
           "holdMs": 1200,
           "headline": "Check for penalty points",
           "keyWord": "penalty",
-          "instruction": "Read what this page does: it shows late-submission and late-payment penalties."
+          "instruction": "Start on the Activities page. VAT Penalties (HMRC) shows late-submission and late-payment penalties."
         },
         {
           "action": "caption",
@@ -207,9 +207,9 @@
           "until": "#penaltiesResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "HMRC answers for the last 24 months.",
-          "headline": "HMRC sends the answer",
-          "keyWord": "answer"
+          "caption": "HMRC's test service answers with example penalty points and charges.",
+          "headline": "Example penalties",
+          "keyWord": "Example"
         },
         {
           "action": "scroll",
@@ -222,7 +222,7 @@
         {
           "action": "point",
           "target": "#penaltiesResults",
-          "caption": "Any penalty points or charges show here.",
+          "caption": "Points and charges show here. For a real business, HMRC answers for the last 24 months.",
           "headline": "Read any penalty points",
           "keyWord": "penalty",
           "dwellMs": 600,

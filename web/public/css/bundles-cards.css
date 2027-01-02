@@ -149,6 +149,32 @@
   word-break: break-word;
 }
 
+/* The code wraps beside its checkbox, and the checkbox stands at the code's first line. */
+.bundle-row-line:has(> .pass-name) {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.pass-name {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+
+.pass-name .pass-code {
+  margin: 0;
+  line-height: var(--leading-head);
+}
+
+/* The type of a pass has no frame, so its frame's space would indent it under a code that wraps. */
+.pass-name .status-tag {
+  padding-inline: 0;
+  border: 0;
+}
+
 /* The address stands clear of the buttons under it, and is tall enough to press. */
 .pass-url {
   margin-bottom: var(--space-3);
@@ -202,10 +228,11 @@
   display: none;
 }
 
-.pass-select-all {
+.pass-toolbar .pass-select-all {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  margin: 0;
   min-height: 2.75rem;
 }
 

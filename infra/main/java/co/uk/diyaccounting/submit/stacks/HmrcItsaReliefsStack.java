@@ -36,8 +36,9 @@ import software.constructs.Construct;
 
 /**
  * Holds the Income Tax add-on Lambdas that sit outside HmrcItsaStack and HmrcItsaPropertyStack:
- * pension reliefs, Gift Aid, state benefits and the High Income Child Benefit Charge. Each async
- * Lambda pair is built from one route of HmrcItsaReliefsNames.
+ * pension reliefs, Gift Aid, state benefits, the High Income Child Benefit Charge, the income summary
+ * and the list of a tax year's calculations. Each async Lambda pair is built from one route of
+ * HmrcItsaReliefsNames.
  */
 public class HmrcItsaReliefsStack extends Stack {
 
@@ -213,6 +214,11 @@ public class HmrcItsaReliefsStack extends Stack {
                         names.incomeSummaryGet,
                         "HMRC_ITSA_INCOME_SUMMARY_GET_ASYNC_REQUESTS_TABLE_NAME",
                         data.hmrcItsaIncomeSummaryGetAsyncRequestsTableName,
+                        false),
+                new Route(
+                        names.calculationsGet,
+                        "HMRC_ITSA_CALCULATIONS_GET_ASYNC_REQUESTS_TABLE_NAME",
+                        data.hmrcItsaCalculationsGetAsyncRequestsTableName,
                         false));
 
         for (var route : routes) {

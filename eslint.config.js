@@ -130,6 +130,7 @@ export default [
         putSelfEmploymentAnnual: "readonly",
         getBusinessDetails: "readonly",
         getCalculation: "readonly",
+        getCalculations: "readonly",
         postFinalDeclaration: "readonly",
         putLossesAndClaims: "readonly",
         putTaxLiabilityAdjustments: "readonly",

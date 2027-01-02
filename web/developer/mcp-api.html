@@ -1412,12 +1412,13 @@
       </details>
       <details class="tool" id="tool-open_book">
         <summary><code>open_book</code> <span class="tag">hosted, production</span></summary>
-        <p>Open a DIYA-GL book from the filesystem: a directory holding book.toml and lines.jsonl, or a single file (a DIY Accounting workbook, a package zip, a diya-gl zip, or a diya-gl JSON file). With cloud: true, opens bookId from the DIY Accounting Submit account instead (a practice client's own book with clientId), signed in as the session's credentials idToken(). Answers the product, the entity, the period covered, the line count and the book checks summary. For a workbook, agreement compares the workbook's own accounts with the figures worked out from its entries: workbook is the workbook's figure, ours is the one worked out, and state is agrees, differs, not-worked-out (no spreadsheet program worked it out since the last change) or not-compared. When state is differs, tell the person each figure that differs before you use the figures. leftOut lists each row of the workbook that is not in the DIYA-GL book, with the file, the sheet, the row, the amount and the reason; an entry with counted is in the book, in a general account. Tell the person each one. When the call is refused with a question about the year end, ask the person and call again with yearEnd. Replaces the session's loaded book.</p>
+        <p>Open a DIYA-GL book from the filesystem: a directory holding book.toml and lines.jsonl, or a single file (a DIY Accounting workbook, a package zip, a diya-gl zip, or a diya-gl JSON file). With cloud: true, opens bookId from the DIY Accounting Submit account instead (a practice client's own book with clientId), signed in as the session's credentials idToken(). Answers the product, the entity, the period covered, the line count and the book checks summary. For a workbook, agreement compares the workbook's own accounts with the figures worked out from its entries: workbook is the workbook's figure, ours is the one worked out, and state is agrees, differs, not-worked-out (no spreadsheet program worked it out since the last change) or not-compared. When state is differs, tell the person each figure that differs before you use the figures. leftOut lists each row of the workbook that is not in the DIYA-GL book, with the file, the sheet, the row, the amount and the reason; an entry with counted is in the book, in a general account. Tell the person each one. When the call is refused with a question about the year end, ask the person and call again with yearEnd. When it is refused because the package has a workbook twice, show the person each copy, ask which one is right, and call again with its name in use: never choose for them. Replaces the session's loaded book.</p>
         <table>
           <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead>
           <tbody>
             <tr><td><code>path</code></td><td>string</td><td>no</td><td>Path to the book: a directory of book.toml + lines.jsonl, or one file the engine reads; unused with cloud</td></tr>
             <tr><td><code>yearEnd</code></td><td>string</td><td>no</td><td>YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with path only</td></tr>
+            <tr><td><code>use</code></td><td>string[]</td><td>no</td><td>The names of the copies to read, as the person picked them, for a package zip that has a workbook or the whole package twice. Leave it out at first. When the call is refused with the copies, show the person each one, ask which one is right, and call again with its name. Never choose a copy yourself. Keep the names in each later call with the same file</td></tr>
             <tr><td><code>cloud</code></td><td>boolean</td><td>no</td><td>Open bookId from the DIY Accounting Submit account instead of the filesystem</td></tr>
             <tr><td><code>bookId</code></td><td>string</td><td>no</td><td>The cloud book's id; required with cloud: true</td></tr>
             <tr><td><code>clientId</code></td><td>string</td><td>no</td><td>A practice client's id, to open that client's book instead of the practice's own</td></tr>
@@ -1435,6 +1436,13 @@
     &quot;yearEnd&quot;: {
       &quot;description&quot;: &quot;YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with path only&quot;,
       &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;use&quot;: {
+      &quot;description&quot;: &quot;The names of the copies to read, as the person picked them, for a package zip that has a workbook or the whole package twice. Leave it out at first. When the call is refused with the copies, show the person each one, ask which one is right, and call again with its name. Never choose a copy yourself. Keep the names in each later call with the same file&quot;,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
     },
     &quot;cloud&quot;: {
       &quot;description&quot;: &quot;Open bookId from the DIY Accounting Submit account instead of the filesystem&quot;,
@@ -3704,7 +3712,7 @@
       </details>
       <details class="tool" id="tool-save_book">
         <summary><code>save_book</code></summary>
-        <p>Save the session's loaded DIYA-GL book to the filesystem. Formats: diya-gl-dir (book.toml + lines.jsonl into a directory; the default for a path with no extension), diya-gl-zip, json, xlsx (the product's recalculating workbook) and zip (the product's package). xlsx and zip fetch the template from spreadsheets.diyaccounting.co.uk on first use. With cloud: true, writes to the DIY Accounting Submit account by bookId instead (a practice client's book set with clientId), signed in as the session's credentials; carries the if-match etag from the session's last cloud open or save of the same bookId.</p>
+        <p>Save the session's loaded DIYA-GL book to the filesystem. Formats: diya-gl-dir (book.toml + lines.jsonl into a directory; the default for a path with no extension), diya-gl-zip, json, xlsx (the product's recalculating workbook) and zip (the product's package). xlsx and zip fetch the template from spreadsheets.diyaccounting.co.uk on first use. For these two, leftOut lists each line that the workbook has no place for, and codeLost each reverse charge line that it holds without its tax code, each with the reason: tell the person each one. With cloud: true, writes to the DIY Accounting Submit account by bookId instead (a practice client's book set with clientId), signed in as the session's credentials; carries the if-match etag from the session's last cloud open or save of the same bookId.</p>
         <table>
           <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Meaning</th></tr></thead>
           <tbody>
@@ -6021,6 +6029,8 @@
             <tr><td><code>bookPath</code></td><td>string</td><td>no</td><td>Path to the book: a directory of book.toml + lines.jsonl, or one file the engine reads</td></tr>
             <tr><td><code>book</code></td><td>object</td><td>no</td><td>A parsed book.toml, instead of bookPath</td></tr>
             <tr><td><code>lines</code></td><td>object[]</td><td>no</td><td>Parsed lines.jsonl entries, instead of bookPath</td></tr>
+            <tr><td><code>yearEnd</code></td><td>string</td><td>no</td><td>YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with bookPath only</td></tr>
+            <tr><td><code>use</code></td><td>string[]</td><td>no</td><td>The names of the copies to read, as the person picked them, for a package zip that has a workbook or the whole package twice. Leave it out at first. When the call is refused with the copies, show the person each one, ask which one is right, and call again with its name. Never choose a copy yourself. Keep the names in each later call with the same file</td></tr>
             <tr><td><code>templatePackagePath</code></td><td>string</td><td>no</td><td>The spreadsheets repository's app/ directory, read directly instead of fetching templates over the network</td></tr>
             <tr><td><code>outputDir</code></td><td>string</td><td>yes</td><td>The directory the package's own named directory is written under</td></tr>
           </tbody>
@@ -6051,6 +6061,17 @@
           &quot;type&quot;: &quot;string&quot;
         },
         &quot;additionalProperties&quot;: {}
+      }
+    },
+    &quot;yearEnd&quot;: {
+      &quot;description&quot;: &quot;YYYY-MM-DD: the year end that the person confirmed, after a refusal that asks which one is right; with bookPath only&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;use&quot;: {
+      &quot;description&quot;: &quot;The names of the copies to read, as the person picked them, for a package zip that has a workbook or the whole package twice. Leave it out at first. When the call is refused with the copies, show the person each one, ask which one is right, and call again with its name. Never choose a copy yourself. Keep the names in each later call with the same file&quot;,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
       }
     },
     &quot;templatePackagePath&quot;: {

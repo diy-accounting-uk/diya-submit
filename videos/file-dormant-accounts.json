@@ -362,6 +362,11 @@
           "target": "#goingConcernBasisYes"
         },
         {
+          "action": "fill",
+          "target": "#averageEmployeesPriorYear",
+          "value": "0"
+        },
+        {
           "action": "hold",
           "ms": 600
         }

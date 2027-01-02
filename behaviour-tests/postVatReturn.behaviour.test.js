@@ -595,7 +595,7 @@ test("Click through: Submit a VAT return filled from a dropped book", async ({ p
     screenshotPath,
   );
 
-  await expect(page.locator("#vatDueSales")).toHaveValue("5,580.00");
+  await expect(page.locator("#vatDueSales")).toHaveValue("7,080.00");
   await expect(page.locator("#vatReclaimedCurrPeriod")).toHaveValue("5,364.00");
   await expect(page.locator("#totalValueSalesExVAT")).toHaveValue("27,900");
   await expect(page.locator("#totalValuePurchasesExVAT")).toHaveValue("26,820");

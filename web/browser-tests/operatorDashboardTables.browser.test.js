@@ -2,11 +2,11 @@
 // Copyright (C) 2006-2026 DIY Accounting Limited
 
 // web/browser-tests/operatorDashboardTables.browser.test.js
-// The tables in the objectives' cards of the operator dashboard, in a window narrower than the tables.
+// The tables in the objectives' cards of the operator dashboard: in a window narrower than the tables, and the paying subscribers.
 
 import { test, expect } from "@playwright/test";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
-import { fullShapeSnapshot } from "./operatorDashboardFixtures.js";
+import { FIXTURE_PAID_SUBSCRIBERS, FIXTURE_SNAPSHOT, fullShapeSnapshot } from "./operatorDashboardFixtures.js";
 import { loadDashboard, openTab, readDashboardAssets, routeDashboard } from "./operatorDashboardPage.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
@@ -42,3 +42,43 @@ for (const width of [768, 390, 320]) {
     expect(scrolled).toBeGreaterThan(6);
   });
 }
+
+test("lists paying subscribers by channel and bundle under Conversion to paid, or says none are published", async ({ page }) => {
+  await routeDashboard(page, {
+    assets: readDashboardAssets(),
+    snapshotBody: { ...FIXTURE_SNAPSHOT, paidSubscribers: FIXTURE_PAID_SUBSCRIBERS },
+  });
+  await loadDashboard(page);
+
+  const section = page.locator('.objective[data-objective-id="conversion-to-paid"]');
+  await expect(section.locator(".paid-subscribers h3")).toHaveText("Paying subscribers by channel and bundle, 2026-10");
+  await expect(section.locator(".paid-subscribers h3")).toHaveAttribute("title", /a twelfth of it for a yearly one/);
+  const rows = section.locator("tr.paid-subscribers-row");
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0).locator("td")).toHaveText(["google-ads", "resident-vat", "3", "£27.00", "£324.00", "£108.00"]);
+  await expect(section.locator("tr.paid-subscribers-total td")).toHaveText([
+    "All channels",
+    "All bundles",
+    "4",
+    "£46.00",
+    "£552.00",
+    "£108.00",
+  ]);
+
+  const [known, unknown] = FIXTURE_PAID_SUBSCRIBERS.rows;
+  const unknownInterval = {
+    ...FIXTURE_PAID_SUBSCRIBERS,
+    rows: [known, { ...unknown, mrrGbp: null, arrGbp: null }],
+    totals: { ...FIXTURE_PAID_SUBSCRIBERS.totals, mrrGbp: null, arrGbp: null },
+  };
+  await routeDashboard(page, { assets: readDashboardAssets(), snapshotBody: { ...FIXTURE_SNAPSHOT, paidSubscribers: unknownInterval } });
+  await loadDashboard(page);
+  await expect(rows.nth(1).locator("td").nth(3)).toHaveText("not measured");
+  await expect(section.locator("tr.paid-subscribers-total td").nth(3)).toHaveText("not measured");
+
+  await routeDashboard(page, { assets: readDashboardAssets() });
+  await loadDashboard(page);
+  await expect(page.locator('.objective[data-objective-id="conversion-to-paid"] .paid-subscribers')).toContainText(
+    "No paying subscribers published yet.",
+  );
+});

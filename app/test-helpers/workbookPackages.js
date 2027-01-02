@@ -71,6 +71,97 @@ export function withUndatedSales(bytes, { count = 1 } = {}) {
   );
 }
 
+const entryOf = (zip, file) => Object.keys(zip.files).find((name) => path.basename(name) === file);
+const bytesOfZip = (zip) => zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
+
+/**
+ * The package with a second copy of one of its workbooks beside it, as a spreadsheet program leaves one: the copy has another first amount.
+ * @param {Buffer} bytes
+ * @param {{file?: string, copy?: string, tab?: string, cell?: string}} [options]
+ */
+export async function withSecondCopy(
+  bytes,
+  { file = "Purchases.xlsx", copy = "Purchases(AutoRecovered).xlsx", tab = "Apr", cell = "F5" } = {},
+) {
+  const zip = await JSZip.loadAsync(bytes);
+  const name = entryOf(zip, file);
+  const workbook = await JSZip.loadAsync(await zip.file(name).async("uint8array"));
+  await setCell(workbook, tab, cell, "<v>12.34</v>");
+  zip.file(name.replace(file, copy), await workbook.generateAsync({ type: "uint8array", compression: "DEFLATE" }));
+  return bytesOfZip(zip);
+}
+
+/** The package with a copy of one of its workbooks beside it that does not open. */
+export async function withDamagedCopy(bytes, { file = "Purchases.xlsx", copy = "Purchases(1).xlsx" } = {}) {
+  const zip = await JSZip.loadAsync(bytes);
+  zip.file(entryOf(zip, file).replace(file, copy), `${copy} is no workbook`);
+  return bytesOfZip(zip);
+}
+
+/**
+ * A zip with several whole packages, each in a folder.
+ * @param {Object<string, Buffer>} packages - by the name of the folder
+ */
+export async function packagesInFolders(packages) {
+  const all = new JSZip();
+  for (const [folder, bytes] of Object.entries(packages)) {
+    const zip = await JSZip.loadAsync(bytes);
+    for (const name of Object.keys(zip.files).filter((entry) => entry.endsWith(".xlsx"))) {
+      all.file(`${folder}/${path.basename(name)}`, await zip.file(name).async("nodebuffer"));
+    }
+  }
+  return bytesOfZip(all);
+}
+
+/** The package with a workbook in it that is no file of ours. */
+export async function withForeignWorkbook(bytes, name = "Budget.xlsx") {
+  const zip = await JSZip.loadAsync(bytes);
+  const workbook = new JSZip();
+  workbook.file(
+    "[Content_Types].xml",
+    '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>',
+  );
+  workbook.file(
+    "xl/workbook.xml",
+    '<?xml version="1.0"?><workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Plan" sheetId="1" r:id="rId1"/></sheets></workbook>',
+  );
+  workbook.file(
+    "xl/_rels/workbook.xml.rels",
+    '<?xml version="1.0"?><Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>',
+  );
+  workbook.file("xl/worksheets/sheet1.xml", '<?xml version="1.0"?><worksheet><sheetData/></worksheet>');
+  zip.file(path.join(path.dirname(entryOf(zip, HUB)), name), await workbook.generateAsync({ type: "uint8array" }));
+  return bytesOfZip(zip);
+}
+
+/** The package with 30p more of stock in its opening balances, which then do not balance. */
+export function withOpeningBalancesOut(bytes) {
+  return withWorkbooks(
+    bytes,
+    (name) => name === HUB,
+    (workbook) => setCell(workbook, "OpenAccounts", "E15", "<v>10000.3</v>"),
+  );
+}
+
+/** The package without one of its workbooks. */
+export async function withoutWorkbook(bytes, file) {
+  const zip = await JSZip.loadAsync(bytes);
+  zip.remove(entryOf(zip, file));
+  return bytesOfZip(zip);
+}
+
+/** The package with a tab of one of its workbooks under another name. */
+export function withRenamedTab(bytes, { file = "Sales.xlsx", tab = "May", name = "May old" } = {}) {
+  return withWorkbooks(
+    bytes,
+    (entry) => entry === file,
+    async (workbook) => {
+      const xml = await workbook.file("xl/workbook.xml").async("string");
+      workbook.file("xl/workbook.xml", xml.replace(new RegExp(`(<sheet\\b[^>]*?\\bname=)"${tab}"`), `$1"${name}"`));
+    },
+  );
+}
+
 const EXCEL_DAY_ZERO = Date.UTC(1899, 11, 30);
 const serialOf = (isoDay) => (Date.parse(`${isoDay}T00:00:00Z`) - EXCEL_DAY_ZERO) / 86_400_000;
 

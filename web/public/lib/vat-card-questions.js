@@ -9,7 +9,12 @@
 // the card asks it in its own line, and the answer reads the file again.
 
 import { otherFileAnswer, sha256OfOne } from "./vat-fill.js";
+import { withCopiesOf } from "./file-questions.js";
+import { askWhichCopy } from "./second-copy-question.js";
 import { askYearEnd } from "./year-end-question.js";
+
+// The questions that the read of a file asks in the card's own line, before there is a book.
+const ASKED_OF_A_FILE = { "year-end": askYearEnd, "second-copy": askWhichCopy };
 
 // page-chrome.js gives the text in the chosen language; without it the English stands.
 function siteText(id, english, values) {
@@ -24,7 +29,7 @@ function siteText(id, english, values) {
  * @param {{onFillWaits?: () => void, onQuestion?: (question: object|null, act?: object) => void}} card.hooks
  * @param {object} card.page - the form's helpers, as lib/vat-fill.js takes them
  * @param {[string, string]} card.periodFields - the ids of the form's start and end of the period
- * @param {(files: File[], answers: {yearEnd: string, question: object}) => Promise<void>} card.readAgain - reads files that the person chose
+ * @param {(files: File[], answers: {yearEnd?: string, use?: string[], question: object}) => Promise<void>} card.readAgain - reads files that the person chose
  * @param {(answers: object) => Promise<void>} card.fillAgain - fills from the book that the card holds
  * @param {(handoff: object, keptFragment: object, answers: object) => Promise<void>} card.fillFromHandoff
  */
@@ -57,10 +62,16 @@ export function questionsOfCard(card) {
    */
   function ask({ message, question }, { files, handoff, keptFragment, answers }) {
     hooks.onFillWaits?.();
-    if (question.kind === "year-end") {
+    if (ASKED_OF_A_FILE[question.kind]) {
       card.say("");
       statusLine.dataset.nothingFilled = "true";
-      askYearEnd(statusLine, question, (given) => card.readAgain(files, given));
+      ASKED_OF_A_FILE[question.kind](statusLine, question, (given) =>
+        card.readAgain(files, { ...withCopiesOf(question, answers), ...given }),
+      );
+      // The file is read for some seconds, so the focus stays where the person went on to another field. An answer takes its
+      // question with it, and the focus falls to the page.
+      if (section.contains(document.activeElement) || document.activeElement === document.body)
+        statusLine.querySelector("input")?.focus({ preventScroll: true });
       return;
     }
     card.say(message);
