@@ -43568,3 +43568,7 @@ cy = '''Mae gan eich taenlen ddyddiad masnachu olaf, ac nid ydym yn ei ddefnyddi
 [strings."vat.reverse-charge-where"]
 hash = "187191f7efb9"
 cy = '''Pwyswch “Newid y ffynhonnell” ar y dudalen hon i weld “Eich taenlen eich hun?”.'''
+
+[strings."workbook.copy-none-usable"]
+hash = "3e9d205b7dc2"
+cy = '''Rhowch gopi y gellir ei ddarllen yn y zip, a llwythwch y zip eto.'''

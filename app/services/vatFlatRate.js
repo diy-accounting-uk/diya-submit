@@ -118,8 +118,7 @@ async function openWorkbook(zip) {
   return { sheets: [...paths.keys()], cellsOf };
 }
 
-async function workbooksOf(kind, bytes) {
-  const set = await (kind === "workbook" ? workbookSetFromWorkbook("workbook.xlsx", bytes) : workbookSetFromZipBytes(bytes));
+async function workbooksOf(set) {
   return Promise.all(set.names().map(async (name) => openWorkbook(await set.zip(name))));
 }
 
@@ -183,7 +182,16 @@ async function vatTabs(workbook) {
 export async function flatRateWorkbookOf(bytes) {
   const kind = await detectBookSource(bytes);
   if (!["workbook", "package-zip", "package-set"].includes(kind)) return null;
-  const workbooks = await workbooksOf(kind, bytes);
+  return flatRateWorkbookIn(await (kind === "workbook" ? workbookSetFromWorkbook("workbook.xlsx", bytes) : workbookSetFromZipBytes(bytes)));
+}
+
+/**
+ * As flatRateWorkbookOf, for the workbooks that a read used. A zip can hold a second copy that the person did not pick, and
+ * that copy says nothing of their records.
+ * @param {object} set - the workbookSet of the engine's read
+ */
+export async function flatRateWorkbookIn(set) {
+  const workbooks = await workbooksOf(set);
   const sales = (await Promise.all(workbooks.filter(holding("OpeningDebtors", "ClosingDebtors")).map(salesTabs))).flat();
   const vat = (await Promise.all(workbooks.filter(holding("VATQtr1", "Vatinterface")).map(vatTabs))).flat();
   const deciding = sales.length > 0 ? sales : vat;

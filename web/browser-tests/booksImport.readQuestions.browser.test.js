@@ -11,6 +11,8 @@ import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 import { bookInFormat, bytesOfBook } from "@app/test-helpers/bookFormats.js";
 import {
   asAnyPackage,
+  packagesInFolders,
+  withDamagedCopy,
   withForeignWorkbook,
   withOpeningBalancesOut,
   withoutWorkbook,
@@ -31,10 +33,12 @@ const note = (page) => page.locator("#workbookAgreement");
 
 let written;
 let twice;
+let other;
 test.beforeAll(async () => {
   test.setTimeout(120_000);
   written = await writtenPackage();
   twice = await withSecondCopy(written);
+  other = await withSecondCopy(written, { copy: "Purchases.xlsx" });
 });
 test.beforeEach(() => test.setTimeout(240_000));
 
@@ -82,6 +86,24 @@ test("each copy gives its own figures to the VAT return", async ({ page }) => {
   }
   expect(reclaimed[0]).not.toBe(reclaimed[1]);
 });
+
+for (const [what, zipOf, intro] of [
+  [
+    "a whole package that is there twice",
+    () => packagesInFolders({ "Accounts": written, "Accounts copy": other }),
+    "This zip has 2 packages",
+  ],
+  ["a copy that does not open beside a good one", () => withDamagedCopy(written), "This zip has 2 copies of Purchases.xlsx."],
+]) {
+  test(`${what} is asked about on the VAT return, and the one picked fills the boxes`, async ({ page }) => {
+    await openVat(page);
+    await chooseFile(page, "accounts.zip", await zipOf());
+    await expect(status(page).locator("p").first()).toContainText(intro, LONG);
+    await status(page).locator("input").first().check();
+    await status(page).getByRole("button").click();
+    await expect(page.locator("#vatDueSales")).toHaveValue("16,920.00", LONG);
+  });
+}
 
 test("the answer about a copy is kept while the year end is asked", async ({ page }) => {
   await openAccountsPage(page, MICRO_URL, PRECISION.number);

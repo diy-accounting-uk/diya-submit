@@ -16,7 +16,7 @@ import { readDiyaGlFiles } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl
 import { PRODUCTS } from "@diy-accounting-uk/diya-gl/dist/app/lib/products.js";
 import { storedVersionsOf, versionsFileOf } from "@app/lib/bookHistory.js";
 import { companyBookResults } from "@app/services/companyBookResults.js";
-import { flatRateWorkbookOf, withFlatRateScheme } from "@app/services/vatFlatRate.js";
+import { flatRateWorkbookIn, withFlatRateScheme } from "@app/services/vatFlatRate.js";
 import { bookOfHandoff } from "../../../web/public/lib/book-handoff.js";
 import { readBookFile } from "../../../web/public/lib/book-store.js";
 import { deflatedJson } from "../../../web/public/lib/diya-gl-link.js";
@@ -36,7 +36,7 @@ const savedDocument = JSON.parse(
 const bundle = {
   readBookSource: (bytes, name) => readBookSource(bytes, name, { products: PRODUCTS }),
   readBookSources: (files) => readBookSources(files, { products: PRODUCTS }),
-  flatRateWorkbookOf,
+  flatRateWorkbookIn,
   withFlatRateScheme,
 };
 const bytesOf = (text) => new TextEncoder().encode(text);

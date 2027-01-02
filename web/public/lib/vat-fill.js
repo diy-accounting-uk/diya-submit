@@ -313,11 +313,21 @@ export function recordsNoteText({ beforeStart, reverseCharge }) {
 
 /**
  * The records of a file for the VAT form. Spreadsheets on the VAT Flat Rate Scheme come back with no book to derive from:
- * fillVat refuses them, with the workbook that holds the person's own figures.
+ * fillVat refuses them, with the workbook that holds the person's own figures. The read goes first, because it asks which
+ * copy is right where a zip has two, and the copy that is not picked says nothing of the scheme. A VAT workbook on its own is
+ * no package to read, and its tabs say whether the scheme applies.
  */
 export async function readVatSource(bundle, bytes, fileName, answers) {
-  const flatRate = await bundle.flatRateWorkbookOf(bytes);
-  return flatRate ? { flatRate } : bundle.readBookSource(bytes, fileName, answers);
+  let source;
+  try {
+    source = await bundle.readBookSource(bytes, fileName, answers);
+  } catch (error) {
+    const flatRate = error.name === "PackagePartError" && (await bundle.flatRateWorkbookOf(bytes));
+    if (!flatRate) throw error;
+    return { flatRate };
+  }
+  const flatRate = source.workbookSet && (await bundle.flatRateWorkbookIn(source.workbookSet));
+  return flatRate ? { flatRate } : source;
 }
 
 const VAT_NUMBER = /^\d{9}$/;

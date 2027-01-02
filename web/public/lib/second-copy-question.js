@@ -132,6 +132,13 @@ export function askWhichCopy(line, question, answer) {
   intro[0].id = "recordsQuestionIntro";
 
   const container = Object.assign(document.createElement("div"), { className: "records-question" });
+  if (usable.length === 0) {
+    const next = siteText("workbook.copy-none-usable", "Put a copy that can be read in the zip, and load it again.");
+    container.append(...intro, paragraph(next));
+    line.replaceChildren(container);
+    globalThis.handoffArrival?.bringIntoView(line);
+    return;
+  }
   ask(
     container,
     {

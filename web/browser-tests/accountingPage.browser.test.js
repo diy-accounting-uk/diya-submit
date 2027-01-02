@@ -16,7 +16,14 @@ import { writeBookJson, writeDiyaGlZip } from "@diy-accounting-uk/diya-gl/dist/a
 import { loadTaxDataForBook, savePackageZip, saveWorkbook } from "@diy-accounting-uk/diya-gl/dist/app/lib/product-workbook.js";
 import { ACCOUNT_CODES } from "@diy-accounting-uk/diya-gl/dist/app/lib/account-codes.js";
 import { withAccountsRenamed } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-v5.js";
-import { asAnyPackage, withUndatedSales, writtenPackage } from "@app/test-helpers/workbookPackages.js";
+import {
+  asAnyPackage,
+  packagesInFolders,
+  withDamagedCopy,
+  withSecondCopy,
+  withUndatedSales,
+  writtenPackage,
+} from "@app/test-helpers/workbookPackages.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 import { serveRealSite, SITE_ORIGIN } from "./serveRealSite.js";
 
@@ -1142,6 +1149,85 @@ test.describe("a DIYA-GL book started from a file", () => {
     await chooseFile(page, (await taxiFiles()).book);
     await expect(page.locator("#fromFileName")).toHaveText("Marsh Cabs", { timeout: 30_000 });
     await expect(page.locator("#fromFileAgreement")).toBeHidden();
+  });
+
+  const LONG = { timeout: 120_000 };
+  const status = (page) => page.locator("#fromFileStatus");
+  const openedBook = async (page) => {
+    await page.locator("#fromFileOpen").click();
+    await page.waitForURL("**/accounting/ltd.html?open=*");
+    await page.goto(`${SITE_ORIGIN}/about.html`);
+    const [kept] = await page.evaluate(async () => (await import("/lib/book-store.js")).listBooks());
+    return kept.book;
+  };
+
+  for (const [language, welsh, legend, intro] of [
+    ["English", false, "Which one is right?", "This zip has 2 copies of Purchases.xlsx."],
+    ["Welsh", true, "Pa un sy’n gywir?", "Mae gan y zip hwn 2 o gopïau o Purchases.xlsx."],
+  ]) {
+    test(`which copy of a workbook is right is asked by keyboard, and the one picked opens, in ${language}`, async ({ page }) => {
+      test.setTimeout(180_000);
+      await openAccounting(page, { welsh });
+      await chooseFile(page, { name: "accounts.zip", buffer: await withSecondCopy(await writtenPackage()) });
+      await expect(status(page).locator("legend")).toHaveText(legend, LONG);
+      await expect(status(page).locator("#recordsQuestionIntro")).toHaveText(intro);
+      await expect(status(page).locator("input").first()).toBeFocused();
+      await expect(status(page).locator("input:checked")).toHaveCount(0);
+      await expect(page.locator("#fromFileFound")).toBeHidden();
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(page.locator("#fromFileName")).toBeFocused(LONG);
+      expect(JSON.stringify(await openedBook(page))).toContain("12.34");
+    });
+  }
+
+  test("the year end is asked after the copy, and both answers go with the read", async ({ page }) => {
+    test.setTimeout(180_000);
+    await openAccounting(page);
+    const buffer = await withSecondCopy(await asAnyPackage(await writtenPackage(), { yearEnd: "2026-06-30" }), { tab: "Month 01" });
+    await chooseFile(page, { name: "accounts.zip", buffer });
+    await status(page).locator("input").nth(1).check(LONG);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(status(page).locator("legend")).toHaveText("What is the year end?", LONG);
+    await expect(status(page).locator("input").first()).toBeFocused();
+    await page.getByLabel("31 March 2026").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.locator("#fromFileDetails")).toContainText("1 Apr 2025 to 31 Mar 2026", LONG);
+    expect(JSON.stringify(await openedBook(page))).toContain("12.34");
+  });
+
+  test("a copy that does not open is named and not offered, and the one that is left opens", async ({ page }) => {
+    test.setTimeout(180_000);
+    await openAccounting(page);
+    await chooseFile(page, { name: "accounts.zip", buffer: await withDamagedCopy(await writtenPackage()) });
+    await expect(status(page)).toContainText("“Purchases(1).xlsx” cannot be used: it does not open", LONG);
+    await expect(status(page).locator("input")).toHaveCount(1);
+    await status(page).locator("input").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.locator("#fromFileName")).toBeFocused(LONG);
+  });
+
+  test("where no copy opens, the page says what to do and the focus goes to the button that chooses a file", async ({ page }) => {
+    test.setTimeout(180_000);
+    await openAccounting(page);
+    const damaged = await withDamagedCopy(await withDamagedCopy(await writtenPackage()), { copy: "Purchases.xlsx" });
+    await chooseFile(page, { name: "accounts.zip", buffer: damaged });
+    await expect(status(page)).toContainText("Put a copy that can be read in the zip, and load it again.", LONG);
+    await expect(page.locator("#fromFileChoose")).toBeFocused();
+  });
+
+  test("which of two whole packages is right is asked, and the one picked opens", async ({ page }) => {
+    test.setTimeout(180_000);
+    await openAccounting(page);
+    const written = await writtenPackage();
+    const other = await withSecondCopy(written, { copy: "Purchases.xlsx" });
+    await chooseFile(page, { name: "accounts.zip", buffer: await packagesInFolders({ "Accounts": written, "Accounts copy": other }) });
+    await expect(status(page).locator("#recordsQuestionIntro")).toHaveText("This zip has 2 packages, each in a folder.", LONG);
+    await page.getByLabel("“Accounts copy/”").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.locator("#fromFileName")).toBeFocused(LONG);
+    expect(JSON.stringify(await openedBook(page))).toContain("12.34");
   });
 
   test("a browser that keeps nothing says so and opens nothing", async ({ page }) => {

@@ -158,6 +158,19 @@ describe("a zip with a workbook twice", () => {
     expect(line.querySelector("[role=alert]").textContent).toBe("the reason");
   });
 
+  test("says what to do where no copy can be used, and asks nothing", () => {
+    const damaged = { saved: null, entries: null, problem: "does not open, because it has a password or is damaged" };
+    const copies = [copy("Sales.xlsx", damaged), copy("Sales(1).xlsx", damaged)];
+    ask(new SecondCopyError("This zip has two copies of Sales.xlsx. Which one is right?", copies, []), { problem: "the reason" });
+    expect([...line.querySelectorAll("p")].map(({ textContent }) => textContent)).toEqual([
+      "This zip has 2 copies of Sales.xlsx.",
+      "“Sales.xlsx” cannot be used: it does not open, because it has a password or is damaged.",
+      "“Sales(1).xlsx” cannot be used: it does not open, because it has a password or is damaged.",
+      "Put a copy that can be read in the zip, and load it again.",
+    ]);
+    expect(line.querySelector("fieldset, button")).toBeNull();
+  });
+
   test("two whole packages, several single workbooks and a workbook outside the package each have their words", () => {
     const question = (message, copies) => {
       ask(new SecondCopyError(message, copies, []));

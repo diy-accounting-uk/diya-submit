@@ -25,7 +25,7 @@ describe("a book read from a file", () => {
   const read = { kind: "package-zip", product: "ltd", book: { entityInformation: {} }, lines: [{ entryNumber: "1" }], workbookSet: {} };
   const bundle = (flatRate) => ({
     readBookSource: vi.fn(async () => read),
-    flatRateWorkbookOf: vi.fn(async () => flatRate),
+    flatRateWorkbookIn: vi.fn(async () => flatRate),
     withFlatRateScheme: vi.fn((book) => ({ ...book, scheme: "flat-rate" })),
   });
 
@@ -38,7 +38,16 @@ describe("a book read from a file", () => {
       book: read.book,
       lines: read.lines,
     });
-    expect(standard.readBookSource).toHaveBeenCalledWith(bytes, "company.zip", { yearEnd: undefined });
+    expect(standard.readBookSource).toHaveBeenCalledWith(bytes, "company.zip", { yearEnd: undefined, use: undefined });
+  });
+
+  test("asks the scheme of the workbooks that the read used, and never of a DIYA-GL book", async () => {
+    const standard = bundle(null);
+    await readBookFile(standard, new Uint8Array([1]), "company.zip", { yearEnd: "2026-03-31", use: ["Sales(1).xlsx"] });
+    expect(standard.readBookSource.mock.calls[0][2]).toEqual({ yearEnd: "2026-03-31", use: ["Sales(1).xlsx"] });
+    expect(standard.flatRateWorkbookIn).toHaveBeenCalledWith(read.workbookSet);
+    const ofBook = { ...bundle("any"), readBookSource: async () => ({ ...read, workbookSet: undefined }) };
+    expect((await readBookFile(ofBook, new Uint8Array([1]), "book.json")).book.scheme).toBeUndefined();
   });
 
   test("marks the book of a spreadsheet that uses the VAT Flat Rate Scheme", async () => {

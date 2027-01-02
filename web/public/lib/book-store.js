@@ -152,22 +152,23 @@ export function deleteBook(bookId) {
 
 /**
  * The book that a file holds, read in this browser: a workbook, a package zip or a DIYA-GL book.
- * @param {{readBookSource: Function, flatRateWorkbookOf: Function, withFlatRateScheme: Function}} bundle - the books bundle
+ * @param {{readBookSource: Function, flatRateWorkbookIn: Function, withFlatRateScheme: Function}} bundle - the books bundle
  * @param {Uint8Array} bytes
  * @param {string} name - the file's name
- * @param {{yearEnd?: string}} [answers] - the year end that the person gave after the read asked for it
+ * @param {{yearEnd?: string, use?: string[]}} [answers] - the year end, and the copies to read, that the person gave after the read asked for them
  * @returns {Promise<{kind: string, product?: string, book: object, lines: object[], agreement?: object, leftOut?: object[]}>}
  *   no product: a book that this site does not read; agreement and leftOut are a workbook's
  */
-export async function readBookFile(bundle, bytes, name, { yearEnd } = {}) {
-  const { kind, product, book, lines, agreement, leftOut } = await bundle.readBookSource(bytes, name, { yearEnd });
+export async function readBookFile(bundle, bytes, name, { yearEnd, use } = {}) {
+  const { kind, product, book, lines, agreement, leftOut, workbookSet } = await bundle.readBookSource(bytes, name, { yearEnd, use });
+  const usesFlatRate = workbookSet && (await bundle.flatRateWorkbookIn(workbookSet));
   return {
     kind,
     product,
     lines,
     agreement,
     leftOut,
-    book: (await bundle.flatRateWorkbookOf(bytes)) ? bundle.withFlatRateScheme(book) : book,
+    book: usesFlatRate ? bundle.withFlatRateScheme(book) : book,
   };
 }
 

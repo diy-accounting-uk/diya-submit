@@ -308,7 +308,7 @@ export async function readWorkbookCells(bytes) {
   return { sheetNames, cell, vatTab: (sheet) => vatTabOf(sheetNames, sheet, (ref) => cell(sheet, ref)) };
 }
 import { vatTabOf } from "./app/services/vatFlatRate.js";
-export { flatRateRefusal, flatRateWorkbookOf, withFlatRateScheme } from "./app/services/vatFlatRate.js";
+export { flatRateRefusal, flatRateWorkbookIn, flatRateWorkbookOf, withFlatRateScheme } from "./app/services/vatFlatRate.js";
 export { isCompanyPackage } from "./app/services/companyPackage.js";
 export { stampBook } from "@diy-accounting-uk/diya-gl/dist/app/lib/provenance.js";
 export { buildBookFromRegister, RegisterBookError } from "@diy-accounting-uk/diya-gl/dist/app/lib/diya-gl-register-book.js";

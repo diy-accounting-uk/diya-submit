@@ -10,7 +10,14 @@ import { test, expect } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import JSZip from "jszip";
-import { asAnyPackage, writtenPackage, withTurnoverTypedOver } from "@app/test-helpers/workbookPackages.js";
+import {
+  asAnyPackage,
+  packagesInFolders,
+  withDamagedCopy,
+  withSecondCopy,
+  withTurnoverTypedOver,
+  writtenPackage,
+} from "@app/test-helpers/workbookPackages.js";
 import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
 
 dotenvConfigIfNotBlank({ path: ".env.test" });
@@ -323,5 +330,103 @@ test.describe("a workbook saved to the account", () => {
     await expect(page.locator("#uploadResult")).toBeFocused();
     await expect(page.locator("#uploadAgreement")).toBeHidden();
     expect(calls.puts[0].body.periodCoveredEnd).toBe("2026-03-31");
+  });
+
+  const result = (page) => page.locator("#uploadResult");
+  const LONG = { timeout: 120_000 };
+  const savedLines = async ({ body }) =>
+    (await JSZip.loadAsync(Buffer.from(body.zipBase64, "base64"))).file(/lines\.jsonl$/)[0].async("string");
+
+  for (const [language, url, legend, intro, saved] of [
+    ["English", RECORDS_URL, "Which one is right?", "This zip has 2 copies of Purchases.xlsx.", "Saved"],
+    [
+      "Welsh",
+      RECORDS_URL.replace("/records", "/cy/records"),
+      "Pa un sy’n gywir?",
+      "Mae gan y zip hwn 2 o gopïau o Purchases.xlsx.",
+      "Wedi",
+    ],
+  ]) {
+    test(`asks which copy of a workbook is right, by keyboard, and saves the one picked, in ${language}`, async ({ page }) => {
+      const calls = await serveSite(page);
+      await page.goto(url);
+      await upload(page, await withSecondCopy(await writtenPackage()));
+      await expect(result(page).locator("legend")).toHaveText(legend, LONG);
+      await expect(result(page).locator("#recordsQuestionIntro")).toHaveText(intro);
+      await expect(result(page).locator("input").first()).toBeFocused();
+      await expect(result(page).locator("input:checked")).toHaveCount(0);
+      await page.keyboard.press("ArrowDown");
+      await expect(result(page).locator("input").nth(1)).toBeChecked();
+      expect(calls.puts).toHaveLength(0);
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Enter");
+      await expect(result(page)).toContainText(saved, LONG);
+      await expect(result(page)).toBeFocused();
+      expect(calls.puts).toHaveLength(1);
+      expect(await savedLines(calls.puts[0])).toContain("12.34");
+    });
+  }
+
+  test("asks for the year end after the copy, and saves with both answers", async ({ page }) => {
+    const calls = await serveSite(page);
+    await page.goto(RECORDS_URL);
+    await upload(page, await withSecondCopy(await asAnyPackage(await writtenPackage(), { yearEnd: "2026-06-30" }), { tab: "Month 01" }));
+    await result(page).locator("input").nth(1).check(LONG);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(result(page).locator("legend")).toHaveText("What is the year end?", LONG);
+    await expect(result(page).locator("input").first()).toBeFocused();
+    await page.getByLabel("31 March 2026").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(result(page)).toContainText("Saved", LONG);
+    expect(calls.puts).toHaveLength(1);
+    expect(calls.puts[0].body.periodCoveredEnd).toBe("2026-03-31");
+    expect(await savedLines(calls.puts[0])).toContain("12.34");
+  });
+
+  test("names a copy that does not open and does not offer it, and saves the one that is left", async ({ page }) => {
+    const calls = await serveSite(page);
+    await page.goto(RECORDS_URL);
+    await upload(page, await withDamagedCopy(await writtenPackage()));
+    await expect(result(page)).toContainText("“Purchases(1).xlsx” cannot be used: it does not open", LONG);
+    await expect(result(page).locator("input")).toHaveCount(1);
+    await result(page).locator("input").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(result(page)).toContainText("Saved", LONG);
+    expect(calls.puts).toHaveLength(1);
+  });
+
+  test("asks which of two whole packages is right, and saves the one picked", async ({ page }) => {
+    const calls = await serveSite(page);
+    await page.goto(RECORDS_URL);
+    const written = await writtenPackage();
+    const other = await withSecondCopy(written, { copy: "Purchases.xlsx" });
+    await upload(page, await packagesInFolders({ "Accounts": written, "Accounts copy": other }));
+    await expect(result(page).locator("#recordsQuestionIntro")).toHaveText("This zip has 2 packages, each in a folder.", LONG);
+    await page.getByLabel("“Accounts copy/”").check();
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(result(page)).toContainText("Saved", LONG);
+    expect(await savedLines(calls.puts[0])).toContain("12.34");
+  });
+
+  test("a failed save after an answer is said where the focus is", async ({ page }) => {
+    await serveSite(page);
+    await page.route("**/api/v1/books/*", (route) => route.fulfill({ status: 500, json: { message: "storage-error" } }));
+    await page.goto(RECORDS_URL);
+    await upload(page, await withDamagedCopy(await writtenPackage()));
+    await result(page).locator("input").check(LONG);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(result(page)).toContainText("The file was not saved: storage-error", LONG);
+    await expect(result(page)).toBeFocused();
+  });
+
+  test("the file field takes a corrected zip of the same name", async ({ page }) => {
+    await serveSite(page);
+    await page.goto(RECORDS_URL);
+    await upload(page, Buffer.from("no zip"));
+    await expect(result(page)).toContainText("The file was not saved");
+    const chooser = page.waitForEvent("filechooser");
+    await page.locator("#uploadFile").click();
+    await chooser;
+    await expect(page.locator("#uploadFile")).toHaveValue("");
   });
 });

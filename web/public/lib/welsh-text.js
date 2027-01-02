@@ -7101,6 +7101,7 @@ window.WELSH_TEXT = {
   "workbook.copy-folders": "Mae gan y zip hwn {count} o becynnau, pob un mewn ffolder.",
   "workbook.copy-more": "Mae {count} arall yn y zip. Tynnwch y rhai nad oes eu hangen arnoch allan, a llwythwch ef eto.",
   "workbook.copy-no-entries": "dim cofnodion",
+  "workbook.copy-none-usable": "Rhowch gopi y gellir ei ddarllen yn y zip, a llwythwch y zip eto.",
   "workbook.copy-not-used": "Ni ellir darllen y copi hwnnw gyda’r pecyn hwn. Dewiswch un arall.",
   "workbook.copy-of-file": "Mae gan y zip hwn {count} o gopïau o {file}.",
   "workbook.copy-one-entry": "1 cofnod sy’n dod i {total}",

@@ -28,7 +28,8 @@ import {
 import { isUnsaved, newerCopyOf, placeOf } from "./lib/book-places.js";
 import { isLaterFormatError, laterFormatText, notReadReason } from "./lib/later-format.js";
 import { showWorkbookAgreement } from "./lib/workbook-agreement.js";
-import { askYearEnd, readWithYearEnd, yearEndQuestionOf } from "./lib/year-end-question.js";
+import { askAboutFile } from "./lib/file-questions.js";
+import { readWithYearEnd } from "./lib/year-end-question.js";
 import { bundleChangeNotes } from "./lib/bundle-change-notes.js";
 import { residentProSendsIncomeTax } from "./lib/bundle-description.js";
 import { booksToSave, forgetBooksToSave, noteBooksToSave, notePayment } from "./lib/save-after-purchase.js";
@@ -1797,11 +1798,8 @@ function prepareFile() {
       byId("fromFileName").focus();
     } catch (error) {
       if (choice !== choices) return;
-      const question = yearEndQuestionOf(error);
-      if (question) {
-        askYearEnd(byId("fromFileStatus"), question, (given) => readFile(file, given));
-        return;
-      }
+      const readAgain = (given) => readFile(file, given);
+      if (askAboutFile(error, { line: byId("fromFileStatus"), chooser: byId("fromFileChoose"), answers, readAgain })) return;
       byId("fromFileStatus").replaceChildren();
       showProblem(
         byId("fromFileProblem"),

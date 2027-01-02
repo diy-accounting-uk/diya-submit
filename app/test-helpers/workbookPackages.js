@@ -91,6 +91,28 @@ export async function withSecondCopy(
   return bytesOfZip(zip);
 }
 
+/** The package with a copy of one of its workbooks beside it that does not open. */
+export async function withDamagedCopy(bytes, { file = "Purchases.xlsx", copy = "Purchases(1).xlsx" } = {}) {
+  const zip = await JSZip.loadAsync(bytes);
+  zip.file(entryOf(zip, file).replace(file, copy), `${copy} is no workbook`);
+  return bytesOfZip(zip);
+}
+
+/**
+ * A zip with several whole packages, each in a folder.
+ * @param {Object<string, Buffer>} packages - by the name of the folder
+ */
+export async function packagesInFolders(packages) {
+  const all = new JSZip();
+  for (const [folder, bytes] of Object.entries(packages)) {
+    const zip = await JSZip.loadAsync(bytes);
+    for (const name of Object.keys(zip.files).filter((entry) => entry.endsWith(".xlsx"))) {
+      all.file(`${folder}/${path.basename(name)}`, await zip.file(name).async("nodebuffer"));
+    }
+  }
+  return bytesOfZip(all);
+}
+
 /** The package with a workbook in it that is no file of ours. */
 export async function withForeignWorkbook(bytes, name = "Budget.xlsx") {
   const zip = await JSZip.loadAsync(bytes);

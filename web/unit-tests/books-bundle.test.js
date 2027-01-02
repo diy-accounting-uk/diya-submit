@@ -52,6 +52,7 @@ describe("books-bundle.js", () => {
       "differingFigures",
       "figuresHeldBack",
       "flatRateRefusal",
+      "flatRateWorkbookIn",
       "flatRateWorkbookOf",
       "isCompanyPackage",
       "ltdTaxData",
