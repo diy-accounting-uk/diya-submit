@@ -241,7 +241,7 @@
     {
       "id": "ni-class4-lower-profits-limit-2025-26",
       "kind": "rate",
-      "title": "National Insurance: Class 4 lower profits limit",
+      "title": "National Insurance for the self-employed: Class 4 lower profits limit",
       "period": "tax year 2025-26",
       "value": 12570,
       "display": "£12,570",
@@ -258,7 +258,7 @@
     {
       "id": "ni-class4-upper-profits-limit-2025-26",
       "kind": "rate",
-      "title": "National Insurance: Class 4 upper profits limit",
+      "title": "National Insurance for the self-employed: Class 4 upper profits limit",
       "period": "tax year 2025-26",
       "value": 50270,
       "display": "£50,270",
@@ -275,7 +275,7 @@
     {
       "id": "ni-class4-main-rate-2025-26",
       "kind": "rate",
-      "title": "National Insurance: Class 4 main rate",
+      "title": "National Insurance for the self-employed: Class 4 main rate",
       "period": "tax year 2025-26",
       "value": 0.06,
       "display": "6%",
@@ -292,7 +292,7 @@
     {
       "id": "ni-class4-additional-rate-2025-26",
       "kind": "rate",
-      "title": "National Insurance: Class 4 additional rate",
+      "title": "National Insurance for the self-employed: Class 4 additional rate",
       "period": "tax year 2025-26",
       "value": 0.02,
       "display": "2%",
@@ -309,7 +309,7 @@
     {
       "id": "ni-class2-weekly-rate-2025-26",
       "kind": "rate",
-      "title": "National Insurance: Class 2 weekly rate (voluntary)",
+      "title": "National Insurance for the self-employed: Class 2 weekly rate (voluntary)",
       "period": "tax year 2025-26",
       "value": 3.5,
       "display": "£3.50",
@@ -326,7 +326,7 @@
     {
       "id": "ni-class2-small-profits-threshold-2025-26",
       "kind": "rate",
-      "title": "National Insurance: Class 2 small profits threshold",
+      "title": "National Insurance for the self-employed: Class 2 small profits threshold",
       "period": "tax year 2025-26",
       "value": 6845,
       "display": "£6,845",
@@ -343,7 +343,7 @@
     {
       "id": "ni-class4-lower-profits-limit-2026-27",
       "kind": "rate",
-      "title": "National Insurance: Class 4 lower profits limit",
+      "title": "National Insurance for the self-employed: Class 4 lower profits limit",
       "period": "tax year 2026-27",
       "value": 12570,
       "display": "£12,570",
@@ -360,7 +360,7 @@
     {
       "id": "ni-class4-upper-profits-limit-2026-27",
       "kind": "rate",
-      "title": "National Insurance: Class 4 upper profits limit",
+      "title": "National Insurance for the self-employed: Class 4 upper profits limit",
       "period": "tax year 2026-27",
       "value": 50270,
       "display": "£50,270",
@@ -377,7 +377,7 @@
     {
       "id": "ni-class4-main-rate-2026-27",
       "kind": "rate",
-      "title": "National Insurance: Class 4 main rate",
+      "title": "National Insurance for the self-employed: Class 4 main rate",
       "period": "tax year 2026-27",
       "value": 0.06,
       "display": "6%",
@@ -394,7 +394,7 @@
     {
       "id": "ni-class4-additional-rate-2026-27",
       "kind": "rate",
-      "title": "National Insurance: Class 4 additional rate",
+      "title": "National Insurance for the self-employed: Class 4 additional rate",
       "period": "tax year 2026-27",
       "value": 0.02,
       "display": "2%",
@@ -411,7 +411,7 @@
     {
       "id": "ni-class2-weekly-rate-2026-27",
       "kind": "rate",
-      "title": "National Insurance: Class 2 weekly rate (voluntary)",
+      "title": "National Insurance for the self-employed: Class 2 weekly rate (voluntary)",
       "period": "tax year 2026-27",
       "value": 3.65,
       "display": "£3.65",
@@ -428,7 +428,7 @@
     {
       "id": "ni-class2-small-profits-threshold-2026-27",
       "kind": "rate",
-      "title": "National Insurance: Class 2 small profits threshold",
+      "title": "National Insurance for the self-employed: Class 2 small profits threshold",
       "period": "tax year 2026-27",
       "value": 7105,
       "display": "£7,105",
@@ -1818,7 +1818,7 @@
     {
       "id": "ct-s455-rate-2022-04",
       "kind": "rate",
-      "title": "Corporation Tax: section 455 tax on a loan to a participator",
+      "title": "Corporation Tax: section 455 tax on a loan to a participator, such as a director who holds shares",
       "period": "loans made from 6 April 2022 to 5 April 2026",
       "value": 0.3375,
       "display": "33.75%",
@@ -1835,7 +1835,7 @@
     {
       "id": "ct-s455-rate-2026-04",
       "kind": "rate",
-      "title": "Corporation Tax: section 455 tax on a loan to a participator",
+      "title": "Corporation Tax: section 455 tax on a loan to a participator, such as a director who holds shares",
       "period": "loans made from 6 April 2026",
       "value": 0.3575,
       "display": "35.75%",

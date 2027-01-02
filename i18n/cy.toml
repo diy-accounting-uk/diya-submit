@@ -2422,10 +2422,6 @@ cy = '''Trothwy’r gyfradd ychwanegol'''
 hash = "9fa1e5fb5edb"
 cy = '''Cyfradd ychwanegol'''
 
-[strings."rates.national-insurance-6c256f"]
-hash = "6c256f829fe1"
-cy = '''Yswiriant Gwladol'''
-
 [strings."rates.class-4-lower-profits-limit-25de1b"]
 hash = "25de1be163ed"
 cy = '''Terfyn elw isaf Dosbarth 4'''
@@ -42736,3 +42732,7 @@ cy = '''Clustnodiad {number}'''
 [strings."ch.allot.review-consideration-of"]
 hash = "a17dc1eeb629"
 cy = '''{name}: cydnabyddiaeth heblaw arian parod'''
+
+[strings."rates.national-insurance-for-the-self-employed-526873"]
+hash = "526873ca1fa9"
+cy = '''Yswiriant Gwladol i’r hunangyflogedig'''

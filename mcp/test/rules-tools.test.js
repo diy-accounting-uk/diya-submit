@@ -153,8 +153,11 @@ describe("look_up_rule", () => {
     ["late VAT return penalty", "vat-penalty-200"],
     ["when do I pay my VAT", "vat-payment-same-deadline"],
     ["VAT registration threshold", "vat-registration-threshold-2025-26"],
+    ["national insurance for self employed", "ni-class4-main-rate-2025-26"],
     ["CIS deduction rate", "cis-deduction-registered-2025-26"],
     ["corporation tax small profits", "corporation-tax-small-profits-rate-fy2025"],
+    ["loan to a director", "ct-s455-rate-2022-04"],
+    ["director's loan", "ct-s455-rate-2022-04"],
     ["when are company accounts due", "ch-accounts-9-months"],
     ["confirmation statement deadline", "ch-confirmation-statement-12-months"],
   ])("answers a person's question with the rule it is about first: %s", (query, id) => {

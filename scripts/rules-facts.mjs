@@ -90,7 +90,7 @@ export const SOURCED_RULE_FACTS = [
   {
     id: "ct-s455-rate-2022-04",
     kind: "rate",
-    title: "Corporation Tax: section 455 tax on a loan to a participator",
+    title: "Corporation Tax: section 455 tax on a loan to a participator, such as a director who holds shares",
     period: "loans made from 6 April 2022 to 5 April 2026",
     value: 0.3375,
     display: "33.75%",
@@ -98,7 +98,7 @@ export const SOURCED_RULE_FACTS = [
   {
     id: "ct-s455-rate-2026-04",
     kind: "rate",
-    title: "Corporation Tax: section 455 tax on a loan to a participator",
+    title: "Corporation Tax: section 455 tax on a loan to a participator, such as a director who holds shares",
     period: "loans made from 6 April 2026",
     value: 0.3575,
     display: "35.75%",
