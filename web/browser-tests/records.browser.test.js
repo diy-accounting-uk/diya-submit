@@ -14,6 +14,7 @@ import {
   asAnyPackage,
   packagesInFolders,
   withDamagedCopy,
+  withForeignWorkbook,
   withSecondCopy,
   withTurnoverTypedOver,
   writtenPackage,
@@ -408,6 +409,49 @@ test.describe("a workbook saved to the account", () => {
     expect(await savedLines(calls.puts[0])).toContain("12.34");
   });
 
+  for (const [language, url, notRead, notUsed] of [
+    [
+      "English",
+      RECORDS_URL,
+      "“Budget.xlsx” was not read, because it is no file of the package.",
+      "“Purchases(AutoRecovered).xlsx” was not used, because you chose another copy.",
+    ],
+    [
+      "Welsh",
+      RECORDS_URL.replace("/records", "/cy/records"),
+      "Ni ddarllenwyd “Budget.xlsx”",
+      "Ni ddefnyddiwyd “Purchases(AutoRecovered).xlsx”, oherwydd eich bod wedi dewis copi arall.",
+    ],
+  ]) {
+    test(`names the workbook that was not read and the copy not picked, before the save and after it, in ${language}`, async ({ page }) => {
+      await serveSite(page);
+      let save;
+      const isHeld = new Promise((resolve) => (save = resolve));
+      let isAsked = false;
+      await page.route("**/api/v1/books/*", async (route) => {
+        isAsked = true;
+        await isHeld;
+        return route.fallback();
+      });
+      await page.goto(url);
+      await upload(page, await withForeignWorkbook(await withSecondCopy(await writtenPackage())));
+      await result(page).locator("input").first().check(LONG);
+      await result(page).getByRole("button").click();
+      await expect.poll(() => isAsked, LONG).toBe(true);
+      await expect(page.locator("#uploadAgreement")).toContainText(notRead);
+      await expect(result(page)).toContainText(notUsed);
+      const before = await result(page).textContent();
+      save();
+      await expect(result(page)).not.toHaveText(before);
+      await expect(page.locator("#uploadAgreement")).toContainText(notRead);
+      await expect(result(page)).toContainText(notUsed);
+      await upload(page, await zippedBook("brickwork-pro-ltd-vat"));
+      await expect(result(page)).toContainText("171", LONG);
+      await expect(page.locator("#uploadAgreement")).toBeHidden();
+      await expect(result(page)).not.toContainText("Purchases");
+    });
+  }
+
   test("a failed save after an answer is said where the focus is", async ({ page }) => {
     await serveSite(page);
     await page.route("**/api/v1/books/*", (route) => route.fulfill({ status: 500, json: { message: "storage-error" } }));
@@ -418,6 +462,48 @@ test.describe("a workbook saved to the account", () => {
     await expect(result(page)).toContainText("The file was not saved: storage-error", LONG);
     await expect(result(page)).toBeFocused();
   });
+
+  for (const [language, url, saved, problem, again] of [
+    ["English", RECORDS_URL, "Saved", "Your DIYA-GL books could not be listed: storage-error", "Try again"],
+    [
+      "Welsh",
+      RECORDS_URL.replace("/records", "/cy/records"),
+      "Wedi cadw",
+      "Nid oedd modd rhestru eich llyfrau DIYA-GL: storage-error",
+      "Rhowch gynnig arall arni",
+    ],
+  ]) {
+    test(`a file that is saved is said to be saved when the list then fails, and the list is read again, in ${language}`, async ({
+      page,
+    }) => {
+      const calls = await serveSite(page);
+      await page.goto(url);
+      await expect(page.locator("#bookList h3")).toHaveCount(1);
+      let isListed = false;
+      await page.route(/\/api\/v1\/books$/, (route) =>
+        isListed ? route.fallback() : route.fulfill({ status: 500, json: { message: "storage-error" } }),
+      );
+      await upload(page, await zippedBook("brickwork-pro-ltd-vat"));
+      const list = page.locator("#bookList");
+      await expect(list.getByRole("alert")).toHaveText(problem, LONG);
+      await expect(result(page)).toContainText(saved);
+      expect(calls.puts).toHaveLength(1);
+      await expect(list.locator("h3")).toHaveCount(1);
+
+      const button = list.getByRole("button", { name: again });
+      await button.focus();
+      await page.keyboard.press("Enter");
+      await expect(list.getByRole("alert")).toHaveText(problem);
+      await expect(button).toBeFocused();
+      isListed = true;
+      await page.keyboard.press("Enter");
+      await expect(list.locator("h3")).toHaveCount(2);
+      await expect(list.getByRole("alert")).toHaveCount(0);
+      await expect(list).toBeFocused();
+      await expect(result(page)).toContainText(saved);
+      expect(calls.puts).toHaveLength(1);
+    });
+  }
 
   test("the file field takes a corrected zip of the same name", async ({ page }) => {
     await serveSite(page);

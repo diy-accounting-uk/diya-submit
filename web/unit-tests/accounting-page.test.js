@@ -22,14 +22,21 @@ describe("the time left until an account deletes a copy", () => {
 });
 
 describe("a book read from a file", () => {
-  const read = { kind: "package-zip", product: "ltd", book: { entityInformation: {} }, lines: [{ entryNumber: "1" }], workbookSet: {} };
+  const read = {
+    kind: "package-zip",
+    product: "ltd",
+    book: { entityInformation: {} },
+    lines: [{ entryNumber: "1" }],
+    notRead: ["Budget.xlsx"],
+    workbookSet: {},
+  };
   const bundle = (flatRate) => ({
     readBookSource: vi.fn(async () => read),
     flatRateWorkbookIn: vi.fn(async () => flatRate),
     withFlatRateScheme: vi.fn((book) => ({ ...book, scheme: "flat-rate" })),
   });
 
-  test("gives the kind of file, the product, the book and its lines", async () => {
+  test("gives the kind of file, the product, the book and its lines, and the workbooks that were not read", async () => {
     const bytes = new Uint8Array([1]);
     const standard = bundle(null);
     expect(await readBookFile(standard, bytes, "company.zip")).toEqual({
@@ -37,6 +44,7 @@ describe("a book read from a file", () => {
       product: "ltd",
       book: read.book,
       lines: read.lines,
+      notRead: read.notRead,
     });
     expect(standard.readBookSource).toHaveBeenCalledWith(bytes, "company.zip", { yearEnd: undefined, use: undefined });
   });

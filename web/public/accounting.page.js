@@ -28,7 +28,7 @@ import {
 import { isUnsaved, newerCopyOf, placeOf } from "./lib/book-places.js";
 import { isLaterFormatError, laterFormatText, notReadReason } from "./lib/later-format.js";
 import { showWorkbookAgreement } from "./lib/workbook-agreement.js";
-import { askAboutFile } from "./lib/file-questions.js";
+import { askAboutFile, notUsedText } from "./lib/file-questions.js";
 import { readWithYearEnd } from "./lib/year-end-question.js";
 import { bundleChangeNotes } from "./lib/bundle-change-notes.js";
 import { residentProSendsIncomeTax } from "./lib/bundle-description.js";
@@ -1096,11 +1096,16 @@ const notSavedLaterFormatText = (name) =>
     { name },
   );
 
-// The account's newest version of a book is now this content of the browser.
+// The account's newest version of a book is now this content of the browser. The note only spares the next visit a
+// comparison of the two copies, so the save stands where the browser does not keep it.
 async function takeSaved(bookId, { content, fingerprint }, metadata) {
   places.account = [...(places.account ?? []).filter((copy) => copy.bookId !== bookId), accountCopy(metadata)];
   if (fingerprint) compared.set(bookId, { etag: metadata.latestETag, fingerprint });
-  await pagesStore?.noteInAccount?.(bookId, content, { version: metadata.latestVersion, savedAt: metadata.updatedAt });
+  try {
+    await pagesStore?.noteInAccount?.(bookId, content, { version: metadata.latestVersion, savedAt: metadata.updatedAt });
+  } catch (error) {
+    console.error("Accounting: this browser kept no note of the save to the account:", error);
+  }
 }
 
 /**
@@ -1776,7 +1781,7 @@ function prepareFile() {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const bundle = await import("./lib/books-bundle.js");
       const read = () => readBookFile(bundle, bytes, file.name, answers);
-      const { kind, product, book, lines, agreement, leftOut } = await readWithYearEnd(read, answers);
+      const { kind, product, book, lines, agreement, leftOut, notRead } = await readWithYearEnd(read, answers);
       if (choice !== choices) return;
       if (!BOOK_PRODUCTS.includes(product))
         throw new Error(siteText("accounting.file-no-book", "This file holds no DIYA-GL book that this site opens."));
@@ -1791,9 +1796,10 @@ function prepareFile() {
         differing: agreement && bundle.differingFigures(agreement),
         causes: agreement?.causes,
         leftOut,
+        notRead,
         form: "book",
       });
-      byId("fromFileStatus").replaceChildren();
+      byId("fromFileStatus").textContent = notUsedText(answers);
       byId("fromFileFound").hidden = false;
       byId("fromFileName").focus();
     } catch (error) {

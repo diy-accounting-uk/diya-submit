@@ -43572,3 +43572,15 @@ cy = '''Pwyswch “Newid y ffynhonnell” ar y dudalen hon i weld “Eich taenle
 [strings."workbook.copy-none-usable"]
 hash = "3e9d205b7dc2"
 cy = '''Rhowch gopi y gellir ei ddarllen yn y zip, a llwythwch y zip eto.'''
+
+[strings."workbook.not-used-one"]
+hash = "cc95e25786e3"
+cy = '''Ni ddefnyddiwyd {files}, oherwydd eich bod wedi dewis copi arall.'''
+
+[strings."workbook.not-used"]
+hash = "5a2408a2be37"
+cy = '''Ni ddefnyddiwyd y rhain, oherwydd eich bod wedi dewis copi arall: {files}.'''
+
+[strings."records.list-again"]
+hash = "d8b8392e2c54"
+cy = '''Rhowch gynnig arall arni'''

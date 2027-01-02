@@ -20,6 +20,7 @@ import {
   asAnyPackage,
   packagesInFolders,
   withDamagedCopy,
+  withForeignWorkbook,
   withSecondCopy,
   withUndatedSales,
   writtenPackage,
@@ -892,6 +893,22 @@ test.describe("a save to the account from the list", () => {
     expect(await page.evaluate(() => window.notedInAccount)).toEqual([[SHOP_ID, 5]]);
   });
 
+  test("a book that the account took is said to be there when this browser keeps no note of it", async ({ page }) => {
+    await openAccounting(page, {
+      account: [SHOP_IN_ACCOUNT],
+      diyaGlStore: [SHOP_IN_BROWSER],
+      notes: { [SHOP_ID]: noted("Pennine Cycle Repairs/1", 4) },
+      putAnswer: stored,
+    });
+    await page.evaluate(() => {
+      window.DiyaGlAutosave.noteInAccount = () => Promise.reject(new DOMException("blocked", "QuotaExceededError"));
+    });
+    await page.getByRole("button", { name: "Save to my account: Pennine Cycle Repairs" }).click();
+    await expect(page.locator("#booksMessage")).toHaveText("Pennine Cycle Repairs is in your account", { timeout: 30_000 });
+    await expect(page.locator("#booksProblem")).toBeHidden();
+    await expect(tagOf(page, SHOP_ID)).toHaveText("In your account");
+  });
+
   test("while a save runs the button says so, and a second press sends nothing", async ({ page }) => {
     let answer;
     const waiting = new Promise((resolve) => (answer = resolve));
@@ -1179,6 +1196,38 @@ test.describe("a DIYA-GL book started from a file", () => {
       await page.keyboard.press("Enter");
       await expect(page.locator("#fromFileName")).toBeFocused(LONG);
       expect(JSON.stringify(await openedBook(page))).toContain("12.34");
+    });
+  }
+
+  for (const [language, welsh, notRead, notUsed] of [
+    [
+      "English",
+      false,
+      "“Budget.xlsx” was not read, because it is no file of the package.",
+      "“Purchases(AutoRecovered).xlsx” was not used, because you chose another copy.",
+    ],
+    [
+      "Welsh",
+      true,
+      "Ni ddarllenwyd “Budget.xlsx”",
+      "Ni ddefnyddiwyd “Purchases(AutoRecovered).xlsx”, oherwydd eich bod wedi dewis copi arall.",
+    ],
+  ]) {
+    test(`the workbook that was not read and the copy not picked are named beside the book, in ${language}`, async ({ page }) => {
+      test.setTimeout(180_000);
+      await openAccounting(page, { welsh });
+      const buffer = await withForeignWorkbook(await withSecondCopy(await writtenPackage()));
+      await chooseFile(page, { name: "accounts.zip", buffer });
+      await status(page).locator("input").first().check(LONG);
+      await status(page).getByRole("button").click();
+      await expect(page.locator("#fromFileName")).toBeFocused(LONG);
+      await expect(page.locator("#fromFileAgreement")).toContainText(notRead);
+      await expect(status(page)).toHaveText(notUsed);
+      expect(await inSubmitStore(page)).toEqual([]);
+      await chooseFile(page, (await taxiFiles()).book);
+      await expect(page.locator("#fromFileName")).toHaveText("Marsh Cabs", LONG);
+      await expect(page.locator("#fromFileAgreement")).toBeHidden();
+      await expect(status(page)).toBeEmpty();
     });
   }
 
