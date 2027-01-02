@@ -14,6 +14,7 @@
 // app/data/dynamoDbHmrcApiRequestRepository.js
 
 import { createLogger, context } from "../lib/logger.js";
+import { loggedUrlOf } from "../lib/loggedPath.js";
 import { hashSub, getSaltVersion } from "../services/subHasher.js";
 import { maskHttpData } from "../lib/dataMasking.js";
 import { v4 as uuidv4 } from "uuid";
@@ -40,10 +41,11 @@ Example data:
 export async function putHmrcApiRequest(userSub, { url, httpRequest, httpResponse, duration }) {
   const hashedSub = hashSub(userSub);
   const method = httpRequest && httpRequest.method ? httpRequest.method : "UNKNOWN";
+  const loggedUrl = loggedUrlOf(url);
   logger.info({
     message: `DynamoDB enabled, proceeding with putHmrcApiRequest [table: ${process.env.HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME}]`,
     hashedSub,
-    url,
+    url: loggedUrl,
     method,
   });
 
@@ -96,7 +98,7 @@ export async function putHmrcApiRequest(userSub, { url, httpRequest, httpRespons
     logger.info({
       message: "HmrcApiRequest stored in DynamoDB",
       hashedSub,
-      url,
+      url: loggedUrl,
       method,
     });
   } catch (error) {
@@ -104,7 +106,7 @@ export async function putHmrcApiRequest(userSub, { url, httpRequest, httpRespons
       message: "Error storing HmrcApiRequest in DynamoDB",
       error: error.message,
       hashedSub,
-      url,
+      url: loggedUrl,
       method,
     });
     throw error;

@@ -259,7 +259,7 @@ test.describe("ITSA Tax Liability Adjustments - Form", () => {
       return received;
     });
     expect(sentScenario).toBeNull();
-    await expect(page.locator("#earlierYearFigure")).toHaveText("—");
+    await expect(page.locator("#earlierYearFigure")).toHaveText("No figure from HMRC");
   });
 });
 
@@ -409,7 +409,7 @@ test.describe("ITSA year-end forms - field notes, stages and the failure panel",
     await page.locator("#showEarlierYearBtn").click();
 
     await expect(page.locator("#earlierYearFigure")).toHaveText("Could not retrieve HMRC's calculation for that year.");
-    await expect(page.locator('#failureDetail [data-part="sent"]')).toHaveText("HMRC has not calculated that year's figure.");
+    await expect(page.locator('#failureDetail [data-part="sent"]')).toHaveText("HMRC has not given that year's figure.");
   });
 
   test("saving the losses and claims shows the panel with HMRC's error when HMRC refuses the claim", async ({ page }) => {

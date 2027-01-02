@@ -4687,13 +4687,24 @@ window.WELSH_TEXT = {
   "itsa-tla.class4-note":
     "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
-  "itsa-tla.failure-figure-not-calculated": "Nid yw CThEF wedi cyfrifo ffigur y flwyddyn honno.",
+  "itsa-tla.failure-figure-not-given": "Nid yw CThEF wedi rhoi ffigur y flwyddyn honno.",
   "itsa-tla.failure-not-deleted": "Mae’r addasiadau i’r rhwymedigaeth dreth gan CThEF o hyd.",
   "itsa-tla.failure-not-sent": "Nid yw CThEF wedi cael yr addasiadau i’r rhwymedigaeth dreth.",
+  "itsa-tla.figure-before-amendment":
+    "Dyma ffigur datganiad cynharach ar gyfer {year}, ac nid y ffigur terfynol. Mae gan CThEF ddiwygiad diweddarach heb ffigur eto. Dangoswch ef eto yn nes ymlaen.",
   "itsa-tla.figure-estimate":
     "Amcangyfrif ar gyfer {year} yw hwn. Nid oes gan CThEF ddatganiad terfynol gennych ar gyfer y flwyddyn honno, felly gall y ffigur newid.",
+  "itsa-tla.figure-estimate-beside-declaration":
+    "Amcangyfrif ar gyfer {year} yw hwn. Mae CThEF hefyd yn rhestru cyfrifiad ar gyfer datganiad terfynol, heb ffigur, felly gall y ffigur newid.",
   "itsa-tla.figure-failed": "Nid oedd modd adalw cyfrifiad CThEF ar gyfer y flwyddyn honno.",
   "itsa-tla.figure-final": "Dyma’r ffigur terfynol ar gyfer {year}, o’ch datganiad terfynol.",
+  "itsa-tla.figure-none": "Dim ffigur gan CThEF",
+  "itsa-tla.figure-none-declared":
+    "Mae CThEF yn rhestru eich datganiad terfynol ar gyfer {year} heb ffigur. Dewch o hyd i’r cyfanswm yn eich cyfrif Hunanasesiad ar GOV.UK.",
+  "itsa-tla.figure-none-estimate":
+    "Ni roddodd CThEF ffigur gyda’i amcangyfrif ar gyfer {year}. Gwiriwch yr hyn a anfonoch at CThEF ar gyfer y flwyddyn honno, yna dangoswch ef eto.",
+  "itsa-tla.figure-not-said-declared":
+    "Nid yw CThEF yn dweud a wnaethoch ddatgan y ffigur hwn ar gyfer {year}. Gwiriwch ef yn erbyn eich ffurflen dreth ar gyfer y flwyddyn honno.",
   "itsa-tla.income-tax-note":
     "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.load-failed": "Methwyd â llwytho’r addasiadau i’r rhwymedigaeth dreth: {reason}",

@@ -1141,6 +1141,43 @@ export async function verifyItsaLossesSaveResults(page, screenshotPath = default
   });
 }
 
+/** Opens the year of the loss on the Tax liability adjustments page, and asks HMRC for the calculation of the year before it. */
+export async function showEarlierYearLiability(page, { hmrcNino, taxYear }, screenshotPath = defaultScreenshotPath) {
+  await test.step("The user asks for the earlier year's calculated liability", async () => {
+    const origin = new URL(page.url()).origin;
+    await page.goto(`${origin}/hmrc/itsa/taxLiabilityAdjustments.html`, { waitUntil: "domcontentloaded", timeout: 30_000 });
+    await loggedFill(page, "#nino", hmrcNino, "Entering National Insurance number", { screenshotPath });
+    await loggedSelectOption(page, "#taxYear", taxYear, "the tax year of the loss", { screenshotPath });
+    if (isSyntheticMode()) {
+      await page.evaluate(() => {
+        sessionStorage.setItem("showDeveloperOptions", "true");
+        window.dispatchEvent(new CustomEvent("developer-mode-changed", { detail: { enabled: true } }));
+      });
+      await loggedSelectOption(page, "#calculationTestScenario", "UK_SE_GIFTAID_EXAMPLE", "a calculation test scenario", {
+        screenshotPath,
+      });
+    }
+    await loggedClick(page, "#loadBtn", "Loading the tax liability adjustments", { screenshotPath });
+    await waitForSuccessOrError(page, {
+      successSelector: "#adjustmentsEditForm",
+      description: "Tax liability adjustments form",
+      timeout: 450_000,
+      screenshotPath,
+    });
+    await loggedClick(page, "#showEarlierYearBtn", "Asking for the earlier year's calculated liability", { screenshotPath });
+  });
+}
+
+export async function verifyEarlierYearFinalFigure(page, earlierYear, screenshotPath = defaultScreenshotPath) {
+  await test.step("The user reads the final figure of the earlier year", async () => {
+    await expect(page.locator("#earlierYearKind")).toHaveText(`This is the final figure for ${earlierYear}, from your final declaration.`, {
+      timeout: 120_000,
+    });
+    await expect(page.locator("#earlierYearFigure")).toContainText("£");
+    await takeScreenshot(page, { path: `${screenshotPath}/${timestamp()}-earlier-year-final-figure.png`, readerView: true });
+  });
+}
+
 // Foreign property: the quarterly update and the annual submission. A foreign property page holds
 // one fieldset for each country (2025-26 and before) or each property (2026-27 on), so the fill
 // steps take a list of entries.

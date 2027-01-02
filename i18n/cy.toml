@@ -30356,10 +30356,6 @@ cy = '''Mae eich ffigurau yn dal yn y ffurflen.'''
 hash = "fdd6f552caca"
 cy = '''Wrthi’n gofyn i CThEF am gyfrifiad y flwyddyn honno...'''
 
-[strings."itsa-tla.failure-figure-not-calculated"]
-hash = "011643a38277"
-cy = '''Nid yw CThEF wedi cyfrifo ffigur y flwyddyn honno.'''
-
 [strings."field.source-hmrc-api"]
 hash = "bbae1a3922a4"
 cy = '''Disgrifiad CThEF o’r maes hwn'''
@@ -42760,3 +42756,31 @@ cy = '''Methwyd â rhestru’r cyfrifiadau treth.'''
 [strings."widget.hmrc-auth-redirecting"]
 hash = "67fde60876bb"
 cy = '''Yn agor tudalen mewngofnodi CThEF...'''
+
+[strings."itsa-tla.figure-before-amendment"]
+hash = "90708bcef43a"
+cy = '''Dyma ffigur datganiad cynharach ar gyfer {year}, ac nid y ffigur terfynol. Mae gan CThEF ddiwygiad diweddarach heb ffigur eto. Dangoswch ef eto yn nes ymlaen.'''
+
+[strings."itsa-tla.figure-not-said-declared"]
+hash = "b1ea22c7130a"
+cy = '''Nid yw CThEF yn dweud a wnaethoch ddatgan y ffigur hwn ar gyfer {year}. Gwiriwch ef yn erbyn eich ffurflen dreth ar gyfer y flwyddyn honno.'''
+
+[strings."itsa-tla.figure-none-declared"]
+hash = "9fe54a05b5f0"
+cy = '''Mae CThEF yn rhestru eich datganiad terfynol ar gyfer {year} heb ffigur. Dewch o hyd i’r cyfanswm yn eich cyfrif Hunanasesiad ar GOV.UK.'''
+
+[strings."itsa-tla.figure-estimate-beside-declaration"]
+hash = "9851743ee28d"
+cy = '''Amcangyfrif ar gyfer {year} yw hwn. Mae CThEF hefyd yn rhestru cyfrifiad ar gyfer datganiad terfynol, heb ffigur, felly gall y ffigur newid.'''
+
+[strings."itsa-tla.figure-none-estimate"]
+hash = "75c2f80ae6ac"
+cy = '''Ni roddodd CThEF ffigur gyda’i amcangyfrif ar gyfer {year}. Gwiriwch yr hyn a anfonoch at CThEF ar gyfer y flwyddyn honno, yna dangoswch ef eto.'''
+
+[strings."itsa-tla.failure-figure-not-given"]
+hash = "00f1f0f85261"
+cy = '''Nid yw CThEF wedi rhoi ffigur y flwyddyn honno.'''
+
+[strings."itsa-tla.figure-none"]
+hash = "667222aa74bd"
+cy = '''Dim ffigur gan CThEF'''

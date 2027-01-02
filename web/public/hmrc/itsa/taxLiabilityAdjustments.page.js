@@ -124,7 +124,21 @@ function earlierTaxYears(taxYear) {
   });
 }
 
+// The request for the earlier year's figure that the page waits for, or null. An answer to any other is of another year or person.
+let awaitedFigure = null;
+let figureFailurePanel = null;
+
+function setFigureWaits(waits) {
+  document.getElementById("showEarlierYearBtn").disabled = waits;
+  document.getElementById("earlierYear").disabled = waits;
+}
+
+/** Puts the earlier year's figure back to not retrieved, with no failure of an earlier request for it, and waits for none. */
 function clearEarlierYearFigure() {
+  awaitedFigure = null;
+  figureFailurePanel?.remove();
+  figureFailurePanel = null;
+  setFigureWaits(false);
   document.getElementById("earlierYearFigure").textContent = siteText("itsa-tla.not-yet-retrieved-3ed66f", "Not yet retrieved");
   document.getElementById("earlierYearKind").textContent = "";
 }
@@ -192,81 +206,141 @@ function answersInForm() {
 // The types of a calculation that the person declared, at first and after an amendment.
 const DECLARED_TYPES = ["final-declaration", "confirm-amendment"];
 
-// Up to 2022-23 HMRC gives the type final-declaration to a calculation that is ready to declare too, and finalDeclaration tells
-// the two apart. From 2023-24 it says how each calculation ended, and only a processed one has figures.
-function isDeclared({ calculationType, finalDeclaration, calculationOutcome }) {
-  return (
-    DECLARED_TYPES.includes(calculationType) &&
-    finalDeclaration !== false &&
-    (calculationOutcome === undefined || calculationOutcome === "PROCESSED")
-  );
+// From 2023-24 HMRC gives each calculation an outcome, and these types are of a declared one. Up to 2022-23 it gives none, and the
+// type final-declaration is also of a calculation that is only ready to declare: finalDeclaration tells the two apart, when it is there.
+function isSurelyDeclared({ calculationOutcome, finalDeclaration }) {
+  return calculationOutcome !== undefined || finalDeclaration === true;
 }
 
-/** The calculation that the person declared for a tax year, the latest when an amendment followed, or undefined. */
-async function finalCalculationOf(nino, taxYear, hmrcGrantId, govClientHeaders) {
+/** The calculations of a tax year that the person declared, or may have declared, the latest first. */
+async function declaredCalculations(nino, taxYear, hmrcGrantId, govClientHeaders) {
   const testScenario = document.getElementById("calculationsTestScenario").value || null;
   try {
     const { calculations } = await getCalculations(nino, taxYear, hmrcGrantId, govClientHeaders, false, testScenario);
     return calculations
-      .filter(isDeclared)
-      .sort((one, other) => Date.parse(other.calculationTimestamp) - Date.parse(one.calculationTimestamp))[0];
+      .filter(({ calculationType, finalDeclaration }) => DECLARED_TYPES.includes(calculationType) && finalDeclaration !== false)
+      .sort((one, other) => Date.parse(other.calculationTimestamp) - Date.parse(one.calculationTimestamp));
   } catch (error) {
-    if (holdsNone(error)) return undefined;
+    if (holdsNone(error)) return [];
     throw error;
   }
 }
 
-function askForEstimate(nino, taxYear, hmrcGrantId, govClientHeaders, testScenario) {
-  return window.fileWithHmrc(
-    {
-      sending: siteText("itsa-tla.narrate-asking-figure", "Asking HMRC for that year's calculation..."),
-      notSent: siteText("itsa-tla.failure-figure-not-calculated", "HMRC has not calculated that year's figure."),
-      answers: answersInForm(),
-      noReceipt: siteText("itsa.no-receipt-request", "This request files nothing, so you can make it again."),
-    },
-    () => triggerCalculation({ nino, taxYear, calculationType: "in-year" }, hmrcGrantId, govClientHeaders, false, testScenario),
+// A calculation that fails HMRC's business validation has messages and no figures, and its outcome is PROCESSED all the same.
+function totalDueOf(answer) {
+  const total = answer?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue;
+  return Number.isFinite(total) ? total : undefined;
+}
+
+// What the page says of each answer. A figure is called final, or an estimate, only when HMRC gives it.
+const FIGURE_WORDS = {
+  final: (year) => siteText("itsa-tla.figure-final", "This is the final figure for {year}, from your final declaration.", { year }),
+  beforeAmendment: (year) =>
+    siteText(
+      "itsa-tla.figure-before-amendment",
+      "This is the figure of an earlier declaration for {year}, and not the final one. HMRC has a later amendment with no figure yet. Show it again later.",
+      { year },
+    ),
+  notSaidDeclared: (year) =>
+    siteText(
+      "itsa-tla.figure-not-said-declared",
+      "HMRC does not say whether you declared this figure for {year}. Check it against your tax return for that year.",
+      { year },
+    ),
+  declaredWithNone: (year) =>
+    siteText(
+      "itsa-tla.figure-none-declared",
+      "HMRC lists your final declaration for {year} with no figure. Find the total in your Self Assessment account on GOV.UK.",
+      { year },
+    ),
+  estimate: (year) =>
+    siteText(
+      "itsa-tla.figure-estimate",
+      "This is an estimate for {year}. HMRC has no final declaration from you for that year, so the figure can change.",
+      { year },
+    ),
+  estimateBesideDeclaration: (year) =>
+    siteText(
+      "itsa-tla.figure-estimate-beside-declaration",
+      "This is an estimate for {year}. HMRC also lists a calculation for a final declaration, with no figure, so the figure can change.",
+      { year },
+    ),
+  estimateWithNone: (year) =>
+    siteText(
+      "itsa-tla.figure-none-estimate",
+      "HMRC gave no figure with its estimate for {year}. Check what you sent to HMRC for that year, then show it again.",
+      { year },
+    ),
+};
+
+/**
+ * HMRC's figure for a tax year and what it is. HMRC makes no new calculation of a year that is declared, so the declared ones are
+ * read first, and an estimate is asked for only when HMRC processed none of them.
+ * @returns {Promise<{total: number|undefined, words: (year: string) => string}>} total is undefined when HMRC gives no figure
+ */
+async function figureOfYear(nino, taxYear, hmrcGrantId, govClientHeaders) {
+  const testScenario = document.getElementById("calculationTestScenario").value || null;
+  const listed = await declaredCalculations(nino, taxYear, hmrcGrantId, govClientHeaders);
+  const readable = listed.filter(({ calculationOutcome }) => calculationOutcome === undefined || calculationOutcome === "PROCESSED");
+  for (const entry of readable) {
+    const total = totalDueOf(await getCalculation(nino, taxYear, entry.calculationId, hmrcGrantId, govClientHeaders, false, testScenario));
+    if (total === undefined) continue;
+    if (!isSurelyDeclared(entry)) return { total, words: FIGURE_WORDS.notSaidDeclared };
+    return { total, words: entry === listed[0] ? FIGURE_WORDS.final : FIGURE_WORDS.beforeAmendment };
+  }
+  if (readable.some(isSurelyDeclared)) return { total: undefined, words: FIGURE_WORDS.declaredWithNone };
+
+  const total = totalDueOf(
+    await triggerCalculation({ nino, taxYear, calculationType: "in-year" }, hmrcGrantId, govClientHeaders, false, testScenario),
   );
+  if (total === undefined) return { total, words: FIGURE_WORDS.estimateWithNone };
+  return { total, words: listed.length > 0 ? FIGURE_WORDS.estimateBesideDeclaration : FIGURE_WORDS.estimate };
 }
 
 // Shows HMRC's own calculation for the earlier year that the person chose, which the decrease is worked out from, so they
-// have HMRC's figure in front of them while they enter the decrease. HMRC makes no new calculation of a year that is
-// declared, so the page reads the declared one, and asks for an estimate only when there is none. Nothing here is
-// subtracted or computed - the page shows the figure and the customer enters their own.
+// have HMRC's figure in front of them while they enter the decrease. Nothing here is subtracted or computed - the page shows
+// the figure and the customer enters their own.
 async function showEarlierYearFigure() {
+  const taxYear = document.getElementById("earlierYear").value;
   const nino = loadedNino;
-  const yearSelect = document.getElementById("earlierYear");
-  const taxYear = yearSelect.value;
   const hmrcGrantId = window.hmrcScopeCheck.storedGrantId();
-  const calculationTestScenario = document.getElementById("calculationTestScenario").value || null;
-  const button = document.getElementById("showEarlierYearBtn");
   const figureEl = document.getElementById("earlierYearFigure");
-  const isStillAsked = () => loadedNino === nino && yearSelect.value === taxYear;
 
+  clearEarlierYearFigure();
+  const request = Symbol(taxYear);
+  awaitedFigure = request;
+  setFigureWaits(true);
+  figureEl.textContent = siteText("itsa-tla.retrieving-figure", "Retrieving from HMRC...");
   try {
-    button.disabled = true;
-    yearSelect.disabled = true;
-    clearEarlierYearFigure();
-    figureEl.textContent = siteText("itsa-tla.retrieving-figure", "Retrieving from HMRC...");
-    const govClientHeaders = await getGovClientHeaders();
-    const declared = await finalCalculationOf(nino, taxYear, hmrcGrantId, govClientHeaders);
-    const result = declared
-      ? await getCalculation(nino, taxYear, declared.calculationId, hmrcGrantId, govClientHeaders, false, calculationTestScenario)
-      : await askForEstimate(nino, taxYear, hmrcGrantId, govClientHeaders, calculationTestScenario);
-    if (!isStillAsked()) return;
-    figureEl.textContent = HmrcFieldTable.formatMoney(result?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue);
-    document.getElementById("earlierYearKind").textContent = declared
-      ? siteText("itsa-tla.figure-final", "This is the final figure for {year}, from your final declaration.", { year: taxYear })
-      : siteText(
-          "itsa-tla.figure-estimate",
-          "This is an estimate for {year}. HMRC has no final declaration from you for that year, so the figure can change.",
-          { year: taxYear },
-        );
+    const answer = await window.fileWithHmrc(
+      {
+        sending: siteText("itsa-tla.narrate-asking-figure", "Asking HMRC for that year's calculation..."),
+        notSent: siteText("itsa-tla.failure-figure-not-given", "HMRC has not given that year's figure."),
+        answers: answersInForm(),
+        noReceipt: siteText("itsa.no-receipt-request", "This request files nothing, so you can make it again."),
+      },
+      async () => {
+        try {
+          return await figureOfYear(nino, taxYear, hmrcGrantId, await getGovClientHeaders());
+        } catch (error) {
+          // The failure panel of a request that nobody waits for would stand on another person's form.
+          if (awaitedFigure === request) throw error;
+          console.error(error);
+          return null;
+        }
+      },
+    );
+    if (awaitedFigure !== request) return;
+    figureEl.textContent =
+      answer.total === undefined ? siteText("itsa-tla.figure-none", "No figure from HMRC") : HmrcFieldTable.formatMoney(answer.total);
+    document.getElementById("earlierYearKind").textContent = answer.words(taxYear);
   } catch (error) {
-    if (isStillAsked()) figureEl.textContent = siteText("itsa-tla.figure-failed", "Could not retrieve HMRC's calculation for that year.");
+    figureFailurePanel = document.getElementById("failureDetail");
+    figureEl.textContent = siteText("itsa-tla.figure-failed", "Could not retrieve HMRC's calculation for that year.");
+    if (window.EntitlementStatus?.isBundleRefusal(error)) window.EntitlementStatus.showPassNeeded("hmrc");
     console.error(error);
   } finally {
-    button.disabled = false;
-    yearSelect.disabled = false;
+    if (awaitedFigure === request) setFigureWaits(false);
   }
 }
 

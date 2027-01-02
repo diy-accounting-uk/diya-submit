@@ -285,4 +285,92 @@ describe("dynamoDbHmrcApiRequestStore", () => {
     expect(Item.httpResponse.body.access_token).toBe("***MASKED***");
     expect(Item.httpRequest.body.code).toBe("***MASKED***");
   });
+
+  describe("the address in the log lines", () => {
+    const HOST = "https://test-api.service.hmrc.gov.uk";
+    let lines;
+    let write;
+    beforeEach(() => {
+      process.env.HMRC_API_REQUESTS_DYNAMODB_TABLE_NAME = "unit-test-hmrc-requests";
+      lines = [];
+      write = vi.spyOn(process.stdout, "write").mockImplementation((chunk) => lines.push(String(chunk)) > 0);
+      mockSend.mockReset();
+      mockSend.mockResolvedValue({});
+    });
+    afterEach(() => write.mockRestore());
+
+    const loggedAddresses = () =>
+      lines
+        .map((line) => JSON.parse(line))
+        .filter(({ source }) => source === "app/data/dynamoDbHmrcApiRequestRepository.js")
+        .map(({ url }) => url);
+
+    async function put(url) {
+      const { putHmrcApiRequest } = await import("@app/data/dynamoDbHmrcApiRequestRepository.js");
+      return putHmrcApiRequest("user-sub", {
+        url,
+        httpRequest: { method: "GET", headers: {}, body: {} },
+        httpResponse: { statusCode: 200, headers: {}, body: {} },
+        duration: 1,
+      });
+    }
+
+    const FORMS = [
+      ["a VAT number", "/organisations/vat/123456789/obligations", "/organisations/vat/{vrn}/obligations", ["123456789"]],
+      [
+        "a VAT number and a period",
+        "/organisations/vat/123456789/returns/18A1",
+        "/organisations/vat/{vrn}/returns/{periodKey}",
+        ["123456789", "18A1"],
+      ],
+      [
+        "a VAT number in the query",
+        "/test/vat?vrn=123456789&from=2026-01-01",
+        "/test/vat?vrn={vrn}&from={from}",
+        ["123456789", "2026-01-01"],
+      ],
+      [
+        "a National Insurance number",
+        "/individuals/calculations/AA123456A/self-assessment/2025-26",
+        "/individuals/calculations/{nino}/self-assessment/2025-26",
+        ["AA123456A"],
+      ],
+      [
+        "a National Insurance number in lower case",
+        "/individuals/person/itsa-status/aa123456a/2025-26",
+        "/individuals/person/itsa-status/{nino}/2025-26",
+        ["aa123456a"],
+      ],
+      [
+        "a National Insurance number and a business ID",
+        "/individuals/losses/AA123456A/businesses/XAIS12345678901/loss-claims/2025-26",
+        "/individuals/losses/{nino}/businesses/{businessId}/loss-claims/2025-26",
+        ["AA123456A", "XAIS12345678901"],
+      ],
+      [
+        "a National Insurance number and a property ID",
+        "/individuals/business/property/foreign/AA123456A/details/P1234567890ABCD/2025-26",
+        "/individuals/business/property/foreign/{nino}/details/{propertyId}/2025-26",
+        ["AA123456A", "P1234567890ABCD"],
+      ],
+      ["an agent's reference number", "/agents/AARN1234567/invitations", "/agents/{arn}/invitations", ["AARN1234567"]],
+    ];
+
+    test.each(FORMS)("names %s, and the stored record keeps it", async (_what, address, logged, values) => {
+      await put(`${HOST}${address}`);
+
+      expect(loggedAddresses()).toEqual([`${HOST}${logged}`, `${HOST}${logged}`]);
+      for (const value of values) expect(lines.join("")).not.toContain(value);
+      expect(mockSend.mock.calls[0][0].input.Item.url).toBe(`${HOST}${address}`);
+    });
+
+    test.each(FORMS)("names %s when the record cannot be stored", async (_what, address, logged, values) => {
+      mockSend.mockRejectedValue(new Error("the table did not answer"));
+
+      await expect(put(`${HOST}${address}`)).rejects.toThrow("the table did not answer");
+
+      expect(loggedAddresses()).toEqual([`${HOST}${logged}`, `${HOST}${logged}`]);
+      for (const value of values) expect(lines.join("")).not.toContain(value);
+    });
+  });
 });
