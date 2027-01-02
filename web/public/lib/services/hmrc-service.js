@@ -1712,6 +1712,64 @@ export async function getCalculation(
 }
 
 /**
+ * List the ITSA tax calculations that HMRC holds for a tax year.
+ * @param {string} nino - National Insurance number
+ * @param {string} taxYear - Tax year, e.g. "2024-25"
+ * @param {string} hmrcGrantId - HMRC grant id
+ * @param {object} govClientHeaders - Gov-Client headers
+ * @param {boolean} runFraudPreventionHeaderValidation - Whether to validate fraud prevention headers (sandbox only)
+ * @param {string|null} testScenario - Optional HMRC sandbox Gov-Test-Scenario value
+ * @returns {Promise<object>} Response containing calculations, each with its id, type and time
+ */
+export async function getCalculations(
+  nino,
+  taxYear,
+  hmrcGrantId,
+  govClientHeaders = {},
+  runFraudPreventionHeaderValidation = false,
+  testScenario = null,
+) {
+  const params = new URLSearchParams({ nino, taxYear });
+  if (testScenario) params.append("Gov-Test-Scenario", testScenario);
+  if (runFraudPreventionHeaderValidation) params.append("runFraudPreventionHeaderValidation", "true");
+  const url = `/api/v1/hmrc/itsa/calculations?${params}`;
+
+  const headers = {
+    "x-mcp-hmrc-grant": hmrcGrantId,
+    "Content-Type": "application/json",
+    ...govClientHeaders,
+    "x-wait-time-ms": "0",
+  };
+
+  const response = await authorizedFetch(url, { method: "GET", headers });
+  const responseJson = await response.json();
+  if (!response.ok) {
+    if (responseJson?.reason === "hmrc_scope_insufficient") {
+      const message =
+        responseJson.userMessage ||
+        siteText(
+          "widget.hmrc-scope-insufficient",
+          "Your HMRC authorization does not include the required permissions. Please try again to re-authorize.",
+        );
+      console.warn(message);
+      if (typeof window !== "undefined" && window.hmrcScopeCheck) {
+        window.hmrcScopeCheck.clearHmrcToken();
+      }
+      throw hmrcRequestFailure(message, response, responseJson);
+    }
+    console.error(
+      `Failed to list the tax calculations. Remote call failed: GET ${url} - Status: ${response.status} ${response.statusText} - Body: ${JSON.stringify(responseJson)}`,
+    );
+    throw hmrcRequestFailure(
+      `${siteText("itsa.service-list-the-tax-calculations", "Failed to list the tax calculations.")}${failureReason(responseJson)}`,
+      response,
+      responseJson,
+    );
+  }
+  return responseJson;
+}
+
+/**
  * Submit an ITSA final declaration with HMRC, confirming a previously retrieved
  * intent-to-finalise calculation.
  * @param {object} declarationDetails - { nino, taxYear, calculationId, calculationType, totalIncomeTaxAndNicsDue }
@@ -2126,6 +2184,7 @@ if (typeof window !== "undefined") {
   window.adjustBsasUkProperty = adjustBsasUkProperty;
   window.triggerCalculation = triggerCalculation;
   window.getCalculation = getCalculation;
+  window.getCalculations = getCalculations;
   window.postFinalDeclaration = postFinalDeclaration;
   window.getLossesAndClaims = getLossesAndClaims;
   window.putLossesAndClaims = putLossesAndClaims;

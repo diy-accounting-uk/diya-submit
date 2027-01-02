@@ -113,18 +113,27 @@ function openEditForm({ nino, taxYear }, held) {
   if (!held) showStatus(siteText("itsa-tla.none-held", "HMRC has no tax liability adjustments on file yet for this tax year."), "info");
 }
 
-/** The tax year before a tax year such as "2026-27". */
-function taxYearBefore(taxYear) {
-  const startYear = Number(taxYear.slice(0, 4)) - 1;
-  return `${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
+// A claim for a loss of the first years of a trade, or of its last 12 months, reaches this many tax years back.
+const YEARS_A_LOSS_CAN_REACH = 3;
+
+/** The tax years that a loss of a tax year such as "2026-27" can be carried back to, the latest first. */
+function earlierTaxYears(taxYear) {
+  return Array.from({ length: YEARS_A_LOSS_CAN_REACH }, (_, index) => {
+    const startYear = Number(taxYear.slice(0, 4)) - 1 - index;
+    return `${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
+  });
+}
+
+function clearEarlierYearFigure() {
+  document.getElementById("earlierYearFigure").textContent = siteText("itsa-tla.not-yet-retrieved-3ed66f", "Not yet retrieved");
+  document.getElementById("earlierYearKind").textContent = "";
 }
 
 function showFigures({ nino, taxYear }, figures) {
   loadedNino = nino;
   loadedTaxYear = taxYear;
-  document.getElementById("earlierYear").textContent = siteText("itsa-tla.earlier-year", "Tax year {year}.", {
-    year: taxYearBefore(taxYear),
-  });
+  document.getElementById("earlierYear").replaceChildren(...earlierTaxYears(taxYear).map((year) => new Option(year, year)));
+  clearEarlierYearFigure();
   populateEditForm(figures);
   document.getElementById("loadCriteriaForm").style.display = "none";
   document.getElementById("adjustmentsEditForm").style.display = "block";
@@ -180,38 +189,84 @@ function answersInForm() {
   return siteText("itsa-tla.failure-answers-form", "Your figures are still in the form.");
 }
 
-// Retrieves HMRC's own calculation for the year before the loss, which the decrease is worked out
-// from, so the customer has HMRC's figure in front of them while they enter the decrease. Nothing here is
+// The types of a calculation that the person declared, at first and after an amendment.
+const DECLARED_TYPES = ["final-declaration", "confirm-amendment"];
+
+// Up to 2022-23 HMRC gives the type final-declaration to a calculation that is ready to declare too, and finalDeclaration tells
+// the two apart. From 2023-24 it says how each calculation ended, and only a processed one has figures.
+function isDeclared({ calculationType, finalDeclaration, calculationOutcome }) {
+  return (
+    DECLARED_TYPES.includes(calculationType) &&
+    finalDeclaration !== false &&
+    (calculationOutcome === undefined || calculationOutcome === "PROCESSED")
+  );
+}
+
+/** The calculation that the person declared for a tax year, the latest when an amendment followed, or undefined. */
+async function finalCalculationOf(nino, taxYear, hmrcGrantId, govClientHeaders) {
+  const testScenario = document.getElementById("calculationsTestScenario").value || null;
+  try {
+    const { calculations } = await getCalculations(nino, taxYear, hmrcGrantId, govClientHeaders, false, testScenario);
+    return calculations
+      .filter(isDeclared)
+      .sort((one, other) => Date.parse(other.calculationTimestamp) - Date.parse(one.calculationTimestamp))[0];
+  } catch (error) {
+    if (holdsNone(error)) return undefined;
+    throw error;
+  }
+}
+
+function askForEstimate(nino, taxYear, hmrcGrantId, govClientHeaders, testScenario) {
+  return window.fileWithHmrc(
+    {
+      sending: siteText("itsa-tla.narrate-asking-figure", "Asking HMRC for that year's calculation..."),
+      notSent: siteText("itsa-tla.failure-figure-not-calculated", "HMRC has not calculated that year's figure."),
+      answers: answersInForm(),
+      noReceipt: siteText("itsa.no-receipt-request", "This request files nothing, so you can make it again."),
+    },
+    () => triggerCalculation({ nino, taxYear, calculationType: "in-year" }, hmrcGrantId, govClientHeaders, false, testScenario),
+  );
+}
+
+// Shows HMRC's own calculation for the earlier year that the person chose, which the decrease is worked out from, so they
+// have HMRC's figure in front of them while they enter the decrease. HMRC makes no new calculation of a year that is
+// declared, so the page reads the declared one, and asks for an estimate only when there is none. Nothing here is
 // subtracted or computed - the page shows the figure and the customer enters their own.
 async function showEarlierYearFigure() {
   const nino = loadedNino;
-  const taxYear = taxYearBefore(loadedTaxYear);
+  const yearSelect = document.getElementById("earlierYear");
+  const taxYear = yearSelect.value;
   const hmrcGrantId = window.hmrcScopeCheck.storedGrantId();
   const calculationTestScenario = document.getElementById("calculationTestScenario").value || null;
   const button = document.getElementById("showEarlierYearBtn");
   const figureEl = document.getElementById("earlierYearFigure");
+  const isStillAsked = () => loadedNino === nino && yearSelect.value === taxYear;
 
   try {
     button.disabled = true;
+    yearSelect.disabled = true;
+    clearEarlierYearFigure();
     figureEl.textContent = siteText("itsa-tla.retrieving-figure", "Retrieving from HMRC...");
     const govClientHeaders = await getGovClientHeaders();
-    const result = await window.fileWithHmrc(
-      {
-        sending: siteText("itsa-tla.narrate-asking-figure", "Asking HMRC for that year's calculation..."),
-        notSent: siteText("itsa-tla.failure-figure-not-calculated", "HMRC has not calculated that year's figure."),
-        answers: answersInForm(),
-        noReceipt: siteText("itsa.no-receipt-request", "This request files nothing, so you can make it again."),
-      },
-      () =>
-        triggerCalculation({ nino, taxYear, calculationType: "in-year" }, hmrcGrantId, govClientHeaders, false, calculationTestScenario),
-    );
-    const totalIncomeTaxAndNicsDue = result?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue;
-    figureEl.textContent = HmrcFieldTable.formatMoney(totalIncomeTaxAndNicsDue);
+    const declared = await finalCalculationOf(nino, taxYear, hmrcGrantId, govClientHeaders);
+    const result = declared
+      ? await getCalculation(nino, taxYear, declared.calculationId, hmrcGrantId, govClientHeaders, false, calculationTestScenario)
+      : await askForEstimate(nino, taxYear, hmrcGrantId, govClientHeaders, calculationTestScenario);
+    if (!isStillAsked()) return;
+    figureEl.textContent = HmrcFieldTable.formatMoney(result?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue);
+    document.getElementById("earlierYearKind").textContent = declared
+      ? siteText("itsa-tla.figure-final", "This is the final figure for {year}, from your final declaration.", { year: taxYear })
+      : siteText(
+          "itsa-tla.figure-estimate",
+          "This is an estimate for {year}. HMRC has no final declaration from you for that year, so the figure can change.",
+          { year: taxYear },
+        );
   } catch (error) {
-    figureEl.textContent = siteText("itsa-tla.figure-failed", "Could not retrieve HMRC's calculation for that year.");
+    if (isStillAsked()) figureEl.textContent = siteText("itsa-tla.figure-failed", "Could not retrieve HMRC's calculation for that year.");
     console.error(error);
   } finally {
     button.disabled = false;
+    yearSelect.disabled = false;
   }
 }
 
@@ -472,13 +527,14 @@ import("../../lib/itsa-year-end-fields.js").then(({ showYearEndFields }) => show
 document.getElementById("itsaAdjustmentsLoadForm").addEventListener("submit", handleLoadFormSubmission);
 document.getElementById("saveBtn").addEventListener("click", window.guardOnce(handleSaveClick, "saveBtn"));
 document.getElementById("showEarlierYearBtn").addEventListener("click", showEarlierYearFigure);
+document.getElementById("earlierYear").addEventListener("change", clearEarlierYearFigure);
 
 document.getElementById("newSearchBtn")?.addEventListener("click", () => {
   document.getElementById("adjustmentsResults").style.display = "none";
   document.getElementById("loadCriteriaForm").style.display = "block";
   document.getElementById("adjustmentsEditForm").style.display = "none";
   document.getElementById("itsaAdjustmentsLoadForm").reset();
-  document.getElementById("earlierYearFigure").textContent = siteText("itsa-tla.not-yet-retrieved-3ed66f", "Not yet retrieved");
+  clearEarlierYearFigure();
   hideStatus();
 });
 

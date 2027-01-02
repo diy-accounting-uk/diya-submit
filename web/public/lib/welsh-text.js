@@ -4686,12 +4686,14 @@ window.WELSH_TEXT = {
     "Mae gan CThEF ostyngiad drwy gario’n ôl ar gyfer y flwyddyn dreth hon. Pan fyddwch yn ffeilio, bydd CThEF yn ei ddileu, ac ni fydd gan y flwyddyn yr un.",
   "itsa-tla.class4-note":
     "Y gostyngiad yn Yswiriant Gwladol Dosbarth 4 o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
-  "itsa-tla.earlier-year": "Blwyddyn dreth {year}.",
   "itsa-tla.failure-answers-form": "Mae eich ffigurau yn dal yn y ffurflen.",
   "itsa-tla.failure-figure-not-calculated": "Nid yw CThEF wedi cyfrifo ffigur y flwyddyn honno.",
   "itsa-tla.failure-not-deleted": "Mae’r addasiadau i’r rhwymedigaeth dreth gan CThEF o hyd.",
   "itsa-tla.failure-not-sent": "Nid yw CThEF wedi cael yr addasiadau i’r rhwymedigaeth dreth.",
+  "itsa-tla.figure-estimate":
+    "Amcangyfrif ar gyfer {year} yw hwn. Nid oes gan CThEF ddatganiad terfynol gennych ar gyfer y flwyddyn honno, felly gall y ffigur newid.",
   "itsa-tla.figure-failed": "Nid oedd modd adalw cyfrifiad CThEF ar gyfer y flwyddyn honno.",
+  "itsa-tla.figure-final": "Dyma’r ffigur terfynol ar gyfer {year}, o’ch datganiad terfynol.",
   "itsa-tla.income-tax-note":
     "Y gostyngiad yn y Dreth Incwm o gario colled yn ôl. Caiff ei gyfrifo o rwymedigaeth blwyddyn gynharach a’i dynnu oddi ar eich treth ar gyfer blwyddyn y golled.",
   "itsa-tla.load-failed": "Methwyd â llwytho’r addasiadau i’r rhwymedigaeth dreth: {reason}",
@@ -5475,6 +5477,7 @@ window.WELSH_TEXT = {
   "itsa.self-employment": "Hunangyflogaeth",
   "itsa.service-delete-tax-liability-adjustments": "Methwyd â dileu’r addasiadau i’r rhwymedigaeth dreth.",
   "itsa.service-file-the-quarterly-update": "Methwyd â chyflwyno’r diweddariad chwarterol.",
+  "itsa.service-list-the-tax-calculations": "Methwyd â rhestru’r cyfrifiadau treth.",
   "itsa.service-retrieve-business-details": "Methwyd ag adalw manylion y busnes.",
   "itsa.service-retrieve-losses-and-claims": "Methwyd ag adalw’r colledion a’r hawliadau.",
   "itsa.service-retrieve-obligations": "Methwyd ag adalw’r rhwymedigaethau.",

@@ -116,6 +116,7 @@ describe("bundleEnforcement.js", () => {
         "/api/v1/hmrc/itsa/obligations",
         "/api/v1/hmrc/itsa/calculation",
         "/api/v1/hmrc/itsa/calculation/trigger",
+        "/api/v1/hmrc/itsa/calculations",
         "/api/v1/hmrc/itsa/bsas/self-employment",
         "/api/v1/hmrc/itsa/bsas/trigger",
         "/api/v1/hmrc/itsa/status",

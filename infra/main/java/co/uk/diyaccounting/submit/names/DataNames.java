@@ -54,6 +54,7 @@ public class DataNames {
     public String hmrcItsaBsasForeignPropertyAdjustPostAsyncRequestsTableName;
     public String hmrcItsaCalculationTriggerPostAsyncRequestsTableName;
     public String hmrcItsaCalculationGetAsyncRequestsTableName;
+    public String hmrcItsaCalculationsGetAsyncRequestsTableName;
     public String hmrcItsaFinalDeclarationPostAsyncRequestsTableName;
     public String hmrcVatAssistReportPostAsyncRequestsTableName;
     public String hmrcVatAssistAcknowledgePostAsyncRequestsTableName;
@@ -217,6 +218,8 @@ public class DataNames {
                 "%s-hmrc-itsa-calculation-trigger-post-async-requests".formatted(root.envResourceNamePrefix);
         this.hmrcItsaCalculationGetAsyncRequestsTableName =
                 "%s-hmrc-itsa-calculation-get-async-requests".formatted(root.envResourceNamePrefix);
+        this.hmrcItsaCalculationsGetAsyncRequestsTableName =
+                "%s-hmrc-itsa-calculations-get-async-requests".formatted(root.envResourceNamePrefix);
         this.hmrcItsaFinalDeclarationPostAsyncRequestsTableName =
                 "%s-hmrc-itsa-final-declaration-post-async-requests".formatted(root.envResourceNamePrefix);
         this.hmrcVatAssistReportPostAsyncRequestsTableName =

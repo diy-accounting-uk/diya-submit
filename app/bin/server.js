@@ -105,6 +105,7 @@ import { apiEndpoint as hmrcItsaBsasForeignPropertyGetApiEndpoint } from "../fun
 import { apiEndpoint as hmrcItsaBsasForeignPropertyAdjustPostApiEndpoint } from "../functions/hmrc/hmrcItsaBsasForeignPropertyAdjustPost.js";
 import { apiEndpoint as hmrcItsaCalculationTriggerPostApiEndpoint } from "../functions/hmrc/hmrcItsaCalculationTriggerPost.js";
 import { apiEndpoint as hmrcItsaCalculationGetApiEndpoint } from "../functions/hmrc/hmrcItsaCalculationGet.js";
+import { apiEndpoint as hmrcItsaCalculationsGetApiEndpoint } from "../functions/hmrc/hmrcItsaCalculationsGet.js";
 import { apiEndpoint as hmrcItsaFinalDeclarationPostApiEndpoint } from "../functions/hmrc/hmrcItsaFinalDeclarationPost.js";
 import { apiEndpoint as hmrcVatAssistReportPostApiEndpoint } from "../functions/hmrc/hmrcVatAssistReportPost.js";
 import { apiEndpoint as hmrcVatAssistAcknowledgePostApiEndpoint } from "../functions/hmrc/hmrcVatAssistAcknowledgePost.js";
@@ -578,6 +579,7 @@ hmrcItsaBsasForeignPropertyGetApiEndpoint(app);
 hmrcItsaBsasForeignPropertyAdjustPostApiEndpoint(app);
 hmrcItsaCalculationTriggerPostApiEndpoint(app);
 hmrcItsaCalculationGetApiEndpoint(app);
+hmrcItsaCalculationsGetApiEndpoint(app);
 hmrcItsaFinalDeclarationPostApiEndpoint(app);
 hmrcVatAssistReportPostApiEndpoint(app);
 hmrcVatAssistAcknowledgePostApiEndpoint(app);

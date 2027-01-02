@@ -10303,14 +10303,6 @@ cy = '''Dilysu’r penawdau atal twyll'''
 hash = "d9f4cd5a1ec6"
 cy = '''Llwytho’r addasiadau i’r rhwymedigaeth dreth'''
 
-[strings."itsa-tla.what-hmrc-calculated-for-the-year-ef3f8e"]
-hash = "ef3f8eebe221"
-cy = '''Beth a gyfrifodd CThEF ar gyfer y flwyddyn cyn y golled'''
-
-[strings."itsa-tla.retrieved-fresh-from-hmrc-s-own-696264"]
-hash = "696264070baa"
-cy = '''Wedi’i adalw o’r newydd o gyfrifiad CThEF ei hun, felly’r ffigur o’ch blaen wrth i chi nodi’r gostyngiad yw ffigur CThEF, nid ein ffigur ni. Nid ydym yn ychwanegu dim ato nac yn tynnu dim ohono.'''
-
 [strings."itsa-tla.show-the-earlier-year-s-calculated-cc3108"]
 hash = "cc31085eb17b"
 cy = '''Dangos rhwymedigaeth gyfrifedig y flwyddyn gynharach'''
@@ -42681,10 +42673,6 @@ cy = '''Ffigurau’r cyfnod'''
 hash = "1716220de533"
 cy = '''Darllenwch y rhybudd am eich gweithlyfr uchod.'''
 
-[strings."itsa-tla.earlier-year"]
-hash = "2aa3934d6e06"
-cy = '''Blwyddyn dreth {year}.'''
-
 [strings."itsa.books-early-april"]
 hash = "5de5cc7665a5"
 cy = '''Mae’ch cofnodion yn dechrau ar {start}, felly mae’r ffigurau hefyd yn cynnwys eich cofnodion dyddiedig {first} hyd at {last}. Ar gyfer cyfrifon hyd at 31 Mawrth, mae’r diwrnodau hynny yn rhan o’r flwyddyn dreth hon. Mae CThEF yn dweud wrthych am ddefnyddio cyfnodau diweddaru calendr ar gyfer cyfrifon o’r fath: maent yn dod i ben ar 30 Mehefin, 30 Medi, 31 Rhagfyr a 31 Mawrth.'''
@@ -42736,3 +42724,39 @@ cy = '''Diweddarwyd ddiwethaf: 2 Ionawr 2027'''
 [strings."terms.a-token-pays-for-one-filing-09c0de"]
 hash = "09c0deef5571"
 cy = '''Mae credyd yn talu am un ffeilio. Mae Ffurflen TAW, diweddariad chwarterol, cyflwyniad blynyddol, addasiad, colled, hawliad neu ddatganiad terfynol Hunanasesiad, set o gyfrifon a Ffurflen Dreth y Cwmni yn costio un credyd yr un. Nid yw datganiad cadarnhau, na newid swyddfa gofrestredig neu gyfeiriad e-bost cofrestredig cwmni, yn costio credyd. Nid yw gweld rhwymedigaethau, Ffurflenni, derbynebau a chyfrifiadau treth yn costio credyd. Mae bundle yn rhoi ei gredydau i chi pan fydd yn dechrau ac eto bob mis os yw’n adnewyddu’n fisol. Nid yw credydau heb eu defnyddio yn cael eu cario ymlaen. Nid oes terfyn ar gredydau Resident Tax Agent.'''
+
+[strings."itsa-tla.calculations-list-test-scenario-developer-sandbox-911d3f"]
+hash = "911d3f74ed5a"
+cy = '''Senario prawf y rhestr o gyfrifiadau (Datblygwr/Blwch tywod yn unig)'''
+
+[strings."itsa-tla.whether-the-hmrc-sandbox-lists-a-dfd094"]
+hash = "dfd09467e0e4"
+cy = '''A yw blwch tywod CThEF yn rhestru cyfrifiad terfynol ar gyfer y flwyddyn gynharach'''
+
+[strings."itsa-tla.what-hmrc-calculated-for-an-earlier-1375e6"]
+hash = "1375e605bb73"
+cy = '''Beth a gyfrifodd CThEF ar gyfer blwyddyn gynharach'''
+
+[strings."itsa-tla.earlier-tax-year-eb6f04"]
+hash = "eb6f04e1a80c"
+cy = '''Blwyddyn dreth gynharach'''
+
+[strings."itsa-tla.a-trading-loss-can-go-back-511b69"]
+hash = "511b69377ecf"
+cy = '''Gall colled fasnachu fynd yn ôl un flwyddyn dreth. Gall colled o bedair blynedd dreth gyntaf y fasnach, neu o’i 12 mis olaf, fynd yn ôl hyd at dair blynedd.'''
+
+[strings."itsa-tla.the-figure-is-hmrc-s-own-8017bd"]
+hash = "8017bda1aecb"
+cy = '''Ffigur CThEF ei hun yw hwn. Nid ydym yn ychwanegu dim ato nac yn tynnu dim ohono.'''
+
+[strings."itsa-tla.figure-final"]
+hash = "027d6298d54b"
+cy = '''Dyma’r ffigur terfynol ar gyfer {year}, o’ch datganiad terfynol.'''
+
+[strings."itsa-tla.figure-estimate"]
+hash = "fa6d29728f27"
+cy = '''Amcangyfrif ar gyfer {year} yw hwn. Nid oes gan CThEF ddatganiad terfynol gennych ar gyfer y flwyddyn honno, felly gall y ffigur newid.'''
+
+[strings."itsa.service-list-the-tax-calculations"]
+hash = "c3f634dcb818"
+cy = '''Methwyd â rhestru’r cyfrifiadau treth.'''

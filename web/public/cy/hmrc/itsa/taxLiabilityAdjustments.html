@@ -111,6 +111,23 @@
               <option value="NOT_FOUND">Not Found</option>
             </select>
             <div class="form-group">
+              <label data-i18n="itsa-tla.calculations-list-test-scenario-developer-sandbox-911d3f" for="calculationsTestScenario"
+                >Senario prawf y rhestr o gyfrifiadau (Datblygwr/Blwch tywod yn unig)</label
+              >
+              <p data-i18n="itsa-tla.whether-the-hmrc-sandbox-lists-a-dfd094" id="calculationsTestScenario-hint" class="hint">
+                A yw blwch tywod CThEF yn rhestru cyfrifiad terfynol ar gyfer y flwyddyn gynharach
+              </p>
+              <select
+                id="calculationsTestScenario"
+                name="calculationsTestScenario"
+                aria-describedby="calculationsTestScenario-hint"
+                translate="no"
+              >
+                <option value="">Default (lists a final calculation)</option>
+                <option value="NOT_FOUND">Not Found</option>
+              </select>
+            </div>
+            <div class="form-group">
               <label data-i18n="itsa-tla.calculation-test-scenario-developer-sandbox-only-851bbb" for="calculationTestScenario"
                 >Senario prawf y cyfrifiad (Datblygwr/amgylchedd prawf yn unig)</label
               >
@@ -152,11 +169,17 @@
 
       <!-- Edit form, shown once adjustments have been loaded (or for a first-time entry) -->
       <div id="adjustmentsEditForm" class="form-container" style="display: none">
-        <h2 data-i18n="itsa-tla.what-hmrc-calculated-for-the-year-ef3f8e">Beth a gyfrifodd CThEF ar gyfer y flwyddyn cyn y golled</h2>
-        <p id="earlierYear" class="hint"></p>
-        <p data-i18n="itsa-tla.retrieved-fresh-from-hmrc-s-own-696264" class="hint">
-          Wedi’i adalw o’r newydd o gyfrifiad CThEF ei hun, felly’r ffigur o’ch blaen wrth i chi nodi’r gostyngiad yw ffigur CThEF, nid ein
-          ffigur ni. Nid ydym yn ychwanegu dim ato nac yn tynnu dim ohono.
+        <h2 data-i18n="itsa-tla.what-hmrc-calculated-for-an-earlier-1375e6">Beth a gyfrifodd CThEF ar gyfer blwyddyn gynharach</h2>
+        <div class="form-group">
+          <label data-i18n="itsa-tla.earlier-tax-year-eb6f04" for="earlierYear">Blwyddyn dreth gynharach</label>
+          <p data-i18n="itsa-tla.a-trading-loss-can-go-back-511b69" id="earlierYear-hint" class="hint">
+            Gall colled fasnachu fynd yn ôl un flwyddyn dreth. Gall colled o bedair blynedd dreth gyntaf y fasnach, neu o’i 12 mis olaf,
+            fynd yn ôl hyd at dair blynedd.
+          </p>
+          <select id="earlierYear" name="earlierYear" aria-describedby="earlierYear-hint"></select>
+        </div>
+        <p data-i18n="itsa-tla.the-figure-is-hmrc-s-own-8017bd" class="hint">
+          Ffigur CThEF ei hun yw hwn. Nid ydym yn ychwanegu dim ato nac yn tynnu dim ohono.
         </p>
         <button
           data-i18n="itsa-tla.show-the-earlier-year-s-calculated-cc3108"
@@ -172,6 +195,7 @@
           </dt>
           <dd data-i18n="itsa-tla.not-yet-retrieved-3ed66f" id="earlierYearFigure">Heb ei adalw eto</dd>
         </dl>
+        <p id="earlierYearKind" class="hint" aria-live="polite"></p>
 
         <h2 data-i18n="itsa-tla.what-the-carry-back-claim-saves-213651">Beth mae’r hawliad i gario’n ôl yn ei arbed</h2>
         <p data-i18n="itsa-tla.work-out-the-earlier-year-s-7e166a" class="hint">

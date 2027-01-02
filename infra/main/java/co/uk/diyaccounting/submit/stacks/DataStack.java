@@ -94,6 +94,7 @@ public class DataStack extends Stack {
     public ITable hmrcItsaPenaltiesGetAsyncRequestsTable;
     public ITable hmrcItsaCalculationTriggerPostAsyncRequestsTable;
     public ITable hmrcItsaCalculationGetAsyncRequestsTable;
+    public ITable hmrcItsaCalculationsGetAsyncRequestsTable;
     public ITable hmrcItsaFinalDeclarationPostAsyncRequestsTable;
     public ITable hmrcVatAssistReportPostAsyncRequestsTable;
     public ITable hmrcVatAssistAcknowledgePostAsyncRequestsTable;
@@ -1014,6 +1015,22 @@ public class DataStack extends Stack {
         infof(
                 "Ensured HMRC ITSA calculation retrieve async requests DynamoDB table with name %s",
                 props.sharedNames().data.hmrcItsaCalculationGetAsyncRequestsTableName);
+
+        // HMRC ITSA tax calculations list async request storage
+        this.hmrcItsaCalculationsGetAsyncRequestsTable = ensureTable(
+                this,
+                props.resourceNamePrefix() + "-HmrcItsaCalculationsGetAsyncRequestsTable",
+                props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName,
+                "hashedSub",
+                "requestId");
+        ensureTimeToLive(
+                this,
+                props.resourceNamePrefix() + "-HmrcItsaCalculationsGetAsyncTTL",
+                props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName,
+                "ttl");
+        infof(
+                "Ensured HMRC ITSA calculations list async requests DynamoDB table with name %s",
+                props.sharedNames().data.hmrcItsaCalculationsGetAsyncRequestsTableName);
 
         // HMRC ITSA final declaration async request storage
         this.hmrcItsaFinalDeclarationPostAsyncRequestsTable = ensureTable(
@@ -2469,6 +2486,14 @@ public class DataStack extends Stack {
                 this,
                 "HmrcItsaCalculationGetAsyncRequestsTableArn",
                 this.hmrcItsaCalculationGetAsyncRequestsTable.getTableArn());
+        cfnOutput(
+                this,
+                "HmrcItsaCalculationsGetAsyncRequestsTableName",
+                this.hmrcItsaCalculationsGetAsyncRequestsTable.getTableName());
+        cfnOutput(
+                this,
+                "HmrcItsaCalculationsGetAsyncRequestsTableArn",
+                this.hmrcItsaCalculationsGetAsyncRequestsTable.getTableArn());
         cfnOutput(
                 this,
                 "HmrcItsaFinalDeclarationPostAsyncRequestsTableName",

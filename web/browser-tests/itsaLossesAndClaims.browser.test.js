@@ -230,6 +230,7 @@ test.describe("ITSA Tax Liability Adjustments - Form", () => {
 
     const sentScenario = await page.evaluate(async () => {
       let received;
+      window.getCalculations = async () => ({ calculations: [] });
       window.triggerCalculation = async (details, token, headers, validate, testScenario) => {
         received = testScenario;
         return { calculation: { taxCalculation: { totalIncomeTaxAndNicsDue: 1700 } } };
@@ -249,6 +250,7 @@ test.describe("ITSA Tax Liability Adjustments - Form", () => {
 
     const sentScenario = await page.evaluate(async () => {
       let received = "unset";
+      window.getCalculations = async () => ({ calculations: [] });
       window.triggerCalculation = async (details, token, headers, validate, testScenario) => {
         received = testScenario;
         return { calculation: { taxCalculation: {} } };
@@ -398,6 +400,7 @@ test.describe("ITSA year-end forms - field notes, stages and the failure panel",
     await signedInToHmrc(page);
     await loadPageAtRealOrigin(page, readPage("web/public/hmrc/itsa/taxLiabilityAdjustments.html"), TLA_URL);
     await page.evaluate(() => {
+      window.getCalculations = async () => ({ calculations: [] });
       window.triggerCalculation = () =>
         Promise.reject(Object.assign(new Error("Request failed"), { status: 502, body: { error: { hmrcResponseCode: 503 } } }));
       document.getElementById("adjustmentsEditForm").style.display = "block";
