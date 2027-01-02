@@ -147,6 +147,21 @@ const CATALOGUE_OF_EVERY_MONTH = [
 
 const HOSTILE_NAME = "<img src=x onerror=alert(1)>";
 
+function luminance([red, green, blue]) {
+  const [r, g, b] = [red, green, blue].map((value) => {
+    const part = value / 255;
+    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// The WCAG contrast of two opaque colours, as getComputedStyle writes them.
+function contrast(one, other) {
+  const parts = [one, other].map((colour) => /^rgb\((\d+), (\d+), (\d+)\)$/.exec(colour).slice(1).map(Number));
+  const [lighter, darker] = parts.map(luminance).sort((a, b) => b - a);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 function json(route, status, body) {
   return route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
 }
@@ -344,6 +359,64 @@ test.describe("Download spreadsheets", () => {
         });
         expect(shown, `at ${width}`).toBeGreaterThanOrEqual(needed);
       }
+    });
+  }
+
+  for (const colorScheme of ["light", "dark"]) {
+    test(`Generate for a company has the contrast of WCAG AA in each state, in the ${colorScheme} scheme`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await serveSite(page, { downloads: [], realScripts: true });
+      await page.goto(`${BASE}/spreadsheets/download.html`, { waitUntil: "networkidle" });
+      await page.locator("#company-query").fill("harbour");
+      await page.locator("#company-search-btn").click();
+      await page.locator("#company-matches button").click();
+      await page.locator("#company-periods button").first().click();
+      const generate = page.locator("#company-generate-btn");
+      await expect(generate).toBeVisible();
+
+      // A colour changes over a moment, so the colours are read when the change is over.
+      const expectContrast = async (state, { isDisabled = false, isFocused = false } = {}) => {
+        const look = await generate.evaluate(async (button) => {
+          await Promise.all(button.getAnimations().map((animation) => animation.finished));
+          const { color, backgroundColor, borderTopColor, outlineColor, outlineStyle, boxShadow } = getComputedStyle(button);
+          const card = getComputedStyle(button.closest(".form-container")).backgroundColor;
+          return {
+            color,
+            backgroundColor,
+            borderTopColor,
+            outlineColor,
+            outlineStyle,
+            ringEdge: /^rgb\([^)]*\)/.exec(boxShadow)?.[0],
+            card,
+          };
+        });
+        expect(contrast(look.color, look.backgroundColor), `the words, ${state}`).toBeGreaterThanOrEqual(4.5);
+        if (!isDisabled) expect(contrast(look.borderTopColor, look.card), `the edge, ${state}`).toBeGreaterThanOrEqual(3);
+        if (isFocused) {
+          expect(look.outlineStyle, `the ring, ${state}`).toBe("solid");
+          const ring = [look.outlineColor, look.ringEdge].filter(Boolean).map((colour) => contrast(colour, look.card));
+          expect(Math.max(...ring), `the ring, ${state}`).toBeGreaterThanOrEqual(3);
+        }
+      };
+
+      await page.mouse.move(0, 0);
+      await expectContrast("at rest");
+      await generate.hover();
+      await expectContrast("under the pointer");
+      await page.mouse.down();
+      await expectContrast("pressed");
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+      await page.locator("#company-periods button").last().focus();
+      await page.keyboard.press("Tab");
+      await expect(generate).toBeFocused();
+      await expectContrast("with the focus", { isFocused: true });
+      await generate.hover();
+      await expectContrast("with the focus and the pointer", { isFocused: true });
+      await generate.evaluate((button) => (button.disabled = true));
+      await expectContrast("disabled", { isDisabled: true });
+      await page.mouse.move(0, 0);
+      await expectContrast("disabled, away from the pointer", { isDisabled: true });
     });
   }
 
