@@ -260,6 +260,30 @@ test.describe("from the VAT form to a bundle and back", () => {
     await expect(continueLink(page)).toHaveAttribute("href", FORM);
   });
 
+  for (const [moment, held] of [
+    ["while the form's name loads", `**${FORM}`],
+    ["before the page knows the form", "**/lib/next-form.js"],
+  ]) {
+    test(`a bundle added in another tab ${moment} offers the form`, async ({ page }) => {
+      const bundles = await serveAccount(page);
+      let letGo;
+      const isLetGo = new Promise((resolve) => (letGo = resolve));
+      await page.route(held, async (route) => {
+        await isLetGo;
+        await route.fallback();
+      });
+      const isAsked = page.waitForRequest(held);
+      await page.goto(bundlesUrl(FORM), { waitUntil: "domcontentloaded" });
+      await isAsked;
+      bundles.push(HELD("day-guest"));
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      letGo();
+      await expect(continueLink(page)).toHaveAttribute("href", FORM);
+      await expect(continueLink(page)).toHaveText("Continue to Submit VAT return");
+      await expect(page.locator("#nextFormNeeds")).toHaveCount(0);
+    });
+  }
+
   test("a held bundle with no token left for the form offers no way back until another is added", async ({ page }) => {
     await serveAccount(page, { held: [HELD("resident-vat", { tokensRemaining: 0 })] });
     await page.goto(bundlesUrl(FORM), { waitUntil: "load" });

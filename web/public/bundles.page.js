@@ -48,6 +48,16 @@ function keepNextFormForCheckout() {
   } catch {}
 }
 
+// The reader can come back from another tab before the page knows the form, or while it loads the form's name. The first
+// waits until the form is known.
+let __awaitsBundle = false;
+let __cameBackEarly = false;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  if (__awaitsBundle) lookForNextFormBundle();
+  else __cameBackEarly = true;
+});
+
 async function initNextForm() {
   if (!nextFromAddress) return;
   __nextFormRules = await import("/lib/next-form.js");
@@ -61,12 +71,11 @@ async function initNextForm() {
     await goBackToBookList();
     return;
   }
+  __awaitsBundle = true;
+  if (__cameBackEarly) lookForNextFormBundle();
   await offerNextForm(__fullBundleData.filter((b) => b.allocated));
   if (__nextFormRules.isBookList(__nextForm)) sayWhatBookListNeeds();
   else await sayWhatNextFormNeeds();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) lookForNextFormBundle();
-  });
   watchForPaidBundle();
 }
 

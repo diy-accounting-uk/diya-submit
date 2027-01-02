@@ -8,7 +8,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import TOML from "@iarna/toml";
-import { bundlesHref } from "../public/lib/bundles-href.js";
+import { bundlesHref, wayBackTo } from "../public/lib/bundles-href.js";
 import { classifyFilingFailure } from "../public/lib/filing-failure.js";
 
 const PUBLIC_ROOT = path.join(process.cwd(), "web/public");
@@ -36,6 +36,27 @@ describe("bundlesHref", () => {
 
   it("keeps the path of a Welsh copy", () => {
     expect(bundlesHref("/cy/hmrc/vat/submitVat.html")).toBe("/bundles.html?next=%2Fcy%2Fhmrc%2Fvat%2FsubmitVat.html");
+  });
+
+  const TAX_RETURN = "/companies-house/fileCompanyTaxReturn.html";
+
+  it.each([
+    [TAX_RETURN, "?sendTo=hmrc", `${TAX_RETURN}?sendTo=hmrc`],
+    [`/cy${TAX_RETURN}`, "?sendTo=hmrc", `/cy${TAX_RETURN}?sendTo=hmrc`],
+    [TAX_RETURN, "?companyNumber=00000007&sendTo=hmrc&periodEnd=2026-03-31", `${TAX_RETURN}?sendTo=hmrc`],
+    [TAX_RETURN, "?sendTo=both", TAX_RETURN],
+    [TAX_RETURN, "?sendTo=123456789", TAX_RETURN],
+    [TAX_RETURN, "", TAX_RETURN],
+    ["/hmrc/vat/submitVat.html", "?vrn=123456789&sendTo=hmrc", "/hmrc/vat/submitVat.html"],
+  ])("%s%s has the way back to %s, and the link holds it", (pathname, search, address) => {
+    expect(wayBackTo(pathname, search)).toBe(address);
+    expect(bundlesHref(pathname, search)).toBe(withNext(address));
+  });
+
+  it("the catalogue lists each address with a query that the way back keeps", () => {
+    expect(activities.flatMap((activity) => activity.paths || []).filter((page) => /\.html\?/.test(page))).toEqual([
+      `${TAX_RETURN.slice(1)}?sendTo=hmrc`,
+    ]);
   });
 
   it.each(["/", "/index.html", "/bundles.html", "/guide.html", "/spreadsheets/download.html", "/hmrc/receipt/receipts.html"])(

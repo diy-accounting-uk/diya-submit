@@ -116,14 +116,35 @@ test.describe("The way back to the Company Tax Return for HMRC alone", () => {
     const bundles = await serveAccount(page, [{ ...RESIDENT_LTD, tokensRemaining: 0 }]);
     await answerAndGoToBundles(page, ALONE);
     await expect(page.locator('#passEntryForm input[name="next"]')).toHaveValue(ALONE);
-    // The page looks for a new bundle once it has said what the form needs.
-    await expect(page.locator("#nextFormNeeds")).toBeVisible();
     await expect(page.locator("#continueToForm")).toBeHidden();
     bundles[0] = RESIDENT_LTD;
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await expectTheFormBack(page, ALONE);
     await expect(page.locator("#section-sendTo")).toBeHidden();
   });
+
+  for (const [language, prefix] of [
+    ["English", ""],
+    ["Welsh", "/cy"],
+  ]) {
+    test(`each link holds the answer before it is followed, so a new tab and a copy have it, in ${language}`, async ({ page, context }) => {
+      await serveAccount(page, [{ ...RESIDENT_LTD, tokensRemaining: 0 }]);
+      await context.route("**/bundles.html?*", (route) => route.fulfill({ contentType: "text/html", body: "<title>Bundles</title>" }));
+      await page.goto(`${SITE_ORIGIN}${prefix}${ALONE}`, { waitUntil: "load" });
+      await page.evaluate(() => window.EntitlementStatus.showPassNeeded("hmrc"));
+      const link = page.locator("#statusMessagesContainer").getByRole("link", { name: /Get a day pass|tocyn diwrnod/i });
+      const address = `${prefix}/bundles.html?${new URLSearchParams({ next: prefix + ALONE })}`;
+      await expect(link).toHaveAttribute("href", address);
+      const ways = { "middle button": () => link.click({ button: "middle" }), "keyboard": () => link.press("Control+Enter") };
+      for (const [way, follow] of Object.entries(ways)) {
+        const [tab] = await Promise.all([context.waitForEvent("page"), follow()]);
+        await expect.poll(() => tab.url(), way).toBe(SITE_ORIGIN + address);
+        await tab.close();
+      }
+      await link.press("Enter");
+      await expect(page).toHaveURL(SITE_ORIGIN + address);
+    });
+  }
 
   test("carries no other part of the address", async ({ page }) => {
     await serveAccount(page);
