@@ -121,11 +121,11 @@
       "steps": [
         {
           "action": "caption",
-          "text": "HMRC keeps a list of the VAT periods you owe.",
+          "text": "HMRC keeps a list of your VAT periods, and when each return is due.",
           "holdMs": 1200,
           "headline": "See your VAT periods",
           "keyWord": "periods",
-          "instruction": "Read what this page does: it lists the VAT periods HMRC expects a return for."
+          "instruction": "Start on the Activities page. VAT Obligations (HMRC) lists your VAT periods, and when each return is due."
         },
         {
           "action": "caption",
@@ -217,9 +217,9 @@
           "until": "#obligationsResults",
           "label": "Waiting for HMRC",
           "timeoutMs": 180000,
-          "caption": "HMRC answers with the periods it is expecting.",
-          "headline": "HMRC sends the answer",
-          "keyWord": "answer"
+          "caption": "HMRC's test service answers with example periods, from 2017.",
+          "headline": "Example periods",
+          "keyWord": "Example"
         },
         {
           "action": "scroll",

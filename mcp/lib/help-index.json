@@ -12,9 +12,9 @@
       "source": "Submit guide",
       "title": "View your VAT obligations online, Making Tax Digital for VAT",
       "section": "VAT",
-      "summary": "Read what this page does: it lists the VAT periods HMRC expects a return for. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Obligations (HMRC) on the Activities page.",
+      "summary": "Start on the Activities page. VAT Obligations (HMRC) lists your VAT periods, and when each return is due. Check that the header shows you signed in; if it does not, choose Sign in first.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-obligations",
-      "text": "VAT See your VAT periods Already signed in Open VAT Obligations Enter your VAT number Choose the start date Ask HMRC for access The answer Read what this page does: it lists the VAT periods HMRC expects a return for. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Obligations (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to search between; both are optional. Choose Retrieve obligations; the first request sends you to HMRC to give permission. Read each period's due date and status in the obligations table."
+      "text": "VAT See your VAT periods Already signed in Open VAT Obligations Enter your VAT number Choose the start date Ask HMRC for access The answer Start on the Activities page. VAT Obligations (HMRC) lists your VAT periods, and when each return is due. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Obligations (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to search between; both are optional. Choose Retrieve obligations; the first request sends you to HMRC to give permission. Read each period's due date and status in the obligations table."
     },
     {
       "source": "Submit guide",
@@ -68,25 +68,25 @@
       "source": "Submit guide",
       "title": "Check how much VAT you owe HMRC, VAT liabilities",
       "section": "VAT",
-      "summary": "Read what this page does: it shows the VAT HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page. Enter your VAT registration number.",
+      "summary": "Start on the Activities page. VAT Liabilities (HMRC) shows the VAT that HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-liabilities",
-      "text": "VAT See what you owe Already signed in Open VAT Liabilities Enter your VAT number Choose the start date Ask HMRC for access The answer Read what this page does: it shows the VAT HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve liabilities; the first request sends you to HMRC to give permission. Read each outstanding amount and its due date in the liabilities table."
+      "text": "VAT See what you owe Already signed in Open VAT Liabilities Enter your VAT number Choose the start date Ask HMRC for access The answer Start on the Activities page. VAT Liabilities (HMRC) shows the VAT that HMRC says you owe. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Liabilities (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve liabilities; the first request sends you to HMRC to give permission. Read each outstanding amount and its due date in the liabilities table."
     },
     {
       "source": "Submit guide",
       "title": "Check the VAT payments HMRC has received",
       "section": "VAT",
-      "summary": "Read what this page does: it shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page. Enter your VAT registration number.",
+      "summary": "Start on the Activities page. VAT Payments (HMRC) shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-payments",
-      "text": "VAT See your VAT payments Already signed in Open VAT Payments Enter your VAT number Choose the start date Ask HMRC for access The answer Read what this page does: it shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve payments; the first request sends you to HMRC to give permission. Read each payment and its date in the payments table."
+      "text": "VAT See your VAT payments Already signed in Open VAT Payments Enter your VAT number Choose the start date Ask HMRC for access The answer Start on the Activities page. VAT Payments (HMRC) shows the VAT payments HMRC has received. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Payments (HMRC) on the Activities page. Enter your VAT registration number. Enter a From date and a To date to check between. Choose Retrieve payments; the first request sends you to HMRC to give permission. Read each payment in the payments table, with the date HMRC received it, or Pending."
     },
     {
       "source": "Submit guide",
       "title": "Check VAT penalty points, HMRC late submission penalties",
       "section": "VAT",
-      "summary": "Read what this page does: it shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page.",
+      "summary": "Start on the Activities page. VAT Penalties (HMRC) shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page.",
       "url": "https://submit.diyaccounting.co.uk/guide.html#view-penalties",
-      "text": "VAT Check for penalty points Already signed in Open VAT Penalties Enter your VAT number Ask HMRC for access The answer Read what this page does: it shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page. Enter your VAT registration number; this page has no dates to set. Choose Retrieve penalties; the first request sends you to HMRC to give permission. Read the penalty points and charges that HMRC holds for the last 24 months."
+      "text": "VAT Check for penalty points Already signed in Open VAT Penalties Enter your VAT number Ask HMRC for access The answer Start on the Activities page. VAT Penalties (HMRC) shows late-submission and late-payment penalties. Check that the header shows you signed in; if it does not, choose Sign in first. Choose VAT Penalties (HMRC) on the Activities page. Enter your VAT registration number; this page has no dates to set. Choose Retrieve penalties; the first request sends you to HMRC to give permission. Read the penalty points and charges that HMRC holds for the last 24 months."
     },
     {
       "source": "Submit guide",
