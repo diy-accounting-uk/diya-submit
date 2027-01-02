@@ -606,11 +606,6 @@ function accountsTextGroup(field) {
         siteText("ch.ct.advance-terms-needs", " needs all three."),
       );
   }
-  if (id === "averageEmployees") {
-    const input = group.querySelector("input");
-    input.setAttribute("value", "0");
-    input.value = "0";
-  }
   return group;
 }
 

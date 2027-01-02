@@ -672,11 +672,12 @@ test.describe("File Company Tax Return entry form", () => {
     await expect(page.locator("#workedTaxSteps details.worked-tax__steps")).toHaveAttribute("open", "");
   });
 
-  test("the accounts lines of both years and the average number of employees start at 0", async ({ page }) => {
+  test("the accounts lines of both years start at 0, and the average number of employees starts empty", async ({ page }) => {
     await openForm(page);
-    for (const id of ["currentTurnover", "priorTurnover", "currentFixedAssets", "currentCalledUpShareCapital", "averageEmployees"]) {
+    for (const id of ["currentTurnover", "priorTurnover", "currentFixedAssets", "currentCalledUpShareCapital"]) {
       await expect(page.locator(`#${id}`), id).toHaveValue("0");
     }
+    await expect(page.locator("#averageEmployees")).toHaveValue("");
     await page.locator("#regimeMicro").check();
     await expect(page.locator("#microCurrentTurnover")).toHaveValue("0");
     await expect(page.locator("#directorsAdvanceMade")).toHaveValue("");

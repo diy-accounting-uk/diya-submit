@@ -6,8 +6,14 @@
 // for it when the size of a book's company turns on it.
 
 import { expect, test } from "@playwright/test";
+import { dotenvConfigIfNotBlank } from "@app/lib/env.js";
+import { bookInFormat } from "@app/test-helpers/bookFormats.js";
+import { createSession } from "../../mcp/lib/book-tools.js";
+import { prepareMicroEntityAccounts } from "../../mcp/lib/handoff-tools.js";
 import { CT600_URL, MICRO_URL, SMALL_URL, openAccountsPage } from "./booksImportPage.js";
 import { bank, bookFile, choose, cost, sale } from "./companyBook.js";
+
+dotenvConfigIfNotBlank({ path: ".env.test" });
 
 const COMPANY_NUMBER = "00000007";
 const BOOK = "book.json";
@@ -15,11 +21,13 @@ const BOOK = "book.json";
 const WORDS = {
   en: {
     path: "",
+    returnAsks: "Enter the average number of employees as a whole number",
     asks: ["Enter the average number of employees", "Enter the average number of employees in the previous period"],
     unstated: `${BOOK} does not say how many employees the company had, and its size turns on that number.`,
   },
   cy: {
     path: "/cy",
+    returnAsks: "Nodwch nifer cyfartalog y gweithwyr fel rhif cyfan",
     asks: ["Nodwch nifer cyfartalog y gweithwyr", "Nodwch nifer cyfartalog y gweithwyr yn y cyfnod blaenorol"],
     unstated: `Nid yw ${BOOK} yn dweud faint o weithwyr oedd gan y cwmni, ac mae ei faint yn dibynnu ar y nifer hwnnw.`,
   },
@@ -79,6 +87,26 @@ for (const language of ["en", "cy"]) {
     });
   }
 
+  test(`the tax return starts with no number of employees, and asks for it on each path (${language})`, async ({ page }) => {
+    await openForm(page, CT600_URL, language);
+    const box = page.locator("#averageEmployees");
+    const ask = page.locator("#ct600-error-summary").getByRole("link", { name: WORDS[language].returnAsks, exact: true });
+    await expect(box).toHaveValue("");
+    for (const regime of ["#regimeMicro", "#regimeSmall"]) {
+      for (const sendTo of ["#sendToHmrc", "#sendToBoth"]) {
+        await page.locator(regime).check();
+        await page.locator(sendTo).check();
+        await box.fill("");
+        await page.locator("#previewBtn").click();
+        await expect(ask, `${regime} ${sendTo}`).toBeVisible();
+        await box.fill("0");
+        await page.locator("#previewBtn").click();
+        await expect(ask, `${regime} ${sendTo}`).toHaveCount(0);
+        await expect(page.locator("#previewView")).toBeHidden();
+      }
+    }
+  });
+
   test(`the micro-entity form and the tax return ask when the size turns on the employees (${language})`, async ({ page }) => {
     for (const url of [MICRO_URL, CT600_URL]) {
       await openForm(page, url, language);
@@ -107,4 +135,17 @@ test("the small company form asks only when a number would make the company a la
   await expect(status).toContainText(
     "With 10 or fewer it is a micro-entity, and with 11 to 50 a small company. With more it is a larger one",
   );
+});
+
+test("a link for the micro-entity form counts last year's turnover in the size, as the book itself does", async ({ page }) => {
+  const document = bookInFormat("diya-gl/5", "company");
+  const lastYear = document.book["diya-gl:priorYear"];
+  lastYear.averageEmployees = 11;
+  lastYear.profitAndLoss.salesTurnover = 1_200_000;
+  const { link } = await prepareMicroEntityAccounts({ ...createSession(), ...document });
+  await openAccountsPage(page, MICRO_URL + new URL(link).hash, COMPANY_NUMBER);
+  const status = page.locator("#booksImportStatus");
+  await expect(status).toContainText("over the micro-entity limits this year, or was last year", { timeout: 30_000 });
+  await expect(status).toContainText("The book's previous year holds the figures entered for it.");
+  await expect(page.locator("#averageEmployeesPriorYear")).toHaveValue("11");
 });
