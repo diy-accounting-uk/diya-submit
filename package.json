@@ -462,7 +462,7 @@
     "@aws-sdk/client-xray": "^3.1199.0",
     "@aws-sdk/s3-request-presigner": "^3.1199.0",
     "@aws-sdk/util-dynamodb": "^3.996.11",
-    "@diy-accounting-uk/diya-gl": "1.2.131",
+    "@diy-accounting-uk/diya-gl": "1.2.132",
     "@google-analytics/data": "^7.4.1",
     "@google-cloud/bigquery": "^9.7.2",
     "@iarna/toml": "^3.0.0",
