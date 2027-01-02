@@ -59,7 +59,15 @@ async function zippedFixtureBook(bookDirectory, companyNumber) {
 // accounts; regime "small" files the small company accounts the same book also gives.
 export async function fillInCompanyTaxReturnForm(
   page,
-  { utr, declarantName, regime = "small", utrIsSecret = false, bookDirectory = FIXTURE_BOOK_DIRECTORY, directorsAdvanceTerms },
+  {
+    utr,
+    declarantName,
+    regime = "small",
+    utrIsSecret = false,
+    bookDirectory = FIXTURE_BOOK_DIRECTORY,
+    directorsAdvanceTerms,
+    employeesTheBookLeaves,
+  },
   screenshotPath = defaultScreenshotPath,
 ) {
   await test.step(`The user enters the UTR, drops the company's book, keeps the ${regime} accounts, and enters the approval date, the declarant, the statements and the declaration`, async () => {
@@ -76,6 +84,10 @@ export async function fillInCompanyTaxReturnForm(
     await page.check(regime === "micro" ? "#regimeMicro" : "#regimeSmall");
     // A book holds no approval date, so the customer gives it.
     await loggedFill(page, "#directorDateApproved", "2026-09-15", "Date the directors approved the accounts");
+    if (employeesTheBookLeaves !== undefined) {
+      await expect(page.locator("#averageEmployees")).toHaveValue("");
+      await loggedFill(page, "#averageEmployees", employeesTheBookLeaves, "Average number of employees");
+    }
     if (directorsAdvanceTerms) await loggedFill(page, "#directorsAdvanceTerms", directorsAdvanceTerms, "Terms of the director's advance");
     await loggedFill(page, "#declarantName", declarantName, "Declarant name");
     await page.check("#statementSection477Exemption");

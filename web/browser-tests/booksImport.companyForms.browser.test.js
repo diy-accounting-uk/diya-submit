@@ -287,7 +287,7 @@ test.describe("books import on the micro-entity accounts page", () => {
     await expect(page.locator("#currentCalledUpShareCapital")).toHaveValue("100");
     await expect(page.locator("#currentProfitAndLossAccount")).toHaveValue("0");
     await expect(page.locator("#priorProfitAndLossAccount")).toHaveValue("0");
-    await expect(page.locator("#averageEmployees")).toHaveValue("0");
+    await expect(page.locator("#averageEmployees")).toHaveValue("");
   });
 });
 

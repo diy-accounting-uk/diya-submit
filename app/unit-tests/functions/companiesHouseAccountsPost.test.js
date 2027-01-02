@@ -700,6 +700,16 @@ describe("companiesHouseAccountsPost ingestHandler", () => {
     expect(mockPostToGateway).toHaveBeenCalled();
   });
 
+  test.each([undefined, null, "", "  "])(
+    "refuses %j as the average number of employees, and does not file it as 0",
+    async (averageEmployees) => {
+      const response = await companiesHouseAccountsPostHandler(buildEvent({ body: buildAccountsBody({ averageEmployees }) }));
+      expect(response.statusCode).toBe(400);
+      expect(parseResponseBody(response).message).toContain("Invalid or missing averageEmployees");
+      expect(mockPostToGateway).not.toHaveBeenCalled();
+    },
+  );
+
   test("files a company's first accounts, whose prior year is all zero", async () => {
     const body = buildAccountsBody();
     body.balanceSheet.priorYear = {

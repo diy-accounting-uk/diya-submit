@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+[documentInfo]
+entriesType = "journal"
+language = "en"
+creationDate = 2026-04-10
+periodCoveredStart = 2025-04-06
+periodCoveredEnd = 2026-04-05
+defaultCurrency = "GBP"
+entriesComment = "A made-up sole trader who lets property, with one of each kind of entry"
+"diya-gl:formatVersion" = "diya-gl/5"
+
+[entityInformation]
+organizationIdentifier = "Juniper Row Joinery"
+organizationDescription = "Joinery"
+taxAuthorityIdentifier = "HMRC"
+"diya-gl:product" = "SelfEmployed"
+"diya-gl:vatRegistered" = true
+"diya-gl:basisOfAccounting" = "cash"
+"diya-gl:nino" = "EF112233B"
+"diya-gl:vatNumber" = "123456789"
+
+[accounts.sales."sales-product-a"]
+accountMainDescription = "Building work"
+"diya-gl:column" = "O"
+"diya-gl:accountClass" = "income"
+
+[accounts.sales."uk-property-total-rent"]
+accountMainDescription = "Rent received"
+"diya-gl:ukPropertyField" = "income.periodAmount"
+"diya-gl:accountClass" = "income"
+
+[accounts.sales."uk-property-balancing-charge"]
+accountMainDescription = "Balancing charge"
+"diya-gl:ukPropertyField" = "adjustments.balancingCharge"
+"diya-gl:accountClass" = "income"
+
+[accounts.sales."foreign-property-rents-and-other-receipts"]
+accountMainDescription = "Foreign rent"
+"diya-gl:foreignPropertyField" = "income.rentIncome.rentAmount"
+"diya-gl:accountClass" = "income"
+
+[accounts.purchases."stock-and-materials"]
+accountMainDescription = "Building materials"
+"diya-gl:column" = "O"
+"diya-gl:accountClass" = "expense"
+
+[accounts.purchases."general-admin"]
+accountMainDescription = "General admin"
+"diya-gl:column" = "AA"
+"diya-gl:accountClass" = "expense"
+
+[accounts.purchases."legal-and-professional"]
+accountMainDescription = "Legal and professional fees"
+"diya-gl:column" = "AF"
+"diya-gl:accountClass" = "expense"
+
+[accounts.purchases."uk-property-repairs-and-maintenance"]
+accountMainDescription = "Repairs"
+"diya-gl:ukPropertyField" = "expenses.repairsAndMaintenance"
+"diya-gl:accountClass" = "expense"
+
+[accounts.purchases."uk-property-plant-and-machinery"]
+accountMainDescription = "Shop boiler"
+"diya-gl:ukPropertyField" = "allowances.annualInvestmentAllowance"
+"diya-gl:accountClass" = "expense"
+
+[accounts.purchases."foreign-property-repairs-and-maintenance"]
+accountMainDescription = "Foreign repairs"
+"diya-gl:foreignPropertyField" = "expenses.repairsAndMaintenance"
+"diya-gl:accountClass" = "expense"
+
+[accounts.bank."current-account"]
+accountMainDescription = "Current account"
+accountType = "bank"
+"diya-gl:accountClass" = "asset"
+
+[["diya-gl:properties"]]
+propertyRef = "MILL"
+name = "3 Mill Street"
+location = "uk"
+
+[["diya-gl:properties"]]
+propertyRef = "LYON"
+name = "Lyon apartment"
+location = "foreign"
+countryCode = "FRA"
+
+[tax.vat]
+standardRate = 0.2000
+reducedRate = 0.0500
+registrationThreshold = 90000.00
+flatRateScheme = false
+
+[tax.selfEmployment]
+consolidatedExpenses = false

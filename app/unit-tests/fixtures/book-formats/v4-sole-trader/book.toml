@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
+# Copyright (C) 2006-2026 DIY Accounting Limited
+[documentInfo]
+entriesType = "journal"
+language = "en"
+creationDate = 2026-04-10
+periodCoveredStart = 2025-04-06
+periodCoveredEnd = 2026-04-05
+defaultCurrency = "GBP"
+entriesComment = "A made-up sole trader who lets property, with one of each kind of entry"
+"diya-gl:formatVersion" = "diya-gl/4"
+
+[entityInformation]
+organizationIdentifier = "Juniper Row Joinery"
+organizationDescription = "Joinery"
+taxAuthorityIdentifier = "HMRC"
+"diya-gl:product" = "SelfEmployed"
+"diya-gl:vatRegistered" = true
+"diya-gl:basisOfAccounting" = "cash"
+"diya-gl:nino" = "EF112233B"
+"diya-gl:vatNumber" = "123456789"
+
+[accounts.sales."4000"]
+accountMainDescription = "Building work"
+"diya-gl:column" = "O"
+
+[accounts.sales."4100"]
+accountMainDescription = "Rent received"
+"diya-gl:ukPropertyField" = "income.periodAmount"
+
+[accounts.sales."4107"]
+accountMainDescription = "Balancing charge"
+"diya-gl:ukPropertyField" = "adjustments.balancingCharge"
+
+[accounts.sales."4150"]
+accountMainDescription = "Foreign rent"
+"diya-gl:foreignPropertyField" = "income.rentIncome.rentAmount"
+
+[accounts.purchases."5000"]
+accountMainDescription = "Building materials"
+"diya-gl:column" = "O"
+
+[accounts.purchases."5501"]
+accountMainDescription = "General admin"
+"diya-gl:column" = "AA"
+
+[accounts.purchases."5800"]
+accountMainDescription = "Legal and professional fees"
+"diya-gl:column" = "AF"
+
+[accounts.purchases."6501"]
+accountMainDescription = "Repairs"
+"diya-gl:ukPropertyField" = "expenses.repairsAndMaintenance"
+
+[accounts.purchases."6511"]
+accountMainDescription = "Shop boiler"
+"diya-gl:ukPropertyField" = "allowances.annualInvestmentAllowance"
+
+[accounts.purchases."6551"]
+accountMainDescription = "Foreign repairs"
+"diya-gl:foreignPropertyField" = "expenses.repairsAndMaintenance"
+
+[accounts.bank."1200"]
+accountMainDescription = "Current account"
+accountType = "bank"
+
+[["diya-gl:properties"]]
+propertyRef = "MILL"
+name = "3 Mill Street"
+location = "uk"
+
+[["diya-gl:properties"]]
+propertyRef = "LYON"
+name = "Lyon apartment"
+location = "foreign"
+countryCode = "FRA"
+
+[tax.vat]
+standardRate = 0.2000
+reducedRate = 0.0500
+registrationThreshold = 90000.00
+flatRateScheme = false
+
+[tax.selfEmployment]
+consolidatedExpenses = false

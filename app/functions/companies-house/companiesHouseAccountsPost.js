@@ -293,10 +293,13 @@ export function extractAndValidateAccountsParameters(event, errorMessages, { req
     ? {}
     : readMicroBalanceSheet(balanceSheet, { dateOfIncorporation, periodStart }, errorMessages);
 
+  // Number("") is 0, and a blank is no answer.
+  const isBlank = typeof averageEmployees === "string" && averageEmployees.trim() === "";
   const numericAverageEmployees = Number(averageEmployees);
   if (
     averageEmployees === undefined ||
     averageEmployees === null ||
+    isBlank ||
     !Number.isFinite(numericAverageEmployees) ||
     numericAverageEmployees < 0
   ) {

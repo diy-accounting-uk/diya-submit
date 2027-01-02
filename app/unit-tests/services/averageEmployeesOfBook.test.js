@@ -14,8 +14,8 @@ const person = { name: "Alex Example" };
 
 describe("the average number of employees of a DIYA-GL book", () => {
   test.each([
-    ["no employees table", undefined, 0],
-    ["an empty table", [], 0],
+    ["no employees table", undefined, undefined],
+    ["an empty table, which says that there were none", [], 0],
     ["people", [person, { name: "Sam Example" }], 2],
     ["people and totals of wages", [person, ...totals], 1],
     ["totals of wages alone", totals, undefined],
@@ -24,11 +24,15 @@ describe("the average number of employees of a DIYA-GL book", () => {
   test.each([
     ["micro-entity", microEntityAccountsFromResults],
     ["small company", smallCompanyAccountsFromResults],
-  ])("the %s accounts give no number for a book of totals alone, and say why", async (_kind, accountsFrom) => {
+  ])("the %s accounts give no number for a book of totals alone or with no table, and say why", async (_kind, accountsFrom) => {
     const { book, lines } = loadDiyaGlData(path.join(process.cwd(), "fixtures/diya-gl/precision-code-ltd"));
     const { results, scenario } = await companyBookResults(book, lines);
-    const accounts = accountsFrom({ ...book, employees: totals }, results, scenario, { requireDirectorsNote: false });
-    expect(accounts.averageNumberOfEmployees).toBeUndefined();
-    expect(accounts.notes.join(" ")).toContain("names no employee");
+    for (const employees of [totals, undefined]) {
+      const accounts = accountsFrom({ ...book, employees }, results, scenario, { requireDirectorsNote: false });
+      expect(accounts.averageNumberOfEmployees).toBeUndefined();
+      expect(accounts.notes.join(" ")).toContain("names no employee");
+    }
+    const none = accountsFrom({ ...book, employees: [] }, results, scenario, { requireDirectorsNote: false });
+    expect(none.averageNumberOfEmployees).toBe(0);
   });
 });

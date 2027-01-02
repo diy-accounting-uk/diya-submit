@@ -256,6 +256,7 @@ test("Click through: file a micro-entity's Company Tax Return from a book and se
       declarantName: bookExport.director.name,
       regime: "micro",
       bookDirectory: MICRO_ENTITY_FIXTURE_BOOK_DIRECTORY,
+      employeesTheBookLeaves: "0",
     },
     screenshotPath,
   );
@@ -475,6 +476,7 @@ test("Click through: file a micro-entity's Company Tax Return from a book throug
       declarantName: bookExport.director.name,
       regime: "micro",
       bookDirectory: MICRO_ENTITY_FIXTURE_BOOK_DIRECTORY,
+      employeesTheBookLeaves: "0",
     },
     screenshotPath,
   );
