@@ -93,6 +93,19 @@ describe("donationRowsFromTransactions", () => {
     expect(rows.map((row) => row.id)).toEqual(["DON000000000000A1", "DON000000000000A2", "PAY000000000000B1"]);
   });
 
+  test("a hold and its release on a later day are no receipt on either day", () => {
+    const hold = record({ id: "HLD000000000000C3", code: "T1501", status: "P", amount: "-45.00", date: "2026-10-05T10:00:00+0000" });
+    const release = record({
+      id: "REL000000000000C4",
+      code: "T1105",
+      amount: "45.00",
+      date: "2026-10-08T10:00:00+0000",
+      referenceId: "HLD000000000000C3",
+    });
+    expect(donationRowsFromTransactions([hold])).toEqual([]);
+    expect(donationRowsFromTransactions([release])).toEqual([]);
+  });
+
   test("labels a donation receipt and any other receipt differently", () => {
     const rows = donationRowsFromTransactions(RECORDED_DAY);
     expect(rows.map((row) => row.product)).toEqual(["donation-paypal", "donation-paypal", "paypal-other-receipt"]);

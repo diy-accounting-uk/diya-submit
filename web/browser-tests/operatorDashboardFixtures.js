@@ -1213,10 +1213,10 @@ export const FIXTURE_COST_DRIVERS = {
 export const FIXTURE_PAID_SUBSCRIBERS = {
   month: "2026-10-01",
   rows: [
-    { source: "google-ads", bundleId: "resident-vat", subscribers: 3, mrrGbp: 27, arrGbp: 324 },
-    { source: "unknown", bundleId: "resident-pro", subscribers: 1, mrrGbp: 19, arrGbp: 228 },
+    { source: "google-ads", bundleId: "resident-vat", subscribers: 3, mrrGbp: 27, arrGbp: 324, cashGbp: 108 },
+    { source: "unknown", bundleId: "resident-pro", subscribers: 1, mrrGbp: 19, arrGbp: 228, cashGbp: 0 },
   ],
-  totals: { subscribers: 4, mrrGbp: 46, arrGbp: 552 },
+  totals: { subscribers: 4, mrrGbp: 46, arrGbp: 552, cashGbp: 108 },
 };
 
 export const FIXTURE_PAGE_VISITORS = {

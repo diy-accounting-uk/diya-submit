@@ -1716,13 +1716,14 @@ export async function countDiyaGlBooks(s3Client, Bucket) {
 }
 
 /**
- * The paying subscribers of the latest month with a charge, each row an acquisition
- * channel and bundle with its active subscribers, monthly recurring revenue and annualised
- * recurring revenue, and the three figures added over every row. A subscriber with no recorded
- * channel reads "unknown". The totals add the rows, so a customer paying for two bundles counts
- * once in each.
+ * The paying subscribers of the latest month with a charge, each row an acquisition channel and bundle
+ * with its active subscribers, monthly recurring revenue, annualised recurring revenue and the
+ * month's cash, and the four figures added over every row. A subscriber with no recorded channel
+ * reads "unknown". The totals add the rows, so a customer paying for two bundles counts once in
+ * each. A recurring figure is null when a charge's billing interval is not known, and so is its
+ * total.
  *
- * @returns {Promise<{month: string|null, rows: Array<{source: string, bundleId: string, subscribers: number, mrrGbp: number, arrGbp: number}>, totals: {subscribers: number, mrrGbp: number, arrGbp: number}}>}
+ * @returns {Promise<{month: string|null, rows: Array<{source: string, bundleId: string, subscribers: number, mrrGbp: number|null, arrGbp: number|null, cashGbp: number}>, totals: {subscribers: number, mrrGbp: number|null, arrGbp: number|null, cashGbp: number}}>}
  */
 export async function buildPaidSubscribers({ workGroup, database }) {
   const rows = await runAthenaQuery({
@@ -1730,22 +1731,23 @@ export async function buildPaidSubscribers({ workGroup, database }) {
     database,
     sql:
       `SELECT cast(month AS varchar) AS month, source, bundle_id, cast(active_subscribers AS double) AS subscribers,\n` +
-      `       cast(mrr_gbp AS double) AS mrr_gbp, cast(arr_gbp AS double) AS arr_gbp\n` +
+      `       cast(mrr_gbp AS double) AS mrr_gbp, cast(arr_gbp AS double) AS arr_gbp, cast(cash_gbp AS double) AS cash_gbp\n` +
       `FROM   v_paid_subscribers_by_channel\n` +
-      `WHERE  month = (SELECT max(month) FROM v_paid_subscribers_by_channel)\nORDER  BY mrr_gbp DESC, source, bundle_id`,
+      `WHERE  month = (SELECT max(month) FROM v_paid_subscribers_by_channel WHERE cash_gbp > 0)\nORDER  BY mrr_gbp DESC, source, bundle_id`,
   });
   const entries = rows.map((row) => ({
     source: row.source,
     bundleId: row.bundle_id,
     subscribers: Number(row.subscribers),
-    mrrGbp: Number(row.mrr_gbp),
-    arrGbp: Number(row.arr_gbp),
+    mrrGbp: toNumberOrNull(row.mrr_gbp),
+    arrGbp: toNumberOrNull(row.arr_gbp),
+    cashGbp: Number(row.cash_gbp),
   }));
-  const total = (key) => entries.reduce((sum, entry) => sum + entry[key], 0);
+  const total = (key) => (entries.some((entry) => entry[key] === null) ? null : entries.reduce((sum, entry) => sum + entry[key], 0));
   return {
     month: rows[0]?.month ?? null,
     rows: entries,
-    totals: { subscribers: total("subscribers"), mrrGbp: total("mrrGbp"), arrGbp: total("arrGbp") },
+    totals: { subscribers: total("subscribers"), mrrGbp: total("mrrGbp"), arrGbp: total("arrGbp"), cashGbp: total("cashGbp") },
   };
 }
 

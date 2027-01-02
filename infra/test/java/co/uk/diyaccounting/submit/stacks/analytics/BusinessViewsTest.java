@@ -191,6 +191,19 @@ class BusinessViewsTest {
     }
 
     @Test
+    void paidSubscribersViewSpreadsAYearlyChargeOverItsTwelveMonthsAndNamesTheCashApart() {
+        Template template = synthBusinessViews();
+
+        var sql = sqlForView(template, "v_paid_subscribers_by_channel").replaceAll("--[^\\n]*", "");
+        assertTrue(sql.contains("WHEN 'month' THEN 1 WHEN 'year' THEN 12 END AS months_covered"), sql);
+        assertTrue(sql.contains("c.net_minor / cast(c.months_covered AS double)"), sql);
+        assertTrue(sql.contains("AS cash_gbp"), sql);
+
+        var subscriptions = sqlForView(template, "aliased_stripe_subscriptions");
+        assertTrue(subscriptions.contains("t.price_interval") && subscriptions.contains("t.ended_at"), subscriptions);
+    }
+
+    @Test
     void paidLandingsViewCountsGclidRequestsWithoutReadingTheClientAddress() {
         Template template = synthBusinessViews();
 

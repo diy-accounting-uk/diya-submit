@@ -201,6 +201,8 @@ public class StripeReconciliationTables {
                 "price_id", "string",
                 "unit_amount", "bigint",
                 "bundle_id", "string",
-                "actor", "string");
+                "actor", "string",
+                "price_interval", "string",
+                "ended_at", "bigint");
     }
 }

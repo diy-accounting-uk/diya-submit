@@ -331,9 +331,26 @@ describe("stripeReconcile", () => {
       expect(row.actor).toBe("customer");
     });
 
+    test.each(["month", "year"])("keeps the %s that the price bills each, and when the subscription ended", (interval) => {
+      const row = sanitizeSubscription({
+        id: "sub_1",
+        status: "canceled",
+        customer: null,
+        canceled_at: 1700000000,
+        ended_at: 1702592000,
+        items: { data: [{ price: { id: "price_123", recurring: { interval } } }] },
+      });
+      expect(row).toMatchObject({ price_interval: interval, canceled_at: 1700000000, ended_at: 1702592000 });
+    });
+
+    test("a subscription that runs has no end", () => {
+      expect(sanitizeSubscription({ id: "sub_1", status: "active", customer: null, items: { data: [] } }).ended_at).toBeNull();
+    });
+
     test("tolerates a subscription with no items", () => {
       const row = sanitizeSubscription({ id: "sub_1", status: "canceled", customer: null, items: { data: [] } });
       expect(row.price_id).toBeNull();
+      expect(row.price_interval).toBeNull();
       expect(row.unit_amount).toBeNull();
     });
 

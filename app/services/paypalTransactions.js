@@ -112,10 +112,11 @@ const HOME_CURRENCY = "GBP";
 
 const HOLD_EVENT_CODES = new Set(["T1501", "T2101"]);
 
-// T1105 releases a T1501/T2101 hold, matched via paypal_reference_id rather
-// than a free-text label -- see resolvesToAHold below. Synthesised as an
-// unambiguous "Reversal of ..." release label so isReleaseCandidate accepts
-// it the same way it accepts the statement PDF's own unambiguous rows.
+// T1105 releases a T1501/T2101 hold. The code alone says so: the hold can be
+// of an earlier day, so it is often not among the records read with its
+// release. Synthesised as an unambiguous "Reversal of ..." release label so
+// isReleaseCandidate accepts it the same way it accepts the statement PDF's
+// own unambiguous rows.
 const RELEASE_EVENT_CODES = new Set(["T1105"]);
 
 // "Other" (T9900): ambiguous by its own free-text label -- see the module
@@ -218,8 +219,8 @@ export function adaptTransactions(transactions) {
 
 /**
  * True for an adapted record that is scaffolding, never a sale, purchase or donation of its
- * own: not settled, a currency conversion or bank transfer, a hold placement, or the release of
- * a hold on the same page.
+ * own: not settled, a currency conversion or bank transfer, a hold placement, the release of a
+ * hold, or an "Other" that names a hold on the same page.
  *
  * @param {Object} adapted - a record from adaptTransactions
  * @param {Map<string, Object>} byId - the page's adapted records by transaction id
@@ -229,6 +230,7 @@ export function isScaffolding(adapted, byId) {
   if (adapted.status !== "Completed") return true;
   if (isCurrencyConversionOrTransfer(adapted.description)) return true;
   if (isHoldCandidate(adapted)) return true;
+  if (RELEASE_EVENT_CODES.has(adapted.code)) return true;
   return isReleaseCandidate(adapted) && resolvesToAHold(adapted, byId);
 }
 

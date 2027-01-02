@@ -223,6 +223,8 @@ export function sanitizeSubscription(subscription) {
     unit_amount: item?.price?.unit_amount ?? null,
     bundle_id: subscription.metadata?.bundleId ?? null,
     actor: subscription.metadata?.actor ?? null,
+    price_interval: item?.price?.recurring?.interval ?? null,
+    ended_at: subscription.ended_at ?? null,
   };
 }
 

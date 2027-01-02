@@ -901,11 +901,29 @@ test.describe("Operator Dashboard", () => {
 
     const section = page.locator('.objective[data-objective-id="conversion-to-paid"]');
     await expect(section.locator(".paid-subscribers h3")).toHaveText("Paying subscribers by channel and bundle, 2026-10");
-    await expect(section.locator(".paid-subscribers h3")).toHaveAttribute("title", /Customers with a paid subscription charge/);
+    await expect(section.locator(".paid-subscribers h3")).toHaveAttribute("title", /A yearly payment counts in each of its twelve months/);
     const rows = section.locator("tr.paid-subscribers-row");
     await expect(rows).toHaveCount(2);
-    await expect(rows.nth(0).locator("td")).toHaveText(["google-ads", "resident-vat", "3", "£27.00", "£324.00"]);
-    await expect(section.locator("tr.paid-subscribers-total td")).toHaveText(["All channels", "All bundles", "4", "£46.00", "£552.00"]);
+    await expect(rows.nth(0).locator("td")).toHaveText(["google-ads", "resident-vat", "3", "£27.00", "£324.00", "£108.00"]);
+    await expect(section.locator("tr.paid-subscribers-total td")).toHaveText([
+      "All channels",
+      "All bundles",
+      "4",
+      "£46.00",
+      "£552.00",
+      "£108.00",
+    ]);
+
+    const [known, unknown] = FIXTURE_PAID_SUBSCRIBERS.rows;
+    const unknownInterval = {
+      ...FIXTURE_PAID_SUBSCRIBERS,
+      rows: [known, { ...unknown, mrrGbp: null, arrGbp: null }],
+      totals: { ...FIXTURE_PAID_SUBSCRIBERS.totals, mrrGbp: null, arrGbp: null },
+    };
+    await setupRoutes(page, { snapshotBody: { ...FIXTURE_SNAPSHOT, paidSubscribers: unknownInterval } });
+    await loadDashboard(page);
+    await expect(rows.nth(1).locator("td").nth(3)).toHaveText("not measured");
+    await expect(section.locator("tr.paid-subscribers-total td").nth(3)).toHaveText("not measured");
 
     await setupRoutes(page);
     await loadDashboard(page);

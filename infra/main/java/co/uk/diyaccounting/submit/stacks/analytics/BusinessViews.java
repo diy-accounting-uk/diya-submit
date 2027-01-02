@@ -321,8 +321,9 @@ public class BusinessViews extends Construct {
                     List.of("activity_events_all")),
             new ViewDefinition(
                     "v_paid_subscribers_by_channel",
-                    "Live paid subscribers each month by acquisition source and bundle: active base, MRR and ARR",
+                    "Live paid subscribers each month by acquisition source and bundle: active base, MRR, ARR and cash",
                     List.of(
+                            "activity_events_all",
                             "aliased_stripe_charges",
                             "aliased_stripe_subscriptions",
                             "aliased_dynamo_subscriptions",

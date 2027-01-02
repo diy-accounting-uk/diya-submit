@@ -14,6 +14,8 @@ SELECT t.id,
        coalesce(a_customer.current_hash, t.customer) AS customer,
        t.price_id,
        t.unit_amount,
+       t.price_interval,
+       t.ended_at,
        t.bundle_id,
        t.actor,
        t.dt
